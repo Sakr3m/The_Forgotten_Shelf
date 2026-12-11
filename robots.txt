@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://sakr3m.github.io/The_Forgotten_Shelf/sitemap.xml
