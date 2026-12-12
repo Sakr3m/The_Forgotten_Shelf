@@ -11,13 +11,19 @@
 
 /* Contenitore flex dei pulsanti: se lo spazio finisce vanno a capo da soli. */
 .menu__buttons {
-  /* 3 colonne (430 px a 1920) e tante righe quanti servono; stessa distanza in orizzontale e in verticale */
-  display: grid;
-  grid-template-columns: repeat(3, 22.65625vw);
-  justify-content: center;
+  /* 4 righe, una sotto l'altra: distanza tra le righe 70 px (a 1920) */
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  /* distanza tra le righe 70 px, tra le colonne 52,5 px (a 1920): margine del blocco 255 px per lato */
-  gap: 3.64583vw 2.73438vw;
+  gap: 3.64583vw;
+}
+
+/* Ogni riga: pulsanti affiancati e centrati, distanza tra le colonne 52,5 px (a 1920).
+   Una riga con un solo pulsante lo lascia al centro. */
+.menu__row {
+  display: flex;
+  justify-content: center;
+  gap: 2.73438vw;
 }
 
 /* Il testo sta in uno span: 20 px a 1920 (0,92593 x i 21,6 px del pulsante), così la cornice resta com'era.

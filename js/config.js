@@ -16,7 +16,9 @@ window.TFS_CONFIG = {
     chiamato: null,
     teorie: null,
     storie: null,
-    custode: null
+    custode: null,
+    ultimopiano: null,
+    diari: null
   },
 
   // Link esterni (si aprono in una nuova scheda). null = non ancora impostato, il click non fa nulla.
