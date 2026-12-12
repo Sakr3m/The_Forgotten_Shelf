@@ -15,6 +15,8 @@ window.TFS_I18N = {
   strings: {
     en: {
       "lang.label": "Language",
+      "coffee.label": "Coffee",
+      "footer.wip": "Work in progress",
       "home.hint": "Click to enter",
       "menu.label": "Main menu",
       "menu.videogame": "Videogame",
@@ -25,6 +27,8 @@ window.TFS_I18N = {
     },
     it: {
       "lang.label": "Lingua",
+      "coffee.label": "Coffee",
+      "footer.wip": "Lavori in corso",
       "home.hint": "Clicca per entrare",
       "menu.label": "Menu principale",
       "menu.videogame": "Videogioco",

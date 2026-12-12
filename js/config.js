@@ -16,6 +16,11 @@ window.TFS_CONFIG = {
     chiamato: null
   },
 
+  // Link esterni. null = non ancora impostato, il click per ora non fa nulla.
+  links: {
+    coffee: null
+  },
+
   // Lucine attorno al titolo
   sparkles: {
     maxParticles: 70,

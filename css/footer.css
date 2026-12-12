@@ -1,0 +1,28 @@
+/* Scritta fissa in basso al centro ("Work in progress") */
+
+.site-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  /* stessa distanza dal bordo che hanno in alto tendina lingua e Coffee */
+  bottom: 1.5625vw;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.site-footer p {
+  margin: 0;
+  /* il letter-spacing lascia spazio dopo l'ultima lettera: lo compenso per centrare bene */
+  padding-left: 0.3em;
+  font-size: clamp(0.7rem, 0.9vw, 0.9rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(217, 197, 138, 0.55);
+}
+
+/* Su mobile il sito non si apre: la scritta non compare */
+.is-mobile .site-footer {
+  display: none;
+}

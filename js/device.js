@@ -12,7 +12,12 @@ window.TFS_DEVICE = (function () {
     window.matchMedia &&
     window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
+  var isMobile = mobileUA || iPadOS || touchOnly;
+
+  // Il CSS usa questa classe per nascondere tutto ciò che non serve nella schermata di errore
+  if (isMobile) document.documentElement.classList.add("is-mobile");
+
   return {
-    isMobile: mobileUA || iPadOS || touchOnly
+    isMobile: isMobile
   };
 })();
