@@ -12,7 +12,10 @@ window.TFS_I18N = {
   languages: [
     { code: "en-US", name: "English (United States)", flag: "assets/flags/us.svg" },
     { code: "en-GB", name: "English (United Kingdom)", flag: "assets/flags/gb.svg", fallback: "en-US" },
-    { code: "it", name: "Italiano", flag: "assets/flags/it.svg" }
+    { code: "it", name: "Italiano", flag: "assets/flags/it.svg" },
+    { code: "es", name: "Español", flag: "assets/flags/es.svg" },
+    { code: "pt", name: "Português", flag: "assets/flags/pt.svg" },
+    { code: "fr", name: "Français", flag: "assets/flags/fr.svg" }
   ],
 
   strings: {
@@ -41,6 +44,45 @@ window.TFS_I18N = {
       "menu.chiamato": "Il Chiamato",
       "error.title": "Dispositivo non supportato",
       "error.text": "Al momento The Forgotten Shelf è accessibile solo da computer. Riapri il sito da desktop."
+    },
+    // Spagnolo (Spagna)
+    es: {
+      "lang.label": "Idioma",
+      "coffee.label": "Coffee",
+      "footer.wip": "En construcción",
+      "home.hint": "Haz clic para entrar",
+      "menu.label": "Menú principal",
+      "menu.videogame": "Videojuego",
+      "menu.shortStories": "Relatos cortos",
+      "menu.chiamato": "El Llamado",
+      "error.title": "Dispositivo no compatible",
+      "error.text": "Por ahora, The Forgotten Shelf solo está disponible en ordenador. Vuelve a abrir el sitio desde un ordenador."
+    },
+    // Portoghese (Portogallo)
+    pt: {
+      "lang.label": "Idioma",
+      "coffee.label": "Coffee",
+      "footer.wip": "Em construção",
+      "home.hint": "Clica para entrar",
+      "menu.label": "Menu principal",
+      "menu.videogame": "Videojogo",
+      "menu.shortStories": "Contos curtos",
+      "menu.chiamato": "O Chamado",
+      "error.title": "Dispositivo não suportado",
+      "error.text": "De momento, The Forgotten Shelf só está disponível em computador. Volta a abrir o site a partir de um computador."
+    },
+    // Francese
+    fr: {
+      "lang.label": "Langue",
+      "coffee.label": "Coffee",
+      "footer.wip": "Travaux en cours",
+      "home.hint": "Cliquez pour entrer",
+      "menu.label": "Menu principal",
+      "menu.videogame": "Jeu vidéo",
+      "menu.shortStories": "Nouvelles",
+      "menu.chiamato": "L'Appelé",
+      "error.title": "Appareil non pris en charge",
+      "error.text": "Pour le moment, The Forgotten Shelf n'est accessible que depuis un ordinateur. Rouvrez le site depuis un ordinateur."
     }
   }
 };
