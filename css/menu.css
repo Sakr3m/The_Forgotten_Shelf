@@ -16,8 +16,8 @@
   grid-template-columns: repeat(3, 22.65625vw);
   justify-content: center;
   align-items: center;
-  /* distanza tra le righe 70 px, tra le colonne 59 px (a 1920): i pulsanti da 435 px restano negli stessi centri di prima */
-  gap: 3.64583vw 3.07292vw;
+  /* distanza tra le righe 70 px, tra le colonne 55 px (a 1920) */
+  gap: 3.64583vw 2.86458vw;
 }
 
 /* Il testo sta in uno span: 20 px a 1920 (0,92593 x i 21,6 px del pulsante), così la cornice resta com'era.
