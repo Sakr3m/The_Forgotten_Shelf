@@ -19,11 +19,12 @@
   gap: 3.33333vw;
 }
 
-/* Il testo sta in uno span: se in una lingua è troppo lungo per il riquadro, lo span rimpicciolisce da solo
-   (js/menu.js), la cornice e il riquadro restano identici */
+/* Il testo sta in uno span: 20 px a 1920 (0,92593 x i 21,6 px del pulsante), così la cornice resta com'era.
+   Niente adattamento automatico: se un titolo è troppo lungo per il riquadro, lo si sistema a mano. */
 .menu-button__text {
   display: inline-block;
   white-space: nowrap;
+  font-size: 0.92593em;
   /* riscritto qui: letter-spacing in em si eredita già calcolato, così scala insieme al testo */
   letter-spacing: 0.26em;
 }

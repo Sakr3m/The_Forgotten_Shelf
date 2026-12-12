@@ -114,3 +114,10 @@
   text-align: left;
   white-space: nowrap;
 }
+
+/* Testo del codice lingua: 15 px a 1920 (il resto della tendina resta in em da 16 px) */
+.lang__button > span:not(.lang__chevron),
+.lang__option > span {
+  font-size: 0.9375em;
+  letter-spacing: 0.2em;
+}

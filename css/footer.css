@@ -16,7 +16,7 @@
   margin: 0;
   /* il letter-spacing lascia spazio dopo l'ultima lettera: lo compenso per centrare bene */
   padding-left: 0.3em;
-  font-size: clamp(0.7rem, 0.9vw, 0.9rem);
+  font-size: 0.78125vw; /* 15 px a 1920, scala con lo schermo */
   letter-spacing: 0.3em;
   line-height: 1.2;
   text-transform: uppercase;
