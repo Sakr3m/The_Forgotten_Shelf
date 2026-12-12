@@ -1,7 +1,8 @@
 /* Selettore lingua (tendina in alto a destra), pallini delle varianti e applicazione delle traduzioni.
    La scelta viene salvata nel browser; alla prima visita la lingua è quella di default (inglese americano).
    Nella tendina c'è una voce per lingua (gruppo). Le lingue con più varianti (inglese, spagnolo, cinese)
-   mostrano a sinistra della tendina un pallino per variante. */
+   mostrano a sinistra della tendina un pallino con bandiera e nome per ogni variante. Nell'elenco ogni lingua ha
+   una sola bandiera: quella della variante scelta (la prima, es. Spagna o Stati Uniti, finché non se ne sceglie un'altra). */
 
 (function () {
   var I18N = window.TFS_I18N;
@@ -157,7 +158,11 @@
     button.title = findLang(code).name;
 
     Array.prototype.forEach.call(list.children, function (li) {
-      li.setAttribute("aria-selected", li.getAttribute("data-group") === group.id ? "true" : "false");
+      var g = findGroup(li.getAttribute("data-group"));
+      li.setAttribute("aria-selected", g.id === group.id ? "true" : "false");
+      // una sola bandiera per lingua: quella della variante scelta (o l'ultima usata, o la principale)
+      var shown = g.id === group.id ? code : variantFor(g);
+      li.querySelector("img").src = findLang(shown).flag;
     });
 
     renderVariants(code);
@@ -175,12 +180,7 @@
     var code = document.createElement("span");
     code.textContent = g.code;
 
-    var flags = document.createElement("span");
-    flags.className = "lang__flags";
-    g.variants.forEach(function (c) {
-      flags.appendChild(makeFlagBox(findLang(c).flag));
-    });
-    li.appendChild(flags);
+    li.appendChild(makeFlagBox(findLang(g.variants[0]).flag));
     li.appendChild(code);
     list.appendChild(li);
   });
@@ -203,8 +203,8 @@
   }
 
   function choose(code) {
+    save(code); // prima si salva: l'elenco usa la variante ricordata per mostrare la bandiera giusta
     apply(code);
-    save(code);
   }
 
   function chooseGroup(id) {
