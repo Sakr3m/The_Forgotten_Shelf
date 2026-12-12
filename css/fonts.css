@@ -57,6 +57,14 @@
 }
 
 @font-face {
+  font-family: "TFS Serif TC";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/tfs-serif-tc-600.woff2") format("woff2");
+}
+
+@font-face {
   font-family: "TFS Serif KR";
   font-style: normal;
   font-weight: 700;

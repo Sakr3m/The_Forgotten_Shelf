@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Rigenera i font per giapponese, cinese e coreano dei pulsanti del menu.
 
-Prende Noto Serif (JP, SC, KR) SemiBold e tiene solo i caratteri dei testi "menu.*" di js/i18n.js,
+Prende Noto Serif (JP, SC, TC, KR) SemiBold e tiene solo i caratteri dei testi "menu.*" di js/i18n.js,
 così ogni file pesa pochi KB. Va rilanciato ogni volta che cambia un testo di menu in queste lingue.
 
 Uso:  python3 tools/build-cjk-fonts.py <cartella con node_modules>
-      (serve:  npm install @expo-google-fonts/noto-serif-jp @expo-google-fonts/noto-serif-sc @expo-google-fonts/noto-serif-kr
+      (serve:  npm install @expo-google-fonts/noto-serif-jp @expo-google-fonts/noto-serif-sc @expo-google-fonts/noto-serif-tc @expo-google-fonts/noto-serif-kr
                pip install fonttools brotli)
 """
 import re
@@ -22,6 +22,7 @@ i18n = (root / "js" / "i18n.js").read_text(encoding="utf-8")
 targets = {
     "ja": ("noto-serif-jp", "NotoSerifJP_600SemiBold.ttf", "tfs-serif-jp-600.woff2"),
     '"zh-CN"': ("noto-serif-sc", "NotoSerifSC_600SemiBold.ttf", "tfs-serif-sc-600.woff2"),
+    '"zh-TW"': ("noto-serif-tc", "NotoSerifTC_600SemiBold.ttf", "tfs-serif-tc-600.woff2"),
     "ko": ("noto-serif-kr", "NotoSerifKR_600SemiBold.ttf", "tfs-serif-kr-600.woff2"),
 }
 

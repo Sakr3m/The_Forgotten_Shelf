@@ -61,6 +61,13 @@ body:lang(zh) {
     "Noto Serif SC", serif;
 }
 
+/* Cinese tradizionale: dopo la regola zh (stessa forza, vince l'ultima) */
+body:lang(zh-TW) {
+  --btn-font: "TFS Serif TC";
+  --serif: Georgia, "Times New Roman", "PMingLiU", "MingLiU", "Songti TC", "Noto Serif CJK TC",
+    "Noto Serif TC", serif;
+}
+
 body:lang(ko) {
   --btn-font: "TFS Serif KR";
   --serif: Georgia, "Times New Roman", "AppleMyungjo", "Batang", "Noto Serif CJK KR",

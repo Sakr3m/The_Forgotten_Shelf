@@ -22,7 +22,7 @@
     // A, ł (latino esteso: polacco), Я (cirillico)
     return document.fonts.load(latin, sample);
   });
-  ["JP", "SC", "KR"].forEach(function (id) {
+  ["JP", "SC", "TC", "KR"].forEach(function (id) {
     loads.push(document.fonts.load('700 20px "TFS Serif ' + id + '"', "\u56fd"));
   });
 

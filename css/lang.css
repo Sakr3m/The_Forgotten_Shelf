@@ -99,13 +99,103 @@
   color: #e9d594;
 }
 
-/* Bandierine (SVG in assets/flags), formato 3:2 */
-.lang__flag {
+/* Bandierina (SVG in assets/flags), formato 3:2. Per le lingue con varianti sono due immagini sovrapposte:
+   a sinistra la metà sinistra della prima bandiera, a destra la metà destra della seconda. */
+.lang__flagbox {
+  position: relative;
   display: block;
+  flex: none;
   width: 1.6em;
   height: 1.07em;
-  object-fit: cover;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.lang__flag {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Bandiera mezza e mezza: ogni metà è una finestra larga la metà del riquadro, e dentro c'è la bandiera
+   intera (larga quanto il riquadro) spostata a sinistra o a destra per mostrare la metà voluta. */
+.lang__half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+}
+
+.lang__half--first {
+  left: 0;
+}
+
+.lang__half--second {
+  left: 50%;
+}
+
+.lang__half .lang__flag {
+  position: absolute;
+  top: 0;
+  width: 200%;
+  max-width: none;
+}
+
+.lang__flag--left {
+  left: 0;
+}
+
+.lang__flag--right {
+  right: 0;
+}
+
+/* Pallini delle varianti: a sinistra della tendina, 25 px di diametro a 1920, 15 px di distanza dal riquadro,
+   10 px tra un pallino e l'altro. Bordo da 2 px come gli altri pallini. */
+.lang__variants {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 0.9375em);
+  display: flex;
+  align-items: center;
+  gap: 0.625em;
+  height: 2.8125em; /* come il riquadro: 45 px a 1920 */
+}
+
+.lang__variant {
+  display: block;
+  font-size: inherit; /* i <button> non lo ereditano da soli: senza, le misure in em sbagliano */
+  box-sizing: border-box;
+  width: 1.5625em;
+  height: 1.5625em;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+  border: 2px solid rgba(212, 178, 92, 0.45);
+  border-radius: 50%;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lang__variant img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lang__variant:hover,
+.lang__variant:focus-visible {
+  opacity: 1;
+  border-color: #f0d88a;
+}
+
+.lang__variant[aria-checked="true"] {
+  opacity: 1;
+  border-color: #f0d88a;
+  box-shadow: 0 0 0.9em rgba(255, 200, 100, 0.45);
 }
 
 /* Il codice occupa lo spazio libero: la freccia resta sempre a destra */

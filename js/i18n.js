@@ -16,14 +16,36 @@ window.TFS_I18N = {
     { code: "fr", name: "Français", flag: "assets/flags/fr.svg" },
     { code: "de", name: "Deutsch", flag: "assets/flags/de.svg" },
     { code: "pl", name: "Polski", flag: "assets/flags/pl.svg" },
-    { code: "es", name: "Español", flag: "assets/flags/es.svg" },
+    { code: "es", name: "Español (España)", flag: "assets/flags/es.svg" },
+    { code: "es-419", name: "Español (Latinoamérica)", flag: "assets/flags/mx.svg", fallback: "es" },
     { code: "en-US", name: "English (United States)", flag: "assets/flags/us.svg" },
     { code: "en-GB", name: "English (United Kingdom)", flag: "assets/flags/gb.svg", fallback: "en-US" },
     { code: "pt", name: "Português", flag: "assets/flags/pt.svg" },
     { code: "ru", name: "Русский", flag: "assets/flags/ru.svg" },
     { code: "zh-CN", name: "简体中文", flag: "assets/flags/cn.svg" },
+    { code: "zh-TW", name: "繁體中文", flag: "assets/flags/tw.svg" },
     { code: "ko", name: "한국어", flag: "assets/flags/kr.svg" },
     { code: "ja", name: "日本語", flag: "assets/flags/jp.svg" }
+  ],
+
+  // Gruppi mostrati nella tendina: una voce per lingua, con codice a 3 lettere. Un gruppo con più varianti
+  // (inglese, spagnolo, cinese) mostra mezza bandiera per variante, e le varianti si scelgono con i pallini
+  // a sinistra della tendina. La prima variante di ogni gruppo è quella di partenza.
+  // `crops` (solo per i gruppi con varianti): quale metà di ciascuna bandiera si mostra (left = sinistra,
+  // right = destra), scelta in modo che si riconoscano entrambe (es. in quella di Taiwan il disegno sta a sinistra).
+  // Ordine = ordine nella tendina: dall'italiano in poi, per distanza da Roma.
+  groups: [
+    { id: "it", code: "ITA", variants: ["it"] },
+    { id: "fr", code: "FRA", variants: ["fr"] },
+    { id: "de", code: "DEU", variants: ["de"] },
+    { id: "pl", code: "POL", variants: ["pl"] },
+    { id: "es", code: "ESP", variants: ["es", "es-419"], crops: ["left", "left"] },
+    { id: "en", code: "ENG", variants: ["en-US", "en-GB"], crops: ["left", "right"] },
+    { id: "pt", code: "POR", variants: ["pt"] },
+    { id: "ru", code: "RUS", variants: ["ru"] },
+    { id: "zh", code: "CHN", variants: ["zh-CN", "zh-TW"], crops: ["left", "left"] },
+    { id: "ko", code: "KOR", variants: ["ko"] },
+    { id: "ja", code: "JPN", variants: ["ja"] }
   ],
 
   strings: {
@@ -80,6 +102,10 @@ window.TFS_I18N = {
       "menu.keeper": "El Guardián del Vacío",
       "error.title": "Dispositivo no compatible",
       "error.text": "Por ahora, The Forgotten Shelf solo está disponible en ordenador. Vuelve a abrir el sitio desde un ordenador."
+    },
+    // Spagnolo latinoamericano: solo le differenze rispetto allo spagnolo di Spagna
+    "es-419": {
+      "error.text": "Por ahora, The Forgotten Shelf solo está disponible en computadora. Vuelve a abrir el sitio desde una computadora."
     },
     // Portoghese (Portogallo)
     pt: {
@@ -188,6 +214,24 @@ window.TFS_I18N = {
       "menu.keeper": "虚空守护者",
       "error.title": "不支持的设备",
       "error.text": "目前 The Forgotten Shelf 仅支持电脑访问。请在电脑上重新打开本网站。"
+    },
+    // Cinese tradizionale
+    "zh-TW": {
+      "lang.label": "語言",
+      "coffee.label": "Coffee",
+      "footer.wip": "製作中",
+      "home.hint": "點擊進入",
+      "menu.label": "主選單",
+      "menu.videogame": "電子遊戲",
+      "menu.shortStories": "短篇小說",
+      "menu.chiamato": "被召喚者",
+      "menu.theories": "遊戲理論",
+      "menu.lastFloor": "最後一層",
+      "menu.gameDiaries": "遊戲日記",
+      "menu.hiddenStories": "隱藏的故事",
+      "menu.keeper": "虛空守護者",
+      "error.title": "不支援的裝置",
+      "error.text": "目前 The Forgotten Shelf 僅支援電腦瀏覽。請在電腦上重新開啟本網站。"
     },
     // Coreano
     ko: {
