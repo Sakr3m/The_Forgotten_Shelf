@@ -8,10 +8,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* stesso font-size della tendina lingua, così le due altezze coincidono */
-  font-size: clamp(0.8rem, 1vw, 1rem);
-  width: calc(2.55em + 2px);
-  height: calc(2.55em + 2px);
+  /* 45x45 px a 1920 di larghezza, in proporzione su ogni schermo */
+  width: 2.34375vw;
+  height: 2.34375vw;
   color: #d9c58a;
   background: rgba(0, 0, 0, 0.55);
   border: 1px solid rgba(212, 178, 92, 0.45);
