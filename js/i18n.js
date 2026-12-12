@@ -15,7 +15,10 @@ window.TFS_I18N = {
     { code: "it", name: "Italiano", flag: "assets/flags/it.svg" },
     { code: "es", name: "Español", flag: "assets/flags/es.svg" },
     { code: "pt", name: "Português", flag: "assets/flags/pt.svg" },
-    { code: "fr", name: "Français", flag: "assets/flags/fr.svg" }
+    { code: "fr", name: "Français", flag: "assets/flags/fr.svg" },
+    { code: "de", name: "Deutsch", flag: "assets/flags/de.svg" },
+    { code: "ru", name: "Русский", flag: "assets/flags/ru.svg" },
+    { code: "ja", name: "日本語", flag: "assets/flags/jp.svg" }
   ],
 
   strings: {
@@ -83,6 +86,45 @@ window.TFS_I18N = {
       "menu.chiamato": "L'Appelé",
       "error.title": "Appareil non pris en charge",
       "error.text": "Pour le moment, The Forgotten Shelf n'est accessible que depuis un ordinateur. Rouvrez le site depuis un ordinateur."
+    },
+    // Tedesco
+    de: {
+      "lang.label": "Sprache",
+      "coffee.label": "Coffee",
+      "footer.wip": "In Arbeit",
+      "home.hint": "Zum Eintreten klicken",
+      "menu.label": "Hauptmenü",
+      "menu.videogame": "Videospiel",
+      "menu.shortStories": "Kurzgeschichten",
+      "menu.chiamato": "Der Gerufene",
+      "error.title": "Gerät nicht unterstützt",
+      "error.text": "The Forgotten Shelf ist derzeit nur am Computer verfügbar. Bitte die Seite noch einmal an einem Computer öffnen."
+    },
+    // Russo
+    ru: {
+      "lang.label": "Язык",
+      "coffee.label": "Coffee",
+      "footer.wip": "В разработке",
+      "home.hint": "Нажмите, чтобы войти",
+      "menu.label": "Главное меню",
+      "menu.videogame": "Видеоигра",
+      "menu.shortStories": "Рассказы",
+      "menu.chiamato": "Призванный",
+      "error.title": "Устройство не поддерживается",
+      "error.text": "В данный момент The Forgotten Shelf доступен только на компьютере. Откройте сайт ещё раз на компьютере."
+    },
+    // Giapponese
+    ja: {
+      "lang.label": "言語",
+      "coffee.label": "Coffee",
+      "footer.wip": "制作中",
+      "home.hint": "クリックして入る",
+      "menu.label": "メインメニュー",
+      "menu.videogame": "ゲーム",
+      "menu.shortStories": "短編小説",
+      "menu.chiamato": "呼ばれし者",
+      "error.title": "非対応のデバイス",
+      "error.text": "現在、The Forgotten Shelf はパソコンでのみご利用いただけます。パソコンからもう一度開いてください。"
     }
   }
 };

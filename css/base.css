@@ -16,7 +16,10 @@ body {
 
 body {
   overflow: hidden;
-  font-family: Georgia, "Times New Roman", serif;
+  /* Georgia/Times per il latino e il cirillico; i font mincho (serif giapponesi) in coda
+     servono solo quando la lingua è il giapponese. Sono font di sistema: niente da scaricare. */
+  font-family: Georgia, "Times New Roman", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN",
+    "Hiragino Mincho Pro", "MS PMincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
 }
 
 [hidden] {
