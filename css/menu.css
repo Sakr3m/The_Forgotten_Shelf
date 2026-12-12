@@ -1,0 +1,105 @@
+/* Stili del menu principale (pulsanti verso le pagine) */
+
+.menu {
+  opacity: 0;
+  transition: opacity var(--fade-ms) ease;
+}
+
+.menu.is-visible {
+  opacity: 1;
+}
+
+/* Contenitore flex dei pulsanti: oggi ce n'è uno solo, al centro.
+   Quando ne arriveranno altri si dispongono e vanno a capo da soli. */
+.menu__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.2rem, 2.5vw, 2.4rem);
+}
+
+/* Pulsante principale. Tutte le misure sono in em: scala col font-size. */
+.menu-button {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: 1.15em 2.8em 1.15em 3.1em;
+  font-family: inherit;
+  font-size: clamp(1.05rem, 1.7vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #e9d594;
+  text-shadow: 0 0 8px rgba(255, 220, 140, 0.35);
+  background:
+    linear-gradient(180deg, rgba(212, 178, 92, 0.14) 0%, rgba(212, 178, 92, 0.03) 100%);
+  border: 1px solid rgba(212, 178, 92, 0.6);
+  border-radius: 0;
+  box-shadow:
+    0 0 1.4em rgba(255, 200, 100, 0.12),
+    inset 0 0 1.4em rgba(255, 200, 100, 0.06);
+  /* seconda cornice sottile all'esterno */
+  outline: 1px solid rgba(212, 178, 92, 0.22);
+  outline-offset: 0.35em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    outline-color 0.3s ease,
+    transform 0.2s ease,
+    text-shadow 0.3s ease;
+}
+
+/* Fascia di luce che attraversa il pulsante al passaggio del mouse */
+.menu-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 246, 214, 0.22) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+.menu-button:hover,
+.menu-button:focus-visible {
+  color: #fff6d6;
+  text-shadow: 0 0 12px rgba(255, 228, 160, 0.8);
+  border-color: #f0d88a;
+  outline-color: rgba(240, 216, 138, 0.5);
+  box-shadow:
+    0 0 2em rgba(255, 200, 100, 0.35),
+    inset 0 0 1.8em rgba(255, 200, 100, 0.14);
+  transform: translateY(-2px);
+}
+
+.menu-button:hover::before,
+.menu-button:focus-visible::before {
+  left: 130%;
+}
+
+.menu-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.menu-button:focus-visible {
+  outline-width: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-button,
+  .menu-button::before {
+    transition: none;
+  }
+}

@@ -1,18 +1,19 @@
-/* Stili della home */
+/* Stili della home (schermata del titolo) */
 
 .home {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Titolo e hint stanno in un contenitore flex: la distanza tra i due scala con lo schermo */
+.home__content {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 2.2rem;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(ellipse at center, #14141c 0%, #05050a 55%, #000 80%);
-  cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
+  gap: clamp(2.4rem, 3.8vw, 3.4rem);
+  transition: opacity var(--fade-ms) ease;
 }
 
 /* Canvas delle lucine: sta dietro al titolo, a tutto schermo */
@@ -22,21 +23,29 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
+  transition: opacity var(--fade-ms) ease;
+}
+
+/* Uscita dalla home: titolo, hint e lucine svaniscono */
+.home.is-leaving {
+  cursor: default;
+}
+
+.home.is-leaving .home__content,
+.home.is-leaving #sparkles {
+  opacity: 0;
 }
 
 .home__title {
-  position: relative;
   margin: 0;
-  padding: 0 5vw;
   text-align: center;
   font-weight: 700;
-  /* 15% più piccolo rispetto alla versione precedente (10vw / 8rem) */
   font-size: clamp(2.125rem, 8.5vw, 6.8rem);
   letter-spacing: 0.08em;
   line-height: 1.1;
   text-transform: uppercase;
 
-  /* Colore di base più acceso; la fascia chiara è il luccichio che scorre */
+  /* Colore di base acceso; la fascia chiara è il luccichio che scorre */
   background: linear-gradient(
     110deg,
     #d4b25c 0%,
@@ -72,10 +81,11 @@
 }
 
 .home__hint {
-  position: relative;
   margin: 0;
   font-size: clamp(0.95rem, 1.6vw, 1.3rem);
   letter-spacing: 0.35em;
+  /* il letter-spacing aggiunge spazio dopo l'ultima lettera: lo compenso per centrare bene */
+  padding-left: 0.35em;
   text-transform: uppercase;
   color: #d9c58a;
   text-shadow: 0 0 10px rgba(255, 220, 140, 0.55);

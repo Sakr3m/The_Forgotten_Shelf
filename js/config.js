@@ -2,13 +2,21 @@
    Tenuta in un file JS (non JSON) così funziona anche aprendo index.html da file locale. */
 
 window.TFS_CONFIG = {
-  // Pagina a cui porta il click sulla home (l'interfaccia con i pulsanti).
-  // null = ancora non costruita, il click per ora non fa nulla.
-  menuPage: null,
-
   // Testi della home
   home: {
-    hint: "Clicca per entrare"
+    hint: "Click to enter"
+  },
+
+  // Transizione home -> menu
+  transition: {
+    fadeMs: 1000, // durata di dissolvenza (uscita del titolo e comparsa del menu)
+    gapMs: 1000   // pausa a schermo vuoto tra la fine del fade-out e l'arrivo del menu
+  },
+
+  // Pagine raggiungibili dai pulsanti del menu (chiave = data-page del pulsante).
+  // null = pagina non ancora costruita, il click per ora non fa nulla.
+  pages: {
+    videogioco: null
   },
 
   // Messaggio per chi accede da dispositivo mobile

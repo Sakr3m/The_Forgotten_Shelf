@@ -1,8 +1,9 @@
-/* Logica della home */
+/* Logica della home: lucine, controllo dispositivo e transizione verso il menu */
 
 (function () {
   var cfg = window.TFS_CONFIG;
   var home = document.getElementById("home");
+  var menu = document.getElementById("menu");
   var errorBox = document.getElementById("device-error");
 
   // Solo desktop: da mobile si mostra l'errore e basta
@@ -16,23 +17,49 @@
 
   document.getElementById("home-hint").textContent = cfg.home.hint;
 
-  // Lucine (non partono se l'utente ha chiesto meno animazioni)
   var reduceMotion =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Con "meno animazioni" attivo niente lucine e transizione istantanea
+  var fadeMs = reduceMotion ? 0 : cfg.transition.fadeMs;
+  var gapMs = reduceMotion ? 0 : cfg.transition.gapMs;
+  document.documentElement.style.setProperty("--fade-ms", fadeMs + "ms");
+
+  var stopSparkles = null;
   if (!reduceMotion) {
-    window.TFS_startSparkles(
+    stopSparkles = window.TFS_startSparkles(
       document.getElementById("sparkles"),
       document.getElementById("home-title"),
       cfg.sparkles
     );
   }
 
-  // Click sulla home: porta all'interfaccia con i pulsanti, quando esisterà
-  home.addEventListener("click", function () {
-    if (cfg.menuPage) {
-      window.location.href = cfg.menuPage;
+  var entered = false;
+
+  // Fade-out di titolo e hint, pausa a schermo vuoto, poi compare il menu
+  function enter() {
+    if (entered) return;
+    entered = true;
+    home.classList.add("is-leaving");
+
+    window.setTimeout(function () {
+      if (stopSparkles) stopSparkles();
+      home.hidden = true;
+      menu.hidden = false;
+      void menu.offsetWidth; // forza il reflow così il fade-in parte davvero
+      menu.classList.add("is-visible");
+
+      var first = menu.querySelector(".menu-button");
+      if (first) first.focus({ preventScroll: true });
+    }, fadeMs + gapMs);
+  }
+
+  home.addEventListener("click", enter);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      enter();
     }
   });
 })();

@@ -6,14 +6,26 @@
   <title>The Forgotten Shelf</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
-  <main class="home" id="home">
+  <!-- Schermata del titolo -->
+  <main class="scene home" id="home">
     <canvas id="sparkles" aria-hidden="true"></canvas>
-    <h1 class="home__title" id="home-title">The Forgotten Shelf</h1>
-    <p class="home__hint" id="home-hint">Clicca per entrare</p>
+    <div class="home__content">
+      <h1 class="home__title" id="home-title">The Forgotten Shelf</h1>
+      <p class="home__hint" id="home-hint">Click to enter</p>
+    </div>
   </main>
 
+  <!-- Menu principale (compare dopo il click sulla home) -->
+  <nav class="scene menu" id="menu" aria-label="Menu principale" hidden>
+    <div class="menu__buttons">
+      <button class="menu-button" type="button" data-page="videogioco">Videogioco</button>
+    </div>
+  </nav>
+
+  <!-- Errore per dispositivi non supportati -->
   <section class="device-error" id="device-error" hidden>
     <h2 class="device-error__title" id="device-error-title">Dispositivo non supportato</h2>
     <p class="device-error__text" id="device-error-text">Al momento The Forgotten Shelf è accessibile solo da computer. Riapri il sito da desktop.</p>
@@ -23,5 +35,6 @@
   <script src="js/device.js"></script>
   <script src="js/sparkles.js"></script>
   <script src="js/home.js"></script>
+  <script src="js/menu.js"></script>
 </body>
 </html>
