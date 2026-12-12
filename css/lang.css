@@ -168,10 +168,11 @@
 
 /* Nome della variante: 15 px a 1920, come il codice della lingua */
 .lang__variant-name {
+  display: block;
+  width: 3em; /* larghezza fissa: tutte le varianti occupano lo stesso spazio */
   font-size: 0.9375em;
   letter-spacing: 0.2em;
-  /* per le varianti cinesi (简体, 繁體) il font incorporato della lingua */
-  font-family: var(--btn-font, inherit), var(--serif, serif);
+  text-align: left;
 }
 
 .lang__variant:hover,
