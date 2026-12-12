@@ -5,23 +5,25 @@
 window.TFS_I18N = {
   defaultLang: "en-US",
 
-  // Ordine = ordine nella tendina. `name` è il nome completo (tooltip), `flag` il file della bandiera.
+  // Ordine = ordine nella tendina: dall'italiano in poi, per distanza in linea d'aria da Roma
+  // (capitale del paese della lingua). L'inglese americano sta raggruppato subito sopra il britannico.
+  // Il default non dipende dall'ordine: è `defaultLang`. `name` è il nome completo (tooltip), `flag` il file della bandiera.
   // Nella tendina si mostra bandiera + codice (EN-US, IT, ...).
   // `fallback` (facoltativo): le chiavi mancanti si prendono da quella lingua, così una variante
   // (es. inglese britannico) elenca solo ciò che cambia rispetto alla lingua madre.
   languages: [
-    { code: "en-US", name: "English (United States)", flag: "assets/flags/us.svg" },
-    { code: "en-GB", name: "English (United Kingdom)", flag: "assets/flags/gb.svg", fallback: "en-US" },
     { code: "it", name: "Italiano", flag: "assets/flags/it.svg" },
-    { code: "es", name: "Español", flag: "assets/flags/es.svg" },
-    { code: "pt", name: "Português", flag: "assets/flags/pt.svg" },
     { code: "fr", name: "Français", flag: "assets/flags/fr.svg" },
     { code: "de", name: "Deutsch", flag: "assets/flags/de.svg" },
+    { code: "pl", name: "Polski", flag: "assets/flags/pl.svg" },
+    { code: "es", name: "Español", flag: "assets/flags/es.svg" },
+    { code: "en-US", name: "English (United States)", flag: "assets/flags/us.svg" },
+    { code: "en-GB", name: "English (United Kingdom)", flag: "assets/flags/gb.svg", fallback: "en-US" },
+    { code: "pt", name: "Português", flag: "assets/flags/pt.svg" },
     { code: "ru", name: "Русский", flag: "assets/flags/ru.svg" },
-    { code: "ja", name: "日本語", flag: "assets/flags/jp.svg" },
     { code: "zh-CN", name: "简体中文", flag: "assets/flags/cn.svg" },
     { code: "ko", name: "한국어", flag: "assets/flags/kr.svg" },
-    { code: "pl", name: "Polski", flag: "assets/flags/pl.svg" }
+    { code: "ja", name: "日本語", flag: "assets/flags/jp.svg" }
   ],
 
   strings: {
