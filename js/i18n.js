@@ -5,10 +5,11 @@
 window.TFS_I18N = {
   defaultLang: "en",
 
-  // Ordine = ordine nella tendina. `name` è il nome della lingua nella lingua stessa.
+  // Ordine = ordine nella tendina. `name` è il nome completo (tooltip), `flag` il file della bandiera.
+  // Nella tendina si mostra bandiera + codice (EN, IT, ...).
   languages: [
-    { code: "en", name: "English" },
-    { code: "it", name: "Italiano" }
+    { code: "en", name: "English", flag: "assets/flags/gb.svg" },
+    { code: "it", name: "Italiano", flag: "assets/flags/it.svg" }
   ],
 
   strings: {

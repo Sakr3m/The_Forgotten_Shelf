@@ -8,6 +8,7 @@
   var root = document.getElementById("lang");
   var button = document.getElementById("lang-button");
   var currentLabel = document.getElementById("lang-current");
+  var currentFlag = document.getElementById("lang-flag");
   var list = document.getElementById("lang-list");
 
   function isValid(code) {
@@ -48,7 +49,9 @@
     });
 
     var lang = I18N.languages.filter(function (l) { return l.code === code; })[0];
-    currentLabel.textContent = lang.name;
+    currentLabel.textContent = lang.code;
+    currentFlag.src = lang.flag;
+    button.title = lang.name;
 
     Array.prototype.forEach.call(list.children, function (li) {
       li.setAttribute("aria-selected", li.getAttribute("data-lang") === code ? "true" : "false");
@@ -62,7 +65,18 @@
     li.setAttribute("tabindex", "-1");
     li.setAttribute("data-lang", l.code);
     li.className = "lang__option";
-    li.textContent = l.name;
+    li.title = l.name;
+
+    var flag = document.createElement("img");
+    flag.className = "lang__flag";
+    flag.src = l.flag;
+    flag.alt = "";
+
+    var code = document.createElement("span");
+    code.textContent = l.code;
+
+    li.appendChild(flag);
+    li.appendChild(code);
     list.appendChild(li);
   });
 
