@@ -1,0 +1,127 @@
+/* Stili della home */
+
+.home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2rem;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, #14141c 0%, #05050a 55%, #000 80%);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Canvas delle lucine: sta dietro al titolo, a tutto schermo */
+#sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.home__title {
+  position: relative;
+  margin: 0;
+  padding: 0 5vw;
+  text-align: center;
+  font-weight: 700;
+  /* 15% più piccolo rispetto alla versione precedente (10vw / 8rem) */
+  font-size: clamp(2.125rem, 8.5vw, 6.8rem);
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+
+  /* Colore di base più acceso; la fascia chiara è il luccichio che scorre */
+  background: linear-gradient(
+    110deg,
+    #d4b25c 0%,
+    #d4b25c 40%,
+    #fffbe8 50%,
+    #d4b25c 60%,
+    #d4b25c 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: title-shine 5s linear infinite, title-glow 4s ease-in-out infinite;
+}
+
+@keyframes title-shine {
+  0%   { background-position: 150% 0; }
+  100% { background-position: -50% 0; }
+}
+
+/* drop-shadow segue la forma delle lettere anche con il gradiente */
+@keyframes title-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(255, 224, 150, 0.5))
+            drop-shadow(0 0 22px rgba(255, 200, 100, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(255, 228, 160, 0.85))
+            drop-shadow(0 0 44px rgba(255, 200, 100, 0.55));
+  }
+}
+
+.home__hint {
+  position: relative;
+  margin: 0;
+  font-size: clamp(0.95rem, 1.6vw, 1.3rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #d9c58a;
+  text-shadow: 0 0 10px rgba(255, 220, 140, 0.55);
+  animation: hint-blink 1.8s ease-in-out infinite;
+}
+
+@keyframes hint-blink {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 1; }
+}
+
+/* Messaggio mostrato a chi apre il sito da telefono/tablet */
+.device-error {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+  background: #000;
+}
+
+.device-error__title {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #d4b25c;
+  text-shadow: 0 0 12px rgba(255, 220, 140, 0.45);
+}
+
+.device-error__text {
+  margin: 0;
+  max-width: 28rem;
+  line-height: 1.5;
+  color: #bdb391;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home__title {
+    animation: none;
+  }
+
+  .home__hint {
+    animation: none;
+    opacity: 0.85;
+  }
+}
