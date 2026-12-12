@@ -15,17 +15,21 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: clamp(2rem, 4vw, 4rem);
+  gap: 3.33333vw;
 }
 
 /* Pulsante-cornice. Tutte le misure sono in em: scala col font-size. */
 .menu-button {
   position: relative;
-  width: 20em;
+  /* riquadro 430x80 px a 1920 di larghezza, uguale per tutte le lingue:
+     cambia solo con la risoluzione (percentuale della larghezza dello schermo) */
+  width: 22.39583vw;
+  height: 4.16667vw;
   margin: 0;
-  padding: 1.25em 2.4em 1.25em calc(2.4em + 0.26em);
+  padding: 0 2.4em 0 calc(2.4em + 0.26em);
   font-family: inherit;
-  font-size: clamp(0.8rem, 1.3vw, 1.35rem);
+  /* 21,6px a 1920; gli ornamenti e le cornici sono in em e scalano con questo */
+  font-size: 1.125vw;
   font-weight: 700;
   letter-spacing: 0.26em;
   /* altezza di riga fissa: i font CJK con 'normal' sono più alti e il riquadro cambierebbe con la lingua */
