@@ -16,10 +16,9 @@ body {
 
 body {
   overflow: hidden;
-  /* Georgia/Times per il latino e il cirillico; i font mincho (serif giapponesi) in coda
-     servono solo quando la lingua è il giapponese. Sono font di sistema: niente da scaricare. */
-  font-family: Georgia, "Times New Roman", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN",
-    "Hiragino Mincho Pro", "MS PMincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
+  /* Latino e cirillico: Georgia / Times. I font per giapponese, cinese e coreano
+     sono scelti per lingua qui sotto (sono font di sistema: niente da scaricare). */
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 [hidden] {
@@ -44,4 +43,22 @@ body {
   height: 100%;
   padding: 0 5vw;
   background: radial-gradient(ellipse at center, #14141c 0%, #05050a 55%, #000 80%);
+}
+
+/* Font serif di sistema per le lingue CJK. Sono separati per lingua perché gli stessi
+   ideogrammi hanno forme diverse in giapponese, cinese e coreano: con un unico elenco
+   il browser userebbe sempre il primo font che li contiene. */
+body:lang(ja) {
+  font-family: Georgia, "Times New Roman", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN",
+    "Hiragino Mincho Pro", "MS PMincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
+}
+
+body:lang(zh) {
+  font-family: Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC",
+    "Noto Serif SC", serif;
+}
+
+body:lang(ko) {
+  font-family: Georgia, "Times New Roman", "AppleMyungjo", "Batang", "Noto Serif CJK KR",
+    "Noto Serif KR", serif;
 }

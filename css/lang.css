@@ -56,6 +56,10 @@
   top: calc(100% + 0.4em);
   right: 0;
   min-width: 100%;
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 178, 92, 0.5) transparent;
   margin: 0;
   padding: 0.3em 0;
   list-style: none;

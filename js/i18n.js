@@ -18,7 +18,10 @@ window.TFS_I18N = {
     { code: "fr", name: "Français", flag: "assets/flags/fr.svg" },
     { code: "de", name: "Deutsch", flag: "assets/flags/de.svg" },
     { code: "ru", name: "Русский", flag: "assets/flags/ru.svg" },
-    { code: "ja", name: "日本語", flag: "assets/flags/jp.svg" }
+    { code: "ja", name: "日本語", flag: "assets/flags/jp.svg" },
+    { code: "zh-CN", name: "简体中文", flag: "assets/flags/cn.svg" },
+    { code: "ko", name: "한국어", flag: "assets/flags/kr.svg" },
+    { code: "pl", name: "Polski", flag: "assets/flags/pl.svg" }
   ],
 
   strings: {
@@ -125,6 +128,45 @@ window.TFS_I18N = {
       "menu.chiamato": "呼ばれし者",
       "error.title": "非対応のデバイス",
       "error.text": "現在、The Forgotten Shelf はパソコンでのみご利用いただけます。パソコンからもう一度開いてください。"
+    },
+    // Cinese semplificato
+    "zh-CN": {
+      "lang.label": "语言",
+      "coffee.label": "Coffee",
+      "footer.wip": "开发中",
+      "home.hint": "点击进入",
+      "menu.label": "主菜单",
+      "menu.videogame": "电子游戏",
+      "menu.shortStories": "短篇小说",
+      "menu.chiamato": "被召唤者",
+      "error.title": "不支持的设备",
+      "error.text": "目前 The Forgotten Shelf 仅支持电脑访问。请在电脑上重新打开本网站。"
+    },
+    // Coreano
+    ko: {
+      "lang.label": "언어",
+      "coffee.label": "Coffee",
+      "footer.wip": "제작 중",
+      "home.hint": "클릭하여 입장",
+      "menu.label": "메인 메뉴",
+      "menu.videogame": "비디오 게임",
+      "menu.shortStories": "단편 소설",
+      "menu.chiamato": "부름받은 자",
+      "error.title": "지원되지 않는 기기",
+      "error.text": "현재 The Forgotten Shelf는 컴퓨터에서만 이용할 수 있습니다. 컴퓨터에서 사이트를 다시 열어 주세요."
+    },
+    // Polacco
+    pl: {
+      "lang.label": "Język",
+      "coffee.label": "Coffee",
+      "footer.wip": "Prace w toku",
+      "home.hint": "Kliknij, aby wejść",
+      "menu.label": "Menu główne",
+      "menu.videogame": "Gra wideo",
+      "menu.shortStories": "Opowiadania",
+      "menu.chiamato": "Powołany",
+      "error.title": "Nieobsługiwane urządzenie",
+      "error.text": "Obecnie The Forgotten Shelf jest dostępny tylko na komputerze. Otwórz stronę ponownie na komputerze."
     }
   }
 };
