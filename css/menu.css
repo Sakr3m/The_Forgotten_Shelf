@@ -11,11 +11,21 @@
 
 /* Contenitore flex dei pulsanti: se lo spazio finisce vanno a capo da soli. */
 .menu__buttons {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  /* 3 colonne (430 px a 1920) e tante righe quanti servono; stessa distanza in orizzontale e in verticale */
+  display: grid;
+  grid-template-columns: repeat(3, 22.39583vw);
   justify-content: center;
+  align-items: center;
   gap: 3.33333vw;
+}
+
+/* Il testo sta in uno span: se in una lingua è troppo lungo per il riquadro, lo span rimpicciolisce da solo
+   (js/menu.js), la cornice e il riquadro restano identici */
+.menu-button__text {
+  display: inline-block;
+  white-space: nowrap;
+  /* riscritto qui: letter-spacing in em si eredita già calcolato, così scala insieme al testo */
+  letter-spacing: 0.26em;
 }
 
 /* Pulsante-cornice. Tutte le misure sono in em: scala col font-size. */

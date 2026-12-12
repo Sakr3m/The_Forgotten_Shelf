@@ -36,6 +36,9 @@ window.TFS_I18N = {
       "menu.videogame": "Videogame",
       "menu.shortStories": "Short stories",
       "menu.chiamato": "The Called",
+      "menu.theories": "Theories",
+      "menu.hiddenStories": "Hidden Stories",
+      "menu.keeper": "The Keeper of the Void",
       "error.title": "Unsupported device",
       "error.text": "The Forgotten Shelf is currently only available on desktop computers. Please reopen the site from a computer."
     },
@@ -50,6 +53,9 @@ window.TFS_I18N = {
       "menu.videogame": "Videogioco",
       "menu.shortStories": "Racconti brevi",
       "menu.chiamato": "Il Chiamato",
+      "menu.theories": "Teorie",
+      "menu.hiddenStories": "Storie Nascoste",
+      "menu.keeper": "Il Custode del Vuoto",
       "error.title": "Dispositivo non supportato",
       "error.text": "Al momento The Forgotten Shelf è accessibile solo da computer. Riapri il sito da desktop."
     },
@@ -63,6 +69,9 @@ window.TFS_I18N = {
       "menu.videogame": "Videojuego",
       "menu.shortStories": "Relatos cortos",
       "menu.chiamato": "El Llamado",
+      "menu.theories": "Teorías",
+      "menu.hiddenStories": "Historias ocultas",
+      "menu.keeper": "El Guardián del Vacío",
       "error.title": "Dispositivo no compatible",
       "error.text": "Por ahora, The Forgotten Shelf solo está disponible en ordenador. Vuelve a abrir el sitio desde un ordenador."
     },
@@ -76,6 +85,9 @@ window.TFS_I18N = {
       "menu.videogame": "Videojogo",
       "menu.shortStories": "Contos curtos",
       "menu.chiamato": "O Chamado",
+      "menu.theories": "Teorias",
+      "menu.hiddenStories": "Histórias ocultas",
+      "menu.keeper": "O Guardião do Vazio",
       "error.title": "Dispositivo não suportado",
       "error.text": "De momento, The Forgotten Shelf só está disponível em computador. Volta a abrir o site a partir de um computador."
     },
@@ -89,6 +101,9 @@ window.TFS_I18N = {
       "menu.videogame": "Jeu vidéo",
       "menu.shortStories": "Nouvelles",
       "menu.chiamato": "L'Appelé",
+      "menu.theories": "Théories",
+      "menu.hiddenStories": "Histoires cachées",
+      "menu.keeper": "Le Gardien du Vide",
       "error.title": "Appareil non pris en charge",
       "error.text": "Pour le moment, The Forgotten Shelf n'est accessible que depuis un ordinateur. Rouvrez le site depuis un ordinateur."
     },
@@ -102,6 +117,9 @@ window.TFS_I18N = {
       "menu.videogame": "Videospiel",
       "menu.shortStories": "Kurzgeschichten",
       "menu.chiamato": "Der Gerufene",
+      "menu.theories": "Theorien",
+      "menu.hiddenStories": "Verborgene Geschichten",
+      "menu.keeper": "Der Hüter der Leere",
       "error.title": "Gerät nicht unterstützt",
       "error.text": "The Forgotten Shelf ist derzeit nur am Computer verfügbar. Bitte die Seite noch einmal an einem Computer öffnen."
     },
@@ -115,6 +133,9 @@ window.TFS_I18N = {
       "menu.videogame": "Видеоигра",
       "menu.shortStories": "Рассказы",
       "menu.chiamato": "Призванный",
+      "menu.theories": "Теории",
+      "menu.hiddenStories": "Скрытые истории",
+      "menu.keeper": "Хранитель Пустоты",
       "error.title": "Устройство не поддерживается",
       "error.text": "В данный момент The Forgotten Shelf доступен только на компьютере. Откройте сайт ещё раз на компьютере."
     },
@@ -128,6 +149,9 @@ window.TFS_I18N = {
       "menu.videogame": "ゲーム",
       "menu.shortStories": "短編小説",
       "menu.chiamato": "呼ばれし者",
+      "menu.theories": "理論",
+      "menu.hiddenStories": "隠された物語",
+      "menu.keeper": "虚無の番人",
       "error.title": "非対応のデバイス",
       "error.text": "現在、The Forgotten Shelf はパソコンでのみご利用いただけます。パソコンからもう一度開いてください。"
     },
@@ -141,6 +165,9 @@ window.TFS_I18N = {
       "menu.videogame": "电子游戏",
       "menu.shortStories": "短篇小说",
       "menu.chiamato": "被召唤者",
+      "menu.theories": "理论",
+      "menu.hiddenStories": "隐藏的故事",
+      "menu.keeper": "虚空守护者",
       "error.title": "不支持的设备",
       "error.text": "目前 The Forgotten Shelf 仅支持电脑访问。请在电脑上重新打开本网站。"
     },
@@ -154,6 +181,9 @@ window.TFS_I18N = {
       "menu.videogame": "비디오 게임",
       "menu.shortStories": "단편 소설",
       "menu.chiamato": "부름받은 자",
+      "menu.theories": "이론",
+      "menu.hiddenStories": "숨겨진 이야기",
+      "menu.keeper": "공허의 수호자",
       "error.title": "지원되지 않는 기기",
       "error.text": "현재 The Forgotten Shelf는 컴퓨터에서만 이용할 수 있습니다. 컴퓨터에서 사이트를 다시 열어 주세요."
     },
@@ -167,6 +197,9 @@ window.TFS_I18N = {
       "menu.videogame": "Gra wideo",
       "menu.shortStories": "Opowiadania",
       "menu.chiamato": "Powołany",
+      "menu.theories": "Teorie",
+      "menu.hiddenStories": "Ukryte historie",
+      "menu.keeper": "Strażnik Pustki",
       "error.title": "Nieobsługiwane urządzenie",
       "error.text": "Obecnie The Forgotten Shelf jest dostępny tylko na komputerze. Otwórz stronę ponownie na komputerze."
     }

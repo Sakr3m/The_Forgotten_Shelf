@@ -13,7 +13,10 @@ window.TFS_CONFIG = {
   pages: {
     videogioco: null,
     racconti: null,
-    chiamato: null
+    chiamato: null,
+    teorie: null,
+    storie: null,
+    custode: null
   },
 
   // Link esterni (si aprono in una nuova scheda). null = non ancora impostato, il click non fa nulla.
