@@ -20,6 +20,7 @@ window.TFS_I18N = {
     { code: "es-419", name: "Español (Latinoamérica)", flag: "assets/flags/mx.svg", tag: "Latam", fallback: "es" },
     { code: "en-US", name: "English (United States)", flag: "assets/flags/us.svg", tag: "USA" },
     { code: "en-GB", name: "English (United Kingdom)", flag: "assets/flags/gb.svg", tag: "UK", fallback: "en-US" },
+    { code: "tr", name: "Türkçe", flag: "assets/flags/tr.svg" },
     { code: "pt", name: "Português", flag: "assets/flags/pt.svg" },
     { code: "ru", name: "Русский", flag: "assets/flags/ru.svg" },
     { code: "zh-CN", name: "简体中文", flag: "assets/flags/cn.svg", tag: "简体" },
@@ -39,6 +40,7 @@ window.TFS_I18N = {
     { id: "pl", code: "POL", variants: ["pl"] },
     { id: "es", code: "ESP", variants: ["es", "es-419"] },
     { id: "en", code: "ENG", variants: ["en-US", "en-GB"] },
+    { id: "tr", code: "TUR", variants: ["tr"] },
     { id: "pt", code: "POR", variants: ["pt"] },
     { id: "ru", code: "RUS", variants: ["ru"] },
     { id: "zh", code: "CHN", variants: ["zh-CN", "zh-TW"] },
@@ -106,6 +108,23 @@ window.TFS_I18N = {
       "error.text": "Por ahora, The Forgotten Shelf solo está disponible en computadora. Vuelve a abrir el sitio desde una computadora."
     },
     // Portoghese (Portogallo)
+    tr: {
+      "lang.label": "Dil",
+      "coffee.label": "Coffee",
+      "footer.wip": "Çalışmalar sürüyor",
+      "home.hint": "Girmek için tıkla",
+      "menu.label": "Ana menü",
+      "menu.videogame": "Video oyunu",
+      "menu.shortStories": "Kısa öyküler",
+      "menu.chiamato": "Çağrılan",
+      "menu.theories": "Oyun Teorileri",
+      "menu.lastFloor": "Son Kat",
+      "menu.gameDiaries": "Oyun Günlükleri",
+      "menu.hiddenStories": "Gizli Hikâyeler",
+      "menu.keeper": "Boşluğun Bekçisi",
+      "error.title": "Desteklenmeyen cihaz",
+      "error.text": "The Forgotten Shelf şu anda yalnızca masaüstü bilgisayarlarda kullanılabilir. Lütfen siteyi bir bilgisayardan yeniden aç."
+    },
     pt: {
       "lang.label": "Idioma",
       "coffee.label": "Coffee",
