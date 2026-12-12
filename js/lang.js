@@ -79,34 +79,22 @@
     return group.variants.indexOf(last) !== -1 ? last : group.variants[0];
   }
 
-  // Bandiera: una sola, oppure metà e metà per le lingue con varianti (a sinistra una metà della prima bandiera,
-  // a destra una metà della seconda; quale metà si mostra lo decide `crops` in i18n.js)
-  function fillFlag(box, group) {
-    box.textContent = "";
-    var flags = group.variants.slice(0, 2).map(function (c) { return findLang(c).flag; });
-    var crops = group.crops || ["left", "right"];
-    flags.forEach(function (src, i) {
-      var img = document.createElement("img");
-      img.className = "lang__flag";
-      img.src = src;
-      img.alt = "";
-      if (flags.length === 1) {
-        box.appendChild(img);
-        return;
-      }
-      var half = document.createElement("span");
-      half.className = "lang__half lang__half--" + (i === 0 ? "first" : "second");
-      img.className += " lang__flag--" + crops[i];
-      half.appendChild(img);
-      box.appendChild(half);
-    });
-  }
-
-  function makeFlagBox(group) {
+  // Bandierina (una sola, intera)
+  function makeFlagBox(src) {
     var box = document.createElement("span");
     box.className = "lang__flagbox";
-    fillFlag(box, group);
+    var img = document.createElement("img");
+    img.className = "lang__flag";
+    img.src = src;
+    img.alt = "";
+    box.appendChild(img);
     return box;
+  }
+
+  // Nel riquadro: la bandiera della lingua/variante attuale
+  function setCurrentFlag(code) {
+    currentFlag.textContent = "";
+    currentFlag.appendChild(makeFlagBox(findLang(code).flag).firstChild);
   }
 
   var current = loadSaved() || I18N.defaultLang;
@@ -121,19 +109,29 @@
     }
     group.variants.forEach(function (c) {
       var l = findLang(c);
-      var dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "lang__variant";
-      dot.setAttribute("role", "radio");
-      dot.setAttribute("aria-checked", c === code ? "true" : "false");
-      dot.setAttribute("aria-label", l.name);
-      dot.setAttribute("data-lang", c);
-      dot.title = l.name;
+      var item = document.createElement("button");
+      item.type = "button";
+      item.className = "lang__variant";
+      item.setAttribute("role", "radio");
+      item.setAttribute("aria-checked", c === code ? "true" : "false");
+      item.setAttribute("aria-label", l.name);
+      item.setAttribute("data-lang", c);
+      item.title = l.name;
+
+      var dot = document.createElement("span");
+      dot.className = "lang__dot";
       var img = document.createElement("img");
       img.src = l.flag;
       img.alt = "";
       dot.appendChild(img);
-      variantsBox.appendChild(dot);
+
+      var name = document.createElement("span");
+      name.className = "lang__variant-name";
+      name.textContent = l.tag;
+
+      item.appendChild(dot);
+      item.appendChild(name);
+      variantsBox.appendChild(item);
     });
     variantsBox.hidden = false;
   }
@@ -155,7 +153,7 @@
 
     var group = groupOf(code);
     currentLabel.textContent = group.code;
-    fillFlag(currentFlag, group);
+    setCurrentFlag(code);
     button.title = findLang(code).name;
 
     Array.prototype.forEach.call(list.children, function (li) {
@@ -177,7 +175,12 @@
     var code = document.createElement("span");
     code.textContent = g.code;
 
-    li.appendChild(makeFlagBox(g));
+    var flags = document.createElement("span");
+    flags.className = "lang__flags";
+    g.variants.forEach(function (c) {
+      flags.appendChild(makeFlagBox(findLang(c).flag));
+    });
+    li.appendChild(flags);
     li.appendChild(code);
     list.appendChild(li);
   });

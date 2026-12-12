@@ -16,34 +16,32 @@ window.TFS_I18N = {
     { code: "fr", name: "Français", flag: "assets/flags/fr.svg" },
     { code: "de", name: "Deutsch", flag: "assets/flags/de.svg" },
     { code: "pl", name: "Polski", flag: "assets/flags/pl.svg" },
-    { code: "es", name: "Español (España)", flag: "assets/flags/es.svg" },
-    { code: "es-419", name: "Español (Latinoamérica)", flag: "assets/flags/mx.svg", fallback: "es" },
-    { code: "en-US", name: "English (United States)", flag: "assets/flags/us.svg" },
-    { code: "en-GB", name: "English (United Kingdom)", flag: "assets/flags/gb.svg", fallback: "en-US" },
+    { code: "es", name: "Español (España)", flag: "assets/flags/es.svg", tag: "España" },
+    { code: "es-419", name: "Español (Latinoamérica)", flag: "assets/flags/mx.svg", tag: "Latam", fallback: "es" },
+    { code: "en-US", name: "English (United States)", flag: "assets/flags/us.svg", tag: "USA" },
+    { code: "en-GB", name: "English (United Kingdom)", flag: "assets/flags/gb.svg", tag: "UK", fallback: "en-US" },
     { code: "pt", name: "Português", flag: "assets/flags/pt.svg" },
     { code: "ru", name: "Русский", flag: "assets/flags/ru.svg" },
-    { code: "zh-CN", name: "简体中文", flag: "assets/flags/cn.svg" },
-    { code: "zh-TW", name: "繁體中文", flag: "assets/flags/tw.svg" },
+    { code: "zh-CN", name: "简体中文", flag: "assets/flags/cn.svg", tag: "简体" },
+    { code: "zh-TW", name: "繁體中文", flag: "assets/flags/tw.svg", tag: "繁體" },
     { code: "ko", name: "한국어", flag: "assets/flags/kr.svg" },
     { code: "ja", name: "日本語", flag: "assets/flags/jp.svg" }
   ],
 
   // Gruppi mostrati nella tendina: una voce per lingua, con codice a 3 lettere. Un gruppo con più varianti
-  // (inglese, spagnolo, cinese) mostra mezza bandiera per variante, e le varianti si scelgono con i pallini
-  // a sinistra della tendina. La prima variante di ogni gruppo è quella di partenza.
-  // `crops` (solo per i gruppi con varianti): quale metà di ciascuna bandiera si mostra (left = sinistra,
-  // right = destra), scelta in modo che si riconoscano entrambe (es. in quella di Taiwan il disegno sta a sinistra).
+  // (inglese, spagnolo, cinese) mostra nell'elenco tutte le sue bandiere, e le varianti si scelgono con i pallini
+  // (bandiera + nome breve, `tag`) a sinistra della tendina. La prima variante di ogni gruppo è quella di partenza.
   // Ordine = ordine nella tendina: dall'italiano in poi, per distanza da Roma.
   groups: [
     { id: "it", code: "ITA", variants: ["it"] },
     { id: "fr", code: "FRA", variants: ["fr"] },
     { id: "de", code: "DEU", variants: ["de"] },
     { id: "pl", code: "POL", variants: ["pl"] },
-    { id: "es", code: "ESP", variants: ["es", "es-419"], crops: ["left", "left"] },
-    { id: "en", code: "ENG", variants: ["en-US", "en-GB"], crops: ["left", "right"] },
+    { id: "es", code: "ESP", variants: ["es", "es-419"] },
+    { id: "en", code: "ENG", variants: ["en-US", "en-GB"] },
     { id: "pt", code: "POR", variants: ["pt"] },
     { id: "ru", code: "RUS", variants: ["ru"] },
-    { id: "zh", code: "CHN", variants: ["zh-CN", "zh-TW"], crops: ["left", "left"] },
+    { id: "zh", code: "CHN", variants: ["zh-CN", "zh-TW"] },
     { id: "ko", code: "KOR", variants: ["ko"] },
     { id: "ja", code: "JPN", variants: ["ja"] }
   ],

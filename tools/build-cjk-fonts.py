@@ -29,7 +29,9 @@ targets = {
 for key, (pkg, ttf, out) in targets.items():
     block = re.search(r"^    %s: \{(.*?)\n    \}" % re.escape(key), i18n, re.S | re.M).group(1)
     texts = re.findall(r'"menu\.[A-Za-z]+": "([^"]*)"', block)
-    chars = "".join(sorted({c for t in texts for c in t if ord(c) > 127}))
+    # anche i nomi brevi delle varianti cinesi (tag in i18n.js), che compaiono accanto ai pallini
+    tags = re.findall(r'tag: "([^"]*)"', i18n) if key in ('"zh-CN"', '"zh-TW"') else []
+    chars = "".join(sorted({c for t in texts + tags for c in t if ord(c) > 127}))
     opts = subset.Options()
     opts.flavor = "woff2"
     opts.layout_features = ["*"]
