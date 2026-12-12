@@ -13,25 +13,6 @@
   });
 })();
 
-/* Il menu è nascosto finché non si clicca: il browser non scaricherebbe il font prima di mostrarlo e
-   ci sarebbe un attimo col font sbagliato. Lo si scarica in anticipo, per i caratteri della lingua attuale. */
-(function () {
-  var menu = document.getElementById("menu");
-  function preload() {
-    if (!document.fonts || !document.fonts.load) return;
-    var text = Array.prototype.map
-      .call(menu.querySelectorAll(".menu-button__text"), function (el) { return el.textContent; })
-      .join(" ");
-    document.fonts.load('700 20px "Cormorant Garamond"', text);
-    // giapponese, cinese, coreano: si scarica solo il font della lingua attuale
-    var lang = (document.documentElement.lang || "").toLowerCase().slice(0, 2);
-    var cjk = { ja: "JP", zh: "SC", ko: "KR" }[lang];
-    if (cjk) document.fonts.load('700 20px "TFS Serif ' + cjk + '"', text);
-  }
-  preload();
-  new MutationObserver(preload).observe(menu, { subtree: true, childList: true, characterData: true });
-})();
-
 /* Centratura verticale del testo. Font diversi (soprattutto quelli per giapponese, cinese e coreano) hanno
    metriche diverse: il testo finirebbe un po' sopra o sotto il centro. Si misura dove cade davvero l'ingombro
    di una lettera di riferimento (con il font realmente usato dal browser) e si sposta il testo di conseguenza. */

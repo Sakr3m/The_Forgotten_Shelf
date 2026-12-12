@@ -66,3 +66,12 @@ body:lang(ko) {
   --serif: Georgia, "Times New Roman", "AppleMyungjo", "Batang", "Noto Serif CJK KR",
     "Noto Serif KR", serif;
 }
+
+/* Finché i font non sono pronti (js/fonts.js) la pagina resta invisibile, poi compare con una dissolvenza */
+body {
+  transition: opacity 0.35s ease;
+}
+
+html.fonts-loading body {
+  opacity: 0;
+}
