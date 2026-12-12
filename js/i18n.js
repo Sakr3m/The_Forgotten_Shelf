@@ -3,17 +3,20 @@
    Nell'HTML ogni testo traducibile ha data-i18n="chiave" (aria-label: data-i18n-label="chiave"). */
 
 window.TFS_I18N = {
-  defaultLang: "en",
+  defaultLang: "en-US",
 
   // Ordine = ordine nella tendina. `name` è il nome completo (tooltip), `flag` il file della bandiera.
-  // Nella tendina si mostra bandiera + codice (EN, IT, ...).
+  // Nella tendina si mostra bandiera + codice (EN-US, IT, ...).
+  // `fallback` (facoltativo): le chiavi mancanti si prendono da quella lingua, così una variante
+  // (es. inglese britannico) elenca solo ciò che cambia rispetto alla lingua madre.
   languages: [
-    { code: "en", name: "English", flag: "assets/flags/gb.svg" },
+    { code: "en-US", name: "English (United States)", flag: "assets/flags/us.svg" },
+    { code: "en-GB", name: "English (United Kingdom)", flag: "assets/flags/gb.svg", fallback: "en-US" },
     { code: "it", name: "Italiano", flag: "assets/flags/it.svg" }
   ],
 
   strings: {
-    en: {
+    "en-US": {
       "lang.label": "Language",
       "coffee.label": "Coffee",
       "footer.wip": "Work in progress",
@@ -25,6 +28,8 @@ window.TFS_I18N = {
       "error.title": "Unsupported device",
       "error.text": "The Forgotten Shelf is currently only available on desktop computers. Please reopen the site from a computer."
     },
+    // Per ora identico all'americano: qui vanno solo le differenze
+    "en-GB": {},
     it: {
       "lang.label": "Lingua",
       "coffee.label": "Coffee",

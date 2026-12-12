@@ -15,6 +15,18 @@
     return I18N.languages.some(function (l) { return l.code === code; });
   }
 
+  function findLang(code) {
+    return I18N.languages.filter(function (l) { return l.code === code; })[0];
+  }
+
+  // Testo di una chiave per una lingua, risalendo ai fallback (es. en-GB -> en-US)
+  function translate(code, key) {
+    var text = (I18N.strings[code] || {})[key];
+    var fallback = findLang(code).fallback;
+    if (text === undefined && fallback) return translate(fallback, key);
+    return text;
+  }
+
   function loadSaved() {
     try {
       var saved = window.localStorage.getItem(STORAGE_KEY);
@@ -34,22 +46,21 @@
 
   // Applica i testi della lingua scelta a tutta la pagina
   function apply(code) {
-    var dict = I18N.strings[code];
     current = code;
     document.documentElement.lang = code;
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
-      var text = dict[el.getAttribute("data-i18n")];
+      var text = translate(code, el.getAttribute("data-i18n"));
       if (text !== undefined) el.textContent = text;
     });
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-label]"), function (el) {
-      var text = dict[el.getAttribute("data-i18n-label")];
+      var text = translate(code, el.getAttribute("data-i18n-label"));
       if (text !== undefined) el.setAttribute("aria-label", text);
     });
 
-    var lang = I18N.languages.filter(function (l) { return l.code === code; })[0];
-    currentLabel.textContent = lang.code;
+    var lang = findLang(code);
+    currentLabel.textContent = lang.code.toUpperCase();
     currentFlag.src = lang.flag;
     button.title = lang.name;
 
@@ -73,7 +84,7 @@
     flag.alt = "";
 
     var code = document.createElement("span");
-    code.textContent = l.code;
+    code.textContent = l.code.toUpperCase();
 
     li.appendChild(flag);
     li.appendChild(code);
