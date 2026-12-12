@@ -18,7 +18,8 @@ body {
   overflow: hidden;
   /* Latino e cirillico: Georgia / Times. I font per giapponese, cinese e coreano
      sono scelti per lingua qui sotto (sono font di sistema: niente da scaricare). */
-  font-family: Georgia, "Times New Roman", serif;
+  --serif: Georgia, "Times New Roman", serif;
+  font-family: var(--serif);
 }
 
 [hidden] {
@@ -49,16 +50,16 @@ body {
    ideogrammi hanno forme diverse in giapponese, cinese e coreano: con un unico elenco
    il browser userebbe sempre il primo font che li contiene. */
 body:lang(ja) {
-  font-family: Georgia, "Times New Roman", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN",
+  --serif: Georgia, "Times New Roman", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN",
     "Hiragino Mincho Pro", "MS PMincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
 }
 
 body:lang(zh) {
-  font-family: Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC",
+  --serif: Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC",
     "Noto Serif SC", serif;
 }
 
 body:lang(ko) {
-  font-family: Georgia, "Times New Roman", "AppleMyungjo", "Batang", "Noto Serif CJK KR",
+  --serif: Georgia, "Times New Roman", "AppleMyungjo", "Batang", "Noto Serif CJK KR",
     "Noto Serif KR", serif;
 }
