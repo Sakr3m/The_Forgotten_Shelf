@@ -47,6 +47,10 @@
   line-height: 1.15;
   text-transform: uppercase;
   text-align: center;
+  /* flex: se il testo è più largo dello spazio interno, sborda in modo uguale a sinistra e a destra (resta centrato) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #e0c878;
   text-shadow: 0 0 8px rgba(255, 220, 140, 0.35);
   /* sotto: fascia di luce che scorre all'hover; sopra: velo dorato di base */
