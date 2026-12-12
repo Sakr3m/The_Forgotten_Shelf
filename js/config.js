@@ -1,12 +1,7 @@
-/* Configurazione condivisa del sito.
+/* Configurazione condivisa del sito (i testi tradotti stanno in js/i18n.js).
    Tenuta in un file JS (non JSON) così funziona anche aprendo index.html da file locale. */
 
 window.TFS_CONFIG = {
-  // Testi della home
-  home: {
-    hint: "Click to enter"
-  },
-
   // Transizione home -> menu
   transition: {
     fadeMs: 1000, // durata di dissolvenza (uscita del titolo e comparsa del menu)
@@ -16,13 +11,9 @@ window.TFS_CONFIG = {
   // Pagine raggiungibili dai pulsanti del menu (chiave = data-page del pulsante).
   // null = pagina non ancora costruita, il click per ora non fa nulla.
   pages: {
-    videogioco: null
-  },
-
-  // Messaggio per chi accede da dispositivo mobile
-  deviceError: {
-    title: "Dispositivo non supportato",
-    text: "Al momento The Forgotten Shelf è accessibile solo da computer. Riapri il sito da desktop."
+    videogioco: null,
+    racconti: null,
+    chiamato: null
   },
 
   // Lucine attorno al titolo

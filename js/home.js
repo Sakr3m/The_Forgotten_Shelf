@@ -6,16 +6,12 @@
   var menu = document.getElementById("menu");
   var errorBox = document.getElementById("device-error");
 
-  // Solo desktop: da mobile si mostra l'errore e basta
+  // Solo desktop: da mobile si mostra l'errore e basta (il testo è tradotto da lang.js)
   if (window.TFS_DEVICE.isMobile) {
-    document.getElementById("device-error-title").textContent = cfg.deviceError.title;
-    document.getElementById("device-error-text").textContent = cfg.deviceError.text;
     home.hidden = true;
     errorBox.hidden = false;
     return;
   }
-
-  document.getElementById("home-hint").textContent = cfg.home.hint;
 
   var reduceMotion =
     window.matchMedia &&
@@ -38,7 +34,7 @@
   var entered = false;
 
   // Fade-out di titolo e hint, pausa a schermo vuoto, poi compare il menu
-  function enter() {
+  function enter(viaKeyboard) {
     if (entered) return;
     entered = true;
     home.classList.add("is-leaving");
@@ -50,16 +46,18 @@
       void menu.offsetWidth; // forza il reflow così il fade-in parte davvero
       menu.classList.add("is-visible");
 
+      // Chi è entrato da tastiera trova già il primo pulsante selezionato
       var first = menu.querySelector(".menu-button");
-      if (first) first.focus({ preventScroll: true });
+      if (viaKeyboard && first) first.focus({ preventScroll: true });
     }, fadeMs + gapMs);
   }
 
-  home.addEventListener("click", enter);
+  // Il selettore lingua sta fuori da #home, quindi i suoi click non entrano qui
+  home.addEventListener("click", function () { enter(false); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      enter();
-    }
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest && e.target.closest(".lang")) return;
+    e.preventDefault();
+    enter(true);
   });
 })();

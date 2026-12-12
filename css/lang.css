@@ -1,0 +1,83 @@
+/* Tendina della lingua, in alto a destra, sopra tutte le schermate */
+
+.lang {
+  position: fixed;
+  top: clamp(1rem, 2vw, 2rem);
+  right: clamp(1rem, 2.5vw, 2.5rem);
+  z-index: 10;
+  font-size: clamp(0.8rem, 1vw, 1rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.lang__button {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  margin: 0;
+  padding: 0.7em 1.1em 0.7em 1.3em;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: #d9c58a;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(212, 178, 92, 0.45);
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lang__button:hover,
+.lang__button:focus-visible,
+.lang__button[aria-expanded="true"] {
+  color: #fff6d6;
+  border-color: #f0d88a;
+  box-shadow: 0 0 1.2em rgba(255, 200, 100, 0.25);
+}
+
+/* Freccetta disegnata col solo CSS */
+.lang__chevron {
+  width: 0.45em;
+  height: 0.45em;
+  margin-top: -0.2em;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease, margin 0.25s ease;
+}
+
+.lang__button[aria-expanded="true"] .lang__chevron {
+  margin-top: 0.2em;
+  transform: rotate(225deg);
+}
+
+.lang__list {
+  position: absolute;
+  top: calc(100% + 0.4em);
+  right: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 0.3em 0;
+  list-style: none;
+  background: rgba(5, 5, 10, 0.95);
+  border: 1px solid rgba(212, 178, 92, 0.45);
+  box-shadow: 0 0 1.5em rgba(0, 0, 0, 0.8);
+}
+
+.lang__option {
+  padding: 0.7em 1.3em;
+  color: #bdb391;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.lang__option:hover,
+.lang__option:focus {
+  color: #fff6d6;
+  background: rgba(212, 178, 92, 0.14);
+}
+
+.lang__option[aria-selected="true"] {
+  color: #e9d594;
+}
