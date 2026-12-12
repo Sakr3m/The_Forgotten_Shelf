@@ -13,11 +13,11 @@
 .menu__buttons {
   /* 3 colonne (430 px a 1920) e tante righe quanti servono; stessa distanza in orizzontale e in verticale */
   display: grid;
-  grid-template-columns: repeat(3, 22.39583vw);
+  grid-template-columns: repeat(3, 22.65625vw);
   justify-content: center;
   align-items: center;
-  /* distanza tra le righe 70 px, tra le colonne 64 px (a 1920) */
-  gap: 3.64583vw 3.33333vw;
+  /* distanza tra le righe 70 px, tra le colonne 59 px (a 1920): i pulsanti da 435 px restano negli stessi centri di prima */
+  gap: 3.64583vw 3.07292vw;
 }
 
 /* Il testo sta in uno span: 20 px a 1920 (0,92593 x i 21,6 px del pulsante), così la cornice resta com'era.
@@ -35,9 +35,9 @@
 /* Pulsante-cornice. Tutte le misure sono in em: scala col font-size. */
 .menu-button {
   position: relative;
-  /* riquadro 430x80 px a 1920 di larghezza, uguale per tutte le lingue:
+  /* riquadro 435x80 px a 1920 di larghezza, uguale per tutte le lingue:
      cambia solo con la risoluzione (percentuale della larghezza dello schermo) */
-  width: 22.39583vw;
+  width: 22.65625vw;
   height: 4.16667vw;
   margin: 0;
   padding: 0 2.4em 0 calc(2.4em + 0.26em);
