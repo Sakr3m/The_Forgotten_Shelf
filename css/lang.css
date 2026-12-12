@@ -29,7 +29,7 @@
   text-transform: inherit;
   color: #d9c58a;
   background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(212, 178, 92, 0.45);
+  border: 2px solid rgba(212, 178, 92, 0.45);
   cursor: pointer;
   transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -71,7 +71,7 @@
   padding: 0.3em 0;
   list-style: none;
   background: rgba(5, 5, 10, 0.95);
-  border: 1px solid rgba(212, 178, 92, 0.45);
+  border: 2px solid rgba(212, 178, 92, 0.45);
   box-shadow: 0 0 1.5em rgba(0, 0, 0, 0.8);
 }
 

@@ -1,0 +1,111 @@
+/* Pallini in alto a sinistra (Discord, Coffee): stesse distanze dai bordi della tendina lingua.
+   Misure a 1920 di larghezza: pallino 45x45 px, distanza dall'alto 30 px, da sinistra 45 px,
+   30 px tra un pallino e l'altro. Tutto è in vw, quindi scala con la risoluzione. */
+
+.round-link {
+  position: fixed;
+  top: 1.5625vw;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 2.34375vw;
+  height: 2.34375vw;
+  color: #d9c58a;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(212, 178, 92, 0.45);
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+/* Posizione: Discord al posto che aveva Coffee, Coffee 30 px (a 1920) più a destra del suo bordo */
+.round-link--discord {
+  left: 2.34375vw;
+}
+
+.round-link--coffee {
+  /* 45 (sinistra) + 45 (Discord) + 30 (distanza) = 120 px a 1920 */
+  left: 6.25vw;
+}
+
+.round-link:not(.is-disabled):hover,
+.round-link:not(.is-disabled):focus-visible {
+  color: #fff6d6;
+  border-color: #f0d88a;
+  box-shadow: 0 0 1.2em rgba(255, 200, 100, 0.35);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.round-link:not(.is-disabled):active {
+  transform: scale(0.95);
+}
+
+.round-link__icon {
+  width: 58%;
+  height: 58%;
+}
+
+/* Icone al tratto (tazza) */
+.round-link__icon--line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Icone piene (Discord) */
+.round-link__icon--solid {
+  fill: currentColor;
+}
+
+/* Link non ancora impostato in js/config.js: pallino spento e barrato */
+.round-link.is-disabled {
+  cursor: not-allowed;
+  color: rgba(217, 197, 138, 0.5);
+  border-color: rgba(212, 178, 92, 0.3);
+}
+
+.round-link.is-disabled::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* sbarra diagonale da in alto a sinistra a in basso a destra, spessa 2 px */
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    rgba(200, 80, 72, 0.9) calc(50% - 1px),
+    rgba(200, 80, 72, 0.9) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+  pointer-events: none;
+}
+
+/* Il vapore della tazza sale e si spegne piano, a ondate sfalsate */
+.coffee__steam {
+  animation: coffee-steam 3s ease-in-out infinite;
+}
+
+.coffee__steam:nth-of-type(2) { animation-delay: 0.5s; }
+.coffee__steam:nth-of-type(3) { animation-delay: 1s; }
+
+@keyframes coffee-steam {
+  0%, 100% { opacity: 0.2; transform: translateY(0.6px); }
+  50%      { opacity: 0.95; transform: translateY(-0.6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coffee__steam {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* Su mobile il sito non si apre: i pallini non compaiono */
+.is-mobile .round-link {
+  display: none;
+}
