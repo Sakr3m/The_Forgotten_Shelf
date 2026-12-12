@@ -105,6 +105,7 @@ window.TFS_I18N = {
     },
     // Spagnolo latinoamericano: solo le differenze rispetto allo spagnolo di Spagna
     "es-419": {
+      "menu.shortStories": "Cuentos cortos",
       "error.text": "Por ahora, The Forgotten Shelf solo está disponible en computadora. Vuelve a abrir el sitio desde una computadora."
     },
     // Portoghese (Portogallo)
