@@ -28,6 +28,8 @@
   font-size: clamp(0.8rem, 1.3vw, 1.35rem);
   font-weight: 700;
   letter-spacing: 0.26em;
+  /* altezza di riga fissa: i font CJK con 'normal' sono più alti e il riquadro cambierebbe con la lingua */
+  line-height: 1.15;
   text-transform: uppercase;
   text-align: center;
   color: #e0c878;

@@ -84,6 +84,7 @@
   margin: 0;
   font-size: clamp(0.95rem, 1.6vw, 1.3rem);
   letter-spacing: 0.35em;
+  line-height: 1.2;
   /* il letter-spacing aggiunge spazio dopo l'ultima lettera: lo compenso per centrare bene */
   padding-left: 0.35em;
   text-transform: uppercase;

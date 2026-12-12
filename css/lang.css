@@ -9,12 +9,17 @@
   font-size: clamp(0.8rem, 1vw, 1rem);
   letter-spacing: 0.2em;
   text-transform: uppercase;
+  /* altezza di riga fissa: con 'normal' i font CJK sono più alti e le caselle cambierebbero con la lingua */
+  line-height: 1.15;
 }
 
 .lang__button {
   display: flex;
   align-items: center;
   gap: 0.8em;
+  /* larghezza fissa (la più larga tra i codici, es. EN-GB / ZH-CN): non cambia con la lingua,
+     scala solo con la risoluzione perché è in em */
+  width: 10.3em;
   margin: 0;
   padding: 0.7em 1.1em 0.7em 1.3em;
   font: inherit;
@@ -55,7 +60,7 @@
   position: absolute;
   top: calc(100% + 0.4em);
   right: 0;
-  min-width: 100%;
+  width: 100%;
   max-height: calc(100vh - 7rem);
   overflow-y: auto;
   scrollbar-width: thin;
@@ -97,4 +102,10 @@
   height: 1.07em;
   object-fit: cover;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+/* Il codice occupa lo spazio libero: la freccia resta sempre a destra */
+.lang__button > span:not(.lang__chevron) {
+  flex: 1;
+  text-align: left;
 }
