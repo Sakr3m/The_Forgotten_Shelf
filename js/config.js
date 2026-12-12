@@ -16,9 +16,9 @@ window.TFS_CONFIG = {
     chiamato: null
   },
 
-  // Link esterni. null = non ancora impostato, il click per ora non fa nulla.
+  // Link esterni (si aprono in una nuova scheda). null = non ancora impostato, il click non fa nulla.
   links: {
-    coffee: null
+    coffee: "https://ko-fi.com/the_forgotten_shelf"
   },
 
   // Lucine attorno al titolo
