@@ -18,9 +18,9 @@
   display: flex;
   align-items: center;
   gap: 0.8em;
-  /* riquadro 165x45 px a 1920 di larghezza, uguale per tutte le lingue:
-     cambia solo con la risoluzione (percentuale della larghezza dello schermo) */
-  width: 8.59375vw;
+  /* riquadro 170x45 px a 1920 di larghezza (il bordo destro resta fermo, cresce verso sinistra),
+     uguale per tutte le lingue: cambia solo con la risoluzione */
+  width: 8.85417vw;
   height: 2.34375vw;
   margin: 0;
   padding: 0 1.1em 0 1.3em;
@@ -112,4 +112,5 @@
 .lang__button > span:not(.lang__chevron) {
   flex: 1;
   text-align: left;
+  white-space: nowrap;
 }
