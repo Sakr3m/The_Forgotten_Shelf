@@ -289,3 +289,9 @@ window.TFS_I18N = {
     }
   }
 };
+
+// Le pagine dentro una cartella impostano window.TFS_BASE = "../": le bandiere si cercano da lì
+(function () {
+  var base = window.TFS_BASE || "";
+  window.TFS_I18N.languages.forEach(function (l) { l.flag = base + l.flag; });
+})();

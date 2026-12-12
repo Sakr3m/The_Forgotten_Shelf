@@ -13,11 +13,11 @@ window.TFS_CONFIG = {
   pages: {
     videogioco: null,
     racconti: null,
-    chiamato: null,
+    chiamato: "il-chiamato/",
     teorie: null,
     storie: null,
-    custode: null,
-    ultimopiano: null,
+    custode: "il-custode-del-vuoto/",
+    ultimopiano: "l-ultimo-piano/",
     diari: null
   },
 

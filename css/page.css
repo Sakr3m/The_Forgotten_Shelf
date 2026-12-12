@@ -1,0 +1,9 @@
+/* Stili comuni alle pagine interne (titolo della pagina). Le regole speciali di una pagina stanno
+   nel suo style.css. Il titolo riusa l'effetto della home (.home__title in home.css: colore, luccichio, bagliore). */
+
+.page__title {
+  position: relative;
+  font-size: 4.16667vw; /* 80 px a 1920 */
+  /* ideogrammi (giapponese, cinese, coreano) con i font incorporati; per il resto il serif della home */
+  font-family: var(--btn-font, Georgia), var(--serif);
+}

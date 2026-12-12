@@ -4,7 +4,7 @@
 (function () {
   var links = window.TFS_CONFIG.links;
 
-  Array.prototype.forEach.call(document.querySelectorAll(".round-link"), function (el) {
+  Array.prototype.forEach.call(document.querySelectorAll(".round-link[data-link]"), function (el) {
     var url = links[el.getAttribute("data-link")];
 
     if (url) {

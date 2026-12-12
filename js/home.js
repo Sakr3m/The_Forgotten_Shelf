@@ -13,6 +13,15 @@
     return;
   }
 
+  // Chi torna dalle pagine interne (index.html#menu) trova subito il menu, senza rivedere il titolo
+  if (window.location.hash === "#menu") {
+    home.hidden = true;
+    menu.hidden = false;
+    void menu.offsetWidth;
+    menu.classList.add("is-visible");
+    return;
+  }
+
   var reduceMotion =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
