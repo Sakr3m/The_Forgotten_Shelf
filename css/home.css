@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(2.4rem, 3.8vw, 3.4rem);
+  gap: 2.83333vw; /* 54,4 px a 1920 */
   transition: opacity var(--fade-ms) ease;
 }
 
@@ -40,7 +40,8 @@
   margin: 0;
   text-align: center;
   font-weight: 700;
-  font-size: clamp(2.125rem, 8.5vw, 6.8rem);
+  font-size: 5.66667vw; /* 108,8 px a 1920, scala con lo schermo */
+  white-space: nowrap;
   letter-spacing: 0.08em;
   line-height: 1.1;
   text-transform: uppercase;
@@ -82,7 +83,8 @@
 
 .home__hint {
   margin: 0;
-  font-size: clamp(0.95rem, 1.6vw, 1.3rem);
+  font-size: 1.08333vw; /* 20,8 px a 1920 */
+  white-space: nowrap;
   letter-spacing: 0.35em;
   line-height: 1.2;
   /* il letter-spacing aggiunge spazio dopo l'ultima lettera: lo compenso per centrare bene */
