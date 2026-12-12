@@ -50,16 +50,19 @@ body {
    ideogrammi hanno forme diverse in giapponese, cinese e coreano: con un unico elenco
    il browser userebbe sempre il primo font che li contiene. */
 body:lang(ja) {
+  --btn-font: "TFS Serif JP";
   --serif: Georgia, "Times New Roman", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN",
     "Hiragino Mincho Pro", "MS PMincho", "Noto Serif CJK JP", "Noto Serif JP", serif;
 }
 
 body:lang(zh) {
+  --btn-font: "TFS Serif SC";
   --serif: Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC",
     "Noto Serif SC", serif;
 }
 
 body:lang(ko) {
+  --btn-font: "TFS Serif KR";
   --serif: Georgia, "Times New Roman", "AppleMyungjo", "Batang", "Noto Serif CJK KR",
     "Noto Serif KR", serif;
 }

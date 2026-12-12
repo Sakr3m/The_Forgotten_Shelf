@@ -33,7 +33,7 @@
   position: relative; /* js/menu.js lo sposta di frazioni di pixel per centrarlo in verticale */
   white-space: nowrap;
   /* Cormorant Garamond per latino e cirillico; gli ideogrammi ricadono sul font di sistema della lingua */
-  font-family: "Cormorant Garamond", var(--serif);
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: 0.92593em;
   /* riscritto qui: letter-spacing in em si eredita già calcolato, così scala insieme al testo */
   letter-spacing: 0.26em;

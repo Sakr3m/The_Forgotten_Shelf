@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Rigenera i font per giapponese, cinese e coreano dei pulsanti del menu.
+
+Prende Noto Serif (JP, SC, KR) SemiBold e tiene solo i caratteri dei testi "menu.*" di js/i18n.js,
+così ogni file pesa pochi KB. Va rilanciato ogni volta che cambia un testo di menu in queste lingue.
+
+Uso:  python3 tools/build-cjk-fonts.py <cartella con node_modules>
+      (serve:  npm install @expo-google-fonts/noto-serif-jp @expo-google-fonts/noto-serif-sc @expo-google-fonts/noto-serif-kr
+               pip install fonttools brotli)
+"""
+import re
+import sys
+from pathlib import Path
+
+from fontTools import subset
+
+root = Path(__file__).resolve().parent.parent
+nm = Path(sys.argv[1]) / "node_modules" / "@expo-google-fonts"
+i18n = (root / "js" / "i18n.js").read_text(encoding="utf-8")
+
+# lingua nel file i18n -> (pacchetto del font, nome file in uscita)
+targets = {
+    "ja": ("noto-serif-jp", "NotoSerifJP_600SemiBold.ttf", "tfs-serif-jp-600.woff2"),
+    '"zh-CN"': ("noto-serif-sc", "NotoSerifSC_600SemiBold.ttf", "tfs-serif-sc-600.woff2"),
+    "ko": ("noto-serif-kr", "NotoSerifKR_600SemiBold.ttf", "tfs-serif-kr-600.woff2"),
+}
+
+for key, (pkg, ttf, out) in targets.items():
+    block = re.search(r"^    %s: \{(.*?)\n    \}" % re.escape(key), i18n, re.S | re.M).group(1)
+    texts = re.findall(r'"menu\.[A-Za-z]+": "([^"]*)"', block)
+    chars = "".join(sorted({c for t in texts for c in t if ord(c) > 127}))
+    opts = subset.Options()
+    opts.flavor = "woff2"
+    opts.layout_features = ["*"]
+    opts.hinting = False
+    font = subset.load_font(str(nm / pkg / "600SemiBold" / ttf), opts)
+    s = subset.Subsetter(opts)
+    s.populate(text=chars)
+    s.subset(font)
+    dest = root / "assets" / "fonts" / out
+    subset.save_font(font, str(dest), opts)
+    print(f"{out}: {len(chars)} caratteri, {dest.stat().st_size} byte")

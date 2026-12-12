@@ -23,6 +23,10 @@
       .call(menu.querySelectorAll(".menu-button__text"), function (el) { return el.textContent; })
       .join(" ");
     document.fonts.load('700 20px "Cormorant Garamond"', text);
+    // giapponese, cinese, coreano: si scarica solo il font della lingua attuale
+    var lang = (document.documentElement.lang || "").toLowerCase().slice(0, 2);
+    var cjk = { ja: "JP", zh: "SC", ko: "KR" }[lang];
+    if (cjk) document.fonts.load('700 20px "TFS Serif ' + cjk + '"', text);
   }
   preload();
   new MutationObserver(preload).observe(menu, { subtree: true, childList: true, characterData: true });

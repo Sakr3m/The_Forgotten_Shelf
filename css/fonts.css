@@ -37,3 +37,29 @@
   src: url("../assets/fonts/cormorant-garamond-cyrillic-ext-700-normal.woff2") format("woff2");
   unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
 }
+
+/* Noto Serif SemiBold per giapponese, cinese e coreano (licenza SIL OFL, vedi NotoSerif-OFL-LICENSE.txt).
+   Ridotto ai soli caratteri dei pulsanti del menu: si rigenera con tools/build-cjk-fonts.py */
+@font-face {
+  font-family: "TFS Serif JP";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/tfs-serif-jp-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "TFS Serif SC";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/tfs-serif-sc-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "TFS Serif KR";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/tfs-serif-kr-600.woff2") format("woff2");
+}
