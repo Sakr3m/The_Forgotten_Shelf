@@ -159,15 +159,15 @@
   50%      { opacity: 1; }
 }
 
-/* Menu da videogioco: tre voci una sotto l'altra, 700x60 px, distanza 15 px */
+/* Menu da videogioco: tre voci una sotto l'altra, 700x60 px, distanza 11 px */
 .ng__menu {
   position: absolute;
-  top: calc(50% + calc(2.60417 * var(--u))); /* 50 px sotto il centro */
+  top: calc(50% + calc(3.54167 * var(--u))); /* 68 px sotto il centro: il testo parte 70 px sotto la punta degli ornamenti */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  gap: calc(0.78125 * var(--u)); /* 15 px */
+  gap: calc(0.57292 * var(--u)); /* 11 px: 50 px di vuoto fra un testo e il successivo */
   opacity: 0;
   transition: opacity var(--fade-ms) ease;
 }
