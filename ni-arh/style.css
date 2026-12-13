@@ -69,12 +69,18 @@
   width: 100%;
   height: 100%;
   display: block;
-  mix-blend-mode: screen; /* il nero dell'immagine non cambia ciò che c'è dietro: sparisce da solo */
+  mix-blend-mode: screen; /* per le luci (alone, ago, oro) */
   visibility: hidden;     /* tutto compare insieme, quando l'immagine è arrivata */
 }
 
 .ng.logo-ready .logo > * {
   visibility: visible;
+}
+
+/* Le due immagini hanno già la trasparenza: si sovrappongono normalmente, senza fusione */
+.logo__art,
+.logo__spike {
+  mix-blend-mode: normal;
 }
 
 .logo__art {

@@ -23,20 +23,21 @@
   /* ---------- 1) Logo ---------- */
 
   var LOGO = {
-    // percorsi nel bucket R2 (su R2 le maiuscole contano): prova il primo, se non c'è passa al successivo
-    paths: ["Ni'arh/Ni'Arh Logo.jpeg", "Ni'Arh/Ni'Arh Logo.jpeg", "ni'arh/Ni'Arh Logo.jpeg", "Ni'arh/Ni'Arh Logo.jpg", "Ni'Arh/Ni'Arh Logo.jpg", "Ni'Arh Logo.jpeg"],
-    w: 1344, h: 756,                 // dimensioni dei livelli (le proporzioni dell'immagine: 16:9)
+    // i due file stanno nel bucket R2, già con la trasparenza (su R2 le maiuscole contano)
+    folders: ["Ni'arh/", "Ni'Arh/", "ni'arh/", ""],  // prova una cartella dopo l'altra finché il file c'è
+    title: "Ni'Arh Logo Titolo.png",                  // scritta e ornamenti
+    spike: "Ni'Arh Logo Ago.png",                     // solo l'ago
+    w: 1344, h: 756,                 // dimensioni dei livelli (le proporzioni delle immagini: 16:9)
     tip: { x: 673, y: 63 }           // punta dell'ago, per la croce di luce
   };
 
   var art = document.getElementById("logo-art");
   var halo = document.getElementById("logo-halo");
   var spikeC = document.getElementById("logo-spike");
-  var src = new Image(); // l'immagine di R2: viene solo disegnata sui livelli, mai letta pixel per pixel
   var needleC = document.getElementById("logo-needle");
   var goldC = document.getElementById("logo-gold");
   var W = LOGO.w, H = LOGO.h;
-  var needleMask = null, goldMask = null, shapeMask = null;
+  var needleMask = null, goldMask = null;
   var burstAt = -1e9;     // istante del lampo di luce (click)
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -48,43 +49,45 @@
     im.src = src;
   }
 
-  var pending = 3;
+  var pending = 2;
   function maskArrived() { if (--pending === 0) { masksDone = true; startEffects(); buildLogo(); } }
   loadMask("needle.png", function (im) { needleMask = im; maskArrived(); });
-  loadMask("needle-shape.png", function (im) { shapeMask = im; maskArrived(); });
   loadMask("gold.png", function (im) { goldMask = im; maskArrived(); });
 
-  var tryIndex = 0;
-  function tryLogo() {
-    if (tryIndex >= LOGO.paths.length) {
-      page.classList.add("logo-failed");
-      if (window.console) console.warn("Ni'Arh: logo non trovato su R2, provati:", LOGO.paths);
-      return;
-    }
-    var url = window.TFS_MEDIA(LOGO.paths[tryIndex++]);
-    src.src = url;
+  /* Carica un file dal bucket provando le cartelle una dopo l'altra. Le immagini vengono solo
+     disegnate sui livelli (mai lette pixel per pixel), quindi non serve il CORS. */
+  function loadFromBucket(name, done) {
+    var i = 0;
+    (function next() {
+      if (i >= LOGO.folders.length) { done(null); return; }
+      var im = new Image();
+      im.onload = function () { done(im); };
+      im.onerror = next;
+      im.src = window.TFS_MEDIA(LOGO.folders[i++] + name);
+    })();
   }
 
-  /* Un'unica immagine viene divisa in due livelli con la maschera dell'ago:
-     "art" = scritta e ornamenti (senza ago), "spike" = solo l'ago. Così compaiono in tempi diversi. */
-  var imgReady = false, masksDone = false;
+  var titleImg = null, spikeImg = null, imgsLeft = 2, masksDone = false;
+  function imgArrived() { if (--imgsLeft === 0) buildLogo(); }
+  loadFromBucket(LOGO.title, function (im) { titleImg = im; imgArrived(); });
+  loadFromBucket(LOGO.spike, function (im) { spikeImg = im; imgArrived(); });
+
   function buildLogo() {
-    if (!imgReady || !masksDone) return;
-    var a = art.getContext("2d"), h = halo.getContext("2d"), k = spikeC.getContext("2d");
-    a.drawImage(src, 0, 0, W, H);
-    if (shapeMask) {
-      a.globalCompositeOperation = "destination-out";
-      a.drawImage(shapeMask, 0, 0, W, H);
-      k.drawImage(src, 0, 0, W, H);
-      k.globalCompositeOperation = "destination-in";
-      k.drawImage(shapeMask, 0, 0, W, H);
+    if (imgsLeft > 0 || !masksDone) return;
+    if (!titleImg) {                                  // senza la scritta la pagina non resta vuota
+      page.classList.add("logo-failed");
+      if (window.console) console.warn("Ni'Arh: file del logo non trovato su R2:", LOGO.title);
+      return;
     }
-    h.drawImage(art, 0, 0);
+    art.getContext("2d").drawImage(titleImg, 0, 0, W, H);
+    halo.getContext("2d").drawImage(titleImg, 0, 0, W, H);
+    if (spikeImg) spikeC.getContext("2d").drawImage(spikeImg, 0, 0, W, H);
+    else if (window.console) console.warn("Ni'Arh: file dell'ago non trovato su R2:", LOGO.spike);
+    if (window.console && Math.abs(titleImg.naturalWidth / titleImg.naturalHeight - W / H) > 0.01) {
+      console.warn("Ni'Arh: il titolo non ha le proporzioni 16:9, gli effetti di luce non combaciano", titleImg.naturalWidth, titleImg.naturalHeight);
+    }
     page.classList.add("logo-ready");
   }
-  src.onload = function () { imgReady = true; buildLogo(); };
-  src.onerror = tryLogo;
-  tryLogo();
 
   var tmp = document.createElement("canvas");
   tmp.width = W; tmp.height = H;
