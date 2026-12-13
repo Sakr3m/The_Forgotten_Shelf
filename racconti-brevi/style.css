@@ -167,6 +167,71 @@
   transition: box-shadow 0.3s ease;
 }
 
+.rb__titles {
+  /* i titoli del genere aperto: la riga scorre da 0 all'altezza piena, e la colonna (centrata) si alza */
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.6s ease, opacity 0.45s ease, visibility 0s linear 0.6s;
+}
+
+.rb__item.is-open .rb__titles {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.6s ease, opacity 0.6s ease 0.15s, visibility 0s;
+}
+
+.rb__titles-inner {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0.52083vw 0 0.26042vw 3.125vw; /* 10 / 0 / 5 / 60 px */
+  list-style: none;
+}
+
+.rb__item:has([data-genre="psychological"]) { --genre: #8b7fe0; }
+.rb__item:has([data-genre="romance"]) { --genre: #e0708f; }
+.rb__item:has([data-genre="horror"]) { --genre: #b3222c; }
+
+.rb__title-btn {
+  display: block;
+  margin: 0;
+  padding: 0.3125vw 0; /* 6 px */
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.25vw; /* 24 px */
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-align: left;
+  color: #d9c58a;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.rb__title-btn:hover,
+.rb__title-btn:focus-visible {
+  color: #fffbe8;
+  text-shadow: 0 0 0.9375vw var(--genre, rgba(255, 220, 140, 0.8));
+  outline: none;
+}
+
+.rb__title-btn:lang(ja),
+.rb__title-btn:lang(zh),
+.rb__title-btn:lang(ko) {
+  letter-spacing: 0.1em;
+}
+
+/* il genere aperto resta acceso */
+.rb__item.is-open .rb__genre {
+  color: #f6e6c4;
+  background: linear-gradient(to right, var(--genre-soft) 0%, transparent 85%);
+}
+
 .rb__genre[data-genre="psychological"] { --genre: #8b7fe0; --genre-soft: rgba(139, 127, 224, 0.2); } /* viola: la mente */
 .rb__genre[data-genre="romance"]       { --genre: #e0708f; --genre-soft: rgba(224, 112, 143, 0.2); } /* rosa */
 .rb__genre[data-genre="horror"]        { --genre: #b3222c; --genre-soft: rgba(179, 34, 44, 0.24); }  /* rosso sangue */

@@ -63,6 +63,22 @@
 
   document.getElementById("rb-home").addEventListener("click", showPreface);
 
+  /* Generi: cliccando un genere si apre sotto di lui l'elenco dei suoi titoli (e la colonna, centrata, si alza).
+     Ne resta aperto uno solo; un secondo click sullo stesso genere lo richiude. Il centro della pagina non cambia.
+     I titoli per ora non aprono nulla: la lettura arriverà dopo. */
+  var items = Array.prototype.slice.call(document.querySelectorAll(".rb__item"));
+  items.forEach(function (item) {
+    var btn = item.querySelector(".rb__genre");
+    btn.addEventListener("click", function () {
+      var open = !item.classList.contains("is-open");
+      items.forEach(function (other) {
+        var isThis = other === item && open;
+        other.classList.toggle("is-open", isThis);
+        other.querySelector(".rb__genre").setAttribute("aria-expanded", isThis ? "true" : "false");
+      });
+    });
+  });
+
   // per i pulsanti dei generi e per le prove
   window.TFS_RACCONTI = { showReading: showReading, showPreface: showPreface };
 
