@@ -15,8 +15,7 @@
   cursor: default;
 }
 
-/* Titolo in testo: nascosto (resta per la scheda del browser e i lettori di schermo).
-   Se l'immagine del logo non arriva compare al suo posto, così la pagina non resta vuota. */
+/* Titolo in testo: sempre nascosto (resta per la scheda del browser e i lettori di schermo). */
 .ng__title {
   position: absolute;
   width: 1px;
@@ -27,33 +26,15 @@
   white-space: nowrap;
 }
 
-.ng.logo-failed .ng__title {
-  left: 0;
-  right: 0;
-  top: calc(50% - calc(5 * var(--u)));
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip: auto;
-  text-align: center;
-  font-family: "Cormorant Garamond", var(--serif);
-  font-weight: 700;
-  font-size: calc(7.8125 * var(--u)); /* 150 px */
-  line-height: 1.06667;
-  letter-spacing: 0.06em;
-  color: #c9a574;
-  text-shadow: 0 0 calc(1.5 * var(--u)) rgba(150, 100, 55, 0.6);
-}
-
 /* ---------- Logo ----------
    Il contenitore NON ha transform, filter né opacity: altrimenti i livelli non si fonderebbero con lo sfondo.
-   Lo spostamento dopo il click è fatto con "top". Proporzioni 1344x756 (16:9), larghezza 1000 px a 1920. */
+   Lo spostamento dopo il click è fatto con "top". Proporzioni 16:9, larghezza 995,56 px a 1920. */
 .logo {
   position: absolute;
   left: 50%;
   margin-left: calc(-25.92593 * var(--u)); /* metà larghezza */
   width: calc(51.85185 * var(--u)); /* 995,56 px: l'altezza viene 560 px */
-  aspect-ratio: 1344 / 756;
+  aspect-ratio: 1920 / 1080;
   top: calc(50% - calc(17.70833 * var(--u))); /* all'inizio la scatola parte da y 200 (a 1080): centro 60 px sopra il centro della pagina */
   transition: top 1.2s cubic-bezier(0.45, 0.05, 0.2, 1);
   pointer-events: none;
@@ -92,23 +73,49 @@
   opacity: 1;
 }
 
-/* L'ago (e la sua luce) compare dopo la scritta: 1 s di ritardo, poi 1,2 s di dissolvenza */
+/* L'ago (e la sua luce) compare dopo la scritta: la classe spike-on la mette script.js, 1 s dopo il Titolo.
+   L'ago parte sfocato e trasparente, e in 1 s diventa nitido e opaco. */
 .logo__spike,
-.logo__needle {
+.logo__needle,
+.logo__halo2 {
   opacity: 0;
-  transition: opacity 1.2s ease 1s;
 }
 
-.ng.logo-ready .logo__spike,
-.ng.logo-ready .logo__needle {
+.logo__spike {
+  filter: blur(calc(0.52083 * var(--u))); /* 10 px */
+  transition: opacity 1s ease, filter 1s ease;
+}
+
+.logo__needle {
+  transition: opacity 1s ease;
+}
+
+.ng.spike-on .logo__spike {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.ng.spike-on .logo__needle {
   opacity: 1;
 }
 
-/* Alone che respira: la stessa immagine sfocata e più accesa dietro l'originale */
+/* Alone che respira: la stessa immagine sfocata e più accesa dietro l'originale (uno per il Titolo, uno per l'Ago) */
 .logo__halo {
   filter: blur(calc(1.66667 * var(--u))) brightness(1.7) saturate(1.5);
-  opacity: 0.5;
-  animation: ng-breathe 6s ease-in-out infinite;
+  opacity: 0;
+}
+
+.ng.logo-ready .logo__halo:not(.logo__halo2) {
+  animation: ng-halo-in 1s ease forwards, ng-breathe 6s ease-in-out 1s infinite;
+}
+
+.ng.spike-on .logo__halo2 {
+  animation: ng-halo-in 1s ease forwards, ng-breathe 6s ease-in-out 1s infinite;
+}
+
+@keyframes ng-halo-in {
+  from { opacity: 0; }
+  to   { opacity: 0.3; }
 }
 
 @keyframes ng-breathe {
@@ -135,6 +142,10 @@
   margin: 0;
   text-align: center;
   transition: opacity var(--fade-ms) ease;
+}
+
+.ng:not(.logo-ready) .ng__hint {
+  visibility: hidden; /* appare quando arriva il Titolo */
 }
 
 .ng.is-entered .ng__hint {
@@ -242,7 +253,9 @@
     animation: none;
   }
 
-  .logo__halo { opacity: 0.5; }
+  .logo__halo, .logo__spike, .logo__needle, .logo__art { transition: none; }
+  .ng.logo-ready .logo__halo:not(.logo__halo2),
+  .ng.spike-on .logo__halo2 { animation: none; opacity: 0.5; }
   .ng__hint-text { opacity: 0.85; }
   .logo { transition: none; }
 }

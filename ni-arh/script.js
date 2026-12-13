@@ -50,7 +50,7 @@
   }
 
   var pending = 2;
-  function maskArrived() { if (--pending === 0) { masksDone = true; startEffects(); buildLogo(); } }
+  function maskArrived() { if (--pending === 0) startEffects(); }
   loadMask("needle.png", function (im) { needleMask = im; maskArrived(); });
   loadMask("gold.png", function (im) { goldMask = im; maskArrived(); });
 
@@ -67,28 +67,33 @@
     })();
   }
 
-  var titleImg = null, spikeImg = null, imgsLeft = 2, masksDone = false;
-  function imgArrived() { if (--imgsLeft === 0) buildLogo(); }
-  loadFromBucket(LOGO.title, function (im) { titleImg = im; imgArrived(); });
-  loadFromBucket(LOGO.spike, function (im) { spikeImg = im; imgArrived(); });
+  /* Il Titolo e l'Ago si scaricano insieme, ma la pagina parte solo quando c'è il Titolo.
+     Se l'Ago è già arrivato compare 1 s dopo il Titolo; se arriva più tardi compare appena arriva. */
+  var halo2 = document.getElementById("logo-halo2");
+  var titleShownAt = 0, spikeImg = null, spikeTried = false, spikeShown = false;
 
-  function buildLogo() {
-    if (imgsLeft > 0 || !masksDone) return;
-    if (!titleImg) {                                  // senza la scritta la pagina non resta vuota
-      page.classList.add("logo-failed");
-      if (window.console) console.warn("Ni'Arh: file del logo non trovato su R2:", LOGO.title);
-      return;
-    }
-    art.getContext("2d").drawImage(titleImg, 0, 0, W, H);       // Titolo: davanti
-    var hc = halo.getContext("2d");
-    hc.drawImage(titleImg, 0, 0, W, H);
-    if (spikeImg) { spikeC.getContext("2d").drawImage(spikeImg, 0, 0, W, H); hc.drawImage(spikeImg, 0, 0, W, H); } // Ago: dietro
-    else if (window.console) console.warn("Ni'Arh: file dell'ago non trovato su R2:", LOGO.spike);
-    if (window.console && Math.abs(titleImg.naturalWidth / titleImg.naturalHeight - W / H) > 0.01) {
-      console.warn("Ni'Arh: il titolo non ha le proporzioni 16:9, gli effetti di luce non combaciano", titleImg.naturalWidth, titleImg.naturalHeight);
-    }
-    page.classList.add("logo-ready");
+  function showSpike() {
+    if (spikeShown || !titleShownAt || !spikeTried) return;
+    spikeShown = true;
+    if (!spikeImg) { if (window.console) console.warn("Ni'Arh: file dell'ago non trovato su R2:", LOGO.spike); return; }
+    spikeC.getContext("2d").drawImage(spikeImg, 0, 0, W, H);
+    halo2.getContext("2d").drawImage(spikeImg, 0, 0, W, H);
+    var wait = Math.max(0, titleShownAt + 1000 - performance.now());
+    window.setTimeout(function () { page.classList.add("spike-on"); }, reduceMotion ? 0 : wait);
   }
+
+  loadFromBucket(LOGO.title, function (img) {
+    if (!img) { if (window.console) console.warn("Ni'Arh: file del titolo non trovato su R2:", LOGO.title); return; } // la pagina non parte
+    art.getContext("2d").drawImage(img, 0, 0, W, H);
+    halo.getContext("2d").drawImage(img, 0, 0, W, H);
+    if (window.console && Math.abs(img.naturalWidth / img.naturalHeight - W / H) > 0.01) {
+      console.warn("Ni'Arh: il titolo non ha le proporzioni 16:9, gli effetti di luce non combaciano", img.naturalWidth, img.naturalHeight);
+    }
+    titleShownAt = performance.now();
+    page.classList.add("logo-ready");       // da qui compaiono logo e "Clicca per entrare", e il click funziona
+    showSpike();
+  });
+  loadFromBucket(LOGO.spike, function (img) { spikeImg = img; spikeTried = true; showSpike(); });
 
   var tmp = document.createElement("canvas");
   tmp.width = W; tmp.height = H;
@@ -202,7 +207,7 @@
   var entered = false;
 
   function enter(viaKeyboard) {
-    if (entered) return;
+    if (entered || !page.classList.contains("logo-ready")) return; // prima che il Titolo sia arrivato la pagina non parte
     entered = true;
     burstAt = performance.now();           // lampo di luce lungo l'ago
     page.classList.add("is-entered");      // il logo sale e la scritta svanisce (css, durata --fade-ms)
