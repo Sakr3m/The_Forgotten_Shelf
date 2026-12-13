@@ -11,7 +11,7 @@
   flex-direction: column;
   gap: 0.52083vw;   /* 10 px */
   width: 16.66667vw; /* 320 px: quanto lo spazio dall'inizio della tendina lingue alla fine di Discord (nella home) */
-  padding: 0.625vw 0.72917vw; /* 12 px 14 px */
+  padding: 0.67708vw; /* 13 px (+2 di bordo = 15 px dal bordo esterno) */
   color: #d9c58a;
   background: rgba(0, 0, 0, 0.55);
   border: 2px solid rgba(212, 178, 92, 0.45);
@@ -21,7 +21,7 @@
 .music__top {
   display: flex;
   align-items: center;
-  gap: 0.625vw; /* 12 px */
+  gap: 0.52083vw; /* 10 px */
   min-width: 0;
 }
 
@@ -42,7 +42,7 @@
 }
 
 .music__title {
-  font-size: 0.9375vw; /* 18 px */
+  font-size: 1.04167vw; /* 20 px */
   letter-spacing: 0.06em;
   color: #ecd899;
 }
@@ -95,8 +95,8 @@
 
 /* Pallino "continua cambiando pagina": acceso = oro pieno, spento = tenue */
 .music__pin {
-  width: 1.35417vw; /* 26 px */
-  height: 1.35417vw;
+  width: 1.30208vw; /* 25 px */
+  height: 1.30208vw;
   color: rgba(217, 197, 138, 0.55);
 }
 
@@ -114,7 +114,7 @@
 /* Barra di avanzamento: la parte cliccabile è alta 12 px, la linea visibile 3 px */
 .music__bar {
   position: relative;
-  height: 0.625vw; /* 12 px */
+  height: 0.52083vw; /* 10 px */
   cursor: pointer;
   touch-action: none;
   outline: none;
@@ -172,12 +172,12 @@
 .music__controls {
   display: flex;
   align-items: center;
-  gap: 0.625vw; /* 12 px */
+  gap: 0.52083vw; /* 10 px */
 }
 
 .music__play {
-  width: 2.03125vw; /* 39 px */
-  height: 2.03125vw;
+  width: 2.08333vw; /* 40 px */
+  height: 2.08333vw;
 }
 
 .music__icon-pause,

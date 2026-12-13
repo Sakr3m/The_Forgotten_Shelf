@@ -17,13 +17,13 @@
 .lang__button {
   display: flex;
   align-items: center;
-  gap: 0.8em;
+  gap: 0.9375em; /* 15 px tra bandiera e codice */
   /* riquadro 170x45 px a 1920 di larghezza (il bordo destro resta fermo, cresce verso sinistra),
      uguale per tutte le lingue: cambia solo con la risoluzione */
   width: 8.85417vw;
   height: 2.34375vw;
   margin: 0;
-  padding: 0 1.1em 0 1.3em;
+  padding: 0 1.22em 0 1.4375em; /* bandiera a 25 px dal bordo sinistro, freccia a 20 px da destra */
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
@@ -44,8 +44,8 @@
 
 /* Freccetta disegnata col solo CSS */
 .lang__chevron {
-  width: 0.45em;
-  height: 0.45em;
+  width: 0.442em; /* freccia 10 px in diagonale */
+  height: 0.442em;
   margin-top: -0.2em;
   border-right: 1px solid currentColor;
   border-bottom: 1px solid currentColor;
@@ -60,7 +60,7 @@
 
 .lang__list {
   position: absolute;
-  top: calc(100% + 0.4em);
+  top: calc(100% + 0.3125em); /* 5 px sotto il riquadro */
   right: 0;
   width: 100%;
   max-height: calc(100vh - 7rem);
@@ -104,8 +104,8 @@
   position: relative;
   display: block;
   flex: none;
-  width: 1.6em;
-  height: 1.07em;
+  width: 1.5625em; /* 25 px, formato 3:2 */
+  height: 1.04167em;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
@@ -132,7 +132,7 @@
 .lang__variant {
   display: flex;
   align-items: center;
-  gap: 0.6em;
+  gap: 0.625em; /* 10 px: il chip è largo 80 px */
   margin: 0;
   padding: 0;
   font: inherit;
