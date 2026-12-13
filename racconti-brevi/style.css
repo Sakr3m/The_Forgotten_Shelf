@@ -194,6 +194,18 @@
   letter-spacing: 0.12em;
 }
 
+/* Bagliore passeggero: il testo si accende piano per qualche secondo e poi torna com'era (3,6 s di luce, 5,4 s di pausa) */
+@keyframes rb-glow {
+  0%, 40%, 100% {
+    color: rgba(217, 197, 138, 0.9);
+    text-shadow: 0 0 0.52083vw rgba(255, 220, 140, 0.25);
+  }
+  20% {
+    color: #f6e6b8;
+    text-shadow: 0 0 0.72917vw rgba(255, 224, 150, 0.75), 0 0 1.5625vw rgba(255, 200, 100, 0.35);
+  }
+}
+
 /* Riflessione in prima persona, firmata a destra */
 .rb__intro {
   width: 36.45833vw; /* 700 px: resta al centro, la colonna dei generi sta a sinistra */
@@ -210,6 +222,7 @@
 
 .rb__intro p {
   margin: 0;
+  animation: rb-glow 9s ease-in-out 1.5s infinite; /* un bagliore che passa ogni tanto sul testo (la firma no) */
   font-style: italic; /* come una lettera */
   text-wrap: balance; /* righe bilanciate: niente parola sola nell'ultima riga */
 }
@@ -279,4 +292,10 @@
   font-size: 0.9375vw; /* 18 px */
   line-height: 1.5;
   color: rgba(217, 197, 138, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb__intro p {
+    animation: none;
+  }
 }
