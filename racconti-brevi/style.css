@@ -23,16 +23,25 @@
 
 .rb__intro p {
   margin: 0;
+  font-style: italic; /* come una lettera */
   text-wrap: balance; /* righe bilanciate: niente parola sola nell'ultima riga */
 }
 
+/* La firma sta sotto, a destra, in tondo (non corsivo) */
 .rb__sign {
   margin-top: 1.5625vw; /* 30 px */
-  font-size: 1.04167vw; /* 20 px */
-  letter-spacing: 0.2em; /* 4 px */
+  font-size: 1.30208vw; /* 25 px */
+  font-style: normal;
+  letter-spacing: 0.08em; /* 2 px */
   text-align: right;
-  text-transform: uppercase;
-  color: rgba(217, 197, 138, 0.6);
+  color: rgba(217, 197, 138, 0.75);
+}
+
+/* Giapponese, cinese e coreano non hanno un vero corsivo (il browser inclinerebbe gli ideogrammi): restano dritti */
+.rb__intro:lang(ja) p,
+.rb__intro:lang(zh) p,
+.rb__intro:lang(ko) p {
+  font-style: normal;
 }
 
 .rb__list {

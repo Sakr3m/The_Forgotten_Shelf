@@ -22,6 +22,12 @@
     // A, ł (latino esteso: polacco), Я (cirillico)
     return document.fonts.load(latin, sample);
   });
+  // il corsivo serve solo alle pagine con un elemento data-font-italic: le altre non lo scaricano
+  if (document.querySelector("[data-font-italic]")) {
+    ["A", "\u0142", "\u042f", "\u0460"].forEach(function (sample) {
+      loads.push(document.fonts.load('italic 700 20px "Cormorant Garamond"', sample));
+    });
+  }
   ["JP", "SC", "TC", "KR"].forEach(function (id) {
     loads.push(document.fonts.load('700 20px "TFS Serif ' + id + '"', "\u56fd"));
   });
