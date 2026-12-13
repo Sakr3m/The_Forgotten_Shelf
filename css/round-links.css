@@ -34,12 +34,6 @@
   left: 12.5vw; /* 240 px: 50 px dopo Twitch */
 }
 
-/* Icona Twitch un po' più piccola (5%), per sembrare grande quanto le altre */
-.round-link--twitch .round-link__icon {
-  width: 57%;
-  height: 57%;
-}
-
 /* In basso a destra: Steam (pallino) e Timeline (pulsante allungato 100x50), 50 px tra loro, a 40 px dal bordo destro */
 .round-link--steam {
   left: auto;
@@ -79,8 +73,8 @@
 }
 
 .round-link__icon {
-  width: 60%; /* 30 px su 50 */
-  height: 60%;
+  width: 1.30208vw; /* 25 px */
+  height: 1.30208vw;
 }
 
 /* Icone al tratto (tazza) */
