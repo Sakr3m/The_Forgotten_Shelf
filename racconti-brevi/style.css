@@ -25,18 +25,95 @@
   transition: opacity var(--fade-ms, 1000ms) ease;
 }
 
-.rb.is-leaving .rb__welcome {
-  opacity: 0;
-  cursor: default;
+/* Dopo il click la riflessione resta dov'è: svanisce solo "Clicca per entrare" (il suo spazio resta, così nulla si sposta) */
+.rb__hint-box {
+  transition: opacity var(--fade-ms, 1000ms) ease;
 }
 
-.rb__welcome.is-gone {
-  display: none;
+.rb.is-entered .rb__welcome {
+  cursor: default;
+  user-select: text;
+}
+
+.rb.is-entered .rb__hint-box {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+/* Colonna dei generi a sinistra, a 150 px dal bordo, centrata in altezza; compare dopo il click */
+.rb__genres {
+  position: absolute;
+  left: 7.8125vw; /* 150 px */
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+.rb.is-entered .rb__genres {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+.rb__genres-title {
+  margin: 0 0 2.08333vw; /* 40 px */
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.5625vw; /* 30 px */
+  font-weight: 700;
+  letter-spacing: 0.14em; /* 4 px */
+  text-transform: uppercase;
+  color: #efd9b4;
+  text-shadow: 0 0 0.72917vw rgba(255, 220, 140, 0.45);
+}
+
+.rb__genre-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5625vw; /* 30 px */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Ogni genere ha il suo colore, usato per la sottolineatura (3 px) */
+.rb__genre {
+  --genre: #d9c58a;
+  margin: 0;
+  padding: 0 0 0.52083vw; /* 10 px sotto il testo */
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.30208vw; /* 25 px */
+  font-weight: 700;
+  letter-spacing: 0.12em; /* 3 px */
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #a98a68;
+  background: transparent;
+  border: 0;
+  border-bottom: 0.15625vw solid var(--genre); /* 3 px */
+  border-radius: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rb__genre[data-genre="psychological"] { --genre: #8b7fe0; } /* viola: la mente */
+.rb__genre[data-genre="romance"]       { --genre: #e0708f; } /* rosa */
+.rb__genre[data-genre="horror"]        { --genre: #b3222c; } /* rosso sangue */
+
+.rb__genre:hover,
+.rb__genre:focus-visible {
+  color: #efd9b4;
+  box-shadow: 0 0.2em 0.9em -0.3em var(--genre); /* alone del colore sotto la sottolineatura */
+  outline: none;
 }
 
 /* Riflessione in prima persona, firmata a destra */
 .rb__intro {
-  width: 36.45833vw; /* 700 px */
+  width: 36.45833vw; /* 700 px: resta al centro, la colonna dei generi sta a sinistra */
   margin: 0;
   padding: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
@@ -88,16 +165,6 @@
   to   { opacity: 1; }
 }
 
-/* Nessun racconto ancora: una riga al posto delle schede */
-.rb__empty {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.5625vw; /* 30 px */
-  letter-spacing: 0.1em; /* 3 px */
-  text-align: center;
-  color: rgba(217, 197, 138, 0.7);
-}
 
 .rb__card {
   box-sizing: border-box;
