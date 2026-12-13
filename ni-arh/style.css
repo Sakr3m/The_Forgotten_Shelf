@@ -92,11 +92,11 @@
   opacity: 1;
 }
 
-/* L'ago (e la sua luce) compare dopo la scritta: 0,9 s di ritardo, poi 1,2 s di dissolvenza */
+/* L'ago (e la sua luce) compare dopo la scritta: 1 s di ritardo, poi 1,2 s di dissolvenza */
 .logo__spike,
 .logo__needle {
   opacity: 0;
-  transition: opacity 1.2s ease 0.9s;
+  transition: opacity 1.2s ease 1s;
 }
 
 .ng.logo-ready .logo__spike,
