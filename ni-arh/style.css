@@ -91,11 +91,11 @@
   will-change: opacity, filter; /* il livello è già pronto prima che parta la dissolvenza */
 }
 
-/* Prima l'ago compare "spento": scuro, poco colorato e sfocato; poi si accende fino ai colori pieni.
+/* Prima l'ago compare "spento": scuro, poco colorato e molto sfocato; poi si mette a fuoco e si accende fino ai colori pieni.
    La luce (bagliore, alone) arriva per ultima. */
 .logo__spike {
-  filter: blur(calc(0.52083 * var(--u))) brightness(0.45) saturate(0.3); /* sfocatura 10 px */
-  transition: opacity 1s ease, filter 1.6s ease;
+  filter: blur(calc(1.04167 * var(--u))) brightness(0.45) saturate(0.3); /* sfocatura 20 px */
+  transition: opacity 0.6s ease-out, filter 1.6s ease-out; /* diventa visibile in fretta, ma resta sfocato più a lungo */
 }
 
 .logo__needle {
