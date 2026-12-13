@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.26042vw;   /* 5 px */
-  width: 17.96875vw; /* 345 px: dalla bandiera più a sinistra dei chip lingua fino al bordo destro del pulsante lingue */
+  width: 18.22917vw; /* 350 px */
   padding: 0.67708vw; /* 13 px (+2 di bordo = 15 px dal bordo esterno) */
   color: #d9c58a;
   background: rgba(0, 0, 0, 0.55);
