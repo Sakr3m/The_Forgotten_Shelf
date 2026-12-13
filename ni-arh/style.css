@@ -156,7 +156,7 @@
 /* Menu da videogioco: tre voci una sotto l'altra, 450x60 px, distanza 20 px */
 .ng__menu {
   position: absolute;
-  top: calc(50% + calc(6.25 * var(--u))); /* 120 px sotto il centro */
+  top: calc(50% - calc(4.16667 * var(--u))); /* 80 px sopra il centro */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
