@@ -22,15 +22,15 @@
   var fadeMs = reduceMotion ? 0 : cfg.transition.fadeMs;
   document.documentElement.style.setProperty("--fade-ms", fadeMs + "ms");
 
-  /* ---------- 1) Terremoto: solchi nella terra dietro al titolo ---------- */
+  /* ---------- 1) Terremoto: fenditure nella terra dietro al titolo ----------
+     Ciclo di 5 secondi: 3 secondi di scossa in cui le fenditure si aprono, poi 2 secondi di pausa
+     in cui le fratture svaniscono; subito dopo parte la scossa successiva, con fenditure nuove. */
 
   var QUAKE = {
-    firstMs: 2000,      // prima scossa, dopo l'apertura della pagina
-    minGapMs: 6000,     // poi una scossa ogni 6-9 secondi (a caso)
-    maxGapMs: 9000,
-    shakeMs: 2000,      // durata del tremore dell'alone
-    growMs: 700,        // tempo in cui i solchi si aprono
-    lifeMs: 4000        // vita totale di un solco (gli ultimi 1,2 secondi svanisce)
+    firstMs: 2000,     // prima scossa, dopo l'apertura della pagina
+    growMs: 3000,      // le fenditure si aprono in 3 secondi (e per 3 secondi trema l'alone)
+    cycleMs: 5000,     // da una scossa alla successiva: 3 secondi di scossa + 2 di pausa
+    fadeMs: 2000       // nella pausa le fratture svaniscono
   };
 
   function startQuake() {
@@ -38,9 +38,10 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var content = document.getElementById("ng-content");
     var w = 0, h = 0, scale = 1;
-    var sets = [];                      // un insieme di solchi per ogni scossa
-    var shakeStart = -1;                // istante d'inizio del tremore (-1 = fermo)
+    var sets = [];                      // un insieme di fenditure per ogni scossa
+    var shakeStart = -1;                // istante d'inizio della scossa in corso (-1 = nessuna)
     var nextQuake = performance.now() + QUAKE.firstMs;
+    var K = 1.34;                       // misure pensate per un titolo da 112 px, qui è da 150 px
 
     function resize() {
       w = canvas.clientWidth;
@@ -52,74 +53,126 @@
     resize();
     window.addEventListener("resize", resize);
 
-    // Un solco è una spezzata irregolare che si assottiglia verso la punta, con qualche diramazione.
-    // Ogni segmento ha un istante (ts..te) in cui si apre: 0 = origine, 1 = punta del solco principale.
-    function crack(ox, oy, angle, length, width, t0, t1, depth, out) {
-      var step = 22 * scale;
-      var n = Math.max(4, Math.round(length / step));
-      var x = ox, y = oy, a = angle;
-      for (var i = 0; i < n; i++) {
-        a += (Math.random() - 0.5) * 0.55;
-        var len = step * (0.7 + Math.random() * 0.6);
-        var nx = x + Math.cos(a) * len;
-        var ny = y + Math.sin(a) * len;
-        var ts = t0 + (t1 - t0) * (i / n);
-        var te = t0 + (t1 - t0) * ((i + 1) / n);
-        out.push({ x1: x, y1: y, x2: nx, y2: ny, w: width * (1 - 0.9 * (i / n)), ts: ts, te: te });
-        if (depth < 1 && i > 2 && i < n - 3 && Math.random() < 0.09) {
-          var side = Math.random() < 0.5 ? -1 : 1;
-          crack(nx, ny, a + side * (0.6 + Math.random() * 0.6), length * (0.2 + Math.random() * 0.15),
-                width * 0.55, te, te + (t1 - t0) * 0.5, depth + 1, out);
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+    // Spezzata irregolare tra due punti (spostamento del punto medio, ripetuto)
+    function midDisp(p0, p1, rough, depth) {
+      var pts = [p0, p1];
+      for (var d = 0; d < depth; d++) {
+        var out = [pts[0]];
+        for (var i = 0; i < pts.length - 1; i++) {
+          var a = pts[i], b = pts[i + 1];
+          var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+          var off = (Math.random() - 0.5) * 2 * len * rough;
+          out.push({ x: (a.x + b.x) / 2 - dy / len * off, y: (a.y + b.y) / 2 + dx / len * off });
+          out.push(b);
         }
-        x = nx; y = ny;
+        pts = out;
       }
+      return pts;
     }
 
-    // I solchi nascono attorno alla base delle lettere e passano dietro al titolo
+    // Larga al centro e aguzza alle due estremità (forma "a fuso")
+    function profile(t) { return Math.pow(Math.sin(Math.PI * clamp(t * 0.92 + 0.04, 0, 1)), 0.75); }
+
+    // Una fenditura: linea centrale, larghezza lungo il percorso e diramazioni.
+    // t0..t1 = quando si apre (0 = origine, 1 = punta del solco principale)
+    function makeFissure(ox, oy, ang, len, maxW, t0, t1, depth) {
+      var pts = midDisp({ x: ox, y: oy }, { x: ox + Math.cos(ang) * len, y: oy + Math.sin(ang) * len }, 0.14, 5);
+      var n = pts.length, ws = [], jl = [], jr = [];
+      for (var i = 0; i < n; i++) {
+        ws.push(maxW * profile(i / (n - 1)));
+        jl.push(0.7 + Math.random() * 0.6); // bordi irregolari, fissati una volta
+        jr.push(0.7 + Math.random() * 0.6);
+      }
+      var f = { pts: pts, ws: ws, jl: jl, jr: jr, t0: t0, t1: t1, kids: [] };
+      if (depth < 1) {
+        var nb = Math.random() < 0.7 ? 2 : 1;
+        for (var b = 0; b < nb; b++) {
+          var j = Math.floor(n * (0.25 + Math.random() * 0.45));
+          var pa = pts[Math.max(j - 1, 0)], pb = pts[Math.min(j + 1, n - 1)];
+          var a = Math.atan2(pb.y - pa.y, pb.x - pa.x) + (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.6);
+          var tj = t0 + (t1 - t0) * (j / (n - 1));
+          f.kids.push(makeFissure(pts[j].x, pts[j].y, a, len * rnd(0.28, 0.45), maxW * 0.55, tj, tj + (t1 - t0) * 0.45, depth + 1));
+        }
+      }
+      return f;
+    }
+
+    // Bordo sinistro e destro della parte già aperta (p = avanzamento, open = apertura 0..1)
+    function edges(f, p, open) {
+      var q = clamp((p - f.t0) / (f.t1 - f.t0), 0, 1);
+      if (q <= 0) return null;
+      var n = f.pts.length, k = q * (n - 1), i1 = Math.floor(k), fr = k - i1;
+      var C = [], Wd = [];
+      for (var i = 0; i <= i1; i++) { C.push(f.pts[i]); Wd.push(f.ws[i]); }
+      if (i1 < n - 1 && fr > 0) {
+        var a = f.pts[i1], b = f.pts[i1 + 1];
+        C.push({ x: a.x + (b.x - a.x) * fr, y: a.y + (b.y - a.y) * fr });
+        Wd.push(f.ws[i1] + (f.ws[i1 + 1] - f.ws[i1]) * fr);
+      }
+      if (C.length < 2) return null;
+      var L = [], R = [], ow = 0.3 + 0.7 * open, m = C.length;
+      for (var s2 = 0; s2 < m; s2++) {
+        var pr = C[Math.max(s2 - 1, 0)], nx = C[Math.min(s2 + 1, m - 1)];
+        var dx = nx.x - pr.x, dy = nx.y - pr.y, ln = Math.hypot(dx, dy) || 1;
+        var tip = q < 1 ? Math.min(1, (m - 1 - s2) / 4) : 1; // la punta che avanza è sempre aguzza
+        var hw = Wd[s2] * ow * 0.5 * tip, ji = Math.min(s2, n - 1);
+        L.push({ x: C[s2].x - dy / ln * hw * f.jl[ji], y: C[s2].y + dx / ln * hw * f.jl[ji] });
+        R.push({ x: C[s2].x + dy / ln * hw * f.jr[ji], y: C[s2].y - dx / ln * hw * f.jr[ji] });
+      }
+      return { L: L, R: R };
+    }
+
+    function polyline(pts) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    }
+
+    // Una fenditura piena: ombra morbida, fondo scuro, labbro chiaro a sinistra e scuro a destra (rilievo)
+    function drawFissure(f, p, open, alpha) {
+      var e = edges(f, p, open);
+      if (e) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.lineJoin = "round";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
+        ctx.shadowBlur = 14 * scale * dpr;
+        ctx.beginPath();
+        ctx.moveTo(e.L[0].x, e.L[0].y);
+        for (var i = 1; i < e.L.length; i++) ctx.lineTo(e.L[i].x, e.L[i].y);
+        for (var j = e.R.length - 1; j >= 0; j--) ctx.lineTo(e.R[j].x, e.R[j].y);
+        ctx.closePath();
+        ctx.fillStyle = "#050201";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.shadowColor = "transparent";
+        ctx.lineWidth = 1.6 * scale;
+        ctx.strokeStyle = "rgba(205, 155, 100, 0.55)";
+        polyline(e.L); ctx.stroke();
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.75)";
+        polyline(e.R); ctx.stroke();
+        ctx.restore();
+      }
+      for (var k = 0; k < f.kids.length; k++) drawFissure(f.kids[k], p, open, alpha);
+    }
+
+    // Quattro fenditure attorno alla base delle lettere: due orizzontali (più lunghe) e due in diagonale
     function newQuakeSet(now) {
       var r = title.getBoundingClientRect();
-      var angles = [
-        -0.2 + Math.random() * 0.4,                 // verso destra
-        Math.PI - 0.2 + Math.random() * 0.4,        // verso sinistra
-        0.6 + Math.random() * 0.4,                  // in basso a destra
-        Math.PI - 0.6 - Math.random() * 0.4         // in basso a sinistra
-      ];
-      var segs = [];
-      for (var k = 0; k < angles.length; k++) {
-        var ox = r.left + r.width * (0.25 + Math.random() * 0.5);
-        var oy = r.top + r.height * (0.55 + Math.random() * 0.4);
-        var main = k < 2; // i due solchi orizzontali sono i più lunghi, i due in diagonale più corti
-        crack(ox, oy, angles[k], (main ? 300 + Math.random() * 120 : 170 + Math.random() * 90) * scale,
-              (main ? 13 + Math.random() * 3 : 10 + Math.random() * 2) * scale, 0, 1, 0, segs);
+      var cx = r.left + r.width / 2, base = r.top + r.height * 0.86, tw = Math.min(r.width, 360 * K * scale);
+      var angs = [rnd(-0.12, 0.12), Math.PI + rnd(-0.12, 0.12), rnd(0.55, 0.95), Math.PI - rnd(0.55, 0.95)];
+      var fiss = [];
+      for (var k = 0; k < 4; k++) {
+        var main = k < 2, u = K * scale;
+        fiss.push(makeFissure(
+          cx + rnd(-tw * 0.2, tw * 0.2), base + rnd(-14, 16) * u, angs[k],
+          (main ? rnd(300, 400) : rnd(170, 230)) * u,
+          (main ? rnd(15, 19) : rnd(11, 14)) * u, 0, 1, 0));
       }
-      sets.push({ born: now, segs: segs });
-    }
-
-    function drawSet(set, now, pass) {
-      var age = now - set.born;
-      var u = Math.min(age / QUAKE.growMs, 1);
-      var p = 1.3 * (1 - (1 - u) * (1 - u)); // si apre in fretta e rallenta
-      var fade = Math.min((QUAKE.lifeMs - age) / 1200, 1);
-      if (fade <= 0) return;
-      ctx.lineCap = "round";
-      for (var i = 0; i < set.segs.length; i++) {
-        var sg = set.segs[i];
-        var f = Math.max(0, Math.min((p - sg.ts) / (sg.te - sg.ts), 1));
-        if (f <= 0) continue;
-        ctx.beginPath();
-        ctx.moveTo(sg.x1, sg.y1);
-        ctx.lineTo(sg.x1 + (sg.x2 - sg.x1) * f, sg.y1 + (sg.y2 - sg.y1) * f);
-        if (pass === 0) {
-          // bordo chiaro: la terra sollevata attorno alla spaccatura
-          ctx.strokeStyle = "rgba(150, 105, 62, " + (0.22 * fade).toFixed(3) + ")";
-          ctx.lineWidth = sg.w + 4 * scale;
-        } else {
-          // fondo scuro della spaccatura
-          ctx.strokeStyle = "rgba(6, 3, 2, " + (0.96 * fade).toFixed(3) + ")";
-          ctx.lineWidth = sg.w;
-        }
-        ctx.stroke();
-      }
+      sets.push({ born: now, fiss: fiss });
     }
 
     function frame(now) {
@@ -128,29 +181,31 @@
 
       if (shakeStart < 0 && now >= nextQuake) {
         shakeStart = now;
+        nextQuake = now + QUAKE.cycleMs; // la scossa dopo parte 5 secondi dopo l'inizio di questa
         newQuakeSet(now);
       }
       var intensity = 0;
       if (shakeStart >= 0) {
-        var qt = (now - shakeStart) / QUAKE.shakeMs;
-        if (qt >= 1) {
-          shakeStart = -1;
-          nextQuake = now + QUAKE.minGapMs + Math.random() * (QUAKE.maxGapMs - QUAKE.minGapMs);
-        } else {
-          intensity = Math.min(qt / 0.08, 1) * Math.pow(1 - qt, 1.3); // sale subito, poi si spegne
-        }
+        var qt = (now - shakeStart) / QUAKE.growMs;
+        if (qt >= 1) shakeStart = -1;
+        else intensity = Math.min(qt / 0.08, 1) * Math.pow(1 - qt, 1.3); // sale subito, poi si spegne
       }
-      // L'alone di terra dietro al titolo trema insieme ai solchi (il titolo resta fermo)
+      // L'alone di terra dietro al titolo trema insieme alle fenditure (il titolo resta fermo)
       var qx = intensity * 14 * scale * (Math.sin(now / 17) + 0.6 * Math.sin(now / 11));
       var qy = intensity * 9 * scale * (Math.sin(now / 13) + 0.6 * Math.sin(now / 7));
       content.style.setProperty("--qx", qx.toFixed(2) + "px");
       content.style.setProperty("--qy", qy.toFixed(2) + "px");
       content.style.setProperty("--qglow", (1 + intensity * 0.8).toFixed(2)); // l'alone si accende un po'
 
-      sets = sets.filter(function (set) { return now - set.born < QUAKE.lifeMs; });
-      for (var pass = 0; pass < 2; pass++) {
-        for (var k = 0; k < sets.length; k++) drawSet(sets[k], now, pass);
-      }
+      sets = sets.filter(function (set) { return now - set.born < QUAKE.cycleMs; });
+      sets.forEach(function (set) {
+        var age = now - set.born;
+        var u = clamp(age / QUAKE.growMs, 0, 1);
+        var p = 1.3 * (1 - (1 - u) * (1 - u));                       // si aprono in fretta e poi rallentano
+        var open = clamp(age / (QUAKE.growMs * 0.6), 0, 1);          // la spaccatura si allarga mentre si allunga
+        var alpha = clamp((QUAKE.cycleMs - age) / QUAKE.fadeMs, 0, 1); // dal 3° al 5° secondo svanisce
+        for (var i = 0; i < set.fiss.length; i++) drawFissure(set.fiss[i], p, open, alpha);
+      });
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
