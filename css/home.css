@@ -13,8 +13,6 @@
   flex-direction: column;
   align-items: center;
   gap: 3.90625vw; /* 75 px a 1920 */
-  /* compensa metà dell'aumento di distanza (20,6 px a 1920), così il titolo resta fermo */
-  padding-top: 1.07292vw;
   transition: opacity var(--fade-ms) ease;
 }
 
@@ -44,8 +42,8 @@
   font-weight: 700;
   font-size: 5.72917vw; /* 110 px a 1920, scala con lo schermo */
   white-space: nowrap;
-  letter-spacing: 0.08em;
-  line-height: 1.1;
+  letter-spacing: 0.08096em; /* 8,9 px: il titolo inglese è largo 1520 px */
+  line-height: 1.09091; /* 120 px */
   text-transform: uppercase;
 
   /* Colore di base acceso; la fascia chiara è il luccichio che scorre */
@@ -87,10 +85,10 @@
   margin: 0;
   font-size: 1.04167vw; /* 20 px a 1920 */
   white-space: nowrap;
-  letter-spacing: 0.35em;
-  line-height: 1.2;
+  letter-spacing: 0.34867em; /* 7 px: la scritta inglese è larga 265 px */
+  line-height: 1.25; /* 25 px */
   /* il letter-spacing aggiunge spazio dopo l'ultima lettera: lo compenso per centrare bene */
-  padding-left: 0.35em;
+  padding-left: 0.34867em;
   text-transform: uppercase;
   color: #d9c58a;
   text-shadow: 0 0 10px rgba(255, 220, 140, 0.55);
