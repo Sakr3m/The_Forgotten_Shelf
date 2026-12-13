@@ -10,6 +10,9 @@
      Se è stata messa in pausa dal visitatore, resta in pausa anche nella pagina nuova.
    - Pallino SPENTO: la pagina nuova parte senza musica e la scheda in secondo piano mette in pausa.
    Il pallino e il volume si ricordano su tutte le pagine.
+   Eccezione: una pagina con <body data-music-scope="nome"> (es. un videogioco, che ha le sue musiche) ha un salvataggio
+   TUTTO SUO: parte sempre dal SUO pallino (spento la prima volta, poi come l'ha lasciato il visitatore lì), senza
+   guardare quello delle altre pagine, e quello che fa lì non cambia lo stato delle altre. Il volume resta uno solo.
 
    Autoplay: il browser può rifiutarsi di far partire l'audio in una pagina appena aperta (non c'è stato nessun
    click lì). In quel caso il tasto play pulsa e la musica riparte al primo click o tasto premuto ovunque. */
@@ -20,9 +23,13 @@
   var root = document.getElementById("music");
   if (!root) return;
 
-  var KEY_PERSIST = "tfs.music.persist"; // "1" = pallino acceso
-  var KEY_STATE = "tfs.music.state";     // { i: indice brano, t: secondi, p: 1 se stava suonando }
-  var KEY_VOLUME = "tfs.music.volume";   // 0..1
+  // Pagina con salvataggio a parte (es. "ni-arh"): stesse chiavi, ma con il nome della pagina dentro
+  var scope = document.body.getAttribute("data-music-scope") || "";
+  var prefix = scope ? "tfs.music." + scope + "." : "tfs.music.";
+
+  var KEY_PERSIST = prefix + "persist"; // "1" = pallino acceso
+  var KEY_STATE = prefix + "state";     // { i: indice brano, t: secondi, p: 1 se stava suonando }
+  var KEY_VOLUME = "tfs.music.volume";  // 0..1 (uno solo per tutto il sito)
 
   var el = {
     pin: document.getElementById("music-pin"),
@@ -36,7 +43,9 @@
     volume: document.getElementById("music-volume")
   };
 
-  var tracks = ((window.TFS_CONFIG && window.TFS_CONFIG.music && window.TFS_CONFIG.music.tracks) || []).slice();
+  // Brani: quelli della pagina (config.music.playlists[nome]) se ha una playlist sua, anche vuota; altrimenti quelli del sito
+  var musicCfg = (window.TFS_CONFIG && window.TFS_CONFIG.music) || {};
+  var tracks = ((scope && musicCfg.playlists && musicCfg.playlists[scope]) || musicCfg.tracks || []).slice();
   var audio = new Audio();
   audio.preload = "metadata";
 

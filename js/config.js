@@ -39,7 +39,12 @@ window.TFS_CONFIG = {
   music: {
     tracks: [
       // { src: "https://pub-XXXX.r2.dev/nome-del-file.mp3", title: "Titolo del brano", game: "Gioco o album" }
-    ]
+    ],
+    // Playlist delle pagine con le musiche proprie (i videogiochi): stessa forma di "tracks". Quella pagina usa solo queste
+    // (anche se vuote, mai i brani del sito) e ha il suo pallino "continua cambiando pagina", spento all'inizio.
+    playlists: {
+      "ni-arh": []
+    }
   },
 
   // Lucine attorno al titolo
