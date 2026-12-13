@@ -23,7 +23,8 @@
   /* ---------- 1) Logo ---------- */
 
   var LOGO = {
-    path: "Ni'arh/Ni'Arh Logo.jpeg", // percorso nel bucket R2 (cartella, maiuscole e spazi come su R2)
+    // percorsi nel bucket R2 (su R2 le maiuscole contano): prova il primo, se non c'è passa al successivo
+    paths: ["Ni'arh/Ni'Arh Logo.jpeg", "Ni'Arh/Ni'Arh Logo.jpeg", "ni'arh/Ni'Arh Logo.jpeg", "Ni'arh/Ni'Arh Logo.jpg", "Ni'Arh/Ni'Arh Logo.jpg", "Ni'Arh Logo.jpeg"],
     w: 1344, h: 756,                 // dimensioni dei livelli (le proporzioni dell'immagine: 16:9)
     tip: { x: 673, y: 63 }           // punta dell'ago, per la croce di luce
   };
@@ -50,11 +51,20 @@
   loadMask("needle.png", function (im) { needleMask = im; maskArrived(); });
   loadMask("gold.png", function (im) { goldMask = im; maskArrived(); });
 
+  var tryIndex = 0;
+  function tryLogo() {
+    if (tryIndex >= LOGO.paths.length) {
+      page.classList.add("logo-failed");
+      if (window.console) console.warn("Ni'Arh: logo non trovato su R2, provati:", LOGO.paths);
+      return;
+    }
+    var url = window.TFS_MEDIA(LOGO.paths[tryIndex++]);
+    art.src = url;
+    halo.src = url; // stesso indirizzo: il browser lo scarica una volta sola
+  }
   art.onload = function () { page.classList.add("logo-ready"); };
-  art.onerror = function () { page.classList.add("logo-failed"); };
-  var url = window.TFS_MEDIA(LOGO.path);
-  art.src = url;
-  halo.src = url; // stesso indirizzo: il browser lo scarica una volta sola
+  art.onerror = tryLogo;
+  tryLogo();
 
   var tmp = document.createElement("canvas");
   tmp.width = W; tmp.height = H;

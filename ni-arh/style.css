@@ -2,6 +2,8 @@
    Schermata del titolo con il logo (immagine su R2) e menu da videogioco. Misure in vw, riferimento 1920 px. */
 
 .ng {
+  /* 1 unità = 1vw a 1920x1080; se la finestra è più alta del 16:9 si rimpicciolisce per non sovrapporsi al piè di pagina */
+  --u: min(1vw, 1.777778vh);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -28,7 +30,7 @@
 .ng.logo-failed .ng__title {
   left: 0;
   right: 0;
-  top: calc(50% - 5vw);
+  top: calc(50% - calc(5 * var(--u)));
   width: auto;
   height: auto;
   overflow: visible;
@@ -36,11 +38,11 @@
   text-align: center;
   font-family: "Cormorant Garamond", var(--serif);
   font-weight: 700;
-  font-size: 7.8125vw; /* 150 px */
+  font-size: calc(7.8125 * var(--u)); /* 150 px */
   line-height: 1.06667;
   letter-spacing: 0.06em;
   color: #c9a574;
-  text-shadow: 0 0 1.5vw rgba(150, 100, 55, 0.6);
+  text-shadow: 0 0 calc(1.5 * var(--u)) rgba(150, 100, 55, 0.6);
 }
 
 /* ---------- Logo ----------
@@ -49,16 +51,16 @@
 .logo {
   position: absolute;
   left: 50%;
-  margin-left: -26.04167vw;
-  width: 52.08333vw;
+  margin-left: calc(-26.04167 * var(--u));
+  width: calc(52.08333 * var(--u));
   aspect-ratio: 1344 / 756;
-  top: calc(50% - 14.64844vw);
+  top: calc(50% - calc(14.64844 * var(--u)));
   transition: top 1.2s cubic-bezier(0.45, 0.05, 0.2, 1);
   pointer-events: none;
 }
 
 .ng.is-entered .logo {
-  top: calc(50% - 14.64844vw - 10.41667vw); /* sale di 200 px */
+  top: calc(50% - calc(14.64844 * var(--u)) - calc(10.41667 * var(--u))); /* sale di 200 px */
 }
 
 .logo > * {
@@ -86,7 +88,7 @@
 
 /* Alone che respira: la stessa immagine sfocata e più accesa dietro l'originale */
 .logo__halo {
-  filter: blur(1.66667vw) brightness(1.7) saturate(1.5);
+  filter: blur(calc(1.66667 * var(--u))) brightness(1.7) saturate(1.5);
   opacity: 0.5;
   animation: ng-breathe 6s ease-in-out infinite;
 }
@@ -102,8 +104,8 @@
 }
 
 @keyframes ng-needle {
-  0%, 100% { filter: drop-shadow(0 0 0.41667vw rgba(150, 230, 255, 0.75)) drop-shadow(0 0 1.45833vw rgba(90, 170, 255, 0.45)); }
-  50%      { filter: drop-shadow(0 0 0.72917vw rgba(190, 245, 255, 0.95)) drop-shadow(0 0 2.70833vw rgba(110, 190, 255, 0.75)); }
+  0%, 100% { filter: drop-shadow(0 0 calc(0.41667 * var(--u)) rgba(150, 230, 255, 0.75)) drop-shadow(0 0 calc(1.45833 * var(--u)) rgba(90, 170, 255, 0.45)); }
+  50%      { filter: drop-shadow(0 0 calc(0.72917 * var(--u)) rgba(190, 245, 255, 0.95)) drop-shadow(0 0 calc(2.70833 * var(--u)) rgba(110, 190, 255, 0.75)); }
 }
 
 /* ---------- Scritta e menu ---------- */
@@ -111,7 +113,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(50% + 16.66667vw); /* 320 px sotto il centro */
+  top: calc(50% + calc(16.66667 * var(--u))); /* 320 px sotto il centro */
   margin: 0;
   text-align: center;
   transition: opacity var(--fade-ms) ease;
@@ -123,7 +125,7 @@
 
 .ng__hint-text {
   display: inline-block;
-  font-size: 1.04167vw; /* 20 px */
+  font-size: calc(1.04167 * var(--u)); /* 20 px */
   white-space: nowrap;
   letter-spacing: 0.34867em; /* 7 px */
   line-height: 1.25; /* 25 px */
@@ -142,12 +144,12 @@
 /* Menu da videogioco: tre voci una sotto l'altra, 450x60 px, distanza 20 px */
 .ng__menu {
   position: absolute;
-  top: calc(50% + 7.8125vw); /* 150 px sotto il centro */
+  top: calc(50% + calc(7.8125 * var(--u))); /* 150 px sotto il centro */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  gap: 1.04167vw; /* 20 px */
+  gap: calc(1.04167 * var(--u)); /* 20 px */
   opacity: 0;
   transition: opacity var(--fade-ms) ease;
 }
@@ -158,15 +160,15 @@
 
 .ng__item {
   position: relative;
-  width: 23.4375vw; /* 450 px */
-  height: 3.125vw; /* 60 px */
+  width: calc(23.4375 * var(--u)); /* 450 px */
+  height: calc(3.125 * var(--u)); /* 60 px */
   margin: 0;
   padding: 0 0 0 0.2em; /* compensa lo spazio dopo l'ultima lettera */
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.30208vw; /* 25 px */
+  font-size: calc(1.30208 * var(--u)); /* 25 px */
   font-weight: 700;
   letter-spacing: 0.2em; /* 5 px */
   line-height: 1.15;
@@ -187,23 +189,23 @@
   content: "";
   position: absolute;
   top: 50%;
-  width: 0.52083vw; /* 10 px */
-  height: 0.52083vw;
-  margin-top: -0.26042vw;
+  width: calc(0.52083 * var(--u)); /* 10 px */
+  height: calc(0.52083 * var(--u));
+  margin-top: calc(-0.26042 * var(--u));
   background: #c8935a;
-  box-shadow: 0 0 0.52083vw rgba(200, 147, 90, 0.7);
+  box-shadow: 0 0 calc(0.52083 * var(--u)) rgba(200, 147, 90, 0.7);
   transform: rotate(45deg);
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
-.ng__item::before { left: 1.04167vw; }  /* 20 px dal bordo */
-.ng__item::after  { right: 1.04167vw; }
+.ng__item::before { left: calc(1.04167 * var(--u)); }  /* 20 px dal bordo */
+.ng__item::after  { right: calc(1.04167 * var(--u)); }
 
 .ng__item:hover,
 .ng__item:focus-visible {
   color: #efd9b4;
-  text-shadow: 0 0 0.72917vw rgba(180, 125, 70, 0.75);
+  text-shadow: 0 0 calc(0.72917 * var(--u)) rgba(180, 125, 70, 0.75);
   background: linear-gradient(90deg, rgba(110, 76, 44, 0) 0%, rgba(110, 76, 44, 0.3) 50%, rgba(110, 76, 44, 0) 100%);
   outline: none;
 }
