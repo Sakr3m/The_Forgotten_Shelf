@@ -1,12 +1,11 @@
 /* Stili solo della pagina "Ni'Arh" (quelli comuni a tutte le pagine interne stanno in css/page.css).
-   Carattere della pagina: terra, non oro. Titolo color terriccio con bordi sgretolati, granelli attorno,
-   menu da videogioco (voci centrate con rombi ai lati). Misure in vw, riferimento 1920 px. */
+   Schermata del titolo con il logo (immagine su R2) e menu da videogioco. Misure in vw, riferimento 1920 px. */
 
 .ng {
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  /* fondo più caldo e scuro di quello della home */
+  /* fondo caldo e scuro: è il "dietro" su cui il logo si fonde */
   background: radial-gradient(ellipse at center, #1c140e 0%, #0b0705 55%, #000 80%);
 }
 
@@ -14,73 +13,107 @@
   cursor: default;
 }
 
-/* Solchi del terremoto: canvas a tutto schermo dietro al titolo (js: ni-arh/script.js) */
-#soil {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* Titolo e hint: stessa disposizione della home (titolo, 75 px, hint). Dopo il click il gruppo sale di 138 px */
-.ng__content {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3.90625vw; /* 75 px */
-  transition: transform var(--fade-ms) ease;
-}
-
-.ng.is-entered .ng__content {
-  transform: translateY(-7.1875vw); /* -138 px: il menu sta a 430 px */
-}
-
-/* Alone di terra calda dietro al titolo, che respira piano */
-.ng__content::before {
-  content: "";
-  position: absolute;
-  left: -10%;
-  right: -10%;
-  top: -40%;
-  height: 120%;
-  background: radial-gradient(ellipse at center, rgba(120, 80, 44, 0.32) 0%, rgba(120, 80, 44, 0) 65%);
-  pointer-events: none;
-  /* --qx e --qy li scrive ni-arh/script.js durante le scosse di terremoto */
-  transform: translate(var(--qx, 0px), var(--qy, 0px));
-  filter: brightness(var(--qglow, 1));
-  animation: ng-breathe 6s ease-in-out infinite;
-}
-
-@keyframes ng-breathe {
-  0%, 100% { opacity: 0.55; }
-  50%      { opacity: 1; }
-}
-
+/* Titolo in testo: nascosto (resta per la scheda del browser e i lettori di schermo).
+   Se l'immagine del logo non arriva compare al suo posto, così la pagina non resta vuota. */
 .ng__title {
-  position: relative;
+  position: absolute;
+  width: 1px;
+  height: 1px;
   margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ng.logo-failed .ng__title {
+  left: 0;
+  right: 0;
+  top: calc(50% - 5vw);
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
   text-align: center;
   font-family: "Cormorant Garamond", var(--serif);
   font-weight: 700;
   font-size: 7.8125vw; /* 150 px */
-  line-height: 1.06667; /* 160 px */
-  letter-spacing: 0.06em; /* 9 px */
-  white-space: nowrap;
-  /* colore terriccio: più chiaro in alto, scuro in basso (come terra asciutta in rilievo) */
-  background: linear-gradient(180deg, #c9a574 0%, #9a7248 45%, #5c3d25 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  /* bordi sgretolati e granelli (filtro SVG nella pagina), poi ombra scura sotto le lettere */
-  filter: url(#ng-soil) drop-shadow(0 0.15625vw 0.46875vw rgba(0, 0, 0, 0.85));
+  line-height: 1.06667;
+  letter-spacing: 0.06em;
+  color: #c9a574;
+  text-shadow: 0 0 1.5vw rgba(150, 100, 55, 0.6);
 }
 
+/* ---------- Logo ----------
+   Il contenitore NON ha transform, filter né opacity: altrimenti i livelli non si fonderebbero con lo sfondo.
+   Lo spostamento dopo il click è fatto con "top". Proporzioni 1344x756 (16:9), larghezza 1000 px a 1920. */
+.logo {
+  position: absolute;
+  left: 50%;
+  margin-left: -26.04167vw;
+  width: 52.08333vw;
+  aspect-ratio: 1344 / 756;
+  top: calc(50% - 14.64844vw);
+  transition: top 1.2s cubic-bezier(0.45, 0.05, 0.2, 1);
+  pointer-events: none;
+}
+
+.ng.is-entered .logo {
+  top: calc(50% - 14.64844vw - 10.41667vw); /* sale di 200 px */
+}
+
+.logo > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  mix-blend-mode: screen; /* il nero dell'immagine non cambia ciò che c'è dietro: sparisce da solo */
+  visibility: hidden;     /* tutto compare insieme, quando l'immagine è arrivata */
+}
+
+.ng.logo-ready .logo > * {
+  visibility: visible;
+}
+
+.logo__art {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.ng.logo-ready .logo__art {
+  opacity: 1;
+}
+
+/* Alone che respira: la stessa immagine sfocata e più accesa dietro l'originale */
+.logo__halo {
+  filter: blur(1.66667vw) brightness(1.7) saturate(1.5);
+  opacity: 0.5;
+  animation: ng-breathe 6s ease-in-out infinite;
+}
+
+@keyframes ng-breathe {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 0.72; }
+}
+
+/* Ago: la luce che sale è disegnata da ni-arh/script.js; qui il bagliore che pulsa attorno alla sagoma */
+.logo__needle {
+  animation: ng-needle 3.2s ease-in-out infinite;
+}
+
+@keyframes ng-needle {
+  0%, 100% { filter: drop-shadow(0 0 0.41667vw rgba(150, 230, 255, 0.75)) drop-shadow(0 0 1.45833vw rgba(90, 170, 255, 0.45)); }
+  50%      { filter: drop-shadow(0 0 0.72917vw rgba(190, 245, 255, 0.95)) drop-shadow(0 0 2.70833vw rgba(110, 190, 255, 0.75)); }
+}
+
+/* ---------- Scritta e menu ---------- */
 .ng__hint {
-  position: relative;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 16.66667vw); /* 320 px sotto il centro */
   margin: 0;
+  text-align: center;
   transition: opacity var(--fade-ms) ease;
 }
 
@@ -89,7 +122,7 @@
 }
 
 .ng__hint-text {
-  display: block;
+  display: inline-block;
   font-size: 1.04167vw; /* 20 px */
   white-space: nowrap;
   letter-spacing: 0.34867em; /* 7 px */
@@ -109,7 +142,7 @@
 /* Menu da videogioco: tre voci una sotto l'altra, 450x60 px, distanza 20 px */
 .ng__menu {
   position: absolute;
-  top: 22.39583vw; /* 430 px: dà 50 px tra le lettere del titolo e la prima voce */
+  top: calc(50% + 7.8125vw); /* 150 px sotto il centro */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -183,12 +216,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ng__content::before,
+  .logo__halo,
+  .logo__needle,
   .ng__hint-text {
     animation: none;
   }
 
-  .ng__hint-text {
-    opacity: 0.85;
-  }
+  .logo__halo { opacity: 0.5; }
+  .ng__hint-text { opacity: 0.85; }
+  .logo { transition: none; }
 }

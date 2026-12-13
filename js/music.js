@@ -123,7 +123,7 @@
   function loadTrack(i, startAt, autoplay) {
     if (!tracks.length) return;
     index = ((i % tracks.length) + tracks.length) % tracks.length;
-    audio.src = tracks[index].src;
+    audio.src = window.TFS_MEDIA(tracks[index].src); // src può essere un percorso nel bucket R2 o un indirizzo completo
     setFill(0);
     if (startAt > 0) {
       var seekOnce = function () {

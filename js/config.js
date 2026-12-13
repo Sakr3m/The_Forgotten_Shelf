@@ -16,6 +16,13 @@ window.TFS_CONFIG = {
     libri: null
   },
 
+  // File pesanti (immagini, musica...): stanno su Cloudflare R2, in un bucket unico per tutto il sito.
+  // base = indirizzo pubblico del bucket (con la barra finale). I percorsi dei file si scrivono come stanno
+  // nel bucket, cartelle, maiuscole e spazi compresi, e li compone TFS_MEDIA() qui sotto.
+  media: {
+    base: "https://pub-aa19d398c5bf478da6fc87b5e4f65f2e.r2.dev/"
+  },
+
   // Link esterni (si aprono in una nuova scheda). null = non ancora impostato, il click non fa nulla.
   links: {
     discord: null,
@@ -26,7 +33,8 @@ window.TFS_CONFIG = {
   },
 
   // Lettore musicale. I brani stanno su Cloudflare R2: per aggiungerne uno basta una riga qui sotto
-  // (src = indirizzo pubblico del file, title = nome del brano, game = gioco o album, facoltativo).
+  // (src = percorso del file nel bucket, es. "musica/brano.mp3", oppure indirizzo completo; title = nome del brano;
+  // game = gioco o album, facoltativo).
   // Vuota = il lettore si vede ma i pulsanti restano spenti.
   music: {
     tracks: [
@@ -40,4 +48,11 @@ window.TFS_CONFIG = {
     // Colori in RGB, usati con alpha variabile
     colors: ["255, 240, 190", "255, 214, 130", "255, 255, 255"]
   }
+};
+
+// Indirizzo completo di un file del bucket: TFS_MEDIA("Ni'arh/Ni'Arh Logo.jpeg"). Ogni parte del percorso viene
+// codificata (spazi, apostrofi, accenti). Un indirizzo già completo (http...) resta com'è.
+window.TFS_MEDIA = function (path) {
+  if (/^https?:\/\//i.test(path)) return path;
+  return window.TFS_CONFIG.media.base + String(path).split("/").map(encodeURIComponent).join("/");
 };
