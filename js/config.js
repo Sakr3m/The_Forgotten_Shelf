@@ -9,10 +9,10 @@ window.TFS_CONFIG = {
   },
 
   // Pagine raggiungibili dai pulsanti del menu (chiave = data-page del pulsante).
-  // null = pagina non ancora costruita, il click per ora non fa nulla.
+  // null = pagina non ancora costruita, il click per ora non fa nulla. Nomi dei file: tutto minuscolo, niente spazi né accenti.
   pages: {
     racconti: null,
-    videogioco: null,
+    videogioco: "ni-arh.html",
     libri: null
   },
 
