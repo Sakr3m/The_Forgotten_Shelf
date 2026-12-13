@@ -40,6 +40,21 @@
   right: 12.5vw; /* 240 px: 40 + 150 (Timeline) + 50 */
 }
 
+/* Info (la "i"): a sinistra di Steam, sempre 50 px tra un pallino e l'altro */
+.round-link--info {
+  left: auto;
+  right: 17.70833vw; /* 340 px: 240 (Steam) + 50 + 50 */
+}
+
+.round-link--info .round-link__icon {
+  stroke-width: 2;
+}
+
+.round-link--info .info__dot {
+  fill: currentColor;
+  stroke: none;
+}
+
 .round-link--timeline {
   left: auto;
   right: 2.08333vw; /* 40 px */
