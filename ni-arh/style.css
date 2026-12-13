@@ -79,6 +79,7 @@
 .logo__needle,
 .logo__halo2 {
   opacity: 0;
+  will-change: opacity, filter; /* il livello è già pronto prima che parta la dissolvenza */
 }
 
 .logo__spike {

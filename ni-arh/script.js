@@ -70,16 +70,32 @@
   /* Il Titolo e l'Ago si scaricano insieme, ma la pagina parte solo quando c'è il Titolo.
      Se l'Ago è già arrivato compare 1 s dopo il Titolo; se arriva più tardi compare appena arriva. */
   var halo2 = document.getElementById("logo-halo2");
-  var titleShownAt = 0, spikeImg = null, spikeTried = false, spikeShown = false;
+  var titleShownAt = 0, spikeImg = null, spikeTried = false, spikeReady = false, spikeShown = false;
+
+  // L'Ago si prepara appena arriva (decodificato e disegnato sui livelli, ancora invisibili), anche prima del Titolo:
+  // così, quando parte la dissolvenza, non c'è nulla da calcolare e l'animazione è fluida.
+  function prepareSpike(img) {
+    spikeImg = img; spikeTried = true;
+    if (!img) { if (window.console) console.warn("Ni'Arh: file dell'ago non trovato su R2:", LOGO.spike); return; }
+    var ready = function () {
+      spikeC.getContext("2d").drawImage(img, 0, 0, W, H);
+      halo2.getContext("2d").drawImage(img, 0, 0, W, H);
+      spikeReady = true;
+      showSpike();
+    };
+    if (img.decode) img.decode().then(ready, ready); else ready();
+  }
 
   function showSpike() {
-    if (spikeShown || !titleShownAt || !spikeTried) return;
+    if (spikeShown || !titleShownAt || !spikeReady) return;
     spikeShown = true;
-    if (!spikeImg) { if (window.console) console.warn("Ni'Arh: file dell'ago non trovato su R2:", LOGO.spike); return; }
-    spikeC.getContext("2d").drawImage(spikeImg, 0, 0, W, H);
-    halo2.getContext("2d").drawImage(spikeImg, 0, 0, W, H);
     var wait = Math.max(0, titleShownAt + 1000 - performance.now());
-    window.setTimeout(function () { page.classList.add("spike-on"); }, reduceMotion ? 0 : wait);
+    window.setTimeout(function () {
+      // due fotogrammi di attesa: il browser prepara i livelli (trasparenti) prima che parta la dissolvenza
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { page.classList.add("spike-on"); });
+      });
+    }, reduceMotion ? 0 : wait);
   }
 
   loadFromBucket(LOGO.title, function (img) {
@@ -93,7 +109,7 @@
     page.classList.add("logo-ready");       // da qui compaiono logo e "Clicca per entrare", e il click funziona
     showSpike();
   });
-  loadFromBucket(LOGO.spike, function (img) { spikeImg = img; spikeTried = true; showSpike(); });
+  loadFromBucket(LOGO.spike, prepareSpike);
 
   var tmp = document.createElement("canvas");
   tmp.width = W; tmp.height = H;
