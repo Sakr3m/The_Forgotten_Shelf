@@ -41,6 +41,8 @@
   color: rgba(217, 197, 138, 0.5);
   cursor: not-allowed;
   user-select: none;
+  /* il footer lascia passare i click; la barra no, altrimenti un click sulla barra spenta entrerebbe nel menu della home */
+  pointer-events: auto;
 }
 
 .wall__text {
