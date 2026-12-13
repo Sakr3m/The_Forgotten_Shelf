@@ -34,16 +34,16 @@
   left: 12.5vw; /* 240 px: 50 px dopo Twitch */
 }
 
-/* In basso a destra: Steam (pallino) e Timeline (pulsante allungato 100x50), 50 px tra loro, a 40 px dal bordo destro */
+/* In basso a destra: Steam (pallino, contro il bordo) e Timeline (pulsante allungato 150x50, a sinistra di Steam), 50 px tra loro, Steam a 40 px dal bordo destro */
 .round-link--steam {
   left: auto;
-  right: 9.89583vw; /* 190 px: 40 + 100 + 50 */
+  right: 2.08333vw; /* 40 px */
 }
 
 .round-link--timeline {
   left: auto;
-  right: 2.08333vw; /* 40 px */
-  width: 5.20833vw; /* 100 px */
+  right: 7.29167vw; /* 140 px: 40 + 50 (Steam) + 50 */
+  width: 7.8125vw; /* 150 px */
   border-radius: 1.30208vw; /* estremi tondi */
   font-family: "Cormorant Garamond", var(--serif);
   font-size: 0.72917vw; /* 14 px */
