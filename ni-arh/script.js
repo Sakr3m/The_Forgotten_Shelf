@@ -31,10 +31,12 @@
 
   var art = document.getElementById("logo-art");
   var halo = document.getElementById("logo-halo");
+  var spikeC = document.getElementById("logo-spike");
+  var src = new Image(); // l'immagine di R2: viene solo disegnata sui livelli, mai letta pixel per pixel
   var needleC = document.getElementById("logo-needle");
   var goldC = document.getElementById("logo-gold");
   var W = LOGO.w, H = LOGO.h;
-  var needleMask = null, goldMask = null;
+  var needleMask = null, goldMask = null, shapeMask = null;
   var burstAt = -1e9;     // istante del lampo di luce (click)
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -46,9 +48,10 @@
     im.src = src;
   }
 
-  var pending = 2;
-  function maskArrived() { if (--pending === 0) startEffects(); }
+  var pending = 3;
+  function maskArrived() { if (--pending === 0) { masksDone = true; startEffects(); buildLogo(); } }
   loadMask("needle.png", function (im) { needleMask = im; maskArrived(); });
+  loadMask("needle-shape.png", function (im) { shapeMask = im; maskArrived(); });
   loadMask("gold.png", function (im) { goldMask = im; maskArrived(); });
 
   var tryIndex = 0;
@@ -59,11 +62,28 @@
       return;
     }
     var url = window.TFS_MEDIA(LOGO.paths[tryIndex++]);
-    art.src = url;
-    halo.src = url; // stesso indirizzo: il browser lo scarica una volta sola
+    src.src = url;
   }
-  art.onload = function () { page.classList.add("logo-ready"); };
-  art.onerror = tryLogo;
+
+  /* Un'unica immagine viene divisa in due livelli con la maschera dell'ago:
+     "art" = scritta e ornamenti (senza ago), "spike" = solo l'ago. Così compaiono in tempi diversi. */
+  var imgReady = false, masksDone = false;
+  function buildLogo() {
+    if (!imgReady || !masksDone) return;
+    var a = art.getContext("2d"), h = halo.getContext("2d"), k = spikeC.getContext("2d");
+    a.drawImage(src, 0, 0, W, H);
+    if (shapeMask) {
+      a.globalCompositeOperation = "destination-out";
+      a.drawImage(shapeMask, 0, 0, W, H);
+      k.drawImage(src, 0, 0, W, H);
+      k.globalCompositeOperation = "destination-in";
+      k.drawImage(shapeMask, 0, 0, W, H);
+    }
+    h.drawImage(art, 0, 0);
+    page.classList.add("logo-ready");
+  }
+  src.onload = function () { imgReady = true; buildLogo(); };
+  src.onerror = tryLogo;
   tryLogo();
 
   var tmp = document.createElement("canvas");

@@ -86,6 +86,18 @@
   opacity: 1;
 }
 
+/* L'ago (e la sua luce) compare dopo la scritta: 0,9 s di ritardo, poi 1,2 s di dissolvenza */
+.logo__spike,
+.logo__needle {
+  opacity: 0;
+  transition: opacity 1.2s ease 0.9s;
+}
+
+.ng.logo-ready .logo__spike,
+.ng.logo-ready .logo__needle {
+  opacity: 1;
+}
+
 /* Alone che respira: la stessa immagine sfocata e più accesa dietro l'originale */
 .logo__halo {
   filter: blur(calc(1.66667 * var(--u))) brightness(1.7) saturate(1.5);
@@ -144,7 +156,7 @@
 /* Menu da videogioco: tre voci una sotto l'altra, 450x60 px, distanza 20 px */
 .ng__menu {
   position: absolute;
-  top: calc(50% + calc(7.8125 * var(--u))); /* 150 px sotto il centro */
+  top: calc(50% + calc(6.25 * var(--u))); /* 120 px sotto il centro */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
