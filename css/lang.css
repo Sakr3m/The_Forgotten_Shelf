@@ -18,10 +18,10 @@
   display: flex;
   align-items: center;
   gap: 0.9375em; /* 15 px tra bandiera e codice */
-  /* riquadro 170x45 px a 1920 di larghezza (il bordo destro resta fermo, cresce verso sinistra),
+  /* riquadro 150x50 px a 1920 di larghezza (il bordo destro resta fermo, cresce verso sinistra),
      uguale per tutte le lingue: cambia solo con la risoluzione */
-  width: 8.85417vw;
-  height: 2.34375vw;
+  width: 7.8125vw;   /* 150 px */
+  height: 2.60417vw; /* 50 px */
   margin: 0;
   padding: 0 1.22em 0 1.4375em; /* bandiera a 25 px dal bordo sinistro, freccia a 20 px da destra */
   font: inherit;
@@ -125,7 +125,7 @@
   display: flex;
   align-items: center;
   gap: 1.25em;
-  height: 2.8125em; /* come il riquadro: 45 px a 1920 */
+  height: 3.125em; /* come il riquadro: 50 px a 1920 */
   white-space: nowrap;
 }
 
