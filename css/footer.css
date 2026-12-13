@@ -1,14 +1,18 @@
-/* Scritta fissa in basso al centro ("Work in progress") */
+/* Parte fissa in basso al centro: sopra la scritta "Work in progress", sotto la barra di ricerca "Muro dei Desideri".
+   Misure a 1920 di larghezza: barra 500x50 px, bordo 2 px, a 30 px dal bordo basso (stessa fascia dei pallini),
+   scritta 30 px sopra la barra. Tutto in vw, quindi scala con la risoluzione. */
 
 .site-footer {
   position: fixed;
   left: 0;
   right: 0;
-  /* stessa distanza dal bordo che hanno in alto tendina lingua e Coffee */
+  /* stessa distanza dal bordo dei pallini in basso e della tendina lingue in alto */
   bottom: 1.5625vw;
   z-index: 10;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5625vw; /* 30 px tra la scritta e la barra */
   pointer-events: none;
 }
 
@@ -23,7 +27,42 @@
   color: rgba(217, 197, 138, 0.55);
 }
 
-/* Su mobile il sito non si apre: la scritta non compare */
+/* Barra di ricerca "Muro dei Desideri" (per ora spenta) */
+.wall {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 26.04167vw;  /* 500 px */
+  height: 2.60417vw;  /* 50 px */
+  padding: 0 1.30208vw; /* 25 px ai lati */
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(212, 178, 92, 0.3);
+  color: rgba(217, 197, 138, 0.5);
+  cursor: not-allowed;
+  user-select: none;
+}
+
+.wall__text {
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 0.78125vw; /* 15 px */
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.wall__icon {
+  flex: none;
+  width: 1.30208vw; /* 25 px */
+  height: 1.30208vw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* Su mobile il sito non si apre: niente scritta né barra */
 .is-mobile .site-footer {
   display: none;
 }

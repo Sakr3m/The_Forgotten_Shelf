@@ -88,6 +88,10 @@
   var footer = [
     '<footer class="site-footer">',
     '<p data-i18n="footer.wip">Work in progress</p>',
+    '<div class="wall is-off" id="wall" role="search" aria-disabled="true">',
+    '<span class="wall__text" data-i18n="wall.label">Wall of Wishes</span>',
+    '<svg class="wall__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
+    '</div>',
     '</footer>'
   ].join("\n");
 
