@@ -7,6 +7,34 @@
   padding-top: 7.8125vw; /* 150 px */
 }
 
+/* Introduzione sotto il titolo: riflessione in prima persona, firmata a destra */
+.rb__intro {
+  width: 46.875vw; /* 900 px */
+  margin: 3.125vw 0 0; /* 60 px sotto il titolo */
+  padding: 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: 1.5625vw; /* 30 px */
+  line-height: 1.5; /* 45 px */
+  text-align: center;
+  color: rgba(217, 197, 138, 0.9);
+  text-shadow: 0 0 0.52083vw rgba(255, 220, 140, 0.25);
+}
+
+.rb__intro p {
+  margin: 0;
+  text-wrap: balance; /* righe bilanciate: niente parola sola nell'ultima riga */
+}
+
+.rb__sign {
+  margin-top: 1.5625vw; /* 30 px */
+  font-size: 1.04167vw; /* 20 px */
+  letter-spacing: 0.2em; /* 4 px */
+  text-align: right;
+  text-transform: uppercase;
+  color: rgba(217, 197, 138, 0.6);
+}
+
 .rb__list {
   display: grid;
   grid-template-columns: repeat(3, 20.83333vw); /* 400 px */
