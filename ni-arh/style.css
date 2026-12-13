@@ -36,12 +36,12 @@
   width: calc(51.85185 * var(--u)); /* 995,56 px: l'altezza viene 560 px */
   aspect-ratio: 1920 / 1080;
   top: calc(50% - calc(17.70833 * var(--u))); /* all'inizio la scatola parte da y 200 (a 1080): centro 60 px sopra il centro della pagina */
-  transition: top 1.2s cubic-bezier(0.45, 0.05, 0.2, 1);
+  transition: transform 1.2s cubic-bezier(0.45, 0.05, 0.2, 1); /* sale con transform (lo fa la scheda grafica), non con top (che farebbe ricalcolare tutto a ogni fotogramma) */
   pointer-events: none;
 }
 
 .ng.is-entered .logo {
-  top: calc(50% - calc(13.54167 * var(--u)) - calc(13.02083 * var(--u))); /* dopo il click la scatola sta a y 30: sale di 170 px */
+  transform: translateY(calc(-8.85417 * var(--u))); /* dopo il click la scatola sta a y 30: sale di 170 px (a 1920x1080) */
 }
 
 .logo > * {
@@ -88,7 +88,11 @@
 .logo__needle,
 .logo__halo2 {
   opacity: 0;
-  will-change: opacity, filter; /* il livello è già pronto prima che parta la dissolvenza */
+  will-change: opacity; /* il livello è già pronto prima che parta la dissolvenza */
+}
+
+.logo__spike {
+  will-change: opacity, filter; /* solo l'ago passa da sfocato a nitido */
 }
 
 /* Prima l'ago compare "spento": scuro, poco colorato e molto sfocato; poi si mette a fuoco e si accende fino ai colori pieni.
@@ -113,8 +117,13 @@
 
 /* Alone che respira: la stessa immagine sfocata e più accesa dietro l'originale (uno per il Titolo, uno per l'Ago) */
 .logo__halo {
-  filter: blur(calc(1.66667 * var(--u))) brightness(1.7) saturate(1.5);
+  filter: blur(calc(1.66667 * var(--u))) brightness(1.7) saturate(1.5); /* solo se il browser non sa sfocare dentro il canvas */
   opacity: 0;
+}
+
+/* Di solito la sfocatura è già dentro il canvas (la fa script.js una volta sola): il filtro CSS sarebbe lavoro inutile a ogni fotogramma */
+.ng.halo-baked .logo__halo {
+  filter: none;
 }
 
 .ng.logo-ready .logo__halo:not(.logo__halo2) {
@@ -135,15 +144,7 @@
   50%      { opacity: 0.72; }
 }
 
-/* Ago: la luce che sale è disegnata da ni-arh/script.js; qui il bagliore che pulsa attorno alla sagoma */
-.logo__needle {
-  animation: ng-needle 3.2s ease-in-out infinite;
-}
-
-@keyframes ng-needle {
-  0%, 100% { filter: drop-shadow(0 0 calc(0.41667 * var(--u)) rgba(150, 230, 255, 0.75)) drop-shadow(0 0 calc(1.45833 * var(--u)) rgba(90, 170, 255, 0.45)); }
-  50%      { filter: drop-shadow(0 0 calc(0.72917 * var(--u)) rgba(190, 245, 255, 0.95)) drop-shadow(0 0 calc(2.70833 * var(--u)) rgba(110, 190, 255, 0.75)); }
-}
+/* Ago: la luce che sale e il bagliore che pulsa attorno sono disegnati da ni-arh/script.js (con needle-glow-near.png e needle-glow-far.png) */
 
 /* ---------- Scritta e menu ---------- */
 .ng__hint {

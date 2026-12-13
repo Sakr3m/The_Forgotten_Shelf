@@ -37,7 +37,7 @@
   var needleC = document.getElementById("logo-needle");
   var goldC = document.getElementById("logo-gold");
   var W = LOGO.w, H = LOGO.h;
-  var needleMask = null, goldMask = null;
+  var needleMask = null, goldMask = null, glowNear = null, glowFar = null;
   var burstAt = -1e9;     // istante del lampo di luce (click)
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -49,10 +49,13 @@
     im.src = src;
   }
 
-  var pending = 2;
+  var pending = 4;
   function maskArrived() { if (--pending === 0) startEffects(); }
   loadMask("needle.png", function (im) { needleMask = im; maskArrived(); });
   loadMask("gold.png", function (im) { goldMask = im; maskArrived(); });
+  // bagliore attorno all'ago: la stessa sagoma già sfocata (stretto e largo), così il browser non deve sfocare a ogni fotogramma
+  loadMask("needle-glow-near.png", function (im) { glowNear = im; maskArrived(); });
+  loadMask("needle-glow-far.png", function (im) { glowFar = im; maskArrived(); });
 
   /* Carica un file dal bucket provando le cartelle una dopo l'altra. Le immagini vengono solo
      disegnate sui livelli (mai lette pixel per pixel), quindi non serve il CORS. */
@@ -70,6 +73,22 @@
   /* Il Titolo e l'Ago si scaricano insieme, ma la pagina parte solo quando c'è il Titolo.
      Se l'Ago è già arrivato compare 1 s dopo il Titolo; se arriva più tardi compare appena arriva. */
   var halo2 = document.getElementById("logo-halo2");
+
+  // Gli aloni sono la stessa immagine sfocata e più accesa. Dove il canvas lo permette la sfocatura si fa UNA volta qui,
+  // invece di lasciarla al browser a ogni fotogramma (filtro CSS): stessa resa, molto meno lavoro.
+  // Dove non è supportato (es. Safari) resta il filtro CSS di prima.
+  var bakeHalo = typeof CanvasRenderingContext2D !== "undefined" && "filter" in CanvasRenderingContext2D.prototype;
+  function paintHalo(c, img) {
+    var g = c.getContext("2d");
+    if (bakeHalo) {
+      g.filter = "blur(" + (32 * W / 995.56).toFixed(2) + "px) brightness(1.7) saturate(1.5)"; // 32 px sul canvas mostrato a 995,56 px
+      g.drawImage(img, 0, 0, W, H);
+      g.filter = "none";
+      page.classList.add("halo-baked");
+    } else {
+      g.drawImage(img, 0, 0, W, H);
+    }
+  }
   var needleT0 = -1;  // istante in cui l'ago compare (la prima fascia di luce parte da lì)
   var titleShownAt = 0, spikeImg = null, spikeTried = false, spikeReady = false, spikeShown = false;
 
@@ -80,7 +99,7 @@
     if (!img) { if (window.console) console.warn("Ni'Arh: file dell'ago non trovato su R2:", LOGO.spike); return; }
     var ready = function () {
       spikeC.getContext("2d").drawImage(img, 0, 0, W, H);
-      halo2.getContext("2d").drawImage(img, 0, 0, W, H);
+      paintHalo(halo2, img);
       spikeReady = true;
       showSpike();
     };
@@ -102,7 +121,7 @@
   loadFromBucket(LOGO.title, function (img) {
     if (!img) { if (window.console) console.warn("Ni'Arh: file del titolo non trovato su R2:", LOGO.title); return; } // la pagina non parte
     art.getContext("2d").drawImage(img, 0, 0, W, H);
-    halo.getContext("2d").drawImage(img, 0, 0, W, H);
+    paintHalo(halo, img);
     if (window.console && Math.abs(img.naturalWidth / img.naturalHeight - W / H) > 0.01) {
       console.warn("Ni'Arh: il titolo non ha le proporzioni 16:9, gli effetti di luce non combaciano", img.naturalWidth, img.naturalHeight);
     }
@@ -164,11 +183,11 @@
   var showShape = /[?&]sagoma\b/.test(window.location.search);
 
   var t0 = performance.now();
+  var goldDrawn = false;
 
   function frame(now) {
     var t = (now - t0) / 1000, sinceBurst = (now - burstAt) / 1000;
     nctx.globalCompositeOperation = "source-over"; nctx.clearRect(0, 0, W, H);
-    gctx.globalCompositeOperation = "source-over"; gctx.clearRect(0, 0, W, H);
 
     if (needleMask) {
       // corpo luminoso dell'ago, che pulsa; più forte nel lampo del click
@@ -176,8 +195,17 @@
       var base = 0.22 + (reduceMotion ? 0 : 0.10 * Math.sin(t * 2.0)) + 0.55 * burst;
       nctx.drawImage(needleMask, 0, 0, W, H);
       nctx.globalCompositeOperation = "source-in";
-      nctx.fillStyle = "rgba(175,232,255," + clamp(base, 0, 1).toFixed(3) + ")";
+      var bodyA = clamp(base, 0, 1);
+      nctx.fillStyle = "rgba(175,232,255," + bodyA.toFixed(3) + ")";
       nctx.fillRect(0, 0, W, H);
+
+      // bagliore che respira attorno all'ago, dietro al corpo (prima: filtro CSS animato; ora immagini già sfocate, cambia solo l'intensità)
+      var breath = reduceMotion ? 0 : (1 - Math.cos(t * 2 * Math.PI / 3.2)) / 2; // 0..1 ogni 3,2 s
+      nctx.globalCompositeOperation = "destination-over";
+      if (reduceMotion) { glowNear = glowFar = null; } // con "meno animazioni" il bagliore non c'era e non c'è
+      if (glowNear) { nctx.globalAlpha = clamp((0.65 + 0.40 * breath) * bodyA * 1.3, 0, 1); nctx.drawImage(glowNear, 0, 0, W, H); }
+      if (glowFar)  { nctx.globalAlpha = clamp((0.38 + 0.44 * breath) * bodyA * 1.6, 0, 1); nctx.drawImage(glowFar, 0, 0, W, H); }
+      nctx.globalAlpha = 1;
 
       var ph = needleT0 >= 0 ? (((now - needleT0) / 1000) % 4.4) / 1.9 : 2; // ogni 4,4 s sale una fascia di luce (1,9 s per arrivare in cima); la prima parte quando l'ago è comparso
       if (!reduceMotion) {
@@ -223,8 +251,14 @@
     if (goldMask && !reduceMotion) {
       // fascia di luce diagonale che scorre sulle lettere (come nella vecchia home)
       var gp = ((t + 4.5) % 7.0) / 2.6;   // t parte quando compare il Titolo: la prima fascia passa dopo 2,5 s
-      if (gp <= 1) goldBand(gp, 0.8);
-      if (sinceBurst >= 0.2 && sinceBurst < 2.2) goldBand((sinceBurst - 0.2) / 2.0, 0.9);
+      var goldOn = gp <= 1 || (sinceBurst >= 0.2 && sinceBurst < 2.2);
+      // il livello si ridisegna solo mentre una fascia passa (e un'ultima volta per svuotarlo): il resto del tempo resta fermo
+      if (goldOn || goldDrawn) {
+        gctx.globalCompositeOperation = "source-over"; gctx.clearRect(0, 0, W, H);
+        if (gp <= 1) goldBand(gp, 0.8);
+        if (sinceBurst >= 0.2 && sinceBurst < 2.2) goldBand((sinceBurst - 0.2) / 2.0, 0.9);
+        goldDrawn = goldOn;
+      }
     }
 
     if (!reduceMotion) requestAnimationFrame(frame);
