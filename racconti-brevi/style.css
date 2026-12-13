@@ -36,7 +36,7 @@
 
 /* Riflessione in prima persona, firmata a destra */
 .rb__intro {
-  width: 46.875vw; /* 900 px */
+  width: 36.45833vw; /* 700 px */
   margin: 0;
   padding: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
