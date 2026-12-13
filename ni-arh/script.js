@@ -221,7 +221,7 @@
       var tipA = 0.35 + (reduceMotion ? 0 : 0.2 * Math.sin(t * 3.1)) + 0.6 * near;
       var tx = LOGO.tip.x, ty = LOGO.tip.y;
       nctx.globalCompositeOperation = "lighter";
-      var R = 27;   // misura fissa: la luce sulla punta lampeggia (cambia solo l'intensità), non si allarga
+      var R = 25;   // misura fissa: la luce sulla punta lampeggia (cambia solo l'intensità), non si allarga
       var gr = nctx.createRadialGradient(tx, ty, 0, tx, ty, R);
       gr.addColorStop(0, "rgba(235,252,255," + clamp(tipA, 0, 1).toFixed(3) + ")");
       gr.addColorStop(1, "rgba(120,200,255,0)");
@@ -230,7 +230,7 @@
       nctx.strokeStyle = "rgba(235,252,255," + clamp(tipA * 0.9, 0, 1).toFixed(3) + ")";
       nctx.lineWidth = 1.5;
       nctx.lineCap = "round";
-      var L = 24;
+      var L = 25;
       nctx.beginPath();
       nctx.moveTo(tx - L, ty); nctx.lineTo(tx + L, ty);
       nctx.moveTo(tx, ty - L * 1.5); nctx.lineTo(tx, ty + L * 0.9);
