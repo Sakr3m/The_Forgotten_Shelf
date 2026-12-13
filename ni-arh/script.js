@@ -160,6 +160,9 @@
     }, a);
   }
 
+  // Prova: aprendo la pagina con "?sagoma" in fondo all'indirizzo si vede in rosso la sagoma usata per la luce dell'ago
+  var showShape = /[?&]sagoma\b/.test(window.location.search);
+
   var t0 = performance.now();
 
   function frame(now) {
@@ -204,6 +207,17 @@
       nctx.moveTo(tx - L, ty); nctx.lineTo(tx + L, ty);
       nctx.moveTo(tx, ty - L * 1.5); nctx.lineTo(tx, ty + L * 0.9);
       nctx.stroke();
+    }
+
+    if (showShape && needleMask) {
+      var tg2 = tmp.getContext("2d");
+      tg2.globalCompositeOperation = "source-over"; tg2.clearRect(0, 0, W, H);
+      tg2.drawImage(needleMask, 0, 0, W, H);
+      tg2.globalCompositeOperation = "source-in";
+      tg2.fillStyle = "rgba(255,30,70,0.55)";
+      tg2.fillRect(0, 0, W, H);
+      nctx.globalCompositeOperation = "source-over";
+      nctx.drawImage(tmp, 0, 0);
     }
 
     if (goldMask && !reduceMotion) {
