@@ -23,14 +23,14 @@
 
 /* Posizione: Discord al posto che aveva Coffee, Coffee 30 px (a 1920) più a destra del suo bordo */
 .round-link--discord {
-  right: 6.25vw; /* 120 px */
-}
-
-.round-link--coffee {
   right: 2.34375vw; /* 45 px */
 }
 
-/* Solo nelle pagine interne: freccia per tornare al menu, terzo pallino, a sinistra di Discord (195 px da destra a 1920) */
+.round-link--coffee {
+  right: 6.25vw; /* 120 px */
+}
+
+/* Solo nelle pagine interne: freccia per tornare al menu, terzo pallino, a sinistra di Coffee (195 px da destra a 1920) */
 .round-link--back {
   right: 10.15625vw;
 }
