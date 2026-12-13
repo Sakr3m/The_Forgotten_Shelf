@@ -2,7 +2,7 @@
    scritta "Work in progress" in basso e messaggio di errore per i dispositivi non supportati.
    Si scrive qui una volta sola: ogni pagina (home e pagine interne) la inserisce da sé.
 
-   - Nella home basta <body>; nelle pagine interne <body data-shell="page"> aggiunge anche il pallino "torna al menu".
+   - Nella home basta <body>; nelle pagine interne <body data-shell="page"> rende acceso il pallino Home.
    - Le pagine dentro una cartella impostano prima window.TFS_BASE = "../" (percorso per tornare alla radice del sito). */
 
 (function () {
@@ -51,12 +51,6 @@
     ? '<a class="round-link round-link--home" id="home-link" href="' + base + 'index.html" data-i18n-label="home.label">' + homeIcon + '</a>'
     : '<a class="round-link round-link--home is-disabled is-off" id="home-link" aria-disabled="true" data-i18n-label="home.label">' + homeIcon + '</a>';
 
-  // Solo nelle pagine interne: freccia per tornare al menu principale della home
-  var back = isPage
-    ? '<a class="round-link round-link--back" id="back" href="' + base + 'index.html#menu" data-i18n-label="menu.label">' +
-      '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></a>'
-    : "";
-
   // Lettore musicale (logica in js/music.js, aspetto in css/music.css)
   var music = [
     '<section class="music is-empty" id="music" role="group" data-i18n-label="music.label">',
@@ -89,5 +83,5 @@
     '</section>'
   ].join("\n");
 
-  document.body.insertAdjacentHTML("afterbegin", lang + "\n" + round + "\n" + homeLink + "\n" + back + "\n" + music + "\n" + footer + "\n" + error);
+  document.body.insertAdjacentHTML("afterbegin", lang + "\n" + round + "\n" + homeLink + "\n" + music + "\n" + footer + "\n" + error);
 })();
