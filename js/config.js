@@ -27,6 +27,15 @@ window.TFS_CONFIG = {
     coffee: "https://ko-fi.com/the_forgotten_shelf"
   },
 
+  // Lettore musicale. I brani stanno su Cloudflare R2: per aggiungerne uno basta una riga qui sotto
+  // (src = indirizzo pubblico del file, title = nome del brano, game = gioco o album, facoltativo).
+  // Vuota = il lettore si vede ma i pulsanti restano spenti.
+  music: {
+    tracks: [
+      // { src: "https://pub-XXXX.r2.dev/nome-del-file.mp3", title: "Titolo del brano", game: "Gioco o album" }
+    ]
+  },
+
   // Lucine attorno al titolo
   sparkles: {
     maxParticles: 70,

@@ -1,0 +1,275 @@
+/* Lettore musicale, in alto a sinistra sotto i pallini (per ora: la posizione definitiva si decide dopo).
+   Misure a 1920 di larghezza: pannello 330 px, a 45 px dal bordo sinistro e 105 px dall'alto (30 px sotto i pallini).
+   Tutto è in vw, quindi scala con la risoluzione. Bordi a 2 px fissi, come pallini e tendina lingua. */
+
+.music {
+  position: fixed;
+  top: 5.46875vw;   /* 105 px */
+  left: 2.34375vw;  /* 45 px */
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52083vw;   /* 10 px */
+  width: 17.1875vw; /* 330 px */
+  padding: 0.625vw 0.72917vw; /* 12 px 14 px */
+  color: #d9c58a;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(212, 178, 92, 0.45);
+}
+
+/* In alto: pallino "continua cambiando pagina" + titolo e gioco del brano */
+.music__top {
+  display: flex;
+  align-items: center;
+  gap: 0.625vw; /* 12 px */
+  min-width: 0;
+}
+
+.music__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.music__title,
+.music__game {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: "Cormorant Garamond", var(--btn-font, Georgia), var(--serif);
+  font-weight: 700;
+}
+
+.music__title {
+  font-size: 0.9375vw; /* 18 px */
+  letter-spacing: 0.06em;
+  color: #ecd899;
+}
+
+.music__game {
+  font-size: 0.78125vw; /* 15 px */
+  letter-spacing: 0.08em;
+  color: rgba(217, 197, 138, 0.6);
+}
+
+.music__game:empty {
+  display: none;
+}
+
+/* Pulsanti tondi: stesso stile dei pallini in alto a sinistra */
+.music__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  width: 1.5625vw;  /* 30 px */
+  height: 1.5625vw;
+  color: #d9c58a;
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(212, 178, 92, 0.45);
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.music__btn svg {
+  width: 52%;
+  height: 52%;
+  fill: currentColor;
+}
+
+.music__btn:hover,
+.music__btn:focus-visible {
+  color: #fff6d6;
+  border-color: #f0d88a;
+  box-shadow: 0 0 1.2em rgba(255, 200, 100, 0.35);
+  outline: none;
+}
+
+.music__btn:active {
+  transform: scale(0.94);
+}
+
+/* Pallino "continua cambiando pagina": acceso = oro pieno, spento = tenue */
+.music__pin {
+  width: 1.35417vw; /* 26 px */
+  height: 1.35417vw;
+  color: rgba(217, 197, 138, 0.55);
+}
+
+.music__pin svg {
+  fill: none;
+}
+
+.music__pin[aria-pressed="true"] {
+  color: #fff6d6;
+  border-color: #f0d88a;
+  background: rgba(212, 178, 92, 0.22);
+  box-shadow: 0 0 0.9em rgba(255, 200, 100, 0.45);
+}
+
+/* Barra di avanzamento: la parte cliccabile è alta 12 px, la linea visibile 3 px */
+.music__bar {
+  position: relative;
+  height: 0.625vw; /* 12 px */
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+.music__bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0.15625vw; /* 3 px */
+  transform: translateY(-50%);
+  background: rgba(212, 178, 92, 0.3);
+}
+
+.music__fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 0.15625vw;
+  transform: translateY(-50%);
+  background: #d4b25c;
+  box-shadow: 0 0 0.5em rgba(255, 210, 120, 0.6);
+  transition: width 0.2s linear;
+}
+
+/* Pallino sulla barra: compare passandoci sopra o trascinando */
+.music__fill::after {
+  content: "";
+  position: absolute;
+  right: -0.26042vw;
+  top: 50%;
+  width: 0.52083vw; /* 10 px */
+  height: 0.52083vw;
+  transform: translateY(-50%) scale(0);
+  border-radius: 50%;
+  background: #fff6d6;
+  transition: transform 0.15s ease;
+}
+
+.music__bar:hover .music__fill::after,
+.music__bar:focus-visible .music__fill::after,
+.music__bar.is-scrubbing .music__fill::after {
+  transform: translateY(-50%) scale(1);
+}
+
+/* durante il trascinamento la barra segue il mouse subito, senza ritardo */
+.music__bar.is-scrubbing .music__fill {
+  transition: none;
+}
+
+/* Riga dei comandi */
+.music__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.625vw; /* 12 px */
+}
+
+.music__play {
+  width: 2.03125vw; /* 39 px */
+  height: 2.03125vw;
+}
+
+.music__icon-pause,
+.music.is-playing .music__icon-play {
+  display: none;
+}
+
+.music.is-playing .music__icon-pause {
+  display: block;
+}
+
+/* Volume: slider sottile a destra */
+.music__volume {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0 0 0 auto;
+  width: 5.20833vw; /* 100 px */
+  height: 0.9375vw;
+  background: transparent;
+  cursor: pointer;
+}
+
+.music__volume::-webkit-slider-runnable-track {
+  height: 0.15625vw;
+  background: rgba(212, 178, 92, 0.4);
+}
+
+.music__volume::-moz-range-track {
+  height: 0.15625vw;
+  background: rgba(212, 178, 92, 0.4);
+}
+
+.music__volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 0.625vw; /* 12 px */
+  height: 0.625vw;
+  margin-top: -0.234vw;
+  border: 0;
+  border-radius: 50%;
+  background: #d4b25c;
+}
+
+.music__volume::-moz-range-thumb {
+  width: 0.625vw;
+  height: 0.625vw;
+  border: 0;
+  border-radius: 50%;
+  background: #d4b25c;
+}
+
+.music__volume:focus-visible {
+  outline: none;
+}
+
+.music__volume:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0.8em rgba(255, 200, 100, 0.7);
+}
+
+/* Nessun brano ancora (playlist vuota in js/config.js): comandi spenti */
+.music.is-empty .music__btn:not(.music__pin),
+.music.is-empty .music__bar,
+.music.is-empty .music__volume {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* La pagina ha provato a riprendere la musica ma il browser l'ha bloccata: il tasto play pulsa,
+   basta un click ovunque (o sul tasto) per far ripartire dal punto giusto */
+.music.is-waiting .music__play {
+  border-color: #f0d88a;
+  animation: music-wait 1.6s ease-in-out infinite;
+}
+
+@keyframes music-wait {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 200, 100, 0); }
+  50%      { box-shadow: 0 0 1.1em rgba(255, 200, 100, 0.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music.is-waiting .music__play {
+    animation: none;
+    box-shadow: 0 0 1em rgba(255, 200, 100, 0.6);
+  }
+
+  .music__fill,
+  .music__fill::after {
+    transition: none;
+  }
+}
+
+/* Su mobile il sito non si apre: il lettore non compare */
+.is-mobile .music {
+  display: none;
+}

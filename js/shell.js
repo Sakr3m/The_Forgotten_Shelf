@@ -50,6 +50,25 @@
       '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></a>'
     : "";
 
+  // Lettore musicale (logica in js/music.js, aspetto in css/music.css)
+  var music = [
+    '<section class="music is-empty" id="music" role="group" data-i18n-label="music.label">',
+    '<div class="music__top">',
+    '<button class="music__btn music__pin" id="music-pin" type="button" aria-pressed="false" data-i18n-label="music.persist">',
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5c1.4 0 2.5 1.1 2.5 2.5v3l1.5 2.5v1H4v-1L5.5 7V4c0-1.4 1.1-2.5 2.5-2.5z" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linejoin="round"/><line x1="8" y1="10.5" x2="8" y2="14.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    '</button>',
+    '<div class="music__text"><span class="music__title" id="music-title">&mdash;</span><span class="music__game" id="music-game"></span></div>',
+    '</div>',
+    '<div class="music__bar" id="music-bar" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-label="music.seek"><div class="music__fill" id="music-fill"></div></div>',
+    '<div class="music__controls">',
+    '<button class="music__btn music__prev" id="music-prev" type="button" data-i18n-label="music.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6z"/><path d="M19 5v14L9 12z"/></svg></button>',
+    '<button class="music__btn music__play" id="music-play" type="button" aria-pressed="false" data-i18n-label="music.toggle"><svg class="music__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="music__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7z"/><path d="M13 5h4v14h-4z"/></svg></button>',
+    '<button class="music__btn music__next" id="music-next" type="button" data-i18n-label="music.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2z"/><path d="M5 5v14l10-7z"/></svg></button>',
+    '<input class="music__volume" id="music-volume" type="range" min="0" max="1" step="0.01" value="0.5" data-i18n-label="music.volume">',
+    '</div>',
+    '</section>'
+  ].join("\n");
+
   var footer = [
     '<footer class="site-footer">',
     '<p data-i18n="footer.wip">Work in progress</p>',
@@ -63,5 +82,5 @@
     '</section>'
   ].join("\n");
 
-  document.body.insertAdjacentHTML("afterbegin", lang + "\n" + round + "\n" + back + "\n" + footer + "\n" + error);
+  document.body.insertAdjacentHTML("afterbegin", lang + "\n" + round + "\n" + back + "\n" + music + "\n" + footer + "\n" + error);
 })();
