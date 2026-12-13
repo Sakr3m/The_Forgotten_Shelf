@@ -28,8 +28,9 @@
     page.classList.add("is-entered"); // il resto lo fa il css (dissolvenze di durata --fade-ms)
   }
 
-  // Selettore lingua, lettore, pallini e barra stanno fuori da #rb-welcome, quindi i loro click non entrano qui
-  welcome.addEventListener("click", enter);
+  // Vale tutta la pagina (come nella home e in Ni'Arh), non solo la scritta. Selettore lingua, lettore, pallini e barra
+  // stanno fuori da #page, quindi i loro click non entrano qui; i generi e il titolo sono nascosti finché non si entra.
+  page.addEventListener("click", enter);
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " ") return;
     if (e.target.closest && e.target.closest(".lang, .music, .round-link, .wall, button, a, input, select, textarea, [role=slider]")) return;

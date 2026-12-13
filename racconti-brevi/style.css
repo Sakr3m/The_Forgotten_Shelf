@@ -14,11 +14,20 @@
   white-space: nowrap;
 }
 
-.rb__welcome {
-  position: relative; /* la riflessione sta al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
+/* Prima del click vale tutta la pagina per entrare (come nella home) */
+.rb {
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+.rb.is-entered {
+  cursor: default;
+  user-select: auto;
+}
+
+.rb__welcome {
+  position: relative; /* la riflessione sta al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
 }
 
 /* Dopo il click la riflessione resta dov'è: svanisce solo "Clicca per entrare" (il suo spazio resta, così nulla si sposta) */
@@ -34,7 +43,6 @@
 }
 
 .rb.is-entered .rb__welcome {
-  cursor: default;
   user-select: text;
   transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s;
 }
