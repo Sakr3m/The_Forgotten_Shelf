@@ -77,12 +77,12 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
-    color 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.2s ease,
-    text-shadow 0.3s ease,
-    background-position 0.9s ease;
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    text-shadow 0.25s ease,
+    background-position 1s ease; /* fascia di luce che scorre: 1 secondo */
 }
 
 /* Seconda cornice sottile all'interno */
@@ -92,7 +92,7 @@
   inset: 0.463em; /* 10 px */
   border: 1px solid rgba(212, 178, 92, 0.3);
   pointer-events: none;
-  transition: border-color 0.3s ease;
+  transition: border-color 0.25s ease;
 }
 
 /* Ornamenti: angoli ad arabesco, "pallini" sul bordo alto, rombi ai lati e in basso.
@@ -130,7 +130,7 @@
     center bottom 0.7213em,
     left 0.7259em center,
     right 0.7259em center;
-  transition: opacity 0.3s ease, filter 0.3s ease;
+  transition: opacity 0.25s ease, filter 0.25s ease;
 }
 
 .menu-button:hover,
@@ -142,7 +142,6 @@
   box-shadow:
     0 0 2em rgba(255, 200, 100, 0.35),
     inset 0 0 1.8em rgba(255, 200, 100, 0.14);
-  transform: translateY(-2px);
 }
 
 .menu-button:hover::before,

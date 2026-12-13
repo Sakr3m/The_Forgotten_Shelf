@@ -18,7 +18,7 @@
   border-radius: 50%;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 /* Posizione: Discord al posto che aveva Coffee, Coffee 30 px (a 1920) più a destra del suo bordo */
@@ -65,7 +65,6 @@
   border-color: #f0d88a;
   box-shadow: 0 0 1.2em rgba(255, 200, 100, 0.35);
   outline: none;
-  transform: translateY(-1px);
 }
 
 .round-link:not(.is-disabled):active {

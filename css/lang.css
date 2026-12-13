@@ -86,7 +86,7 @@
   white-space: nowrap;
   cursor: pointer;
   outline: none;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition: color 0.25s ease, background 0.25s ease;
 }
 
 .lang__option:hover,
