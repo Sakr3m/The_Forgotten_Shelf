@@ -1,7 +1,7 @@
 /* Logica solo della pagina "Ni'Arh" (quella comune a tutte le pagine interne sta in js/page.js).
    I dati (testi, nemici, missioni) andranno in file .json dentro questa cartella, non qui dentro.
 
-   1) Granelli di terra attorno al titolo (canvas #soil)
+   1) Granelli di terra attorno al titolo (canvas #soil), con scosse di terremoto ogni tanto
    2) Schermata del titolo: il click fa salire il titolo, svanire l'hint e comparire menu, lettore, pallini e barra
    3) Menu da videogioco: frecce su/giù per scegliere, Invio per confermare */
 
@@ -25,8 +25,10 @@
   /* ---------- 1) Granelli di terra ---------- */
 
   var SOIL = {
-    maxParticles: 40,
-    colors: ["201, 165, 116", "154, 114, 72", "122, 86, 54", "92, 61, 37", "70, 47, 28"]
+    maxParticles: 40, // sale fino a 150 durante le scosse
+    colors: ["201, 165, 116", "154, 114, 72", "122, 86, 54", "92, 61, 37", "70, 47, 28"],
+    // Terremoto: una scossa di 2 secondi, la prima dopo 2 secondi, poi una ogni 6-9 secondi
+    quake: { firstMs: 2000, minGapMs: 6000, maxGapMs: 9000, durationMs: 2000, burst: 70 }
   };
 
   function startSoil() {
@@ -35,6 +37,9 @@
     var w = 0, h = 0, scale = 1;
     var grains = [];
     var last = performance.now();
+    var content = document.getElementById("ng-content");
+    var quakeStart = -1;           // istante d'inizio della scossa in corso (-1 = nessuna)
+    var nextQuake = last + SOIL.quake.firstMs;
 
     function resize() {
       w = canvas.clientWidth;
@@ -47,7 +52,7 @@
     window.addEventListener("resize", resize);
 
     // Un granello nasce dentro un'area un po' più larga del titolo (che dopo il click sale: si legge ogni volta)
-    function spawn() {
+    function spawn(burst) {
       var r = title.getBoundingClientRect();
       var padX = r.width * 0.08;
       var big = Math.random() < 0.12;
@@ -61,15 +66,17 @@
       }
       return {
         x: r.left - padX + Math.random() * (r.width + padX * 2),
-        y: r.top + r.height * (0.15 + Math.random() * 0.85),
-        vx: (Math.random() - 0.5) * 8 * scale,
-        vy: (-4 + Math.random() * 6) * scale, // px al secondo: salgono appena, poi la gravità vince
+        // i granelli della scossa saltano dalla parte bassa delle lettere (dove "poggia" la terra)
+        y: burst ? r.top + r.height * (0.6 + Math.random() * 0.4) : r.top + r.height * (0.15 + Math.random() * 0.85),
+        vx: (Math.random() - 0.5) * (burst ? 90 : 8) * scale,
+        vy: burst ? -(100 + Math.random() * 140) * scale : (-4 + Math.random() * 6) * scale, // px al secondo
+        gk: burst ? 8 : 1, // moltiplicatore di gravità: i granelli saltati ricadono in fretta
         spin: (Math.random() - 0.5) * 1.6,
         rot: Math.random() * Math.PI * 2,
         points: points,
         color: SOIL.colors[Math.floor(Math.random() * SOIL.colors.length)],
         life: 0,
-        ttl: 4 + Math.random() * 5
+        ttl: burst ? 1.8 + Math.random() * 1.4 : 4 + Math.random() * 5
       };
     }
 
@@ -79,15 +86,44 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      if (grains.length < SOIL.maxParticles && Math.random() < 0.25) grains.push(spawn());
+      // Scossa: parte a intervalli casuali, ha un'intensità che sale subito e poi si spegne
+      var intensity = 0;
+      if (quakeStart < 0 && now >= nextQuake) {
+        quakeStart = now;
+        for (var j = 0; j < grains.length; j++) { // i granelli già in giro saltano
+          grains[j].vy -= (30 + Math.random() * 50) * scale;
+          grains[j].vx += (Math.random() - 0.5) * 40 * scale;
+        }
+        for (var b = 0; b < SOIL.quake.burst; b++) grains.push(spawn(true));
+      }
+      if (quakeStart >= 0) {
+        var qt = (now - quakeStart) / SOIL.quake.durationMs;
+        if (qt >= 1) {
+          quakeStart = -1;
+          nextQuake = now + SOIL.quake.minGapMs + Math.random() * (SOIL.quake.maxGapMs - SOIL.quake.minGapMs);
+        } else {
+          intensity = Math.min(qt / 0.08, 1) * Math.pow(1 - qt, 1.3);
+          if (Math.random() < 0.4 * intensity) grains.push(spawn(true)); // continua a staccarsi terra mentre trema
+        }
+      }
+      // L'alone di terra dietro al titolo trema insieme (solo lui: il titolo resta fermo)
+      var qx = intensity * 14 * scale * (Math.sin(now / 17) + 0.6 * Math.sin(now / 11));
+      var qy = intensity * 9 * scale * (Math.sin(now / 13) + 0.6 * Math.sin(now / 7));
+      content.style.setProperty("--qx", qx.toFixed(2) + "px");
+      content.style.setProperty("--qy", qy.toFixed(2) + "px");
+      content.style.setProperty("--qglow", (1 + intensity * 0.8).toFixed(2)); // l'alone si accende un po' nella scossa
+
+      if (grains.length < SOIL.maxParticles && Math.random() < 0.25) grains.push(spawn(false));
+      if (grains.length > 150) grains.splice(0, grains.length - 150);
 
       for (var i = grains.length - 1; i >= 0; i--) {
         var g = grains[i];
         g.life += dt;
         if (g.life >= g.ttl) { grains.splice(i, 1); continue; }
-        g.vy += 14 * scale * dt; // gravità leggera
-        g.x += g.vx * dt;
-        g.y += g.vy * dt;
+        g.vy += 14 * g.gk * scale * dt; // gravità leggera
+        // durante la scossa ogni granello vibra
+        g.x += g.vx * dt + (Math.random() - 0.5) * 9 * intensity * scale;
+        g.y += g.vy * dt + (Math.random() - 0.5) * 7 * intensity * scale;
         g.rot += g.spin * dt;
         var t = g.life / g.ttl;
         var alpha = Math.min(t / 0.15, (1 - t) / 0.35, 1) * 0.9; // sale e sparisce piano

@@ -47,6 +47,9 @@
   height: 120%;
   background: radial-gradient(ellipse at center, rgba(120, 80, 44, 0.32) 0%, rgba(120, 80, 44, 0) 65%);
   pointer-events: none;
+  /* --qx e --qy li scrive ni-arh/script.js durante le scosse di terremoto */
+  transform: translate(var(--qx, 0px), var(--qy, 0px));
+  filter: brightness(var(--qglow, 1));
   animation: ng-breathe 6s ease-in-out infinite;
 }
 
