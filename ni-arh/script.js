@@ -25,7 +25,7 @@
   /* ---------- 1) Granelli di terra ---------- */
 
   var SOIL = {
-    maxParticles: 90,
+    maxParticles: 40,
     colors: ["201, 165, 116", "154, 114, 72", "122, 86, 54", "92, 61, 37", "70, 47, 28"]
   };
 
@@ -50,8 +50,8 @@
     function spawn() {
       var r = title.getBoundingClientRect();
       var padX = r.width * 0.08;
-      var big = Math.random() < 0.18;
-      var size = (big ? 4 + Math.random() * 4 : 1.2 + Math.random() * 2.6) * scale;
+      var big = Math.random() < 0.12;
+      var size = (big ? 3 + Math.random() * 2.5 : 1 + Math.random() * 1.8) * scale;
       var points = [];
       var n = 5 + Math.floor(Math.random() * 3);
       for (var i = 0; i < n; i++) {
@@ -79,7 +79,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      if (grains.length < SOIL.maxParticles && Math.random() < 0.6) grains.push(spawn());
+      if (grains.length < SOIL.maxParticles && Math.random() < 0.25) grains.push(spawn());
 
       for (var i = grains.length - 1; i >= 0; i--) {
         var g = grains[i];

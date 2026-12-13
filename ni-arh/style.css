@@ -23,7 +23,7 @@
   pointer-events: none;
 }
 
-/* Titolo e hint: stessa disposizione della home (titolo, 75 px, hint). Dopo il click il gruppo sale di 140 px */
+/* Titolo e hint: stessa disposizione della home (titolo, 75 px, hint). Dopo il click il gruppo sale di 138 px */
 .ng__content {
   position: relative;
   display: flex;
@@ -34,7 +34,7 @@
 }
 
 .ng.is-entered .ng__content {
-  transform: translateY(-7.29167vw); /* -140 px */
+  transform: translateY(-7.1875vw); /* -138 px: con il menu a 480 px dà 100 px tra le lettere del titolo e la prima voce */
 }
 
 /* Alone di terra calda dietro al titolo, che respira piano */
@@ -106,7 +106,7 @@
 /* Menu da videogioco: tre voci una sotto l'altra, 450x60 px, distanza 20 px */
 .ng__menu {
   position: absolute;
-  top: 26.5625vw; /* 510 px */
+  top: 25vw; /* 480 px */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
