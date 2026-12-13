@@ -151,7 +151,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(50% + calc(13.02083 * var(--u))); /* 250 px sotto il centro */
+  top: calc(50% + calc(13.07292 * var(--u))); /* 251 px sotto il centro: dalla punta degli ornamenti al testo restano 70 px visibili */
   margin: 0;
   text-align: center;
   transition: opacity var(--fade-ms) ease;
@@ -167,7 +167,7 @@
 
 .ng__hint-text {
   display: inline-block;
-  font-size: calc(1.04167 * var(--u)); /* 20 px */
+  font-size: 1.04167vw; /* 20 px: in vw (non in --u) così è identico a quello della home e di Racconti brevi in ogni finestra */
   white-space: nowrap;
   letter-spacing: 0.34867em; /* 7 px */
   line-height: 1.25; /* 25 px */

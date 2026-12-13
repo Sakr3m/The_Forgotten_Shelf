@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3.90625vw; /* 75 px a 1920 */
+  gap: 2.1875vw; /* 42 px a 1920: dalle lettere al testo dell'hint restano 70 px visibili */
   transition: opacity var(--fade-ms) ease;
 }
 
