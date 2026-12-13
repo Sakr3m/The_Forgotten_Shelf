@@ -1,7 +1,7 @@
 /* Logica solo della pagina "Ni'Arh" (quella comune a tutte le pagine interne sta in js/page.js).
    I dati (testi, nemici, missioni) andranno in file .json dentro questa cartella, non qui dentro.
 
-   1) Granelli di terra attorno al titolo (canvas #soil), con scosse di terremoto ogni tanto
+   1) Terremoto: ogni tanto la terra dietro al titolo trema e si aprono dei solchi (canvas #soil)
    2) Schermata del titolo: il click fa salire il titolo, svanire l'hint e comparire menu, lettore, pallini e barra
    3) Menu da videogioco: frecce su/giù per scegliere, Invio per confermare */
 
@@ -22,129 +22,141 @@
   var fadeMs = reduceMotion ? 0 : cfg.transition.fadeMs;
   document.documentElement.style.setProperty("--fade-ms", fadeMs + "ms");
 
-  /* ---------- 1) Granelli di terra ---------- */
+  /* ---------- 1) Terremoto: solchi nella terra dietro al titolo ---------- */
 
-  var SOIL = {
-    maxParticles: 40, // sale fino a 150 durante le scosse
-    colors: ["201, 165, 116", "154, 114, 72", "122, 86, 54", "92, 61, 37", "70, 47, 28"],
-    // Terremoto: una scossa di 2 secondi, la prima dopo 2 secondi, poi una ogni 6-9 secondi
-    quake: { firstMs: 2000, minGapMs: 6000, maxGapMs: 9000, durationMs: 2000, burst: 70 }
+  var QUAKE = {
+    firstMs: 2000,      // prima scossa, dopo l'apertura della pagina
+    minGapMs: 6000,     // poi una scossa ogni 6-9 secondi (a caso)
+    maxGapMs: 9000,
+    shakeMs: 2000,      // durata del tremore dell'alone
+    growMs: 700,        // tempo in cui i solchi si aprono
+    lifeMs: 4000        // vita totale di un solco (gli ultimi 1,2 secondi svanisce)
   };
 
-  function startSoil() {
+  function startQuake() {
     var ctx = canvas.getContext("2d");
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = 0, h = 0, scale = 1;
-    var grains = [];
-    var last = performance.now();
     var content = document.getElementById("ng-content");
-    var quakeStart = -1;           // istante d'inizio della scossa in corso (-1 = nessuna)
-    var nextQuake = last + SOIL.quake.firstMs;
+    var w = 0, h = 0, scale = 1;
+    var sets = [];                      // un insieme di solchi per ogni scossa
+    var shakeStart = -1;                // istante d'inizio del tremore (-1 = fermo)
+    var nextQuake = performance.now() + QUAKE.firstMs;
 
     function resize() {
       w = canvas.clientWidth;
       h = canvas.clientHeight;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
-      scale = w / 1920; // le dimensioni dei granelli seguono la larghezza dello schermo
+      scale = w / 1920; // lunghezze e spessori seguono la larghezza dello schermo
     }
     resize();
     window.addEventListener("resize", resize);
 
-    // Un granello nasce dentro un'area un po' più larga del titolo (che dopo il click sale: si legge ogni volta)
-    function spawn(burst) {
-      var r = title.getBoundingClientRect();
-      var padX = r.width * 0.08;
-      var big = Math.random() < 0.12;
-      var size = (big ? 3 + Math.random() * 2.5 : 1 + Math.random() * 1.8) * scale;
-      var points = [];
-      var n = 5 + Math.floor(Math.random() * 3);
+    // Un solco è una spezzata irregolare che si assottiglia verso la punta, con qualche diramazione.
+    // Ogni segmento ha un istante (ts..te) in cui si apre: 0 = origine, 1 = punta del solco principale.
+    function crack(ox, oy, angle, length, width, t0, t1, depth, out) {
+      var step = 22 * scale;
+      var n = Math.max(4, Math.round(length / step));
+      var x = ox, y = oy, a = angle;
       for (var i = 0; i < n; i++) {
-        var a = (i / n) * Math.PI * 2;
-        var rr = size * (0.6 + Math.random() * 0.6); // forma irregolare, come una zolletta
-        points.push([Math.cos(a) * rr, Math.sin(a) * rr]);
+        a += (Math.random() - 0.5) * 0.55;
+        var len = step * (0.7 + Math.random() * 0.6);
+        var nx = x + Math.cos(a) * len;
+        var ny = y + Math.sin(a) * len;
+        var ts = t0 + (t1 - t0) * (i / n);
+        var te = t0 + (t1 - t0) * ((i + 1) / n);
+        out.push({ x1: x, y1: y, x2: nx, y2: ny, w: width * (1 - 0.9 * (i / n)), ts: ts, te: te });
+        if (depth < 1 && i > 2 && i < n - 3 && Math.random() < 0.09) {
+          var side = Math.random() < 0.5 ? -1 : 1;
+          crack(nx, ny, a + side * (0.6 + Math.random() * 0.6), length * (0.2 + Math.random() * 0.15),
+                width * 0.55, te, te + (t1 - t0) * 0.5, depth + 1, out);
+        }
+        x = nx; y = ny;
       }
-      return {
-        x: r.left - padX + Math.random() * (r.width + padX * 2),
-        // i granelli della scossa saltano dalla parte bassa delle lettere (dove "poggia" la terra)
-        y: burst ? r.top + r.height * (0.6 + Math.random() * 0.4) : r.top + r.height * (0.15 + Math.random() * 0.85),
-        vx: (Math.random() - 0.5) * (burst ? 90 : 8) * scale,
-        vy: burst ? -(100 + Math.random() * 140) * scale : (-4 + Math.random() * 6) * scale, // px al secondo
-        gk: burst ? 8 : 1, // moltiplicatore di gravità: i granelli saltati ricadono in fretta
-        spin: (Math.random() - 0.5) * 1.6,
-        rot: Math.random() * Math.PI * 2,
-        points: points,
-        color: SOIL.colors[Math.floor(Math.random() * SOIL.colors.length)],
-        life: 0,
-        ttl: burst ? 1.8 + Math.random() * 1.4 : 4 + Math.random() * 5
-      };
+    }
+
+    // I solchi nascono attorno alla base delle lettere e passano dietro al titolo
+    function newQuakeSet(now) {
+      var r = title.getBoundingClientRect();
+      var angles = [
+        -0.2 + Math.random() * 0.4,                 // verso destra
+        Math.PI - 0.2 + Math.random() * 0.4,        // verso sinistra
+        0.6 + Math.random() * 0.4,                  // in basso a destra
+        Math.PI - 0.6 - Math.random() * 0.4         // in basso a sinistra
+      ];
+      var segs = [];
+      for (var k = 0; k < angles.length; k++) {
+        var ox = r.left + r.width * (0.25 + Math.random() * 0.5);
+        var oy = r.top + r.height * (0.55 + Math.random() * 0.4);
+        var main = k < 2; // i due solchi orizzontali sono i più lunghi, i due in diagonale più corti
+        crack(ox, oy, angles[k], (main ? 300 + Math.random() * 120 : 170 + Math.random() * 90) * scale,
+              (main ? 13 + Math.random() * 3 : 10 + Math.random() * 2) * scale, 0, 1, 0, segs);
+      }
+      sets.push({ born: now, segs: segs });
+    }
+
+    function drawSet(set, now, pass) {
+      var age = now - set.born;
+      var u = Math.min(age / QUAKE.growMs, 1);
+      var p = 1.3 * (1 - (1 - u) * (1 - u)); // si apre in fretta e rallenta
+      var fade = Math.min((QUAKE.lifeMs - age) / 1200, 1);
+      if (fade <= 0) return;
+      ctx.lineCap = "round";
+      for (var i = 0; i < set.segs.length; i++) {
+        var sg = set.segs[i];
+        var f = Math.max(0, Math.min((p - sg.ts) / (sg.te - sg.ts), 1));
+        if (f <= 0) continue;
+        ctx.beginPath();
+        ctx.moveTo(sg.x1, sg.y1);
+        ctx.lineTo(sg.x1 + (sg.x2 - sg.x1) * f, sg.y1 + (sg.y2 - sg.y1) * f);
+        if (pass === 0) {
+          // bordo chiaro: la terra sollevata attorno alla spaccatura
+          ctx.strokeStyle = "rgba(150, 105, 62, " + (0.22 * fade).toFixed(3) + ")";
+          ctx.lineWidth = sg.w + 4 * scale;
+        } else {
+          // fondo scuro della spaccatura
+          ctx.strokeStyle = "rgba(6, 3, 2, " + (0.96 * fade).toFixed(3) + ")";
+          ctx.lineWidth = sg.w;
+        }
+        ctx.stroke();
+      }
     }
 
     function frame(now) {
-      var dt = Math.min((now - last) / 1000, 0.1);
-      last = now;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      // Scossa: parte a intervalli casuali, ha un'intensità che sale subito e poi si spegne
+      if (shakeStart < 0 && now >= nextQuake) {
+        shakeStart = now;
+        newQuakeSet(now);
+      }
       var intensity = 0;
-      if (quakeStart < 0 && now >= nextQuake) {
-        quakeStart = now;
-        for (var j = 0; j < grains.length; j++) { // i granelli già in giro saltano
-          grains[j].vy -= (30 + Math.random() * 50) * scale;
-          grains[j].vx += (Math.random() - 0.5) * 40 * scale;
-        }
-        for (var b = 0; b < SOIL.quake.burst; b++) grains.push(spawn(true));
-      }
-      if (quakeStart >= 0) {
-        var qt = (now - quakeStart) / SOIL.quake.durationMs;
+      if (shakeStart >= 0) {
+        var qt = (now - shakeStart) / QUAKE.shakeMs;
         if (qt >= 1) {
-          quakeStart = -1;
-          nextQuake = now + SOIL.quake.minGapMs + Math.random() * (SOIL.quake.maxGapMs - SOIL.quake.minGapMs);
+          shakeStart = -1;
+          nextQuake = now + QUAKE.minGapMs + Math.random() * (QUAKE.maxGapMs - QUAKE.minGapMs);
         } else {
-          intensity = Math.min(qt / 0.08, 1) * Math.pow(1 - qt, 1.3);
-          if (Math.random() < 0.4 * intensity) grains.push(spawn(true)); // continua a staccarsi terra mentre trema
+          intensity = Math.min(qt / 0.08, 1) * Math.pow(1 - qt, 1.3); // sale subito, poi si spegne
         }
       }
-      // L'alone di terra dietro al titolo trema insieme (solo lui: il titolo resta fermo)
+      // L'alone di terra dietro al titolo trema insieme ai solchi (il titolo resta fermo)
       var qx = intensity * 14 * scale * (Math.sin(now / 17) + 0.6 * Math.sin(now / 11));
       var qy = intensity * 9 * scale * (Math.sin(now / 13) + 0.6 * Math.sin(now / 7));
       content.style.setProperty("--qx", qx.toFixed(2) + "px");
       content.style.setProperty("--qy", qy.toFixed(2) + "px");
-      content.style.setProperty("--qglow", (1 + intensity * 0.8).toFixed(2)); // l'alone si accende un po' nella scossa
+      content.style.setProperty("--qglow", (1 + intensity * 0.8).toFixed(2)); // l'alone si accende un po'
 
-      if (grains.length < SOIL.maxParticles && Math.random() < 0.25) grains.push(spawn(false));
-      if (grains.length > 150) grains.splice(0, grains.length - 150);
-
-      for (var i = grains.length - 1; i >= 0; i--) {
-        var g = grains[i];
-        g.life += dt;
-        if (g.life >= g.ttl) { grains.splice(i, 1); continue; }
-        g.vy += 14 * g.gk * scale * dt; // gravità leggera
-        // durante la scossa ogni granello vibra
-        g.x += g.vx * dt + (Math.random() - 0.5) * 9 * intensity * scale;
-        g.y += g.vy * dt + (Math.random() - 0.5) * 7 * intensity * scale;
-        g.rot += g.spin * dt;
-        var t = g.life / g.ttl;
-        var alpha = Math.min(t / 0.15, (1 - t) / 0.35, 1) * 0.9; // sale e sparisce piano
-
-        ctx.save();
-        ctx.translate(g.x, g.y);
-        ctx.rotate(g.rot);
-        ctx.fillStyle = "rgba(" + g.color + ", " + alpha.toFixed(3) + ")";
-        ctx.beginPath();
-        ctx.moveTo(g.points[0][0], g.points[0][1]);
-        for (var k = 1; k < g.points.length; k++) ctx.lineTo(g.points[k][0], g.points[k][1]);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
+      sets = sets.filter(function (set) { return now - set.born < QUAKE.lifeMs; });
+      for (var pass = 0; pass < 2; pass++) {
+        for (var k = 0; k < sets.length; k++) drawSet(sets[k], now, pass);
       }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   }
 
-  if (!reduceMotion && canvas) startSoil();
+  if (!reduceMotion && canvas) startQuake();
 
   /* ---------- 2) Schermata del titolo ---------- */
 

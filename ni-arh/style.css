@@ -14,7 +14,7 @@
   cursor: default;
 }
 
-/* Granelli di terra: canvas a tutto schermo dietro al titolo (js: ni-arh/script.js) */
+/* Solchi del terremoto: canvas a tutto schermo dietro al titolo (js: ni-arh/script.js) */
 #soil {
   position: absolute;
   inset: 0;
