@@ -34,7 +34,7 @@
 }
 
 .ng.is-entered .ng__content {
-  transform: translateY(-7.1875vw); /* -138 px: con il menu a 480 px dà 100 px tra le lettere del titolo e la prima voce */
+  transform: translateY(-7.1875vw); /* -138 px: il menu sta a 430 px */
 }
 
 /* Alone di terra calda dietro al titolo, che respira piano */
@@ -106,7 +106,7 @@
 /* Menu da videogioco: tre voci una sotto l'altra, 450x60 px, distanza 20 px */
 .ng__menu {
   position: absolute;
-  top: 25vw; /* 480 px */
+  top: 22.39583vw; /* 430 px: dà 50 px tra le lettere del titolo e la prima voce */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
