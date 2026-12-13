@@ -15,24 +15,35 @@
 }
 
 .rb__welcome {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.70833vw; /* 52 px a 1920: dalla firma al testo dell'hint restano 70 px visibili, come nella home */
+  position: relative; /* la riflessione sta al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity var(--fade-ms, 1000ms) ease;
 }
 
 /* Dopo il click la riflessione resta dov'è: svanisce solo "Clicca per entrare" (il suo spazio resta, così nulla si sposta) */
 .rb__hint-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 2.70833vw; /* 52 px dalla firma: 70 px visibili fino al testo, come nella home */
+  display: flex;
+  justify-content: center;
   transition: opacity var(--fade-ms, 1000ms) ease;
 }
 
 .rb.is-entered .rb__welcome {
   cursor: default;
   user-select: text;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s;
+}
+
+/* Passando alla lettura la riflessione svanisce (e ricompare tornando indietro) */
+.rb.is-reading .rb__welcome {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
 .rb.is-entered .rb__hint-box {
@@ -59,6 +70,7 @@
 }
 
 .rb__genres-title {
+  /* il testo è dentro un pulsante (.rb__home): fa tornare la riflessione iniziale */
   margin: 0 0 2.08333vw; /* 40 px */
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: 1.5625vw; /* 30 px */
@@ -69,46 +81,109 @@
   text-shadow: 0 0 0.72917vw rgba(255, 220, 140, 0.45);
 }
 
+.rb__home {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  text-shadow: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.rb__home:hover,
+.rb__home:focus-visible {
+  color: #fffbe8;
+  text-shadow: 0 0 1.04167vw rgba(255, 220, 140, 0.8); /* 20 px */
+  outline: none;
+}
+
 .rb__genre-list {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.5625vw; /* 30 px */
+  gap: 0.78125vw; /* 15 px: i pulsanti hanno già il loro spazio dentro */
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Ogni genere ha il suo colore, usato per la sottolineatura (3 px) */
+/* Ogni genere ha il suo colore: una "L" luminosa (barra verticale a sinistra + sottolineatura) che sfuma verso l'alto e verso destra */
 .rb__genre {
   --genre: #d9c58a;
+  --genre-soft: rgba(217, 197, 138, 0.18);
+  position: relative;
   margin: 0;
-  padding: 0 0 0.52083vw; /* 10 px sotto il testo */
+  padding: 0.52083vw 3.125vw 0.78125vw 1.5625vw; /* 10 / 60 / 15 / 30 px: lo spazio a sinistra è per la barra */
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.30208vw; /* 25 px */
+  font-style: italic;
+  font-size: 1.5625vw; /* 30 px */
   font-weight: 700;
-  letter-spacing: 0.12em; /* 3 px */
-  text-transform: uppercase;
+  letter-spacing: 0.04em; /* 1,2 px */
   white-space: nowrap;
-  color: #a98a68;
+  color: #b89c78;
   background: transparent;
   border: 0;
-  border-bottom: 0.15625vw solid var(--genre); /* 3 px */
   border-radius: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.25s ease, box-shadow 0.25s ease;
+  transition: color 0.3s ease, background-color 0.3s ease;
 }
 
-.rb__genre[data-genre="psychological"] { --genre: #8b7fe0; } /* viola: la mente */
-.rb__genre[data-genre="romance"]       { --genre: #e0708f; } /* rosa */
-.rb__genre[data-genre="horror"]        { --genre: #b3222c; } /* rosso sangue */
+/* barra a sinistra: piena nell'angolo, sfuma salendo */
+.rb__genre::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0.15625vw; /* 3 px */
+  background: linear-gradient(to top, var(--genre) 0%, var(--genre) 35%, transparent 100%);
+  transition: box-shadow 0.3s ease;
+}
 
+/* sottolineatura: piena nell'angolo, sfuma verso destra */
+.rb__genre::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.15625vw; /* 3 px */
+  background: linear-gradient(to right, var(--genre) 0%, var(--genre) 45%, transparent 100%);
+  transition: box-shadow 0.3s ease;
+}
+
+.rb__genre[data-genre="psychological"] { --genre: #8b7fe0; --genre-soft: rgba(139, 127, 224, 0.2); } /* viola: la mente */
+.rb__genre[data-genre="romance"]       { --genre: #e0708f; --genre-soft: rgba(224, 112, 143, 0.2); } /* rosa */
+.rb__genre[data-genre="horror"]        { --genre: #b3222c; --genre-soft: rgba(179, 34, 44, 0.24); }  /* rosso sangue */
+
+/* sotto il mouse: il colore si accende e si allarga dietro al testo come una luce che sfuma */
 .rb__genre:hover,
 .rb__genre:focus-visible {
-  color: #efd9b4;
-  box-shadow: 0 0.2em 0.9em -0.3em var(--genre); /* alone del colore sotto la sottolineatura */
+  color: #f6e6c4;
+  background: linear-gradient(to right, var(--genre-soft) 0%, transparent 85%);
   outline: none;
+}
+
+.rb__genre:hover::before,
+.rb__genre:focus-visible::before,
+.rb__genre:hover::after,
+.rb__genre:focus-visible::after {
+  box-shadow: 0 0 0.9375vw var(--genre); /* 18 px di alone */
+}
+
+/* Giapponese, cinese e coreano non hanno il corsivo: restano dritti, con un po' di spazio tra i segni */
+.rb__genre:lang(ja),
+.rb__genre:lang(zh),
+.rb__genre:lang(ko) {
+  font-style: normal;
+  letter-spacing: 0.12em;
 }
 
 /* Riflessione in prima persona, firmata a destra */
@@ -148,23 +223,26 @@
   font-style: normal;
 }
 
+/* Parte di lettura: c'è già, ma è nascosta finché non si sceglie un genere. Come la riflessione, svanisce e ricompare con --fade-ms */
 .rb__list {
-  display: none; /* compare dopo il click */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
   grid-template-columns: repeat(3, 20.83333vw); /* 400 px */
   gap: 1.5625vw; /* 30 px */
   justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
 .rb__list.is-visible {
-  display: grid;
-  animation: rb-in var(--fade-ms, 1000ms) ease;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease;
 }
-
-@keyframes rb-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
 
 .rb__card {
   box-sizing: border-box;

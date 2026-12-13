@@ -15,6 +15,7 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fadeMs = reduceMotion ? 0 : cfg.transition.fadeMs;
+  var gapMs = reduceMotion ? 0 : cfg.transition.gapMs;
   document.documentElement.style.setProperty("--fade-ms", fadeMs + "ms");
 
   /* ---------- 1) Benvenuto ---------- */
@@ -36,8 +37,33 @@
     enter();
   });
 
-  // Le voci dei generi (data-genre: psychological, romance, horror) non fanno ancora nulla.
-  // Quando ci saranno i racconti, qui si collega il filtro.
+  /* Due schermate al centro: la riflessione (prefazione) e la lettura, e si passa dall'una all'altra con una dissolvenza.
+     showReading(): la riflessione svanisce, poi compare la lettura. showPreface(): il contrario.
+     I pulsanti dei generi (data-genre: psychological, romance, horror) non fanno ancora nulla: quando ci saranno i
+     racconti chiameranno showReading(genere). Il titolo "Racconti brevi" (#rb-home) chiama già showPreface(). */
+  var reading = false;
+  var timer = null;
+
+  function showReading(genre) {
+    if (reading) return;
+    reading = true;
+    window.clearTimeout(timer);
+    page.classList.add("is-reading"); // la riflessione svanisce
+    timer = window.setTimeout(function () { list.classList.add("is-visible"); }, fadeMs + gapMs);
+  }
+
+  function showPreface() {
+    if (!reading) return;
+    reading = false;
+    window.clearTimeout(timer);
+    list.classList.remove("is-visible"); // la lettura svanisce
+    timer = window.setTimeout(function () { page.classList.remove("is-reading"); }, fadeMs + gapMs);
+  }
+
+  document.getElementById("rb-home").addEventListener("click", showPreface);
+
+  // per i pulsanti dei generi e per le prove
+  window.TFS_RACCONTI = { showReading: showReading, showPreface: showPreface };
 
   /* ---------- 2) Elenco ---------- */
 
