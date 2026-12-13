@@ -2,9 +2,9 @@
 
 .lang {
   position: fixed;
-  /* 30px dall'alto e 45px da destra a 1920 di larghezza, in proporzione su ogni schermo */
+  /* 30px dall'alto e 40px da destra a 1920 di larghezza, in proporzione su ogni schermo */
   top: 1.5625vw;
-  right: 2.34375vw;
+  right: 2.08333vw;
   z-index: 10;
   /* 16px a 1920 di larghezza; tutto il resto della tendina è in em, quindi scala con la risoluzione */
   font-size: 0.83333vw;
