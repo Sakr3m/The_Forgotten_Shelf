@@ -23,13 +23,13 @@
   document.documentElement.style.setProperty("--fade-ms", fadeMs + "ms");
 
   /* ---------- 1) Terremoto: fenditure nella terra dietro al titolo ----------
-     Ciclo di 5 secondi: 3 secondi di scossa in cui le fenditure si aprono, poi 2 secondi di pausa
-     in cui le fratture svaniscono; subito dopo parte la scossa successiva, con fenditure nuove. */
+     Ciclo di 7 secondi: 5 secondi di scossa in cui le fenditure si aprono (partono dal centro del titolo),
+     poi 2 secondi di pausa in cui le fratture svaniscono; subito dopo parte la scossa successiva, con fenditure nuove. */
 
   var QUAKE = {
     firstMs: 2000,     // prima scossa, dopo l'apertura della pagina
-    growMs: 3000,      // le fenditure si aprono in 3 secondi (e per 3 secondi trema l'alone)
-    cycleMs: 5000,     // da una scossa alla successiva: 3 secondi di scossa + 2 di pausa
+    growMs: 5000,      // le fenditure si aprono in 5 secondi (e per 5 secondi trema l'alone)
+    cycleMs: 7000,     // da una scossa alla successiva: 5 secondi di scossa + 2 di pausa
     fadeMs: 2000       // nella pausa le fratture svaniscono
   };
 
@@ -94,7 +94,7 @@
           var pa = pts[Math.max(j - 1, 0)], pb = pts[Math.min(j + 1, n - 1)];
           var a = Math.atan2(pb.y - pa.y, pb.x - pa.x) + (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.6);
           var tj = t0 + (t1 - t0) * (j / (n - 1));
-          f.kids.push(makeFissure(pts[j].x, pts[j].y, a, len * rnd(0.28, 0.45), maxW * 0.55, tj, tj + (t1 - t0) * 0.45, depth + 1));
+          f.kids.push(makeFissure(pts[j].x, pts[j].y, a, len * rnd(0.28, 0.45), maxW * 0.55, tj, Math.min(tj + (t1 - t0) * 0.45, t1), depth + 1));
         }
       }
       return f;
@@ -159,16 +159,16 @@
       for (var k = 0; k < f.kids.length; k++) drawFissure(f.kids[k], p, open, alpha);
     }
 
-    // Quattro fenditure attorno alla base delle lettere: due orizzontali (più lunghe) e due in diagonale
+    // Quattro fenditure che partono dal centro del titolo: due orizzontali (più lunghe) e due in diagonale
     function newQuakeSet(now) {
       var r = title.getBoundingClientRect();
-      var cx = r.left + r.width / 2, base = r.top + r.height * 0.86, tw = Math.min(r.width, 360 * K * scale);
+      var cx = r.left + r.width / 2, cy = r.top + r.height * 0.47; // 0,47: il centro delle lettere (la casella ha più aria sotto)
       var angs = [rnd(-0.12, 0.12), Math.PI + rnd(-0.12, 0.12), rnd(0.55, 0.95), Math.PI - rnd(0.55, 0.95)];
       var fiss = [];
       for (var k = 0; k < 4; k++) {
         var main = k < 2, u = K * scale;
         fiss.push(makeFissure(
-          cx + rnd(-tw * 0.2, tw * 0.2), base + rnd(-14, 16) * u, angs[k],
+          cx + rnd(-8, 8) * u, cy + rnd(-8, 8) * u, angs[k],
           (main ? rnd(300, 400) : rnd(170, 230)) * u,
           (main ? rnd(15, 19) : rnd(11, 14)) * u, 0, 1, 0));
       }
@@ -201,9 +201,9 @@
       sets.forEach(function (set) {
         var age = now - set.born;
         var u = clamp(age / QUAKE.growMs, 0, 1);
-        var p = 1.3 * (1 - (1 - u) * (1 - u));                       // si aprono in fretta e poi rallentano
-        var open = clamp(age / (QUAKE.growMs * 0.6), 0, 1);          // la spaccatura si allarga mentre si allunga
-        var alpha = clamp((QUAKE.cycleMs - age) / QUAKE.fadeMs, 0, 1); // dal 3° al 5° secondo svanisce
+        var p = 1 - Math.pow(1 - u, 1.3);                            // avanzano quasi a velocità costante e arrivano in fondo allo scadere dei 5 secondi
+        var open = clamp(age / (QUAKE.growMs * 0.9), 0, 1);          // la spaccatura si allarga mentre si allunga
+        var alpha = clamp((QUAKE.cycleMs - age) / QUAKE.fadeMs, 0, 1); // dal 5° al 7° secondo svanisce
         for (var i = 0; i < set.fiss.length; i++) drawFissure(set.fiss[i], p, open, alpha);
       });
       requestAnimationFrame(frame);
