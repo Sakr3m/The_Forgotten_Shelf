@@ -3,11 +3,13 @@
    Si scrive qui una volta sola: ogni pagina (home e pagine interne) la inserisce da sé.
 
    - Nella home basta <body>; nelle pagine interne <body data-shell="page"> rende acceso il pallino Home.
+   - <body data-shell="game"> è una pagina con la sua schermata del titolo: pallino Home acceso, ma lettore, pallini e barra compaiono solo dopo il click.
    - Le pagine dentro una cartella impostano prima window.TFS_BASE = "../" (percorso per tornare alla radice del sito). */
 
 (function () {
   var base = window.TFS_BASE || "";
-  var isPage = document.body.getAttribute("data-shell") === "page";
+  var shellMode = document.body.getAttribute("data-shell");
+  var isPage = shellMode === "page" || shellMode === "game"; // "game" = pagina con schermata del titolo (come la home)
 
   var lang = [
     '<div class="lang" id="lang">',

@@ -18,8 +18,10 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (!reduceMotion) {
-    window.TFS_startSparkles(document.getElementById("sparkles"), title, cfg.sparkles);
+  // Le lucine dorate ci sono solo nelle pagine che hanno il canvas #sparkles (le altre hanno effetti propri)
+  var sparklesCanvas = document.getElementById("sparkles");
+  if (!reduceMotion && sparklesCanvas) {
+    window.TFS_startSparkles(sparklesCanvas, title, cfg.sparkles);
   }
 
   // Scheda del browser: "<titolo pagina> | The Forgotten Shelf", aggiornata al cambio lingua

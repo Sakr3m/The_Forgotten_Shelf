@@ -1,1 +1,191 @@
-/* Stili solo della pagina "Ni'Arh" (quelli comuni a tutte le pagine interne stanno in css/page.css) */
+/* Stili solo della pagina "Ni'Arh" (quelli comuni a tutte le pagine interne stanno in css/page.css).
+   Carattere della pagina: terra, non oro. Titolo color terriccio con bordi sgretolati, granelli attorno,
+   menu da videogioco (voci centrate con rombi ai lati). Misure in vw, riferimento 1920 px. */
+
+.ng {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* fondo più caldo e scuro di quello della home */
+  background: radial-gradient(ellipse at center, #1c140e 0%, #0b0705 55%, #000 80%);
+}
+
+.ng.is-entered {
+  cursor: default;
+}
+
+/* Granelli di terra: canvas a tutto schermo dietro al titolo (js: ni-arh/script.js) */
+#soil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Titolo e hint: stessa disposizione della home (titolo, 75 px, hint). Dopo il click il gruppo sale di 140 px */
+.ng__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.90625vw; /* 75 px */
+  transition: transform var(--fade-ms) ease;
+}
+
+.ng.is-entered .ng__content {
+  transform: translateY(-7.29167vw); /* -140 px */
+}
+
+/* Alone di terra calda dietro al titolo, che respira piano */
+.ng__content::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: -40%;
+  height: 120%;
+  background: radial-gradient(ellipse at center, rgba(120, 80, 44, 0.32) 0%, rgba(120, 80, 44, 0) 65%);
+  pointer-events: none;
+  animation: ng-breathe 6s ease-in-out infinite;
+}
+
+@keyframes ng-breathe {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
+.ng__title {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--serif);
+  font-weight: 700;
+  font-size: 7.8125vw; /* 150 px */
+  line-height: 1.06667; /* 160 px */
+  letter-spacing: 0.06em; /* 9 px */
+  white-space: nowrap;
+  /* colore terriccio: più chiaro in alto, scuro in basso (come terra asciutta in rilievo) */
+  background: linear-gradient(180deg, #c9a574 0%, #9a7248 45%, #5c3d25 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  /* bordi sgretolati e granelli (filtro SVG nella pagina), poi ombra scura sotto le lettere */
+  filter: url(#ng-soil) drop-shadow(0 0.15625vw 0.46875vw rgba(0, 0, 0, 0.85));
+}
+
+.ng__hint {
+  position: relative;
+  margin: 0;
+  transition: opacity var(--fade-ms) ease;
+}
+
+.ng.is-entered .ng__hint {
+  opacity: 0;
+}
+
+.ng__hint-text {
+  display: block;
+  font-size: 1.04167vw; /* 20 px */
+  white-space: nowrap;
+  letter-spacing: 0.34867em; /* 7 px */
+  line-height: 1.25; /* 25 px */
+  padding-left: 0.34867em; /* compensa lo spazio dopo l'ultima lettera */
+  text-transform: uppercase;
+  color: #bf9f7a;
+  text-shadow: 0 0 10px rgba(150, 100, 55, 0.6);
+  animation: ng-blink 1.8s ease-in-out infinite;
+}
+
+@keyframes ng-blink {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 1; }
+}
+
+/* Menu da videogioco: tre voci una sotto l'altra, 450x60 px, distanza 20 px */
+.ng__menu {
+  position: absolute;
+  top: 26.5625vw; /* 510 px */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.04167vw; /* 20 px */
+  opacity: 0;
+  transition: opacity var(--fade-ms) ease;
+}
+
+.ng__menu.is-visible {
+  opacity: 1;
+}
+
+.ng__item {
+  position: relative;
+  width: 23.4375vw; /* 450 px */
+  height: 3.125vw; /* 60 px */
+  margin: 0;
+  padding: 0 0 0 0.2em; /* compensa lo spazio dopo l'ultima lettera */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.30208vw; /* 25 px */
+  font-weight: 700;
+  letter-spacing: 0.2em; /* 5 px */
+  line-height: 1.15;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #a98a68;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease, text-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+/* Rombi ai lati: compaiono quando la voce è sotto il mouse o selezionata da tastiera */
+.ng__item::before,
+.ng__item::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.52083vw; /* 10 px */
+  height: 0.52083vw;
+  margin-top: -0.26042vw;
+  background: #c8935a;
+  box-shadow: 0 0 0.52083vw rgba(200, 147, 90, 0.7);
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.ng__item::before { left: 1.04167vw; }  /* 20 px dal bordo */
+.ng__item::after  { right: 1.04167vw; }
+
+.ng__item:hover,
+.ng__item:focus-visible {
+  color: #efd9b4;
+  text-shadow: 0 0 0.72917vw rgba(180, 125, 70, 0.75);
+  background: linear-gradient(90deg, rgba(110, 76, 44, 0) 0%, rgba(110, 76, 44, 0.3) 50%, rgba(110, 76, 44, 0) 100%);
+  outline: none;
+}
+
+.ng__item:hover::before,
+.ng__item:hover::after,
+.ng__item:focus-visible::before,
+.ng__item:focus-visible::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng__content::before,
+  .ng__hint-text {
+    animation: none;
+  }
+
+  .ng__hint-text {
+    opacity: 0.85;
+  }
+}
