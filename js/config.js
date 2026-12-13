@@ -11,13 +11,13 @@ window.TFS_CONFIG = {
   // Pagine raggiungibili dai pulsanti del menu (chiave = data-page del pulsante).
   // null = pagina non ancora costruita, il click per ora non fa nulla.
   pages: {
-    videogioco: "ni-arh/",
+    videogioco: null,
     racconti: null,
-    chiamato: "il-chiamato/",
+    chiamato: null,
     teorie: null,
     storie: null,
-    custode: "il-custode-del-vuoto/",
-    ultimopiano: "l-ultimo-piano/",
+    custode: null,
+    ultimopiano: null,
     diari: null
   },
 
