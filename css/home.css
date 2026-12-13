@@ -140,3 +140,25 @@
     opacity: 0.85;
   }
 }
+
+/* Schermata iniziale: all'inizio c'è solo il selettore lingua. Lettore, pallini, barra e "Lavori in corso"
+   compaiono insieme al menu (js/home.js aggiunge .is-entered al body), con la stessa dissolvenza.
+   Vale solo per la schermata iniziale: le pagine interne (body con data-shell="page") mostrano tutto subito. */
+body:not([data-shell="page"]):not(.is-entered) .music,
+body:not([data-shell="page"]):not(.is-entered) .round-link,
+body:not([data-shell="page"]):not(.is-entered) .site-footer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+body.is-entered .music,
+body.is-entered .round-link,
+body.is-entered .site-footer {
+  animation: shell-reveal var(--fade-ms) ease;
+}
+
+@keyframes shell-reveal {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

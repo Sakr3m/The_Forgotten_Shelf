@@ -19,6 +19,7 @@
     menu.hidden = false;
     void menu.offsetWidth;
     menu.classList.add("is-visible");
+    document.body.classList.add("is-entered");
     return;
   }
 
@@ -54,6 +55,7 @@
       menu.hidden = false;
       void menu.offsetWidth; // forza il reflow così il fade-in parte davvero
       menu.classList.add("is-visible");
+      document.body.classList.add("is-entered"); // con il menu compaiono anche lettore, pallini, barra e scritta
 
       // Chi è entrato da tastiera trova già il primo pulsante selezionato
       var first = menu.querySelector(".menu-button");
