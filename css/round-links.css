@@ -30,9 +30,14 @@
   left: 7.29167vw; /* 140 px: 50 px dopo Discord */
 }
 
-/* Solo nelle pagine interne: freccia per tornare al menu, terzo pallino, a destra di Discord (220 px da sinistra a 1920) */
+/* Pallino Home, a destra di Ko-fi (30 px di distanza) */
+.round-link--home {
+  left: 11.45833vw; /* 220 px */
+}
+
+/* Solo nelle pagine interne: freccia per tornare al menu, terzo pallino, a destra di Discord (280 px da sinistra a 1920) */
 .round-link--back {
-  left: 11.45833vw; /* 220 px: 30 px dopo Ko-fi */
+  left: 14.58333vw; /* 280 px: 30 px dopo Home */
 }
 
 .round-link:not(.is-disabled):hover,
@@ -111,5 +116,10 @@
 
 /* Su mobile il sito non si apre: i pallini non compaiono */
 .is-mobile .round-link {
+  display: none;
+}
+
+/* Pallino spento senza barra rossa (es. Home nella schermata iniziale) */
+.round-link.is-off::after {
   display: none;
 }

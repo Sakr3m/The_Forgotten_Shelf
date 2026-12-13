@@ -44,6 +44,13 @@
     '</a>'
   ].join("\n");
 
+  // Pallino Home, a destra di Ko-fi: porta alla schermata iniziale (index.html).
+  // Nella schermata iniziale stessa non serve: lì resta spento (senza link e senza barra rossa).
+  var homeIcon = '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg>';
+  var homeLink = isPage
+    ? '<a class="round-link round-link--home" id="home-link" href="' + base + 'index.html" data-i18n-label="home.label">' + homeIcon + '</a>'
+    : '<a class="round-link round-link--home is-disabled is-off" id="home-link" aria-disabled="true" data-i18n-label="home.label">' + homeIcon + '</a>';
+
   // Solo nelle pagine interne: freccia per tornare al menu principale della home
   var back = isPage
     ? '<a class="round-link round-link--back" id="back" href="' + base + 'index.html#menu" data-i18n-label="menu.label">' +
@@ -82,5 +89,5 @@
     '</section>'
   ].join("\n");
 
-  document.body.insertAdjacentHTML("afterbegin", lang + "\n" + round + "\n" + back + "\n" + music + "\n" + footer + "\n" + error);
+  document.body.insertAdjacentHTML("afterbegin", lang + "\n" + round + "\n" + homeLink + "\n" + back + "\n" + music + "\n" + footer + "\n" + error);
 })();
