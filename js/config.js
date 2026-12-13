@@ -11,14 +11,9 @@ window.TFS_CONFIG = {
   // Pagine raggiungibili dai pulsanti del menu (chiave = data-page del pulsante).
   // null = pagina non ancora costruita, il click per ora non fa nulla.
   pages: {
-    videogioco: null,
     racconti: null,
-    chiamato: null,
-    teorie: null,
-    storie: null,
-    custode: null,
-    ultimopiano: null,
-    diari: null
+    videogioco: null,
+    libri: null
   },
 
   // Link esterni (si aprono in una nuova scheda). null = non ancora impostato, il click non fa nulla.
