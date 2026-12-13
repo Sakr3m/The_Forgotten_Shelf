@@ -1,10 +1,10 @@
-/* Lettore musicale, in alto a sinistra sotto i pallini (per ora: la posizione definitiva si decide dopo).
-   Misure a 1920 di larghezza: pannello 330 px, a 45 px dal bordo sinistro e 105 px dall'alto (30 px sotto i pallini).
+/* Lettore musicale, in alto a sinistra in alto, alla stessa altezza di tendina lingua e pallini (per ora: la posizione definitiva si decide dopo).
+   Misure a 1920 di larghezza: pannello 330 px, a 45 px dal bordo sinistro e 30 px dall'alto.
    Tutto è in vw, quindi scala con la risoluzione. Bordi a 2 px fissi, come pallini e tendina lingua. */
 
 .music {
   position: fixed;
-  top: 5.46875vw;   /* 105 px */
+  top: 1.5625vw;    /* 30 px, come pallini e tendina lingua */
   left: 2.34375vw;  /* 45 px */
   z-index: 10;
   display: flex;

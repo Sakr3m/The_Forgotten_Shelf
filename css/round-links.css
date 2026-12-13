@@ -1,5 +1,5 @@
-/* Pallini in alto a sinistra (Discord, Coffee): stesse distanze dai bordi della tendina lingua.
-   Misure a 1920 di larghezza: pallino 45x45 px, distanza dall'alto 30 px, da sinistra 45 px,
+/* Pallini in alto a destra (Discord, Coffee): stesse distanze dai bordi della tendina lingua.
+   Misure a 1920 di larghezza: pallino 45x45 px, distanza dall'alto 30 px, da destra 45 px,
    30 px tra un pallino e l'altro. Tutto è in vw, quindi scala con la risoluzione. */
 
 .round-link {
@@ -23,17 +23,16 @@
 
 /* Posizione: Discord al posto che aveva Coffee, Coffee 30 px (a 1920) più a destra del suo bordo */
 .round-link--discord {
-  left: 2.34375vw;
+  right: 6.25vw; /* 120 px */
 }
 
 .round-link--coffee {
-  /* 45 (sinistra) + 45 (Discord) + 30 (distanza) = 120 px a 1920 */
-  left: 6.25vw;
+  right: 2.34375vw; /* 45 px */
 }
 
-/* Solo nelle pagine interne: freccia per tornare al menu, terzo pallino (45 + 75 + 75 = 195 px a 1920) */
+/* Solo nelle pagine interne: freccia per tornare al menu, terzo pallino, a sinistra di Discord (195 px da destra a 1920) */
 .round-link--back {
-  left: 10.15625vw;
+  right: 10.15625vw;
 }
 
 .round-link:not(.is-disabled):hover,
