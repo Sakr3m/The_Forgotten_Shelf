@@ -25,10 +25,10 @@
   var LOGO = {
     // i due file stanno nel bucket R2, già con la trasparenza (su R2 le maiuscole contano)
     folders: ["Ni'arh/", "Ni'Arh/", "ni'arh/", ""],  // prova una cartella dopo l'altra finché il file c'è
-    title: "Ni'Arh Logo Titolo.png",                  // scritta e ornamenti
-    spike: "Ni'Arh Logo Ago.png",                     // solo l'ago
-    w: 1344, h: 756,                 // dimensioni dei livelli (le proporzioni delle immagini: 16:9)
-    tip: { x: 673, y: 63 }           // punta dell'ago, per la croce di luce
+    title: "Ni'Arh Logo Titolo.png",                  // la scritta (davanti)
+    spike: "Ni'Arh Logo Ago.png",                     // ago, montagne e ornamenti (dietro)
+    w: 960, h: 540,                  // dimensioni dei livelli (metà delle immagini 1920x1080, stesse proporzioni 16:9)
+    tip: { x: 480, y: 39 }           // punta dell'ago, per la croce di luce
   };
 
   var art = document.getElementById("logo-art");
@@ -79,9 +79,10 @@
       if (window.console) console.warn("Ni'Arh: file del logo non trovato su R2:", LOGO.title);
       return;
     }
-    art.getContext("2d").drawImage(titleImg, 0, 0, W, H);
-    halo.getContext("2d").drawImage(titleImg, 0, 0, W, H);
-    if (spikeImg) spikeC.getContext("2d").drawImage(spikeImg, 0, 0, W, H);
+    art.getContext("2d").drawImage(titleImg, 0, 0, W, H);       // Titolo: davanti
+    var hc = halo.getContext("2d");
+    hc.drawImage(titleImg, 0, 0, W, H);
+    if (spikeImg) { spikeC.getContext("2d").drawImage(spikeImg, 0, 0, W, H); hc.drawImage(spikeImg, 0, 0, W, H); } // Ago: dietro
     else if (window.console) console.warn("Ni'Arh: file dell'ago non trovato su R2:", LOGO.spike);
     if (window.console && Math.abs(titleImg.naturalWidth / titleImg.naturalHeight - W / H) > 0.01) {
       console.warn("Ni'Arh: il titolo non ha le proporzioni 16:9, gli effetti di luce non combaciano", titleImg.naturalWidth, titleImg.naturalHeight);
@@ -108,7 +109,7 @@
   }
 
   function sweepNeedle(p, a) {           // p 0..1: dalla base alla punta
-    var y = 640 - p * 620, h = 150;
+    var y = 430 - p * 400, h = 75;
     band(nctx, needleMask, function (g) {
       var gr = g.createLinearGradient(0, y - h, 0, y + h);
       gr.addColorStop(0, "rgba(255,255,255,0)");
@@ -120,7 +121,7 @@
   }
 
   function goldBand(p, a) {              // p 0..1: da sinistra a destra, inclinata
-    var x = -300 + p * (W + 600), w = 260;
+    var x = -215 + p * (W + 430), w = 185;
     band(gctx, goldMask, function (g) {
       var gr = g.createLinearGradient(x - w, 0, x + w, 0);
       gr.addColorStop(0, "rgba(255,244,205,0)");
@@ -131,7 +132,7 @@
       g.rotate(-0.38);
       g.translate(-W / 2, -H / 2);
       g.fillStyle = gr;
-      g.fillRect(x - w, -400, w * 2, H + 800);
+      g.fillRect(x - w, -290, w * 2, H + 580);
       g.restore();
     }, a);
   }
@@ -166,16 +167,16 @@
       var tipA = 0.35 + (reduceMotion ? 0 : 0.2 * Math.sin(t * 3.1)) + 0.6 * near;
       var tx = LOGO.tip.x, ty = LOGO.tip.y;
       nctx.globalCompositeOperation = "lighter";
-      var R = 38 + 46 * near;
+      var R = 27 + 33 * near;
       var gr = nctx.createRadialGradient(tx, ty, 0, tx, ty, R);
       gr.addColorStop(0, "rgba(235,252,255," + clamp(tipA, 0, 1).toFixed(3) + ")");
       gr.addColorStop(1, "rgba(120,200,255,0)");
       nctx.fillStyle = gr;
       nctx.fillRect(tx - R, ty - R, R * 2, R * 2);
       nctx.strokeStyle = "rgba(235,252,255," + clamp(tipA * 0.9, 0, 1).toFixed(3) + ")";
-      nctx.lineWidth = 2;
+      nctx.lineWidth = 1.5;
       nctx.lineCap = "round";
-      var L = 34 + 70 * near;
+      var L = 24 + 50 * near;
       nctx.beginPath();
       nctx.moveTo(tx - L, ty); nctx.lineTo(tx + L, ty);
       nctx.moveTo(tx, ty - L * 1.5); nctx.lineTo(tx, ty + L * 0.9);

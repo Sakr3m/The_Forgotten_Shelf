@@ -54,13 +54,13 @@
   margin-left: calc(-25.92593 * var(--u)); /* metà larghezza */
   width: calc(51.85185 * var(--u)); /* 995,56 px: l'altezza viene 560 px */
   aspect-ratio: 1344 / 756;
-  top: calc(50% - calc(13.54167 * var(--u))); /* il centro della scatola sta 20 px sotto il centro della pagina */
+  top: calc(50% - calc(16.14584 * var(--u))); /* all'inizio il centro della scatola sta 30 px sopra il centro della pagina (y 230 a 1080) */
   transition: top 1.2s cubic-bezier(0.45, 0.05, 0.2, 1);
   pointer-events: none;
 }
 
 .ng.is-entered .logo {
-  top: calc(50% - calc(13.54167 * var(--u)) - calc(13.02083 * var(--u))); /* sale di 250 px */
+  top: calc(50% - calc(13.54167 * var(--u)) - calc(13.02083 * var(--u))); /* dopo il click la scatola sta a y 30: sale di 200 px */
 }
 
 .logo > * {
@@ -131,7 +131,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(50% + calc(16.66667 * var(--u))); /* 320 px sotto il centro */
+  top: calc(50% + calc(12.5 * var(--u))); /* 240 px sotto il centro */
   margin: 0;
   text-align: center;
   transition: opacity var(--fade-ms) ease;
@@ -159,10 +159,10 @@
   50%      { opacity: 1; }
 }
 
-/* Menu da videogioco: tre voci una sotto l'altra, 400x50 px, distanza 15 px */
+/* Menu da videogioco: tre voci una sotto l'altra, 700x60 px, distanza 15 px */
 .ng__menu {
   position: absolute;
-  top: calc(50% - calc(1.5625 * var(--u))); /* 30 px sopra il centro */
+  top: calc(50% + calc(2.60417 * var(--u))); /* 50 px sotto il centro */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -178,17 +178,17 @@
 
 .ng__item {
   position: relative;
-  width: calc(20.83333 * var(--u)); /* 400 px */
-  height: calc(2.60417 * var(--u)); /* 50 px */
+  width: calc(36.45833 * var(--u)); /* 700 px: il francese, la lingua più lunga, resta a 74 px dai bordi */
+  height: calc(3.125 * var(--u)); /* 60 px */
   margin: 0;
-  padding: 0 0 0 0.25em; /* compensa lo spazio dopo l'ultima lettera */
+  padding: 0 0 0 0.28571em; /* compensa lo spazio dopo l'ultima lettera */
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: calc(1.04167 * var(--u)); /* 20 px */
+  font-size: calc(1.82292 * var(--u)); /* 35 px */
   font-weight: 700;
-  letter-spacing: 0.25em; /* 5 px */
+  letter-spacing: 0.28571em; /* 10 px */
   line-height: 1.15;
   text-transform: uppercase;
   white-space: nowrap;
