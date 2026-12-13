@@ -24,6 +24,7 @@ window.TFS_CONFIG = {
   // Link esterni (si aprono in una nuova scheda). null = non ancora impostato, il click non fa nulla.
   links: {
     discord: null,
+    twitch: null,
     coffee: "https://ko-fi.com/the_forgotten_shelf"
   },
 

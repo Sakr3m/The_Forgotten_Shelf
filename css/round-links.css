@@ -26,13 +26,17 @@
   left: 2.08333vw; /* 40 px */
 }
 
-.round-link--coffee {
+.round-link--twitch {
   left: 7.29167vw; /* 140 px: 50 px dopo Discord */
+}
+
+.round-link--coffee {
+  left: 12.5vw; /* 240 px: 50 px dopo Twitch */
 }
 
 /* Pallino Home, a destra di Ko-fi (30 px di distanza) */
 .round-link--home {
-  left: 12.5vw; /* 240 px: 50 px dopo Ko-fi */
+  left: 17.70833vw; /* 340 px: 50 px dopo Ko-fi */
 }
 
 .round-link:not(.is-disabled):hover,
