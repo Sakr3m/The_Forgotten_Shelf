@@ -68,7 +68,7 @@
   scrollbar-width: thin;
   scrollbar-color: rgba(212, 178, 92, 0.5) transparent;
   margin: 0;
-  padding: 0.3em 0;
+  padding: 0.34375em 0; /* 5,5 px sopra e sotto: l'elenco con 12 voci da 45 px è alto 555 px */
   list-style: none;
   background: rgba(5, 5, 10, 0.95);
   border: 2px solid rgba(212, 178, 92, 0.45);
