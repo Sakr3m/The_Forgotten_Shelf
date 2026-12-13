@@ -46,9 +46,9 @@
   width: 7.8125vw; /* 150 px */
   border-radius: 1.30208vw; /* estremi tondi */
   font-family: "Cormorant Garamond", var(--serif);
-  font-size: 0.72917vw; /* 14 px */
+  font-size: 0.78125vw; /* 15 px */
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em; /* 1,5 px */
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
