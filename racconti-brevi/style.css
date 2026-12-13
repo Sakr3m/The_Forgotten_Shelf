@@ -1,16 +1,43 @@
 /* Stili solo della pagina "Racconti brevi" (quelli comuni a tutte le pagine interne stanno in css/page.css).
    Misure in vw, riferimento 1920 px. */
 
-.rb {
-  /* il titolo sta in alto e sotto compare l'elenco dei racconti */
-  justify-content: flex-start;
-  padding-top: 7.8125vw; /* 150 px */
+/* Benvenuto al centro della pagina (riflessione + "Clicca per entrare"), poi l'elenco dei racconti */
+
+/* Il titolo c'è solo per i lettori di schermo e per la scheda del browser */
+.rb__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-/* Introduzione sotto il titolo: riflessione in prima persona, firmata a destra */
+.rb__welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.90625vw; /* 75 px, come nella home */
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+.rb.is-leaving .rb__welcome {
+  opacity: 0;
+  cursor: default;
+}
+
+.rb__welcome.is-gone {
+  display: none;
+}
+
+/* Riflessione in prima persona, firmata a destra */
 .rb__intro {
   width: 46.875vw; /* 900 px */
-  margin: 3.125vw 0 0; /* 60 px sotto il titolo */
+  margin: 0;
   padding: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-weight: 700;
@@ -45,11 +72,31 @@
 }
 
 .rb__list {
-  display: grid;
+  display: none; /* compare dopo il click */
   grid-template-columns: repeat(3, 20.83333vw); /* 400 px */
   gap: 1.5625vw; /* 30 px */
   justify-content: center;
-  margin-top: 4.6875vw; /* 90 px sotto il titolo */
+}
+
+.rb__list.is-visible {
+  display: grid;
+  animation: rb-in var(--fade-ms, 1000ms) ease;
+}
+
+@keyframes rb-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Nessun racconto ancora: una riga al posto delle schede */
+.rb__empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.5625vw; /* 30 px */
+  letter-spacing: 0.1em; /* 3 px */
+  text-align: center;
+  color: rgba(217, 197, 138, 0.7);
 }
 
 .rb__card {
