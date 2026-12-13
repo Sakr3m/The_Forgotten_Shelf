@@ -54,13 +54,13 @@
   margin-left: calc(-25.92593 * var(--u)); /* metà larghezza */
   width: calc(51.85185 * var(--u)); /* 995,56 px: l'altezza viene 560 px */
   aspect-ratio: 1344 / 756;
-  top: calc(50% - calc(16.14584 * var(--u))); /* all'inizio il centro della scatola sta 30 px sopra il centro della pagina (y 230 a 1080) */
+  top: calc(50% - calc(17.70833 * var(--u))); /* all'inizio la scatola parte da y 200 (a 1080): centro 60 px sopra il centro della pagina */
   transition: top 1.2s cubic-bezier(0.45, 0.05, 0.2, 1);
   pointer-events: none;
 }
 
 .ng.is-entered .logo {
-  top: calc(50% - calc(13.54167 * var(--u)) - calc(13.02083 * var(--u))); /* dopo il click la scatola sta a y 30: sale di 200 px */
+  top: calc(50% - calc(13.54167 * var(--u)) - calc(13.02083 * var(--u))); /* dopo il click la scatola sta a y 30: sale di 170 px */
 }
 
 .logo > * {
