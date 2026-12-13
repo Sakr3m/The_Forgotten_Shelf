@@ -75,6 +75,15 @@
 
 /* L'ago (e la sua luce) compare dopo la scritta: la classe spike-on la mette script.js, 1 s dopo il Titolo.
    L'ago parte sfocato e trasparente, e in 1 s diventa nitido e opaco. */
+.logo__gold {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.ng.logo-ready .logo__gold {
+  opacity: 1;
+}
+
 .logo__spike,
 .logo__needle,
 .logo__halo2 {
@@ -82,18 +91,20 @@
   will-change: opacity, filter; /* il livello è già pronto prima che parta la dissolvenza */
 }
 
+/* Prima l'ago compare "spento": scuro, poco colorato e sfocato; poi si accende fino ai colori pieni.
+   La luce (bagliore, alone) arriva per ultima. */
 .logo__spike {
-  filter: blur(calc(0.52083 * var(--u))); /* 10 px */
-  transition: opacity 1s ease, filter 1s ease;
+  filter: blur(calc(0.52083 * var(--u))) brightness(0.45) saturate(0.3); /* sfocatura 10 px */
+  transition: opacity 1s ease, filter 1.6s ease;
 }
 
 .logo__needle {
-  transition: opacity 1s ease;
+  transition: opacity 1s ease 0.6s;
 }
 
 .ng.spike-on .logo__spike {
   opacity: 1;
-  filter: blur(0);
+  filter: blur(0) brightness(1) saturate(1);
 }
 
 .ng.spike-on .logo__needle {
@@ -111,7 +122,7 @@
 }
 
 .ng.spike-on .logo__halo2 {
-  animation: ng-halo-in 1s ease forwards, ng-breathe 6s ease-in-out 1s infinite;
+  animation: ng-halo-in 1s ease 0.6s forwards, ng-breathe 6s ease-in-out 1.6s infinite;
 }
 
 @keyframes ng-halo-in {
@@ -254,7 +265,7 @@
     animation: none;
   }
 
-  .logo__halo, .logo__spike, .logo__needle, .logo__art { transition: none; }
+  .logo__halo, .logo__spike, .logo__needle, .logo__art, .logo__gold { transition: none; }
   .ng.logo-ready .logo__halo:not(.logo__halo2),
   .ng.spike-on .logo__halo2 { animation: none; opacity: 0.5; }
   .ng__hint-text { opacity: 0.85; }

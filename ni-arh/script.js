@@ -70,6 +70,7 @@
   /* Il Titolo e l'Ago si scaricano insieme, ma la pagina parte solo quando c'è il Titolo.
      Se l'Ago è già arrivato compare 1 s dopo il Titolo; se arriva più tardi compare appena arriva. */
   var halo2 = document.getElementById("logo-halo2");
+  var needleT0 = -1;  // istante in cui l'ago compare (la prima fascia di luce parte da lì)
   var titleShownAt = 0, spikeImg = null, spikeTried = false, spikeReady = false, spikeShown = false;
 
   // L'Ago si prepara appena arriva (decodificato e disegnato sui livelli, ancora invisibili), anche prima del Titolo:
@@ -93,7 +94,7 @@
     window.setTimeout(function () {
       // due fotogrammi di attesa: il browser prepara i livelli (trasparenti) prima che parta la dissolvenza
       requestAnimationFrame(function () {
-        requestAnimationFrame(function () { page.classList.add("spike-on"); });
+        requestAnimationFrame(function () { needleT0 = performance.now(); page.classList.add("spike-on"); });
       });
     }, reduceMotion ? 0 : wait);
   }
@@ -106,6 +107,7 @@
       console.warn("Ni'Arh: il titolo non ha le proporzioni 16:9, gli effetti di luce non combaciano", img.naturalWidth, img.naturalHeight);
     }
     titleShownAt = performance.now();
+    t0 = titleShownAt;                      // da qui partono i tempi delle luci sulle lettere
     page.classList.add("logo-ready");       // da qui compaiono logo e "Clicca per entrare", e il click funziona
     showSpike();
   });
@@ -174,7 +176,7 @@
       nctx.fillStyle = "rgba(175,232,255," + clamp(base, 0, 1).toFixed(3) + ")";
       nctx.fillRect(0, 0, W, H);
 
-      var ph = (t % 4.4) / 1.9;          // ogni 4,4 s sale una fascia di luce (1,9 s per arrivare in cima)
+      var ph = needleT0 >= 0 ? (((now - needleT0) / 1000) % 4.4) / 1.9 : 2; // ogni 4,4 s sale una fascia di luce (1,9 s per arrivare in cima); la prima parte quando l'ago è comparso
       if (!reduceMotion) {
         if (ph <= 1) sweepNeedle(ph, 0.85);
         if (sinceBurst >= 0 && sinceBurst < 1.4) sweepNeedle(sinceBurst / 1.4, 1); // al click ne parte una più forte
@@ -206,7 +208,7 @@
 
     if (goldMask && !reduceMotion) {
       // fascia di luce diagonale che scorre sulle lettere (come nella vecchia home)
-      var gp = ((t + 1.5) % 7.0) / 2.6;
+      var gp = ((t + 4.5) % 7.0) / 2.6;   // t parte quando compare il Titolo: la prima fascia passa dopo 2,5 s
       if (gp <= 1) goldBand(gp, 0.8);
       if (sinceBurst >= 0.2 && sinceBurst < 2.2) goldBand((sinceBurst - 0.2) / 2.0, 0.9);
     }
