@@ -117,11 +117,11 @@
 }
 
 /* Varianti: a sinistra della tendina, ognuna è pallino con bandiera (25 px a 1920, bordo 2 px) + nome.
-   15 px di distanza dal riquadro, 20 px tra una variante e l'altra. */
+   20 px di distanza dal riquadro, 20 px tra una variante e l'altra. */
 .lang__variants {
   position: absolute;
   top: 0;
-  right: calc(100% + 0.9375em);
+  right: calc(100% + 1.25em); /* 20 px dal riquadro (a 1920) */
   display: flex;
   align-items: center;
   gap: 1.25em;
