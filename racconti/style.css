@@ -1,0 +1,45 @@
+/* Stili solo della pagina "Racconti brevi" (quelli comuni a tutte le pagine interne stanno in css/page.css).
+   Misure in vw, riferimento 1920 px. */
+
+.rb {
+  /* il titolo sta in alto e sotto compare l'elenco dei racconti */
+  justify-content: flex-start;
+  padding-top: 7.8125vw; /* 150 px */
+}
+
+.rb__list {
+  display: grid;
+  grid-template-columns: repeat(3, 20.83333vw); /* 400 px */
+  gap: 1.5625vw; /* 30 px */
+  justify-content: center;
+  margin-top: 4.6875vw; /* 90 px sotto il titolo */
+}
+
+.rb__card {
+  box-sizing: border-box;
+  padding: 1.5625vw; /* 30 px */
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(212, 178, 92, 0.3);
+  color: #d9c58a;
+  text-align: left;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.rb__card:hover {
+  border-color: rgba(212, 178, 92, 0.7);
+  background: rgba(40, 30, 10, 0.6);
+}
+
+.rb__card-title {
+  margin: 0 0 0.78125vw; /* 15 px */
+  font-size: 1.30208vw; /* 25 px */
+  letter-spacing: 0.1em; /* 2,5 px */
+  text-transform: uppercase;
+}
+
+.rb__card-text {
+  margin: 0;
+  font-size: 0.9375vw; /* 18 px */
+  line-height: 1.5;
+  color: rgba(217, 197, 138, 0.8);
+}

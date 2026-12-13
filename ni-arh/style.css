@@ -150,7 +150,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(50% + calc(12.5 * var(--u))); /* 240 px sotto il centro */
+  top: calc(50% + calc(13.02083 * var(--u))); /* 250 px sotto il centro */
   margin: 0;
   text-align: center;
   transition: opacity var(--fade-ms) ease;

@@ -11,7 +11,7 @@ window.TFS_CONFIG = {
   // Pagine raggiungibili dai pulsanti del menu (chiave = data-page del pulsante).
   // null = pagina non ancora costruita, il click per ora non fa nulla. Ogni pagina ha la sua cartella (nome tutto minuscolo, niente spazi né accenti) con index.html, style.css, script.js e i .json.
   pages: {
-    racconti: null,
+    racconti: "racconti/",
     videogioco: "ni-arh/",
     libri: null
   },
