@@ -1,5 +1,5 @@
 /* Lettore musicale, in alto a sinistra in alto, alla stessa altezza di tendina lingua e pallini (per ora: la posizione definitiva si decide dopo).
-   Misure a 1920 di larghezza: pannello 320 px, a 40 px dal bordo sinistro e 30 px dall'alto.
+   Misure a 1920 di larghezza: pannello 345×100 px, a 40 px dal bordo sinistro e 30 px dall'alto.
    Tutto è in vw, quindi scala con la risoluzione. Bordi a 2 px fissi, come pallini e tendina lingua. */
 
 .music {
@@ -9,8 +9,8 @@
   z-index: 10;
   display: flex;
   flex-direction: column;
-  gap: 0.52083vw;   /* 10 px */
-  width: 16.66667vw; /* 320 px: quanto lo spazio dall'inizio della tendina lingue alla fine di Discord (nella home) */
+  gap: 0.26042vw;   /* 5 px */
+  width: 17.96875vw; /* 345 px: dalla bandiera più a sinistra dei chip lingua fino al bordo destro del pulsante lingue */
   padding: 0.67708vw; /* 13 px (+2 di bordo = 15 px dal bordo esterno) */
   color: #d9c58a;
   background: rgba(0, 0, 0, 0.55);
@@ -42,7 +42,7 @@
 }
 
 .music__title {
-  font-size: 1.04167vw; /* 20 px */
+  font-size: 0.78125vw; /* 15 px */
   letter-spacing: 0.06em;
   color: #ecd899;
 }
@@ -64,8 +64,8 @@
   justify-content: center;
   flex-shrink: 0;
   padding: 0;
-  width: 1.5625vw;  /* 30 px */
-  height: 1.5625vw;
+  width: 1.30208vw; /* 25 px */
+  height: 1.30208vw;
   color: #d9c58a;
   background: rgba(0, 0, 0, 0.4);
   border: 2px solid rgba(212, 178, 92, 0.45);
@@ -95,8 +95,8 @@
 
 /* Pallino "continua cambiando pagina": acceso = oro pieno, spento = tenue */
 .music__pin {
-  width: 1.30208vw; /* 25 px */
-  height: 1.30208vw;
+  width: 1.04167vw; /* 20 px */
+  height: 1.04167vw;
   color: rgba(217, 197, 138, 0.55);
 }
 
@@ -176,8 +176,8 @@
 }
 
 .music__play {
-  width: 2.08333vw; /* 40 px */
-  height: 2.08333vw;
+  width: 1.5625vw; /* 30 px */
+  height: 1.5625vw;
 }
 
 .music__icon-pause,
@@ -195,7 +195,7 @@
   appearance: none;
   margin: 0 0 0 auto;
   width: 5.20833vw; /* 100 px */
-  height: 0.9375vw;
+  height: 0.78125vw; /* 15 px */
   background: transparent;
   cursor: pointer;
 }
@@ -212,17 +212,17 @@
 
 .music__volume::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 0.625vw; /* 12 px */
-  height: 0.625vw;
-  margin-top: -0.234vw;
+  width: 0.52083vw; /* 10 px */
+  height: 0.52083vw;
+  margin-top: -0.18229vw;
   border: 0;
   border-radius: 50%;
   background: #d4b25c;
 }
 
 .music__volume::-moz-range-thumb {
-  width: 0.625vw;
-  height: 0.625vw;
+  width: 0.52083vw;
+  height: 0.52083vw;
   border: 0;
   border-radius: 50%;
   background: #d4b25c;
