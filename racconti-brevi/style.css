@@ -63,7 +63,7 @@
 /* Colonna dei generi a sinistra, a 150 px dal bordo, centrata in altezza; compare dopo il click */
 .rb__genres {
   position: absolute;
-  left: 3.125vw; /* 60 px */
+  left: 5.20833vw; /* 100 px */
   top: 50%;
   transform: translateY(-50%);
   opacity: 0;

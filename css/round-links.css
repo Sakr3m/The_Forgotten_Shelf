@@ -23,27 +23,27 @@
 
 /* Posizione: Discord al posto che aveva Coffee, Coffee 30 px (a 1920) più a destra del suo bordo */
 .round-link--discord {
-  left: 2.08333vw; /* 40 px */
+  left: 2.60417vw; /* 50 px dal bordo */
 }
 
 .round-link--twitch {
-  left: 7.29167vw; /* 140 px: 50 px dopo Discord */
+  left: 7.8125vw; /* 150 px: 50 px dopo Discord */
 }
 
 .round-link--coffee {
-  left: 12.5vw; /* 240 px: 50 px dopo Twitch */
+  left: 13.02083vw; /* 250 px: 50 px dopo Twitch */
 }
 
-/* In basso a destra: Timeline (pulsante allungato 150x50, contro il bordo, a 40 px) e Steam (pallino, a sinistra di Timeline), 50 px tra loro */
+/* In basso a destra: Timeline (pulsante allungato 150x50, a 50 px dal bordo) e Steam (pallino, a sinistra di Timeline), 50 px tra loro */
 .round-link--steam {
   left: auto;
-  right: 12.5vw; /* 240 px: 40 + 150 (Timeline) + 50 */
+  right: 13.02083vw; /* 250 px: 50 + 150 (Timeline) + 50 */
 }
 
 /* Info (la "i"): a sinistra di Steam, sempre 50 px tra un pallino e l'altro */
 .round-link--info {
   left: auto;
-  right: 17.70833vw; /* 340 px: 240 (Steam) + 50 + 50 */
+  right: 18.22917vw; /* 350 px: 250 (Steam) + 50 + 50 */
 }
 
 .round-link--info .round-link__icon {
@@ -57,7 +57,7 @@
 
 .round-link--timeline {
   left: auto;
-  right: 2.08333vw; /* 40 px */
+  right: 2.60417vw; /* 50 px dal bordo */
   width: 7.8125vw; /* 150 px */
   border-radius: 1.30208vw; /* estremi tondi */
   font-family: "Cormorant Garamond", var(--serif);
@@ -71,7 +71,7 @@
 
 /* Pallino Home, a destra di Ko-fi (30 px di distanza) */
 .round-link--home {
-  left: 17.70833vw; /* 340 px: 50 px dopo Ko-fi */
+  left: 18.22917vw; /* 350 px: 50 px dopo Ko-fi */
 }
 
 .round-link:not(.is-disabled):hover,
