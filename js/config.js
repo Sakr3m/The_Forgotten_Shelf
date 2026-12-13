@@ -25,6 +25,8 @@ window.TFS_CONFIG = {
   links: {
     discord: null,
     twitch: null,
+    steam: null,
+    timeline: null,
     coffee: "https://ko-fi.com/the_forgotten_shelf"
   },
 
