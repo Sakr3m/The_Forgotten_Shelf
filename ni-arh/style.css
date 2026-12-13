@@ -35,13 +35,13 @@
   margin-left: calc(-25.92593 * var(--u)); /* metà larghezza */
   width: calc(51.85185 * var(--u)); /* 995,56 px: l'altezza viene 560 px */
   aspect-ratio: 1920 / 1080;
-  top: calc(50% - calc(17.70833 * var(--u))); /* all'inizio la scatola parte da y 200 (a 1080): centro 60 px sopra il centro della pagina */
+  top: calc(50% - calc(14.58333 * var(--u))); /* all'inizio la scatola (alta 560) ha il centro esatto sul centro della pagina: parte da y 260 (a 1080) */
   transition: transform 1.2s cubic-bezier(0.45, 0.05, 0.2, 1); /* sale con transform (lo fa la scheda grafica), non con top (che farebbe ricalcolare tutto a ogni fotogramma) */
   pointer-events: none;
 }
 
 .ng.is-entered .logo {
-  transform: translateY(calc(-8.85417 * var(--u))); /* dopo il click la scatola sta a y 30: sale di 170 px (a 1920x1080) */
+  transform: translateY(calc(-11.97917 * var(--u))); /* dopo il click la scatola sta a y 30: sale di 230 px (a 1920x1080) */
 }
 
 .logo > * {
@@ -151,7 +151,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(50% + calc(13.07292 * var(--u))); /* 251 px sotto il centro: dalla punta degli ornamenti al testo restano 70 px visibili */
+  top: calc(50% + calc(16.19792 * var(--u))); /* 311 px sotto il centro: dalla punta degli ornamenti al testo restano 70 px visibili */
   margin: 0;
   text-align: center;
   transition: opacity var(--fade-ms) ease;

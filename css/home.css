@@ -6,13 +6,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Titolo e hint stanno in un contenitore flex: la distanza tra i due scala con lo schermo */
+/* Il titolo sta al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo del centro */
 .home__content {
   position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.1875vw; /* 42 px a 1920: dalle lettere al testo dell'hint restano 70 px visibili */
+  justify-content: center;
   transition: opacity var(--fade-ms) ease;
 }
 
@@ -82,7 +80,12 @@
 }
 
 .home__hint {
-  margin: 0;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 2.1875vw 0 0; /* 42 px sotto il riquadro del titolo: dalle lettere al testo restano 70 px visibili */
+  text-align: center;
   font-size: 1.04167vw; /* 20 px a 1920 */
   white-space: nowrap;
   letter-spacing: 0.34867em; /* 7 px: la scritta inglese è larga 265 px */
