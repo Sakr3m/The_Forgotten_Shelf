@@ -51,16 +51,16 @@
 .logo {
   position: absolute;
   left: 50%;
-  margin-left: calc(-26.04167 * var(--u));
-  width: calc(52.08333 * var(--u));
+  margin-left: calc(-25.92593 * var(--u)); /* metà larghezza */
+  width: calc(51.85185 * var(--u)); /* 995,56 px: l'altezza viene 560 px */
   aspect-ratio: 1344 / 756;
-  top: calc(50% - calc(14.64844 * var(--u)));
+  top: calc(50% - calc(14.58333 * var(--u))); /* scatola centrata: 280 px sopra il centro */
   transition: top 1.2s cubic-bezier(0.45, 0.05, 0.2, 1);
   pointer-events: none;
 }
 
 .ng.is-entered .logo {
-  top: calc(50% - calc(14.64844 * var(--u)) - calc(10.41667 * var(--u))); /* sale di 200 px */
+  top: calc(50% - calc(14.58333 * var(--u)) - calc(13.02083 * var(--u))); /* sale di 250 px */
 }
 
 .logo > * {
