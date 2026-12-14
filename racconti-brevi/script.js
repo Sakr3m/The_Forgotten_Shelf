@@ -470,10 +470,32 @@
     els.rmeta.textContent = "";
     if (s.minuti) els.rmeta.appendChild(time(s, "rb__min"));
     els.rbody.textContent = "";
-    // il testo vero arriverà da s.testo (file di ogni racconto); finché è vuoto, un avviso
-    els.rbody.appendChild(make("p", "rb__placeholder", "rb.placeholder"));
+    // il testo sta nel file indicato da s.testo; finché non c'è, un avviso
+    if (s.testo) loadText(s);
+    else els.rbody.appendChild(make("p", "rb__placeholder", "rb.placeholder"));
     els.reader.scrollTop = 0;
     setState("story");
+  }
+
+  // File del racconto: { "lingua": "it", "paragrafi": ["...", "..."] }. Si legge nella lingua in cui è stato scritto.
+  function loadText(s) {
+    fetch(s.testo, { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        if (current !== s.id) return; // nel frattempo se n'è aperto un altro
+        els.rbody.textContent = "";
+        data.paragrafi.forEach(function (testo) {
+          var p = document.createElement("p");
+          p.lang = data.lingua;
+          p.textContent = testo;
+          els.rbody.appendChild(p);
+        });
+      })
+      .catch(function () {
+        if (current !== s.id) return;
+        els.rbody.textContent = "";
+        els.rbody.appendChild(make("p", "rb__placeholder", "rb.placeholder"));
+      });
   }
 
   /* ----- eventi ----- */

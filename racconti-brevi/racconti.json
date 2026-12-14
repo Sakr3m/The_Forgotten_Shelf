@@ -32,9 +32,9 @@
     {
       "id": "breathlessWords",
       "genere": "romance",
-      "minuti": null,
+      "minuti": 1,
       "incipit": null,
-      "testo": null
+      "testo": "testi/parole-senza-fiato.json"
     },
     {
       "id": "cinere",
