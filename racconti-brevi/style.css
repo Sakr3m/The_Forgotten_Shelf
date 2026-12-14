@@ -511,13 +511,13 @@
 }
 
 .rb__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
-.rb__opt-value { margin-top: 0.52083vw; font-style: italic; color: var(--t-text); }
+.rb__opt-value { margin-top: 0.46875vw; font-style: italic; color: var(--t-text); }
 
 .rb__pals {
   display: flex;
   justify-content: center;
   gap: 2.60417vw; /* 50 px */
-  margin-top: 1.30208vw;
+  margin-top: 1.35417vw; /* 35 px visibili sotto il titolo */
 }
 
 .rb__pal {
@@ -556,7 +556,7 @@
 
 .rb__rule {
   height: 2px;
-  margin: 1.5625vw 0;
+  margin: 1.61458vw 0 1.66667vw; /* 40 px visibili sopra e sotto */
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
 }
 
