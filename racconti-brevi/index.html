@@ -12,18 +12,18 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261214bu">
-  <link rel="stylesheet" href="../css/base.css?v=20261214bu">
-  <link rel="stylesheet" href="../css/home.css?v=20261214bu">
-  <link rel="stylesheet" href="../css/lang.css?v=20261214bu">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261214bu">
-  <link rel="stylesheet" href="../css/footer.css?v=20261214bu">
-  <link rel="stylesheet" href="../css/music.css?v=20261214bu">
-  <link rel="stylesheet" href="../css/page.css?v=20261214bu">
-  <link rel="stylesheet" href="style.css?v=20261214bu">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261214bv">
+  <link rel="stylesheet" href="../css/base.css?v=20261214bv">
+  <link rel="stylesheet" href="../css/home.css?v=20261214bv">
+  <link rel="stylesheet" href="../css/lang.css?v=20261214bv">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261214bv">
+  <link rel="stylesheet" href="../css/footer.css?v=20261214bv">
+  <link rel="stylesheet" href="../css/music.css?v=20261214bv">
+  <link rel="stylesheet" href="../css/page.css?v=20261214bv">
+  <link rel="stylesheet" href="style.css?v=20261214bv">
 </head>
 <body data-shell="game" data-theme="white">
-  <script src="../js/shell.js?v=20261214bu"></script>
+  <script src="../js/shell.js?v=20261214bv"></script>
 
   <main class="scene page rb" id="page">
     <!-- Titolo solo per i lettori di schermo e per la scheda del browser (js/page.js): sulla pagina non si vede -->
@@ -78,22 +78,31 @@
     </div>
 
     <!-- Scelta della visualizzazione, sotto il selettore della lingua (si ricorda nel browser) -->
-    <div class="rb__views" id="rb-views" role="radiogroup" data-i18n-label="rb.views">
-      <span class="rb__views-label" data-i18n="rb.views"></span>
-      <button class="rb__view" type="button" role="radio" data-view="panel"><i></i><span data-i18n="rb.viewPanel">Panel</span></button>
-      <button class="rb__view" type="button" role="radio" data-view="drawer"><i></i><span data-i18n="rb.viewDrawer">Drawer</span></button>
-      <button class="rb__view" type="button" role="radio" data-view="contents"><i></i><span data-i18n="rb.viewContents">Contents</span></button>
+    <div class="rb__opts" id="rb-opts">
+      <p class="rb__opt-title" id="rb-views-title" data-i18n="rb.views">View</p>
+      <div class="rb__pals" id="rb-views" role="radiogroup" aria-labelledby="rb-views-title">
+        <button class="rb__pal rb__view" type="button" role="radio" data-view="panel" data-i18n-label="rb.viewPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M10 4v16M5.500 8h2M5.500 11h2M5.500 14h2"/></svg></button>
+        <button class="rb__pal rb__view" type="button" role="radio" data-view="drawer" data-i18n-label="rb.viewDrawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 12h18M10 8.500h4M10 15.500h4"/></svg></button>
+        <button class="rb__pal rb__view" type="button" role="radio" data-view="contents" data-i18n-label="rb.viewContents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.500 7 4 3 4.500v14c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500v-14C17 4 14 4.500 12 6zM12 6v14"/></svg></button>
+      </div>
+      <p class="rb__opt-value" id="rb-view-name"></p>
+      <div class="rb__rule"></div>
+      <p class="rb__opt-title" data-i18n="rb.layout">Layout</p>
+      <div class="rb__pals">
+        <button class="rb__pal rb__side" type="button" id="rb-side" aria-describedby="rb-side-name"><svg class="rb__to-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="rb__to-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      </div>
+      <p class="rb__opt-value" id="rb-side-name"></p>
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261214bu"></script>
-  <script src="../js/i18n.js?v=20261214bu"></script>
-  <script src="../js/lang.js?v=20261214bu"></script>
-  <script src="../js/config.js?v=20261214bu"></script>
-  <script src="../js/device.js?v=20261214bu"></script>
-  <script src="../js/page.js?v=20261214bu"></script>
-  <script src="../js/round-links.js?v=20261214bu"></script>
-  <script src="../js/music.js?v=20261214bu"></script>
-  <script src="script.js?v=20261214bu"></script>
+  <script src="../js/fonts.js?v=20261214bv"></script>
+  <script src="../js/i18n.js?v=20261214bv"></script>
+  <script src="../js/lang.js?v=20261214bv"></script>
+  <script src="../js/config.js?v=20261214bv"></script>
+  <script src="../js/device.js?v=20261214bv"></script>
+  <script src="../js/page.js?v=20261214bv"></script>
+  <script src="../js/round-links.js?v=20261214bv"></script>
+  <script src="../js/music.js?v=20261214bv"></script>
+  <script src="script.js?v=20261214bv"></script>
 </body>
 </html>

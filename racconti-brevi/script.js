@@ -46,6 +46,7 @@
   /* ---------- 2) Visualizzazioni ---------- */
 
   var STORAGE_KEY = "tfs.rb.view";
+  var SIDE_KEY = "tfs.rb.side"; // lato della lista dei racconti
   var VIEWS = ["panel", "drawer", "contents"];
   var GENRES = ["psychological", "romance", "horror"];
   var GENRE_KEY = {
@@ -125,6 +126,22 @@
     els.handle.setAttribute("aria-expanded", "false");
   }
 
+  // testo tradotto che segue anche i cambi di lingua
+  function label(el, key) {
+    el.setAttribute("data-i18n", key);
+    el.textContent = tr(key);
+  }
+
+  // Lista dei racconti a sinistra (opzioni a destra) o il contrario. Il pulsante dice dove la spingerà
+  function setSide(right, save) {
+    closeDrawer();
+    ui.classList.toggle("is-flipped", right);
+    label(document.getElementById("rb-side-name"), right ? "rb.listToLeft" : "rb.listToRight");
+    if (save) {
+      try { window.localStorage.setItem(SIDE_KEY, right ? "right" : "left"); } catch (e) { /* ignora */ }
+    }
+  }
+
   function setView(next, save) {
     if (VIEWS.indexOf(next) < 0) next = "panel";
     view = next;
@@ -132,6 +149,7 @@
     Array.prototype.forEach.call(els.views.querySelectorAll(".rb__view"), function (b) {
       b.setAttribute("aria-checked", b.getAttribute("data-view") === next ? "true" : "false");
     });
+    label(document.getElementById("rb-view-name"), { panel: "rb.viewPanel", drawer: "rb.viewDrawer", contents: "rb.viewContents" }[next]);
     closeDrawer();
     setState(next === "contents" ? "list" : "preface");
     if (save) {
@@ -356,6 +374,10 @@
     if (b) setView(b.getAttribute("data-view"), true);
   });
 
+  document.getElementById("rb-side").addEventListener("click", function () {
+    setSide(!ui.classList.contains("is-flipped"), true);
+  });
+
   /* ----- avvio ----- */
 
   function render() {
@@ -364,8 +386,6 @@
     renderDrawer();
     renderToc();
   }
-
-  els.views.querySelector(".rb__views-label").textContent = tr("rb.views");
 
   // cambiando lingua cambiano i titoli, quindi anche l'ordine
   new MutationObserver(function () {
@@ -377,6 +397,9 @@
   var saved = null;
   try { saved = window.localStorage.getItem(STORAGE_KEY); } catch (e) { /* ignora */ }
   setView(saved, false);
+  var side = null;
+  try { side = window.localStorage.getItem(SIDE_KEY); } catch (e) { /* ignora */ }
+  setSide(side === "right", false);
 
   fetch("racconti.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })

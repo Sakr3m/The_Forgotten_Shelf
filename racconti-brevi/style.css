@@ -428,7 +428,7 @@
   border: 2px solid var(--t-edge);
   cursor: pointer;
   z-index: 5;
-  transition: opacity 0.5s ease, visibility 0s linear 0.5s, left 0.6s ease, color 0.3s ease, border-color 0.3s ease;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s, left 0.6s ease, right 0.6s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .rb__handle:hover,
@@ -614,75 +614,109 @@
 
 /* ---------- Scelta della visualizzazione, sotto il selettore della lingua ----------
    Riquadro largo come il selettore della lingua (stessi bordi), con un'etichetta e tre voci che si possono cliccare per intero */
-.rb__views {
+/* ---------- Opzioni ----------
+   Colonna larga quanto il lettore (350 px), dalla parte opposta alla lista, con il titolo alla stessa altezza di "Racconti brevi".
+   I pallini sono come quelli in basso: 50 px, bordo 2 px, icona 25 px, 50 px tra uno e l'altro */
+.rb__opts {
   position: absolute;
-  right: 2.60417vw;
-  top: 5.41667vw;
-  width: 7.8125vw;
-  box-sizing: border-box;
-  padding: 0.52083vw 0.52083vw 0.52083vw;
-  background: rgba(5, 5, 10, 0.72);
-  border: 1px solid var(--t-edge);
-  display: flex;
-  flex-direction: column;
+  left: 79.16667vw;  /* da 1520 a 1870 px */
+  top: 8.95833vw;
+  width: 18.22917vw;
+  text-align: center;
   opacity: 0;
   visibility: hidden;
-  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms), left 0.6s ease;
   z-index: 1;
 }
 
-.rb.is-entered .rb__views { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s; }
+.rb.is-entered .rb__opts { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s, left 0.6s ease; }
 
-.rb__views-label {
-  margin: 0 0 0.26042vw 0.26042vw;
-  font-family: var(--btn-font, Georgia), var(--serif);
-  font-size: 0.52083vw;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+.rb__opt-title,
+.rb__opt-value {
+  margin: 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.04167vw; /* 20 px */
+  line-height: 1.5625vw;
+  font-weight: 700;
+  color: var(--t-bright);
   white-space: nowrap;
-  color: var(--t-dim);
 }
 
-.rb__view {
+.rb__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
+.rb__opt-value { margin-top: 0.52083vw; font-style: italic; color: var(--t-text); }
+
+.rb__pals {
+  display: flex;
+  justify-content: center;
+  gap: 2.60417vw; /* 50 px */
+  margin-top: 1.30208vw;
+}
+
+.rb__pal {
   display: flex;
   align-items: center;
-  gap: 0.52083vw;
-  width: 100%;
-  margin: 0;
-  padding: 0.26042vw 0.26042vw;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.04167vw;
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  text-align: left;
-  color: var(--t-dim);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  transition: color 0.3s ease, text-shadow 0.3s ease, background 0.3s ease;
-}
-
-.rb__view i {
-  flex: none;
-  width: 0.52083vw;
-  height: 0.52083vw;
-  border: 2px solid currentColor;
+  justify-content: center;
+  width: 2.60417vw;
+  height: 2.60417vw;
+  padding: 0;
+  color: var(--t-text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-edge);
   border-radius: 50%;
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
 }
 
-.rb__view:hover,
-.rb__view:focus-visible { color: var(--t-bright); background: rgba(var(--t-main-rgb), 0.08); outline: none; }
+.rb__pal svg {
+  width: 1.30208vw;
+  height: 1.30208vw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-.rb__view[aria-checked="true"] { color: var(--t-bright); background: rgba(var(--t-main-rgb), 0.14); text-shadow: 0 0 0.625vw rgba(var(--t-halo-rgb), 0.55); }
-.rb__view[aria-checked="true"] i { background: currentColor; box-shadow: 0 0 0.52083vw currentColor; }
+.rb__pal:hover,
+.rb__pal:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; opacity: 1; }
+.rb__pal:active { transform: scale(0.95); }
+
+/* le visualizzazioni non scelte restano in ombra; l'interruttore dei lati e' sempre acceso */
+.rb__view[aria-checked="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
+.rb__view[aria-checked="true"],
+.rb__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.45); }
+
+.rb__rule {
+  height: 2px;
+  margin: 1.5625vw 0;
+  background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
+}
+
+/* freccia dell'interruttore: a destra quando la lista sta a sinistra, e viceversa */
+.rb__to-left, .rb__ui.is-flipped ~ .rb__opts .rb__to-right { display: none; }
+.rb__ui.is-flipped ~ .rb__opts .rb__to-left { display: block; }
+
+/* ---------- Lati scambiati: lista a destra, opzioni a sinistra ---------- */
+.rb__ui.is-flipped ~ .rb__opts { left: 2.60417vw; }
+.rb__ui.is-flipped:not([data-view="contents"]) .rb__head { left: 88.28125vw; }
+.rb__ui.is-flipped .rb__panel { left: 79.16667vw; }
+.rb__ui.is-flipped .rb__handle { left: auto; right: 2.60417vw; }
+.rb__ui.is-flipped.is-open .rb__handle { left: auto; right: 59.11458vw; }
+
+.rb__ui.is-flipped .rb__drawer {
+  left: auto;
+  right: 0;
+  padding: 7.8125vw 8.85417vw 7.5vw 3.64583vw;
+  background: linear-gradient(to left, #0b0b0f 92%, transparent);
+  transform: translateX(100%);
+}
+
+.rb__ui.is-flipped.is-open .rb__drawer { transform: none; }
 
 /* Giapponese, cinese e coreano non hanno il corsivo: restano dritti, con un po' di spazio tra i segni */
 .rb__chip:lang(ja), .rb__chip:lang(zh), .rb__chip:lang(ko),
 .rb__toc-title:lang(ja), .rb__toc-title:lang(zh), .rb__toc-title:lang(ko),
-.rb__view:lang(ja), .rb__view:lang(zh), .rb__view:lang(ko),
+.rb__opt-value:lang(ja), .rb__opt-value:lang(zh), .rb__opt-value:lang(ko),
 .rb__handle:lang(ja), .rb__handle:lang(zh), .rb__handle:lang(ko),
 .rb__back:lang(ja), .rb__back:lang(zh), .rb__back:lang(ko),
 .rb__card-text:lang(ja), .rb__card-text:lang(zh), .rb__card-text:lang(ko) {
