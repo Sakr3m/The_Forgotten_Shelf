@@ -189,7 +189,7 @@
   }
 
   var quietBtn = document.getElementById("rb-quiet");
-  var pill = document.getElementById("rb-zoom");
+  var fan = document.getElementById("rb-zoom");
   var zoom = "1";
   var quiet = false;
   var mouse = null; // ultima posizione del mouse
@@ -213,7 +213,7 @@
   // riga sotto i due pallini: dice cosa si sta toccando, a riposo lo stato
   function lookName() {
     var name = document.getElementById("rb-look-name");
-    if (pill.matches(":hover") || pill.querySelector(":focus-visible")) {
+    if (fan.matches(":hover") || fan.querySelector(":focus-visible")) {
       name.removeAttribute("data-i18n");
       name.textContent = tr("rb.textSize") + " " + zoomText(zoom);
     } else {
@@ -224,9 +224,9 @@
   function setZoom(value, save) {
     zoom = ZOOMS.indexOf(value) < 0 ? "1" : value;
     els.reader.style.setProperty("--rb-zoom", zoom);
-    Array.prototype.forEach.call(pill.children, function (b) {
+    Array.prototype.forEach.call(fan.querySelectorAll(".rb__size"), function (b) {
       var z = b.getAttribute("data-zoom");
-      b.textContent = zoomText(z);
+      b.setAttribute("aria-label", zoomText(z));
       b.setAttribute("aria-checked", z === zoom ? "true" : "false");
     });
     lookName();
@@ -294,11 +294,11 @@
     remember(QUIET_KEY, quiet ? "1" : "0");
     applyQuiet();
   });
-  pill.addEventListener("click", function (e) {
+  fan.addEventListener("click", function (e) {
     var b = e.target.closest(".rb__size");
     if (b) setZoom(b.getAttribute("data-zoom"), true);
   });
-  [quietBtn, pill].forEach(function (el) {
+  [quietBtn, fan].forEach(function (el) {
     ["pointerenter", "pointerleave", "focusin", "focusout"].forEach(function (type) {
       el.addEventListener(type, function () { window.setTimeout(lookName, 0); });
     });

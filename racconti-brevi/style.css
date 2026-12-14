@@ -572,49 +572,70 @@
 
 .rb__zoom { position: relative; width: 2.60417vw; height: 2.60417vw; }
 
-.rb__pill {
-  position: absolute;
-  top: 0;
-  right: 0; /* si allunga verso il centro, lontano dall'occhio */
-  display: flex;
-  height: 2.60417vw;
-  overflow: hidden;
-  background: #000;
-  border: 2px solid var(--t-edge);
-  border-radius: 1.30208vw;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+.rb__fan {
+  position: relative;
   z-index: 2;
-}
-
-.rb__ui.is-flipped ~ .rb__opts .rb__pill { right: auto; left: 0; }
-
-.rb__size {
-  width: 0;
-  padding: 0;
-  overflow: hidden;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: 1.04167vw; /* 20 px */
   font-weight: 700;
-  font-variant-numeric: lining-nums; /* cifre alte, altrimenti l'1 sembra una i */
-  white-space: nowrap;
-  color: var(--t-text);
-  background: transparent;
-  border: 0;
-  border-radius: 1.30208vw;
-  cursor: pointer;
-  opacity: 0;
-  transition: width 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
 }
 
-.rb__size[aria-checked="true"] { width: calc(2.60417vw - 4px); opacity: 1; color: var(--t-bright); }
+/* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
+.rb__zoom:hover::before {
+  content: "";
+  position: absolute;
+  top: -1.82292vw;
+  bottom: -1.82292vw;
+  right: 100%;
+  width: 3.125vw;
+}
 
-.rb__pill:hover,
-.rb__pill:has(:focus-visible) { border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); }
-.rb__pill:hover .rb__size,
-.rb__pill:has(:focus-visible) .rb__size { width: calc((7.8125vw - 4px) / 3); opacity: 1; } /* in tutto 150 px */
-.rb__pill:hover .rb__size[aria-checked="true"],
-.rb__pill:has(:focus-visible) .rb__size[aria-checked="true"] { background: rgba(var(--t-main-rgb), 0.2); }
-.rb__size:hover, .rb__size:focus-visible { color: var(--t-bright); background: rgba(var(--t-main-rgb), 0.32); outline: none; }
+/* le tre scelte: pallini da 40 px nascosti dietro a quello grande */
+.rb__size {
+  position: absolute;
+  top: 0.26042vw;
+  left: 0.26042vw;
+  width: 2.08333vw;
+  height: 2.08333vw;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--t-text);
+  background: #000;
+  border: 2px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rb__size[data-zoom="0.75"] { font-size: 0.78125vw; }  /* 15 px */
+.rb__size[data-zoom="1"]    { font-size: 1.04167vw; }  /* 20 px */
+.rb__size[data-zoom="1.5"]  { font-size: 1.5625vw; }   /* 30 px */
+
+.rb__zoom:hover .rb__size,
+.rb__zoom:has(:focus-visible) .rb__size {
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* aperto: a ventaglio verso il centro della pagina (a sinistra se le opzioni sono a destra, e viceversa) */
+.rb__zoom:hover, .rb__zoom:has(:focus-visible) { --fan: 1; }
+.rb__zoom { --fan: 0; --dir: -1; }
+.rb__ui.is-flipped ~ .rb__opts .rb__zoom { --dir: 1; }
+.rb__ui.is-flipped ~ .rb__opts .rb__zoom:hover::before { right: auto; left: 100%; }
+.rb__size[data-zoom="0.75"] { transform: translate(calc(var(--fan) * var(--dir) * 2.86458vw), calc(var(--fan) * -2.34375vw)); }
+.rb__size[data-zoom="1"]    { transform: translate(calc(var(--fan) * var(--dir) * 3.90625vw), 0); }
+.rb__size[data-zoom="1.5"]  { transform: translate(calc(var(--fan) * var(--dir) * 2.86458vw), calc(var(--fan) * 2.34375vw)); }
+
+.rb__size[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.45); }
+.rb__size:hover, .rb__size:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
 
 /* ---------- Lettura tranquilla: quello che non è testo sparisce (1 s) e torna al passaggio del mouse (mezzo secondo) ---------- */
 .rb-calm { transition: opacity 0.5s ease !important; }
