@@ -151,7 +151,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(50% + calc(16.19792 * var(--u))); /* 311 px sotto il centro: dalla punta degli ornamenti al testo restano 70 px visibili */
+  top: calc(50% + calc(12.98462 * var(--u)) + 3.39531vw); /* punta degli ornamenti (scala col logo) + 70 px visibili fino alle lettere (in vw, come le altre pagine) */
   margin: 0;
   text-align: center;
   transition: opacity var(--fade-ms) ease;

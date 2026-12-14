@@ -36,7 +36,7 @@
   top: 100%;
   left: 0;
   right: 0;
-  margin-top: 2.70833vw; /* 52 px dalla firma: 70 px visibili fino al testo, come nella home */
+  margin-top: 0.49479vw; /* 9,5 px dal riquadro della firma: 70 px visibili fino al testo, come nella home */
   display: flex;
   justify-content: center;
   transition: opacity var(--fade-ms, 1000ms) ease;
