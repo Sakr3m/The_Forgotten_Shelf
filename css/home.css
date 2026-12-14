@@ -47,11 +47,11 @@
   /* Colore di base acceso; la fascia chiara è il luccichio che scorre */
   background: linear-gradient(
     110deg,
-    #d4b25c 0%,
-    #d4b25c 40%,
-    #fffbe8 50%,
-    #d4b25c 60%,
-    #d4b25c 100%
+    var(--t-main) 0%,
+    var(--t-main) 40%,
+    var(--t-bright) 50%,
+    var(--t-main) 60%,
+    var(--t-main) 100%
   );
   background-size: 250% 100%;
   -webkit-background-clip: text;
@@ -70,12 +70,12 @@
 /* drop-shadow segue la forma delle lettere anche con il gradiente */
 @keyframes title-glow {
   0%, 100% {
-    filter: drop-shadow(0 0 8px rgba(255, 224, 150, 0.5))
-            drop-shadow(0 0 22px rgba(255, 200, 100, 0.3));
+    filter: drop-shadow(0 0 8px rgba(var(--t-halo-rgb), 0.5))
+            drop-shadow(0 0 22px rgba(var(--t-glow-rgb), 0.3));
   }
   50% {
-    filter: drop-shadow(0 0 14px rgba(255, 228, 160, 0.85))
-            drop-shadow(0 0 44px rgba(255, 200, 100, 0.55));
+    filter: drop-shadow(0 0 14px rgba(var(--t-halo-rgb), 0.85))
+            drop-shadow(0 0 44px rgba(var(--t-glow-rgb), 0.55));
   }
 }
 
@@ -93,8 +93,8 @@
   /* il letter-spacing aggiunge spazio dopo l'ultima lettera: lo compenso per centrare bene */
   padding-left: 0.34867em;
   text-transform: uppercase;
-  color: #d9c58a;
-  text-shadow: 0 0 10px rgba(255, 220, 140, 0.55);
+  color: var(--t-text);
+  text-shadow: 0 0 10px rgba(var(--t-halo-rgb), 0.55);
   animation: hint-blink 1.8s ease-in-out infinite;
 }
 
@@ -120,15 +120,15 @@
 .device-error__title {
   margin: 0;
   font-size: 1.6rem;
-  color: #d4b25c;
-  text-shadow: 0 0 12px rgba(255, 220, 140, 0.45);
+  color: var(--t-main);
+  text-shadow: 0 0 12px rgba(var(--t-halo-rgb), 0.45);
 }
 
 .device-error__text {
   margin: 0;
   max-width: 28rem;
   line-height: 1.5;
-  color: #bdb391;
+  color: var(--t-dim);
 }
 
 @media (prefers-reduced-motion: reduce) {

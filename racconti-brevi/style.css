@@ -85,8 +85,8 @@
   font-weight: 700;
   letter-spacing: 0.14em; /* 4 px */
   text-transform: uppercase;
-  color: #efd9b4;
-  text-shadow: 0 0 0.72917vw rgba(255, 220, 140, 0.45);
+  color: var(--t-soft);
+  text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.45);
 }
 
 .rb__home {
@@ -106,8 +106,8 @@
 
 .rb__home:hover,
 .rb__home:focus-visible {
-  color: #fffbe8;
-  text-shadow: 0 0 1.04167vw rgba(255, 220, 140, 0.8); /* 20 px */
+  color: var(--t-bright);
+  text-shadow: 0 0 1.04167vw rgba(var(--t-halo-rgb), 0.8); /* 20 px */
   outline: none;
 }
 
@@ -123,8 +123,8 @@
 
 /* Ogni genere ha il suo colore: una "L" luminosa (barra verticale a sinistra + sottolineatura) che sfuma verso l'alto e verso destra */
 .rb__genre {
-  --genre: #d9c58a;
-  --genre-soft: rgba(217, 197, 138, 0.18);
+  --genre: var(--t-text);
+  --genre-soft: rgba(var(--t-text-rgb), 0.18);
   position: relative;
   margin: 0;
   padding: 0.52083vw 3.125vw 0.78125vw 1.5625vw; /* 10 / 60 / 15 / 30 px: lo spazio a sinistra è per la barra */
@@ -134,7 +134,7 @@
   font-weight: 700;
   letter-spacing: 0.04em; /* 1,2 px */
   white-space: nowrap;
-  color: #b89c78;
+  color: var(--t-dim);
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -205,7 +205,7 @@
   letter-spacing: 0.04em;
   white-space: nowrap;
   text-align: left;
-  color: #d9c58a;
+  color: var(--t-text);
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -215,8 +215,8 @@
 
 .rb__title-btn:hover,
 .rb__title-btn:focus-visible {
-  color: #fffbe8;
-  text-shadow: 0 0 0.9375vw var(--genre, rgba(255, 220, 140, 0.8));
+  color: var(--t-bright);
+  text-shadow: 0 0 0.9375vw var(--genre, rgba(var(--t-halo-rgb), 0.8));
   outline: none;
 }
 
@@ -228,7 +228,7 @@
 
 /* il genere aperto resta acceso */
 .rb__item.is-open .rb__genre {
-  color: #f6e6c4;
+  color: var(--t-bright);
   background: linear-gradient(to right, var(--genre-soft) 0%, transparent 85%);
 }
 
@@ -239,7 +239,7 @@
 /* sotto il mouse: il colore si accende e si allarga dietro al testo come una luce che sfuma */
 .rb__genre:hover,
 .rb__genre:focus-visible {
-  color: #f6e6c4;
+  color: var(--t-bright);
   background: linear-gradient(to right, var(--genre-soft) 0%, transparent 85%);
   outline: none;
 }
@@ -262,12 +262,12 @@
 /* Bagliore passeggero: il testo si accende piano per qualche secondo e poi torna com'era (3,6 s di luce, 5,4 s di pausa) */
 @keyframes rb-glow {
   0%, 40%, 100% {
-    color: rgba(217, 197, 138, 0.9);
-    text-shadow: 0 0 0.52083vw rgba(255, 220, 140, 0.25);
+    color: rgba(var(--t-text-rgb), 0.9);
+    text-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.25);
   }
   20% {
-    color: #f6e6b8;
-    text-shadow: 0 0 0.72917vw rgba(255, 224, 150, 0.75), 0 0 1.5625vw rgba(255, 200, 100, 0.35);
+    color: var(--t-bright);
+    text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.75), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.35);
   }
 }
 
@@ -281,8 +281,8 @@
   font-size: 1.5625vw; /* 30 px */
   line-height: 1.5; /* 45 px */
   text-align: center;
-  color: rgba(217, 197, 138, 0.9);
-  text-shadow: 0 0 0.52083vw rgba(255, 220, 140, 0.25);
+  color: rgba(var(--t-text-rgb), 0.9);
+  text-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.25);
 }
 
 .rb__intro p {
@@ -299,7 +299,7 @@
   font-style: normal;
   letter-spacing: 0.08em; /* 2 px */
   text-align: right;
-  color: rgba(217, 197, 138, 0.75);
+  color: rgba(var(--t-text-rgb), 0.75);
 }
 
 /* Giapponese, cinese e coreano non hanno un vero corsivo (il browser inclinerebbe gli ideogrammi): restano dritti */
@@ -334,14 +334,14 @@
   box-sizing: border-box;
   padding: 1.5625vw; /* 30 px */
   background: rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(212, 178, 92, 0.3);
-  color: #d9c58a;
+  border: 2px solid rgba(var(--t-main-rgb), 0.3);
+  color: var(--t-text);
   text-align: left;
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .rb__card:hover {
-  border-color: rgba(212, 178, 92, 0.7);
+  border-color: rgba(var(--t-main-rgb), 0.7);
   background: rgba(40, 30, 10, 0.6);
 }
 
@@ -356,7 +356,7 @@
   margin: 0;
   font-size: 0.9375vw; /* 18 px */
   line-height: 1.5;
-  color: rgba(217, 197, 138, 0.8);
+  color: rgba(var(--t-text-rgb), 0.8);
 }
 
 @media (prefers-reduced-motion: reduce) {

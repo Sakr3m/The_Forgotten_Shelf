@@ -173,7 +173,7 @@
   line-height: 1.25; /* 25 px */
   padding-left: 0.34867em; /* compensa lo spazio dopo l'ultima lettera */
   text-transform: uppercase;
-  color: #bf9f7a;
+  color: var(--t-text);
   text-shadow: 0 0 10px rgba(150, 100, 55, 0.6);
   animation: ng-blink 1.8s ease-in-out infinite;
 }
@@ -216,7 +216,7 @@
   line-height: 1.15;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #a98a68;
+  color: var(--t-dim);
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -246,7 +246,7 @@
 
 .ng__item:hover,
 .ng__item:focus-visible {
-  color: #efd9b4;
+  color: var(--t-bright);
   text-shadow: 0 0 calc(0.72917 * var(--u)) rgba(180, 125, 70, 0.75);
   background: linear-gradient(90deg, rgba(110, 76, 44, 0) 0%, rgba(110, 76, 44, 0.3) 50%, rgba(110, 76, 44, 0) 100%);
   outline: none;

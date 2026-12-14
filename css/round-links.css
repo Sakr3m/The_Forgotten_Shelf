@@ -12,9 +12,9 @@
   overflow: hidden;
   width: 2.60417vw; /* 50 px */
   height: 2.60417vw;
-  color: #d9c58a;
+  color: var(--t-text);
   background: rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(212, 178, 92, 0.45);
+  border: 2px solid rgba(var(--t-main-rgb), 0.45);
   border-radius: 50%;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -76,9 +76,9 @@
 
 .round-link:not(.is-disabled):hover,
 .round-link:not(.is-disabled):focus-visible {
-  color: #fff6d6;
-  border-color: #f0d88a;
-  box-shadow: 0 0 1.2em rgba(255, 200, 100, 0.35);
+  color: var(--t-bright);
+  border-color: var(--t-light);
+  box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35);
   outline: none;
 }
 
@@ -108,8 +108,8 @@
 /* Link non ancora impostato in js/config.js: pallino spento e barrato */
 .round-link.is-disabled {
   cursor: not-allowed;
-  color: rgba(217, 197, 138, 0.5);
-  border-color: rgba(212, 178, 92, 0.3);
+  color: rgba(var(--t-text-rgb), 0.5);
+  border-color: rgba(var(--t-main-rgb), 0.3);
 }
 
 .round-link.is-disabled::after {

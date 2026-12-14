@@ -12,9 +12,9 @@
   gap: 0.26042vw;   /* 5 px */
   width: 18.22917vw; /* 350 px */
   padding: 0.67708vw; /* 13 px (+2 di bordo = 15 px dal bordo esterno) */
-  color: #d9c58a;
+  color: var(--t-text);
   background: rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(212, 178, 92, 0.45);
+  border: 2px solid rgba(var(--t-main-rgb), 0.45);
 }
 
 /* In alto: pallino "continua cambiando pagina" + titolo e gioco del brano */
@@ -44,13 +44,13 @@
 .music__title {
   font-size: 0.78125vw; /* 15 px */
   letter-spacing: 0.06em;
-  color: #ecd899;
+  color: var(--t-soft);
 }
 
 .music__game {
   font-size: 0.78125vw; /* 15 px */
   letter-spacing: 0.08em;
-  color: rgba(217, 197, 138, 0.6);
+  color: rgba(var(--t-text-rgb), 0.6);
 }
 
 .music__game:empty {
@@ -66,9 +66,9 @@
   padding: 0;
   width: 1.30208vw; /* 25 px */
   height: 1.30208vw;
-  color: #d9c58a;
+  color: var(--t-text);
   background: rgba(0, 0, 0, 0.4);
-  border: 2px solid rgba(212, 178, 92, 0.45);
+  border: 2px solid rgba(var(--t-main-rgb), 0.45);
   border-radius: 50%;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -83,9 +83,9 @@
 
 .music__btn:hover,
 .music__btn:focus-visible {
-  color: #fff6d6;
-  border-color: #f0d88a;
-  box-shadow: 0 0 1.2em rgba(255, 200, 100, 0.35);
+  color: var(--t-bright);
+  border-color: var(--t-light);
+  box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35);
   outline: none;
 }
 
@@ -97,7 +97,7 @@
 .music__pin {
   width: 1.04167vw; /* 20 px */
   height: 1.04167vw;
-  color: rgba(217, 197, 138, 0.55);
+  color: rgba(var(--t-text-rgb), 0.55);
 }
 
 .music__pin svg {
@@ -105,10 +105,10 @@
 }
 
 .music__pin[aria-pressed="true"] {
-  color: #fff6d6;
-  border-color: #f0d88a;
-  background: rgba(212, 178, 92, 0.22);
-  box-shadow: 0 0 0.9em rgba(255, 200, 100, 0.45);
+  color: var(--t-bright);
+  border-color: var(--t-light);
+  background: rgba(var(--t-main-rgb), 0.22);
+  box-shadow: 0 0 0.9em rgba(var(--t-glow-rgb), 0.45);
 }
 
 /* Barra di avanzamento: la parte cliccabile è alta 12 px, la linea visibile 3 px */
@@ -128,7 +128,7 @@
   top: 50%;
   height: 0.15625vw; /* 3 px */
   transform: translateY(-50%);
-  background: rgba(212, 178, 92, 0.3);
+  background: rgba(var(--t-main-rgb), 0.3);
 }
 
 .music__fill {
@@ -138,8 +138,8 @@
   width: 0;
   height: 0.15625vw;
   transform: translateY(-50%);
-  background: #d4b25c;
-  box-shadow: 0 0 0.5em rgba(255, 210, 120, 0.6);
+  background: var(--t-main);
+  box-shadow: 0 0 0.5em rgba(var(--t-glow-rgb), 0.6);
   transition: width 0.2s linear;
 }
 
@@ -153,7 +153,7 @@
   height: 0.52083vw;
   transform: translateY(-50%) scale(0);
   border-radius: 50%;
-  background: #fff6d6;
+  background: var(--t-bright);
   transition: transform 0.15s ease;
 }
 
@@ -202,12 +202,12 @@
 
 .music__volume::-webkit-slider-runnable-track {
   height: 0.15625vw;
-  background: rgba(212, 178, 92, 0.4);
+  background: rgba(var(--t-main-rgb), 0.4);
 }
 
 .music__volume::-moz-range-track {
   height: 0.15625vw;
-  background: rgba(212, 178, 92, 0.4);
+  background: rgba(var(--t-main-rgb), 0.4);
 }
 
 .music__volume::-webkit-slider-thumb {
@@ -217,7 +217,7 @@
   margin-top: -0.18229vw;
   border: 0;
   border-radius: 50%;
-  background: #d4b25c;
+  background: var(--t-main);
 }
 
 .music__volume::-moz-range-thumb {
@@ -225,7 +225,7 @@
   height: 0.52083vw;
   border: 0;
   border-radius: 50%;
-  background: #d4b25c;
+  background: var(--t-main);
 }
 
 .music__volume:focus-visible {
@@ -233,7 +233,7 @@
 }
 
 .music__volume:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0.8em rgba(255, 200, 100, 0.7);
+  box-shadow: 0 0 0.8em rgba(var(--t-glow-rgb), 0.7);
 }
 
 /* Nessun brano ancora (playlist vuota in js/config.js): comandi spenti */
@@ -248,19 +248,19 @@
 /* La pagina ha provato a riprendere la musica ma il browser l'ha bloccata: il tasto play pulsa,
    basta un click ovunque (o sul tasto) per far ripartire dal punto giusto */
 .music.is-waiting .music__play {
-  border-color: #f0d88a;
+  border-color: var(--t-light);
   animation: music-wait 1.6s ease-in-out infinite;
 }
 
 @keyframes music-wait {
-  0%, 100% { box-shadow: 0 0 0 rgba(255, 200, 100, 0); }
-  50%      { box-shadow: 0 0 1.1em rgba(255, 200, 100, 0.7); }
+  0%, 100% { box-shadow: 0 0 0 rgba(var(--t-glow-rgb), 0); }
+  50%      { box-shadow: 0 0 1.1em rgba(var(--t-glow-rgb), 0.7); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .music.is-waiting .music__play {
     animation: none;
-    box-shadow: 0 0 1em rgba(255, 200, 100, 0.6);
+    box-shadow: 0 0 1em rgba(var(--t-glow-rgb), 0.6);
   }
 
   .music__fill,

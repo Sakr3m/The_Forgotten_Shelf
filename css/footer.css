@@ -24,7 +24,7 @@
   letter-spacing: 0.26042vw; /* 5 px */
   line-height: 1.2;
   text-transform: uppercase;
-  color: rgba(217, 197, 138, 0.55);
+  color: rgba(var(--t-text-rgb), 0.55);
 }
 
 /* Barra di ricerca "Muro dei Desideri" (per ora spenta) */
@@ -37,8 +37,8 @@
   height: 2.60417vw;  /* 50 px */
   padding: 0 1.30208vw; /* 25 px ai lati */
   background: rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(212, 178, 92, 0.3);
-  color: rgba(217, 197, 138, 0.5);
+  border: 2px solid rgba(var(--t-main-rgb), 0.3);
+  color: rgba(var(--t-text-rgb), 0.5);
   cursor: not-allowed;
   user-select: none;
   /* il footer lascia passare i click; la barra no, altrimenti un click sulla barra spenta entrerebbe nel menu della home */

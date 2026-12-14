@@ -27,9 +27,9 @@
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
-  color: #d9c58a;
+  color: var(--t-text);
   background: rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(212, 178, 92, 0.45);
+  border: 2px solid rgba(var(--t-main-rgb), 0.45);
   cursor: pointer;
   transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -37,9 +37,9 @@
 .lang__button:hover,
 .lang__button:focus-visible,
 .lang__button[aria-expanded="true"] {
-  color: #fff6d6;
-  border-color: #f0d88a;
-  box-shadow: 0 0 1.2em rgba(255, 200, 100, 0.25);
+  color: var(--t-bright);
+  border-color: var(--t-light);
+  box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.25);
 }
 
 /* Freccetta disegnata col solo CSS */
@@ -66,12 +66,12 @@
   max-height: calc(100vh - 7rem);
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(212, 178, 92, 0.5) transparent;
+  scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent;
   margin: 0;
   padding: 0.34375em 0; /* 5,5 px sopra e sotto: l'elenco con 12 voci da 45 px è alto 555 px */
   list-style: none;
   background: rgba(5, 5, 10, 0.95);
-  border: 2px solid rgba(212, 178, 92, 0.45);
+  border: 2px solid rgba(var(--t-main-rgb), 0.45);
   box-shadow: 0 0 1.5em rgba(0, 0, 0, 0.8);
 }
 
@@ -82,7 +82,7 @@
   /* stessa altezza del riquadro principale */
   height: 2.34375vw;
   padding: 0 1.3em;
-  color: #bdb391;
+  color: var(--t-dim);
   white-space: nowrap;
   cursor: pointer;
   outline: none;
@@ -91,12 +91,12 @@
 
 .lang__option:hover,
 .lang__option:focus {
-  color: #fff6d6;
-  background: rgba(212, 178, 92, 0.14);
+  color: var(--t-bright);
+  background: rgba(var(--t-main-rgb), 0.14);
 }
 
 .lang__option[aria-selected="true"] {
-  color: #e9d594;
+  color: var(--t-soft);
 }
 
 /* Bandierina (SVG in assets/flags), formato 3:2 */
@@ -138,7 +138,7 @@
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
-  color: #bdb391;
+  color: var(--t-dim);
   background: none;
   border: 0;
   opacity: 0.75;
@@ -154,7 +154,7 @@
   height: 1.5625em;
   overflow: hidden;
   background: #000;
-  border: 2px solid rgba(212, 178, 92, 0.45);
+  border: 2px solid rgba(var(--t-main-rgb), 0.45);
   border-radius: 50%;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -178,12 +178,12 @@
 .lang__variant:hover,
 .lang__variant:focus-visible {
   opacity: 1;
-  color: #fff6d6;
+  color: var(--t-bright);
 }
 
 .lang__variant:hover .lang__dot,
 .lang__variant:focus-visible .lang__dot {
-  border-color: #f0d88a;
+  border-color: var(--t-light);
 }
 
 .lang__variant:focus-visible {
@@ -192,12 +192,12 @@
 
 .lang__variant[aria-checked="true"] {
   opacity: 1;
-  color: #e9d594;
+  color: var(--t-soft);
 }
 
 .lang__variant[aria-checked="true"] .lang__dot {
-  border-color: #f0d88a;
-  box-shadow: 0 0 0.9em rgba(255, 200, 100, 0.45);
+  border-color: var(--t-light);
+  box-shadow: 0 0 0.9em rgba(var(--t-glow-rgb), 0.45);
 }
 
 /* Il codice occupa lo spazio libero: la freccia resta sempre a destra */
