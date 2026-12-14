@@ -253,7 +253,10 @@
     els.bar.addEventListener(type, function () { grab = null; els.bar.classList.remove("is-drag"); });
   });
   els.plist.addEventListener("scroll", updateBar);
-  if (window.ResizeObserver) new ResizeObserver(updateBar).observe(els.plist);
+  function refit() { fitLines(); updateBar(); }
+  if (window.ResizeObserver) new ResizeObserver(refit).observe(els.plist);
+  window.addEventListener("resize", refit);
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", refit);
 
   // ricalcola quando cambiano le scritte (lingua, font) o la grandezza della finestra
   var chipObserver = window.ResizeObserver ? new ResizeObserver(layoutChips) : { observe: function () {} };
@@ -289,6 +292,21 @@
     row.appendChild(text);
   }
 
+  // Sommario: capisce quali titoli vanno a capo su questo schermo e stringe il loro riquadro sulla riga più lunga,
+  // così i puntini cominciano subito dopo la scritta
+  function fitLines() {
+    Array.prototype.forEach.call(els.plist.querySelectorAll(".rb__line"), function (line) {
+      var title = line.firstChild;
+      title.style.width = "";
+      var range = document.createRange();
+      range.selectNodeContents(title);
+      var rects = Array.prototype.slice.call(range.getClientRects());
+      var wrapped = rects.some(function (r) { return r.top > rects[0].top + 2; });
+      line.classList.toggle("is-wrapped", wrapped);
+      if (wrapped) title.style.width = Math.ceil(Math.max.apply(null, rects.map(function (r) { return r.width; }))) + 1 + "px";
+    });
+  }
+
   function renderList() {
     els.plist.textContent = "";
     var fill = { list: rowList, index: rowIndex, cards: rowCard }[view];
@@ -301,6 +319,7 @@
       els.plist.appendChild(row);
     });
     markCurrent();
+    fitLines();
     updateBar();
   }
 
