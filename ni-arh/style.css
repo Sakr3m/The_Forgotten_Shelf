@@ -291,6 +291,14 @@
 .ng__story[hidden] { display: none; }
 .ng__story.is-open { opacity: 1; }
 
+/* il riquadro entra in 2 s, solo quando l'immagine è pronta */
+.ng__story .ng__frame { opacity: 0; visibility: hidden; }
+.ng__story.is-ready .ng__frame { opacity: 1; visibility: visible; transition: opacity 2s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ng__story.is-ready .ng__frame { transition: none; }
+}
+
 .ng__frame {
   position: relative;
   box-sizing: border-box;

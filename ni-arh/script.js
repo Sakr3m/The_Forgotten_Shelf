@@ -376,37 +376,59 @@
   var caption = document.getElementById("ng-caption");
   var storyClose = document.getElementById("ng-story-close");
 
-  function showPanel(panel) {
-    picture.hidden = true; // compare solo quando il file è arrivato
-    if (panel.image) {
-      picture.onload = function () { picture.hidden = false; };
-      picture.onerror = function () { if (window.console) console.warn("Ni'Arh: immagine della storia non trovata su R2:", panel.image); };
-      picture.src = window.TFS_MEDIA(panel.image);
-    }
+  // Sequenza: la schermata di Ni'Arh sfuma nel fondo (--fade-ms); il riquadro entra (2 s, css) solo quando
+  // la schermata è sparita E l'immagine è arrivata, e poi resta lì.
+  var storyRun = 0; // cambia a ogni apertura/chiusura: un caricamento vecchio non fa più nulla
+
+  function showPanel(panel, done) {
     caption.hidden = !panel.text;
     if (panel.text) {
       caption.setAttribute("data-i18n", panel.text);
       caption.textContent = (window.TFS_T && window.TFS_T(panel.text)) || "";
     }
+    picture.hidden = true;
+    picture.onload = picture.onerror = null;
+    if (!panel.image) { done(); return; }
+    picture.onload = function () {
+      var ready = function () { picture.hidden = false; done(); };
+      if (picture.decode) picture.decode().then(ready, ready); else ready();
+    };
+    picture.onerror = function () { // meglio il riquadro senza immagine che lo schermo nero
+      if (window.console) console.warn("Ni'Arh: immagine della storia non trovata su R2:", panel.image);
+      done();
+    };
+    picture.src = window.TFS_MEDIA(panel.image);
   }
 
   function openStory() {
-    showPanel(STORY[0]);
+    var run = ++storyRun;
+    var waiting = 2;
+    function step() {
+      if (--waiting || run !== storyRun) return;
+      story.classList.add("is-ready");
+      storyClose.focus({ preventScroll: true });
+    }
     closeModal();
+    menu.inert = true;
+    story.classList.remove("is-ready");
     story.hidden = false;
     void story.offsetWidth;
     story.classList.add("is-open");
-    menu.inert = true;
-    storyClose.focus({ preventScroll: true });
+    window.setTimeout(step, fadeMs);
+    showPanel(STORY[0], step);
   }
 
   function closeStory() {
     if (story.hidden) return;
+    var run = ++storyRun;
     story.classList.remove("is-open");
     menu.inert = false;
-    window.setTimeout(function () { story.hidden = true; }, fadeMs);
-    var opener = menu.querySelector('[data-action="new"]');
-    opener.focus({ preventScroll: true });
+    window.setTimeout(function () {
+      if (run !== storyRun) return;
+      story.hidden = true;
+      story.classList.remove("is-ready");
+    }, fadeMs);
+    menu.querySelector('[data-action="new"]').focus({ preventScroll: true });
   }
 
   modal.querySelector('[data-mode="adventure"]').addEventListener("click", openStory);
