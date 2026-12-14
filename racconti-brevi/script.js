@@ -26,6 +26,7 @@
     if (entered) return;
     entered = true;
     page.classList.add("is-entered"); // il resto lo fa il css (dissolvenze di durata --fade-ms)
+    document.body.classList.add("is-entered"); // con i generi compaiono anche lettore, pallini, barra e scritta (prima c'è solo la lingua)
   }
 
   // Vale tutta la pagina (come nella home e in Ni'Arh), non solo la scritta. Selettore lingua, lettore, pallini e barra
