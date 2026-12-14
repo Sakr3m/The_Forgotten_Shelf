@@ -68,7 +68,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 1.30208vw; /* filetto doppio: 2 px fuori, 1 px a 25 px */
+  width: 0.78125vw; /* filetto doppio: 2 px fuori, 1 px a 15 px */
   background:
     linear-gradient(rgba(var(--t-main-rgb), 0.6), rgba(var(--t-main-rgb), 0.6)) left / 2px 100% no-repeat,
     linear-gradient(rgba(var(--t-main-rgb), 0.25), rgba(var(--t-main-rgb), 0.25)) right / 1px 100% no-repeat;
