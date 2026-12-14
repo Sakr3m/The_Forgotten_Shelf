@@ -335,8 +335,12 @@
   var modal = document.getElementById("ng-modal");
   var modalOpener = null;
 
+  var modalTimer = 0;
+
   function openModal(opener) {
     modalOpener = opener;
+    window.clearTimeout(modalTimer);
+    modal.classList.remove("is-leaving");
     modal.hidden = false;
     void modal.offsetWidth; // reflow: il fade-in parte davvero
     modal.classList.add("is-open");
@@ -344,15 +348,20 @@
     if (first) first.focus({ preventScroll: true });
   }
 
-  function closeModal() {
-    if (modal.hidden) return;
+  function closeModal(slowMs) { // slowMs: dissolvenza lunga, usata quando si parte con Adventure
+    if (modal.hidden || modal.classList.contains("is-leaving")) return;
+    var slow = typeof slowMs === "number";
+    if (slow) modal.classList.add("is-leaving");
     modal.classList.remove("is-open");
-    window.setTimeout(function () { modal.hidden = true; }, reduceMotion ? 0 : 250);
+    modalTimer = window.setTimeout(function () {
+      modal.hidden = true;
+      modal.classList.remove("is-leaving");
+    }, slow ? slowMs : reduceMotion ? 0 : 250);
     if (modalOpener) modalOpener.focus({ preventScroll: true });
   }
 
   menu.querySelector('[data-action="new"]').addEventListener("click", function (e) { openModal(e.currentTarget); });
-  document.getElementById("ng-close").addEventListener("click", closeModal);
+  document.getElementById("ng-close").addEventListener("click", function () { closeModal(); });
   modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); }); // clic fuori dalla finestra
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeModal();
@@ -376,8 +385,10 @@
   var caption = document.getElementById("ng-caption");
   var storyClose = document.getElementById("ng-story-close");
 
-  // Sequenza: la schermata di Ni'Arh sfuma nel fondo (--fade-ms); il riquadro entra (2 s, css) solo quando
-  // la schermata è sparita E l'immagine è arrivata, e poi resta lì.
+  // Sequenza dopo "Adventure": 1) finestra, logo e menu sfumano (1,5 s); 2) a immagine arrivata compare il
+  // riquadro (1,5 s); 3) nel riquadro compare l'immagine (1 s). Sono le durate scritte anche in style.css.
+  // Sono solo dissolvenze (nessun movimento): valgono anche con "meno animazioni".
+  var OUT_MS = 1500, BOX_MS = 1500;
   var storyRun = 0; // cambia a ogni apertura/chiusura: un caricamento vecchio non fa più nulla
 
   function showPanel(panel, done) {
@@ -387,35 +398,39 @@
       caption.textContent = (window.TFS_T && window.TFS_T(panel.text)) || "";
     }
     picture.hidden = true;
+    picture.classList.remove("is-in");
     picture.onload = picture.onerror = null;
-    if (!panel.image) { done(); return; }
+    if (!panel.image) { done(false); return; }
     picture.onload = function () {
-      var ready = function () { picture.hidden = false; done(); };
+      var ready = function () { picture.hidden = false; done(true); };
       if (picture.decode) picture.decode().then(ready, ready); else ready();
     };
     picture.onerror = function () { // meglio il riquadro senza immagine che lo schermo nero
       if (window.console) console.warn("Ni'Arh: immagine della storia non trovata su R2:", panel.image);
-      done();
+      done(false);
     };
     picture.src = window.TFS_MEDIA(panel.image);
   }
 
   function openStory() {
     var run = ++storyRun;
-    var waiting = 2;
+    var waiting = 2, hasPicture = false;
     function step() {
       if (--waiting || run !== storyRun) return;
-      story.classList.add("is-ready");
+      story.classList.add("is-ready");            // compare il riquadro
       storyClose.focus({ preventScroll: true });
+      window.setTimeout(function () {
+        if (run === storyRun && hasPicture) picture.classList.add("is-in"); // poi l'immagine
+      }, BOX_MS);
     }
-    closeModal();
+    closeModal(OUT_MS);
     menu.inert = true;
     story.classList.remove("is-ready");
     story.hidden = false;
     void story.offsetWidth;
     story.classList.add("is-open");
-    window.setTimeout(step, fadeMs);
-    showPanel(STORY[0], step);
+    window.setTimeout(step, OUT_MS);
+    showPanel(STORY[0], function (ok) { hasPicture = ok; step(); });
   }
 
   function closeStory() {
@@ -427,7 +442,8 @@
       if (run !== storyRun) return;
       story.hidden = true;
       story.classList.remove("is-ready");
-    }, fadeMs);
+      picture.classList.remove("is-in");
+    }, OUT_MS);
     menu.querySelector('[data-action="new"]').focus({ preventScroll: true });
   }
 

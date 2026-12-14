@@ -285,14 +285,13 @@
   justify-content: center;
   background: radial-gradient(ellipse at center, #1c140e 0%, #0b0705 55%, #000 80%);
   opacity: 0;
-  transition: opacity var(--fade-ms) ease;
+  transition: opacity 1.5s ease; /* la parte centrale della home sfuma sotto questo fondo, identico al suo */
 }
 
 .ng__story[hidden] { display: none; }
 .ng__story.is-open { opacity: 1; }
 
-/* il riquadro entra in 2 s, solo quando l'immagine è pronta */
-.ng__story .ng__frame {
+.ng__frame {
   position: relative;
   box-sizing: border-box;
   width: calc(62.5 * var(--u) + 6px);      /* immagine 1200 px + bordino */
@@ -302,6 +301,12 @@
   background: #0b0806;
   border: 3px solid #b87333; /* rame */
 }
+
+/* il riquadro entra in 1,5 s, poi l'immagine in 1 s */
+.ng__story .ng__frame { opacity: 0; visibility: hidden; }
+.ng__story.is-ready .ng__frame { opacity: 1; visibility: visible; transition: opacity 1.5s ease; }
+.ng__story .ng__picture { opacity: 0; }
+.ng__story .ng__picture.is-in { opacity: 1; transition: opacity 1s ease; }
 
 .ng__picture { display: block; width: 100%; height: 100%; object-fit: contain; } /* intera, mai tagliata */
 .ng__picture[hidden] { display: none; }
@@ -461,3 +466,6 @@
 .ng__dialog { padding: calc(2.08333 * var(--u)) calc(3.125 * var(--u)) calc(3.38542 * var(--u)); } /* 40, 60, 65 px */
 .ng__mode { border: 1px solid #6e4c2c; }
 .ng__mode:not(:disabled):hover, .ng__mode:not(:disabled):focus-visible { border-color: var(--t-bright); }
+
+/* con Adventure la finestra delle modalità se ne va insieme alla home, in 1,5 s */
+.ng__modal.is-leaving { transition: opacity 1.5s ease; pointer-events: none; }
