@@ -330,6 +330,41 @@
     }
   });
 
-  // Le voci (data-action: new, load, options) non fanno ancora nulla: il gioco non c'è.
-  // Quando ci sarà, qui si collegano le azioni.
+  /* ---------- 4) Finestra "Nuova partita": scelta della modalita' ---------- */
+
+  var modal = document.getElementById("ng-modal");
+  var modalOpener = null;
+
+  function openModal(opener) {
+    modalOpener = opener;
+    modal.hidden = false;
+    void modal.offsetWidth; // reflow: il fade-in parte davvero
+    modal.classList.add("is-open");
+    var first = modal.querySelector(".ng__mode");
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.classList.remove("is-open");
+    window.setTimeout(function () { modal.hidden = true; }, reduceMotion ? 0 : 250);
+    if (modalOpener) modalOpener.focus({ preventScroll: true });
+  }
+
+  menu.querySelector('[data-action="new"]').addEventListener("click", function (e) { openModal(e.currentTarget); });
+  document.getElementById("ng-close").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); }); // clic fuori dalla finestra
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeModal();
+    // il focus resta dentro la finestra finche' e' aperta
+    if (e.key === "Tab" && !modal.hidden) {
+      var f = Array.prototype.slice.call(modal.querySelectorAll("button"));
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  // Le due modalita' (data-mode: adventure, onward) non fanno ancora nulla: il gioco non c'e'.
+  // Le altre voci (continue, load-external, options) neppure: qui si collegano le azioni.
 })();

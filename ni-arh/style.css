@@ -272,3 +272,112 @@
   .ng__hint-text { opacity: 0.85; }
   .logo { transition: none; }
 }
+
+
+/* ---------- Finestra della nuova partita ---------- */
+.ng__modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 2, 1, 0.72);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.ng__modal[hidden] { display: none; }
+.ng__modal.is-open { opacity: 1; }
+
+.ng__dialog {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(46.875 * var(--u)); /* 900 px */
+  padding: calc(2.60417 * var(--u)) calc(2.60417 * var(--u)) calc(2.60417 * var(--u)); /* 50 px */
+  background: #0b0806;
+  border: 2px solid var(--t-edge);
+  box-shadow: 0 0 calc(2.60417 * var(--u)) rgba(var(--t-halo-rgb), 0.25);
+}
+
+.ng__dialog-title {
+  margin: 0 0 calc(1.5625 * var(--u)); /* 30 px */
+  text-align: center;
+  font-family: "Piedra", "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: calc(1.5625 * var(--u)); /* 30 px */
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-text);
+}
+
+.ng__close {
+  position: absolute;
+  top: calc(0.52083 * var(--u)); /* 10 px */
+  right: calc(0.52083 * var(--u));
+  width: calc(1.5625 * var(--u)); /* 30 px */
+  height: calc(1.5625 * var(--u));
+  padding: 0;
+  font-family: Georgia, serif;
+  font-size: calc(1.30208 * var(--u)); /* 25 px */
+  line-height: 1;
+  color: var(--t-dim);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.ng__close:hover,
+.ng__close:focus-visible { color: var(--t-bright); outline: none; }
+
+.ng__modes {
+  display: flex;
+  gap: calc(1.5625 * var(--u)); /* 30 px */
+}
+
+.ng__mode {
+  flex: 1;
+  min-width: 0;
+  height: calc(10.41667 * var(--u)); /* 200 px */
+  padding: calc(1.04167 * var(--u)); /* 20 px */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1.04167 * var(--u)); /* 20 px */
+  text-align: center;
+  color: var(--t-dim);
+  background: transparent;
+  border: 2px solid var(--t-edge);
+  cursor: pointer;
+  transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ng__mode:hover,
+.ng__mode:focus-visible {
+  color: var(--t-bright);
+  background: rgba(var(--t-main-rgb), 0.08);
+  box-shadow: 0 0 calc(1.5625 * var(--u)) rgba(var(--t-halo-rgb), 0.3);
+  outline: none;
+}
+
+.ng__mode-name {
+  font-family: "Piedra", "Cormorant Garamond", var(--serif);
+  font-size: calc(1.82292 * var(--u)); /* 35 px */
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ng__mode-desc {
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: calc(1.04167 * var(--u)); /* 20 px */
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng__modal { transition: none; }
+}
