@@ -12,18 +12,18 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261214bv">
-  <link rel="stylesheet" href="../css/base.css?v=20261214bv">
-  <link rel="stylesheet" href="../css/home.css?v=20261214bv">
-  <link rel="stylesheet" href="../css/lang.css?v=20261214bv">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261214bv">
-  <link rel="stylesheet" href="../css/footer.css?v=20261214bv">
-  <link rel="stylesheet" href="../css/music.css?v=20261214bv">
-  <link rel="stylesheet" href="../css/page.css?v=20261214bv">
-  <link rel="stylesheet" href="style.css?v=20261214bv">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261214bw">
+  <link rel="stylesheet" href="../css/base.css?v=20261214bw">
+  <link rel="stylesheet" href="../css/home.css?v=20261214bw">
+  <link rel="stylesheet" href="../css/lang.css?v=20261214bw">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261214bw">
+  <link rel="stylesheet" href="../css/footer.css?v=20261214bw">
+  <link rel="stylesheet" href="../css/music.css?v=20261214bw">
+  <link rel="stylesheet" href="../css/page.css?v=20261214bw">
+  <link rel="stylesheet" href="style.css?v=20261214bw">
 </head>
 <body data-shell="game" data-theme="white">
-  <script src="../js/shell.js?v=20261214bv"></script>
+  <script src="../js/shell.js?v=20261214bw"></script>
 
   <main class="scene page rb" id="page">
     <!-- Titolo solo per i lettori di schermo e per la scheda del browser (js/page.js): sulla pagina non si vede -->
@@ -41,13 +41,13 @@
       <div class="rb__hint-box"><p class="home__hint" data-i18n="home.hint">Click to enter</p></div>
     </div>
 
-    <!-- Dopo il click: il titolo "Racconti brevi" (pulsante: fa tornare la riflessione) e la visualizzazione scelta dal visitatore.
-         Tutto l'elenco nasce da racconti.json (lo riempie script.js); qui c'è solo lo scheletro delle tre visualizzazioni.
-         data-view = panel | drawer | contents; data-state = preface | list | story -->
-    <div class="rb__ui" id="rb-ui" data-view="panel" data-state="preface">
+    <!-- Dopo il click: il titolo "Racconti brevi" (pulsante: fa tornare la riflessione) e la lista nella colonna.
+         La lista nasce da racconti.json (la riempie script.js) e ha tre aspetti:
+         data-view = list | index | cards; data-state = preface | story -->
+    <div class="rb__ui" id="rb-ui" data-view="list" data-state="preface">
       <h2 class="rb__head" id="rb-genres-title"><button class="rb__home" id="rb-home" type="button" data-i18n="menu.shortStories">Short stories</button></h2>
 
-      <!-- Pannello: filtri per genere + elenco che scorre, a sinistra -->
+      <!-- Filtro per genere + lista che scorre -->
       <aside class="rb__panel" id="rb-panel">
         <div class="rb__chipbar">
           <button class="rb__arrow" id="rb-chip-prev" type="button" disabled><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M18 8.5 11.5 15 18 21.5"/></svg></button>
@@ -60,16 +60,8 @@
         </div>
       </aside>
 
-      <!-- Cassetto: linguetta "Indice" che apre una griglia di schede -->
-      <button class="rb__handle" id="rb-handle" type="button" aria-expanded="false" data-i18n="rb.index">Index</button>
-      <div class="rb__drawer" id="rb-drawer"><div class="rb__grid" id="rb-grid"></div></div>
-
-      <!-- Sommario: i generi come capitoli, al centro -->
-      <div class="rb__toc" id="rb-toc"></div>
-
-      <!-- Lettura (stessa per tutte e tre) -->
+      <!-- Lettura, al centro -->
       <article class="rb__reader" id="rb-reader" aria-live="polite">
-        <button class="rb__back" id="rb-back" type="button" data-i18n="rb.index">Index</button>
         <div class="rb__rtags" id="rb-rtags"></div>
         <h1 class="rb__rtitle" id="rb-rtitle"></h1>
         <div class="rb__rmeta" id="rb-rmeta"></div>
@@ -81,9 +73,9 @@
     <div class="rb__opts" id="rb-opts">
       <p class="rb__opt-title" id="rb-views-title" data-i18n="rb.views">View</p>
       <div class="rb__pals" id="rb-views" role="radiogroup" aria-labelledby="rb-views-title">
-        <button class="rb__pal rb__view" type="button" role="radio" data-view="panel" data-i18n-label="rb.viewPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M10 4v16M5.500 8h2M5.500 11h2M5.500 14h2"/></svg></button>
-        <button class="rb__pal rb__view" type="button" role="radio" data-view="drawer" data-i18n-label="rb.viewDrawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 12h18M10 8.500h4M10 15.500h4"/></svg></button>
-        <button class="rb__pal rb__view" type="button" role="radio" data-view="contents" data-i18n-label="rb.viewContents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.500 7 4 3 4.500v14c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500v-14C17 4 14 4.500 12 6zM12 6v14"/></svg></button>
+        <button class="rb__pal rb__view" type="button" role="radio" data-view="list" data-i18n-label="rb.viewList"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M10 4v16M5.500 8h2M5.500 11h2M5.500 14h2"/></svg></button>
+        <button class="rb__pal rb__view" type="button" role="radio" data-view="index" data-i18n-label="rb.viewIndex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.500 7 4 3 4.500v14c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500v-14C17 4 14 4.500 12 6zM12 6v14"/></svg></button>
+        <button class="rb__pal rb__view" type="button" role="radio" data-view="cards" data-i18n-label="rb.viewCards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v8H4zM4 13h16v8H4zM7 6.500h6M7 16.500h6"/></svg></button>
       </div>
       <p class="rb__opt-value" id="rb-view-name"></p>
       <div class="rb__rule"></div>
@@ -95,14 +87,14 @@
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261214bv"></script>
-  <script src="../js/i18n.js?v=20261214bv"></script>
-  <script src="../js/lang.js?v=20261214bv"></script>
-  <script src="../js/config.js?v=20261214bv"></script>
-  <script src="../js/device.js?v=20261214bv"></script>
-  <script src="../js/page.js?v=20261214bv"></script>
-  <script src="../js/round-links.js?v=20261214bv"></script>
-  <script src="../js/music.js?v=20261214bv"></script>
-  <script src="script.js?v=20261214bv"></script>
+  <script src="../js/fonts.js?v=20261214bw"></script>
+  <script src="../js/i18n.js?v=20261214bw"></script>
+  <script src="../js/lang.js?v=20261214bw"></script>
+  <script src="../js/config.js?v=20261214bw"></script>
+  <script src="../js/device.js?v=20261214bw"></script>
+  <script src="../js/page.js?v=20261214bw"></script>
+  <script src="../js/round-links.js?v=20261214bw"></script>
+  <script src="../js/music.js?v=20261214bw"></script>
+  <script src="script.js?v=20261214bw"></script>
 </body>
 </html>

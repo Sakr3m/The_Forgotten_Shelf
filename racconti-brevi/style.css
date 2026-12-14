@@ -97,10 +97,9 @@
   transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
-/* ===== Visualizzazioni dei racconti: Pannello, Cassetto, Sommario =====
-   Il visitatore sceglie con i pallini sotto la lingua. Misure pensate a 1920 px e scritte in vw (il valore è px / 19,2).
-   #rb-ui porta data-view (panel | drawer | contents) e data-state (preface | list | story):
-   preface = al centro la riflessione, list = l'elenco del Sommario, story = il testo di un racconto. */
+/* ===== Lista dei racconti: Elenco, Sommario, Schede =====
+   La lista sta in una colonna e il visitatore ne sceglie l'aspetto con i pallini. Misure a 1920 px, scritte in vw (px / 19,2).
+   #rb-ui porta data-view (list | index | cards) e data-state (preface | story): al centro la riflessione o un racconto. */
 
 .rb__ui {
   position: absolute;
@@ -124,25 +123,20 @@
 [data-genre="romance"]       { --genre: #e0708f; --genre-text: #e0708f; --genre-soft: rgba(224, 112, 143, 0.26); }
 [data-genre="horror"]        { --genre: #b3222c; --genre-text: #e0535d; --genre-soft: rgba(179, 34, 44, 0.32); }
 
-/* Tutti i pezzi tranne l'intestazione si mostrano secondo la visualizzazione e lo stato */
-.rb__panel, .rb__handle, .rb__drawer, .rb__toc, .rb__reader {
+/* La lista si vede sempre, il testo di un racconto solo quando è aperto */
+.rb__reader {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.5s ease, visibility 0s linear 0.5s, transform 0.6s ease, width 0.5s ease, left 0.5s ease;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
 }
 
-.rb__ui[data-view="panel"] .rb__panel,
-.rb__ui[data-view="drawer"] .rb__handle,
-.rb__ui[data-view="contents"][data-state="list"] .rb__toc,
 .rb__ui[data-state="story"] .rb__reader {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 0.6s ease var(--rb-delay, 0ms), visibility 0s, transform 0.6s ease, width 0.5s ease, left 0.5s ease;
+  transition: opacity 0.6s ease var(--rb-delay, 0ms), visibility 0s;
 }
-
-.rb__ui[data-view="drawer"] .rb__drawer { visibility: visible; opacity: 1; pointer-events: auto; }
 
 /* Intestazione: il pulsante "Racconti brevi" */
 .rb__head {
@@ -160,14 +154,6 @@
   color: var(--t-soft);
   text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.45);
   z-index: 3;
-}
-
-.rb__ui[data-view="contents"] .rb__head {
-  left: 50%;
-  top: 6.77083vw;
-  transform: translateX(-50%);
-  font-size: 1.77083vw;
-  letter-spacing: 0.2em;
 }
 
 .rb__home {
@@ -192,7 +178,7 @@
   outline: none;
 }
 
-/* ---------- etichetta del genere (usata in lettura e nelle schede) ---------- */
+/* ---------- etichetta del genere (lettura e schede) ---------- */
 .rb__tag {
   display: inline-block;
   margin: 0 0.3125vw 0 0;
@@ -213,7 +199,7 @@
   color: var(--t-dim);
 }
 
-/* ---------- Pannello ---------- */
+/* ---------- Colonna della lista ---------- */
 .rb__panel {
   position: absolute;
   left: 2.60417vw;
@@ -408,150 +394,49 @@
   color: var(--t-dim);
 }
 
-/* ---------- Cassetto ---------- */
-.rb__handle {
-  position: absolute;
-  left: 2.60417vw;
-  top: 50%;
-  margin-top: -3.80208vw;
-  padding: 1.14583vw 0.625vw;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+/* ---------- Sommario: titolo, puntini e tempo; sotto il genere ---------- */
+.rb__ui[data-view="index"] .rb__row { padding-right: 0.26042vw; }
+.rb__line { display: flex; align-items: baseline; gap: 0.26042vw; }
+.rb__line i { flex: 1; min-width: 0; border-bottom: 2px dotted rgba(var(--t-main-rgb), 0.35); }
+
+.rb__time {
+  flex: none;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.35417vw;
+  font-size: 0.9375vw; /* 18 px */
   font-style: italic;
   font-weight: 700;
+  color: var(--t-text);
+}
+
+.rb__row-genre {
+  font-family: var(--btn-font, Georgia), var(--serif);
+  font-size: 0.72917vw;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--t-text);
-  background: #000;
-  border: 2px solid var(--t-edge);
-  cursor: pointer;
-  z-index: 5;
-  transition: opacity 0.5s ease, visibility 0s linear 0.5s, left 0.6s ease, right 0.6s ease, color 0.3s ease, border-color 0.3s ease;
+  color: var(--genre-text);
 }
 
-.rb__handle:hover,
-.rb__handle:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
-
-.rb__ui.is-open .rb__handle { left: 59.11458vw; }
-
-.rb__drawer {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 61.45833vw;
-  padding: 7.8125vw 3.64583vw 7.5vw 8.85417vw;
-  background: linear-gradient(to right, #0b0b0f 92%, transparent);
-  transform: translateX(-100%);
-  visibility: hidden;
-  transition: transform 0.6s ease, visibility 0s linear 0.6s;
-  z-index: 4;
+/* ---------- Schede ---------- */
+.rb__ui[data-view="cards"] .rb__row {
+  margin-bottom: 0.52083vw;
+  padding: 0.78125vw;
+  background-color: #101015;
+  border-top: 1px solid #2c2c36;
+  border-bottom: 1px solid #2c2c36;
+  border-right: 1px solid #2c2c36;
 }
 
-.rb__ui.is-open .rb__drawer { transform: none; transition: transform 0.6s ease, visibility 0s; }
-
-.rb__grid {
-  height: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: minmax(11.71875vw, auto);
-  gap: 1.04167vw;
-  align-content: start;
-  overflow-y: auto;
-  padding-right: 0.52083vw;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent;
-}
-
-.rb__card {
-  display: block;
-  padding: 0.83333vw 0.9375vw;
-  overflow: hidden;
-  text-align: left;
-  color: var(--t-bright);
-  background: #101015;
-  border: 1px solid #2c2c36;
-  border-top: 4px solid var(--genre);
-  cursor: pointer;
-  transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.rb__card:hover,
-.rb__card:focus-visible { background: #17171f; transform: translateY(-3px); outline: none; }
-
-.rb__card-title {
-  display: block;
-  margin: 0.52083vw 0 0.41667vw;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.45833vw;
-  font-weight: 700;
-}
+.rb__meta { display: flex; justify-content: space-between; align-items: center; }
+.rb__ui[data-view="cards"] .rb__row-title { margin: 0.52083vw 0 0.26042vw; font-size: 1.14583vw; }
 
 .rb__card-text {
   display: block;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 0.98958vw;
-  font-style: italic;
-  line-height: 1.4;
-  color: #c5c5cc;
-}
-
-.rb__card .rb__min { display: block; margin-top: 0.52083vw; }
-
-/* ---------- Sommario ---------- */
-.rb__toc {
-  position: absolute;
-  left: 50%;
-  top: 10.41667vw;
-  bottom: 7.5vw;
-  width: 37.5vw;
-  margin-left: -18.75vw;
-  padding: 0 1.04167vw;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent;
-}
-
-.rb__toc-gen { margin: 0 0 1.5625vw; }
-
-.rb__toc-title {
-  margin: 0 0 0.41667vw;
-  padding-bottom: 0.3125vw;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.5625vw;
+  font-size: 0.83333vw; /* 16 px */
   font-style: italic;
   font-weight: 700;
-  color: var(--genre-text);
-  border-bottom: 2px solid;
-  border-image: linear-gradient(to right, var(--genre), transparent) 1;
-}
-
-.rb__toc-item {
-  display: flex;
-  align-items: baseline;
-  gap: 0.52083vw;
-  width: 100%;
-  padding: 0.36458vw 0.52083vw;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.45833vw;
-  font-weight: 700;
-  text-align: left;
-  color: var(--t-bright);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  transition: background 0.3s ease, text-shadow 0.3s ease;
-}
-
-.rb__toc-item i { flex: 1; border-bottom: 2px dotted rgba(var(--t-main-rgb), 0.35); transform: translateY(-0.3125vw); }
-
-.rb__toc-item:hover,
-.rb__toc-item:focus-visible {
-  background: linear-gradient(to right, var(--genre-soft), transparent);
-  text-shadow: 0 0 0.625vw var(--genre);
-  outline: none;
+  line-height: 1.35;
+  color: var(--t-dim);
 }
 
 /* ---------- Lettura ---------- */
@@ -569,26 +454,6 @@
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - 3.125vw), transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - 3.125vw), transparent 100%);
 }
-
-.rb__ui[data-view="contents"] .rb__reader { top: 9.89583vw; }
-
-.rb__back {
-  display: none;
-  margin: 0 0 0.72917vw;
-  padding: 0;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.14583vw;
-  font-style: italic;
-  font-weight: 700;
-  color: var(--t-dim);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-
-.rb__back::before { content: "\2190\00a0"; }
-.rb__back:hover, .rb__back:focus-visible { color: var(--t-bright); outline: none; }
-.rb__ui[data-view="contents"] .rb__back { display: block; }
 
 .rb__rtitle {
   margin: 0.625vw 0 0.41667vw;
@@ -625,11 +490,11 @@
   text-align: center;
   opacity: 0;
   visibility: hidden;
-  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms), left 0.6s ease;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
   z-index: 1;
 }
 
-.rb.is-entered .rb__opts { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s, left 0.6s ease; }
+.rb.is-entered .rb__opts { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s; }
 
 .rb__opt-title,
 .rb__opt-value {
@@ -698,27 +563,22 @@
 
 /* ---------- Lati scambiati: lista a destra, opzioni a sinistra ---------- */
 .rb__ui.is-flipped ~ .rb__opts { left: 2.60417vw; }
-.rb__ui.is-flipped:not([data-view="contents"]) .rb__head { left: 88.28125vw; }
+.rb__ui.is-flipped .rb__head { left: 88.28125vw; }
 .rb__ui.is-flipped .rb__panel { left: 79.16667vw; }
-.rb__ui.is-flipped .rb__handle { left: auto; right: 2.60417vw; }
-.rb__ui.is-flipped.is-open .rb__handle { left: auto; right: 59.11458vw; }
 
-.rb__ui.is-flipped .rb__drawer {
-  left: auto;
-  right: 0;
-  padding: 7.8125vw 8.85417vw 7.5vw 3.64583vw;
-  background: linear-gradient(to left, #0b0b0f 92%, transparent);
-  transform: translateX(100%);
-}
-
-.rb__ui.is-flipped.is-open .rb__drawer { transform: none; }
+/* a destra la lista è specchiata (non le scritte): barra di scorrimento verso il centro, colori del genere verso l'esterno */
+.rb__ui.is-flipped .rb__listwrap { flex-direction: row-reverse; }
+.rb__ui.is-flipped .rb__row { padding-left: 0; padding-right: 0.9375vw; border-left: 0; border-right: 3px solid var(--genre); }
+.rb__ui.is-flipped .rb__row:hover,
+.rb__ui.is-flipped .rb__row:focus-visible,
+.rb__ui.is-flipped .rb__row.is-on { background-image: linear-gradient(to left, var(--genre-soft), transparent 90%); }
+.rb__ui.is-flipped[data-view="index"] .rb__row { padding-left: 0.52083vw; padding-right: 0.9375vw; }
+.rb__ui.is-flipped[data-view="cards"] .rb__row { padding: 0.78125vw; border-left: 1px solid #2c2c36; border-right: 3px solid var(--genre); }
 
 /* Giapponese, cinese e coreano non hanno il corsivo: restano dritti, con un po' di spazio tra i segni */
 .rb__chip:lang(ja), .rb__chip:lang(zh), .rb__chip:lang(ko),
-.rb__toc-title:lang(ja), .rb__toc-title:lang(zh), .rb__toc-title:lang(ko),
 .rb__opt-value:lang(ja), .rb__opt-value:lang(zh), .rb__opt-value:lang(ko),
-.rb__handle:lang(ja), .rb__handle:lang(zh), .rb__handle:lang(ko),
-.rb__back:lang(ja), .rb__back:lang(zh), .rb__back:lang(ko),
+.rb__time:lang(ja), .rb__time:lang(zh), .rb__time:lang(ko),
 .rb__card-text:lang(ja), .rb__card-text:lang(zh), .rb__card-text:lang(ko) {
   font-style: normal;
   letter-spacing: 0.1em;

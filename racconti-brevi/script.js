@@ -1,11 +1,12 @@
 /* Logica solo della pagina "Racconti brevi" (controllo dispositivo e titolo della scheda sono in ../js/page.js).
    1) Benvenuto: la riflessione di Sakrem al centro e "Clicca per entrare". Il click (o Invio/Spazio) fa svanire
       "Clicca per entrare" e comparire il resto (titolo "Racconti brevi", visualizzazione scelta, pulsanti della pagina)
-   2) Tre visualizzazioni dell'elenco, a scelta del visitatore (pallini sotto la lingua, si ricorda nel browser):
-        panel    = pannello a sinistra con filtri e lista che scorre, testo al centro
-        drawer   = linguetta "Indice" che apre un cassetto con le schede
-        contents = sommario al centro (i generi come capitoli)
-      L'elenco nasce da racconti.json; i titoli sono tradotti in ../js/i18n.js (chiave rb.story.<id>) */
+   2) La lista dei racconti sta in una colonna e ha tre aspetti, a scelta del visitatore (si ricorda nel browser):
+        list  = titolo e genere
+        index = titolo, tempo di lettura e genere
+        cards = schede con genere, tempo di lettura, titolo e descrizione
+      Il testo si legge sempre al centro. La lista può stare a sinistra o a destra (le opzioni vanno dall'altra parte).
+      La lista nasce da racconti.json; i titoli sono tradotti in ../js/i18n.js (chiave rb.story.<id>) */
 
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
@@ -47,7 +48,8 @@
 
   var STORAGE_KEY = "tfs.rb.view";
   var SIDE_KEY = "tfs.rb.side"; // lato della lista dei racconti
-  var VIEWS = ["panel", "drawer", "contents"];
+  var VIEWS = ["list", "index", "cards"];
+  var OLD_VIEWS = { panel: "list", contents: "index", drawer: "cards" }; // scelte salvate prima
   var GENRES = ["psychological", "romance", "horror"];
   var GENRE_KEY = {
     psychological: "rb.genrePsychological",
@@ -58,17 +60,13 @@
   var stories = [];
   var current = null; // id del racconto aperto
   var filter = "all"; // filtro del pannello
-  var view = "panel";
+  var view = "list";
 
   var els = {
     chips: document.getElementById("rb-chips"),
     plist: document.getElementById("rb-plist"),
-    grid: document.getElementById("rb-grid"),
-    toc: document.getElementById("rb-toc"),
-    handle: document.getElementById("rb-handle"),
     bar: document.getElementById("rb-bar"),
     thumb: document.getElementById("rb-thumb"),
-    back: document.getElementById("rb-back"),
     rtags: document.getElementById("rb-rtags"),
     rtitle: document.getElementById("rb-rtitle"),
     rmeta: document.getElementById("rb-rmeta"),
@@ -95,11 +93,15 @@
 
   function titleKey(s) { return "rb.story." + s.id; }
 
-  function minutes(s) {
-    return s.minuti ? s.minuti + " min" : "";
+  // tempo di lettura: finché il racconto non ha il suo, si vede un trattino
+  function time(s, className) {
+    var m = make("span", className);
+    m.appendChild(document.createTextNode((s.minuti || "\u2013") + " "));
+    m.appendChild(make("span", "", "rb.min"));
+    return m;
   }
 
-  /* Stato: preface = riflessione al centro; list = elenco del sommario; story = testo di un racconto.
+  /* Stato: preface = riflessione al centro; story = testo di un racconto.
      La riflessione si spegne solo dopo l'ingresso (prima deve vedersi) e solo se al centro c'è altro. */
   function syncPreface() {
     page.classList.toggle("is-reading", entered && ui.getAttribute("data-state") !== "preface");
@@ -121,11 +123,6 @@
     });
   }
 
-  function closeDrawer() {
-    ui.classList.remove("is-open");
-    els.handle.setAttribute("aria-expanded", "false");
-  }
-
   // testo tradotto che segue anche i cambi di lingua
   function label(el, key) {
     el.setAttribute("data-i18n", key);
@@ -134,7 +131,6 @@
 
   // Lista dei racconti a sinistra (opzioni a destra) o il contrario. Il pulsante dice dove la spingerà
   function setSide(right, save) {
-    closeDrawer();
     ui.classList.toggle("is-flipped", right);
     label(document.getElementById("rb-side-name"), right ? "rb.listToLeft" : "rb.listToRight");
     if (save) {
@@ -142,16 +138,38 @@
     }
   }
 
+  // Lo scambio non fa attraversare il centro alle colonne: svaniscono dove sono (mezzo secondo) e ricompaiono dall'altra parte
+  var swapping = false;
+
+  function swapSides() {
+    if (swapping) return;
+    var right = !ui.classList.contains("is-flipped");
+    var parts = ["rb-genres-title", "rb-panel", "rb-opts"].map(function (id) { return document.getElementById(id); });
+    if (reduceMotion || !parts[0].animate) { setSide(right, true); return; }
+    swapping = true;
+    var out = parts.map(function (el) { return el.animate({ opacity: 0 }, { duration: 500, fill: "forwards" }); });
+    out[0].onfinish = function () {
+      setSide(right, true);
+      parts.forEach(function (el, i) {
+        out[i].cancel();
+        var back = el.animate([{ opacity: 0 }, { opacity: getComputedStyle(el).opacity }], { duration: 500 });
+        if (!i) back.onfinish = function () { swapping = false; };
+      });
+    };
+  }
+
   function setView(next, save) {
-    if (VIEWS.indexOf(next) < 0) next = "panel";
+    next = OLD_VIEWS[next] || next;
+    if (VIEWS.indexOf(next) < 0) next = "list";
     view = next;
     ui.setAttribute("data-view", next);
     Array.prototype.forEach.call(els.views.querySelectorAll(".rb__view"), function (b) {
       b.setAttribute("aria-checked", b.getAttribute("data-view") === next ? "true" : "false");
     });
-    label(document.getElementById("rb-view-name"), { panel: "rb.viewPanel", drawer: "rb.viewDrawer", contents: "rb.viewContents" }[next]);
-    closeDrawer();
-    setState(next === "contents" ? "list" : "preface");
+    label(document.getElementById("rb-view-name"), { list: "rb.viewList", index: "rb.viewIndex", cards: "rb.viewCards" }[next]);
+    renderList();
+    els.plist.scrollTop = 0;
+    updateBar();
     if (save) {
       try { window.localStorage.setItem(STORAGE_KEY, next); } catch (e) { /* ignora */ }
     }
@@ -200,7 +218,7 @@
   function selectChip(chip) {
     filter = chip.getAttribute("data-filter");
     Array.prototype.forEach.call(els.chips.children, function (c) { c.classList.toggle("is-on", c === chip); });
-    renderPanel();
+    renderList();
     els.plist.scrollTop = 0;
     updateBar();
   }
@@ -246,68 +264,44 @@
     return stories.slice().sort(function (a, b) { return coll.compare(tr(titleKey(a)), tr(titleKey(b))); });
   }
 
-  function renderPanel() {
+  function rowList(s, row) {
+    row.appendChild(make("span", "rb__row-title", titleKey(s)));
+    row.appendChild(make("span", "rb__row-sub", GENRE_KEY[s.genere]));
+  }
+
+  function rowIndex(s, row) {
+    var line = make("span", "rb__line");
+    line.appendChild(make("span", "rb__row-title", titleKey(s)));
+    line.appendChild(document.createElement("i"));
+    line.appendChild(time(s, "rb__time"));
+    row.appendChild(line);
+    row.appendChild(make("span", "rb__row-genre", GENRE_KEY[s.genere]));
+  }
+
+  function rowCard(s, row) {
+    var meta = make("span", "rb__meta");
+    meta.appendChild(make("span", "rb__tag", GENRE_KEY[s.genere], s.genere));
+    meta.appendChild(time(s, "rb__time"));
+    row.appendChild(meta);
+    row.appendChild(make("span", "rb__row-title", titleKey(s)));
+    var text = make("span", "rb__card-text", s.incipit ? "" : "rb.descSoon");
+    if (s.incipit) text.textContent = s.incipit;
+    row.appendChild(text);
+  }
+
+  function renderList() {
     els.plist.textContent = "";
+    var fill = { list: rowList, index: rowIndex, cards: rowCard }[view];
     sorted().forEach(function (s) {
       if (filter !== "all" && s.genere !== filter) return;
       var row = make("button", "rb__row", "", s.genere);
       row.type = "button";
       row.setAttribute("data-id", s.id);
-      row.appendChild(make("span", "rb__row-title", titleKey(s)));
-      var sub = make("span", "rb__row-sub");
-      sub.appendChild(make("span", "", GENRE_KEY[s.genere]));
-      if (minutes(s)) sub.appendChild(document.createTextNode(" · " + minutes(s)));
-      row.appendChild(sub);
+      fill(s, row);
       els.plist.appendChild(row);
     });
     markCurrent();
     updateBar();
-  }
-
-  function renderDrawer() {
-    els.grid.textContent = "";
-    sorted().forEach(function (s) {
-      var card = make("button", "rb__card", "", s.genere);
-      card.type = "button";
-      card.setAttribute("data-id", s.id);
-      card.appendChild(make("span", "rb__tag", GENRE_KEY[s.genere], s.genere));
-      card.appendChild(make("span", "rb__card-title", titleKey(s)));
-      if (s.incipit) {
-        var p = make("span", "rb__card-text");
-        p.textContent = s.incipit;
-        card.appendChild(p);
-      }
-      if (minutes(s)) {
-        var m = make("span", "rb__min");
-        m.textContent = minutes(s);
-        card.appendChild(m);
-      }
-      els.grid.appendChild(card);
-    });
-  }
-
-  function renderToc() {
-    els.toc.textContent = "";
-    GENRES.forEach(function (g) {
-      var list = sorted().filter(function (s) { return s.genere === g; });
-      if (!list.length) return;
-      var sec = make("section", "rb__toc-gen", "", g);
-      sec.appendChild(make("h2", "rb__toc-title", GENRE_KEY[g]));
-      list.forEach(function (s) {
-        var item = make("button", "rb__toc-item");
-        item.type = "button";
-        item.setAttribute("data-id", s.id);
-        item.appendChild(make("span", "", titleKey(s)));
-        item.appendChild(document.createElement("i"));
-        if (minutes(s)) {
-          var m = make("span", "rb__min");
-          m.textContent = minutes(s);
-          item.appendChild(m);
-        }
-        sec.appendChild(item);
-      });
-      els.toc.appendChild(sec);
-    });
   }
 
   /* ----- lettura ----- */
@@ -326,12 +320,11 @@
     els.rtitle.setAttribute("data-i18n", titleKey(s));
     els.rtitle.textContent = tr(titleKey(s));
     els.rmeta.textContent = "";
-    if (minutes(s)) els.rmeta.appendChild(make("span", "rb__min")).textContent = minutes(s);
+    if (s.minuti) els.rmeta.appendChild(time(s, "rb__min"));
     els.rbody.textContent = "";
     // il testo vero arriverà da s.testo (file di ogni racconto); finché è vuoto, un avviso
     els.rbody.appendChild(make("p", "rb__placeholder", "rb.placeholder"));
     els.reader.scrollTop = 0;
-    closeDrawer();
     setState("story");
   }
 
@@ -342,32 +335,17 @@
     if (b) selectChip(b);
   });
 
-  [els.plist, els.grid, els.toc].forEach(function (box) {
-    box.addEventListener("click", function (e) {
-      var item = e.target.closest("[data-id]");
-      if (item) openStory(item.getAttribute("data-id"));
-    });
-  });
-
-  els.handle.addEventListener("click", function () {
-    var open = !ui.classList.contains("is-open");
-    ui.classList.toggle("is-open", open);
-    els.handle.setAttribute("aria-expanded", open ? "true" : "false");
+  els.plist.addEventListener("click", function (e) {
+    var item = e.target.closest("[data-id]");
+    if (item) openStory(item.getAttribute("data-id"));
   });
 
   chipPrev.addEventListener("click", function () { stepChips(-1); });
   chipNext.addEventListener("click", function () { stepChips(1); });
   window.addEventListener("resize", layoutChips);
 
-  els.back.addEventListener("click", function () { setState("list"); });
-
-  // Il titolo "Racconti brevi" riporta la riflessione. Nel sommario, che di suo occupa il centro, un secondo click torna all'elenco
-  document.getElementById("rb-home").addEventListener("click", function () {
-    var state = ui.getAttribute("data-state");
-    closeDrawer();
-    if (view === "contents") setState(state === "preface" ? "list" : "preface");
-    else setState("preface");
-  });
+  // Il titolo "Racconti brevi" riporta la riflessione
+  document.getElementById("rb-home").addEventListener("click", function () { setState("preface"); });
 
   els.views.addEventListener("click", function (e) {
     var b = e.target.closest(".rb__view");
@@ -375,23 +353,19 @@
   });
 
   document.getElementById("rb-side").addEventListener("click", function () {
-    setSide(!ui.classList.contains("is-flipped"), true);
+    swapSides();
   });
 
   /* ----- avvio ----- */
 
   function render() {
     renderChips();
-    renderPanel();
-    renderDrawer();
-    renderToc();
+    renderList();
   }
 
   // cambiando lingua cambiano i titoli, quindi anche l'ordine
   new MutationObserver(function () {
-    renderPanel();
-    renderDrawer();
-    renderToc();
+    renderList();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   var saved = null;
