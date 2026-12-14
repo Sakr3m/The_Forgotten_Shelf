@@ -447,7 +447,7 @@
 .rb__reader {
   position: absolute;
   left: 50%;
-  top: 7.8125vw;
+  top: 5.625vw; /* 108 px: il titolo del racconto parte alla stessa altezza di "Racconti brevi" */
   bottom: 7.5vw;
   width: 37.5vw; /* 720 px: dentro la pagina */
   margin-left: -18.75vw;
