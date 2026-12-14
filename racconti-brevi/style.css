@@ -462,7 +462,7 @@
 .rb__rtitle {
   margin: 0.625vw 0 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 2.70833vw;
+  font-size: 2.34375vw; /* 45 px */
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--t-bright);
@@ -470,7 +470,7 @@
 
 /* riga del copyright: sottile e discreta, a circa 10 px dal titolo */
 .rb__rights {
-  margin: -0.41667vw 0 2.08333vw; /* recupera lo spazio sotto il titolo; 40 px prima del testo */
+  margin: -0.3125vw 0 2.08333vw; /* recupera lo spazio sotto il titolo; 40 px prima del testo */
   font-family: "Cormorant Garamond Light", var(--serif);
   font-size: 0.78125vw; /* 15 px */
   font-weight: 300;
