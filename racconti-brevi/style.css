@@ -48,14 +48,14 @@
 }
 
 /* Pagina da ebook al centro, compare dopo il click: due margini laterali che sfumano in alto e in basso.
-   800 px, dal filo del titolo fino in fondo all'elenco; la riflessione e i testi stanno dentro */
+   900 px, dal filo del titolo fino in fondo all'elenco; la riflessione e i testi stanno dentro */
 .rb__page {
   position: absolute;
   left: 50%;
   top: 7.8125vw;    /* 150 px */
   bottom: 7.5vw;
-  width: 41.66667vw; /* 800 px */
-  margin-left: -20.83333vw;
+  width: 46.875vw; /* 900 px */
+  margin-left: -23.4375vw;
   pointer-events: none;
   background: linear-gradient(to bottom, transparent, rgba(var(--t-main-rgb), 0.035) 12%, rgba(var(--t-main-rgb), 0.035) 88%, transparent);
   opacity: 0;
@@ -68,7 +68,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 0.52083vw; /* filetto doppio: 2 px fuori, 1 px a 10 px */
+  width: 1.30208vw; /* filetto doppio: 2 px fuori, 1 px a 25 px */
   background:
     linear-gradient(rgba(var(--t-main-rgb), 0.6), rgba(var(--t-main-rgb), 0.6)) left / 2px 100% no-repeat,
     linear-gradient(rgba(var(--t-main-rgb), 0.25), rgba(var(--t-main-rgb), 0.25)) right / 1px 100% no-repeat;
