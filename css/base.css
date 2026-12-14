@@ -51,7 +51,7 @@ body {
 
 /* Bronzo (Ni'Arh): il colore del "Clicca per entrare" del gioco, un po' più scuro e caldo dell'oro */
 body[data-theme="bronze"] {
-  --t-main-rgb: 176, 138, 90;
+  --t-main-rgb: 191, 159, 122;
   --t-text-rgb: 191, 159, 122;
   --t-light-rgb: 217, 184, 138;
   --t-bright-rgb: 239, 217, 180;
