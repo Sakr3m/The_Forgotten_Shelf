@@ -115,7 +115,7 @@
 }
 
 /* TFS Stencil (Stardos Stencil + maiuscole polacche e turche, SIL OFL): solo il menu di Ni'Arh.
-   Cirillico e ideogrammi non ci sono e ricadono su Cormorant e Noto Serif.
+   Il russo ha il suo file qui sotto; gli ideogrammi non ci sono e ricadono su Noto Serif.
    Esiste in un solo peso: lo dichiaro valido da 400 a 700 così il browser non lo ingrassa artificialmente */
 @font-face {
   font-family: "TFS Stencil";
@@ -123,4 +123,14 @@
   font-weight: 400 700;
   font-display: swap;
   src: url("../assets/fonts/tfs-stencil.woff2") format("woff2");
+}
+
+/* Russo: Cormorant Garamond 700 con i tagli stencil (tools/build-stencil-cyrillic.py) */
+@font-face {
+  font-family: "TFS Stencil";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/tfs-stencil-cyrillic.woff2") format("woff2");
+  unicode-range: U+0401, U+0410-044F, U+0451;
 }

@@ -30,7 +30,7 @@
   }
   // TFS Stencil (menu di Ni'Arh) solo nelle pagine che lo chiedono con data-font-stencil
   if (document.querySelector("[data-font-stencil]")) {
-    ["A", "\u0142"].forEach(function (sample) {
+    ["A", "\u0142", "\u0430"].forEach(function (sample) {
       loads.push(document.fonts.load('700 20px "TFS Stencil"', sample));
     });
   }
