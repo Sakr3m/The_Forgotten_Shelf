@@ -1,4 +1,54 @@
 {
-  "_nota": "Un racconto per voce: id (nome corto senza spazi), titolo, sommario, e opzionalmente il file o l'indirizzo da aprire. Per ora vuoto.",
-  "racconti": []
+  "_nota": "Un racconto per voce. id = nome corto senza spazi (il titolo tradotto sta in js/i18n.js alla chiave rb.story.<id>); genere = psychological, romance o horror; minuti = durata di lettura (null = non mostrarla); incipit = riga di apertura per le schede del Cassetto (null = niente); testo = null finché non c'è (poi: il file da aprire, es. testi/cinere.json).",
+  "racconti": [
+    {
+      "id": "witness",
+      "genere": "psychological",
+      "minuti": null,
+      "incipit": null,
+      "testo": null
+    },
+    {
+      "id": "blindMirror",
+      "genere": "psychological",
+      "minuti": null,
+      "incipit": null,
+      "testo": null
+    },
+    {
+      "id": "wrongHour",
+      "genere": "psychological",
+      "minuti": null,
+      "incipit": null,
+      "testo": null
+    },
+    {
+      "id": "favoritePlace",
+      "genere": "romance",
+      "minuti": null,
+      "incipit": null,
+      "testo": null
+    },
+    {
+      "id": "breathlessWords",
+      "genere": "romance",
+      "minuti": null,
+      "incipit": null,
+      "testo": null
+    },
+    {
+      "id": "cinere",
+      "genere": "horror",
+      "minuti": null,
+      "incipit": null,
+      "testo": null
+    },
+    {
+      "id": "newHireDiary",
+      "genere": "horror",
+      "minuti": null,
+      "incipit": null,
+      "testo": null
+    }
+  ]
 }

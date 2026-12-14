@@ -12,18 +12,18 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261214az">
-  <link rel="stylesheet" href="../css/base.css?v=20261214az">
-  <link rel="stylesheet" href="../css/home.css?v=20261214az">
-  <link rel="stylesheet" href="../css/lang.css?v=20261214az">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261214az">
-  <link rel="stylesheet" href="../css/footer.css?v=20261214az">
-  <link rel="stylesheet" href="../css/music.css?v=20261214az">
-  <link rel="stylesheet" href="../css/page.css?v=20261214az">
-  <link rel="stylesheet" href="style.css?v=20261214az">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261214ba">
+  <link rel="stylesheet" href="../css/base.css?v=20261214ba">
+  <link rel="stylesheet" href="../css/home.css?v=20261214ba">
+  <link rel="stylesheet" href="../css/lang.css?v=20261214ba">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261214ba">
+  <link rel="stylesheet" href="../css/footer.css?v=20261214ba">
+  <link rel="stylesheet" href="../css/music.css?v=20261214ba">
+  <link rel="stylesheet" href="../css/page.css?v=20261214ba">
+  <link rel="stylesheet" href="style.css?v=20261214ba">
 </head>
 <body data-shell="game" data-theme="white">
-  <script src="../js/shell.js?v=20261214az"></script>
+  <script src="../js/shell.js?v=20261214ba"></script>
 
   <main class="scene page rb" id="page">
     <!-- Titolo solo per i lettori di schermo e per la scheda del browser (js/page.js): sulla pagina non si vede -->
@@ -38,47 +38,52 @@
       <div class="rb__hint-box"><p class="home__hint" data-i18n="home.hint">Click to enter</p></div>
     </div>
 
-    <!-- Dopo il click (il titolo "Racconti brevi" è un pulsante: fa tornare la riflessione): "Clicca per entrare" svanisce e a sinistra compaiono i generi (i pulsanti non fanno ancora nulla) -->
-    <nav class="rb__genres" id="rb-genres" aria-labelledby="rb-genres-title">
-      <h2 class="rb__genres-title" id="rb-genres-title"><button class="rb__home" id="rb-home" type="button" data-i18n="menu.shortStories">Short stories</button></h2>
-      <ul class="rb__genre-list">
-        <li class="rb__item">
-          <button class="rb__genre" type="button" data-genre="psychological" aria-expanded="false" data-i18n="rb.genrePsychological">Psychological</button>
-          <div class="rb__titles"><ul class="rb__titles-inner">
-            <li><button class="rb__title-btn" type="button" data-story="witness" data-i18n="rb.story.witness">The Witness</button></li>
-            <li><button class="rb__title-btn" type="button" data-story="blindMirror" data-i18n="rb.story.blindMirror">The Blind Mirror</button></li>
-            <li><button class="rb__title-btn" type="button" data-story="wrongHour" data-i18n="rb.story.wrongHour">The Wrong Hour</button></li>
-          </ul></div>
-        </li>
-        <li class="rb__item">
-          <button class="rb__genre" type="button" data-genre="romance" aria-expanded="false" data-i18n="rb.genreRomance">Romance</button>
-          <div class="rb__titles"><ul class="rb__titles-inner">
-            <li><button class="rb__title-btn" type="button" data-story="favoritePlace" data-i18n="rb.story.favoritePlace">The Favorite Place</button></li>
-            <li><button class="rb__title-btn" type="button" data-story="breathlessWords" data-i18n="rb.story.breathlessWords">Breathless Words</button></li>
-          </ul></div>
-        </li>
-        <li class="rb__item">
-          <button class="rb__genre" type="button" data-genre="horror" aria-expanded="false" data-i18n="rb.genreHorror">Horror</button>
-          <div class="rb__titles"><ul class="rb__titles-inner">
-            <li><button class="rb__title-btn" type="button" data-story="cinere" data-i18n="rb.story.cinere">Cinere</button></li>
-            <li><button class="rb__title-btn" type="button" data-story="newHireDiary" data-i18n="rb.story.newHireDiary">Diary of a New Hire</button></li>
-          </ul></div>
-        </li>
-      </ul>
-    </nav>
+    <!-- Dopo il click: il titolo "Racconti brevi" (pulsante: fa tornare la riflessione) e la visualizzazione scelta dal visitatore.
+         Tutto l'elenco nasce da racconti.json (lo riempie script.js); qui c'è solo lo scheletro delle tre visualizzazioni.
+         data-view = panel | drawer | contents; data-state = preface | list | story -->
+    <div class="rb__ui" id="rb-ui" data-view="panel" data-state="preface">
+      <h2 class="rb__head" id="rb-genres-title"><button class="rb__home" id="rb-home" type="button" data-i18n="menu.shortStories">Short stories</button></h2>
 
-    <!-- Elenco dei racconti (da racconti.json, lo riempie script.js): per ora nascosto, comparirà scegliendo un genere -->
-    <section class="rb__list" id="stories" aria-live="polite"></section>
+      <!-- Pannello: filtri per genere + elenco che scorre, a sinistra -->
+      <aside class="rb__panel" id="rb-panel">
+        <div class="rb__chips" id="rb-chips"></div>
+        <div class="rb__plist" id="rb-plist"></div>
+      </aside>
+      <button class="rb__fold" id="rb-fold" type="button" aria-expanded="true">&lsaquo;</button>
+
+      <!-- Cassetto: linguetta "Indice" che apre una griglia di schede -->
+      <button class="rb__handle" id="rb-handle" type="button" aria-expanded="false" data-i18n="rb.index">Index</button>
+      <div class="rb__drawer" id="rb-drawer"><div class="rb__grid" id="rb-grid"></div></div>
+
+      <!-- Sommario: i generi come capitoli, al centro -->
+      <div class="rb__toc" id="rb-toc"></div>
+
+      <!-- Lettura (stessa per tutte e tre) -->
+      <article class="rb__reader" id="rb-reader" aria-live="polite">
+        <button class="rb__back" id="rb-back" type="button" data-i18n="rb.index">Index</button>
+        <div class="rb__rtags" id="rb-rtags"></div>
+        <h1 class="rb__rtitle" id="rb-rtitle"></h1>
+        <div class="rb__rmeta" id="rb-rmeta"></div>
+        <div class="rb__rbody" id="rb-rbody"></div>
+      </article>
+    </div>
+
+    <!-- Scelta della visualizzazione, sotto il selettore della lingua (si ricorda nel browser) -->
+    <div class="rb__views" id="rb-views" role="radiogroup" data-i18n-label="rb.views">
+      <button class="rb__view" type="button" role="radio" data-view="panel"><i></i><span data-i18n="rb.viewPanel">Panel</span></button>
+      <button class="rb__view" type="button" role="radio" data-view="drawer"><i></i><span data-i18n="rb.viewDrawer">Drawer</span></button>
+      <button class="rb__view" type="button" role="radio" data-view="contents"><i></i><span data-i18n="rb.viewContents">Contents</span></button>
+    </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261214az"></script>
-  <script src="../js/i18n.js?v=20261214az"></script>
-  <script src="../js/lang.js?v=20261214az"></script>
-  <script src="../js/config.js?v=20261214az"></script>
-  <script src="../js/device.js?v=20261214az"></script>
-  <script src="../js/page.js?v=20261214az"></script>
-  <script src="../js/round-links.js?v=20261214az"></script>
-  <script src="../js/music.js?v=20261214az"></script>
-  <script src="script.js?v=20261214az"></script>
+  <script src="../js/fonts.js?v=20261214ba"></script>
+  <script src="../js/i18n.js?v=20261214ba"></script>
+  <script src="../js/lang.js?v=20261214ba"></script>
+  <script src="../js/config.js?v=20261214ba"></script>
+  <script src="../js/device.js?v=20261214ba"></script>
+  <script src="../js/page.js?v=20261214ba"></script>
+  <script src="../js/round-links.js?v=20261214ba"></script>
+  <script src="../js/music.js?v=20261214ba"></script>
+  <script src="script.js?v=20261214ba"></script>
 </body>
 </html>

@@ -276,5 +276,8 @@
     if (isOpen() && !root.contains(e.target)) close(false);
   });
 
+  // Per i testi creati dopo il caricamento (es. l'elenco dei racconti, che nasce da un file): le pagine chiedono la traduzione qui
+  window.TFS_T = function (key) { return translate(current, key); };
+
   apply(current);
 })();
