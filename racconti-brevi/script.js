@@ -71,9 +71,7 @@
     plist: document.getElementById("rb-plist"),
     bar: document.getElementById("rb-bar"),
     thumb: document.getElementById("rb-thumb"),
-    rtags: document.getElementById("rb-rtags"),
     rtitle: document.getElementById("rb-rtitle"),
-    rmeta: document.getElementById("rb-rmeta"),
     rbody: document.getElementById("rb-rbody"),
     reader: document.getElementById("rb-reader"),
     views: document.getElementById("rb-views")
@@ -463,12 +461,8 @@
     var s = findStory(id);
     if (!s) return;
     current = id;
-    els.rtags.textContent = "";
-    els.rtags.appendChild(make("span", "rb__tag", GENRE_KEY[s.genere], s.genere));
     els.rtitle.setAttribute("data-i18n", titleKey(s));
     els.rtitle.textContent = tr(titleKey(s));
-    els.rmeta.textContent = "";
-    if (s.minuti) els.rmeta.appendChild(time(s, "rb__min"));
     els.rbody.textContent = "";
     // il testo sta nel file indicato da s.testo; finché non c'è, un avviso
     if (s.testo) loadText(s);

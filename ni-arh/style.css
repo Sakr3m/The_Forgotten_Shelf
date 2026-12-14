@@ -294,12 +294,13 @@
 .ng__frame {
   position: relative;
   box-sizing: border-box;
-  width: calc(62.5 * var(--u) + 6px);      /* immagine 1200 px + bordino */
-  height: calc(35.15625 * var(--u) + 6px); /* immagine 675 px + bordino */
+  width: calc(62.5 * var(--u) + 5px);        /* 1205 px: immagine 1200 */
+  height: calc(35.41667 * var(--u) + 5px);   /* 685 px: immagine 680 */
   margin: 0;
   overflow: hidden;
   background: #0b0806;
-  border: 3px solid #b87333; /* rame */
+  border: solid #b87333; /* rame */
+  border-width: 3px 2px 2px 3px; /* 5 px in tutto per lato orizzontale e verticale, senza mezzi pixel */
 }
 
 /* il riquadro entra in 1,5 s, poi l'immagine in 1 s */
@@ -308,7 +309,7 @@
 .ng__story .ng__picture { opacity: 0; }
 .ng__story .ng__picture.is-in { opacity: 1; transition: opacity 1s ease; }
 
-.ng__picture { display: block; width: 100%; height: 100%; object-fit: contain; } /* intera, mai tagliata */
+.ng__picture { display: block; width: 100%; height: 100%; object-fit: cover; } /* riempie il riquadro: un 16:9 perde circa 4 px per lato */
 .ng__picture[hidden] { display: none; }
 
 /* il letto opaco: la scritta non si confonde con l'immagine dietro */
