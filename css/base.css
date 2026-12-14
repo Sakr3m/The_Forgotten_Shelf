@@ -47,7 +47,7 @@ body {
   --t-soft: #e9d594;
   --t-dim: #bdb391;
   --t-menu: #e0c878; /* testo dei pulsanti del menu */
-  --t-edge-a: 0.45;  /* trasparenza del bordo a riposo: nell'oro è smorzato, nel bronzo è pieno così ha lo stesso colore del testo */
+  --t-edge-a: 1;     /* trasparenza del bordo a riposo: 1 = pieno, stesso colore del testo */
 }
 
 /* Bronzo (Ni'Arh): il colore del "Clicca per entrare" del gioco, un po' più scuro e caldo dell'oro */
@@ -75,7 +75,7 @@ body[data-theme="white"] {
   --t-soft: #f2f2f5;
   --t-dim: #b4b4bc;
   --t-menu: #eaeaee;
-  --t-edge-a: 0.45;
+  --t-edge-a: 1;     /* trasparenza del bordo a riposo: 1 = pieno, stesso colore del testo */
 }
 
 /* si calcolano anche su body, altrimenti il tema scelto lì non cambierebbe i colori già composti */
