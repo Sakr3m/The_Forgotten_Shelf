@@ -115,7 +115,7 @@
   top: 7.8125vw;
   margin: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.35417vw;
+  font-size: 1.30208vw;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -171,7 +171,7 @@
 
 .rb__min {
   font-family: var(--serif);
-  font-size: 0.625vw;
+  font-size: 0.78125vw;
   letter-spacing: 0.05em;
   color: var(--t-dim);
 }
@@ -253,7 +253,7 @@
 .rb__row-title {
   display: block;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.19792vw;
+  font-size: 1.30208vw;
   font-weight: 700;
   letter-spacing: 0.03em;
 }
@@ -503,7 +503,7 @@
   top: 5.41667vw;
   width: 7.8125vw;
   box-sizing: border-box;
-  padding: 0.52083vw 0.41667vw 0.41667vw;
+  padding: 0.52083vw 0.52083vw 0.52083vw;
   background: rgba(5, 5, 10, 0.72);
   border: 1px solid var(--t-edge);
   display: flex;
@@ -517,7 +517,7 @@
 .rb.is-entered .rb__views { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s; }
 
 .rb__views-label {
-  margin: 0 0 0.3125vw 0.20833vw;
+  margin: 0 0 0.26042vw 0.26042vw;
   font-family: var(--serif);
   font-size: 0.52083vw;
   letter-spacing: 0.18em;
@@ -532,7 +532,7 @@
   gap: 0.52083vw;
   width: 100%;
   margin: 0;
-  padding: 0.3125vw 0.20833vw;
+  padding: 0.26042vw 0.26042vw;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: 1.04167vw;
   font-style: italic;
@@ -549,8 +549,8 @@
 
 .rb__view i {
   flex: none;
-  width: 0.625vw;
-  height: 0.625vw;
+  width: 0.52083vw;
+  height: 0.52083vw;
   border: 2px solid currentColor;
   border-radius: 50%;
   transition: background 0.3s ease, box-shadow 0.3s ease;
