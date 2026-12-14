@@ -28,10 +28,10 @@
       loads.push(document.fonts.load('italic 700 20px "Cormorant Garamond"', sample));
     });
   }
-  // Cinzel (menu di Ni'Arh) solo nelle pagine che lo chiedono con data-font-cinzel
-  if (document.querySelector("[data-font-cinzel]")) {
+  // Piedra (menu di Ni'Arh) solo nelle pagine che lo chiedono con data-font-piedra
+  if (document.querySelector("[data-font-piedra]")) {
     ["A", "\u0142"].forEach(function (sample) {
-      loads.push(document.fonts.load('700 20px "Cinzel"', sample));
+      loads.push(document.fonts.load('700 20px "Piedra"', sample));
     });
   }
   ["JP", "SC", "TC", "KR"].forEach(function (id) {
