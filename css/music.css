@@ -14,7 +14,7 @@
   padding: 0.67708vw; /* 13 px (+2 di bordo = 15 px dal bordo esterno) */
   color: var(--t-text);
   background: rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(var(--t-main-rgb), 0.45);
+  border: 2px solid var(--t-edge);
 }
 
 /* In alto: pallino "continua cambiando pagina" + titolo e gioco del brano */
@@ -68,7 +68,7 @@
   height: 1.30208vw;
   color: var(--t-text);
   background: rgba(0, 0, 0, 0.4);
-  border: 2px solid rgba(var(--t-main-rgb), 0.45);
+  border: 2px solid var(--t-edge);
   border-radius: 50%;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;

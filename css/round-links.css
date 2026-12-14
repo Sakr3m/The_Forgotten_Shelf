@@ -14,7 +14,7 @@
   height: 2.60417vw;
   color: var(--t-text);
   background: rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(var(--t-main-rgb), 0.45);
+  border: 2px solid var(--t-edge);
   border-radius: 50%;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
