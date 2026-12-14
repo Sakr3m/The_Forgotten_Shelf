@@ -28,10 +28,10 @@
       loads.push(document.fonts.load('italic 700 20px "Cormorant Garamond"', sample));
     });
   }
-  // Piedra (menu di Ni'Arh) solo nelle pagine che lo chiedono con data-font-piedra
-  if (document.querySelector("[data-font-piedra]")) {
+  // Eater (menu di Ni'Arh) solo nelle pagine che lo chiedono con data-font-eater
+  if (document.querySelector("[data-font-eater]")) {
     ["A", "\u0142"].forEach(function (sample) {
-      loads.push(document.fonts.load('700 20px "Piedra"', sample));
+      loads.push(document.fonts.load('700 20px "Eater"', sample));
     });
   }
   ["JP", "SC", "TC", "KR"].forEach(function (id) {

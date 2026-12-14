@@ -25,6 +25,22 @@
   line-height: 1.2;
   text-transform: uppercase;
   color: rgba(var(--t-text-rgb), 0.55);
+  animation: wip-fade 10s linear infinite;
+}
+
+/* "Lavori in corso": 2 s di dissolvenza in entrata, 6 s ferma, 2 s in uscita, poi ricomincia */
+@keyframes wip-fade {
+  0%, 100% { opacity: 0; }
+  20%, 80% { opacity: 1; }
+}
+
+/* Nelle schermate d'ingresso la scritta non si vede ancora: il ciclo parte da capo quando compare */
+body:not([data-shell="page"]):not(.is-entered) .site-footer p {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer p { animation: none; }
 }
 
 /* Barra di ricerca "Muro dei Desideri" (per ora spenta) */

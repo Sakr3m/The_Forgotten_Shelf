@@ -209,7 +209,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Piedra", "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-family: "Eater", "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: calc(1.82292 * var(--u)); /* 35 px */
   font-weight: 700;
   letter-spacing: 0.28571em; /* 10 px */
@@ -306,7 +306,7 @@
 .ng__dialog-title {
   margin: 0 0 calc(1.5625 * var(--u)); /* 30 px */
   text-align: center;
-  font-family: "Piedra", "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-family: "Eater", "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: calc(1.5625 * var(--u)); /* 30 px */
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -373,7 +373,7 @@
 }
 
 .ng__mode-name {
-  font-family: "Piedra", "Cormorant Garamond", var(--serif);
+  font-family: "Eater", "Cormorant Garamond", var(--serif);
   font-size: calc(1.82292 * var(--u)); /* 35 px */
   font-weight: 700;
   letter-spacing: 0.2em;
