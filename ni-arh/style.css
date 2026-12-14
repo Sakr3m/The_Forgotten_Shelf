@@ -209,7 +209,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-family: "Cinzel", "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: calc(1.82292 * var(--u)); /* 35 px */
   font-weight: 700;
   letter-spacing: 0.28571em; /* 10 px */

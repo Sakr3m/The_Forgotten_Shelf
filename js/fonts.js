@@ -28,6 +28,12 @@
       loads.push(document.fonts.load('italic 700 20px "Cormorant Garamond"', sample));
     });
   }
+  // Cinzel (menu di Ni'Arh) solo nelle pagine che lo chiedono con data-font-cinzel
+  if (document.querySelector("[data-font-cinzel]")) {
+    ["A", "\u0142"].forEach(function (sample) {
+      loads.push(document.fonts.load('700 20px "Cinzel"', sample));
+    });
+  }
   ["JP", "SC", "TC", "KR"].forEach(function (id) {
     loads.push(document.fonts.load('700 20px "TFS Serif ' + id + '"', "\u56fd"));
   });
