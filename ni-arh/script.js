@@ -365,6 +365,49 @@
     }
   });
 
-  // Le due modalita' (data-mode: adventure, onward) sono spente (disabled) finche' il gioco non c'e'.
+  /* ---------- 5) Riquadri storia ---------- */
+
+  // Un riquadro = { image: percorso nel bucket R2 (null = non ancora caricata), text: chiave in i18n.js (o null) }
+  var STORY = [{ image: null, text: "ng.storySoon" }];
+
+  var story = document.getElementById("ng-story");
+  var picture = document.getElementById("ng-picture");
+  var caption = document.getElementById("ng-caption");
+  var storyClose = document.getElementById("ng-story-close");
+
+  function showPanel(panel) {
+    picture.hidden = !panel.image;
+    if (panel.image) picture.src = window.TFS_MEDIA(panel.image);
+    caption.hidden = !panel.text;
+    if (panel.text) {
+      caption.setAttribute("data-i18n", panel.text);
+      caption.textContent = (window.TFS_T && window.TFS_T(panel.text)) || "";
+    }
+  }
+
+  function openStory() {
+    showPanel(STORY[0]);
+    closeModal();
+    story.hidden = false;
+    void story.offsetWidth;
+    story.classList.add("is-open");
+    menu.inert = true;
+    storyClose.focus({ preventScroll: true });
+  }
+
+  function closeStory() {
+    if (story.hidden) return;
+    story.classList.remove("is-open");
+    menu.inert = false;
+    window.setTimeout(function () { story.hidden = true; }, fadeMs);
+    var opener = menu.querySelector('[data-action="new"]');
+    opener.focus({ preventScroll: true });
+  }
+
+  modal.querySelector('[data-mode="adventure"]').addEventListener("click", openStory);
+  storyClose.addEventListener("click", closeStory);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeStory(); });
+
+  // Onward (data-mode="onward") resta spenta.
   // Le altre voci (continue, load-external, options) neppure: qui si collegano le azioni.
 })();

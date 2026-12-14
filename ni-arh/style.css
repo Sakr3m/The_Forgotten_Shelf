@@ -274,6 +274,57 @@
 }
 
 
+/* ---------- Riquadro storia ----------
+   Sta sopra logo e menu ma sotto lettore, lingua e pallini. 16:9, 1200x675 px a 1920 */
+.ng__story {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1c140e 0%, #0b0705 55%, #000 80%);
+  opacity: 0;
+  transition: opacity var(--fade-ms) ease;
+}
+
+.ng__story[hidden] { display: none; }
+.ng__story.is-open { opacity: 1; }
+
+.ng__frame {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(62.5 * var(--u));      /* 1200 px */
+  height: calc(35.15625 * var(--u)); /* 675 px */
+  margin: 0;
+  overflow: hidden;
+  background: #0b0806;
+  border: 2px solid var(--t-edge);
+  box-shadow: 0 0 calc(2.60417 * var(--u)) rgba(var(--t-halo-rgb), 0.25);
+}
+
+.ng__picture { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ng__picture[hidden] { display: none; }
+
+/* il letto opaco: la scritta non si confonde con l'immagine dietro */
+.ng__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: calc(1.30208 * var(--u)) calc(2.60417 * var(--u)); /* 25 px e 50 px */
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: calc(1.30208 * var(--u)); /* 25 px */
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--t-text);
+  background: rgba(5, 3, 2, 0.85);
+  border-top: 1px solid var(--t-edge);
+}
+
+.ng__caption[hidden] { display: none; }
+
 /* ---------- Finestra della nuova partita ---------- */
 .ng__modal {
   position: fixed;
