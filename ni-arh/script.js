@@ -340,7 +340,7 @@
     modal.hidden = false;
     void modal.offsetWidth; // reflow: il fade-in parte davvero
     modal.classList.add("is-open");
-    var first = modal.querySelector(".ng__mode");
+    var first = modal.querySelector(".ng__mode:not(:disabled)") || document.getElementById("ng-close");
     if (first) first.focus({ preventScroll: true });
   }
 
@@ -358,13 +358,13 @@
     if (e.key === "Escape") closeModal();
     // il focus resta dentro la finestra finche' e' aperta
     if (e.key === "Tab" && !modal.hidden) {
-      var f = Array.prototype.slice.call(modal.querySelectorAll("button"));
+      var f = Array.prototype.slice.call(modal.querySelectorAll("button:not(:disabled)"));
       var i = f.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
     }
   });
 
-  // Le due modalita' (data-mode: adventure, onward) non fanno ancora nulla: il gioco non c'e'.
+  // Le due modalita' (data-mode: adventure, onward) sono spente (disabled) finche' il gioco non c'e'.
   // Le altre voci (continue, load-external, options) neppure: qui si collegano le azioni.
 })();

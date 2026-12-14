@@ -293,7 +293,10 @@
 .ng__dialog {
   position: relative;
   box-sizing: border-box;
-  width: calc(46.875 * var(--u)); /* 900 px */
+  width: calc(49.47917 * var(--u)); /* 950 px */
+  height: calc(20.83333 * var(--u)); /* 400 px */
+  display: flex;
+  flex-direction: column;
   padding: calc(2.60417 * var(--u)) calc(2.60417 * var(--u)) calc(2.60417 * var(--u)); /* 50 px */
   background: #0b0806;
   border: 2px solid var(--t-edge);
@@ -307,6 +310,7 @@
   font-size: calc(1.5625 * var(--u)); /* 30 px */
   font-weight: 700;
   letter-spacing: 0.2em;
+  line-height: calc(2.08333 * var(--u)); /* 40 px */
   text-transform: uppercase;
   color: var(--t-text);
 }
@@ -332,6 +336,8 @@
 .ng__close:focus-visible { color: var(--t-bright); outline: none; }
 
 .ng__modes {
+  flex: 1;
+  min-height: 0;
   display: flex;
   gap: calc(1.5625 * var(--u)); /* 30 px */
 }
@@ -339,7 +345,6 @@
 .ng__mode {
   flex: 1;
   min-width: 0;
-  height: calc(10.41667 * var(--u)); /* 200 px */
   padding: calc(1.04167 * var(--u)); /* 20 px */
   display: flex;
   flex-direction: column;
@@ -354,7 +359,12 @@
   transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.ng__mode:hover,
+/* Modalita' non ancora disponibili: spente e col nome barrato; la descrizione resta leggibile */
+.ng__mode:disabled { cursor: not-allowed; color: var(--t-text); }
+.ng__mode:disabled .ng__mode-name { opacity: 0.45; text-decoration: line-through; text-decoration-thickness: 2px; }
+.ng__mode:disabled .ng__mode-desc { opacity: 0.8; }
+
+.ng__mode:not(:disabled):hover,
 .ng__mode:focus-visible {
   color: var(--t-bright);
   background: rgba(var(--t-main-rgb), 0.08);
@@ -376,6 +386,7 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   opacity: 0.7;
+  line-height: calc(1.30208 * var(--u)); /* 25 px */
 }
 
 @media (prefers-reduced-motion: reduce) {
