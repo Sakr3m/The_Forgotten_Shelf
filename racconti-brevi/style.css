@@ -47,6 +47,43 @@
   transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s;
 }
 
+/* Pagina da ebook al centro, compare dopo il click: due margini laterali che sfumano in alto e in basso.
+   800 px, dal filo del titolo fino in fondo all'elenco; la riflessione e i testi stanno dentro */
+.rb__page {
+  position: absolute;
+  left: 50%;
+  top: 7.8125vw;    /* 150 px */
+  bottom: 7.5vw;
+  width: 41.66667vw; /* 800 px */
+  margin-left: -20.83333vw;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(var(--t-main-rgb), 0.035) 12%, rgba(var(--t-main-rgb), 0.035) 88%, transparent);
+  opacity: 0;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+.rb__page::before,
+.rb__page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.52083vw; /* filetto doppio: 2 px fuori, 1 px a 10 px */
+  background:
+    linear-gradient(rgba(var(--t-main-rgb), 0.6), rgba(var(--t-main-rgb), 0.6)) left / 2px 100% no-repeat,
+    linear-gradient(rgba(var(--t-main-rgb), 0.25), rgba(var(--t-main-rgb), 0.25)) right / 1px 100% no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+}
+
+.rb__page::before { left: 0; }
+.rb__page::after { right: 0; transform: scaleX(-1); }
+
+.rb.is-entered .rb__page { opacity: 1; }
+
+/* nel Sommario il titolo sta al centro: la pagina comincia sotto */
+.rb:has(.rb__ui[data-view="contents"]) .rb__page { top: 9.89583vw; }
+
 /* Passando alla lettura la riflessione svanisce (e ricompare tornando indietro) */
 .rb.is-reading .rb__welcome {
   opacity: 0;
@@ -112,7 +149,7 @@
 .rb__head {
   position: absolute;
   left: 11.71875vw;
-  top: 7.8125vw;
+  top: 8.48958vw; /* 163 px: 40 px visibili tra il lettore musicale e le lettere (1,5 volte i 27 di prima) */
   transform: translateX(-50%);
   margin: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
@@ -181,7 +218,7 @@
 .rb__panel {
   position: absolute;
   left: 2.60417vw;
-  top: 10.9375vw;
+  top: 11.71875vw; /* 225 px: scende insieme al titolo */
   bottom: 7.5vw;
   width: 23.95833vw;
   display: flex;
@@ -201,10 +238,12 @@
   display: flex;
   flex-wrap: nowrap;
   gap: 0.52083vw;
+  justify-content: center;
   overflow: hidden;
 }
 
 .rb__chip { flex: none; white-space: nowrap; }
+.rb__chip[hidden] { display: none; }
 
 /* freccette ai lati dei generi: spente quando non c'e' altro da scoprire da quella parte */
 .rb__arrow {
@@ -421,9 +460,9 @@
   left: 50%;
   top: 10.41667vw;
   bottom: 7.5vw;
-  width: 52.08333vw;
-  margin-left: -26.04167vw;
-  padding: 0 2.08333vw;
+  width: 37.5vw;
+  margin-left: -18.75vw;
+  padding: 0 1.04167vw;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent;
@@ -472,11 +511,12 @@
 /* ---------- Lettura ---------- */
 .rb__reader {
   position: absolute;
-  left: 33.85417vw;
+  left: 50%;
   top: 7.8125vw;
   bottom: 7.5vw;
-  width: 39.58333vw;
-  padding: 2.60417vw 1.77083vw 2.08333vw 0;
+  width: 37.5vw; /* 720 px: dentro la pagina */
+  margin-left: -18.75vw;
+  padding: 2.60417vw 1.04167vw 2.08333vw;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent;
@@ -484,9 +524,7 @@
   mask-image: linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - 3.125vw), transparent 100%);
 }
 
-.rb__ui[data-view="drawer"] .rb__reader,
-.rb__ui[data-view="contents"] .rb__reader { left: 30.20833vw; }
-.rb__ui.is-folded[data-view="panel"] .rb__reader { left: 29.16667vw; }
+.rb__ui[data-view="contents"] .rb__reader { top: 9.89583vw; }
 
 .rb__back {
   display: none;

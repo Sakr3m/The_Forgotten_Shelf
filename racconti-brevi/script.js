@@ -145,37 +145,56 @@
 
   function renderChips() {
     els.chips.textContent = "";
+    chipObserver.observe(els.chips);
     ["all"].concat(GENRES).forEach(function (g) {
       var b = make("button", "rb__chip" + (filter === g ? " is-on" : ""), g === "all" ? "rb.all" : GENRE_KEY[g], g === "all" ? "" : g);
       b.type = "button";
       b.setAttribute("data-filter", g);
       els.chips.appendChild(b);
-      if (window.ResizeObserver) chipObserver.observe(b);
+      chipObserver.observe(b);
     });
-    updateArrows();
+    layoutChips();
   }
 
-  // Le freccette si spengono ai due estremi (e se i generi stanno tutti nello spazio, restano entrambe spente)
-  function updateArrows() {
-    var c = els.chips;
-    chipPrev.disabled = c.scrollLeft <= 1;
-    chipNext.disabled = c.scrollLeft + c.clientWidth >= c.scrollWidth - 1;
+  // Si vedono solo generi interi, al massimo tre (due se la lingua ha parole lunghe)
+  var MAX_CHIPS = 3;
+  var first = 0; // primo genere visibile
+
+  function layoutChips() {
+    var kids = Array.prototype.slice.call(els.chips.children);
+    if (!kids.length) return;
+    kids.forEach(function (k) { k.hidden = false; });
+    var space = els.chips.getBoundingClientRect().width;
+    var gap = parseFloat(window.getComputedStyle(els.chips).columnGap) || 0;
+    var widths = kids.map(function (k) { return k.getBoundingClientRect().width; });
+    // quanti ne entrano partendo da "from"
+    function fit(from) {
+      var used = 0, n = 0;
+      while (n < MAX_CHIPS && from + n < kids.length) {
+        used += widths[from + n] + (n ? gap : 0);
+        if (n && used > space + 0.5) break;
+        n++;
+      }
+      return n;
+    }
+    // non si va oltre il punto in cui l'ultimo genere è già in vista
+    var last = 0;
+    while (last + fit(last) < kids.length) last++;
+    first = Math.max(0, Math.min(first, last));
+    var count = fit(first);
+    kids.forEach(function (k, i) { k.hidden = i < first || i >= first + count; });
+    chipPrev.disabled = first === 0;
+    chipNext.disabled = first === last;
   }
 
   // Un clic sposta di un genere alla volta
   function stepChips(dir) {
-    var c = els.chips, box = c.getBoundingClientRect();
-    var kids = Array.prototype.slice.call(c.children), t;
-    if (dir > 0) {
-      t = kids.filter(function (k) { return k.getBoundingClientRect().right > box.right + 1; })[0];
-      if (t) c.scrollBy({ left: t.getBoundingClientRect().right - box.right, behavior: reduceMotion ? "auto" : "smooth" });
-    } else {
-      t = kids.filter(function (k) { return k.getBoundingClientRect().left < box.left - 1; }).pop();
-      if (t) c.scrollBy({ left: t.getBoundingClientRect().left - box.left, behavior: reduceMotion ? "auto" : "smooth" });
-    }
+    first += dir;
+    layoutChips();
   }
 
-  var chipObserver = window.ResizeObserver ? new ResizeObserver(updateArrows) : { observe: function () {} };
+  // ricalcola quando cambiano le scritte (lingua, font) o la grandezza della finestra
+  var chipObserver = window.ResizeObserver ? new ResizeObserver(layoutChips) : { observe: function () {} };
 
   function renderPanel() {
     els.plist.textContent = "";
@@ -299,7 +318,7 @@
 
   chipPrev.addEventListener("click", function () { stepChips(-1); });
   chipNext.addEventListener("click", function () { stepChips(1); });
-  els.chips.addEventListener("scroll", updateArrows);
+  window.addEventListener("resize", layoutChips);
 
   els.back.addEventListener("click", function () { setState("list"); });
 
