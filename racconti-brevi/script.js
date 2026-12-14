@@ -222,9 +222,15 @@
   // ricalcola quando cambiano le scritte (lingua, font) o la grandezza della finestra
   var chipObserver = window.ResizeObserver ? new ResizeObserver(layoutChips) : { observe: function () {} };
 
+  // Ordine alfabetico del titolo nella lingua scelta
+  function sorted() {
+    var coll = new Intl.Collator(document.documentElement.lang || "en");
+    return stories.slice().sort(function (a, b) { return coll.compare(tr(titleKey(a)), tr(titleKey(b))); });
+  }
+
   function renderPanel() {
     els.plist.textContent = "";
-    stories.forEach(function (s) {
+    sorted().forEach(function (s) {
       if (filter !== "all" && s.genere !== filter) return;
       var row = make("button", "rb__row", "", s.genere);
       row.type = "button";
@@ -242,7 +248,7 @@
 
   function renderDrawer() {
     els.grid.textContent = "";
-    stories.forEach(function (s) {
+    sorted().forEach(function (s) {
       var card = make("button", "rb__card", "", s.genere);
       card.type = "button";
       card.setAttribute("data-id", s.id);
@@ -265,7 +271,7 @@
   function renderToc() {
     els.toc.textContent = "";
     GENRES.forEach(function (g) {
-      var list = stories.filter(function (s) { return s.genere === g; });
+      var list = sorted().filter(function (s) { return s.genere === g; });
       if (!list.length) return;
       var sec = make("section", "rb__toc-gen", "", g);
       sec.appendChild(make("h2", "rb__toc-title", GENRE_KEY[g]));
@@ -360,6 +366,13 @@
   }
 
   els.views.querySelector(".rb__views-label").textContent = tr("rb.views");
+
+  // cambiando lingua cambiano i titoli, quindi anche l'ordine
+  new MutationObserver(function () {
+    renderPanel();
+    renderDrawer();
+    renderToc();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   var saved = null;
   try { saved = window.localStorage.getItem(STORAGE_KEY); } catch (e) { /* ignora */ }
