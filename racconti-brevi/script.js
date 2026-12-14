@@ -140,6 +140,9 @@
 
   /* ----- disegno degli elenchi ----- */
 
+  var chipPrev = document.getElementById("rb-chip-prev");
+  var chipNext = document.getElementById("rb-chip-next");
+
   function renderChips() {
     els.chips.textContent = "";
     ["all"].concat(GENRES).forEach(function (g) {
@@ -147,8 +150,32 @@
       b.type = "button";
       b.setAttribute("data-filter", g);
       els.chips.appendChild(b);
+      if (window.ResizeObserver) chipObserver.observe(b);
     });
+    updateArrows();
   }
+
+  // Le freccette si spengono ai due estremi (e se i generi stanno tutti nello spazio, restano entrambe spente)
+  function updateArrows() {
+    var c = els.chips;
+    chipPrev.disabled = c.scrollLeft <= 1;
+    chipNext.disabled = c.scrollLeft + c.clientWidth >= c.scrollWidth - 1;
+  }
+
+  // Un clic sposta di un genere alla volta
+  function stepChips(dir) {
+    var c = els.chips, box = c.getBoundingClientRect();
+    var kids = Array.prototype.slice.call(c.children), t;
+    if (dir > 0) {
+      t = kids.filter(function (k) { return k.getBoundingClientRect().right > box.right + 1; })[0];
+      if (t) c.scrollBy({ left: t.getBoundingClientRect().right - box.right, behavior: reduceMotion ? "auto" : "smooth" });
+    } else {
+      t = kids.filter(function (k) { return k.getBoundingClientRect().left < box.left - 1; }).pop();
+      if (t) c.scrollBy({ left: t.getBoundingClientRect().left - box.left, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+  }
+
+  var chipObserver = window.ResizeObserver ? new ResizeObserver(updateArrows) : { observe: function () {} };
 
   function renderPanel() {
     els.plist.textContent = "";
@@ -244,7 +271,9 @@
     var b = e.target.closest(".rb__chip");
     if (!b) return;
     filter = b.getAttribute("data-filter");
-    renderChips();
+    Array.prototype.forEach.call(els.chips.children, function (c) {
+      c.classList.toggle("is-on", c === b);
+    });
     renderPanel();
   });
 
@@ -267,6 +296,10 @@
     els.fold.setAttribute("aria-expanded", folded ? "false" : "true");
     els.fold.innerHTML = folded ? "&rsaquo;" : "&lsaquo;";
   });
+
+  chipPrev.addEventListener("click", function () { stepChips(-1); });
+  chipNext.addEventListener("click", function () { stepChips(1); });
+  els.chips.addEventListener("scroll", updateArrows);
 
   els.back.addEventListener("click", function () { setState("list"); });
 

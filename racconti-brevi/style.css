@@ -111,8 +111,9 @@
 /* Intestazione: il pulsante "Racconti brevi" */
 .rb__head {
   position: absolute;
-  left: 2.60417vw;
+  left: 11.71875vw;
   top: 7.8125vw;
+  transform: translateX(-50%);
   margin: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: 1.30208vw;
@@ -171,7 +172,7 @@
 
 .rb__min {
   font-family: var(--serif);
-  font-size: 0.78125vw;
+  font-size: 0.52083vw;
   letter-spacing: 0.05em;
   color: var(--t-dim);
 }
@@ -187,12 +188,44 @@
   flex-direction: column;
 }
 
-.rb__chips {
+.rb__chipbar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.52083vw;
+  align-items: center;
   margin-bottom: 1.14583vw;
 }
+
+.rb__chips {
+  flex: 1;
+  min-width: 0;
+  margin: 0 0.52083vw;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.52083vw;
+  overflow: hidden;
+}
+
+.rb__chip { flex: none; white-space: nowrap; }
+
+/* freccette ai lati dei generi: spente quando non c'e' altro da scoprire da quella parte */
+.rb__arrow {
+  flex: none;
+  width: 1.5625vw;
+  height: 1.5625vw;
+  padding: 0 0 0.20833vw;
+  font-family: Georgia, serif;
+  font-size: 1.30208vw;
+  line-height: 1;
+  color: var(--t-text);
+  background: transparent;
+  border: 1px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: opacity 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.rb__arrow:hover:not(:disabled),
+.rb__arrow:focus-visible { color: var(--t-bright); text-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.6); outline: none; }
+.rb__arrow:disabled { opacity: 0.25; cursor: default; }
 
 .rb__chip {
   position: relative;
@@ -253,7 +286,7 @@
 .rb__row-title {
   display: block;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.30208vw;
+  font-size: 1.04167vw;
   font-weight: 700;
   letter-spacing: 0.03em;
 }
