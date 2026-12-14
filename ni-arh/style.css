@@ -303,7 +303,7 @@
   box-shadow: 0 0 calc(2.60417 * var(--u)) rgba(var(--t-halo-rgb), 0.25);
 }
 
-.ng__picture { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ng__picture { display: block; width: 100%; height: 100%; object-fit: contain; } /* intera, mai tagliata */
 .ng__picture[hidden] { display: none; }
 
 /* il letto opaco: la scritta non si confonde con l'immagine dietro */

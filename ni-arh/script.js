@@ -368,7 +368,8 @@
   /* ---------- 5) Riquadri storia ---------- */
 
   // Un riquadro = { image: percorso nel bucket R2 (null = non ancora caricata), text: chiave in i18n.js (o null) }
-  var STORY = [{ image: null, text: "ng.storySoon" }];
+  // Su R2 le maiuscole contano
+  var STORY = [{ image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: "ng.storySoon" }];
 
   var story = document.getElementById("ng-story");
   var picture = document.getElementById("ng-picture");
@@ -376,8 +377,12 @@
   var storyClose = document.getElementById("ng-story-close");
 
   function showPanel(panel) {
-    picture.hidden = !panel.image;
-    if (panel.image) picture.src = window.TFS_MEDIA(panel.image);
+    picture.hidden = true; // compare solo quando il file è arrivato
+    if (panel.image) {
+      picture.onload = function () { picture.hidden = false; };
+      picture.onerror = function () { if (window.console) console.warn("Ni'Arh: immagine della storia non trovata su R2:", panel.image); };
+      picture.src = window.TFS_MEDIA(panel.image);
+    }
     caption.hidden = !panel.text;
     if (panel.text) {
       caption.setAttribute("data-i18n", panel.text);
