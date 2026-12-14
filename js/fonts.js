@@ -28,10 +28,10 @@
       loads.push(document.fonts.load('italic 700 20px "Cormorant Garamond"', sample));
     });
   }
-  // Eater (menu di Ni'Arh) solo nelle pagine che lo chiedono con data-font-eater
-  if (document.querySelector("[data-font-eater]")) {
+  // TFS Stencil (menu di Ni'Arh) solo nelle pagine che lo chiedono con data-font-stencil
+  if (document.querySelector("[data-font-stencil]")) {
     ["A", "\u0142"].forEach(function (sample) {
-      loads.push(document.fonts.load('700 20px "Eater"', sample));
+      loads.push(document.fonts.load('700 20px "TFS Stencil"', sample));
     });
   }
   ["JP", "SC", "TC", "KR"].forEach(function (id) {
