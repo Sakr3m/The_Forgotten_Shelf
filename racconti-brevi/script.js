@@ -471,16 +471,25 @@
     setState("story");
   }
 
-  // File del racconto: { "lingua": "it", "paragrafi": ["...", "..."] }. Si legge nella lingua in cui è stato scritto.
+  // File del racconto: { "lingua": "it", "testi": { "it": ["...", "..."], "en-US": [...], ... } } ("lingua" = l'originale).
+  // Si legge nella lingua del sito; en-GB usa en-US, es-419 usa es; senza traduzione resta l'originale.
+  function textLang(data) {
+    var code = document.documentElement.lang || "";
+    if (data.testi[code]) return code;
+    var base = code.split("-")[0];
+    var near = Object.keys(data.testi).filter(function (k) { return k.split("-")[0] === base; })[0];
+    return near || data.lingua;
+  }
   function loadText(s) {
     fetch(s.testo, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         if (current !== s.id) return; // nel frattempo se n'è aperto un altro
+        var code = textLang(data);
         els.rbody.textContent = "";
-        data.paragrafi.forEach(function (testo) {
+        data.testi[code].forEach(function (testo) {
           var p = document.createElement("p");
-          p.lang = data.lingua;
+          p.lang = code;
           p.textContent = testo;
           els.rbody.appendChild(p);
         });
@@ -531,6 +540,8 @@
   new MutationObserver(function () {
     renderList();
     setZoom(zoom, false); // la virgola o il punto seguono la lingua
+    var open = current && findStory(current);
+    if (open && open.testo) loadText(open); // anche il racconto aperto cambia lingua
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   var saved = null;

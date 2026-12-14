@@ -1,9 +1,83 @@
 {
   "lingua": "it",
-  "paragrafi": [
-    "\"Ti amo,\" disse.",
-    "\"Chi?\" chiese una voce. \"Lui o lei?\"",
-    "Nessuno dei due.",
-    "Le labbra erano serrate, come è giusto che sia. Ma i cuori, nell'istante in cui si trovarono, pronunciarono silenti quelle parole al posto loro."
-  ]
+  "testi": {
+    "it": [
+      "\"Ti amo,\" disse.",
+      "\"Chi?\" chiese una voce. \"Lui o lei?\"",
+      "Nessuno dei due.",
+      "Le labbra erano serrate, come è giusto che sia. Ma i cuori, nell'istante in cui si trovarono, pronunciarono silenti quelle parole al posto loro."
+    ],
+    "en-US": [
+      "\"I love you,\" came the words.",
+      "\"Who?\" asked a voice. \"Him or her?\"",
+      "Neither of them.",
+      "Their lips stayed sealed, as it should be. But their hearts, the instant they found each other, silently spoke those words for them."
+    ],
+    "es": [
+      "«Te amo», dijo.",
+      "«¿Quién?», preguntó una voz. «¿Él o ella?».",
+      "Ninguno de los dos.",
+      "Los labios estaban sellados, como debe ser. Pero los corazones, en el instante en que se encontraron, pronunciaron en silencio aquellas palabras por ellos."
+    ],
+    "tr": [
+      "\"Seni seviyorum,\" dedi.",
+      "\"Kim?\" diye sordu bir ses. \"Erkek mi, kadın mı?\"",
+      "İkisi de değil.",
+      "Dudaklar sımsıkı kapalıydı, olması gerektiği gibi. Ama kalpler, birbirini bulduğu anda, o sözleri onların yerine sessizce söyledi."
+    ],
+    "pt": [
+      "\"Eu te amo\", disse.",
+      "\"Quem?\", perguntou uma voz. \"Ele ou ela?\"",
+      "Nenhum dos dois.",
+      "Os lábios estavam cerrados, como deve ser. Mas os corações, no instante em que se encontraram, pronunciaram em silêncio aquelas palavras no lugar deles."
+    ],
+    "fr": [
+      "« Je t’aime », entendit-on.",
+      "« Qui ça ? » demanda une voix. « Lui ou elle ? »",
+      "Ni l’un ni l’autre.",
+      "Les lèvres étaient scellées, comme il se doit. Mais les cœurs, à l’instant où ils se trouvèrent, prononcèrent en silence ces mots à leur place."
+    ],
+    "de": [
+      "„Ich liebe dich“, hieß es.",
+      "„Wer?“, fragte eine Stimme. „Er oder sie?“",
+      "Keiner von beiden.",
+      "Die Lippen blieben verschlossen, wie es sich gehört. Doch die Herzen sprachen in dem Augenblick, als sie einander fanden, an ihrer statt lautlos diese Worte."
+    ],
+    "ru": [
+      "«Я люблю тебя», — прозвучало.",
+      "«Кто? — спросил чей-то голос. — Он или она?»",
+      "Ни он, ни она.",
+      "Губы были сомкнуты, как и должно быть. Но сердца в тот миг, когда нашли друг друга, беззвучно произнесли эти слова за них."
+    ],
+    "pl": [
+      "„Kocham cię” – padły słowa.",
+      "„Kto?” – zapytał jakiś głos. „On czy ona?”",
+      "Żadne z nich.",
+      "Usta pozostały zaciśnięte, tak jak należy. Lecz serca, w chwili gdy się odnalazły, bezgłośnie wypowiedziały te słowa za nich."
+    ],
+    "ja": [
+      "「愛してる」と、言葉がこぼれた。",
+      "「誰が？」と声が尋ねた。「彼？　それとも彼女？」",
+      "どちらでもない。",
+      "唇は固く閉ざされていた。それでいいのだ。けれど二つの心は、出会ったその瞬間、二人に代わって声もなくその言葉を告げた。"
+    ],
+    "zh-CN": [
+      "“我爱你。”这句话响起。",
+      "“是谁？”一个声音问道，“他，还是她？”",
+      "都不是。",
+      "双唇紧闭着，本该如此。可就在两颗心相遇的那一刻，它们替两人无声地说出了那句话。"
+    ],
+    "zh-TW": [
+      "「我愛你。」這句話響起。",
+      "「是誰？」一個聲音問道，「他，還是她？」",
+      "都不是。",
+      "雙唇緊閉著，本該如此。可就在兩顆心相遇的那一刻，它們替兩人無聲地說出了那句話。"
+    ],
+    "ko": [
+      "\"사랑해.\" 그 말이 들려왔다.",
+      "\"누가?\" 한 목소리가 물었다. \"그 남자야, 그 여자야?\"",
+      "둘 다 아니었다.",
+      "입술은 굳게 닫혀 있었다. 마땅히 그래야 하듯이. 하지만 두 마음은 서로를 찾은 순간, 두 사람을 대신해 소리 없이 그 말을 건넸다."
+    ]
+  }
 }

@@ -484,7 +484,7 @@
 .rb__placeholder {
   margin: 0 0 1.14583vw;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: calc(1.35417vw * var(--rb-zoom, 1)); /* la grandezza scelta in "Aspetto" */
+  font-size: calc(1.04167vw * var(--rb-zoom, 1)); /* 15, 20 o 30 px: la grandezza scelta in "Aspetto" */
   line-height: 1.75;
   color: var(--t-text);
 }
