@@ -29,7 +29,8 @@
   function enter() {
     if (entered) return;
     entered = true;
-    page.classList.add("is-entered"); // il resto lo fa il css (dissolvenze di durata --fade-ms)
+    page.classList.add("is-entered");
+    applyQuiet(); // il resto lo fa il css (dissolvenze di durata --fade-ms)
     document.body.classList.add("is-entered"); // con la pagina compaiono anche lettore, pallini, barra e scritta (prima c'è solo la lingua)
     syncPreface();
   }
@@ -48,6 +49,9 @@
 
   var STORAGE_KEY = "tfs.rb.view";
   var SIDE_KEY = "tfs.rb.side"; // lato della lista dei racconti
+  var QUIET_KEY = "tfs.rb.quiet"; // lettura tranquilla
+  var ZOOM_KEY = "tfs.rb.zoom"; // grandezza del testo dei racconti
+  var ZOOMS = ["0.75", "1", "1.5"];
   var VIEWS = ["list", "index", "cards"];
   var OLD_VIEWS = { panel: "list", contents: "index", drawer: "cards" }; // scelte salvate prima
   var GENRES = ["psychological", "romance", "horror"];
@@ -174,6 +178,131 @@
       try { window.localStorage.setItem(STORAGE_KEY, next); } catch (e) { /* ignora */ }
     }
   }
+
+  /* ----- aspetto: lettura tranquilla e grandezza del testo ----- */
+
+  function remember(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (e) { /* ignora */ }
+  }
+  function recall(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  var quietBtn = document.getElementById("rb-quiet");
+  var pill = document.getElementById("rb-zoom");
+  var zoom = "1";
+  var quiet = false;
+  var mouse = null; // ultima posizione del mouse
+  var pressed = false; // si sta trascinando qualcosa: non far sparire niente
+
+  // Zone che in lettura tranquilla spariscono, ognuna per conto suo: resta solo il testo al centro
+  var ZONES = [
+    ".lang",
+    ".music",
+    ".round-link--discord, .round-link--twitch, .round-link--coffee, .round-link--home",
+    ".round-link--info, .round-link--steam, .round-link--timeline",
+    ".site-footer",
+    "#rb-genres-title, #rb-panel",
+    "#rb-opts"
+  ];
+
+  function zoomText(value) {
+    return "\u00d7" + Number(value).toLocaleString(document.documentElement.lang || "en");
+  }
+
+  // riga sotto i due pallini: dice cosa si sta toccando, a riposo lo stato
+  function lookName() {
+    var name = document.getElementById("rb-look-name");
+    if (pill.matches(":hover") || pill.querySelector(":focus-visible")) {
+      name.removeAttribute("data-i18n");
+      name.textContent = tr("rb.textSize") + " " + zoomText(zoom);
+    } else {
+      label(name, quiet || quietBtn.matches(":hover, :focus-visible") ? "rb.quiet" : "rb.allVisible");
+    }
+  }
+
+  function setZoom(value, save) {
+    zoom = ZOOMS.indexOf(value) < 0 ? "1" : value;
+    els.reader.style.setProperty("--rb-zoom", zoom);
+    Array.prototype.forEach.call(pill.children, function (b) {
+      var z = b.getAttribute("data-zoom");
+      b.textContent = zoomText(z);
+      b.setAttribute("aria-checked", z === zoom ? "true" : "false");
+    });
+    lookName();
+    if (save) remember(ZOOM_KEY, zoom);
+  }
+
+  // il mouse è nell'area della zona (con 20 px di margine)?
+  function over(nodes) {
+    if (!mouse) return false;
+    var box = null;
+    nodes.forEach(function (node) {
+      [node].concat(Array.prototype.slice.call(node.querySelectorAll("*"))).forEach(function (el) {
+        if (el.classList.contains("site-footer")) return; // largo quanto lo schermo: contano i suoi pezzi
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height || getComputedStyle(el).visibility === "hidden") return;
+        box = box
+          ? { l: Math.min(box.l, r.left), t: Math.min(box.t, r.top), r: Math.max(box.r, r.right), b: Math.max(box.b, r.bottom) }
+          : { l: r.left, t: r.top, r: r.right, b: r.bottom };
+      });
+    });
+    var pad = window.innerWidth / 96;
+    return !!box && mouse.x >= box.l - pad && mouse.x <= box.r + pad && mouse.y >= box.t - pad && mouse.y <= box.b + pad;
+  }
+
+  function updateZones() {
+    if (!quiet || !entered || pressed) return;
+    ZONES.forEach(function (selector) {
+      var nodes = Array.prototype.slice.call(document.querySelectorAll(selector));
+      var keep = over(nodes) || nodes.some(function (n) {
+        return n.matches(":focus-visible") || n.querySelector(":focus-visible") || n.querySelector("[aria-expanded=true]");
+      });
+      nodes.forEach(function (n) {
+        n.classList.add("rb-calm");
+        n.classList.toggle("is-away", !keep);
+      });
+    });
+  }
+
+  function applyQuiet() {
+    quietBtn.setAttribute("aria-pressed", quiet ? "true" : "false");
+    lookName();
+    if (quiet) { updateZones(); return; }
+    var calm = Array.prototype.slice.call(document.querySelectorAll(".rb-calm"));
+    calm.forEach(function (n) { n.classList.remove("is-away"); });
+    window.setTimeout(function () {
+      if (!quiet) calm.forEach(function (n) { n.classList.remove("rb-calm"); });
+    }, 600);
+  }
+
+  function track(e) {
+    if (e.pointerType === "touch") return;
+    mouse = { x: e.clientX, y: e.clientY };
+    updateZones();
+  }
+  document.addEventListener("pointermove", track);
+  document.addEventListener("pointerdown", function (e) { track(e); pressed = true; });
+  document.addEventListener("pointerup", function () { pressed = false; updateZones(); });
+  document.addEventListener("pointercancel", function () { pressed = false; });
+  document.documentElement.addEventListener("pointerleave", function () { mouse = null; updateZones(); });
+  document.addEventListener("focusin", updateZones);
+  document.addEventListener("focusout", function () { window.setTimeout(updateZones, 0); });
+
+  quietBtn.addEventListener("click", function () {
+    quiet = !quiet;
+    remember(QUIET_KEY, quiet ? "1" : "0");
+    applyQuiet();
+  });
+  pill.addEventListener("click", function (e) {
+    var b = e.target.closest(".rb__size");
+    if (b) setZoom(b.getAttribute("data-zoom"), true);
+  });
+  [quietBtn, pill].forEach(function (el) {
+    ["pointerenter", "pointerleave", "focusin", "focusout"].forEach(function (type) {
+      el.addEventListener(type, function () { window.setTimeout(lookName, 0); });
+    });
+  });
 
   /* ----- disegno degli elenchi ----- */
 
@@ -385,6 +514,7 @@
   // cambiando lingua cambiano i titoli, quindi anche l'ordine
   new MutationObserver(function () {
     renderList();
+    setZoom(zoom, false); // la virgola o il punto seguono la lingua
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   var saved = null;
@@ -393,6 +523,9 @@
   var side = null;
   try { side = window.localStorage.getItem(SIDE_KEY); } catch (e) { /* ignora */ }
   setSide(side === "right", false);
+  quiet = recall(QUIET_KEY) === "1";
+  quietBtn.setAttribute("aria-pressed", quiet ? "true" : "false");
+  setZoom(recall(ZOOM_KEY), false);
 
   fetch("racconti.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })

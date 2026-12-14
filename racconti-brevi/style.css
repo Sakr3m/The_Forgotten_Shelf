@@ -404,6 +404,7 @@
 
 .rb__time {
   flex: none;
+  font-variant-numeric: lining-nums;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: 0.9375vw; /* 18 px */
   font-style: italic;
@@ -473,7 +474,7 @@
 .rb__placeholder {
   margin: 0 0 1.14583vw;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.35417vw;
+  font-size: calc(1.35417vw * var(--rb-zoom, 1)); /* la grandezza scelta in "Aspetto" */
   line-height: 1.75;
   color: var(--t-text);
 }
@@ -511,7 +512,7 @@
 }
 
 .rb__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
-.rb__opt-value { margin-top: 0.46875vw; font-style: italic; color: var(--t-text); }
+.rb__opt-value { font-variant-numeric: lining-nums; margin-top: 0.46875vw; font-style: italic; color: var(--t-text); }
 
 .rb__pals {
   display: flex;
@@ -559,6 +560,63 @@
   margin: 1.61458vw 0 1.66667vw; /* 40 px visibili sopra e sotto */
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
 }
+
+/* ---------- Aspetto: grandezza del testo e lettura tranquilla ----------
+   L'occhio sta verso il bordo dello schermo, la grandezza verso il centro */
+.rb__ui.is-flipped ~ .rb__opts .rb__look { flex-direction: row-reverse; }
+
+.rb__quiet[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
+.rb__quiet[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.45); }
+
+.rb__zoom { position: relative; width: 2.60417vw; height: 2.60417vw; }
+
+.rb__pill {
+  position: absolute;
+  top: 0;
+  right: 0; /* si allunga verso il centro, lontano dall'occhio */
+  display: flex;
+  height: 2.60417vw;
+  overflow: hidden;
+  background: #000;
+  border: 2px solid var(--t-edge);
+  border-radius: 1.30208vw;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  z-index: 2;
+}
+
+.rb__ui.is-flipped ~ .rb__opts .rb__pill { right: auto; left: 0; }
+
+.rb__size {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.04167vw; /* 20 px */
+  font-weight: 700;
+  font-variant-numeric: lining-nums; /* cifre alte, altrimenti l'1 sembra una i */
+  white-space: nowrap;
+  color: var(--t-text);
+  background: transparent;
+  border: 0;
+  border-radius: 1.30208vw;
+  cursor: pointer;
+  opacity: 0;
+  transition: width 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
+}
+
+.rb__size[aria-checked="true"] { width: calc(2.60417vw - 4px); opacity: 1; color: var(--t-bright); }
+
+.rb__pill:hover,
+.rb__pill:has(:focus-visible) { border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); }
+.rb__pill:hover .rb__size,
+.rb__pill:has(:focus-visible) .rb__size { width: calc((7.8125vw - 4px) / 3); opacity: 1; } /* in tutto 150 px */
+.rb__pill:hover .rb__size[aria-checked="true"],
+.rb__pill:has(:focus-visible) .rb__size[aria-checked="true"] { background: rgba(var(--t-main-rgb), 0.2); }
+.rb__size:hover, .rb__size:focus-visible { color: var(--t-bright); background: rgba(var(--t-main-rgb), 0.32); outline: none; }
+
+/* ---------- Lettura tranquilla: quello che non è testo sparisce (1 s) e torna al passaggio del mouse (mezzo secondo) ---------- */
+.rb-calm { transition: opacity 0.5s ease !important; }
+.rb-calm.is-away { opacity: 0 !important; transition: opacity 1s ease !important; }
 
 /* freccia dell'interruttore: a destra quando la lista sta a sinistra, e viceversa */
 .rb__to-left, .rb__ui.is-flipped ~ .rb__opts .rb__to-right { display: none; }
