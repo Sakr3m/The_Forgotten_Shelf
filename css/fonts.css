@@ -77,9 +77,10 @@
 }
 
 /* Noto Serif SemiBold per giapponese, cinese e coreano (licenza SIL OFL, vedi NotoSerif-OFL-LICENSE.txt).
-   Ridotto ai soli caratteri dei pulsanti del menu: si rigenera con tools/build-cjk-fonts.py */
+   Ridotto ai soli caratteri dei pulsanti del menu: size-adjust: ideogrammi e hangul sono molto più grandi delle lettere di Cormorant, al 75% hanno lo stesso peso visivo */
 @font-face {
   font-family: "TFS Serif JP";
+  size-adjust: 75%;
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -88,6 +89,7 @@
 
 @font-face {
   font-family: "TFS Serif SC";
+  size-adjust: 75%;
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -96,6 +98,7 @@
 
 @font-face {
   font-family: "TFS Serif TC";
+  size-adjust: 75%;
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -104,6 +107,7 @@
 
 @font-face {
   font-family: "TFS Serif KR";
+  size-adjust: 75%;
   font-style: normal;
   font-weight: 700;
   font-display: swap;

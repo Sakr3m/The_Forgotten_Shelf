@@ -161,7 +161,7 @@
   display: inline-block;
   margin: 0 0.3125vw 0 0;
   padding: 2px 0.46875vw;
-  font-family: var(--serif);
+  font-family: var(--btn-font, Georgia), var(--serif);
   font-size: 0.78125vw;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -171,7 +171,7 @@
 }
 
 .rb__min {
-  font-family: var(--serif);
+  font-family: var(--btn-font, Georgia), var(--serif);
   font-size: 0.52083vw;
   letter-spacing: 0.05em;
   color: var(--t-dim);
@@ -292,7 +292,7 @@
 }
 
 .rb__row-sub {
-  font-family: var(--serif);
+  font-family: var(--btn-font, Georgia), var(--serif);
   font-size: 0.72917vw;
   letter-spacing: 0.05em;
   color: var(--t-dim);
@@ -551,7 +551,7 @@
 
 .rb__views-label {
   margin: 0 0 0.26042vw 0.26042vw;
-  font-family: var(--serif);
+  font-family: var(--btn-font, Georgia), var(--serif);
   font-size: 0.52083vw;
   letter-spacing: 0.18em;
   text-transform: uppercase;
