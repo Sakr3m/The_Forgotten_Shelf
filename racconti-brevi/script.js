@@ -65,7 +65,8 @@
     grid: document.getElementById("rb-grid"),
     toc: document.getElementById("rb-toc"),
     handle: document.getElementById("rb-handle"),
-    fold: document.getElementById("rb-fold"),
+    bar: document.getElementById("rb-bar"),
+    thumb: document.getElementById("rb-thumb"),
     back: document.getElementById("rb-back"),
     rtags: document.getElementById("rb-rtags"),
     rtitle: document.getElementById("rb-rtitle"),
@@ -156,42 +157,67 @@
     layoutChips();
   }
 
-  // Si vedono solo generi interi, al massimo tre (due se la lingua ha parole lunghe)
-  var MAX_CHIPS = 3;
-  var first = 0; // primo genere visibile
+  // Si vede un genere solo, al centro: le freccette passano al precedente o al successivo e filtrano l'elenco
+  var first = 0; // genere visibile (quello scelto)
 
   function layoutChips() {
     var kids = Array.prototype.slice.call(els.chips.children);
     if (!kids.length) return;
     kids.forEach(function (k) { k.hidden = false; });
-    var space = els.chips.getBoundingClientRect().width;
-    var gap = parseFloat(window.getComputedStyle(els.chips).columnGap) || 0;
-    var widths = kids.map(function (k) { return k.getBoundingClientRect().width; });
-    // quanti ne entrano partendo da "from"
-    function fit(from) {
-      var used = 0, n = 0;
-      while (n < MAX_CHIPS && from + n < kids.length) {
-        used += widths[from + n] + (n ? gap : 0);
-        if (n && used > space + 0.5) break;
-        n++;
-      }
-      return n;
-    }
-    // non si va oltre il punto in cui l'ultimo genere è già in vista
-    var last = 0;
-    while (last + fit(last) < kids.length) last++;
-    first = Math.max(0, Math.min(first, last));
-    var count = fit(first);
-    kids.forEach(function (k, i) { k.hidden = i < first || i >= first + count; });
+    first = Math.max(0, Math.min(first, kids.length - 1));
+    kids.forEach(function (k, i) { k.hidden = i !== first; });
     chipPrev.disabled = first === 0;
-    chipNext.disabled = first === last;
+    chipNext.disabled = first === kids.length - 1;
   }
 
   // Un clic sposta di un genere alla volta
   function stepChips(dir) {
+    var next = els.chips.children[first + dir];
+    if (!next) return;
     first += dir;
     layoutChips();
+    selectChip(next);
   }
+
+  function selectChip(chip) {
+    filter = chip.getAttribute("data-filter");
+    Array.prototype.forEach.call(els.chips.children, function (c) { c.classList.toggle("is-on", c === chip); });
+    renderPanel();
+    els.plist.scrollTop = 0;
+    updateBar();
+  }
+
+  /* Barra di scorrimento dell'elenco: il cursore dice quanta parte si vede; si trascina, e un clic sulla guida salta lì */
+  function updateBar() {
+    var l = els.plist, all = l.scrollHeight || 1, seen = l.clientHeight;
+    var size = Math.min(1, seen / all), pos = all > seen ? l.scrollTop / (all - seen) : 0;
+    els.thumb.style.height = size * 100 + "%";
+    els.thumb.style.top = pos * (1 - size) * 100 + "%";
+    l.classList.toggle("has-more", l.scrollTop + seen < l.scrollHeight - 1);
+  }
+
+  var grab = null; // distanza tra il puntatore e la cima del cursore mentre si trascina
+
+  function dragTo(y) {
+    var bar = els.bar.getBoundingClientRect(), free = bar.height - els.thumb.offsetHeight;
+    if (free <= 0) return;
+    els.plist.scrollTop = (y - bar.top - grab) / free * (els.plist.scrollHeight - els.plist.clientHeight);
+  }
+
+  els.bar.addEventListener("pointerdown", function (e) {
+    var t = els.thumb.getBoundingClientRect();
+    grab = e.target === els.thumb ? e.clientY - t.top : t.height / 2;
+    els.bar.setPointerCapture(e.pointerId);
+    els.bar.classList.add("is-drag");
+    dragTo(e.clientY);
+    e.preventDefault();
+  });
+  els.bar.addEventListener("pointermove", function (e) { if (grab !== null) dragTo(e.clientY); });
+  ["pointerup", "pointercancel"].forEach(function (type) {
+    els.bar.addEventListener(type, function () { grab = null; els.bar.classList.remove("is-drag"); });
+  });
+  els.plist.addEventListener("scroll", updateBar);
+  if (window.ResizeObserver) new ResizeObserver(updateBar).observe(els.plist);
 
   // ricalcola quando cambiano le scritte (lingua, font) o la grandezza della finestra
   var chipObserver = window.ResizeObserver ? new ResizeObserver(layoutChips) : { observe: function () {} };
@@ -211,6 +237,7 @@
       els.plist.appendChild(row);
     });
     markCurrent();
+    updateBar();
   }
 
   function renderDrawer() {
@@ -288,12 +315,7 @@
 
   els.chips.addEventListener("click", function (e) {
     var b = e.target.closest(".rb__chip");
-    if (!b) return;
-    filter = b.getAttribute("data-filter");
-    Array.prototype.forEach.call(els.chips.children, function (c) {
-      c.classList.toggle("is-on", c === b);
-    });
-    renderPanel();
+    if (b) selectChip(b);
   });
 
   [els.plist, els.grid, els.toc].forEach(function (box) {
@@ -307,13 +329,6 @@
     var open = !ui.classList.contains("is-open");
     ui.classList.toggle("is-open", open);
     els.handle.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-
-  els.fold.addEventListener("click", function () {
-    var folded = !ui.classList.contains("is-folded");
-    ui.classList.toggle("is-folded", folded);
-    els.fold.setAttribute("aria-expanded", folded ? "false" : "true");
-    els.fold.innerHTML = folded ? "&rsaquo;" : "&lsaquo;";
   });
 
   chipPrev.addEventListener("click", function () { stepChips(-1); });
