@@ -563,6 +563,8 @@
 
 /* ---------- Aspetto: grandezza del testo e lettura tranquilla ----------
    L'occhio sta verso il bordo dello schermo, la grandezza verso il centro */
+/* Elenco, Sommario, Schede vanno sempre dal centro verso il bordo, da entrambi i lati */
+.rb__ui.is-flipped ~ .rb__opts #rb-views,
 .rb__ui.is-flipped ~ .rb__opts .rb__look { flex-direction: row-reverse; }
 
 .rb__quiet[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
