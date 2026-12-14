@@ -128,7 +128,7 @@
     if (VIEWS.indexOf(next) < 0) next = "panel";
     view = next;
     ui.setAttribute("data-view", next);
-    Array.prototype.forEach.call(els.views.children, function (b) {
+    Array.prototype.forEach.call(els.views.querySelectorAll(".rb__view"), function (b) {
       b.setAttribute("aria-checked", b.getAttribute("data-view") === next ? "true" : "false");
     });
     closeDrawer();
@@ -291,6 +291,8 @@
     renderDrawer();
     renderToc();
   }
+
+  els.views.querySelector(".rb__views-label").textContent = tr("rb.views");
 
   var saved = null;
   try { saved = window.localStorage.getItem(STORAGE_KEY); } catch (e) { /* ignora */ }

@@ -111,11 +111,11 @@
 /* Intestazione: il pulsante "Racconti brevi" */
 .rb__head {
   position: absolute;
-  left: 5.20833vw;
+  left: 2.60417vw;
   top: 7.8125vw;
   margin: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.5625vw;
+  font-size: 1.35417vw;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -171,7 +171,7 @@
 
 .rb__min {
   font-family: var(--serif);
-  font-size: 0.72917vw;
+  font-size: 0.625vw;
   letter-spacing: 0.05em;
   color: var(--t-dim);
 }
@@ -179,7 +179,7 @@
 /* ---------- Pannello ---------- */
 .rb__panel {
   position: absolute;
-  left: 5.20833vw;
+  left: 2.60417vw;
   top: 10.9375vw;
   bottom: 7.5vw;
   width: 23.95833vw;
@@ -198,7 +198,7 @@
   position: relative;
   padding: 0.3125vw 0.83333vw 0.41667vw;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.25vw;
+  font-size: 1.04167vw;
   font-style: italic;
   font-weight: 700;
   color: var(--t-dim);
@@ -253,7 +253,7 @@
 .rb__row-title {
   display: block;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.45833vw;
+  font-size: 1.19792vw;
   font-weight: 700;
   letter-spacing: 0.03em;
 }
@@ -268,7 +268,7 @@
 /* linguetta per ripiegare il pannello */
 .rb__fold {
   position: absolute;
-  left: 29.16667vw;
+  left: 26.5625vw;
   top: 50%;
   width: 1.77083vw;
   height: 3.125vw;
@@ -287,13 +287,13 @@
 .rb__ui.is-folded .rb__chips,
 .rb__ui.is-folded .rb__row-sub { opacity: 0; }
 .rb__ui.is-folded .rb__row-title { font-size: 0; }
-.rb__ui.is-folded .rb__fold { left: 3.64583vw; }
+.rb__ui.is-folded .rb__fold { left: 6.25vw; }
 .rb__ui.is-folded .rb__panel { overflow: hidden; }
 
 /* ---------- Cassetto ---------- */
 .rb__handle {
   position: absolute;
-  left: 5.20833vw;
+  left: 2.60417vw;
   top: 50%;
   margin-top: -3.80208vw;
   padding: 1.14583vw 0.625vw;
@@ -439,7 +439,7 @@
 /* ---------- Lettura ---------- */
 .rb__reader {
   position: absolute;
-  left: 36.45833vw;
+  left: 33.85417vw;
   top: 7.8125vw;
   bottom: 7.5vw;
   width: 39.58333vw;
@@ -453,7 +453,7 @@
 
 .rb__ui[data-view="drawer"] .rb__reader,
 .rb__ui[data-view="contents"] .rb__reader { left: 30.20833vw; }
-.rb__ui.is-folded[data-view="panel"] .rb__reader { left: 31.77083vw; }
+.rb__ui.is-folded[data-view="panel"] .rb__reader { left: 29.16667vw; }
 
 .rb__back {
   display: none;
@@ -495,14 +495,19 @@
 
 .rb__placeholder { font-style: italic; color: var(--t-dim); }
 
-/* ---------- Scelta della visualizzazione, sotto il selettore della lingua ---------- */
+/* ---------- Scelta della visualizzazione, sotto il selettore della lingua ----------
+   Riquadro largo come il selettore della lingua (stessi bordi), con un'etichetta e tre voci che si possono cliccare per intero */
 .rb__views {
   position: absolute;
   right: 2.60417vw;
   top: 5.41667vw;
+  width: 7.8125vw;
+  box-sizing: border-box;
+  padding: 0.52083vw 0.41667vw 0.41667vw;
+  background: rgba(5, 5, 10, 0.72);
+  border: 1px solid var(--t-edge);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   opacity: 0;
   visibility: hidden;
   transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
@@ -511,38 +516,50 @@
 
 .rb.is-entered .rb__views { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s; }
 
+.rb__views-label {
+  margin: 0 0 0.3125vw 0.20833vw;
+  font-family: var(--serif);
+  font-size: 0.52083vw;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--t-dim);
+}
+
 .rb__view {
   display: flex;
   align-items: center;
-  gap: 0.625vw;
-  margin: 0 0 0.52083vw;
-  padding: 2px 0;
+  gap: 0.52083vw;
+  width: 100%;
+  margin: 0;
+  padding: 0.3125vw 0.20833vw;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.14583vw;
+  font-size: 1.04167vw;
   font-style: italic;
   font-weight: 700;
   letter-spacing: 0.03em;
   white-space: nowrap;
+  text-align: left;
   color: var(--t-dim);
   background: transparent;
   border: 0;
   cursor: pointer;
-  transition: color 0.3s ease, text-shadow 0.3s ease;
+  transition: color 0.3s ease, text-shadow 0.3s ease, background 0.3s ease;
 }
 
 .rb__view i {
   flex: none;
-  width: 0.72917vw;
-  height: 0.72917vw;
+  width: 0.625vw;
+  height: 0.625vw;
   border: 2px solid currentColor;
   border-radius: 50%;
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .rb__view:hover,
-.rb__view:focus-visible { color: var(--t-bright); outline: none; }
+.rb__view:focus-visible { color: var(--t-bright); background: rgba(var(--t-main-rgb), 0.08); outline: none; }
 
-.rb__view[aria-checked="true"] { color: var(--t-bright); text-shadow: 0 0 0.625vw rgba(var(--t-halo-rgb), 0.55); }
+.rb__view[aria-checked="true"] { color: var(--t-bright); background: rgba(var(--t-main-rgb), 0.14); text-shadow: 0 0 0.625vw rgba(var(--t-halo-rgb), 0.55); }
 .rb__view[aria-checked="true"] i { background: currentColor; box-shadow: 0 0 0.52083vw currentColor; }
 
 /* Giapponese, cinese e coreano non hanno il corsivo: restano dritti, con un po' di spazio tra i segni */
