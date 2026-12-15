@@ -122,6 +122,7 @@
 [data-genre="psychological"] { --genre: #8b7fe0; --genre-text: #8b7fe0; --genre-soft: rgba(139, 127, 224, 0.26); }
 [data-genre="romance"]       { --genre: #e0708f; --genre-text: #e0708f; --genre-soft: rgba(224, 112, 143, 0.26); }
 [data-genre="horror"]        { --genre: #b3222c; --genre-text: #e0535d; --genre-soft: rgba(179, 34, 44, 0.32); }
+[data-genre="legend"]        { --genre: #52b2e2; --genre-text: #52b2e2; --genre-soft: rgba(82, 178, 226, 0.26); }
 
 /* La lista si vede sempre, il testo di un racconto solo quando è aperto */
 .rb__reader {
@@ -411,6 +412,10 @@
   font-weight: 700;
   color: var(--t-text);
 }
+
+/* tag in fila: ognuna prende il colore del suo genere; nella lista semplice restano tenui */
+.rb__row-sub .rb__tg { color: inherit; }
+.rb__row-genre .rb__tg { color: var(--genre-text); }
 
 .rb__row-genre {
   font-family: var(--btn-font, Georgia), var(--serif);

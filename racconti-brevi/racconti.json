@@ -1,5 +1,5 @@
 {
-  "_nota": "Un racconto per voce. id = nome corto senza spazi (il titolo tradotto sta in js/i18n.js alla chiave rb.story.<id>); genere = psychological, romance o horror; minuti = durata di lettura (null = non mostrarla); incipit = riga di apertura per le schede del Cassetto (null = niente); testo = null finché non c'è (poi: il file da aprire, es. testi/cinere.json).",
+  "_nota": "Un racconto per voce. id = nome corto senza spazi (il titolo tradotto sta in js/i18n.js alla chiave rb.story.<id>); genere = psychological, romance o horror (la tag principale: colore e sottolineatura); tags = tag in più facoltative, es. legend; minuti = durata di lettura (null = non mostrarla); incipit = riga di apertura per le schede del Cassetto (null = niente); testo = null finché non c'è (poi: il file da aprire, es. testi/cinere.json).",
   "racconti": [
     {
       "id": "witness",
@@ -39,6 +39,7 @@
     {
       "id": "cinere",
       "genere": "horror",
+      "tags": ["legend"],
       "minuti": 2,
       "incipit": null,
       "testo": "testi/cinere.json"

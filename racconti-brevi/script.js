@@ -54,11 +54,12 @@
   var ZOOMS = ["0.75", "1", "1.25"];
   var VIEWS = ["list", "index", "cards"];
   var OLD_VIEWS = { panel: "list", contents: "index", drawer: "cards" }; // scelte salvate prima
-  var GENRES = ["psychological", "romance", "horror"];
+  var GENRES = ["psychological", "romance", "horror", "legend"];
   var GENRE_KEY = {
     psychological: "rb.genrePsychological",
     romance: "rb.genreRomance",
-    horror: "rb.genreHorror"
+    horror: "rb.genreHorror",
+    legend: "rb.genreLegend"
   };
 
   var stories = [];
@@ -94,6 +95,19 @@
   }
 
   function titleKey(s) { return "rb.story." + s.id; }
+
+  // tutte le tag di un racconto: la principale (genere) e poi le facoltative (tags)
+  function allTags(s) { return [s.genere].concat(s.tags || []); }
+
+  // riga con le tag una dopo l'altra, ognuna col suo colore, separate da un puntino
+  function tagLine(s, className) {
+    var box = make("span", className);
+    allTags(s).forEach(function (g, i) {
+      if (i) box.appendChild(document.createTextNode(" \u00b7 "));
+      box.appendChild(make("span", "rb__tg", GENRE_KEY[g], g));
+    });
+    return box;
+  }
 
   // tempo di lettura: finché il racconto non ha il suo, si vede un trattino
   function time(s, className) {
@@ -397,7 +411,7 @@
 
   function rowList(s, row) {
     row.appendChild(make("span", "rb__row-title", titleKey(s)));
-    row.appendChild(make("span", "rb__row-sub", GENRE_KEY[s.genere]));
+    row.appendChild(tagLine(s, "rb__row-sub"));
   }
 
   function rowIndex(s, row) {
@@ -406,12 +420,14 @@
     line.appendChild(document.createElement("i"));
     line.appendChild(time(s, "rb__time"));
     row.appendChild(line);
-    row.appendChild(make("span", "rb__row-genre", GENRE_KEY[s.genere]));
+    row.appendChild(tagLine(s, "rb__row-genre"));
   }
 
   function rowCard(s, row) {
     var meta = make("span", "rb__meta");
-    meta.appendChild(make("span", "rb__tag", GENRE_KEY[s.genere], s.genere));
+    var tags = make("span", "rb__tags");
+    allTags(s).forEach(function (g) { tags.appendChild(make("span", "rb__tag", GENRE_KEY[g], g)); });
+    meta.appendChild(tags);
     meta.appendChild(time(s, "rb__time"));
     row.appendChild(meta);
     row.appendChild(make("span", "rb__row-title", titleKey(s)));
@@ -439,7 +455,7 @@
     els.plist.textContent = "";
     var fill = { list: rowList, index: rowIndex, cards: rowCard }[view];
     sorted().forEach(function (s) {
-      if (filter !== "all" && s.genere !== filter) return;
+      if (filter !== "all" && allTags(s).indexOf(filter) < 0) return;
       var row = make("button", "rb__row", "", s.genere);
       row.type = "button";
       row.setAttribute("data-id", s.id);
