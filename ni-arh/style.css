@@ -295,8 +295,8 @@
 .ng__frame {
   position: relative;
   box-sizing: border-box;
-  width: calc(62.5 * var(--u) + 5px);        /* 1205 px: immagine 1200 */
-  height: calc(35.41667 * var(--u) + 5px);   /* 685 px: immagine 680 */
+  width: calc(70.83333 * var(--u) + 5px);    /* 1365 px: immagine 1360, in proporzione 16:9 come le immagini (1344x756) */
+  height: calc(39.84375 * var(--u) + 5px);   /* 770 px: immagine 765; restano 50 px dal lettore e 50 px dai pulsanti in basso */
   margin: 0;
   overflow: hidden;
   background: #0b0806;
