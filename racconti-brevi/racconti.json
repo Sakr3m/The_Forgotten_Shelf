@@ -4,21 +4,21 @@
     {
       "id": "witness",
       "genere": "thriller",
-      "minuti": 3,
+      "minuti": 2,
       "incipit": null,
       "testo": "testi/il-testimone.json"
     },
     {
       "id": "blindMirror",
       "genere": "psychological",
-      "minuti": 5,
+      "minuti": 4,
       "incipit": null,
       "testo": "testi/lo-specchio-cieco.json"
     },
     {
       "id": "wrongHour",
       "genere": "surreal",
-      "minuti": 5,
+      "minuti": 4,
       "incipit": null,
       "testo": "testi/l-ora-sbagliata.json",
       "versioni": ["testi/l-ora-sbagliata.json", "testi/l-ora-sbagliata-v2.json"]
@@ -42,7 +42,7 @@
       "id": "cinere",
       "genere": "horror",
       "tags": ["legend"],
-      "minuti": 4,
+      "minuti": 3,
       "incipit": null,
       "testo": "testi/cinere.json"
     },
@@ -50,7 +50,7 @@
       "id": "newHireDiary",
       "genere": "horror",
       "tags": ["psychological"],
-      "minuti": 3,
+      "minuti": 2,
       "incipit": null,
       "testo": "testi/diario-di-un-nuovo-assunto.json"
     }
