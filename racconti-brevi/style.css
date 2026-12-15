@@ -529,7 +529,7 @@
 /* riga del copyright: sottile e discreta, a circa 10 px dal titolo */
 .rb__rights {
   margin: 0.41667vw 0 2.08333vw; /* circa 10 px dal titolo; 40 px prima del testo */
-  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-family: "Source Sans 3", var(--btn-font, "Source Sans 3"), sans-serif; /* sobrio, "da nota di copyright" */
   font-size: 0.78125vw; /* 15 px */
   font-weight: 400;
   letter-spacing: 0.08em;
@@ -541,7 +541,7 @@
 .rb__rbody p,
 .rb__placeholder {
   margin: 0 0 1.14583vw;
-  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-family: "Newsreader", "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); /* solo il testo; senza cirillico, per il russo ripiega su EB Garamond */
   font-weight: 400;
   font-variant-numeric: lining-nums;
   font-size: calc(1.04167vw * var(--rb-zoom, 1)); /* 15, 20 o 25 px: la grandezza scelta in "Aspetto" */

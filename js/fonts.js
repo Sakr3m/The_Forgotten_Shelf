@@ -34,6 +34,9 @@
       loads.push(document.fonts.load('400 20px "EB Garamond"', sample));
       loads.push(document.fonts.load('italic 400 20px "EB Garamond"', sample));
       loads.push(document.fonts.load('500 20px "EB Garamond"', sample));
+      loads.push(document.fonts.load('400 20px "Newsreader"', sample));
+      loads.push(document.fonts.load('400 20px "Source Sans 3"', sample));
+      loads.push(document.fonts.load('italic 400 20px "Newsreader"', sample));
     });
   }
   // TFS Stencil (menu di Ni'Arh) solo nelle pagine che lo chiedono con data-font-stencil
