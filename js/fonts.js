@@ -28,6 +28,14 @@
       loads.push(document.fonts.load('italic 700 20px "Cormorant Garamond"', sample));
     });
   }
+  // EB Garamond (testo dei racconti e scritte piccole) solo nelle pagine che lo chiedono con data-font-ebg
+  if (document.querySelector("[data-font-ebg]")) {
+    ["A", "\u0142", "\u042f"].forEach(function (sample) {
+      loads.push(document.fonts.load('400 20px "EB Garamond"', sample));
+      loads.push(document.fonts.load('italic 400 20px "EB Garamond"', sample));
+      loads.push(document.fonts.load('500 20px "EB Garamond"', sample));
+    });
+  }
   // TFS Stencil (menu di Ni'Arh) solo nelle pagine che lo chiedono con data-font-stencil
   if (document.querySelector("[data-font-stencil]")) {
     ["A", "\u0142", "\u0430"].forEach(function (sample) {

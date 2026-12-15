@@ -44,7 +44,7 @@
 
 .rb.is-entered .rb__welcome {
   user-select: text;
-  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s;
+  transition: opacity 0.5s ease, visibility 0s;
 }
 
 /* Pagina da ebook al centro, compare dopo il click: due margini laterali che sfumano in alto e in basso.
@@ -88,7 +88,7 @@
 .rb.is-reading .rb__welcome {
   opacity: 0;
   visibility: hidden;
-  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
 }
 
 .rb.is-entered .rb__hint-box {
@@ -139,7 +139,7 @@
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 0.6s ease var(--rb-delay, 0ms), visibility 0s;
+  transition: opacity 0.5s ease var(--rb-delay, 0ms), visibility 0s;
 }
 
 /* Intestazione: il pulsante "Racconti brevi" */
@@ -187,7 +187,8 @@
   display: inline-block;
   margin: 0 0.3125vw 0 0;
   padding: 2px 0.46875vw;
-  font-family: var(--btn-font, Georgia), var(--serif);
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 500;
   font-size: 0.52083vw;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -197,7 +198,8 @@
 }
 
 .rb__min {
-  font-family: var(--btn-font, Georgia), var(--serif);
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 500;
   font-size: 0.52083vw;
   letter-spacing: 0.05em;
   color: var(--t-dim);
@@ -364,7 +366,8 @@
 }
 
 .rb__row-sub {
-  font-family: var(--btn-font, Georgia), var(--serif);
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 500;
   font-size: 0.78125vw;
   letter-spacing: 0.05em;
   color: var(--t-dim);
@@ -394,7 +397,7 @@
   width: 1.9em;
   height: 1.9em;
   overflow: hidden;
-  font-size: 0.8em; /* la scritta V1 poco sotto il titolo, dentro un pallino che la contiene */
+  font-size: 0.78125vw; /* 15 px: la scritta V1 dentro un pallino che la contiene */
   line-height: 1;
   color: var(--t-bright);
   background: #000;
@@ -413,8 +416,8 @@
   transform: scale(0.4);
   pointer-events: none;
 }
-.rb__ver.is-open .rb__ver-b[aria-checked="false"] { color: var(--t-text); border-color: var(--t-edge); box-shadow: none; }
 .rb__ver-b:hover { color: var(--t-bright); border-color: var(--t-light); }
+.rb__ui[data-view="cards"] .rb__ver-b { font-size: 0.91146vw; } /* 17,5 px */
 
 /* ---------- Sommario: titolo, puntini e tempo; sotto il genere ---------- */
 .rb__ui[data-view="index"] .rb__row { padding-right: 0.26042vw; }
@@ -428,7 +431,7 @@
   flex: none;
   font-variant-numeric: lining-nums;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 0.9375vw; /* 18 px */
+  font-size: 0.91146vw; /* 17,5 px */
   font-style: italic;
   font-weight: 700;
   color: var(--t-text);
@@ -439,7 +442,8 @@
 .rb__row-genre .rb__tg { color: var(--genre-text); }
 
 .rb__row-genre {
-  font-family: var(--btn-font, Georgia), var(--serif);
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 500;
   font-size: 0.65104vw;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -457,14 +461,14 @@
 }
 
 .rb__meta { display: flex; justify-content: space-between; align-items: center; }
-.rb__ui[data-view="cards"] .rb__row-title { margin: 0.52083vw 0 0.26042vw; font-size: 1.14583vw; }
+.rb__ui[data-view="cards"] .rb__row-title { margin: 0.52083vw 0 0.26042vw; font-size: 1.17188vw; /* 22,5 px */ }
 
 .rb__card-text {
   display: block;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 0.83333vw; /* 16 px */
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-size: 0.91146vw; /* 17,5 px */
   font-style: italic;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.35;
   color: var(--t-dim);
 }
@@ -515,7 +519,7 @@
 /* V1 / V2 accanto al titolo nella lettura: più piccola del titolo */
 .rb__rver {
   margin-left: 0.5em;
-  font-size: 0.6em; /* 18 px */
+  font-size: 0.58333em; /* 17,5 px */
   font-variant-numeric: lining-nums;
   letter-spacing: 0.08em;
   color: var(--t-text);
@@ -525,9 +529,9 @@
 /* riga del copyright: sottile e discreta, a circa 10 px dal titolo */
 .rb__rights {
   margin: 0.41667vw 0 2.08333vw; /* circa 10 px dal titolo; 40 px prima del testo */
-  font-family: "Cormorant Garamond Light", var(--serif);
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   font-size: 0.78125vw; /* 15 px */
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.08em;
   line-height: 1.25;
   color: var(--t-text);
@@ -537,7 +541,9 @@
 .rb__rbody p,
 .rb__placeholder {
   margin: 0 0 1.14583vw;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
   font-size: calc(1.04167vw * var(--rb-zoom, 1)); /* 15, 20 o 25 px: la grandezza scelta in "Aspetto" */
   line-height: 1.75;
   color: var(--t-text);
@@ -548,7 +554,8 @@
 /* riga di data (diari) e linea di separazione tra le pagine */
 .rb__rbody p.rb__date {
   margin-bottom: 0.52083vw;
-  font-size: calc(0.9375vw * var(--rb-zoom, 1)); /* 18 px a zoom medio */
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: calc(1.04167vw * var(--rb-zoom, 1)); /* come il testo: 15, 20 o 25 px */
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;

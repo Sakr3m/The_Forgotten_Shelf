@@ -130,7 +130,7 @@
   function setState(state) {
     var from = ui.getAttribute("data-state");
     // quando la riflessione svanisce, l'elenco o il testo compaiono dopo di lei
-    ui.style.setProperty("--rb-delay", from === "preface" && state !== "preface" ? fadeMs + gapMs + "ms" : "0ms");
+    ui.style.setProperty("--rb-delay", from === "preface" && state !== "preface" ? (reduceMotion ? 0 : 500) + "ms" : "0ms");
     ui.setAttribute("data-state", state);
     syncPreface();
     markCurrent();
