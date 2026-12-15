@@ -330,15 +330,19 @@
 .ng__picture { display: block; width: 100%; height: 100%; object-fit: cover; } /* riempie il riquadro: un 16:9 perde circa 4 px per lato */
 .ng__picture[hidden] { display: none; }
 
-/* effetto malinconico, molto leggero: colori un po' spenti e più scuri; sopra, un velo freddo e un'ombra appena accennata ai bordi */
-.ng__picture { filter: saturate(0.1) contrast(1.6) brightness(0.6); /* PROVA ESAGERATA: tornare a 0.7 / 1.1 / 0.9 */ }
+/* effetto malinconico: ogni immagine della storia ha il suo (data-look sul riquadro = numero dell'immagine).
+   Colori spenti e più scuri sull'immagine; sopra, solo un'ombra nera ai bordi (parte dal 55% verso l'esterno).
+   --shade = quanto nero arriva ai bordi; passa da un valore all'altro in 0,5 s */
+@property --shade { syntax: "<number>"; inherits: true; initial-value: 0.5; }
+.ng__frame { --shade: 0.5; --look: saturate(0.6) contrast(1.2) brightness(0.8); transition: --shade 0.5s ease; }
+.ng__frame[data-look="0"] { --shade: 0.5; --look: saturate(0.6) contrast(1.2) brightness(0.8); }   /* prima immagine: satur. 60, contrasto 120, luminosità 80, ombra 50 */
+.ng__frame[data-look="1"] { --shade: 0.8; --look: saturate(0.2) contrast(1.5) brightness(0.5); }   /* seconda immagine: satur. 20, contrasto 150, luminosità 50, ombra 80 */
+.ng__picture { filter: var(--look); }
 .ng__frame::before {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.85) 100%),
-    rgba(255, 0, 0, 0.3); /* PROVA: velo rosso, tornare a rgba(70, 90, 120, 0.1) */
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, var(--shade)) 100%);
   pointer-events: none;
 }
 

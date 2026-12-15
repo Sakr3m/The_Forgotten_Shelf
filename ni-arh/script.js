@@ -419,7 +419,9 @@
   }
 
   // Mette l'immagine nel riquadro, ancora trasparente; done() quando si può far comparire
+  var frameEl = document.querySelector(".ng__frame");
   function place(url, done) {
+    frameEl.setAttribute("data-look", index); // ogni immagine ha il suo filtro (vedi style.css)
     picture.classList.remove("is-in");
     picture.hidden = !url;
     if (!url) { done(); return; }
