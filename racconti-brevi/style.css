@@ -398,6 +398,52 @@
   color: var(--t-dim);
 }
 
+/* ---------- Versioni (V1, V2): pallino accanto al titolo, grande quanto il titolo; si apre a ventaglio ---------- */
+.rb__ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin: -0.3em 0 -0.3em 0.6em;
+  vertical-align: middle;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1em; /* come il titolo */
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0;
+}
+.rb__line .rb__ver { font-size: 1.04167vw; flex: none; align-self: center; margin-top: 0; margin-bottom: 0; }
+
+.rb__ver-b {
+  box-sizing: border-box;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 1.9em;
+  overflow: hidden;
+  font-size: 0.8em; /* la scritta V1 poco sotto il titolo, dentro un pallino che la contiene */
+  line-height: 1;
+  color: var(--t-bright);
+  background: #000;
+  border: 2px solid var(--t-light);
+  border-radius: 50%;
+  box-shadow: 0 0 0.6em rgba(var(--t-halo-rgb), 0.4);
+  cursor: pointer;
+  transition: width 0.3s ease, margin 0.3s ease, opacity 0.3s ease, border-width 0.3s ease, transform 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+/* chiuso: restano nascosti (dietro al pallino scelto) quelli non scelti */
+.rb__ver:not(.is-open) .rb__ver-b[aria-checked="false"] {
+  width: 0;
+  margin-left: -0.35em;
+  opacity: 0;
+  border-width: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+.rb__ver.is-open .rb__ver-b[aria-checked="false"] { color: var(--t-text); border-color: var(--t-edge); box-shadow: none; }
+.rb__ver-b:hover { color: var(--t-bright); border-color: var(--t-light); }
+
 /* ---------- Sommario: titolo, puntini e tempo; sotto il genere ---------- */
 .rb__ui[data-view="index"] .rb__row { padding-right: 0.26042vw; }
 .rb__line { display: flex; align-items: baseline; gap: 0.26042vw; }
@@ -493,6 +539,16 @@
   letter-spacing: 0.04em;
   color: var(--t-bright);
 }
+
+/* V1 / V2 accanto al titolo nella lettura: più piccola del titolo */
+.rb__rver {
+  margin-left: 0.5em;
+  font-size: 0.6em; /* 18 px */
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.08em;
+  color: var(--t-text);
+}
+.rb__rver:empty { display: none; }
 
 /* riga del copyright: sottile e discreta, a circa 10 px dal titolo */
 .rb__rights {

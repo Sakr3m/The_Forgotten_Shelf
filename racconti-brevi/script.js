@@ -76,6 +76,7 @@
     bar: document.getElementById("rb-bar"),
     thumb: document.getElementById("rb-thumb"),
     rtitle: document.getElementById("rb-rtitle"),
+    rver: document.getElementById("rb-rver"),
     rbody: document.getElementById("rb-rbody"),
     reader: document.getElementById("rb-reader"),
     views: document.getElementById("rb-views")
@@ -412,14 +413,77 @@
     return stories.slice().sort(function (a, b) { return coll.compare(tr(titleKey(a)), tr(titleKey(b))); });
   }
 
+  /* ----- versioni (V1, V2...): un racconto può avere più testi; il pallino accanto al titolo si apre a ventaglio ----- */
+
+  var versions = {}; // id del racconto -> indice della versione scelta (si parte sempre dalla prima)
+
+  function verCount(s) { return s.versioni ? s.versioni.length : 0; }
+  function verOf(s) { return Math.min(versions[s.id] || 0, Math.max(verCount(s) - 1, 0)); }
+  function textFile(s) { return verCount(s) ? s.versioni[verOf(s)] : s.testo; }
+
+  // Il pallino: chiuso mostra solo la versione scelta; aperto le mostra tutte (il click sul pallino scelto lo apre e lo chiude).
+  // È uno span e non un bottone perché sta dentro la riga, che è già un bottone.
+  function verPill(s) {
+    if (verCount(s) < 2) return null;
+    var box = document.createElement("span");
+    box.className = "rb__ver";
+    box.setAttribute("role", "radiogroup");
+    for (var i = 0; i < verCount(s); i++) {
+      var b = document.createElement("span");
+      b.className = "rb__ver-b";
+      b.setAttribute("role", "radio");
+      b.setAttribute("data-v", i);
+      b.setAttribute("aria-label", "V" + (i + 1));
+      b.setAttribute("aria-checked", i === verOf(s) ? "true" : "false");
+      b.textContent = "V" + (i + 1);
+      box.appendChild(b);
+    }
+    return box;
+  }
+
+  function closeVers(except) {
+    Array.prototype.forEach.call(els.plist.querySelectorAll(".rb__ver.is-open"), function (v) {
+      if (v !== except) v.classList.remove("is-open");
+    });
+  }
+
+  function pickVersion(b) {
+    var box = b.parentNode;
+    var row = b.closest("[data-id]");
+    var s = findStory(row.getAttribute("data-id"));
+    var i = Number(b.getAttribute("data-v"));
+    if (i === verOf(s)) { // il pallino scelto: apre o chiude il ventaglio
+      closeVers(box);
+      box.classList.toggle("is-open");
+      return;
+    }
+    versions[s.id] = i;
+    box.classList.remove("is-open");
+    Array.prototype.forEach.call(box.children, function (c) {
+      c.setAttribute("aria-checked", Number(c.getAttribute("data-v")) === i ? "true" : "false");
+    });
+    if (current === s.id) openStory(s.id); // il racconto aperto cambia testo
+  }
+
+  // titolo con, se serve, il pallino della versione subito dopo
+  function titleWithVer(s) {
+    var title = make("span", "rb__row-title");
+    title.appendChild(make("span", "", titleKey(s)));
+    var pill = verPill(s);
+    if (pill) title.appendChild(pill);
+    return title;
+  }
+
   function rowList(s, row) {
-    row.appendChild(make("span", "rb__row-title", titleKey(s)));
+    row.appendChild(titleWithVer(s));
     row.appendChild(tagLine(s, "rb__row-sub"));
   }
 
   function rowIndex(s, row) {
     var line = make("span", "rb__line");
     line.appendChild(make("span", "rb__row-title", titleKey(s)));
+    var pill = verPill(s);
+    if (pill) line.appendChild(pill);
     line.appendChild(document.createElement("i"));
     line.appendChild(time(s, "rb__time"));
     row.appendChild(line);
@@ -433,7 +497,7 @@
     meta.appendChild(tags);
     meta.appendChild(time(s, "rb__time"));
     row.appendChild(meta);
-    row.appendChild(make("span", "rb__row-title", titleKey(s)));
+    row.appendChild(titleWithVer(s));
     var text = make("span", "rb__card-text", s.incipit ? "" : "rb.descSoon");
     if (s.incipit) text.textContent = s.incipit;
     row.appendChild(text);
@@ -483,9 +547,10 @@
     current = id;
     els.rtitle.setAttribute("data-i18n", titleKey(s));
     els.rtitle.textContent = tr(titleKey(s));
+    els.rver.textContent = verCount(s) > 1 ? "V" + (verOf(s) + 1) : "";
     els.rbody.textContent = "";
     // il testo sta nel file indicato da s.testo; finché non c'è, un avviso
-    if (s.testo) loadText(s);
+    if (textFile(s)) loadText(s);
     else els.rbody.appendChild(make("p", "rb__placeholder", "rb.placeholder"));
     els.reader.scrollTop = 0;
     setState("story");
@@ -501,10 +566,11 @@
     return near || data.lingua;
   }
   function loadText(s) {
-    fetch(s.testo, { cache: "no-cache" })
+    var file = textFile(s);
+    fetch(file, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
-        if (current !== s.id) return; // nel frattempo se n'è aperto un altro
+        if (current !== s.id || textFile(s) !== file) return; // nel frattempo se n'è aperto un altro (o un'altra versione)
         var code = textLang(data);
         els.rbody.textContent = "";
         data.testi[code].forEach(function (testo) {
@@ -518,7 +584,7 @@
         });
       })
       .catch(function () {
-        if (current !== s.id) return;
+        if (current !== s.id || textFile(s) !== file) return;
         els.rbody.textContent = "";
         els.rbody.appendChild(make("p", "rb__placeholder", "rb.placeholder"));
       });
@@ -532,9 +598,14 @@
   });
 
   els.plist.addEventListener("click", function (e) {
+    var vb = e.target.closest(".rb__ver-b");
+    if (vb) { pickVersion(vb); return; }
+    closeVers(null);
     var item = e.target.closest("[data-id]");
     if (item) openStory(item.getAttribute("data-id"));
   });
+
+  document.addEventListener("click", function (e) { if (!e.target.closest(".rb__ver")) closeVers(null); });
 
   chipPrev.addEventListener("click", function () { stepChips(-1); });
   chipNext.addEventListener("click", function () { stepChips(1); });
