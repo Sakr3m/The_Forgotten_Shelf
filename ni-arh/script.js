@@ -376,11 +376,12 @@
 
   /* ---------- 5) Riquadri storia ---------- */
 
-  // Un riquadro = { image: percorso nel bucket R2, text: la scritta (null = nessuna) }
-  // Su R2 le maiuscole contano. text è la chiave della scritta in js/i18n.js (tradotta in tutte le lingue).
+  // Un riquadro = { image: percorso nel bucket R2, text: elenco delle frasi (chiavi di js/i18n.js; vuoto/null = nessuna), auto: scritta senza tocco }
+  // Su R2 le maiuscole contano. Le frasi sono tradotte in tutte le lingue.
   var STORY = [
-    { image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: "ng.story1" },
-    { image: "Ni'Arh/Storia Atto 1/Terremoto Atto 1.jpeg", text: null }
+    { image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: ["ng.story1"] },
+    // auto: la scritta compare da sola 1 s dopo l'immagine (niente tocco); più frasi = un clic per passare alla successiva
+    { image: "Ni'Arh/Storia Atto 1/Terremoto Atto 1.jpeg", text: ["ng.story2a", "ng.story2b", "ng.story2c"], auto: true }
   ];
 
   var story = document.getElementById("ng-story");
@@ -436,6 +437,78 @@
     picture.classList.add("is-in");
   }
 
+  var part = 0;          // frase mostrata del riquadro attuale
+  var phraseTimer = 0;
+  var GUARD_MS = 1000;   // dopo una frase il clic-avanti riparte dopo 1 s: un doppio clic non salta la frase
+
+  function phrasesOf(panel) { return panel.text || []; }
+
+  // Scrive una frase parola per parola: ogni parola sfuma in entrata (con una sfocatura che si schiarisce), a scalare.
+  // Le parole le trova Intl.Segmenter (funziona anche per giapponese e cinese); senza, si divide sugli spazi.
+  function renderWords(key) {
+    var text = window.TFS_T(key) || "";
+    var segs = [];
+    try {
+      var seg = new Intl.Segmenter(document.documentElement.lang || undefined, { granularity: "word" });
+      Array.from(seg.segment(text)).forEach(function (s) { segs.push({ t: s.segment, word: !!s.isWordLike }); });
+    } catch (err) {
+      text.split(/(\s+)/).forEach(function (t) { segs.push({ t: t, word: /\S/.test(t) }); });
+    }
+    var count = segs.filter(function (s) { return s.word; }).length || 1;
+    var step = reduceMotion ? 0 : Math.max(20, Math.min(90, 1400 / count)); // a scalare, ma tutta la frase entra in circa 2 s
+    words.setAttribute("data-i18n", key); // così cambia da sola se si cambia lingua
+    words.textContent = "";
+    var i = 0, delay = 0;
+    segs.forEach(function (s) {
+      if (!/\S/.test(s.t)) { words.appendChild(document.createTextNode(s.t)); return; }
+      if (s.word) delay = i++ * step;
+      var span = document.createElement("span");
+      span.className = "ng__w";
+      span.textContent = s.t;
+      span.style.animationDelay = delay + "ms";
+      words.appendChild(span);
+    });
+  }
+
+  // Il clic-avanti si accende se c'è ancora una frase o un'altra immagine
+  function armNext(run, at) {
+    window.clearTimeout(phraseTimer);
+    phraseTimer = window.setTimeout(function () {
+      if (run !== storyRun || at !== index) return;
+      if (part >= phrasesOf(STORY[at]).length - 1 && !STORY[at + 1]) return; // ultima frase dell'ultima immagine
+      next.hidden = false;
+      next.focus({ preventScroll: true });
+    }, GUARD_MS);
+  }
+
+  // Prima frase: la striscia con la nebbia entra in 1 s e le parole arrivano a scalare
+  function openCaption(run, at) {
+    if (run !== storyRun || at !== index) return;
+    part = 0;
+    renderWords(phrasesOf(STORY[at])[0]);
+    caption.hidden = false;
+    void caption.offsetWidth;
+    caption.classList.add("is-in");
+    skip.focus({ preventScroll: true });
+    armNext(run, at);
+  }
+
+  // Frase successiva: la vecchia sfuma (0,4 s), poi entra la nuova
+  function nextPhrase() {
+    var run = storyRun, at = index;
+    var list = phrasesOf(STORY[at]);
+    next.hidden = true;
+    part += 1;
+    words.classList.add("is-out");
+    window.clearTimeout(phraseTimer);
+    phraseTimer = window.setTimeout(function () {
+      if (run !== storyRun || at !== index) return;
+      renderWords(list[part]);
+      words.classList.remove("is-out");
+      armNext(run, at);
+    }, 400);
+  }
+
   // Azzera scritta, tocco e clic-avanti
   function clearOverlays() {
     caption.hidden = true;
@@ -444,17 +517,24 @@
     tap.classList.remove("is-in", "is-out");
     next.hidden = true;
     words.textContent = "";
+    words.classList.remove("is-out");
     words.removeAttribute("data-i18n");
+    part = 0;
+    window.clearTimeout(phraseTimer);
   }
 
   // Dopo che l'immagine è comparsa: se il riquadro ha una scritta, entra il tocco
   function afterPicture(run, ms) {
     var panel = STORY[index];
     if (STORY[index + 1]) load(STORY[index + 1]); // la prossima intanto si scarica
+    if (!phrasesOf(panel).length) return;
+    var at = index;
+    if (panel.auto) { // niente tocco: 1 s dopo che l'immagine è comparsa entra da sola la scritta
+      window.setTimeout(function () { openCaption(run, at); }, ms + 1000);
+      return;
+    }
     window.setTimeout(function () {
-      if (run !== storyRun || !panel.text) return;
-      words.setAttribute("data-i18n", panel.text); // così cambia da sola se si cambia lingua
-      words.textContent = window.TFS_T(panel.text);
+      if (run !== storyRun || at !== index) return;
       tap.hidden = false;
       void tap.offsetWidth;
       tap.classList.add("is-in");
@@ -546,17 +626,11 @@
     var run = storyRun, at = index;
     tap.classList.remove("is-in");
     tap.hidden = true;
-    caption.hidden = false;
-    void caption.offsetWidth;
-    caption.classList.add("is-in");
-    skip.focus({ preventScroll: true });
-    window.setTimeout(function () { // la pausa evita che un doppio clic salti subito la scritta
-      if (run !== storyRun || at !== index || !STORY[at + 1]) return;
-      next.hidden = false;
-      next.focus({ preventScroll: true });
-    }, SWAP_MS);
+    openCaption(run, at);
   });
-  next.addEventListener("click", goNext);
+  next.addEventListener("click", function () { // un'altra frase, oppure l'immagine successiva
+    if (part < phrasesOf(STORY[index]).length - 1) nextPhrase(); else goNext();
+  });
   skip.addEventListener("click", closeStory); // per ora torna al menu: non c'è ancora un seguito a cui saltare
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeStory(); });
 
