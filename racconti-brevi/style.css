@@ -243,6 +243,8 @@
   border-color: var(--t-bright);
   box-shadow: 0 0 0.72917vw var(--genre, rgba(var(--t-halo-rgb), 0.45));
 }
+/* "Tutti" è bianco: da scelto diventa nero con il bordo bianco, così si vede che è acceso */
+.rb__dot[data-filter="all"].is-on { background: #000; }
 
 /* nome del genere: come il nome dell'opzione scelta a destra (20 px corsivo, 9 px sotto i pallini) */
 .rb__genre-name {
