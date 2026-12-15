@@ -53,7 +53,7 @@
   position: absolute;
   left: 50%;
   top: 7.8125vw;    /* 150 px */
-  bottom: 7.5vw;
+  bottom: 7.55208vw; /* 145 px */
   width: 46.875vw; /* 900 px */
   margin-left: -23.4375vw;
   pointer-events: none;
@@ -146,7 +146,7 @@
 .rb__head {
   position: absolute;
   left: 11.71875vw;
-  top: 9.01042vw; /* 173 px: 50 px visibili tra il lettore musicale e le lettere */
+  top: 9.11458vw; /* 175 px: 52 px visibili tra il lettore musicale e le lettere */
   transform: translateX(-50%);
   margin: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
@@ -210,7 +210,7 @@
   position: absolute;
   left: 2.60417vw;
   top: 10.67708vw; /* 205 px: i pallini dei generi stanno sotto il titolo come quelli delle opzioni (34 px tra le scritte e il pallino) */
-  bottom: 7.5vw;
+  bottom: 7.55208vw; /* 145 px */
   width: 18.22917vw; /* 350 px: esattamente la larghezza del lettore musicale (da 50 a 400) */
   display: flex;
   flex-direction: column;
@@ -478,7 +478,7 @@
   position: absolute;
   left: 50%;
   top: 5.20833vw; /* 100 px: il titolo del racconto ha il centro alla stessa altezza di "Racconti brevi" */
-  bottom: 7.5vw;
+  bottom: 7.55208vw; /* 145 px */
   width: 42.1875vw; /* 810 px: la barra di scorrimento (5 px) sta a 30 px dalla prima barretta; il testo resta largo 760 px */
   margin-left: -21.09375vw;
   padding: 2.60417vw 1.04167vw 2.08333vw 1.30208vw; /* 20 px a destra (poi la barra), 25 a sinistra: il testo resta centrato */
@@ -577,7 +577,7 @@
 .rb__opts {
   position: absolute;
   left: 79.16667vw;  /* da 1520 a 1870 px */
-  top: 8.95833vw;
+  top: 9.11458vw; /* 175 px */
   width: 18.22917vw;
   text-align: center;
   opacity: 0;

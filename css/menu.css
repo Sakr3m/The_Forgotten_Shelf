@@ -49,8 +49,8 @@
   margin: 0;
   padding: 0 2.4em 0 calc(2.4em + 0.23148em); /* 5 px in più a sinistra: compensano lo spazio dopo l'ultima lettera */
   font-family: inherit;
-  /* 21,6px a 1920; gli ornamenti e le cornici sono in em e scalano con questo */
-  font-size: 1.125vw;
+  /* 20 px a 1920; gli ornamenti e le cornici sono in em e scalano con questo */
+  font-size: 1.04167vw;
   font-weight: 700;
   letter-spacing: 0.26em;
   /* altezza di riga fissa: i font CJK con 'normal' sono più alti e il riquadro cambierebbe con la lingua */

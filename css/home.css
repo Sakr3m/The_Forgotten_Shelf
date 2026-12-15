@@ -84,7 +84,7 @@
   top: 100%;
   left: 0;
   right: 0;
-  margin: 2.29167vw 0 0; /* 44 px sotto il riquadro del titolo: dalle lettere al testo restano 70 px visibili */
+  margin: 2.34375vw 0 0; /* 45 px sotto il riquadro del titolo */
   text-align: center;
   font-size: 1.04167vw; /* 20 px a 1920 */
   white-space: nowrap;
