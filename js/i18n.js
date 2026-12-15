@@ -120,8 +120,23 @@ window.TFS_I18N = {
       "error.title": "Unsupported device",
       "error.text": "The Forgotten Shelf is currently only available on desktop computers. Please reopen the site from a computer."
     },
-    // Per ora identico all'americano: qui vanno solo le differenze
-    "en-GB": {},
+    // Inglese britannico (di Londra): qui vanno solo le differenze rispetto all'americano
+    "en-GB": {
+      "ng.adventureDesc": "The road remains open, in both directions.",
+      "ng.onwardDesc": "No going back. Whatever you leave behind is lost.",
+      "ng.story1": "They appeared all at once, bursting from the ground at an unnatural speed that nobody knows for certain. Enormous pillars, motionless, in the heart of the most populous lands.",
+      "ng.story2a": "The earthquakes that followed wiped out cities and villages for miles around,",
+      "ng.story2b": "and many of those who did not perish beneath the rubble met their end at the hands of the monsters that the pillars had brought.",
+      "ng.story2c": "The same ones that, ever since, have never stopped filling our lands and attacking us.",
+      "ng.story3a": "The survivors gathered in groups, hidden as far as possible from those pillars, yet unable to get on with one another.",
+      "ng.story3b": "Some ten years have passed since it all began,",
+      "ng.story4b": "who fled our hideout to put an end to all this and to destroy those we have come to call the Needles.",
+      "rb.intro": "I've always thought that the greatness of a story isn't measured in pages. None of these stories asked me for a whole book in order to be told: they arrived small, took up the space of a single breath, and put everything inside it, like someone who knows they have only one sentence before the door closes.",
+      "rb.story.favoritePlace": "The Favourite Place",
+      "rb.story.newHireDiary": "Diary of a New Starter",
+      "music.persist": "Keep playing when you change page",
+      "error.text": "The Forgotten Shelf is currently only available on desktop computers. Please reopen the site on a computer."
+    },
     it: {
       "lang.label": "Lingua",
       "coffee.label": "Coffee",
@@ -266,10 +281,24 @@ window.TFS_I18N = {
     },
     // Spagnolo latinoamericano: solo le differenze rispetto allo spagnolo di Spagna
     "es-419": {
-      "menu.shortStories": "Cuentos cortos",
+      "home.hint": "Haz clic para ingresar",
+      "menu.loadExternal": "Cargar desde un guardado externo",
+      "ng.onwardDesc": "Sin regreso. Lo que dejas atrás se pierde.",
+      "ng.story1": "Aparecieron de repente, emergiendo del suelo a una velocidad antinatural que nadie conoce con certeza. Pilares enormes, inmóviles, en el corazón de las tierras más pobladas.",
+      "ng.story2a": "Los terremotos que los siguieron arrasaron ciudades y pueblos a lo largo de kilómetros,",
+      "ng.story2b": "y muchos de los que no murieron bajo los escombros encontraron su fin a manos de los monstruos que los pilares habían traído.",
+      "ng.story2c": "Los mismos que desde entonces no dejan de llenar nuestras tierras y de atacarnos.",
       "ng.story3a": "Los sobrevivientes se reunieron en grupos, ocultos lo más lejos posible de aquellos pilares, pero incapaces de llevarse bien.",
       "ng.story3b": "Han pasado unos diez años desde que todo comenzó,",
       "ng.story4a": "y yo soy uno de esos sobrevivientes,",
+      "ng.story4b": "escapado del escondite para poner fin a todo esto y destruir a quienes ya aprendimos a llamar Agujas.",
+      "menu.shortStories": "Cuentos cortos",
+      "rb.intro": "Siempre pensé que la grandeza de una historia no se mide en páginas. Ninguna de estas historias me pidió un libro entero para ser contada: llegaron pequeñas, ocuparon el espacio de una respiración y ahí dentro pusieron todo, como quien sabe que solo tiene una frase antes de que se cierre la puerta.",
+      "rb.viewCards": "Tarjetas",
+      "rb.layout": "Distribución",
+      "rb.placeholder": "El texto de este cuento llegará pronto.",
+      "rb.listToRight": "Lista de cuentos a la derecha",
+      "rb.listToLeft": "Lista de cuentos a la izquierda",
       "error.text": "Por ahora, The Forgotten Shelf solo está disponible en computadora. Vuelve a abrir el sitio desde una computadora."
     },
     // Portoghese (Portogallo)

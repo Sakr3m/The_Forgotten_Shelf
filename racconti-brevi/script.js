@@ -472,7 +472,7 @@
   }
 
   // File del racconto: { "lingua": "it", "testi": { "it": ["...", "..."], "en-US": [...], ... } } ("lingua" = l'originale).
-  // Si legge nella lingua del sito; en-GB usa en-US, es-419 usa es; senza traduzione resta l'originale.
+  // Si legge nella lingua del sito (anche en-GB ed es-419, se c'è la loro versione); altrimenti en-GB usa en-US, es-419 usa es; senza traduzione resta l'originale.
   function textLang(data) {
     var code = document.documentElement.lang || "";
     if (data.testi[code]) return code;
