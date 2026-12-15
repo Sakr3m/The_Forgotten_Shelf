@@ -337,6 +337,7 @@
 .ng__frame { --shade: 0.5; --look: saturate(0.6) contrast(1.2) brightness(0.8); transition: --shade 0.5s ease; }
 .ng__frame[data-look="0"] { --shade: 0.5; --look: saturate(0.6) contrast(1.2) brightness(0.8); }   /* prima immagine: satur. 60, contrasto 120, luminosità 80, ombra 50 */
 .ng__frame[data-look="1"] { --shade: 0.8; --look: saturate(0.2) contrast(1.5) brightness(0.5); }   /* seconda immagine: satur. 20, contrasto 150, luminosità 50, ombra 80 */
+.ng__frame[data-look="2"] { --shade: 0.4; --look: saturate(0.7) contrast(1.1) brightness(0.85); }   /* rifugio (3 e 4): un po' più soft della prima: satur. 70, contrasto 110, luminosità 85, ombra 40 */
 .ng__picture { filter: var(--look); }
 .ng__frame::before {
   content: "";

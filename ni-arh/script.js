@@ -379,9 +379,12 @@
   // Un riquadro = { image: percorso nel bucket R2, text: elenco delle frasi (chiavi di js/i18n.js; vuoto/null = nessuna), auto: scritta senza tocco }
   // Su R2 le maiuscole contano. Le frasi sono tradotte in tutte le lingue.
   var STORY = [
-    { image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: ["ng.story1"] },
+    { image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: ["ng.story1"], look: 0 },
     // auto: la scritta compare da sola 1 s dopo l'immagine (niente tocco); più frasi = un clic per passare alla successiva
-    { image: "Ni'Arh/Storia Atto 1/Terremoto Atto 1.jpeg", text: ["ng.story2a", "ng.story2b", "ng.story2c"], auto: true }
+    { image: "Ni'Arh/Storia Atto 1/Terremoto Atto 1.jpeg", text: ["ng.story2a", "ng.story2b", "ng.story2c"], auto: true, look: 1 },
+    // look = numero del filtro in style.css (data-look). La 4 segue la 3 senza pausa: stesso filtro, taglio netto, la scritta non sparisce
+    { image: "Ni'Arh/Storia Atto 1/Rifugio Atto 1.jpeg", text: ["ng.story3a", "ng.story3b"], auto: true, look: 2 },
+    { image: "Ni'Arh/Storia Atto 1/Rifugio Aperto Atto 1.jpeg", text: ["ng.story4a", "ng.story4b"], instant: true, look: 2 }
   ];
 
   var story = document.getElementById("ng-story");
@@ -422,7 +425,7 @@
   // Mette l'immagine nel riquadro, ancora trasparente; done() quando si può far comparire
   var frameEl = document.querySelector(".ng__frame");
   function place(url, done) {
-    frameEl.setAttribute("data-look", index); // ogni immagine ha il suo filtro (vedi style.css)
+    frameEl.setAttribute("data-look", STORY[index].look); // ogni immagine ha il suo filtro (vedi style.css)
     picture.classList.remove("is-in");
     picture.hidden = !url;
     if (!url) { done(); return; }
@@ -580,9 +583,40 @@
     load(STORY[0]).then(function (u) { url = u; step(); });
   }
 
+  // Riquadro che prosegue il precedente: l'immagine cambia di colpo e la scritta passa alla prima frase della nuova
+  function goInstant() {
+    var run = storyRun;
+    index += 1;
+    var at = index;
+    next.hidden = true;
+    part = 0;
+    words.classList.add("is-out");
+    window.clearTimeout(phraseTimer);
+    skip.focus({ preventScroll: true });
+    if (STORY[at + 1]) load(STORY[at + 1]);
+    load(STORY[at]).then(function (url) {
+      if (run !== storyRun || at !== index) return;
+      function swap() {
+        if (run !== storyRun || at !== index) return;
+        frameEl.setAttribute("data-look", STORY[at].look);
+        if (url) picture.src = url;
+        phraseTimer = window.setTimeout(function () {
+          if (run !== storyRun || at !== index) return;
+          renderWords(phrasesOf(STORY[at])[0]);
+          words.classList.remove("is-out");
+          armNext(run, at);
+        }, 400);
+      }
+      var probe = new Image();
+      probe.src = url || "";
+      if (url && probe.decode) probe.decode().then(swap, swap); else swap();
+    });
+  }
+
   // Riquadro successivo: via quello di adesso (0,5 s), poi entra il nuovo (0,5 s)
   function goNext() {
     if (!STORY[index + 1]) return;
+    if (STORY[index + 1].instant) { goInstant(); return; }
     var run = storyRun;
     index += 1;
     next.hidden = true;
