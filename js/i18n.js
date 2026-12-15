@@ -267,6 +267,9 @@ window.TFS_I18N = {
     // Spagnolo latinoamericano: solo le differenze rispetto allo spagnolo di Spagna
     "es-419": {
       "menu.shortStories": "Cuentos cortos",
+      "ng.story3a": "Los sobrevivientes se reunieron en grupos, ocultos lo más lejos posible de aquellos pilares, pero incapaces de llevarse bien.",
+      "ng.story3b": "Han pasado unos diez años desde que todo comenzó,",
+      "ng.story4a": "y yo soy uno de esos sobrevivientes,",
       "error.text": "Por ahora, The Forgotten Shelf solo está disponible en computadora. Vuelve a abrir el sitio desde una computadora."
     },
     // Portoghese (Portogallo)

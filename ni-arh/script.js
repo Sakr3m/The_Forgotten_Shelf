@@ -502,6 +502,7 @@
     var list = phrasesOf(STORY[at]);
     next.hidden = true;
     part += 1;
+    words.style.transitionDuration = "";
     words.classList.add("is-out");
     window.clearTimeout(phraseTimer);
     phraseTimer = window.setTimeout(function () {
@@ -590,6 +591,7 @@
     var at = index;
     next.hidden = true;
     part = 0;
+    words.style.transitionDuration = "0.2s"; // cambio rapido: anche la frase se ne va in 0,2 s invece di 0,4 s
     words.classList.add("is-out");
     window.clearTimeout(phraseTimer);
     skip.focus({ preventScroll: true });
@@ -605,7 +607,7 @@
           renderWords(phrasesOf(STORY[at])[0]);
           words.classList.remove("is-out");
           armNext(run, at);
-        }, 400);
+        }, 200);
       }
       var probe = new Image();
       probe.src = url || "";
