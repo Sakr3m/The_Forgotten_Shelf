@@ -246,6 +246,9 @@
       b.setAttribute("aria-label", zoomText(z));
       b.setAttribute("aria-checked", z === zoom ? "true" : "false");
     });
+    var fanBtn = fan.querySelector(".rb__fan");
+    fanBtn.textContent = "A"; // il pallino chiuso mostra la A della grandezza scelta
+    fanBtn.setAttribute("data-zoom", zoom);
     lookName();
     if (save) remember(ZOOM_KEY, zoom);
   }

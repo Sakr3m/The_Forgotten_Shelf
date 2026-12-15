@@ -667,6 +667,9 @@
   font-size: 1.04167vw; /* 20 px */
   font-weight: 700;
 }
+/* il pallino chiuso mostra una A della grandezza scelta (15, 20 o 25 px) */
+.rb__fan[data-zoom="0.75"] { font-size: 0.78125vw; }
+.rb__fan[data-zoom="1.25"] { font-size: 1.30208vw; }
 
 /* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
 .rb__zoom:hover::before {
