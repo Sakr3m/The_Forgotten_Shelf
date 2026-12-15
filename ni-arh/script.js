@@ -386,9 +386,9 @@
   var storyClose = document.getElementById("ng-story-close");
 
   // Sequenza dopo "Adventure": 1) finestra, logo e menu sfumano (1,5 s); 2) a immagine arrivata compare il
-  // riquadro (1,5 s); 3) nel riquadro compare l'immagine (1 s). Sono le durate scritte anche in style.css.
+  // riquadro (1,5 s); 3) dopo 1 s compare anche l'immagine (1 s). Sono le durate scritte anche in style.css.
   // Sono solo dissolvenze (nessun movimento): valgono anche con "meno animazioni".
-  var OUT_MS = 1500, BOX_MS = 1500;
+  var OUT_MS = 1500, PICTURE_MS = 1000; // l'immagine parte mezzo secondo prima che il riquadro abbia finito
   var storyRun = 0; // cambia a ogni apertura/chiusura: un caricamento vecchio non fa più nulla
 
   function showPanel(panel, done) {
@@ -421,7 +421,7 @@
       storyClose.focus({ preventScroll: true });
       window.setTimeout(function () {
         if (run === storyRun && hasPicture) picture.classList.add("is-in"); // poi l'immagine
-      }, BOX_MS);
+      }, PICTURE_MS);
     }
     closeModal(OUT_MS);
     menu.inert = true;
