@@ -489,8 +489,8 @@
     meta.appendChild(time(s, "rb__time"));
     row.appendChild(meta);
     row.appendChild(titleWithVer(s));
-    var text = make("span", "rb__card-text", s.incipit ? "" : "rb.descSoon");
-    if (s.incipit) text.textContent = s.incipit;
+    // breve descrizione: chiave rb.desc.<id> in js/i18n.js; finché non c'è, "in arrivo"
+    var text = make("span", "rb__card-text", tr("rb.desc." + s.id) ? "rb.desc." + s.id : "rb.descSoon");
     row.appendChild(text);
   }
 

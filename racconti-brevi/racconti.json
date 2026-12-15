@@ -1,25 +1,22 @@
 {
-  "_nota": "Un racconto per voce. id = nome corto senza spazi (il titolo tradotto sta in js/i18n.js alla chiave rb.story.<id>); genere = psychological, romance, horror, elegy, thriller o surreal (la tag principale: colore e sottolineatura); tags = tag in più facoltative, es. legend; minuti = durata di lettura (null = non mostrarla); incipit = riga di apertura per le schede del Cassetto (null = niente); testo = null finché non c'è (poi: il file da aprire, es. testi/cinere.json). versioni = facoltativo, elenco di file (V1, V2...): compare il pallino V accanto al titolo; la prima è quella di partenza.",
+  "_nota": "Un racconto per voce. id = nome corto senza spazi (il titolo tradotto sta in js/i18n.js alla chiave rb.story.<id>); genere = psychological, romance, horror, elegy, thriller o surreal (la tag principale: colore e sottolineatura); tags = tag in più facoltative, es. legend; minuti = durata di lettura (null = non mostrarla); breve descrizione per le schede = chiave rb.desc.<id> in js/i18n.js; testo = null finché non c'è (poi: il file da aprire, es. testi/cinere.json). versioni = facoltativo, elenco di file (V1, V2...): compare il pallino V accanto al titolo; la prima è quella di partenza.",
   "racconti": [
     {
       "id": "witness",
       "genere": "thriller",
       "minuti": 2,
-      "incipit": null,
       "testo": "testi/il-testimone.json"
     },
     {
       "id": "blindMirror",
       "genere": "psychological",
       "minuti": 4,
-      "incipit": null,
       "testo": "testi/lo-specchio-cieco.json"
     },
     {
       "id": "wrongHour",
       "genere": "surreal",
       "minuti": 4,
-      "incipit": null,
       "testo": "testi/l-ora-sbagliata.json",
       "versioni": ["testi/l-ora-sbagliata.json", "testi/l-ora-sbagliata-v2.json"]
     },
@@ -28,14 +25,12 @@
       "genere": "elegy",
       "tags": ["romance"],
       "minuti": 3,
-      "incipit": null,
       "testo": "testi/il-posto-preferito.json"
     },
     {
       "id": "breathlessWords",
       "genere": "romance",
       "minuti": 1,
-      "incipit": null,
       "testo": "testi/parole-senza-fiato.json"
     },
     {
@@ -43,7 +38,6 @@
       "genere": "horror",
       "tags": ["legend"],
       "minuti": 3,
-      "incipit": null,
       "testo": "testi/cinere.json"
     },
     {
@@ -51,7 +45,6 @@
       "genere": "horror",
       "tags": ["psychological"],
       "minuti": 2,
-      "incipit": null,
       "testo": "testi/diario-di-un-nuovo-assunto.json"
     }
   ]
