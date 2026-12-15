@@ -449,8 +449,8 @@
   left: 50%;
   top: 5.20833vw; /* 100 px: il titolo del racconto ha il centro alla stessa altezza di "Racconti brevi" */
   bottom: 7.5vw;
-  width: 37.5vw; /* 720 px: dentro la pagina */
-  margin-left: -18.75vw;
+  width: 41.66667vw; /* 800 px: dentro la pagina (testo largo 760 px) */
+  margin-left: -20.83333vw;
   padding: 2.60417vw 1.04167vw 2.08333vw;
   overflow-y: auto;
   scrollbar-width: thin;
