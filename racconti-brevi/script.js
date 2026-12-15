@@ -51,7 +51,7 @@
   var SIDE_KEY = "tfs.rb.side"; // lato della lista dei racconti
   var QUIET_KEY = "tfs.rb.quiet"; // lettura tranquilla
   var ZOOM_KEY = "tfs.rb.zoom"; // grandezza del testo dei racconti
-  var ZOOMS = ["0.75", "1", "1.5"];
+  var ZOOMS = ["0.75", "1", "1.25"];
   var VIEWS = ["list", "index", "cards"];
   var OLD_VIEWS = { panel: "list", contents: "index", drawer: "cards" }; // scelte salvate prima
   var GENRES = ["psychological", "romance", "horror"];
@@ -220,6 +220,7 @@
   }
 
   function setZoom(value, save) {
+    if (value === "1.5") value = "1.25"; // vecchia scelta salvata (30 px), ora 25 px
     zoom = ZOOMS.indexOf(value) < 0 ? "1" : value;
     els.reader.style.setProperty("--rb-zoom", zoom);
     Array.prototype.forEach.call(fan.querySelectorAll(".rb__size"), function (b) {
