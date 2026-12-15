@@ -324,9 +324,9 @@
   padding: calc(1.30208 * var(--u)) calc(5.20833 * var(--u)) calc(1.82292 * var(--u)); /* 25, 100 e 35 px */
   text-align: center;
   pointer-events: none;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-family: "Almendra", "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); /* font della storia scritta; le altre scritture ripiegano su Cormorant */
   font-size: calc(1.30208 * var(--u)); /* 25 px */
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.4;
   color: var(--t-bright);
 }
