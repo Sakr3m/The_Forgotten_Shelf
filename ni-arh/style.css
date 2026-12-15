@@ -305,8 +305,25 @@
 }
 
 /* il riquadro entra in 1,5 s; l'immagine parte insieme e ci mette 2 s */
-.ng__story .ng__frame { opacity: 0; visibility: hidden; }
-.ng__story.is-ready .ng__frame { opacity: 1; visibility: visible; transition: opacity 1.5s ease; }
+.ng__story .ng__box { opacity: 0; visibility: hidden; }
+.ng__story.is-ready .ng__box { opacity: 1; visibility: visible; transition: opacity 1.5s ease; }
+
+/* l'involucro porta riquadro e rombi insieme (il riquadro ha overflow nascosto, i rombi stanno a cavallo degli angoli) */
+.ng__box { position: relative; }
+
+/* rombi pieni di rame sugli angoli: 40 px di larghezza e altezza, centrati sull'angolo esterno */
+.ng__gem {
+  position: absolute;
+  width: calc(2.08333 * var(--u));   /* 40 px */
+  height: calc(2.08333 * var(--u));
+  background: #b87333;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  pointer-events: none;
+}
+.ng__gem--tl { left: calc(-1.04167 * var(--u)); top: calc(-1.04167 * var(--u)); }
+.ng__gem--tr { right: calc(-1.04167 * var(--u)); top: calc(-1.04167 * var(--u)); }
+.ng__gem--bl { left: calc(-1.04167 * var(--u)); bottom: calc(-1.04167 * var(--u)); }
+.ng__gem--br { right: calc(-1.04167 * var(--u)); bottom: calc(-1.04167 * var(--u)); }
 .ng__story .ng__picture { opacity: 0; }
 .ng__story .ng__picture.is-in { opacity: 1; transition: opacity 2s ease; }
 
