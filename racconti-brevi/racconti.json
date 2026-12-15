@@ -39,9 +39,9 @@
     {
       "id": "cinere",
       "genere": "horror",
-      "minuti": null,
+      "minuti": 2,
       "incipit": null,
-      "testo": null
+      "testo": "testi/cinere.json"
     },
     {
       "id": "newHireDiary",
