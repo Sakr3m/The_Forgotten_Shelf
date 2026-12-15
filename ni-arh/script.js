@@ -377,9 +377,9 @@
   /* ---------- 5) Riquadri storia ---------- */
 
   // Un riquadro = { image: percorso nel bucket R2, text: la scritta (null = nessuna) }
-  // Su R2 le maiuscole contano. La scritta per ora è di esempio e non è tradotta.
+  // Su R2 le maiuscole contano. text è la chiave della scritta in js/i18n.js (tradotta in tutte le lingue).
   var STORY = [
-    { image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: "C'era una volta..." },
+    { image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: "ng.story1" },
     { image: "Ni'Arh/Storia Atto 1/Terremoto Atto 1.jpeg", text: null }
   ];
 
@@ -444,6 +444,7 @@
     tap.classList.remove("is-in", "is-out");
     next.hidden = true;
     words.textContent = "";
+    words.removeAttribute("data-i18n");
   }
 
   // Dopo che l'immagine è comparsa: se il riquadro ha una scritta, entra il tocco
@@ -452,7 +453,8 @@
     if (STORY[index + 1]) load(STORY[index + 1]); // la prossima intanto si scarica
     window.setTimeout(function () {
       if (run !== storyRun || !panel.text) return;
-      words.textContent = panel.text;
+      words.setAttribute("data-i18n", panel.text); // così cambia da sola se si cambia lingua
+      words.textContent = window.TFS_T(panel.text);
       tap.hidden = false;
       void tap.offsetWidth;
       tap.classList.add("is-in");
