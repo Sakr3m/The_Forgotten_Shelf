@@ -471,6 +471,7 @@
       span.style.animationDelay = delay + "ms";
       words.appendChild(span);
     });
+    return reduceMotion ? 0 : delay + 1000; // ms che ci mette la frase a finire di comparire (ultima parola: attesa + 1 s di fade)
   }
 
   // Il clic-avanti si accende se c'è ancora una frase o un'altra immagine
@@ -586,7 +587,7 @@
     load(STORY[0]).then(function (u) { url = u; step(); });
   }
 
-  // Riquadro che prosegue il precedente: l'immagine cambia di colpo e la scritta passa alla prima frase della nuova
+  // Riquadro che prosegue il precedente: la scritta passa alla prima frase della nuova e l'immagine cambia di colpo proprio quando quella frase finisce di comparire
   function goInstant() {
     var run = storyRun;
     index += 1;
@@ -602,13 +603,17 @@
       if (run !== storyRun || at !== index) return;
       function swap() {
         if (run !== storyRun || at !== index) return;
-        frameEl.setAttribute("data-look", STORY[at].look);
-        if (url) picture.src = url;
         phraseTimer = window.setTimeout(function () {
           if (run !== storyRun || at !== index) return;
-          renderWords(phrasesOf(STORY[at])[0]);
+          var ms = renderWords(phrasesOf(STORY[at])[0]);
           words.classList.remove("is-out");
           armNext(run, at);
+          // l'immagine cambia di colpo nell'istante in cui la frase finisce di comparire
+          window.setTimeout(function () {
+            if (run !== storyRun || at !== index) return;
+            frameEl.setAttribute("data-look", STORY[at].look);
+            if (url) picture.src = url;
+          }, ms);
         }, 200);
       }
       var probe = new Image();
