@@ -17,19 +17,19 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261215zs">
-  <link rel="stylesheet" href="../css/base.css?v=20261215zs">
-  <link rel="stylesheet" href="../css/home.css?v=20261215zs">
-  <link rel="stylesheet" href="../css/lang.css?v=20261215zs">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261215zs">
-  <link rel="stylesheet" href="../css/footer.css?v=20261215zs">
-  <link rel="stylesheet" href="../css/music.css?v=20261215zs">
-  <link rel="stylesheet" href="../css/page.css?v=20261215zs">
-  <link rel="stylesheet" href="style.css?v=20261215zs">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261215zt">
+  <link rel="stylesheet" href="../css/base.css?v=20261215zt">
+  <link rel="stylesheet" href="../css/home.css?v=20261215zt">
+  <link rel="stylesheet" href="../css/lang.css?v=20261215zt">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261215zt">
+  <link rel="stylesheet" href="../css/footer.css?v=20261215zt">
+  <link rel="stylesheet" href="../css/music.css?v=20261215zt">
+  <link rel="stylesheet" href="../css/page.css?v=20261215zt">
+  <link rel="stylesheet" href="style.css?v=20261215zt">
   <link rel="preload" as="image" href="cornice-crepe.webp">
 </head>
 <body data-shell="game" data-music-scope="ni-arh" data-theme="bronze">
-  <script src="../js/shell.js?v=20261215zs"></script>
+  <script src="../js/shell.js?v=20261215zt"></script>
 
   <main class="scene page ng" id="page" data-font-stencil>
     <!-- Titolo per i lettori di schermo e per la scheda del browser: non si vede -->
@@ -76,6 +76,20 @@
       </figure>
       <i class="ng__gem ng__gem--tl" aria-hidden="true"></i><i class="ng__gem ng__gem--tr" aria-hidden="true"></i><i class="ng__gem ng__gem--bl" aria-hidden="true"></i><i class="ng__gem ng__gem--br" aria-hidden="true"></i>
       </div>
+
+      <!-- Dopo la storia: per ora un gioco dell'oca. Due pallini (A e B) uniti da una linea tratteggiata; la pedina sta su A e va su B con un clic -->
+      <div class="ng__board" id="ng-board" hidden>
+        <div class="ng__track">
+          <button class="ng__node" id="ng-node-a" type="button" aria-label="A"></button>
+          <i class="ng__path" aria-hidden="true"></i>
+          <button class="ng__node ng__node--b" id="ng-node-b" type="button" aria-label="B"></button>
+          <span class="ng__label ng__label--a" aria-hidden="true">A</span>
+          <span class="ng__label ng__label--b" aria-hidden="true">B</span>
+          <span class="ng__pawn" id="ng-pawn" aria-hidden="true">
+            <svg viewBox="0 0 24 34"><g class="ng__pawn-body"><circle cx="12" cy="7" r="5.5"/><path d="M8.2 12.2h7.6l.9 3.1h-9.4zM9.2 16.5h5.6l2.6 11.3H6.6zM4.8 27.8h14.4l1.6 4.6H3.2z"/></g></svg>
+          </span>
+        </div>
+      </div>
     </section>
 
     <!-- Finestra della nuova partita: due modalita'. I nomi restano in inglese in tutte le lingue; per ora funziona solo Adventure -->
@@ -111,14 +125,14 @@
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261215zs"></script>
-  <script src="../js/i18n.js?v=20261215zs"></script>
-  <script src="../js/lang.js?v=20261215zs"></script>
-  <script src="../js/config.js?v=20261215zs"></script>
-  <script src="../js/device.js?v=20261215zs"></script>
-  <script src="../js/page.js?v=20261215zs"></script>
-  <script src="../js/round-links.js?v=20261215zs"></script>
-  <script src="../js/music.js?v=20261215zs"></script>
-  <script src="script.js?v=20261215zs"></script>
+  <script src="../js/fonts.js?v=20261215zt"></script>
+  <script src="../js/i18n.js?v=20261215zt"></script>
+  <script src="../js/lang.js?v=20261215zt"></script>
+  <script src="../js/config.js?v=20261215zt"></script>
+  <script src="../js/device.js?v=20261215zt"></script>
+  <script src="../js/page.js?v=20261215zt"></script>
+  <script src="../js/round-links.js?v=20261215zt"></script>
+  <script src="../js/music.js?v=20261215zt"></script>
+  <script src="script.js?v=20261215zt"></script>
 </body>
 </html>

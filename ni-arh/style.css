@@ -645,3 +645,84 @@
 /* a partita avviata "Lavori in corso" sfuma via. Con filter, così non litiga con la sua animazione */
 .site-footer p { transition: filter 1.5s ease; }
 body.ng-story-on .site-footer p { filter: opacity(0); }
+
+
+/* ---------- Dopo la storia: il gioco dell'oca (per ora due pallini e una pedina) ----------
+   Il riquadro della storia sfuma via in 1,5 s (.is-ending); il fondo scuro resta, così la home non si rivede; poi compare la tavola in 1 s. */
+.ng__story.is-ending .ng__box { opacity: 0; visibility: visible; transition: opacity 1.5s ease; pointer-events: none; }
+.ng__story.is-board .ng__box { display: none; }
+
+.ng__board { opacity: 0; }
+.ng__board[hidden] { display: none; }
+.ng__board.is-in { opacity: 1; transition: opacity 1s ease; }
+
+/* 1000 px di larghezza: la zona dove si gioca. I pallini sono da 50 px, come quelli in basso a sinistra */
+.ng__track {
+  --node: calc(2.60417 * var(--u));      /* 50 px */
+  --run: calc(52.08333 * var(--u));      /* 1000 px */
+  position: relative;
+  width: var(--run);
+  height: var(--node);
+}
+
+.ng__node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--node);
+  height: var(--node);
+  padding: 0;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid #b87333;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.ng__node--b { left: auto; right: 0; }
+.ng__node:hover, .ng__node:focus-visible { border-color: var(--t-bright); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
+
+/* linea tratteggiata tra i due pallini */
+.ng__path {
+  position: absolute;
+  left: calc(var(--node) + 0.8 * var(--u));
+  right: calc(var(--node) + 0.8 * var(--u));
+  top: calc(var(--node) / 2 - 1px);
+  border-top: 2px dashed rgba(184, 115, 51, 0.7);
+}
+
+.ng__label {
+  position: absolute;
+  top: calc(var(--node) + 0.5 * var(--u));
+  width: var(--node);
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--serif);
+  font-size: calc(1.04167 * var(--u)); /* 20 px */
+  font-weight: 700;
+  color: var(--t-text);
+}
+.ng__label--a { left: 0; }
+.ng__label--b { right: 0; }
+
+/* la pedina sta sul pallino A (stessa larghezza del pallino, così per andare su B basta spostarla di tutta la corsa meno un pallino) */
+.ng__pawn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--node);
+  height: var(--node);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 2s ease-in-out;
+}
+.ng__pawn svg { display: block; width: calc(1.35 * var(--u)); height: calc(1.9 * var(--u)); overflow: visible; fill: #f3e2c8; stroke: #6e4c2c; stroke-width: 0.8; stroke-linejoin: round; }
+.ng__pawn[data-at="b"] { transform: translateX(calc(var(--run) - var(--node))); }
+.ng__pawn.is-moving .ng__pawn-body { animation: ng-hop 0.5s ease-in-out 4; }
+@keyframes ng-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ng__pawn { transition: none; }
+  .ng__pawn.is-moving .ng__pawn-body { animation: none; }
+}

@@ -479,7 +479,6 @@
     window.clearTimeout(phraseTimer);
     phraseTimer = window.setTimeout(function () {
       if (run !== storyRun || at !== index) return;
-      if (part >= phrasesOf(STORY[at]).length - 1 && !STORY[at + 1]) return; // ultima frase dell'ultima immagine
       next.hidden = false;
       next.focus({ preventScroll: true });
     }, GUARD_MS);
@@ -624,7 +623,7 @@
 
   // Riquadro successivo: via quello di adesso (0,5 s), poi entra il nuovo (0,5 s)
   function goNext() {
-    if (!STORY[index + 1]) return;
+    if (!STORY[index + 1]) { closeStory(); return; } // dopo l'ultima frase, un clic chiude la storia (come Skip)
     if (STORY[index + 1].instant) { goInstant(); return; }
     var run = storyRun;
     index += 1;
@@ -647,21 +646,34 @@
     load(STORY[index]).then(function (u) { url = u; step(); });
   }
 
+  // Fine della storia (ultima frase + clic, oppure Skip/Esc in qualsiasi momento): il riquadro sfuma in 1,5 s,
+  // il fondo scuro resta (la home non si rivede) e compare la tavola del gioco dell'oca.
+  var board = document.getElementById("ng-board");
+  var pawn = document.getElementById("ng-pawn");
   function closeStory() {
-    if (story.hidden) return;
+    if (story.hidden || story.classList.contains("is-ending") || story.classList.contains("is-board")) return;
     var run = ++storyRun;
-    story.classList.remove("is-open");
-    document.body.classList.remove("ng-story-on");
-    menu.inert = false;
+    window.clearTimeout(phraseTimer);
+    story.classList.add("is-ending");
     window.setTimeout(function () {
       if (run !== storyRun) return;
-      story.hidden = true;
-      story.classList.remove("is-ready");
-      picture.classList.remove("is-in");
       clearOverlays();
+      picture.classList.remove("is-in");
+      story.classList.remove("is-ready", "is-ending");
+      story.classList.add("is-board");
+      board.hidden = false;
+      void board.offsetWidth;
+      board.classList.add("is-in");
     }, OUT_MS);
-    menu.querySelector('[data-action="new"]').focus({ preventScroll: true });
   }
+
+  // Tavola: la pedina sta su A; il clic su B la porta lì. Il clic su A non fa nulla.
+  document.getElementById("ng-node-b").addEventListener("click", function () {
+    if (pawn.getAttribute("data-at") === "b" || pawn.classList.contains("is-moving")) return;
+    pawn.classList.add("is-moving");
+    pawn.setAttribute("data-at", "b");
+    window.setTimeout(function () { pawn.classList.remove("is-moving"); }, reduceMotion ? 0 : 2000);
+  });
 
   modal.querySelector('[data-mode="adventure"]').addEventListener("click", openStory);
   // il tocco: se ne va e compare la striscia con la scritta; poco dopo il riquadro accetta il clic per andare avanti
