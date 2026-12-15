@@ -47,9 +47,10 @@
     {
       "id": "newHireDiary",
       "genere": "horror",
-      "minuti": null,
+      "tags": ["psychological"],
+      "minuti": 2,
       "incipit": null,
-      "testo": null
+      "testo": "testi/diario-di-un-nuovo-assunto.json"
     }
   ]
 }

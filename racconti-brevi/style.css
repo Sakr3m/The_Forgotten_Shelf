@@ -502,6 +502,23 @@
 
 .rb__placeholder { font-style: italic; color: var(--t-dim); }
 
+/* riga di data (diari) e linea di separazione tra le pagine */
+.rb__rbody p.rb__date {
+  margin-bottom: 0.52083vw;
+  font-size: calc(0.9375vw * var(--rb-zoom, 1)); /* 18 px a zoom medio */
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-bright);
+}
+
+.rb__rbody hr {
+  margin: 1.5625vw 0 1.5625vw;
+  height: 0;
+  border: 0;
+  border-top: 1px solid rgba(var(--t-main-rgb), 0.3);
+}
+
 /* ---------- Scelta della visualizzazione, sotto il selettore della lingua ----------
    Riquadro largo come il selettore della lingua (stessi bordi), con un'etichetta e tre voci che si possono cliccare per intero */
 /* ---------- Opzioni ----------

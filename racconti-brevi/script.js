@@ -505,8 +505,11 @@
         var code = textLang(data);
         els.rbody.textContent = "";
         data.testi[code].forEach(function (testo) {
+          // "---" = linea di separazione (es. tra le pagine di un diario); "## " all'inizio = riga di data o titoletto
+          if (testo === "---") { els.rbody.appendChild(document.createElement("hr")); return; }
           var p = document.createElement("p");
           p.lang = code;
+          if (testo.indexOf("## ") === 0) { p.className = "rb__date"; testo = testo.slice(3); }
           p.textContent = testo;
           els.rbody.appendChild(p);
         });
