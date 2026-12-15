@@ -153,6 +153,7 @@
   function setSide(right, save) {
     ui.classList.toggle("is-flipped", right);
     label(document.getElementById("rb-side-name"), right ? "rb.listToLeft" : "rb.listToRight");
+    if (typeof lookName === "function" && fan) lookName();
     if (save) {
       try { window.localStorage.setItem(SIDE_KEY, right ? "right" : "left"); } catch (e) { /* ignora */ }
     }
@@ -229,9 +230,12 @@
   // riga sotto i due pallini: dice cosa si sta toccando, a riposo lo stato
   function lookName() {
     var name = document.getElementById("rb-look-name");
+    var sideBtn = document.getElementById("rb-side");
     if (fan.matches(":hover") || fan.querySelector(":focus-visible")) {
       name.removeAttribute("data-i18n");
       name.textContent = tr("rb.textSize") + " " + zoomText(zoom);
+    } else if (sideBtn.matches(":hover, :focus-visible")) {
+      label(name, ui.classList.contains("is-flipped") ? "rb.listToLeft" : "rb.listToRight");
     } else {
       label(name, quiet || quietBtn.matches(":hover, :focus-visible") ? "rb.quiet" : "rb.allVisible");
     }
@@ -318,7 +322,7 @@
     var b = e.target.closest(".rb__size");
     if (b) setZoom(b.getAttribute("data-zoom"), true);
   });
-  [quietBtn, fan].forEach(function (el) {
+  [quietBtn, fan, document.getElementById("rb-side")].forEach(function (el) {
     ["pointerenter", "pointerleave", "focusin", "focusout"].forEach(function (type) {
       el.addEventListener(type, function () { window.setTimeout(lookName, 0); });
     });
