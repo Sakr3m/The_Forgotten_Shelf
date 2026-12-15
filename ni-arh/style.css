@@ -99,11 +99,11 @@
    La luce (bagliore, alone) arriva per ultima. */
 .logo__spike {
   filter: blur(calc(1.04167 * var(--u))) brightness(0.45) saturate(0.3); /* sfocatura 20 px */
-  transition: opacity 0.6s ease-out, filter 1.6s ease-out; /* diventa visibile in fretta, ma resta sfocato più a lungo */
+  transition: opacity 0.5s ease-out, filter 1s ease-out; /* diventa visibile in fretta, ma resta sfocato un po' più a lungo */
 }
 
 .logo__needle {
-  transition: opacity 1s ease 0.6s;
+  transition: opacity 1s ease 0.5s;
 }
 
 .ng.spike-on .logo__spike {
@@ -131,7 +131,7 @@
 }
 
 .ng.spike-on .logo__halo2 {
-  animation: ng-halo-in 1s ease 0.6s forwards, ng-breathe 6s ease-in-out 1.6s infinite;
+  animation: ng-halo-in 1s ease 0.5s forwards, ng-breathe 6s ease-in-out 1.5s infinite;
 }
 
 @keyframes ng-halo-in {
