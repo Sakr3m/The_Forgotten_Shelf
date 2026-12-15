@@ -323,47 +323,41 @@
 
   /* ----- disegno degli elenchi ----- */
 
-  var chipPrev = document.getElementById("rb-chip-prev");
-  var chipNext = document.getElementById("rb-chip-next");
+  /* ----- generi: una fila di pallini colorati; sotto, il nome del genere scelto (o di quello toccato) ----- */
+
+  var genreName = document.getElementById("rb-genre-name");
+
+  function genreKey(g) { return g === "all" ? "rb.all" : GENRE_KEY[g]; }
+
+  // riga sotto i pallini: a riposo il genere scelto, al passaggio del mouse quello che si sta toccando
+  function showGenre(g) {
+    label(genreName, genreKey(g));
+    if (g === "all") genreName.removeAttribute("data-genre");
+    else genreName.setAttribute("data-genre", g);
+  }
 
   function renderChips() {
     els.chips.textContent = "";
-    chipObserver.observe(els.chips);
     ["all"].concat(GENRES).forEach(function (g) {
-      var b = make("button", "rb__chip" + (filter === g ? " is-on" : ""), g === "all" ? "rb.all" : GENRE_KEY[g], g === "all" ? "" : g);
+      var b = make("button", "rb__dot" + (filter === g ? " is-on" : ""), "", g === "all" ? "" : g);
       b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", filter === g ? "true" : "false");
       b.setAttribute("data-filter", g);
+      b.setAttribute("data-i18n-label", genreKey(g));
+      b.setAttribute("aria-label", tr(genreKey(g)));
       els.chips.appendChild(b);
-      chipObserver.observe(b);
     });
-    layoutChips();
-  }
-
-  // Si vede un genere solo, al centro: le freccette passano al precedente o al successivo e filtrano l'elenco
-  var first = 0; // genere visibile (quello scelto)
-
-  function layoutChips() {
-    var kids = Array.prototype.slice.call(els.chips.children);
-    if (!kids.length) return;
-    kids.forEach(function (k) { k.hidden = false; });
-    first = Math.max(0, Math.min(first, kids.length - 1));
-    kids.forEach(function (k, i) { k.hidden = i !== first; });
-    chipPrev.disabled = first === 0;
-    chipNext.disabled = first === kids.length - 1;
-  }
-
-  // Un clic sposta di un genere alla volta
-  function stepChips(dir) {
-    var next = els.chips.children[first + dir];
-    if (!next) return;
-    first += dir;
-    layoutChips();
-    selectChip(next);
+    showGenre(filter);
   }
 
   function selectChip(chip) {
     filter = chip.getAttribute("data-filter");
-    Array.prototype.forEach.call(els.chips.children, function (c) { c.classList.toggle("is-on", c === chip); });
+    Array.prototype.forEach.call(els.chips.children, function (c) {
+      c.classList.toggle("is-on", c === chip);
+      c.setAttribute("aria-checked", c === chip ? "true" : "false");
+    });
+    showGenre(filter);
     renderList();
     els.plist.scrollTop = 0;
     updateBar();
@@ -403,9 +397,6 @@
   if (window.ResizeObserver) new ResizeObserver(refit).observe(els.plist);
   window.addEventListener("resize", refit);
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", refit);
-
-  // ricalcola quando cambiano le scritte (lingua, font) o la grandezza della finestra
-  var chipObserver = window.ResizeObserver ? new ResizeObserver(layoutChips) : { observe: function () {} };
 
   // Ordine alfabetico del titolo nella lingua scelta
   function sorted() {
@@ -592,8 +583,18 @@
 
   /* ----- eventi ----- */
 
+  ["pointerover", "focusin"].forEach(function (type) {
+    els.chips.addEventListener(type, function (e) {
+      var d = e.target.closest(".rb__dot");
+      if (d) showGenre(d.getAttribute("data-filter"));
+    });
+  });
+  ["pointerleave", "focusout"].forEach(function (type) {
+    els.chips.addEventListener(type, function () { showGenre(filter); });
+  });
+
   els.chips.addEventListener("click", function (e) {
-    var b = e.target.closest(".rb__chip");
+    var b = e.target.closest(".rb__dot");
     if (b) selectChip(b);
   });
 
@@ -607,9 +608,6 @@
 
   document.addEventListener("click", function (e) { if (!e.target.closest(".rb__ver")) closeVers(null); });
 
-  chipPrev.addEventListener("click", function () { stepChips(-1); });
-  chipNext.addEventListener("click", function () { stepChips(1); });
-  window.addEventListener("resize", layoutChips);
 
   // Il titolo "Racconti brevi" riporta la riflessione
   document.getElementById("rb-home").addEventListener("click", function () { setState("preface"); });

@@ -120,8 +120,8 @@
 
 /* Colori dei generi */
 [data-genre="psychological"] { --genre: #8b7fe0; --genre-text: #8b7fe0; --genre-soft: rgba(139, 127, 224, 0.26); }
-[data-genre="romance"]       { --genre: #e0708f; --genre-text: #e0708f; --genre-soft: rgba(224, 112, 143, 0.26); }
-[data-genre="horror"]        { --genre: #b3222c; --genre-text: #e0535d; --genre-soft: rgba(179, 34, 44, 0.32); }
+[data-genre="romance"]       { --genre: #f291b5; --genre-text: #f291b5; --genre-soft: rgba(242, 145, 181, 0.24); }
+[data-genre="horror"]        { --genre: #a3131f; --genre-text: #dc3d44; --genre-soft: rgba(163, 19, 31, 0.38); }
 [data-genre="legend"]        { --genre: #52b2e2; --genre-text: #52b2e2; --genre-soft: rgba(82, 178, 226, 0.26); }
 [data-genre="elegy"]         { --genre: #d9a441; --genre-text: #d9a441; --genre-soft: rgba(217, 164, 65, 0.24); }
 [data-genre="thriller"]      { --genre: #4fb58a; --genre-text: #4fb58a; --genre-soft: rgba(79, 181, 138, 0.24); }
@@ -207,85 +207,55 @@
 .rb__panel {
   position: absolute;
   left: 2.60417vw;
-  top: 11.19792vw; /* 215 px: la scritta del genere sta 30 px sotto il titolo */
+  top: 10.67708vw; /* 205 px: i pallini dei generi stanno sotto il titolo come quelli delle opzioni (34 px tra le scritte e il pallino) */
   bottom: 7.5vw;
   width: 18.22917vw; /* 350 px: esattamente la larghezza del lettore musicale (da 50 a 400) */
   display: flex;
   flex-direction: column;
 }
 
-.rb__chipbar {
+/* Generi: una fila di pallini colorati (30 px, 15 px tra uno e l'altro, tutti nella colonna da 350).
+   Le distanze sono quelle delle opzioni a destra: titolo, 26 px, pallini, 9 px, nome, 31 px, poi quello che segue */
+.rb__dots {
   display: flex;
-  align-items: center;
-  margin-bottom: 1.14583vw;
-}
-
-.rb__chips {
-  flex: 1;
-  min-width: 0;
-  margin: 0 0.52083vw;
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 0.52083vw;
   justify-content: center;
-  overflow: hidden;
+  gap: 0.78125vw;
+  margin-top: 1.35417vw;
 }
 
-.rb__chip { flex: none; white-space: nowrap; }
-.rb__chip[hidden] { display: none; }
-
-/* freccette ai lati dei generi: spente quando non c'e' altro da scoprire da quella parte */
-.rb__arrow {
+.rb__dot {
+  position: relative;
   flex: none;
   width: 1.5625vw;
   height: 1.5625vw;
   padding: 0;
-  color: var(--t-text);
-  background: transparent;
-  border: 2px solid var(--t-edge);
+  background: var(--genre, var(--t-light));
+  border: 2px solid transparent;
   border-radius: 50%;
   cursor: pointer;
-  transition: opacity 0.3s ease, color 0.3s ease, filter 0.3s ease;
+  opacity: 0.8;
+  transition: opacity 0.3s ease, transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.rb__dot:hover,
+.rb__dot:focus-visible { opacity: 1; transform: scale(1.18); outline: none; }
+.rb__dot.is-on {
+  opacity: 1;
+  border-color: var(--t-bright);
+  box-shadow: 0 0 0.72917vw var(--genre, rgba(var(--t-halo-rgb), 0.45));
 }
 
-/* la freccia e' disegnata, cosi' sta esattamente al centro del cerchio */
-.rb__arrow svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.rb__arrow:hover:not(:disabled),
-.rb__arrow:focus-visible { color: var(--t-bright); filter: drop-shadow(0 0 0.41667vw rgba(var(--t-halo-rgb), 0.6)); outline: none; }
-.rb__arrow:disabled { opacity: 0.25; cursor: default; }
-
-.rb__chip {
-  position: relative;
-  padding: 0.3125vw 0.83333vw 0.41667vw;
+/* nome del genere: come il nome dell'opzione scelta a destra (20 px corsivo, 9 px sotto i pallini) */
+.rb__genre-name {
+  margin: 0.36458vw 0 1.25vw; /* 7 px sotto i pallini (15 px visibili) e 24 px prima della lista (39 px visibili) */
+  text-align: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: 1.04167vw;
+  line-height: 1.5625vw;
   font-style: italic;
   font-weight: 700;
-  color: var(--t-dim);
-  background: transparent;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  cursor: pointer;
-  transition: color 0.3s ease, text-shadow 0.3s ease;
-}
-
-.rb__chip:hover,
-.rb__chip:focus-visible { color: var(--t-bright); outline: none; }
-
-.rb__chip.is-on {
-  color: var(--t-bright);
-  border-bottom-color: var(--genre, var(--t-main));
-  text-shadow: 0 0 0.72917vw var(--genre, var(--t-halo));
+  white-space: nowrap;
+  color: var(--genre-text, var(--t-bright));
+  transition: color 0.3s ease;
 }
 
 .rb__listwrap {
@@ -769,7 +739,7 @@
 .rb__ui.is-flipped[data-view="cards"] .rb__row { padding: 0.78125vw; border-left: 1px solid #2c2c36; border-right: 3px solid var(--genre); }
 
 /* Giapponese, cinese e coreano non hanno il corsivo: restano dritti, con un po' di spazio tra i segni */
-.rb__chip:lang(ja), .rb__chip:lang(zh), .rb__chip:lang(ko),
+.rb__genre-name:lang(ja), .rb__genre-name:lang(zh), .rb__genre-name:lang(ko),
 .rb__opt-value:lang(ja), .rb__opt-value:lang(zh), .rb__opt-value:lang(ko),
 .rb__time:lang(ja), .rb__time:lang(zh), .rb__time:lang(ko),
 .rb__card-text:lang(ja), .rb__card-text:lang(zh), .rb__card-text:lang(ko) {
