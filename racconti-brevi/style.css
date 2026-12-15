@@ -119,13 +119,13 @@
 .rb__ui > * { pointer-events: auto; }
 
 /* Colori dei generi */
-[data-genre="psychological"] { --genre: #8b7fe0; --genre-text: #8b7fe0; --genre-soft: rgba(139, 127, 224, 0.26); }
+[data-genre="psychological"] { --genre: #3f78c0; --genre-text: #3f78c0; --genre-soft: rgba(63, 120, 192, 0.30); }
 [data-genre="romance"]       { --genre: #f291b5; --genre-text: #f291b5; --genre-soft: rgba(242, 145, 181, 0.24); }
-[data-genre="horror"]        { --genre: #a3131f; --genre-text: #dc3d44; --genre-soft: rgba(163, 19, 31, 0.38); }
-[data-genre="legend"]        { --genre: #52b2e2; --genre-text: #52b2e2; --genre-soft: rgba(82, 178, 226, 0.26); }
-[data-genre="elegy"]         { --genre: #d9a441; --genre-text: #d9a441; --genre-soft: rgba(217, 164, 65, 0.24); }
-[data-genre="thriller"]      { --genre: #4fb58a; --genre-text: #4fb58a; --genre-soft: rgba(79, 181, 138, 0.24); }
-[data-genre="surreal"]       { --genre: #b4c84a; --genre-text: #b4c84a; --genre-soft: rgba(180, 200, 74, 0.22); }
+[data-genre="horror"]        { --genre: #8f0f1a; --genre-text: #d0353c; --genre-soft: rgba(143, 15, 26, 0.40); }
+[data-genre="legend"]        { --genre: #d9a441; --genre-text: #d9a441; --genre-soft: rgba(217, 164, 65, 0.24); }
+[data-genre="elegy"]         { --genre: #d63f9e; --genre-text: #d63f9e; --genre-soft: rgba(214, 63, 158, 0.26); }
+[data-genre="thriller"]      { --genre: #ec7a2c; --genre-text: #ec7a2c; --genre-soft: rgba(236, 122, 44, 0.24); }
+[data-genre="surreal"]       { --genre: #38c9b9; --genre-text: #38c9b9; --genre-soft: rgba(56, 201, 185, 0.24); }
 
 /* La lista si vede sempre, il testo di un racconto solo quando è aperto */
 .rb__reader {
