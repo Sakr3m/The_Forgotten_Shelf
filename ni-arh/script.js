@@ -383,6 +383,7 @@
   var story = document.getElementById("ng-story");
   var picture = document.getElementById("ng-picture");
   var caption = document.getElementById("ng-caption");
+  var words = document.getElementById("ng-words");
   var skip = document.getElementById("ng-story-skip");
   var tap = document.getElementById("ng-tap");
 
@@ -393,7 +394,7 @@
   var storyRun = 0; // cambia a ogni apertura/chiusura: un caricamento vecchio non fa più nulla
 
   function showPanel(panel, done) {
-    caption.textContent = panel.text || "";
+    words.textContent = panel.text || "";
     caption.hidden = true;               // compare solo dopo il tocco
     caption.classList.remove("is-in");
     tap.hidden = true;
@@ -422,7 +423,7 @@
       skip.focus({ preventScroll: true });
       void picture.offsetWidth; // l'immagine può essere appena diventata visibile: senza questo niente dissolvenza
       if (hasPicture) picture.classList.add("is-in"); // l'immagine, insieme al riquadro
-      if (caption.textContent) {                      // e il tocco che invita a cliccare
+      if (words.textContent) {                      // e il tocco che invita a cliccare
         tap.hidden = false;
         void tap.offsetWidth;
         tap.classList.add("is-in");
