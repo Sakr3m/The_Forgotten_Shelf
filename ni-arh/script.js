@@ -396,7 +396,7 @@
   var next = document.getElementById("ng-next"); // tutto il riquadro: dopo la scritta, un clic passa avanti
 
   // Sequenza dopo "Adventure": 1) finestra, logo e menu sfumano (1,5 s); 2) a immagine arrivata compare il
-  // riquadro (1,5 s) e insieme l'immagine (2 s); 3) mezzo secondo prima che l'immagine sia comparsa entra il tocco (0,5 s); 4) tocco: la scritta (1 s);
+  // riquadro (1,5 s) e insieme l'immagine (2 s); 3) un secondo prima che l'immagine sia comparsa entra il tocco (1 s), così arriva al culmine insieme a lei; 4) tocco: la scritta (1 s);
   // 5) altro clic: l'immagine sfuma (0,5 s) ed entra la successiva (0,5 s), con la sua scritta che entra insieme in 0,5 s. Le durate stanno anche in style.css.
   // Sono solo dissolvenze (nessun movimento): valgono anche con "meno animazioni".
   var OUT_MS = 1500, PICTURE_MS = 2000, SWAP_MS = 500;
@@ -539,12 +539,12 @@
       else window.setTimeout(function () { openCaption(run, at); }, ms + 1000);
       return;
     }
-    window.setTimeout(function () { // il tocco parte 0,5 s prima che l'immagine finisca di comparire
+    window.setTimeout(function () { // il tocco (fade di 1 s) parte 1 s prima che l'immagine sia comparsa: finisce proprio con lei
       if (run !== storyRun || at !== index) return;
       tap.hidden = false;
       void tap.offsetWidth;
       tap.classList.add("is-in");
-    }, Math.max(0, ms - 500));
+    }, Math.max(0, ms - 1000));
   }
 
   // Il riquadro sta a metà altezza tra il lettore audio (in alto) e la barra del Muro dei Desideri (in basso)

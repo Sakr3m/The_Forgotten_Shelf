@@ -441,7 +441,7 @@
 }
 
 .ng__tap[hidden] { display: none; }
-.ng__tap.is-in { opacity: 1; transition: opacity 0.5s ease; }
+.ng__tap.is-in { opacity: 1; transition: opacity 1s ease; }
 .ng__tap svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .ng__tap:focus-visible { outline: 2px solid var(--t-bright); outline-offset: 2px; }
 
