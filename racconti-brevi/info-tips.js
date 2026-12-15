@@ -1,0 +1,15 @@
+/* Elementi di Racconti brevi che il pulsante Info sa spiegare: [selettore, chiave] (testi: info.<chiave> in js/i18n.js).
+   Conta l'elemento più interno: un racconto dentro la lista spiega il racconto, non la lista. */
+window.TFS_INFO_TIPS = [
+  [".rb__ver", "rbVer"],       // pallino V1 / V2
+  [".rb__dot", "rbDots"],      // pallini dei generi
+  [".rb__row", "rbRow"],       // un racconto della lista
+  [".rb__panel", "rbList"],    // il resto della colonna (lista, barra, spazi)
+  [".rb__home", "rbHome"],     // titolo "Racconti brevi"
+  [".rb__reader", "rbReader"], // il testo del racconto
+  [".rb__intro", "rbIntro"],   // la riflessione iniziale
+  [".rb__view", "rbViews"],    // i tre aspetti della lista
+  [".rb__zoom", "rbSize"],     // grandezza del testo
+  [".rb__quiet", "rbQuiet"],   // lettura tranquilla
+  [".rb__side", "rbSide"]      // lista a destra / a sinistra
+];

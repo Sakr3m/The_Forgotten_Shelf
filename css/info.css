@@ -1,0 +1,98 @@
+/* Pulsante Info: pop-up iniziale e fumetti informativi.
+   Il font è lo stesso per entrambi: un corsivo elegante e un po' particolare, diverso da tutto il resto del sito.
+   Misure a 1920 px, scritte in vw (px / 19,2). */
+
+.info-pop,
+.info-tip {
+  position: fixed;
+  z-index: 60;
+  box-sizing: border-box;
+  max-width: 15.625vw; /* 300 px */
+  padding: 0.52083vw 0.78125vw; /* 10 px 15 px */
+  font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.78125vw; /* 15 px */
+  line-height: 1.5;
+  text-align: left;
+  color: var(--t-bright);
+  background: #000;
+  border: 1px solid var(--t-light);
+  border-radius: 0.52083vw;
+  box-shadow: 0 0 0.9375vw rgba(var(--t-halo-rgb), 0.35);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.info-pop.is-on,
+.info-tip.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0s;
+}
+
+/* Pop-up iniziale: sopra il pulsante Info, con una x per chiuderlo */
+.info-pop { max-width: 17.70833vw; padding-right: 2.08333vw; } /* 340 px */
+.info-pop.is-on { pointer-events: auto; }
+
+.info-pop__close {
+  position: absolute;
+  top: 0.26042vw;
+  right: 0.26042vw;
+  width: 1.30208vw;
+  height: 1.30208vw;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.97656vw;
+  line-height: 1;
+  color: var(--t-text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+.info-pop__close:hover,
+.info-pop__close:focus-visible { color: var(--t-bright); outline: none; }
+
+/* Fumetto: una freccina punta verso il mouse (--ax = posizione orizzontale della punta) */
+.info-tip::after {
+  content: "";
+  position: absolute;
+  left: var(--ax, 50%);
+  width: 0.52083vw;
+  height: 0.52083vw;
+  margin-left: -0.26042vw;
+  background: #000;
+  border: 1px solid var(--t-light);
+  border-top: 0;
+  border-left: 0;
+  transform: rotate(45deg);
+  bottom: -0.30208vw;
+}
+.info-tip.is-below::after {
+  bottom: auto;
+  top: -0.30208vw;
+  transform: rotate(225deg);
+}
+
+/* Con le informazioni accese gli elementi spiegabili hanno il cursore "aiuto" */
+body.is-info [data-info],
+body.is-info .music,
+body.is-info .music *,
+body.is-info .lang,
+body.is-info .lang *,
+body.is-info .round-link,
+body.is-info .wall { cursor: help; }
+
+@media (prefers-reduced-motion: reduce) {
+  .info-pop, .info-tip { transition: none; }
+}
+
+/* Il pulsante Info acceso resta illuminato */
+.round-link--info.is-on {
+  color: var(--t-bright);
+  border-color: var(--t-light);
+  box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.5);
+}
