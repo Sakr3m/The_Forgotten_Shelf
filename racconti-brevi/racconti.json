@@ -11,9 +11,9 @@
     {
       "id": "blindMirror",
       "genere": "psychological",
-      "minuti": null,
+      "minuti": 3,
       "incipit": null,
-      "testo": null
+      "testo": "testi/lo-specchio-cieco.json"
     },
     {
       "id": "wrongHour",
