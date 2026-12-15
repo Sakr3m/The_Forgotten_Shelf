@@ -330,6 +330,18 @@
 .ng__picture { display: block; width: 100%; height: 100%; object-fit: cover; } /* riempie il riquadro: un 16:9 perde circa 4 px per lato */
 .ng__picture[hidden] { display: none; }
 
+/* effetto malinconico, molto leggero: colori un po' spenti e più scuri; sopra, un velo freddo e un'ombra appena accennata ai bordi */
+.ng__picture { filter: saturate(0.82) contrast(1.04) brightness(0.94); }
+.ng__frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.22) 100%),
+    rgba(70, 90, 120, 0.1);
+  pointer-events: none;
+}
+
 /* la scritta sta in basso al centro; dietro e sotto ha una nebbia scura che sfuma allontanandosi.
    La nebbia è grande quanto la scritta: frase corta, l'immagine resta quasi tutta nitida; frase lunga, banco denso */
 .ng__caption {
