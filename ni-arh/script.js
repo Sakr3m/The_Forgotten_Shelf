@@ -441,6 +441,7 @@
   }
 
   var part = 0;          // frase mostrata del riquadro attuale
+  var pendingSwap = null; // cambio d'immagine rimandato: parte nell'istante in cui comincia la frase successiva (riquadro 4)
   var phraseTimer = 0;
   var GUARD_MS = 1000;   // dopo una frase il clic-avanti riparte dopo 1 s: un doppio clic non salta la frase
 
@@ -508,6 +509,7 @@
     window.clearTimeout(phraseTimer);
     phraseTimer = window.setTimeout(function () {
       if (run !== storyRun || at !== index) return;
+      if (pendingSwap) { var swapNow = pendingSwap; pendingSwap = null; swapNow(); } // l'immagine nuova arriva proprio quando comincia a scriversi la frase
       renderWords(list[part]);
       words.classList.remove("is-out");
       armNext(run, at);
@@ -525,6 +527,7 @@
     words.classList.remove("is-out");
     words.removeAttribute("data-i18n");
     part = 0;
+    pendingSwap = null;
     window.clearTimeout(phraseTimer);
   }
 
@@ -586,9 +589,10 @@
     load(STORY[0]).then(function (u) { url = u; step(); });
   }
 
-  // Riquadro che prosegue il precedente: la scritta passa alla prima frase della nuova e l'immagine cambia di colpo proprio quando quella frase finisce di comparire
+  // Riquadro che prosegue il precedente: la scritta passa alla sua prima frase (sull'immagine vecchia) e l'immagine cambia di colpo quando comincia la seconda frase
   function goInstant() {
     var run = storyRun;
+    pendingSwap = null;
     index += 1;
     var at = index;
     next.hidden = true;
@@ -604,15 +608,14 @@
         if (run !== storyRun || at !== index) return;
         phraseTimer = window.setTimeout(function () {
           if (run !== storyRun || at !== index) return;
-          var ms = renderWords(phrasesOf(STORY[at])[0]);
+          renderWords(phrasesOf(STORY[at])[0]);
           words.classList.remove("is-out");
           armNext(run, at);
-          // l'immagine cambia di colpo nell'istante in cui la frase finisce di comparire
-          window.setTimeout(function () {
-            if (run !== storyRun || at !== index) return;
+          // la prima frase si scrive ancora sull'immagine vecchia; l'immagine cambia di colpo quando comincia la seconda (vedi nextPhrase)
+          pendingSwap = function () {
             frameEl.setAttribute("data-look", STORY[at].look);
             if (url) picture.src = url;
-          }, ms);
+          };
         }, 200);
       }
       var probe = new Image();
