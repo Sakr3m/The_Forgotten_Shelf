@@ -648,7 +648,7 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
 
 
 /* ---------- Dopo la storia: il gioco dell'oca (per ora due pallini e una pedina) ----------
-   Il riquadro della storia sfuma via in 1,5 s (.is-ending); il fondo scuro resta, così la home non si rivede; poi compare la tavola in 1 s. */
+   Le misure sono in vw come i pallini in basso (non in --u), così a 1920 px sono 50 px esatti con qualsiasi altezza di finestra. Il riquadro della storia sfuma via in 1,5 s (.is-ending); il fondo scuro resta, così la home non si rivede; poi compare la tavola in 1 s. */
 .ng__story.is-ending .ng__box { opacity: 0; visibility: visible; transition: opacity 1.5s ease; pointer-events: none; }
 .ng__story.is-board .ng__box { display: none; }
 
@@ -658,8 +658,8 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
 
 /* 1000 px di larghezza: la zona dove si gioca. I pallini sono da 50 px, come quelli in basso a sinistra */
 .ng__track {
-  --node: calc(2.60417 * var(--u));      /* 50 px */
-  --run: calc(52.08333 * var(--u));      /* 1000 px */
+  --node: 2.60417vw;      /* 50 px */
+  --run: 52.08333vw;      /* 1000 px */
   position: relative;
   width: var(--run);
   height: var(--node);
@@ -685,19 +685,19 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
 /* linea tratteggiata tra i due pallini */
 .ng__path {
   position: absolute;
-  left: calc(var(--node) + 0.8 * var(--u));
-  right: calc(var(--node) + 0.8 * var(--u));
+  left: calc(var(--node) + 0.8vw);
+  right: calc(var(--node) + 0.8vw);
   top: calc(var(--node) / 2 - 1px);
   border-top: 2px dashed rgba(184, 115, 51, 0.7);
 }
 
 .ng__label {
   position: absolute;
-  top: calc(var(--node) + 0.5 * var(--u));
+  top: calc(var(--node) + 0.5vw);
   width: var(--node);
   text-align: center;
   font-family: "Cormorant Garamond", var(--serif);
-  font-size: calc(1.04167 * var(--u)); /* 20 px */
+  font-size: 1.04167vw; /* 20 px */
   font-weight: 700;
   color: var(--t-text);
 }
@@ -717,7 +717,7 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   pointer-events: none;
   transition: transform 2s ease-in-out;
 }
-.ng__pawn svg { display: block; width: calc(1.35 * var(--u)); height: calc(1.9 * var(--u)); overflow: visible; fill: #f3e2c8; stroke: #6e4c2c; stroke-width: 0.8; stroke-linejoin: round; }
+.ng__pawn svg { display: block; width: 1.35vw; height: 1.9vw; overflow: visible; fill: #f3e2c8; stroke: #6e4c2c; stroke-width: 0.8; stroke-linejoin: round; }
 .ng__pawn[data-at="b"] { transform: translateX(calc(var(--run) - var(--node))); }
 .ng__pawn.is-moving .ng__pawn-body { animation: ng-hop 0.5s ease-in-out 4; }
 @keyframes ng-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
