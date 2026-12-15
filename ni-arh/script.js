@@ -396,8 +396,8 @@
   var next = document.getElementById("ng-next"); // tutto il riquadro: dopo la scritta, un clic passa avanti
 
   // Sequenza dopo "Adventure": 1) finestra, logo e menu sfumano (1,5 s); 2) a immagine arrivata compare il
-  // riquadro (1,5 s) e insieme l'immagine (2 s); 3) a immagine comparsa entra il tocco (1 s); 4) tocco: la scritta (1 s);
-  // 5) altro clic: l'immagine sfuma (0,5 s) ed entra la successiva (0,5 s). Le durate stanno anche in style.css.
+  // riquadro (1,5 s) e insieme l'immagine (2 s); 3) a immagine comparsa entra il tocco (0,5 s); 4) tocco: la scritta (1 s);
+  // 5) altro clic: l'immagine sfuma (0,5 s) ed entra la successiva (0,5 s), con la sua scritta che entra insieme in 0,5 s. Le durate stanno anche in style.css.
   // Sono solo dissolvenze (nessun movimento): valgono anche con "meno animazioni".
   var OUT_MS = 1500, PICTURE_MS = 2000, SWAP_MS = 500;
   var storyRun = 0; // cambia a ogni apertura/chiusura: un caricamento vecchio non fa più nulla
@@ -458,7 +458,7 @@
       text.split(/(\s+)/).forEach(function (t) { segs.push({ t: t, word: /\S/.test(t) }); });
     }
     var count = segs.filter(function (s) { return s.word; }).length || 1;
-    var step = reduceMotion ? 0 : Math.max(20, Math.min(90, 1400 / count)); // a scalare, ma tutta la frase entra in circa 2 s
+    var step = reduceMotion ? 0 : Math.max(15, 1500 / Math.max(count - 1, 1)); // a scalare: l'ultima parola parte a 1,5 s e finisce a 2,5 s, quindi tutta la frase entra in 2,5 s
     words.setAttribute("data-i18n", key); // così cambia da sola se si cambia lingua
     words.textContent = "";
     var i = 0, delay = 0;
@@ -485,9 +485,10 @@
   }
 
   // Prima frase: la striscia con la nebbia entra in 1 s e le parole arrivano a scalare
-  function openCaption(run, at) {
+  function openCaption(run, at, fast) { // fast: la striscia entra in 0,5 s (insieme all'immagine nuova) invece di 1 s
     if (run !== storyRun || at !== index) return;
     part = 0;
+    caption.style.transitionDuration = fast ? "0.5s" : "";
     renderWords(phrasesOf(STORY[at])[0]);
     caption.hidden = false;
     void caption.offsetWidth;
@@ -496,7 +497,7 @@
     armNext(run, at);
   }
 
-  // Frase successiva: la vecchia sfuma (0,4 s), poi entra la nuova
+  // Frase successiva: la vecchia sfuma (0,5 s) e subito dopo entra la nuova
   function nextPhrase() {
     var run = storyRun, at = index;
     var list = phrasesOf(STORY[at]);
@@ -510,7 +511,7 @@
       renderWords(list[part]);
       words.classList.remove("is-out");
       armNext(run, at);
-    }, 400);
+    }, 500);
   }
 
   // Azzera scritta, tocco e clic-avanti
@@ -528,13 +529,14 @@
   }
 
   // Dopo che l'immagine è comparsa: se il riquadro ha una scritta, entra il tocco
-  function afterPicture(run, ms) {
+  function afterPicture(run, ms, withPicture) { // withPicture: la scritta entra insieme all'immagine (cambio di riquadro)
     var panel = STORY[index];
     if (STORY[index + 1]) load(STORY[index + 1]); // la prossima intanto si scarica
     if (!phrasesOf(panel).length) return;
     var at = index;
-    if (panel.auto) { // niente tocco: 1 s dopo che l'immagine è comparsa entra da sola la scritta
-      window.setTimeout(function () { openCaption(run, at); }, ms + 1000);
+    if (panel.auto) { // niente tocco: entra da sola, 1 s dopo che l'immagine è comparsa (subito, se l'immagine è appena cambiata)
+      if (withPicture) openCaption(run, at, true);
+      else window.setTimeout(function () { openCaption(run, at); }, ms + 1000);
       return;
     }
     window.setTimeout(function () {
@@ -591,7 +593,7 @@
     var at = index;
     next.hidden = true;
     part = 0;
-    words.style.transitionDuration = "0.2s"; // cambio rapido: anche la frase se ne va in 0,2 s invece di 0,4 s
+    words.style.transitionDuration = "0.2s"; // cambio rapido: anche la frase se ne va in 0,2 s invece di 0,5 s
     words.classList.add("is-out");
     window.clearTimeout(phraseTimer);
     skip.focus({ preventScroll: true });
@@ -633,7 +635,7 @@
       place(url, function () {
         if (run !== storyRun) return;
         if (url) fadeInPicture(SWAP_MS / 1000);
-        afterPicture(run, SWAP_MS);
+        afterPicture(run, SWAP_MS, true);
       });
     }
     window.setTimeout(step, SWAP_MS);

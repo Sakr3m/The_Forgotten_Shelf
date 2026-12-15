@@ -387,9 +387,9 @@
 .ng__caption[hidden] { display: none; }
 
 /* le parole entrano a scalare: dissolvenza con una leggera sfocatura che si schiarisce (nessun movimento) */
-.ng__w { opacity: 0; animation: ng-word 0.9s ease forwards; }
+.ng__w { opacity: 0; animation: ng-word 1s ease forwards; }
 @keyframes ng-word { from { opacity: 0; filter: blur(0.15em); } to { opacity: 1; filter: blur(0); } }
-.ng__words { transition: opacity 0.4s ease; }
+.ng__words { transition: opacity 0.5s ease; }
 .ng__words.is-out { opacity: 0; }
 .ng__caption { opacity: 0; }
 .ng__caption.is-in { opacity: 1; transition: opacity 1s ease; }
@@ -439,7 +439,7 @@
 }
 
 .ng__tap[hidden] { display: none; }
-.ng__tap.is-in { opacity: 1; transition: opacity 1s ease; }
+.ng__tap.is-in { opacity: 1; transition: opacity 0.5s ease; }
 .ng__tap svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .ng__tap:focus-visible { outline: 2px solid var(--t-bright); outline-offset: 2px; }
 
