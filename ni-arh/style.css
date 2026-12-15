@@ -361,6 +361,8 @@
   font-family: "Almendra", "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); /* font della storia scritta; le altre scritture ripiegano su Cormorant */
   font-size: calc(1.30208 * var(--u)); /* 25 px */
   font-weight: 400;
+  font-variant-ligatures: none; /* Almendra unisce "st" con un arco a pallino: lo togliamo, le lettere restano separate */
+  font-feature-settings: "liga" 0, "clig" 0, "dlig" 0, "hlig" 0, "calt" 0;
   line-height: 1.4;
   color: var(--t-bright);
 }
