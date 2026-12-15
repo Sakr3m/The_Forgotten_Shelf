@@ -331,14 +331,14 @@
 .ng__picture[hidden] { display: none; }
 
 /* effetto malinconico, molto leggero: colori un po' spenti e più scuri; sopra, un velo freddo e un'ombra appena accennata ai bordi */
-.ng__picture { filter: saturate(0.7) contrast(1.1) brightness(0.9); }
+.ng__picture { filter: saturate(0.1) contrast(1.6) brightness(0.6); /* PROVA ESAGERATA: tornare a 0.7 / 1.1 / 0.9 */ }
 .ng__frame::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35) 100%),
-    rgba(70, 90, 120, 0.1);
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.85) 100%),
+    rgba(255, 0, 0, 0.3); /* PROVA: velo rosso, tornare a rgba(70, 90, 120, 0.1) */
   pointer-events: none;
 }
 
