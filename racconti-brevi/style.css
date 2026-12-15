@@ -600,7 +600,7 @@
 }
 
 .rb__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
-.rb__opt-value { font-variant-numeric: lining-nums; margin-top: 0.46875vw; font-style: italic; color: var(--t-text); }
+.rb__opt-value { display: flex; justify-content: center; /* se la riga e' piu' larga della colonna esce da entrambi i lati, non solo a destra */ font-variant-numeric: lining-nums; margin-top: 0.46875vw; font-style: italic; color: var(--t-text); }
 
 .rb__pals {
   display: flex;
