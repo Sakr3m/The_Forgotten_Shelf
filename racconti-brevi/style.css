@@ -454,14 +454,20 @@
   left: 50%;
   top: 5.20833vw; /* 100 px: il titolo del racconto ha il centro alla stessa altezza di "Racconti brevi" */
   bottom: 7.5vw;
-  width: 41.66667vw; /* 800 px: dentro la pagina (testo largo 760 px) */
-  margin-left: -20.83333vw;
-  padding: 2.60417vw 1.04167vw 2.08333vw;
+  width: 42.1875vw; /* 810 px: la barra di scorrimento (5 px) sta a 30 px dalla prima barretta; il testo resta largo 760 px */
+  margin-left: -21.09375vw;
+  padding: 2.60417vw 1.04167vw 2.08333vw 1.30208vw; /* 20 px a destra (poi la barra), 25 a sinistra: il testo resta centrato */
   overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - 3.125vw), transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - 3.125vw), transparent 100%);
+}
+
+/* Barra di scorrimento: 5 px; la corsa parte dall'altezza delle barrette (il lettore comincia 50 px sopra) */
+.rb__reader::-webkit-scrollbar { width: 0.26042vw; }
+.rb__reader::-webkit-scrollbar-track { background: transparent; margin-top: 2.60417vw; }
+.rb__reader::-webkit-scrollbar-thumb { background: rgba(var(--t-main-rgb), 0.5); border-radius: 0.15625vw; }
+@supports not selector(::-webkit-scrollbar) {
+  .rb__reader { scrollbar-width: thin; scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent; }
 }
 
 .rb__rtitle {
