@@ -330,6 +330,71 @@
 }
 
 .ng__caption[hidden] { display: none; }
+.ng__caption { opacity: 0; }
+.ng__caption.is-in { opacity: 1; transition: opacity 0.6s ease; }
+
+/* Skip: pallino in alto a destra del riquadro storia */
+.ng__skip {
+  position: absolute;
+  top: calc(1.04167 * var(--u));   /* 20 px */
+  right: calc(1.04167 * var(--u));
+  z-index: 1;
+  width: calc(3.64583 * var(--u)); /* 70 px */
+  height: calc(3.64583 * var(--u));
+  padding: 0;
+  border: 2px solid #b87333;
+  border-radius: 50%;
+  background: rgba(5, 3, 2, 0.75);
+  color: var(--t-text);
+  font-family: "TFS Stencil", "Cormorant Garamond", var(--serif);
+  font-size: calc(1.04167 * var(--u)); /* 20 px */
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ng__skip:hover, .ng__skip:focus-visible { background: #b87333; color: #0b0806; outline: none; }
+
+/* Il tocco: mano che batte e cerchi che si allargano, in basso al centro dell'immagine */
+.ng__tap {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1.5625 * var(--u));  /* 30 px */
+  width: calc(6.25 * var(--u));     /* 120 px */
+  height: calc(6.25 * var(--u));
+  margin-left: calc(-3.125 * var(--u));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(5, 3, 2, 0.7) 0%, rgba(5, 3, 2, 0.45) 45%, transparent 70%);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.ng__tap[hidden] { display: none; }
+.ng__tap.is-in { opacity: 1; transition: opacity 1s ease; }
+.ng__tap svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ng__tap:focus-visible { outline: 2px solid var(--t-bright); outline-offset: 2px; }
+
+.ng__hand { fill: #f3e2c8; stroke: #6e4c2c; stroke-width: 2.5; stroke-linejoin: round; transform-origin: 44px 30px; animation: ng-press 1.4s ease-in-out infinite; }
+.ng__wave { fill: none; stroke: #e6a064; stroke-width: 3; transform-origin: 44px 30px; animation: ng-wave 1.4s ease-out infinite; }
+.ng__wave--2 { animation-delay: 0.35s; opacity: 0; }
+
+@keyframes ng-press {
+  0%, 100% { transform: translate(0, 6px); }
+  35%      { transform: translate(0, 0) scale(0.92); }
+  60%      { transform: translate(0, 6px); }
+}
+
+@keyframes ng-wave {
+  0%, 30% { opacity: 0; transform: scale(0.4); }
+  35%     { opacity: 1; }
+  100%    { opacity: 0; transform: scale(1.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng__hand, .ng__wave { animation: none; }
+}
 
 /* ---------- Finestra della nuova partita ---------- */
 .ng__modal {

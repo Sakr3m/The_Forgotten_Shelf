@@ -376,14 +376,15 @@
 
   /* ---------- 5) Riquadri storia ---------- */
 
-  // Un riquadro = { image: percorso nel bucket R2 (null = non ancora caricata), text: chiave in i18n.js (o null) }
-  // Su R2 le maiuscole contano
-  var STORY = [{ image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: "ng.storySoon" }];
+  // Un riquadro = { image: percorso nel bucket R2 (null = non ancora caricata), text: la scritta (null = nessuna) }
+  // Su R2 le maiuscole contano. La scritta per ora è di esempio e non è tradotta.
+  var STORY = [{ image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: "C'era una volta..." }];
 
   var story = document.getElementById("ng-story");
   var picture = document.getElementById("ng-picture");
   var caption = document.getElementById("ng-caption");
-  var storyClose = document.getElementById("ng-story-close");
+  var skip = document.getElementById("ng-story-skip");
+  var tap = document.getElementById("ng-tap");
 
   // Sequenza dopo "Adventure": 1) finestra, logo e menu sfumano (1,5 s); 2) a immagine arrivata compare il
   // riquadro (1,5 s); 3) dopo 1 s compare anche l'immagine (1 s). Sono le durate scritte anche in style.css.
@@ -392,11 +393,11 @@
   var storyRun = 0; // cambia a ogni apertura/chiusura: un caricamento vecchio non fa più nulla
 
   function showPanel(panel, done) {
-    caption.hidden = !panel.text;
-    if (panel.text) {
-      caption.setAttribute("data-i18n", panel.text);
-      caption.textContent = (window.TFS_T && window.TFS_T(panel.text)) || "";
-    }
+    caption.textContent = panel.text || "";
+    caption.hidden = true;               // compare solo dopo il tocco
+    caption.classList.remove("is-in");
+    tap.hidden = true;
+    tap.classList.remove("is-in");
     picture.hidden = true;
     picture.classList.remove("is-in");
     picture.onload = picture.onerror = null;
@@ -418,9 +419,15 @@
     function step() {
       if (--waiting || run !== storyRun) return;
       story.classList.add("is-ready");            // compare il riquadro
-      storyClose.focus({ preventScroll: true });
+      skip.focus({ preventScroll: true });
       window.setTimeout(function () {
-        if (run === storyRun && hasPicture) picture.classList.add("is-in"); // poi l'immagine
+        if (run !== storyRun) return;
+        if (hasPicture) picture.classList.add("is-in"); // poi l'immagine
+        if (caption.textContent) {                      // e insieme il tocco che invita a cliccare
+          tap.hidden = false;
+          void tap.offsetWidth;
+          tap.classList.add("is-in");
+        }
       }, PICTURE_MS);
     }
     closeModal(OUT_MS);
@@ -447,8 +454,18 @@
     menu.querySelector('[data-action="new"]').focus({ preventScroll: true });
   }
 
+  // il tocco: se ne va e compare la striscia con la scritta
+  tap.addEventListener("click", function () {
+    tap.classList.remove("is-in");
+    tap.hidden = true;
+    caption.hidden = false;
+    void caption.offsetWidth;
+    caption.classList.add("is-in");
+    skip.focus({ preventScroll: true });
+  });
+
   modal.querySelector('[data-mode="adventure"]').addEventListener("click", openStory);
-  storyClose.addEventListener("click", closeStory);
+  skip.addEventListener("click", closeStory); // per ora torna al menu: non c'è ancora un seguito a cui saltare
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeStory(); });
 
   // Onward (data-mode="onward") resta spenta.
