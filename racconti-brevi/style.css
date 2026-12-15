@@ -123,6 +123,7 @@
 [data-genre="romance"]       { --genre: #e0708f; --genre-text: #e0708f; --genre-soft: rgba(224, 112, 143, 0.26); }
 [data-genre="horror"]        { --genre: #b3222c; --genre-text: #e0535d; --genre-soft: rgba(179, 34, 44, 0.32); }
 [data-genre="legend"]        { --genre: #52b2e2; --genre-text: #52b2e2; --genre-soft: rgba(82, 178, 226, 0.26); }
+[data-genre="elegy"]         { --genre: #d9a441; --genre-text: #d9a441; --genre-soft: rgba(217, 164, 65, 0.24); }
 
 /* La lista si vede sempre, il testo di un racconto solo quando è aperto */
 .rb__reader {

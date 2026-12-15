@@ -54,12 +54,13 @@
   var ZOOMS = ["0.75", "1", "1.25"];
   var VIEWS = ["list", "index", "cards"];
   var OLD_VIEWS = { panel: "list", contents: "index", drawer: "cards" }; // scelte salvate prima
-  var GENRES = ["psychological", "romance", "horror", "legend"];
+  var GENRES = ["psychological", "romance", "horror", "legend", "elegy"];
   var GENRE_KEY = {
     psychological: "rb.genrePsychological",
     romance: "rb.genreRomance",
     horror: "rb.genreHorror",
-    legend: "rb.genreLegend"
+    legend: "rb.genreLegend",
+    elegy: "rb.genreElegy"
   };
 
   var stories = [];

@@ -1,5 +1,5 @@
 {
-  "_nota": "Un racconto per voce. id = nome corto senza spazi (il titolo tradotto sta in js/i18n.js alla chiave rb.story.<id>); genere = psychological, romance o horror (la tag principale: colore e sottolineatura); tags = tag in più facoltative, es. legend; minuti = durata di lettura (null = non mostrarla); incipit = riga di apertura per le schede del Cassetto (null = niente); testo = null finché non c'è (poi: il file da aprire, es. testi/cinere.json).",
+  "_nota": "Un racconto per voce. id = nome corto senza spazi (il titolo tradotto sta in js/i18n.js alla chiave rb.story.<id>); genere = psychological, romance, horror o elegy (la tag principale: colore e sottolineatura); tags = tag in più facoltative, es. legend; minuti = durata di lettura (null = non mostrarla); incipit = riga di apertura per le schede del Cassetto (null = niente); testo = null finché non c'è (poi: il file da aprire, es. testi/cinere.json).",
   "racconti": [
     {
       "id": "witness",
@@ -24,10 +24,11 @@
     },
     {
       "id": "favoritePlace",
-      "genere": "romance",
-      "minuti": null,
+      "genere": "elegy",
+      "tags": ["romance"],
+      "minuti": 2,
       "incipit": null,
-      "testo": null
+      "testo": "testi/il-posto-preferito.json"
     },
     {
       "id": "breathlessWords",
