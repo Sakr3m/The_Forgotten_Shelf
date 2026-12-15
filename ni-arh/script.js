@@ -387,9 +387,9 @@
   var tap = document.getElementById("ng-tap");
 
   // Sequenza dopo "Adventure": 1) finestra, logo e menu sfumano (1,5 s); 2) a immagine arrivata compare il
-  // riquadro (1,5 s); 3) dopo 0,5 s compare anche l'immagine (1 s). Sono le durate scritte anche in style.css.
+  // riquadro (1,5 s); 3) insieme parte anche l'immagine (2 s). Sono le durate scritte anche in style.css.
   // Sono solo dissolvenze (nessun movimento): valgono anche con "meno animazioni".
-  var OUT_MS = 1500, PICTURE_MS = 500; // l'immagine parte 0,5 s dopo il riquadro e finisce insieme a lui
+  var OUT_MS = 1500;
   var storyRun = 0; // cambia a ogni apertura/chiusura: un caricamento vecchio non fa più nulla
 
   function showPanel(panel, done) {
@@ -420,15 +420,13 @@
       if (--waiting || run !== storyRun) return;
       story.classList.add("is-ready");            // compare il riquadro
       skip.focus({ preventScroll: true });
-      window.setTimeout(function () {
-        if (run !== storyRun) return;
-        if (hasPicture) picture.classList.add("is-in"); // poi l'immagine
-        if (caption.textContent) {                      // e insieme il tocco che invita a cliccare
-          tap.hidden = false;
-          void tap.offsetWidth;
-          tap.classList.add("is-in");
-        }
-      }, PICTURE_MS);
+      void picture.offsetWidth; // l'immagine può essere appena diventata visibile: senza questo niente dissolvenza
+      if (hasPicture) picture.classList.add("is-in"); // l'immagine, insieme al riquadro
+      if (caption.textContent) {                      // e il tocco che invita a cliccare
+        tap.hidden = false;
+        void tap.offsetWidth;
+        tap.classList.add("is-in");
+      }
     }
     closeModal(OUT_MS);
     menu.inert = true;
