@@ -376,9 +376,12 @@
 
   /* ---------- 5) Riquadri storia ---------- */
 
-  // Un riquadro = { image: percorso nel bucket R2 (null = non ancora caricata), text: la scritta (null = nessuna) }
+  // Un riquadro = { image: percorso nel bucket R2, text: la scritta (null = nessuna) }
   // Su R2 le maiuscole contano. La scritta per ora è di esempio e non è tradotta.
-  var STORY = [{ image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: "C'era una volta..." }];
+  var STORY = [
+    { image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: "C'era una volta..." },
+    { image: "Ni'Arh/Storia Atto 1/Terremoto Atto 1.jpeg", text: null }
+  ];
 
   var story = document.getElementById("ng-story");
   var picture = document.getElementById("ng-picture");
@@ -386,57 +389,123 @@
   var words = document.getElementById("ng-words");
   var skip = document.getElementById("ng-story-skip");
   var tap = document.getElementById("ng-tap");
+  var next = document.getElementById("ng-next"); // tutto il riquadro: dopo la scritta, un clic passa avanti
 
   // Sequenza dopo "Adventure": 1) finestra, logo e menu sfumano (1,5 s); 2) a immagine arrivata compare il
-  // riquadro (1,5 s); 3) insieme parte anche l'immagine (2 s). Sono le durate scritte anche in style.css.
+  // riquadro (1,5 s) e insieme l'immagine (2 s); 3) a immagine comparsa entra il tocco (1 s); 4) tocco: la scritta (1 s);
+  // 5) altro clic: l'immagine sfuma (0,5 s) ed entra la successiva (0,5 s). Le durate stanno anche in style.css.
   // Sono solo dissolvenze (nessun movimento): valgono anche con "meno animazioni".
-  var OUT_MS = 1500;
+  var OUT_MS = 1500, PICTURE_MS = 2000, SWAP_MS = 500;
   var storyRun = 0; // cambia a ogni apertura/chiusura: un caricamento vecchio non fa più nulla
+  var index = 0;
 
-  function showPanel(panel, done) {
-    words.textContent = panel.text || "";
-    caption.hidden = true;               // compare solo dopo il tocco
-    caption.classList.remove("is-in");
-    tap.hidden = true;
-    tap.classList.remove("is-in");
-    picture.hidden = true;
+  // Carica l'immagine di un riquadro (una volta sola) e avvisa: true = c'è, false = non trovata
+  var cache = {};
+  function load(panel) {
+    if (!cache[panel.image]) {
+      cache[panel.image] = new Promise(function (resolve) {
+        var img = new Image();
+        var url = window.TFS_MEDIA(panel.image);
+        img.onload = function () { resolve(url); };
+        img.onerror = function () { // meglio il riquadro senza immagine che lo schermo nero
+          if (window.console) console.warn("Ni'Arh: immagine della storia non trovata su R2:", panel.image);
+          delete cache[panel.image];
+          resolve(null);
+        };
+        img.src = url;
+      });
+    }
+    return cache[panel.image];
+  }
+
+  // Mette l'immagine nel riquadro, ancora trasparente; done() quando si può far comparire
+  function place(url, done) {
     picture.classList.remove("is-in");
-    picture.onload = picture.onerror = null;
-    if (!panel.image) { done(false); return; }
-    picture.onload = function () {
-      var ready = function () { picture.hidden = false; done(true); };
-      if (picture.decode) picture.decode().then(ready, ready); else ready();
-    };
-    picture.onerror = function () { // meglio il riquadro senza immagine che lo schermo nero
-      if (window.console) console.warn("Ni'Arh: immagine della storia non trovata su R2:", panel.image);
-      done(false);
-    };
-    picture.src = window.TFS_MEDIA(panel.image);
+    picture.hidden = !url;
+    if (!url) { done(); return; }
+    picture.src = url;
+    var ready = function () { void picture.offsetWidth; done(); };
+    if (picture.decode) picture.decode().then(ready, ready); else ready();
+  }
+
+  function fadeInPicture(seconds) {
+    picture.style.transition = "opacity " + seconds + "s ease";
+    void picture.offsetWidth;
+    picture.classList.add("is-in");
+  }
+
+  // Azzera scritta, tocco e clic-avanti
+  function clearOverlays() {
+    caption.hidden = true;
+    caption.classList.remove("is-in", "is-out");
+    tap.hidden = true;
+    tap.classList.remove("is-in", "is-out");
+    next.hidden = true;
+    words.textContent = "";
+  }
+
+  // Dopo che l'immagine è comparsa: se il riquadro ha una scritta, entra il tocco
+  function afterPicture(run, ms) {
+    var panel = STORY[index];
+    if (STORY[index + 1]) load(STORY[index + 1]); // la prossima intanto si scarica
+    window.setTimeout(function () {
+      if (run !== storyRun || !panel.text) return;
+      words.textContent = panel.text;
+      tap.hidden = false;
+      void tap.offsetWidth;
+      tap.classList.add("is-in");
+    }, ms);
   }
 
   function openStory() {
     var run = ++storyRun;
-    var waiting = 2, hasPicture = false;
+    var waiting = 2, url = null;
+    index = 0;
     function step() {
       if (--waiting || run !== storyRun) return;
-      story.classList.add("is-ready");            // compare il riquadro
-      skip.focus({ preventScroll: true });
-      void picture.offsetWidth; // l'immagine può essere appena diventata visibile: senza questo niente dissolvenza
-      if (hasPicture) picture.classList.add("is-in"); // l'immagine, insieme al riquadro
-      if (words.textContent) {                      // e il tocco che invita a cliccare
-        tap.hidden = false;
-        void tap.offsetWidth;
-        tap.classList.add("is-in");
-      }
+      place(url, function () {
+        if (run !== storyRun) return;
+        story.classList.add("is-ready");            // compare il riquadro
+        skip.focus({ preventScroll: true });
+        if (url) fadeInPicture(PICTURE_MS / 1000);  // e insieme l'immagine
+        afterPicture(run, PICTURE_MS);
+      });
     }
     closeModal(OUT_MS);
     menu.inert = true;
+    clearOverlays();
+    picture.classList.remove("is-in");
+    picture.hidden = true;
     story.classList.remove("is-ready");
     story.hidden = false;
     void story.offsetWidth;
     story.classList.add("is-open");
     window.setTimeout(step, OUT_MS);
-    showPanel(STORY[0], function (ok) { hasPicture = ok; step(); });
+    load(STORY[0]).then(function (u) { url = u; step(); });
+  }
+
+  // Riquadro successivo: via quello di adesso (0,5 s), poi entra il nuovo (0,5 s)
+  function goNext() {
+    if (!STORY[index + 1]) return;
+    var run = storyRun;
+    index += 1;
+    next.hidden = true;
+    picture.style.transition = "opacity " + SWAP_MS / 1000 + "s ease";
+    picture.classList.remove("is-in");
+    caption.classList.add("is-out");
+    skip.focus({ preventScroll: true });
+    var waiting = 2, url = null;
+    function step() {
+      if (--waiting || run !== storyRun) return;
+      clearOverlays();
+      place(url, function () {
+        if (run !== storyRun) return;
+        if (url) fadeInPicture(SWAP_MS / 1000);
+        afterPicture(run, SWAP_MS);
+      });
+    }
+    window.setTimeout(step, SWAP_MS);
+    load(STORY[index]).then(function (u) { url = u; step(); });
   }
 
   function closeStory() {
@@ -449,21 +518,28 @@
       story.hidden = true;
       story.classList.remove("is-ready");
       picture.classList.remove("is-in");
+      clearOverlays();
     }, OUT_MS);
     menu.querySelector('[data-action="new"]').focus({ preventScroll: true });
   }
 
-  // il tocco: se ne va e compare la striscia con la scritta
+  modal.querySelector('[data-mode="adventure"]').addEventListener("click", openStory);
+  // il tocco: se ne va e compare la striscia con la scritta; poco dopo il riquadro accetta il clic per andare avanti
   tap.addEventListener("click", function () {
+    var run = storyRun, at = index;
     tap.classList.remove("is-in");
     tap.hidden = true;
     caption.hidden = false;
     void caption.offsetWidth;
     caption.classList.add("is-in");
     skip.focus({ preventScroll: true });
+    window.setTimeout(function () { // la pausa evita che un doppio clic salti subito la scritta
+      if (run !== storyRun || at !== index || !STORY[at + 1]) return;
+      next.hidden = false;
+      next.focus({ preventScroll: true });
+    }, SWAP_MS);
   });
-
-  modal.querySelector('[data-mode="adventure"]').addEventListener("click", openStory);
+  next.addEventListener("click", goNext);
   skip.addEventListener("click", closeStory); // per ora torna al menu: non c'è ancora un seguito a cui saltare
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeStory(); });
 

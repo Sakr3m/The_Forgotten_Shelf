@@ -352,13 +352,19 @@
 .ng__caption[hidden] { display: none; }
 .ng__caption { opacity: 0; }
 .ng__caption.is-in { opacity: 1; transition: opacity 1s ease; }
+.ng__caption.is-in.is-out { opacity: 0; transition: opacity 0.5s ease; }
+
+/* dopo la scritta tutto il riquadro è cliccabile per andare avanti (Skip resta sopra) */
+.ng__next { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; z-index: 1; }
+.ng__next[hidden] { display: none; }
+.ng__next:focus-visible { outline: 2px solid var(--t-bright); outline-offset: -4px; }
 
 /* Skip: pallino in alto a destra del riquadro storia */
 .ng__skip {
   position: absolute;
   top: calc(1.04167 * var(--u));   /* 20 px */
   right: calc(1.04167 * var(--u));
-  z-index: 1;
+  z-index: 2;
   width: calc(3.64583 * var(--u)); /* 70 px */
   height: calc(3.64583 * var(--u));
   padding: 0;
@@ -380,9 +386,9 @@
   position: absolute;
   left: 50%;
   bottom: calc(1.5625 * var(--u));  /* 30 px */
-  width: calc(6.25 * var(--u));     /* 120 px */
-  height: calc(6.25 * var(--u));
-  margin-left: calc(-3.125 * var(--u));
+  width: calc(5.20833 * var(--u));  /* 100 px */
+  height: calc(5.20833 * var(--u));
+  margin-left: calc(-2.60417 * var(--u));
   padding: 0;
   border: 0;
   border-radius: 50%;
