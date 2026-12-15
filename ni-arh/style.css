@@ -560,6 +560,45 @@
 .ng__mode { border: 1px solid #6e4c2c; }
 .ng__mode:not(:disabled):hover, .ng__mode:not(:disabled):focus-visible { border-color: var(--t-bright); }
 
+/* opzioni: una riga per opzione, stesso stile dei riquadri delle modalità */
+.ng__opts { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: calc(1.04167 * var(--u)); } /* 20 px */
+.ng__toggle {
+  width: 100%;
+  min-height: calc(4.6875 * var(--u)); /* 90 px */
+  padding: 0 calc(2.08333 * var(--u)); /* 40 px */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--t-dim);
+  background: transparent;
+  border: 1px solid #6e4c2c;
+  cursor: pointer;
+  transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.ng__toggle:hover,
+.ng__toggle:focus-visible {
+  color: var(--t-bright);
+  border-color: var(--t-bright);
+  background: rgba(var(--t-main-rgb), 0.08);
+  box-shadow: 0 0 calc(1.5625 * var(--u)) rgba(var(--t-halo-rgb), 0.3);
+  outline: none;
+}
+.ng__toggle-name {
+  font-family: "TFS Stencil", "Cormorant Garamond", var(--serif);
+  font-size: calc(1.5625 * var(--u)); /* 30 px */
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.ng__toggle-state {
+  font-family: "TFS Stencil", "Cormorant Garamond", var(--serif);
+  font-size: calc(1.82292 * var(--u)); /* 35 px */
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  opacity: 0.45;
+}
+.ng__toggle[aria-checked="true"] .ng__toggle-state { opacity: 1; color: var(--t-bright); }
+
 /* con Adventure la finestra delle modalità se ne va insieme alla home, in 1,5 s */
 .ng__modal.is-leaving { transition: opacity 1.5s ease; pointer-events: none; }
 

@@ -556,6 +556,54 @@
   skip.addEventListener("click", closeStory); // per ora torna al menu: non c'è ancora un seguito a cui saltare
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeStory(); });
 
+  /* ---------- 4b) Finestra "Opzioni": per ora solo la modalita' creatore (ON/OFF) ---------- */
+
+  var optModal = document.getElementById("ng-options");
+  var optOpener = null;
+  var optTimer = 0;
+  var creatorBtn = document.getElementById("ng-creator");
+  var creatorState = document.getElementById("ng-creator-state");
+  var CREATOR_KEY = "tfs-ni-arh-creator";
+
+  function setCreator(on, save) {
+    window.TFS_CREATOR = !!on; // il gioco leggera' questo valore per i viaggi rapidi
+    document.body.classList.toggle("creator-mode", !!on);
+    creatorBtn.setAttribute("aria-checked", on ? "true" : "false");
+    creatorState.textContent = on ? "ON" : "OFF";
+    if (save) { try { localStorage.setItem(CREATOR_KEY, on ? "1" : "0"); } catch (err) {} }
+  }
+  var savedCreator = false;
+  try { savedCreator = localStorage.getItem(CREATOR_KEY) === "1"; } catch (err) {}
+  setCreator(savedCreator, false);
+  creatorBtn.addEventListener("click", function () { setCreator(!window.TFS_CREATOR, true); });
+
+  function openOptions(opener) {
+    optOpener = opener;
+    window.clearTimeout(optTimer);
+    optModal.hidden = false;
+    void optModal.offsetWidth;
+    optModal.classList.add("is-open");
+    creatorBtn.focus({ preventScroll: true });
+  }
+  function closeOptions() {
+    if (optModal.hidden) return;
+    optModal.classList.remove("is-open");
+    optTimer = window.setTimeout(function () { optModal.hidden = true; }, reduceMotion ? 0 : 250);
+    if (optOpener) optOpener.focus({ preventScroll: true });
+  }
+  menu.querySelector('[data-action="options"]').addEventListener("click", function (e) { openOptions(e.currentTarget); });
+  document.getElementById("ng-options-close").addEventListener("click", closeOptions);
+  optModal.addEventListener("click", function (e) { if (e.target === optModal) closeOptions(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeOptions();
+    if (e.key === "Tab" && !optModal.hidden) {
+      var f = Array.prototype.slice.call(optModal.querySelectorAll("button:not(:disabled)"));
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
   // Onward (data-mode="onward") resta spenta.
-  // Le altre voci (continue, load-external, options) neppure: qui si collegano le azioni.
+  // Le altre voci (continue, load-external) neppure: qui si collegano le azioni.
 })();
