@@ -457,6 +457,16 @@
     }, ms);
   }
 
+  // Il riquadro sta a metà altezza tra il lettore audio (in alto) e la barra del Muro dei Desideri (in basso)
+  function centerStory() {
+    var player = document.querySelector(".music");
+    var wall = document.querySelector(".wall");
+    if (!player || !wall) return;
+    story.style.paddingTop = player.getBoundingClientRect().bottom + "px";
+    story.style.paddingBottom = window.innerHeight - wall.getBoundingClientRect().top + "px";
+  }
+  window.addEventListener("resize", function () { if (!story.hidden) centerStory(); });
+
   function openStory() {
     var run = ++storyRun;
     var waiting = 2, url = null;
@@ -478,6 +488,8 @@
     picture.hidden = true;
     story.classList.remove("is-ready");
     story.hidden = false;
+    centerStory();
+    document.body.classList.add("ng-story-on"); // "Lavori in corso" sparisce insieme alla home
     void story.offsetWidth;
     story.classList.add("is-open");
     window.setTimeout(step, OUT_MS);
@@ -512,6 +524,7 @@
     if (story.hidden) return;
     var run = ++storyRun;
     story.classList.remove("is-open");
+    document.body.classList.remove("ng-story-on");
     menu.inert = false;
     window.setTimeout(function () {
       if (run !== storyRun) return;
