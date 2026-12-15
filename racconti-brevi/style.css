@@ -643,10 +643,6 @@
 .rb__view[aria-checked="true"],
 .rb__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.45); }
 
-/* Modalità lettura: grandezza e freccia in riga, l'occhio sotto */
-.rb__pals--second { margin-top: 1.04167vw; } /* 20 px */
-/* la A piccola/grande del ventaglio sale 45 px sopra la riga: serve spazio sotto il titolo perché non lo copra */
-.rb__pals.rb__look { margin-top: 3.28125vw; } /* 63 px */
 
 .rb__rule {
   height: 2px;

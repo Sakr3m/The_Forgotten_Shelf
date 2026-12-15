@@ -229,16 +229,16 @@
 
   // riga sotto i due pallini: dice cosa si sta toccando, a riposo lo stato
   function lookName() {
+    // sotto Aspetto: la grandezza se si tocca la A, altrimenti dove andrà la lista premendo la freccia
     var name = document.getElementById("rb-look-name");
-    var sideBtn = document.getElementById("rb-side");
     if (fan.matches(":hover") || fan.querySelector(":focus-visible")) {
       name.removeAttribute("data-i18n");
       name.textContent = tr("rb.textSize") + " " + zoomText(zoom);
-    } else if (sideBtn.matches(":hover, :focus-visible")) {
-      label(name, ui.classList.contains("is-flipped") ? "rb.listToLeft" : "rb.listToRight");
     } else {
-      label(name, quiet || quietBtn.matches(":hover, :focus-visible") ? "rb.quiet" : "rb.allVisible");
+      label(name, ui.classList.contains("is-flipped") ? "rb.listToLeft" : "rb.listToRight");
     }
+    // sotto Modalità lettura: lo stato dell'occhio
+    label(document.getElementById("rb-quiet-name"), quiet || quietBtn.matches(":hover, :focus-visible") ? "rb.quiet" : "rb.allVisible");
   }
 
   function setZoom(value, save) {
