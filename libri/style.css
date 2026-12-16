@@ -72,3 +72,13 @@
 .bk__intro:lang(ko) p {
   font-style: normal;
 }
+
+/* La firma sta sotto, a destra, in tondo (non corsivo), come in Racconti brevi */
+.bk__sign {
+  margin-top: 1.5625vw; /* 30 px */
+  font-size: 1.30208vw; /* 25 px */
+  font-style: normal;
+  letter-spacing: 0.08em; /* 2 px */
+  text-align: right;
+  color: rgba(var(--t-text-rgb), 0.75);
+}
