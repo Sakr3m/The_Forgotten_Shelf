@@ -16,7 +16,8 @@
 
   // ---------- Dati ----------
   // I promemoria stanno solo nel browser dell'utente (localStorage, chiave STORE_KEY), mai sul sito, come
-  // { "v": 1, "items": [ { "id": "...", "text": "...", "date": "AAAA-MM-GG", "time": "HH:MM" oppure "", "part": "m", "p", "s" oppure "", "done": false } ] }
+  // { "v": 1, "items": [ { "id": "...", "text": "...", "date": "AAAA-MM-GG", "time": "HH:MM" oppure "", "part": "m", "p", "s" oppure "", "done": false,
+  //   e se si ripete ogni giorno: "rep": true, "until": "AAAA-MM-GG" (ultimo giorno in cui compare) oppure null, "dd": { "AAAA-MM-GG": true } (fatto, giorno per giorno) } ] }
   // (part è la fascia scelta nella visualizzazione mattina, pomeriggio, sera)
   var STORE_KEY = "tfs.agenda";
   var memory = null; // se il browser non permette di salvare, si resta in memoria finché la pagina è aperta
@@ -43,10 +44,19 @@
 
   var data = load();
 
+  // Un promemoria compare nel suo giorno e, se si ripete ogni giorno (rep), in tutti i giorni dopo, fino all'ultimo (until) se c'è
   function itemsOf(d) {
     var k = keyOf(d);
-    return data.items.filter(function (it) { return it && it.date === k; });
+    return data.items.filter(function (it) {
+      if (!it) return false;
+      if (it.date === k) return true;
+      return it.rep === true && k > it.date && (!it.until || k <= it.until);
+    });
   }
+  // fatto o no, in quel giorno (un promemoria che si ripete si spunta giorno per giorno)
+  function doneOn(it, k) { return it.rep ? !!(it.dd && it.dd[k]) : !!it.done; }
+  // pallino della ripetizione acceso in quel giorno: si ripete ancora anche il giorno dopo
+  function repOn(it, k) { return it.rep === true && (!it.until || k < it.until); }
 
   // ---------- Testi nella lingua scelta ----------
   function t(key) { return window.TFS_T(key) || ""; }
@@ -155,7 +165,8 @@
   var days = {};   // la data mostrata da ogni anta
 
   function paintCount(el, d, items) {
-    var open = items.filter(function (it) { return !it.done; }).length;
+    var dk = keyOf(d);
+    var open = items.filter(function (it) { return !doneOn(it, dk); }).length;
     var c = el.querySelector(".ag__todo");
     var isToday = dayDiff(d, new Date()) === 0;
     if (!items.length) { c.textContent = t(isToday ? "ag.todayNone" : "ag.none"); return; }
@@ -194,13 +205,15 @@
       }
     }
 
+    var dk = keyOf(d);
     function row(it, showTime) {
+      var done = doneOn(it, dk);
       var li = document.createElement("li");
-      li.className = "ag__it" + (it.done ? " is-done" : "");
+      li.className = "ag__it" + (done ? " is-done" : "");
       var chk = document.createElement("button");
       chk.className = "ag__chk";
       chk.type = "button";
-      chk.setAttribute("aria-label", t(it.done ? "ag.markTodo" : "ag.markDone"));
+      chk.setAttribute("aria-label", t(done ? "ag.markTodo" : "ag.markDone"));
       chk.setAttribute("data-id", it.id);
       li.appendChild(chk);
       if (showTime && it.time) {
@@ -214,6 +227,16 @@
       txt.textContent = it.text;
       txt.setAttribute("data-id", it.id);
       li.appendChild(txt);
+      // pallino della ripetizione: acceso = si ripete ogni giorno da questo in poi
+      var on = repOn(it, dk);
+      var rep = document.createElement("button");
+      rep.type = "button";
+      rep.className = "ag__rep" + (on ? " is-on" : "");
+      rep.setAttribute("data-rep", it.id);
+      rep.setAttribute("aria-pressed", on ? "true" : "false");
+      rep.setAttribute("aria-label", t("ag.repeat"));
+      rep.title = t("ag.repeat");
+      li.appendChild(rep);
       var del = document.createElement("button");
       del.type = "button";
       del.className = "ag__del";
@@ -407,7 +430,7 @@
     dayEl.textContent = d.getDate();
     weekdayEl.textContent = format({ weekday: "long" }, d);
     monthEl.textContent = format({ month: "long", year: "numeric" }, d);
-    var n = itemsOf(d).filter(function (it) { return !it.done; }).length;
+    var n = itemsOf(d).filter(function (it) { return !doneOn(it, keyOf(d)); }).length;
     if (n > 0) {
       countEl.innerHTML = t("ag.todayCount").replace("{n}", '<span class="ag__n">' + n + "</span>");
     } else {
@@ -476,6 +499,7 @@
     askFrom = from;
     document.getElementById("ag-ask-q").textContent = t("ag.delAsk");
     askItem.textContent = it.text;
+    document.getElementById("ag-ask-note").textContent = it.rep ? t("ag.delRepNote") : "";
     askNo.textContent = t("ag.delNo");
     askYes.textContent = t("ag.delYes");
     ask.hidden = false;
@@ -510,11 +534,36 @@
         askDelete(del.getAttribute("data-del"), del);
         return;
       }
+      var k = keyOf(days[role]);
+      var rp = e.target.closest("[data-rep]");
+      if (rp) {
+        // acceso: da questo giorno in poi si ripete. Spento: l'ultimo giorno è questo, dal giorno dopo non compare più
+        var r = find(rp.getAttribute("data-rep"));
+        if (!r) return;
+        if (repOn(r, k)) {
+          r.rep = true;
+          r.until = k;
+        } else if (r.rep) {
+          r.until = null;
+        } else {
+          r.rep = true;
+          r.until = null;
+          r.dd = r.done ? (function () { var m = {}; m[r.date] = true; return m; })() : {};
+        }
+        save(data);
+        render();
+        return;
+      }
       var hit = e.target.closest("[data-id]");
       if (!hit) return;
       var it = find(hit.getAttribute("data-id"));
       if (!it) return;
-      it.done = !it.done;
+      if (it.rep) {
+        it.dd = it.dd || {};
+        if (it.dd[k]) delete it.dd[k]; else it.dd[k] = true;
+      } else {
+        it.done = !it.done;
+      }
       save(data);
       render();
     });

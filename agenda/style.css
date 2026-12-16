@@ -1112,3 +1112,31 @@ body[data-shell="game"] .site-footer > p {
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 .ag__askbtn:hover, .ag__askbtn:focus-visible { color: var(--t-bright); border-color: var(--t-light); background: rgba(var(--t-main-rgb), 0.2); outline: none; }
+
+.ag__ask-note { margin: calc(15 * var(--v)) 0 0; font-size: calc(15 * var(--v)); line-height: 1.3; color: var(--t-text); opacity: 0.9; }
+.ag__ask-note:empty { display: none; }
+
+/* ---------- Pallino della ripetizione (accanto alla X): spento di base, acceso = il promemoria si ripete ogni giorno ---------- */
+.ag__rep {
+  flex: none;
+  position: relative;
+  width: calc(20 * var(--p));
+  height: calc(20 * var(--p));
+  margin: calc(5 * var(--p)) 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ag__door--side .ag__rep { width: calc(15 * var(--p)); height: calc(15 * var(--p)); margin-top: calc(2.5 * var(--p)); }
+.ag__rep::before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border: 2px solid rgba(var(--t-main-rgb), 0.85);
+  border-radius: 50%;
+  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.ag__rep:hover::before, .ag__rep:focus-visible::before { border-color: var(--t-bright); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.6); }
+.ag__rep:focus-visible { outline: none; }
+.ag__rep.is-on::before { background: rgba(var(--t-light-rgb), 0.95); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.6); }
