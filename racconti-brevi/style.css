@@ -54,8 +54,8 @@
   left: 50%;
   top: 7.8125vw;    /* 150 px */
   bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
-  width: 46.875vw; /* 900 px */
-  margin-left: -23.4375vw;
+  width: 47.91667vw; /* 920 px: i filetti stanno a 100 px dal lettore musicale e dalle opzioni */
+  margin-left: -23.95833vw;
   pointer-events: none;
   background: linear-gradient(to bottom, transparent, rgba(var(--t-main-rgb), 0.035) 12%, rgba(var(--t-main-rgb), 0.035) 88%, transparent);
   opacity: 0;
