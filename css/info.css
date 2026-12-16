@@ -116,10 +116,12 @@ body.is-info .wall { cursor: help; }
   box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.5);
 }
 
-/* Appena spento, anche col mouse ancora sopra, il pulsante torna scuro come gli altri spenti (l'effetto hover riparte quando il mouse esce) */
+/* Spento il pulsante è scuro come i pulsanti spenti (senza la barra rossa): si illumina solo col mouse sopra e resta acceso finché è attivo.
+   Appena lo si spegne con un clic torna scuro subito, anche col mouse ancora sopra (l'effetto hover riparte quando il mouse esce). */
+.round-link.round-link--info:not(.is-on):not(.is-disabled):not(:hover):not(:focus-visible),
 .round-link.round-link--info.is-released:hover,
 .round-link.round-link--info.is-released:focus-visible {
-  color: var(--t-text);
-  border-color: var(--t-edge);
+  color: rgba(var(--t-text-rgb), 0.5);
+  border-color: rgba(var(--t-main-rgb), 0.3);
   box-shadow: none;
 }
