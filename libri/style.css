@@ -46,6 +46,18 @@
   transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
+/* Bagliore passeggero (lo stesso di Racconti brevi): il testo si accende piano per qualche secondo e poi torna com'era (3,6 s di luce, 5,4 s di pausa) */
+@keyframes bk-glow {
+  0%, 40%, 100% {
+    color: rgba(var(--t-text-rgb), 0.9);
+    text-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.25);
+  }
+  20% {
+    color: var(--t-bright);
+    text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.75), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.35);
+  }
+}
+
 /* Scritta centrale, in prima persona come una lettera */
 .bk__intro {
   width: 36.45833vw; /* 700 px */
@@ -62,6 +74,7 @@
 
 .bk__intro p {
   margin: 0;
+  animation: bk-glow 9s ease-in-out 1.5s infinite; /* il bagliore passa sul testo (la firma no) */
   font-style: italic;
   text-wrap: balance; /* righe bilanciate: niente parola sola nell'ultima riga */
 }
@@ -81,4 +94,10 @@
   letter-spacing: 0.08em; /* 2 px */
   text-align: right;
   color: rgba(var(--t-text-rgb), 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk__intro p {
+    animation: none;
+  }
 }
