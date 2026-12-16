@@ -1,4 +1,4 @@
-/* Pulsante Info (la "i" in basso a destra): è un interruttore, parte sempre spento.
+/* Pulsante Info (la "i" in basso a destra): è un interruttore, parte sempre spento su ogni pagina (lo stato non si salva).
    Acceso:
    - compare una nuvoletta da fumetto che dice di fermare il mouse 3 secondi su un elemento. Si apre a ogni accensione e si chiude
      da sola dopo 5 secondi oppure al primo clic del visitatore, dove vuole;
@@ -184,6 +184,11 @@
   // l'effetto hover del pulsante torna normale quando il mouse esce o il pulsante perde il focus
   ["mouseleave", "blur"].forEach(function (type) {
     btn.addEventListener(type, function () { btn.classList.remove("is-released"); });
+  });
+
+  // Lo stato non si salva mai: ogni pagina parte con le informazioni spente (anche tornando indietro dalla cronologia del browser)
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted && on) setOn(false);
   });
 
   btn.classList.remove("is-disabled");
