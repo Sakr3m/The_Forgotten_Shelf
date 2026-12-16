@@ -325,7 +325,7 @@
     var fanBtn = zoomBox.querySelector(".ag__fan");
     fanBtn.textContent = "A";
     fanBtn.setAttribute("data-zoom", prefs.zoom);
-    lookName.textContent = t("rb.textSize") + " " + zoomText(prefs.zoom);
+    lookName.textContent = t("rb.textSize") + " " + zoomText(prefs.zoom) + " - " + t(prefs.flip ? "ag.styleToLeft" : "ag.styleToRight"); // come in Racconti brevi: dove andrà premendo la freccia
   }
 
   zoomBox.addEventListener("click", function (e) {
