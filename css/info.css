@@ -76,7 +76,8 @@
 .info-pop::after { /* la codina verso il pulsante (--ax = posizione orizzontale della punta) */
   content: "";
   position: absolute;
-  left: var(--ax, 50%);
+  box-sizing: border-box;
+  left: calc(var(--ax, 50%) - 1px); /* -1 px: la posizione parte dall'interno del bordo del fumetto */
   bottom: -0.38vw;
   width: 0.7vw;
   height: 0.7vw;
@@ -90,7 +91,8 @@
 .info-tip::after {
   content: "";
   position: absolute;
-  left: var(--ax, 50%);
+  box-sizing: border-box;
+  left: calc(var(--ax, 50%) - 1px); /* -1 px: la posizione parte dall'interno del bordo del fumetto */
   width: 0.52083vw;
   height: 0.52083vw;
   margin-left: -0.26042vw;

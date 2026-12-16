@@ -100,7 +100,7 @@
   function find(el) {
     for (var n = el; n && n !== document; n = n.parentElement) {
       for (var i = 0; i < tips.length; i++) {
-        if (n.matches && n.matches(tips[i][0])) return { node: n, key: tips[i][1] };
+        if (n.matches && n.matches(tips[i][0])) return { node: n, key: tips[i][1], anchor: !!tips[i][2] };
       }
     }
     return null;
@@ -139,7 +139,7 @@
       // Il corpo del fumetto può spostarsi di lato per restare nella pagina, la codina no. Gli elementi grandi (lista, testo del racconto...)
       // tengono il fumetto vicino al mouse.
       var r = hit.node.getBoundingClientRect();
-      var anchored = (r.width <= 160 && r.height <= 160) || hit.node.matches(".music, .lang, .wall");
+      var anchored = hit.anchor || (r.width <= 160 && r.height <= 160) || hit.node.matches(".music, .lang, .wall");
       var ax = anchored ? r.left + r.width / 2 : mouse.x;
       var left = Math.min(Math.max(8, ax - w / 2), window.innerWidth - w - 8);
       var below, top;

@@ -3,7 +3,7 @@
 window.TFS_INFO_TIPS = [
   [".rb__ver", "rbVer"],       // pallino V1 / V2
   [".rb__dot", "rbDots"],      // pallini dei generi
-  [".rb__row", "rbRow"],       // un racconto della lista
+  [".rb__row", "rbRow", true], // un racconto della lista (terzo valore: la codina punta al centro della riga, non al mouse)
   [".rb__panel", "rbList"],    // il resto della colonna (lista, barra, spazi)
   [".rb__home", "rbHome"],     // titolo "Racconti brevi"
   [".rb__reader", "rbReader"], // il testo del racconto
