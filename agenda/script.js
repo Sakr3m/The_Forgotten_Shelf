@@ -291,11 +291,11 @@
     rn.setAttribute("aria-label", t("ag.resetNext")); rn.title = t("ag.resetNext");
   }
 
-  // ---------- Pallini a sinistra ----------
-  var aspectBtn = document.getElementById("ag-aspect");
-  var viewBtn = document.getElementById("ag-view");
-  var aspectCap = document.getElementById("ag-aspect-cap");
-  var viewCap = document.getElementById("ag-view-cap");
+  // ---------- Opzioni ai lati (aspetto a sinistra, visualizzazione a destra) ----------
+  var aspectPals = [].slice.call(document.querySelectorAll(".ag__pal[data-aspect]"));
+  var viewPals = [].slice.call(document.querySelectorAll(".ag__pal[data-view]"));
+  var aspectName = document.getElementById("ag-aspect-name");
+  var viewName = document.getElementById("ag-view-name");
 
   function paintOptions() {
     var asp = pick(ASPECTS, prefs.aspect), vw = pick(VIEWS, prefs.view);
@@ -303,30 +303,27 @@
     stage.setAttribute("data-view", vw.id);
     if (asp.theme) document.body.setAttribute("data-theme", asp.theme);
     else document.body.removeAttribute("data-theme");
-    aspectCap.textContent = t(asp.key);
-    viewCap.textContent = t(vw.key);
-    aspectBtn.setAttribute("aria-label", t("ag.aspect") + ": " + t(asp.key));
-    aspectBtn.title = t("ag.aspect") + ": " + t(asp.key);
-    viewBtn.setAttribute("aria-label", t("ag.view") + ": " + t(vw.key));
-    viewBtn.title = t("ag.view") + ": " + t(vw.key);
+    aspectName.textContent = t(asp.key);
+    viewName.textContent = t(vw.key);
+    aspectPals.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-aspect") === asp.id ? "true" : "false"); });
+    viewPals.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-view") === vw.id ? "true" : "false"); });
   }
 
-  function next(list, id) {
-    var i = list.findIndex(function (x) { return x.id === id; });
-    return list[(i + 1) % list.length].id;
-  }
-
-  aspectBtn.addEventListener("click", function () {
-    prefs.aspect = next(ASPECTS, prefs.aspect);
-    savePrefs();
-    paintOptions();
+  aspectPals.forEach(function (b) {
+    b.addEventListener("click", function () {
+      prefs.aspect = b.getAttribute("data-aspect");
+      savePrefs();
+      paintOptions();
+    });
   });
 
-  viewBtn.addEventListener("click", function () {
-    prefs.view = next(VIEWS, prefs.view);
-    savePrefs();
-    paintOptions();
-    render();
+  viewPals.forEach(function (b) {
+    b.addEventListener("click", function () {
+      prefs.view = b.getAttribute("data-view");
+      savePrefs();
+      paintOptions();
+      render();
+    });
   });
 
   function render() {
