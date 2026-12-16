@@ -869,6 +869,7 @@ body[data-theme="parchment"] {
   opacity: 0;
   transition: opacity 0.2s ease, color 0.2s ease;
 }
+.ag__del { padding-bottom: calc(4 * var(--p)); } /* la X ottica sta 2 px piu' in basso del suo box */
 .ag__door--side .ag__del { width: calc(20 * var(--p)); height: calc(19.5 * var(--p)); font-size: calc(20 * var(--p)); }
 .ag__it:hover .ag__del, .ag__del:focus-visible { opacity: 1; }
 .ag__del:hover { color: var(--t-bright); }
