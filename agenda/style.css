@@ -308,9 +308,9 @@ body[data-theme="parchment"] {
   width: calc(1020 * var(--p));
   transform: translateX(-50%);
   display: grid;
-  grid-template-columns: calc(310 * var(--p)) calc(360 * var(--p)) calc(310 * var(--p));
+  grid-template-columns: calc(310 * var(--p)) calc(370 * var(--p)) calc(310 * var(--p));
   grid-template-rows: minmax(0, 1fr) auto;
-  column-gap: calc(20 * var(--p));
+  column-gap: calc(15 * var(--p));
   row-gap: calc(25 * var(--p));
   align-items: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
