@@ -1,8 +1,8 @@
 /* Pulsante Info (la "i" in basso a destra): è un interruttore, parte sempre spento.
    Acceso:
-   - compare un piccolo pop-up che dice di fermare il mouse 2 secondi su un elemento. Si apre a ogni accensione, si chiude con la x
-     o da solo dopo circa 5 secondi, ma quei 5 secondi corrono solo mentre il visitatore fa qualcosa (muove il mouse, clicca, scrive, scorre);
-   - fermando il mouse 2 secondi su un elemento spiegabile compare un fumetto sopra (o sotto) il mouse, con la sua spiegazione.
+   - compare una nuvoletta da fumetto che dice di fermare il mouse 3 secondi su un elemento. Si apre a ogni accensione e si chiude
+     da sola dopo 5 secondi oppure al primo clic del visitatore, dove vuole;
+   - fermando il mouse 3 secondi su un elemento spiegabile compare un fumetto sopra (o sotto) il mouse, con la sua spiegazione.
    Quali elementi si spiegano: la lista qui sotto (elementi comuni) più quelle della pagina (window.TFS_INFO_TIPS, [selettore, chiave]).
    La chiave è il nome dopo "info." in js/i18n.js (es. "music" -> info.music). Vale l'elemento più interno che corrisponde.
    Un elemento spento (classe is-disabled o is-off) aggiunge "Non ancora disponibile." alla sua spiegazione.
@@ -12,9 +12,8 @@
   var btn = document.getElementById("info");
   if (!btn) return;
 
-  var DWELL_MS = 2000;      // tempo da fermi su un elemento prima del fumetto
-  var POP_ACTIVE_MS = 5000; // secondi di attività prima che il pop-up si chiuda da solo
-  var ACTIVE_WINDOW_MS = 1200; // un gesto conta come "attività" per questo tempo
+  var DWELL_MS = 3000;      // tempo da fermi su un elemento prima del fumetto
+  var POP_MS = 5000;        // dopo questo tempo la nuvoletta iniziale si chiude da sola
 
   var tips = [
     [".music", "music"],
@@ -33,9 +32,7 @@
   var cur = null;       // elemento su cui sta fermo il mouse
   var dwellTimer = 0;
   var mouse = { x: 0, y: 0 };
-  var lastAct = 0;
   var popTimer = 0;
-  var popElapsed = 0;
 
   function t(key) {
     return window.TFS_T ? window.TFS_T(key) : undefined;
@@ -53,47 +50,42 @@
   var pop = make("info-pop");
   pop.setAttribute("role", "status");
   pop.removeAttribute("aria-hidden");
-  var popText = document.createElement("span");
-  var popClose = document.createElement("button");
-  popClose.type = "button";
-  popClose.className = "info-pop__close";
-  popClose.textContent = "×";
-  pop.appendChild(popText);
-  pop.appendChild(popClose);
 
-  // ---------- pop-up iniziale ----------
+  // ---------- nuvoletta iniziale ----------
   function placePop() {
     var r = btn.getBoundingClientRect();
     var w = pop.offsetWidth;
     var h = pop.offsetHeight;
-    var left = Math.min(Math.max(8, r.right - w), window.innerWidth - w - 8);
+    var left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
     pop.style.left = left + "px";
     pop.style.top = Math.max(8, r.top - h - 14) + "px";
+    pop.style.setProperty("--ax", Math.min(Math.max(14, r.left + r.width / 2 - left), w - 14) + "px"); // la codina punta al centro della "i"
   }
 
   function openPop() {
-    popText.textContent = t("info.hint") || "";
-    popClose.setAttribute("aria-label", t("info.close") || "");
-    pop.classList.add("is-on");
-    placePop();
-    popElapsed = 0;
-    window.clearInterval(popTimer);
-    popTimer = window.setInterval(function () {
-      // il tempo scorre solo se il visitatore ha fatto qualcosa da poco
-      if (Date.now() - lastAct < ACTIVE_WINDOW_MS) popElapsed += 200;
-      if (popElapsed >= POP_ACTIVE_MS) closePop();
-    }, 200);
+    pop.textContent = t("info.hint") || "";
+    window.clearTimeout(popTimer);
+    var go = function () {
+      if (!on) return;
+      placePop();
+      pop.classList.add("is-on");
+      popTimer = window.setTimeout(closePop, POP_MS);
+      // un clic qualsiasi (messo dopo quello che ha acceso il pulsante) la chiude
+      window.setTimeout(function () { document.addEventListener("click", closePop, true); }, 0);
+    };
+    // il font da fumetto si scarica al primo uso: si aspetta che ci sia, per misurare giusto
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('700 15px "TFS Comic"', pop.textContent).then(go, go);
+    } else {
+      go();
+    }
   }
 
   function closePop() {
-    window.clearInterval(popTimer);
+    window.clearTimeout(popTimer);
+    document.removeEventListener("click", closePop, true);
     pop.classList.remove("is-on");
   }
-
-  popClose.addEventListener("click", function (e) {
-    e.stopPropagation();
-    closePop();
-  });
 
   // ---------- fumetto ----------
   function find(el) {
@@ -167,11 +159,9 @@
   document.addEventListener("mousemove", function (e) {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
-    lastAct = Date.now();
   });
   ["mousedown", "keydown", "wheel", "scroll", "touchstart"].forEach(function (type) {
     document.addEventListener(type, function () {
-      lastAct = Date.now();
       if (type === "mousedown" && on && cur) arm(cur); // un click fa sparire il fumetto: se il mouse resta fermo ricomincia il conto
     }, true);
   });
@@ -185,7 +175,6 @@
     hideTip();
     cur = null;
     if (on) {
-      lastAct = Date.now();
       openPop();
     } else {
       closePop();
