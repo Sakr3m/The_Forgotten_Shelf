@@ -963,22 +963,23 @@ body[data-theme="parchment"] {
   background: transparent;
   cursor: pointer;
 }
+/* il "+" è disegnato con due linee, non con il carattere: così sta davvero al centro del pulsante (il glifo stava più in basso) */
 .ag__add button::before {
-  content: "+";
+  content: "";
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: calc(25 * var(--p));
-  line-height: 1;
-  color: var(--t-bright);
-  background: rgba(var(--t-main-rgb), 0.12);
+  background-color: rgba(var(--t-main-rgb), 0.12);
+  background-image:
+    linear-gradient(var(--t-bright), var(--t-bright)),
+    linear-gradient(var(--t-bright), var(--t-bright));
+  background-position: center, center;
+  background-repeat: no-repeat;
+  background-size: calc(15 * var(--p)) calc(2 * var(--p)), calc(2 * var(--p)) calc(15 * var(--p));
   border: 2px solid rgba(var(--t-main-rgb), 0.75);
   border-radius: var(--ag-btn-radius);
   clip-path: var(--ag-btn-clip);
 }
-.ag__add button:hover::before { background: rgba(var(--t-main-rgb), 0.3); }
+.ag__add button:hover::before { background-color: rgba(var(--t-main-rgb), 0.3); }
 
 /* ---------- Nota sotto le tre ante: i dati restano sul dispositivo ---------- */
 .ag__note {
