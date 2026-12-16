@@ -35,6 +35,7 @@
   var mouse = { x: 0, y: 0 };
   var popTimer = 0;
   var popDelayTimer = 0;
+  var popBusy = false;  // la nuvoletta iniziale è in attesa o visibile: finché c'è, i fumetti degli elementi non compaiono
 
   function t(key) {
     return window.TFS_T ? window.TFS_T(key) : undefined;
@@ -68,6 +69,7 @@
     pop.textContent = t("info.hint") || "";
     window.clearTimeout(popTimer);
     window.clearTimeout(popDelayTimer);
+    popBusy = true;
     var started = Date.now();
     var show = function () {
       if (!on) return;
@@ -94,6 +96,11 @@
     window.clearTimeout(popDelayTimer);
     document.removeEventListener("click", closePop, true);
     pop.classList.remove("is-on");
+    if (popBusy) {
+      popBusy = false;
+      // se il mouse sta fermo su un elemento, il conto dei 1,5 secondi parte solo adesso che la nuvoletta è sparita
+      if (on && cur) arm(cur);
+    }
   }
 
   // ---------- fumetto ----------
@@ -114,10 +121,6 @@
   function showTip(hit) {
     var text = t("info." + hit.key);
     if (!text) return;
-    // il Muro dei Desideri non ha "Non ancora disponibile." (si capisce da solo)
-    if (hit.key !== "wall" && (hit.node.classList.contains("is-disabled") || hit.node.classList.contains("is-off"))) {
-      text += " " + (t("info.soon") || "");
-    }
     // Una "nota" facoltativa (chiave info.<nome>Note) sta sotto, staccata dalla frase principale
     var note = t("info." + hit.key + "Note");
     tip.textContent = text;
@@ -128,7 +131,7 @@
       tip.appendChild(noteEl);
     }
     var go = function () {
-      if (!on || cur !== hit.node) return;
+      if (!on || popBusy || cur !== hit.node) return;
       // si misura col fumetto invisibile, poi si mette sopra il mouse (o sotto, se sopra non c'è posto)
       tip.style.left = "0px";
       tip.style.top = "0px";
@@ -172,6 +175,7 @@
     var hit = find(el);
     if (!hit) { cur = null; return; }
     cur = hit.node;
+    if (popBusy) return; // la nuvoletta iniziale è ancora lì: il conto parte quando sparisce
     dwellTimer = window.setTimeout(function () { showTip(hit); }, DWELL_MS);
   }
 
