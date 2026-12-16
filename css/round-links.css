@@ -84,9 +84,9 @@
 
 /* Ko-fi (la tazza): intermittenza lenta, in tutte le pagine. In 5 secondi sfuma da spenta ad accesa e torna spenta (ferma e accesa al passaggio del mouse) */
 @keyframes coffee-blink {
-  0%, 100% {
-    color: var(--t-text);
-    border-color: var(--t-edge);
+  0%, 100% { /* spenta: tazza e bordo sbiaditi, senza alone (ben diversa dagli altri pulsanti, che restano accesi) */
+    color: rgba(var(--t-text-rgb), 0.35);
+    border-color: rgba(var(--t-main-rgb), 0.3);
     box-shadow: 0 0 0 rgba(var(--t-glow-rgb), 0);
   }
   50% {

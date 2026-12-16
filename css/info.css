@@ -15,6 +15,7 @@
   font-size: 0.78125vw; /* 15 px */
   line-height: 1.5;
   text-align: left;
+  white-space: pre-line; /* un \n nel testo va a capo */
   color: var(--t-bright);
   background: #000;
   border: 1px solid var(--t-light);
