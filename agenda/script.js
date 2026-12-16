@@ -77,11 +77,11 @@
   // Aspetto: colori e forma delle ante (mai i font). Il primo, il bianco, è quello di base.
   // theme è il colore di tutta la pagina (lettore, pallini, barra): senza data-theme vale l'oro.
   var ASPECTS = [
-    { id: "base",  key: "ag.asp.base",  theme: "white" },
+    { id: "base",  key: "ag.asp.base",  theme: "pure" },
     { id: "niarh", key: "ag.asp.niarh", theme: "bronze" },
     { id: "tfs",   key: "ag.asp.tfs",   theme: "" },
     { id: "parch", key: "ag.asp.parch", theme: "parchment" },
-    { id: "min",   key: "ag.asp.min",   theme: "white" }
+    { id: "min",   key: "ag.asp.min",   theme: "pure" }
   ];
   // Visualizzazione: come sono organizzati i promemoria dentro le ante
   var VIEWS = [

@@ -189,11 +189,11 @@
   --v: 0.0520833vw;                   /* 1 px a 1920, solo in larghezza */
 }
 
-/* Colore di base: bianco (body data-theme="white"). Gli "aspetti" (data-aspect sull'anta, scelti col pallino a sinistra) cambiano
+/* Colore di base: bianco puro (body data-theme="pure"). Gli "aspetti" (data-aspect sull'anta, scelti col pallino a sinistra) cambiano
    colori e forma ma mai i font; script.js sceglie anche il colore di tutta la pagina (lettore, pallini, barra) con data-theme sul body.
    Qui sotto le variabili che gli aspetti ridefiniscono; i valori di base sono quelli del bianco con le cornici decorate. */
 .ag__stage {
-  --ag-ink-rgb: 244, 240, 232;          /* testo dei promemoria */
+  --ag-ink-rgb: 255, 255, 255;          /* testo dei promemoria */
   --ag-ink-strong: #ffffff;             /* testo che si scrive */
   --ag-cut: #07070c;                    /* fondo dell'ornamento in alto e dei pulsanti sul bordo */
   --ag-pbg: linear-gradient(180deg, rgba(var(--t-main-rgb), 0.075), rgba(var(--t-main-rgb), 0.02) 38%, rgba(0, 0, 0, 0.28));
@@ -271,6 +271,20 @@
   --ag-chk-inset: 0%;
   --ag-btn-clip: none;
   --ag-btn-radius: 50%;
+}
+
+/* Bianco puro, quello di base dell'Agenda (non l'avorio di Racconti brevi) */
+body[data-theme="pure"] {
+  --t-main-rgb: 255, 255, 255;
+  --t-text-rgb: 255, 255, 255;
+  --t-light-rgb: 255, 255, 255;
+  --t-bright-rgb: 255, 255, 255;
+  --t-glow-rgb: 255, 255, 255;
+  --t-halo-rgb: 255, 255, 255;
+  --t-soft: #ffffff;
+  --t-dim: #c8c8c8;
+  --t-menu: #ffffff;
+  --t-edge-a: 1;
 }
 
 body[data-theme="parchment"] {
