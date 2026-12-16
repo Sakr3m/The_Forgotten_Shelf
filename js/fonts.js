@@ -45,6 +45,10 @@
       loads.push(document.fonts.load('700 20px "TFS Stencil"', sample));
     });
   }
+  // Playfair Display grassetto (cifre del giorno in Agenda) solo nelle pagine che lo chiedono con data-font-numerals
+  if (document.querySelector("[data-font-numerals]")) {
+    loads.push(document.fonts.load('700 20px "Playfair Display"', "0"));
+  }
   ["JP", "SC", "TC", "KR"].forEach(function (id) {
     loads.push(document.fonts.load('700 20px "TFS Serif ' + id + '"', "\u56fd"));
   });

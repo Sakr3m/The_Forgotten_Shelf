@@ -30,11 +30,15 @@
     <!-- Titolo solo per i lettori di schermo e per la scheda del browser (js/page.js): sulla pagina non si vede -->
     <h1 class="ag__title" id="page-title" data-i18n="menu.agenda">Agenda</h1>
 
-    <!-- Benvenuto: la scritta centrale (testo in js/i18n.js, chiave ag.intro) e il solito "Clicca per entrare" -->
+    <!-- Benvenuto: il "foglio di oggi" (numero, giorno, mese e quante cose ci sono da fare, scritti da script.js) e il solito "Clicca per entrare" -->
     <div class="ag__welcome">
-      <blockquote class="ag__intro" data-font-italic>
-        <p data-i18n="ag.intro">The agenda is still empty, but the upcoming appointments will soon appear here.</p>
-      </blockquote>
+      <div class="ag__leaf" id="ag-leaf" data-font-italic data-font-numerals>
+        <p class="ag__day" id="ag-day"></p>
+        <p class="ag__weekday" id="ag-weekday"></p>
+        <p class="ag__month" id="ag-month"></p>
+        <span class="ag__rule" aria-hidden="true"></span>
+        <p class="ag__count" id="ag-count"></p>
+      </div>
       <div class="ag__hint-box"><p class="home__hint" data-i18n="home.hint">Click to enter</p></div>
     </div>
   </main>
