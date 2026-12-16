@@ -251,7 +251,7 @@
 /* Pergamena: ante di carta chiara con fibre e macchie, bordi bruciati e due rotoli, in alto e in basso, al posto di rombi e filetti. Inchiostro marrone. Il colore della pagina intorno resta un beige chiaro (body data-theme="parchment") */
 .ag__stage[data-aspect="parch"] {
   --t-main-rgb: 112, 78, 42;
-  --t-text-rgb: 96, 66, 34;
+  --t-text-rgb: 52, 32, 12;
   --t-light-rgb: 150, 100, 48;
   --t-bright-rgb: 58, 34, 12;
   --t-glow-rgb: 150, 100, 48;
@@ -263,12 +263,12 @@
   --t-glow: rgb(var(--t-glow-rgb));
   --t-halo: rgb(var(--t-halo-rgb));
   --t-edge: rgb(var(--t-main-rgb));
-  --ag-ink-rgb: 48, 32, 16;
-  --ag-ink-strong: #2a1a0a;
+  --ag-ink-rgb: 36, 20, 6;
+  --ag-ink-strong: #1c1005;
   --ag-cut: #ead9b6;
-  --ag-pbg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .28 0 0 0 0 .1 .9 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .36 0 0 0 0 .14 1.6 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"), radial-gradient(ellipse at 50% 40%, #f0e2c0, #e4d1a8 65%, #cfb680);
-  --ag-glow-in: inset 0 0 calc(35 * var(--p)) rgba(110, 70, 25, 0.45), inset 0 0 calc(8 * var(--p)) rgba(90, 55, 20, 0.35);
-  --ag-glow-strong: inset 0 0 calc(40 * var(--p)) rgba(110, 70, 25, 0.5), inset 0 0 calc(8 * var(--p)) rgba(90, 55, 20, 0.35), 0 calc(5 * var(--p)) calc(30 * var(--p)) rgba(0, 0, 0, 0.55);
+  --ag-pbg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .28 0 0 0 0 .1 .5 0 0 0 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .36 0 0 0 0 .14 .9 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"), radial-gradient(ellipse at 50% 40%, #f6ecd0, #eddcb6 65%, #dcc28f);
+  --ag-glow-in: inset 0 0 calc(30 * var(--p)) rgba(110, 70, 25, 0.28), inset 0 0 calc(8 * var(--p)) rgba(90, 55, 20, 0.25);
+  --ag-glow-strong: inset 0 0 calc(30 * var(--p)) rgba(110, 70, 25, 0.28), inset 0 0 calc(8 * var(--p)) rgba(90, 55, 20, 0.25), 0 calc(5 * var(--p)) calc(30 * var(--p)) rgba(0, 0, 0, 0.55);
   --ag-radius: calc(5 * var(--p));
   --ag-gem: none;
   --ag-orn: none;
@@ -321,7 +321,7 @@
 }
 .ag__stage[data-aspect="parch"] .ag__door::before { top: calc(-10 * var(--p)); }
 .ag__stage[data-aspect="parch"] .ag__door::after { bottom: calc(-10 * var(--p)); }
-.ag__stage[data-aspect="parch"] .ag__door { border-color: rgba(112, 78, 42, 0.3); }
+.ag__stage[data-aspect="parch"] .ag__door { border-color: rgba(112, 78, 42, 0.3); opacity: 1; }
 
 /* Bianco puro, quello di base dell'Agenda (non l'avorio di Racconti brevi) */
 body[data-theme="pure"] {
@@ -365,7 +365,7 @@ body[data-theme="parchment"] {
   align-items: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-weight: 700;
-  color: rgba(var(--t-text-rgb), 0.92);
+  color: rgba(var(--t-text-rgb), 1);
   opacity: 0;
   visibility: hidden;
   transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
@@ -454,6 +454,9 @@ body[data-theme="parchment"] {
 /* i pallini dell'aspetto fanno vedere il colore: restano più chiari */
 .ag__pal[data-aspect][aria-checked="false"]:not(:hover):not(:focus-visible) { opacity: 0.75; }
 .ag__pal[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
+/* una sola freccia, verso il lato dove andrà lo stile (come in Racconti brevi) */
+.ag__to-left, .ag.is-flipped .ag__to-right { display: none; }
+.ag.is-flipped .ag__to-left { display: block; }
 .ag__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
 
 /* filetto tra una scelta e l'altra, come in Racconti brevi */
@@ -545,7 +548,7 @@ body[data-theme="parchment"] {
   border-radius: var(--ag-radius);
   background: var(--ag-pbg);
   box-shadow: var(--ag-glow-in);
-  opacity: 0.85;
+  opacity: 0.95;
   transition: opacity 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   min-width: 0;
   min-height: 0;
@@ -611,9 +614,9 @@ body[data-theme="parchment"] {
   letter-spacing: calc(5 * var(--p));
   padding-left: calc(5 * var(--p));
   text-transform: uppercase;
-  color: rgba(var(--t-text-rgb), 0.7);
+  color: rgba(var(--t-text-rgb), 0.88);
 }
-.ag__door--center .ag__lab { color: rgba(var(--t-text-rgb), 0.85); }
+.ag__door--center .ag__lab { color: rgba(var(--t-text-rgb), 0.95); }
 
 .ag__hd {
   display: flex;
@@ -654,7 +657,7 @@ body[data-theme="parchment"] {
   font-style: italic;
   font-size: calc(15 * var(--p));
   line-height: 1.25;
-  color: rgba(var(--t-text-rgb), 0.72);
+  color: rgba(var(--t-text-rgb), 0.88);
 }
 .ag__door--center .ag__my { font-size: calc(20 * var(--p)); }
 
@@ -694,8 +697,8 @@ body[data-theme="parchment"] {
   top: 50%;
   width: calc(15 * var(--p));
   height: calc(15 * var(--p));
-  border-top: calc(5 * var(--p)) solid rgba(var(--t-text-rgb), 0.85);
-  border-right: calc(5 * var(--p)) solid rgba(var(--t-text-rgb), 0.85);
+  border-top: calc(5 * var(--p)) solid rgba(var(--t-text-rgb), 0.95);
+  border-right: calc(5 * var(--p)) solid rgba(var(--t-text-rgb), 0.95);
   transition: border-color 0.2s ease, filter 0.2s ease;
 }
 .ag__door--prev .ag__arr::before { transform: translate(-30%, -50%) rotate(-135deg); }
@@ -710,7 +713,7 @@ body[data-theme="parchment"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(var(--t-text-rgb), 0.85);
+  color: rgba(var(--t-text-rgb), 0.95);
   background: transparent;
   border: 2px solid rgba(var(--t-main-rgb), 0.6);
   border-radius: 50%;
@@ -747,7 +750,7 @@ body[data-theme="parchment"] {
   text-align: center;
   font-style: italic;
   font-size: calc(20 * var(--p));
-  color: rgba(var(--t-text-rgb), 0.85);
+  color: rgba(var(--t-text-rgb), 0.95);
 }
 .ag__todo .ag__n { font-style: normal; color: var(--t-bright); }
 
@@ -829,7 +832,7 @@ body[data-theme="parchment"] {
   font-size: calc(15 * var(--p));
   letter-spacing: calc(5 * var(--p));
   text-transform: uppercase;
-  color: rgba(var(--t-text-rgb), 0.7);
+  color: rgba(var(--t-text-rgb), 0.88);
 }
 .ag__grp::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(var(--t-main-rgb), 0.3), transparent); }
 .ag__grp:first-child { margin-top: 0; }
@@ -843,11 +846,11 @@ body[data-theme="parchment"] {
   font-style: italic;
   font-weight: 400;
   font-size: calc(15 * var(--p));
-  color: rgba(var(--t-text-rgb), 0.45);
+  color: rgba(var(--t-text-rgb), 0.62);
 }
 
 .ag__txt { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
-.ag__it.is-done .ag__txt { color: rgba(var(--ag-ink-rgb), 0.42); text-decoration: line-through; text-decoration-color: rgba(var(--t-main-rgb), 0.55); }
+.ag__it.is-done .ag__txt { color: rgba(var(--ag-ink-rgb), 0.55); text-decoration: line-through; text-decoration-color: rgba(var(--t-main-rgb), 0.55); }
 
 .ag__del {
   flex: none;
@@ -857,7 +860,7 @@ body[data-theme="parchment"] {
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgba(var(--t-text-rgb), 0.6);
+  color: rgba(var(--t-text-rgb), 0.78);
   font: inherit;
   font-size: calc(25 * var(--p));
   line-height: 1;
@@ -876,7 +879,7 @@ body[data-theme="parchment"] {
   font-style: italic;
   font-weight: 400;
   font-size: calc(20 * var(--p));
-  color: rgba(var(--t-text-rgb), 0.5);
+  color: rgba(var(--t-text-rgb), 0.68);
 }
 
 /* ---------- Aggiungere un promemoria (in tutte e tre le ante: oggi, e il giorno mostrato a sinistra e a destra) ---------- */
@@ -903,7 +906,7 @@ body[data-theme="parchment"] {
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.ag__add input::placeholder { color: rgba(var(--t-text-rgb), 0.45); font-style: italic; }
+.ag__add input::placeholder { color: rgba(var(--t-text-rgb), 0.8); font-style: italic; }
 .ag__add input:focus { border-bottom-color: var(--t-light); box-shadow: 0 calc(5 * var(--p)) calc(10 * var(--p)) calc(-10 * var(--p)) rgba(var(--t-halo-rgb), 0.5); }
 .ag__add .ag__at {
   flex: none;
@@ -914,7 +917,7 @@ body[data-theme="parchment"] {
   color-scheme: var(--ag-cs);
 }
 .ag__add .ag__at::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
-.ag__add .ag__at:not(:valid), .ag__add .ag__at.is-empty { color: rgba(var(--t-text-rgb), 0.5); }
+.ag__add .ag__at:not(:valid), .ag__add .ag__at.is-empty { color: rgba(var(--t-text-rgb), 0.8); }
 
 /* con l'orario o la fascia da scegliere, il campo di testo va su una riga e il resto sotto */
 .ag__stage[data-view="orari"] .ag__door--side .ag__add,
