@@ -66,8 +66,8 @@
   font-family: "Playfair Display", "Cormorant Garamond", var(--serif);
   font-weight: 700;
   font-variant-numeric: lining-nums; /* cifre alla stessa altezza (di base Playfair le ha "a minuscola") */
-  font-size: 14.58333vw; /* 280 px */
-  line-height: 0.9; /* 252 px */
+  font-size: 13.02083vw; /* 250 px */
+  line-height: 0.9; /* 225 px */
   color: var(--t-bright);
   text-shadow: 0 0 1.04167vw rgba(var(--t-halo-rgb), 0.6), 0 0 2.60417vw rgba(var(--t-glow-rgb), 0.3);
 }
