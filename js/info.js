@@ -2,7 +2,7 @@
    Acceso:
    - compare una nuvoletta da fumetto che dice di fermare il mouse 2 secondi su un elemento. Si apre a ogni accensione e si chiude
      da sola dopo 5 secondi oppure al primo clic del visitatore, dove vuole;
-   - fermando il mouse 2 secondi su un elemento spiegabile compare un fumetto sopra (o sotto) il mouse, con la sua spiegazione.
+   - fermando il mouse un attimo su un elemento spiegabile compare un fumetto sopra (o sotto) il mouse, con la sua spiegazione.
    Quali elementi si spiegano: la lista qui sotto (elementi comuni) più quelle della pagina (window.TFS_INFO_TIPS, [selettore, chiave]).
    La chiave è il nome dopo "info." in js/i18n.js (es. "music" -> info.music). Vale l'elemento più interno che corrisponde.
    Un elemento spento (classe is-disabled o is-off) aggiunge "Non ancora disponibile." alla sua spiegazione.
@@ -12,7 +12,7 @@
   var btn = document.getElementById("info");
   if (!btn) return;
 
-  var DWELL_MS = 2000;      // tempo da fermi su un elemento prima del fumetto
+  var DWELL_MS = 250;       // tempo da fermi su un elemento prima del fumetto (quasi subito)
   var POP_MS = 5000;        // dopo questo tempo la nuvoletta iniziale si chiude da sola
 
   var tips = [
