@@ -74,14 +74,13 @@
   }
 
   // ---------- Aspetto e visualizzazione (si ricordano nel browser) ----------
-  // Aspetto: colori e forma delle ante (mai i font). Il primo, il bianco, è quello di base.
+  // Stile: colori e forma delle ante (mai i font). Il primo, "Default" (bianco, senza ornamenti), è quello di base.
   // theme è il colore di tutta la pagina (lettore, pallini, barra): senza data-theme vale l'oro.
   var ASPECTS = [
     { id: "base",  key: "ag.asp.base",  theme: "pure" },
-    { id: "niarh", key: "ag.asp.niarh", theme: "bronze" },
     { id: "tfs",   key: "ag.asp.tfs",   theme: "" },
-    { id: "parch", key: "ag.asp.parch", theme: "parchment" },
-    { id: "min",   key: "ag.asp.min",   theme: "pure" }
+    { id: "niarh", key: "ag.asp.niarh", theme: "bronze" },
+    { id: "parch", key: "ag.asp.parch", theme: "parchment" }
   ];
   // Visualizzazione: come sono organizzati i promemoria dentro le ante
   var VIEWS = [
@@ -102,6 +101,7 @@
   try {
     var saved = JSON.parse(window.localStorage.getItem(PREFS_KEY) || "null");
     if (saved) {
+      if (saved.aspect === "min") saved.aspect = "base"; // il vecchio "minimale" è diventato Default
       if (ASPECTS.some(function (a) { return a.id === saved.aspect; })) prefs.aspect = saved.aspect;
       if (VIEWS.some(function (v) { return v.id === saved.view; })) prefs.view = saved.view;
       if (ZOOMS.indexOf(saved.zoom) >= 0) prefs.zoom = saved.zoom;

@@ -221,13 +221,34 @@
   --ag-ink-strong: #f3ead0;
 }
 
-/* The Forgotten Shelf: oro, come la home (body senza data-theme) */
+/* The Forgotten Shelf: oro, come la home (body senza data-theme). Niente rombi: agli angoli la stessa cornice ad arabesco dei pulsanti della home */
 .ag__stage[data-aspect="tfs"] {
   --ag-ink-rgb: 232, 223, 196;
   --ag-ink-strong: #f3ead0;
+  --ag-gem: none;
+  --ag-orn: none;
+  --ag-sepdot: none;
+}
+.ag__stage[data-aspect="tfs"] .ag__door::after {
+  content: "";
+  position: absolute;
+  font-size: calc(20 * var(--p));
+  inset: calc(-1.1em - 1px);
+  color: rgba(var(--t-main-rgb), 0.95);
+  background: currentColor;
+  filter: drop-shadow(0 0 0.25em rgba(var(--t-glow-rgb), 0.5));
+  pointer-events: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 0) scale(-1 1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(0 36) scale(1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 36) scale(-1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 0) scale(-1 1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(0 36) scale(1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 36) scale(-1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-size: 2.0833em 2.0833em;
+  mask-size: 2.0833em 2.0833em;
+  -webkit-mask-position: left 0.8685em top 0.8685em, right 0.8685em top 0.8685em, left 0.8685em bottom 0.8685em, right 0.8685em bottom 0.8685em;
+  mask-position: left 0.8685em top 0.8685em, right 0.8685em top 0.8685em, left 0.8685em bottom 0.8685em, right 0.8685em bottom 0.8685em;
 }
 
-/* Pergamena: ante di carta chiara con inchiostro marrone, senza luci. Il colore della pagina intorno resta un beige chiaro (body data-theme="parchment") */
+/* Pergamena: ante di carta chiara con fibre e macchie, bordi bruciati e due rotoli, in alto e in basso, al posto di rombi e filetti. Inchiostro marrone. Il colore della pagina intorno resta un beige chiaro (body data-theme="parchment") */
 .ag__stage[data-aspect="parch"] {
   --t-main-rgb: 112, 78, 42;
   --t-text-rgb: 96, 66, 34;
@@ -245,17 +266,26 @@
   --ag-ink-rgb: 48, 32, 16;
   --ag-ink-strong: #2a1a0a;
   --ag-cut: #ead9b6;
-  --ag-pbg: linear-gradient(180deg, #efe1c2, #e4d1a8 60%, #d9c394);
-  --ag-glow-in: inset 0 0 calc(50 * var(--p)) rgba(120, 80, 30, 0.18);
-  --ag-glow-strong: inset 0 0 calc(50 * var(--p)) rgba(120, 80, 30, 0.22), 0 calc(5 * var(--p)) calc(30 * var(--p)) rgba(0, 0, 0, 0.55);
+  --ag-pbg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .28 0 0 0 0 .1 .9 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .36 0 0 0 0 .14 1.6 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"), radial-gradient(ellipse at 50% 40%, #f0e2c0, #e4d1a8 65%, #cfb680);
+  --ag-glow-in: inset 0 0 calc(35 * var(--p)) rgba(110, 70, 25, 0.45), inset 0 0 calc(8 * var(--p)) rgba(90, 55, 20, 0.35);
+  --ag-glow-strong: inset 0 0 calc(40 * var(--p)) rgba(110, 70, 25, 0.5), inset 0 0 calc(8 * var(--p)) rgba(90, 55, 20, 0.35), 0 calc(5 * var(--p)) calc(30 * var(--p)) rgba(0, 0, 0, 0.55);
+  --ag-radius: calc(5 * var(--p));
+  --ag-gem: none;
+  --ag-orn: none;
+  --ag-sepdot: none;
+  --ag-chk-rot: none;
+  --ag-chk-radius: calc(5 * var(--p));
+  --ag-chk-inset: 0%;
+  --ag-btn-clip: none;
+  --ag-btn-radius: 50%;
   --ag-ts: none;
   --ag-ts-s: none;
   --ag-note-rgb: 205, 184, 146;
   --ag-cs: light;
 }
 
-/* Minimale: bianco, bordi sottili e angoli morbidi, niente ornamenti */
-.ag__stage[data-aspect="min"] {
+/* Default: bianco, bordi sottili e angoli morbidi, niente ornamenti (è il vecchio "minimale") */
+.ag__stage[data-aspect="base"] {
   --ag-pbg: linear-gradient(180deg, rgba(var(--t-main-rgb), 0.05), rgba(0, 0, 0, 0.25));
   --ag-glow-in: none;
   --ag-glow-strong: 0 0 calc(40 * var(--p)) rgba(var(--t-glow-rgb), 0.1);
@@ -272,6 +302,26 @@
   --ag-btn-clip: none;
   --ag-btn-radius: 50%;
 }
+
+/* i due rotoli della pergamena (usano gli stessi pseudo-elementi del filetto interno) */
+.ag__stage[data-aspect="parch"] .ag__door::before,
+.ag__stage[data-aspect="parch"] .ag__door::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: auto;
+  left: calc(-10 * var(--p));
+  right: calc(-10 * var(--p));
+  height: calc(20 * var(--p));
+  border: 0;
+  border-radius: calc(10 * var(--p));
+  background: linear-gradient(180deg, #8c6a36 0%, #c9aa6e 18%, #f1e3bf 42%, #e2cd9c 60%, #b99557 85%, #7d5b2b 100%);
+  box-shadow: 0 calc(3 * var(--p)) calc(8 * var(--p)) rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.ag__stage[data-aspect="parch"] .ag__door::before { top: calc(-10 * var(--p)); }
+.ag__stage[data-aspect="parch"] .ag__door::after { bottom: calc(-10 * var(--p)); }
+.ag__stage[data-aspect="parch"] .ag__door { border-color: rgba(112, 78, 42, 0.3); }
 
 /* Bianco puro, quello di base dell'Agenda (non l'avorio di Racconti brevi) */
 body[data-theme="pure"] {
@@ -370,7 +420,7 @@ body[data-theme="parchment"] {
   margin-top: calc(25 * var(--v));
 }
 /* cinque aspetti: tre pallini sopra e due sotto */
-.ag__pals--wrap { flex-wrap: wrap; row-gap: calc(25 * var(--v)); max-width: calc(250 * var(--v)); margin-left: auto; margin-right: auto; }
+.ag__pals--wrap { flex-wrap: wrap; row-gap: calc(50 * var(--v)); max-width: calc(150 * var(--v)); margin-left: auto; margin-right: auto; }
 
 .ag__pal {
   display: flex;
@@ -945,7 +995,7 @@ body[data-theme="parchment"] {
 .ag__note .ag__ln { flex: 1; min-width: calc(30 * var(--p)); height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--ag-note-rgb), 0.55)); }
 .ag__note .ag__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--ag-note-rgb), 0.55)); }
 .ag__note .ag__dm { flex: none; width: calc(10 * var(--p)); height: calc(10 * var(--p)); background: rgba(var(--ag-note-rgb), 0.9); transform: rotate(45deg); }
-.ag__stage[data-aspect="min"] .ag__note .ag__dm { border-radius: 50%; transform: none; }
+.ag__stage[data-aspect="base"] .ag__note .ag__dm { border-radius: 50%; transform: none; }
 .ag__note .ag__tx { flex: none; max-width: 90%; text-align: center; }
 
 /* ---------- Quando si sposta un'anta laterale di un giorno ---------- */
