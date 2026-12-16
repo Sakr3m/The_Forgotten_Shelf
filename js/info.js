@@ -174,12 +174,17 @@
     document.body.classList.toggle("is-info", on);
     hideTip();
     cur = null;
+    btn.classList.toggle("is-released", !on); // spento: scuro subito, anche col mouse ancora sopra
     if (on) {
       openPop();
     } else {
       closePop();
     }
   }
+  // l'effetto hover del pulsante torna normale quando il mouse esce o il pulsante perde il focus
+  ["mouseleave", "blur"].forEach(function (type) {
+    btn.addEventListener(type, function () { btn.classList.remove("is-released"); });
+  });
 
   btn.classList.remove("is-disabled");
   btn.removeAttribute("aria-disabled");
