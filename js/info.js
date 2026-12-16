@@ -2,7 +2,7 @@
    Acceso:
    - compare una nuvoletta da fumetto che dice di fermare il mouse 2 secondi su un elemento. Si apre a ogni accensione e si chiude
      da sola dopo 5 secondi oppure al primo clic del visitatore, dove vuole;
-   - fermando il mouse un attimo su un elemento spiegabile compare un fumetto sopra (o sotto) il mouse, con la sua spiegazione.
+   - fermando il mouse 2 secondi su un elemento spiegabile compare un fumetto sopra (o sotto) il mouse, con la sua spiegazione.
    Quali elementi si spiegano: la lista qui sotto (elementi comuni) più quelle della pagina (window.TFS_INFO_TIPS, [selettore, chiave]).
    La chiave è il nome dopo "info." in js/i18n.js (es. "music" -> info.music). Vale l'elemento più interno che corrisponde.
    Un elemento spento (classe is-disabled o is-off) aggiunge "Non ancora disponibile." alla sua spiegazione.
@@ -12,7 +12,8 @@
   var btn = document.getElementById("info");
   if (!btn) return;
 
-  var DWELL_MS = 250;       // tempo da fermi su un elemento prima del fumetto (quasi subito)
+  var DWELL_MS = 2000;      // tempo da fermi su un elemento prima del fumetto
+  var POP_DELAY_MS = 250;   // dopo l'accensione la nuvoletta iniziale compare con questo ritardo
   var POP_MS = 5000;        // dopo questo tempo la nuvoletta iniziale si chiude da sola
 
   var tips = [
@@ -33,6 +34,7 @@
   var dwellTimer = 0;
   var mouse = { x: 0, y: 0 };
   var popTimer = 0;
+  var popDelayTimer = 0;
 
   function t(key) {
     return window.TFS_T ? window.TFS_T(key) : undefined;
@@ -65,13 +67,19 @@
   function openPop() {
     pop.textContent = t("info.hint") || "";
     window.clearTimeout(popTimer);
-    var go = function () {
+    window.clearTimeout(popDelayTimer);
+    var started = Date.now();
+    var show = function () {
       if (!on) return;
       placePop();
       pop.classList.add("is-on");
       popTimer = window.setTimeout(closePop, POP_MS);
       // un clic qualsiasi (messo dopo quello che ha acceso il pulsante) la chiude
       window.setTimeout(function () { document.addEventListener("click", closePop, true); }, 0);
+    };
+    // compare POP_DELAY_MS dopo l'accensione (se il font arriva più tardi, appena c'è)
+    var go = function () {
+      popDelayTimer = window.setTimeout(show, Math.max(0, POP_DELAY_MS - (Date.now() - started)));
     };
     // il font da fumetto si scarica al primo uso: si aspetta che ci sia, per misurare giusto
     if (document.fonts && document.fonts.load) {
@@ -83,6 +91,7 @@
 
   function closePop() {
     window.clearTimeout(popTimer);
+    window.clearTimeout(popDelayTimer);
     document.removeEventListener("click", closePop, true);
     pop.classList.remove("is-on");
   }
