@@ -359,18 +359,18 @@
 
   // ---------- Modalità zoom ----------
   // Z acceso: le ante si ingrandiscono subito di 1,5 davanti a tutto, il resto sta sfocato dietro. Un clic fuori le riporta a grandezza
-  // naturale (per usare i pulsanti) ma parte un timer di 3 secondi: allo scadere tornano ingrandite, finché la Z resta accesa.
+  // naturale (per usare i pulsanti) ma parte un timer di 2,5 secondi: allo scadere tornano ingrandite, finché la Z resta accesa.
   var zBtn = document.getElementById("ag-z");
   var zName = document.getElementById("ag-z-name");
   var veil = document.getElementById("ag-veil");
-  var ZOOM_BACK_MS = 3000;
+  var ZOOM_BACK_MS = 2500;
   var zTimer = null;
   function setZoomed(on) {
     page.classList.toggle("is-zoomed", on);
     stage.setAttribute("data-zoomed", on ? "1" : "0");
   }
   function stopZTimer() { if (zTimer) { window.clearTimeout(zTimer); zTimer = null; } }
-  function relaxZoom() { // clic fuori: grandezza naturale per 3 secondi
+  function relaxZoom() { // clic fuori: grandezza naturale per 2,5 secondi
     if (!prefs.zm || !page.classList.contains("is-zoomed")) return;
     setZoomed(false);
     stopZTimer();
