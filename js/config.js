@@ -13,7 +13,8 @@ window.TFS_CONFIG = {
   pages: {
     racconti: "racconti-brevi/",
     videogioco: "ni-arh/",
-    libri: "libri/"
+    libri: "libri/",
+    agenda: "agenda/"
   },
 
   // File pesanti (immagini, musica...): stanno su Cloudflare R2, in un bucket unico per tutto il sito.

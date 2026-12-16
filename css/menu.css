@@ -164,6 +164,44 @@
   outline-offset: 0.9em;
 }
 
+/* Pulsante non ancora raggiungibile: spento e barrato (stessa barra rossa dei pallini spenti), senza effetti all'hover */
+.menu-button.is-disabled,
+.menu-button.is-disabled:hover,
+.menu-button.is-disabled:focus-visible {
+  cursor: not-allowed;
+  color: rgba(var(--t-text-rgb), 0.5);
+  text-shadow: none;
+  border-color: rgba(var(--t-main-rgb), 0.3);
+  box-shadow: none;
+  background:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 1px),
+      rgba(200, 80, 72, 0.9) calc(50% - 1px),
+      rgba(200, 80, 72, 0.9) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    linear-gradient(180deg, rgba(var(--t-main-rgb), 0.14) 0%, rgba(var(--t-main-rgb), 0.03) 100%);
+  outline: none;
+}
+
+.menu-button.is-disabled::before,
+.menu-button.is-disabled:hover::before,
+.menu-button.is-disabled:focus-visible::before {
+  border-color: rgba(var(--t-main-rgb), 0.2);
+}
+
+.menu-button.is-disabled::after,
+.menu-button.is-disabled:hover::after,
+.menu-button.is-disabled:focus-visible::after {
+  opacity: 0.35;
+  filter: none;
+}
+
+.menu-button.is-disabled:active {
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .menu-button,
   .menu-button::before,
