@@ -64,17 +64,17 @@ body[data-theme="bronze"] {
   --t-edge-a: 1;
 }
 
-/* Bianco (Racconti brevi) */
+/* Avorio (Racconti brevi e Libri): un bianco appena caldo, come carta un po' vecchia */
 body[data-theme="white"] {
-  --t-main-rgb: 236, 236, 240;
-  --t-text-rgb: 236, 236, 240;
-  --t-light-rgb: 250, 250, 252;
-  --t-bright-rgb: 255, 255, 255;
-  --t-glow-rgb: 255, 255, 255;
-  --t-halo-rgb: 255, 255, 255;
-  --t-soft: #f2f2f5;
-  --t-dim: #b4b4bc;
-  --t-menu: #eaeaee;
+  --t-main-rgb: 234, 226, 206;
+  --t-text-rgb: 234, 226, 206;
+  --t-light-rgb: 241, 233, 214;
+  --t-bright-rgb: 248, 242, 226;
+  --t-glow-rgb: 248, 242, 226;
+  --t-halo-rgb: 248, 242, 226;
+  --t-soft: #efe7d3;
+  --t-dim: #b5ad98;
+  --t-menu: #e8dfc8;
   --t-edge-a: 1;     /* trasparenza del bordo a riposo: 1 = pieno, stesso colore del testo */
 }
 
