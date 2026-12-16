@@ -97,12 +97,15 @@
   ];
 
   var PREFS_KEY = "tfs.agenda.prefs";
-  var prefs = { aspect: "base", view: "orari" };
+  var prefs = { aspect: "base", view: "orari", zoom: "1", flip: false };
+  var ZOOMS = ["0.75", "1", "1.25"];
   try {
     var saved = JSON.parse(window.localStorage.getItem(PREFS_KEY) || "null");
     if (saved) {
       if (ASPECTS.some(function (a) { return a.id === saved.aspect; })) prefs.aspect = saved.aspect;
       if (VIEWS.some(function (v) { return v.id === saved.view; })) prefs.view = saved.view;
+      if (ZOOMS.indexOf(saved.zoom) >= 0) prefs.zoom = saved.zoom;
+      prefs.flip = saved.flip === true;
     }
   } catch (e) { /* si parte dal bianco, con gli orari */ }
 
@@ -296,6 +299,10 @@
   var viewPals = [].slice.call(document.querySelectorAll(".ag__pal[data-view]"));
   var aspectName = document.getElementById("ag-aspect-name");
   var viewName = document.getElementById("ag-view-name");
+  var zoomBox = document.getElementById("ag-zoom");
+  var lookName = document.getElementById("ag-look-name");
+  var page = document.getElementById("page");
+  function zoomText(value) { return "\u00d7" + Number(value).toLocaleString(document.documentElement.lang || "en"); }
 
   function paintOptions() {
     var asp = pick(ASPECTS, prefs.aspect), vw = pick(VIEWS, prefs.view);
@@ -307,7 +314,32 @@
     viewName.textContent = t(vw.key);
     aspectPals.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-aspect") === asp.id ? "true" : "false"); });
     viewPals.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-view") === vw.id ? "true" : "false"); });
+    // personalizzazione: grandezza del testo e lati
+    stage.style.setProperty("--ag-zoom", prefs.zoom);
+    page.classList.toggle("is-flipped", prefs.flip);
+    Array.prototype.forEach.call(zoomBox.querySelectorAll(".ag__size"), function (b) {
+      var z = b.getAttribute("data-zoom");
+      b.setAttribute("aria-label", zoomText(z));
+      b.setAttribute("aria-checked", z === prefs.zoom ? "true" : "false");
+    });
+    var fanBtn = zoomBox.querySelector(".ag__fan");
+    fanBtn.textContent = "A";
+    fanBtn.setAttribute("data-zoom", prefs.zoom);
+    lookName.textContent = t("rb.textSize") + " " + zoomText(prefs.zoom);
   }
+
+  zoomBox.addEventListener("click", function (e) {
+    var b = e.target.closest(".ag__size");
+    if (!b) return;
+    prefs.zoom = b.getAttribute("data-zoom");
+    savePrefs();
+    paintOptions();
+  });
+  document.getElementById("ag-side").addEventListener("click", function () {
+    prefs.flip = !prefs.flip;
+    savePrefs();
+    paintOptions();
+  });
 
   aspectPals.forEach(function (b) {
     b.addEventListener("click", function () {

@@ -404,6 +404,84 @@ body[data-theme="parchment"] {
 /* i pallini dell'aspetto fanno vedere il colore: restano più chiari */
 .ag__pal[data-aspect][aria-checked="false"]:not(:hover):not(:focus-visible) { opacity: 0.75; }
 .ag__pal[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
+.ag__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
+
+/* filetto tra una scelta e l'altra, come in Racconti brevi */
+.ag__orule {
+  height: 2px;
+  margin: calc(40 * var(--v)) 0;
+  background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
+}
+
+/* ---------- Personalizzazione: grandezza del testo e scambio dei lati (come in Racconti brevi) ---------- */
+.ag__zoom { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); --fan: 0; --dir: -1; }
+.ag.is-flipped .ag__zoom { --dir: 1; }
+.ag__zoom:hover, .ag__zoom:has(:focus-visible) { --fan: 1; }
+
+.ag__fan {
+  position: relative;
+  z-index: 2;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: calc(20 * var(--v));
+  font-weight: 700;
+}
+.ag__fan[data-zoom="0.75"] { font-size: calc(15 * var(--v)); }
+.ag__fan[data-zoom="1.25"] { font-size: calc(25 * var(--v)); }
+
+/* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
+.ag__zoom:hover::before {
+  content: "";
+  position: absolute;
+  top: calc(-35 * var(--v));
+  bottom: calc(-35 * var(--v));
+  right: 100%;
+  width: calc(60 * var(--v));
+}
+.ag.is-flipped .ag__zoom:hover::before { right: auto; left: 100%; }
+
+.ag__size {
+  position: absolute;
+  top: calc(5 * var(--v));
+  left: calc(5 * var(--v));
+  width: calc(40 * var(--v));
+  height: calc(40 * var(--v));
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--t-text);
+  background: #000;
+  border: 2px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.ag__size[data-zoom="0.75"] { font-size: calc(15 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * 45 * var(--v))); }
+.ag__size[data-zoom="1"]    { font-size: calc(20 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 75 * var(--v)), 0); }
+.ag__size[data-zoom="1.25"] { font-size: calc(25 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * -45 * var(--v))); }
+.ag__zoom:hover .ag__size,
+.ag__zoom:has(:focus-visible) .ag__size {
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.ag__size[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
+.ag__size:hover, .ag__size:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
+
+/* lati scambiati: lo stile a destra, visualizzazione e personalizzazione a sinistra */
+.ag.is-flipped .ag__opts--left { left: calc(1520 * var(--v)); }
+.ag.is-flipped .ag__opts--right { left: calc(50 * var(--v)); }
+.ag.is-flipped .ag__look { flex-direction: row-reverse; }
+
+/* grandezza del testo dei promemoria */
+.ag__stage { --ag-zoom: 1; }
+.ag__list { zoom: var(--ag-zoom); }
+
 
 /* ---------- Anta ---------- */
 .ag__door {
