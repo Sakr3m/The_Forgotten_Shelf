@@ -1,0 +1,74 @@
+/* Stili solo della pagina "Libri" (quelli comuni a tutte le pagine interne stanno in css/page.css).
+   Per ora c'è solo la schermata d'ingresso con la scritta centrale. Misure in vw, riferimento 1920 px. */
+
+/* Il titolo c'è solo per i lettori di schermo e per la scheda del browser */
+.bk__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Prima del click vale tutta la pagina per entrare (come nella home) */
+.bk {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bk.is-entered {
+  cursor: default;
+  user-select: auto;
+}
+
+.bk__welcome {
+  position: relative; /* la scritta sta al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
+}
+
+.bk__hint-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 1.04167vw; /* 20 px dal riquadro della scritta */
+  display: flex;
+  justify-content: center;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+/* Dopo il click la scritta resta dov'è: svanisce solo "Clicca per entrare" */
+.bk.is-entered .bk__hint-box {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+/* Scritta centrale, in prima persona come una lettera */
+.bk__intro {
+  width: 36.45833vw; /* 700 px */
+  margin: 0;
+  padding: 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: 1.5625vw; /* 30 px */
+  line-height: 1.5; /* 45 px */
+  text-align: center;
+  color: rgba(var(--t-text-rgb), 0.9);
+  text-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.25);
+}
+
+.bk__intro p {
+  margin: 0;
+  font-style: italic;
+  text-wrap: balance; /* righe bilanciate: niente parola sola nell'ultima riga */
+}
+
+/* Giapponese, cinese e coreano non hanno un vero corsivo: restano dritti */
+.bk__intro:lang(ja) p,
+.bk__intro:lang(zh) p,
+.bk__intro:lang(ko) p {
+  font-style: normal;
+}
