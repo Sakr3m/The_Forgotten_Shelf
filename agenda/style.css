@@ -54,7 +54,7 @@
   color: rgba(var(--t-text-rgb), 0.9);
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-weight: 700;
-  transform-origin: 12% 0; /* strappato, ruota attorno all'angolo in alto a sinistra */
+  transform-origin: 12% 0;
 }
 
 .ag__leaf p {
@@ -136,21 +136,44 @@
   color: var(--t-bright);
 }
 
-/* Al click il foglio si stacca: ruota, cade un poco e svanisce */
+/* Al click il foglio si strappa dal blocco: i giorni dispari scivolano verso destra, i pari verso sinistra.
+   Prima un piccolo strappo (si solleva e si inclina appena), poi cade ruotando e svanisce. --d vale 1 (destra) o -1 (sinistra);
+   la rotazione parte dall'angolo in alto dal lato opposto alla caduta. Solo transform e opacity: restano fluide. */
 .ag__leaf {
-  transition: transform var(--fade-ms, 1000ms) ease-in, opacity var(--fade-ms, 1000ms) ease-in;
+  --d: 1;
+  will-change: transform, opacity;
+}
+
+.ag__leaf.tear-left {
+  --d: -1;
+  transform-origin: 88% 0;
 }
 
 .ag.is-entered .ag__leaf {
-  transform: translateY(5.20833vw) rotate(-7deg); /* 100 px */
-  opacity: 0;
+  animation: ag-tear 1.5s forwards;
+}
+
+@keyframes ag-tear {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.35, 1);
+  }
+  15% {
+    transform: translate3d(calc(var(--d) * 0.52083vw), -0.52083vw, 0) rotate(calc(var(--d) * 2deg));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.85, 0.5);
+  }
+  100% {
+    transform: translate3d(calc(var(--d) * 15.625vw), 11.45833vw, 0) rotate(calc(var(--d) * 26deg));
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ag__leaf {
-    transition: opacity var(--fade-ms, 0ms) ease;
-  }
   .ag.is-entered .ag__leaf {
-    transform: none;
+    animation: none;
+    opacity: 0;
+    transition: opacity var(--fade-ms, 0ms) ease;
   }
 }

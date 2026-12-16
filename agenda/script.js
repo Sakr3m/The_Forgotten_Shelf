@@ -21,6 +21,7 @@
   var weekdayEl = document.getElementById("ag-weekday");
   var monthEl = document.getElementById("ag-month");
   var countEl = document.getElementById("ag-count");
+  var leafEl = document.getElementById("ag-leaf");
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
@@ -79,6 +80,8 @@
   function enter() {
     if (entered) return;
     entered = true;
+    // giorno dispari: il foglio scivola verso destra; giorno pari: verso sinistra
+    leafEl.classList.add(new Date().getDate() % 2 === 0 ? "tear-left" : "tear-right");
     page.classList.add("is-entered");
     document.body.classList.add("is-entered");
   }
