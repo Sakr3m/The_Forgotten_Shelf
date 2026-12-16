@@ -906,7 +906,32 @@ body[data-theme="parchment"] {
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.ag__add input::placeholder { color: rgba(var(--t-text-rgb), 0.8); font-style: italic; }
+.ag__add input::placeholder { color: transparent; }
+
+/* il campo di testo sta in un contenitore: sopra c'è la scritta "Aggiungi un promemoria", al centro della riga */
+.ag__fw { position: relative; flex: 1; min-width: 0; display: flex; }
+.ag__fw input { width: 100%; text-align: center; }
+.ag__ph {
+  position: absolute;
+  left: calc(5 * var(--p));
+  right: calc(5 * var(--p));
+  top: 0;
+  bottom: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-style: italic;
+  font-size: calc(20 * var(--p));
+  color: rgba(var(--t-text-rgb), 0.8);
+}
+.ag__phi { flex: none; white-space: nowrap; transition: transform var(--dur, 1s) linear; }
+/* se non ci sta, parte da sinistra e scorre fino in fondo solo quando ci passa il mouse (non da sola) */
+.ag__ph.is-long { justify-content: flex-start; }
+.ag__fw:hover .ag__ph.is-long .ag__phi { transform: translateX(var(--sh, 0px)); }
+.ag__field:not(:placeholder-shown) + .ag__ph { display: none; }
 .ag__add input:focus { border-bottom-color: var(--t-light); box-shadow: 0 calc(5 * var(--p)) calc(10 * var(--p)) calc(-10 * var(--p)) rgba(var(--t-halo-rgb), 0.5); }
 .ag__add .ag__at {
   flex: none;
@@ -919,12 +944,12 @@ body[data-theme="parchment"] {
 .ag__add .ag__at::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
 .ag__add .ag__at:not(:valid), .ag__add .ag__at.is-empty { color: rgba(var(--t-text-rgb), 0.8); }
 
-/* con l'orario o la fascia da scegliere, il campo di testo va su una riga e il resto sotto */
-.ag__stage[data-view="orari"] .ag__door--side .ag__add,
+/* con l'orario o la fascia da scegliere, il testo va su una riga (in tutte e tre le ante) e il resto sotto */
+.ag__stage[data-view="orari"] .ag__add,
 .ag__stage[data-view="fasce"] .ag__add { flex-wrap: wrap; }
-.ag__stage[data-view="orari"] .ag__door--side .ag__field,
-.ag__stage[data-view="fasce"] .ag__field { flex: 1 1 100%; }
-.ag__stage[data-view="orari"] .ag__door--side .ag__at { flex: 1; width: auto; }
+.ag__stage[data-view="orari"] .ag__fw,
+.ag__stage[data-view="fasce"] .ag__fw { flex: 1 1 100%; }
+.ag__stage[data-view="orari"] .ag__add .ag__at { flex: 1; width: auto; }
 .ag__stage[data-view="fasce"] .ag__add .ag__part { flex: 1; width: auto; }
 .ag__door--side .ag__add .ag__at { font-size: calc(15 * var(--p)); }
 
@@ -980,6 +1005,10 @@ body[data-theme="parchment"] {
   clip-path: var(--ag-btn-clip);
 }
 .ag__add button:hover::before { background-color: rgba(var(--t-main-rgb), 0.3); }
+/* spento finché mancano il testo o l'orario/la fascia */
+.ag__add button:disabled { cursor: default; }
+.ag__add button:disabled::before { opacity: 0.35; }
+.ag__add button:disabled:hover::before { background-color: rgba(var(--t-main-rgb), 0.12); }
 
 /* ---------- Nota sotto le tre ante: i dati restano sul dispositivo ---------- */
 .ag__note {

@@ -136,7 +136,7 @@
         : header) +
       '<span class="ag__sep" aria-hidden="true"></span><p class="ag__todo"></p>' +
       '<ul class="ag__list"></ul>' +
-      '<form class="ag__add" autocomplete="off"><input class="ag__field" type="text" maxlength="140">' +
+      '<form class="ag__add" autocomplete="off"><span class="ag__fw"><input class="ag__field" type="text" maxlength="140" placeholder=" "><span class="ag__ph" aria-hidden="true"><span class="ag__phi"></span></span></span>' +
       '<input class="ag__at is-empty" type="time"><select class="ag__part"></select><button type="submit"></button></form>';
     stage.insertBefore(el, stage.firstChild);
     return el;
@@ -172,12 +172,6 @@
       return h < 12 ? "m" : h < 18 ? "p" : "s";
     }
     return "";
-  }
-
-  // la fascia di adesso: è quella che propone il menu per i nuovi promemoria
-  function nowPart() {
-    var h = new Date().getHours();
-    return h < 12 ? "m" : h < 18 ? "p" : "s";
   }
 
   function paintList(el, d, role) {
@@ -274,7 +268,7 @@
     ROLES.forEach(function (role) {
       var el = doors[role];
       var inp = el.querySelector(".ag__field");
-      inp.placeholder = t("ag.addPlaceholder");
+      el.querySelector(".ag__phi").textContent = t("ag.addPlaceholder"); // la scritta vera è sovrapposta al campo: sta al centro e, se è lunga, scorre al passaggio del mouse
       inp.setAttribute("aria-label", t("ag.addPlaceholder"));
       var at = el.querySelector(".ag__at");
       at.title = t("ag.timeLabel");
@@ -288,7 +282,7 @@
         o.textContent = t(pt.key);
         sel.appendChild(o);
       });
-      sel.value = cur || nowPart();
+      sel.value = cur || "m"; // di base: mattina
       sel.title = t("ag.partLabel");
       sel.setAttribute("aria-label", t("ag.partLabel"));
       el.querySelector(".ag__add button").setAttribute("aria-label", t("ag.add"));
@@ -373,6 +367,31 @@
     ROLES.forEach(paintDoor);
     doors.prev.querySelector(".ag__rst").disabled = back === 1;
     doors.next.querySelector(".ag__rst").disabled = ahead === 1;
+    ROLES.forEach(updateAdd);
+    window.requestAnimationFrame(measurePh);
+  }
+
+  // "Aggiungi un promemoria": se non sta nella riga resta a sinistra e scorre solo quando ci passa il mouse
+  function measurePh() {
+    ROLES.forEach(function (role) {
+      var ph = doors[role].querySelector(".ag__ph"), inner = ph.firstChild;
+      var over = inner.offsetWidth - ph.clientWidth;
+      ph.classList.toggle("is-long", over > 1);
+      ph.style.setProperty("--sh", over > 1 ? -Math.ceil(over) + "px" : "0px");
+      ph.style.setProperty("--dur", Math.max(1, Math.ceil(over) / 40) + "s");
+    });
+  }
+  window.addEventListener("resize", measurePh);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measurePh);
+
+  // il + resta spento finché non c'è tutto quello che serve: il testo e, secondo la visualizzazione, l'orario o la fascia
+  function updateAdd(role) {
+    var el = doors[role];
+    var ok = el.querySelector(".ag__field").value.trim() !== "";
+    if (prefs.view === "orari" && !el.querySelector(".ag__at").value) ok = false;
+    if (prefs.view === "fasce" && !el.querySelector(".ag__part").value) ok = false;
+    el.querySelector(".ag__add button").disabled = !ok;
+    return ok;
   }
 
   // ---------- Il foglio di oggi (benvenuto) ----------
@@ -466,12 +485,15 @@
       render();
     });
 
-    timeInput.addEventListener("input", function () { timeInput.classList.toggle("is-empty", !timeInput.value); });
+    timeInput.addEventListener("input", function () { timeInput.classList.toggle("is-empty", !timeInput.value); updateAdd(role); });
+    timeInput.addEventListener("change", function () { updateAdd(role); });
+    input.addEventListener("input", function () { updateAdd(role); });
+    partSel.addEventListener("change", function () { updateAdd(role); });
 
     el.querySelector(".ag__add").addEventListener("submit", function (e) {
       e.preventDefault();
       var text = input.value.trim();
-      if (!text) return;
+      if (!text || !updateAdd(role)) return;
       data.items.push({
         id: uid(),
         text: text,
