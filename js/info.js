@@ -118,7 +118,15 @@
     if (hit.key !== "wall" && (hit.node.classList.contains("is-disabled") || hit.node.classList.contains("is-off"))) {
       text += " " + (t("info.soon") || "");
     }
+    // Una "nota" facoltativa (chiave info.<nome>Note) sta sotto, staccata dalla frase principale
+    var note = t("info." + hit.key + "Note");
     tip.textContent = text;
+    if (note) {
+      var noteEl = document.createElement("div");
+      noteEl.className = "info-tip__note";
+      noteEl.textContent = note;
+      tip.appendChild(noteEl);
+    }
     var go = function () {
       if (!on || cur !== hit.node) return;
       // si misura col fumetto invisibile, poi si mette sopra il mouse (o sotto, se sopra non c'è posto)
@@ -151,7 +159,7 @@
     };
     // il font corsivo del fumetto si scarica al primo uso: si aspetta che ci sia, per misurare giusto
     if (document.fonts && document.fonts.load) {
-      document.fonts.load('italic 400 15px "Playfair Display"', text).then(go, go);
+      document.fonts.load('italic 400 15px "Playfair Display"', text + (note || "")).then(go, go);
     } else {
       go();
     }
