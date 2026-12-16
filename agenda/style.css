@@ -305,10 +305,10 @@ body[data-theme="parchment"] {
   left: 50%;
   top: calc(190 * var(--v));
   bottom: calc(130 * var(--v));
-  width: calc(1000 * var(--p));
+  width: calc(1020 * var(--p));
   transform: translateX(-50%);
   display: grid;
-  grid-template-columns: 5fr 6fr 5fr;
+  grid-template-columns: calc(310 * var(--p)) calc(360 * var(--p)) calc(310 * var(--p));
   grid-template-rows: minmax(0, 1fr) auto;
   column-gap: calc(20 * var(--p));
   row-gap: calc(25 * var(--p));
