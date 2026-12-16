@@ -807,17 +807,17 @@ body[data-theme="parchment"] {
 
 .ag__tm {
   flex: none;
-  margin-top: 0.2em;
+  margin-top: calc(5 * var(--p));
   min-width: 3.3em;
   font-family: "Playfair Display", "EB Garamond", var(--serif);
   font-weight: 700;
   font-synthesis: none;
   font-variant-numeric: lining-nums;
-  font-size: 0.8em;
+  font-size: calc(10 * var(--p)); /* orario accanto al promemoria: 10 px nelle ante laterali, 15 in quella di oggi */
   letter-spacing: 1px;
   color: var(--t-light);
 }
-.ag__door--center .ag__tm { margin-top: 0.28em; }
+.ag__door--center .ag__tm { font-size: calc(15 * var(--p)); }
 
 .ag__grp {
   display: flex;
@@ -893,6 +893,7 @@ body[data-theme="parchment"] {
 .ag__add input {
   flex: 1;
   min-width: 0;
+  height: calc(40 * var(--p));
   padding: calc(5 * var(--p)) calc(5 * var(--p));
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   font-weight: 400;
@@ -949,11 +950,12 @@ body[data-theme="parchment"] {
 .ag__stage[data-view="fasce"] .ag__fw { flex: 1 1 100%; }
 .ag__stage[data-view="orari"] .ag__add .ag__at { flex: 1; width: auto; }
 .ag__stage[data-view="fasce"] .ag__add .ag__part { flex: 1; width: auto; }
-.ag__door--side .ag__add .ag__at { font-size: calc(15 * var(--p)); }
+.ag__door--side .ag__add .ag__at { font-size: calc(15 * var(--p)); height: calc(35 * var(--p)); }
 
 /* scelta della fascia (solo nella visualizzazione mattina, pomeriggio, sera) */
 .ag__add .ag__part {
   flex: none;
+  height: calc(40 * var(--p));
   width: calc(170 * var(--p));
   padding: calc(5 * var(--p)) 2px;
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
@@ -969,7 +971,7 @@ body[data-theme="parchment"] {
 }
 .ag__add .ag__part:focus { border-bottom-color: var(--t-light); }
 .ag__add .ag__part option { color: #111; background: #f3f3f3; }
-.ag__door--side .ag__add .ag__part { font-size: calc(15 * var(--p)); }
+.ag__door--side .ag__add .ag__part { font-size: calc(15 * var(--p)); height: calc(35 * var(--p)); }
 
 .ag__stage[data-view="orari"] .ag__part,
 .ag__stage[data-view="obiettivi"] .ag__part,
@@ -1132,7 +1134,7 @@ body[data-shell="game"] .site-footer > p {
 .ag__rep::before {
   content: "";
   position: absolute;
-  inset: 15%;
+  inset: calc(2.5 * var(--p)); /* anello da 15 px al centro e 10 ai lati */
   border: 2px solid rgba(var(--t-main-rgb), 0.85);
   border-radius: 50%;
   transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
