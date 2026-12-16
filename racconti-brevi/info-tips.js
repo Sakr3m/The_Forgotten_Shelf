@@ -8,7 +8,9 @@ window.TFS_INFO_TIPS = [
   [".rb__home", "rbHome"],     // titolo "Racconti brevi"
   [".rb__reader", "rbReader"], // il testo del racconto
   [".rb__intro", "rbIntro"],   // la riflessione iniziale
-  [".rb__view", "rbViews"],    // i tre aspetti della lista
+  ['.rb__view[data-view="list"]', "rbViewList"],     // aspetto "elenco": titoli e generi
+  ['.rb__view[data-view="index"]', "rbViewIndex"],   // aspetto "sommario": titolo, genere e durata
+  ['.rb__view[data-view="cards"]', "rbViewCards"],   // aspetto "schede": scheda completa
   [".rb__zoom", "rbSize"],     // grandezza del testo
   [".rb__quiet", "rbQuiet"],   // lettura tranquilla
   [".rb__side", "rbSide"]      // lista a destra / a sinistra
