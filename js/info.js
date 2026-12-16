@@ -107,7 +107,7 @@
   function find(el) {
     for (var n = el; n && n !== document; n = n.parentElement) {
       for (var i = 0; i < tips.length; i++) {
-        if (n.matches && n.matches(tips[i][0])) return { node: n, key: tips[i][1], anchor: !!tips[i][2] };
+        if (n.matches && n.matches(tips[i][0])) return { node: n, key: tips[i][1], anchor: !!tips[i][2], side: tips[i][2] === "side" };
       }
     }
     return null;
@@ -118,7 +118,13 @@
     tip.classList.remove("is-on");
   }
 
+  // menu delle lingue aperto: nessun fumetto (darebbe fastidio sopra l'elenco)
+  function langOpen() {
+    return !!document.querySelector('.lang [aria-expanded="true"]');
+  }
+
   function showTip(hit) {
+    if (langOpen()) return;
     var text = t("info." + hit.key);
     if (!text) return;
     // Una "nota" facoltativa (chiave info.<nome>Note) sta sotto, staccata dalla frase principale
@@ -131,17 +137,38 @@
       tip.appendChild(noteEl);
     }
     var go = function () {
-      if (!on || popBusy || cur !== hit.node) return;
+      if (!on || popBusy || langOpen() || cur !== hit.node) return;
       // si misura col fumetto invisibile, poi si mette sopra il mouse (o sotto, se sopra non c'è posto)
+      var r = hit.node.getBoundingClientRect();
+      // Fumetto "di lato" (es. grandezze del testo): sta accanto all'elemento, dalla parte del bordo della pagina, e non lo copre;
+      // si restringe se serve per starci. La codina punta al centro dell'elemento.
+      var sideRight = r.left + r.width / 2 >= window.innerWidth / 2;
+      tip.style.maxWidth = "";
+      if (hit.side) {
+        var room = sideRight ? window.innerWidth - r.right - 12 - 8 : r.left - 12 - 8;
+        tip.style.maxWidth = Math.min(window.innerWidth * 0.15625, Math.max(120, room)) + "px";
+      }
+      tip.classList.remove("is-side-left", "is-side-right");
       tip.style.left = "0px";
       tip.style.top = "0px";
       var w = tip.offsetWidth;
       var h = tip.offsetHeight;
+      if (hit.side) {
+        var sl = sideRight ? r.right + 12 : r.left - 12 - w;
+        var cy = r.top + r.height / 2;
+        var st = Math.min(Math.max(8, cy - h / 2), window.innerHeight - h - 8);
+        tip.classList.remove("is-below");
+        tip.classList.add(sideRight ? "is-side-right" : "is-side-left");
+        tip.style.setProperty("--ay", Math.min(Math.max(14, cy - st), h - 14) + "px");
+        tip.style.left = sl + "px";
+        tip.style.top = st + "px";
+        tip.classList.add("is-on");
+        return;
+      }
       // Elementi piccoli (pallini, pulsanti), lettore, lingua e Muro: il fumetto sta sopra l'elemento (o sotto, se sopra non c'è posto),
       // con la codina al centro dell'elemento e poco fuori dal bordo (come la nuvoletta iniziale della "i").
       // Il corpo del fumetto può spostarsi di lato per restare nella pagina, la codina no. Gli elementi grandi (lista, testo del racconto...)
       // tengono il fumetto vicino al mouse.
-      var r = hit.node.getBoundingClientRect();
       var anchored = hit.anchor || (r.width <= 160 && r.height <= 160) || hit.node.matches(".music, .lang, .wall");
       var ax = anchored ? r.left + r.width / 2 : mouse.x;
       var left = Math.min(Math.max(8, ax - w / 2), window.innerWidth - w - 8);
@@ -175,7 +202,7 @@
     var hit = find(el);
     if (!hit) { cur = null; return; }
     cur = hit.node;
-    if (popBusy) return; // la nuvoletta iniziale è ancora lì: il conto parte quando sparisce
+    if (popBusy || langOpen()) return; // la nuvoletta iniziale è ancora lì: il conto parte quando sparisce
     dwellTimer = window.setTimeout(function () { showTip(hit); }, DWELL_MS);
   }
 
@@ -200,6 +227,11 @@
       if (type === "mousedown" && on && cur) arm(cur); // un click fa sparire il fumetto: se il mouse resta fermo ricomincia il conto
     }, true);
   });
+
+  // quando si apre il menu delle lingue, il fumetto in corso sparisce
+  new MutationObserver(function () {
+    if (langOpen()) { hideTip(); cur = null; }
+  }).observe(document.body, { attributes: true, attributeFilter: ["aria-expanded"], subtree: true });
 
   // ---------- interruttore ----------
   function setOn(v) {

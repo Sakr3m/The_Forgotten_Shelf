@@ -103,6 +103,29 @@
   transform: rotate(45deg);
   bottom: -0.30208vw;
 }
+/* Fumetto di lato: la codina sta sul lato dell'elemento (--ay = posizione verticale della punta) */
+.info-tip.is-side-left::after,
+.info-tip.is-side-right::after {
+  bottom: auto;
+  top: calc(var(--ay, 50%) - 1px);
+  margin-left: 0;
+  margin-top: -0.26042vw;
+}
+.info-tip.is-side-right::after {
+  left: -0.30208vw;
+  border: 1px solid var(--t-light);
+  border-top: 0;
+  border-right: 0;
+  transform: rotate(45deg);
+}
+.info-tip.is-side-left::after {
+  left: auto;
+  right: -0.30208vw;
+  border: 1px solid var(--t-light);
+  border-bottom: 0;
+  border-left: 0;
+  transform: rotate(45deg);
+}
 .info-tip.is-below::after {
   bottom: auto;
   top: -0.30208vw;

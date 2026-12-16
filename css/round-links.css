@@ -82,7 +82,7 @@
   outline: none;
 }
 
-/* Ko-fi (la tazza) lampeggia piano, in tutte le pagine: ogni 2 secondi si accende e si spegne (fermo e acceso al passaggio del mouse) */
+/* Ko-fi (la tazza): intermittenza lenta, in tutte le pagine. In 5 secondi sfuma da spenta ad accesa e torna spenta (ferma e accesa al passaggio del mouse) */
 @keyframes coffee-blink {
   0%, 100% {
     color: var(--t-text);
@@ -97,7 +97,7 @@
 }
 
 .round-link--coffee:not(.is-disabled):not(:hover):not(:focus-visible) {
-  animation: coffee-blink 2s ease-in-out infinite;
+  animation: coffee-blink 5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
