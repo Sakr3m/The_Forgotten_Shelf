@@ -375,7 +375,7 @@ body[data-theme="parchment"] {
 .ag.is-entered .ag__stage {
   opacity: 1;
   visibility: visible;
-  transition: opacity var(--fade-ms, 1000ms) ease 0.9s;
+  transition: opacity var(--fade-ms, 1000ms) ease 1s;
 }
 
 /* ---------- Opzioni, ai due lati: stesse misure e stesso punto della pagina di Racconti brevi ----------
@@ -397,7 +397,7 @@ body[data-theme="parchment"] {
 .ag.is-entered .ag__opts {
   opacity: 1;
   visibility: visible;
-  transition: opacity var(--fade-ms, 1000ms) ease 0.9s;
+  transition: opacity var(--fade-ms, 1000ms) ease 1s;
 }
 
 .ag__opt-title,
