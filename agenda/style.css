@@ -69,7 +69,7 @@
   font-size: 14.58333vw; /* 280 px */
   line-height: 0.9; /* 252 px */
   color: var(--t-bright);
-  text-shadow: 0 0 0.9375vw rgba(var(--t-halo-rgb), 0.6), 0 0 2.5vw rgba(var(--t-glow-rgb), 0.3);
+  text-shadow: 0 0 1.04167vw rgba(var(--t-halo-rgb), 0.6), 0 0 2.60417vw rgba(var(--t-glow-rgb), 0.3);
 }
 
 /* Giorno della settimana: maiuscolo e spaziato come i pulsanti del menu */
@@ -77,8 +77,8 @@
   margin-top: 0.78125vw !important; /* 15 px */
   font-size: 1.82292vw; /* 35 px */
   line-height: 1.2;
-  letter-spacing: 0.3em; /* 10,5 px */
-  padding-left: 0.3em; /* compensa lo spazio dopo l'ultima lettera */
+  letter-spacing: 0.52083vw; /* 10 px */
+  padding-left: 0.52083vw; /* compensa lo spazio dopo l'ultima lettera */
   text-transform: uppercase;
   text-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.35);
 }
