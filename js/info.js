@@ -12,7 +12,7 @@
   var btn = document.getElementById("info");
   if (!btn) return;
 
-  var DWELL_MS = 2000;      // tempo da fermi su un elemento prima del fumetto
+  var DWELL_MS = 1500;      // tempo da fermi su un elemento prima del fumetto
   var POP_DELAY_MS = 250;   // dopo l'accensione la nuvoletta iniziale compare con questo ritardo
   var POP_MS = 5000;        // dopo questo tempo la nuvoletta iniziale si chiude da sola
 
@@ -83,7 +83,7 @@
     };
     // il font da fumetto si scarica al primo uso: si aspetta che ci sia, per misurare giusto
     if (document.fonts && document.fonts.load) {
-      document.fonts.load('700 15px "TFS Comic"', pop.textContent).then(go, go);
+      document.fonts.load('italic 400 15px "Playfair Display"', pop.textContent).then(go, go);
     } else {
       go();
     }
