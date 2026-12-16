@@ -527,7 +527,9 @@ body[data-theme="parchment"] {
 /* lati scambiati: lo stile a destra, visualizzazione e personalizzazione a sinistra */
 .ag.is-flipped .ag__opts--left { left: calc(1520 * var(--v)); }
 .ag.is-flipped .ag__opts--right { left: calc(50 * var(--v)); }
-.ag.is-flipped .ag__look { flex-direction: row-reverse; }
+.ag.is-flipped .ag__look,
+.ag.is-flipped #ag-views,
+.ag.is-flipped #ag-aspects { flex-direction: row-reverse; } /* i pulsanti piu' vicini al centro restano i piu' vicini al centro anche dopo lo scambio */
 
 /* grandezza del testo dei promemoria */
 .ag__stage { --ag-zoom: 1; }

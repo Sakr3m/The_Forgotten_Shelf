@@ -44,11 +44,15 @@
 
   var data = load();
 
+  // Ogni promemoria appartiene alla visualizzazione in cui e' stato scritto (view); gli altri non si toccano, ricompaiono tornando in quella.
+  // Quelli salvati prima di questa regola la deducono da cosa hanno: fascia -> fasce, orario -> orari, niente -> obiettivi.
+  function viewOf(it) { return it.view || (it.part ? "fasce" : it.time ? "orari" : "obiettivi"); }
+
   // Un promemoria compare nel suo giorno e, se si ripete ogni giorno (rep), in tutti i giorni dopo, fino all'ultimo (until) se c'è
   function itemsOf(d) {
     var k = keyOf(d);
     return data.items.filter(function (it) {
-      if (!it) return false;
+      if (!it || viewOf(it) !== prefs.view) return false; // ogni visualizzazione ha i suoi promemoria
       if (it.date === k) return true;
       return it.rep === true && k > it.date && (!it.until || k <= it.until);
     });
@@ -398,10 +402,27 @@
     savePrefs();
     paintOptions();
   });
+  // Come in Racconti brevi: le colonne non attraversano il centro. Svaniscono dove sono (mezzo secondo) e ricompaiono dall'altra parte (mezzo secondo)
+  var swapping = false;
   document.getElementById("ag-side").addEventListener("click", function () {
-    prefs.flip = !prefs.flip;
-    savePrefs();
-    paintOptions();
+    if (swapping) return;
+    var parts = Array.prototype.slice.call(document.querySelectorAll(".ag__opts"));
+    function flip() {
+      prefs.flip = !prefs.flip;
+      savePrefs();
+      paintOptions();
+    }
+    if (reduceMotion || !parts[0].animate) { flip(); return; }
+    swapping = true;
+    var out = parts.map(function (el) { return el.animate({ opacity: 0 }, { duration: 500, fill: "forwards" }); });
+    out[0].onfinish = function () {
+      flip();
+      parts.forEach(function (el, i) {
+        out[i].cancel();
+        var back = el.animate([{ opacity: 0 }, { opacity: getComputedStyle(el).opacity }], { duration: 500 });
+        if (!i) back.onfinish = function () { swapping = false; };
+      });
+    };
   });
 
   aspectPals.forEach(function (b) {
@@ -617,6 +638,7 @@
       if (!text || !updateAdd(role)) return;
       data.items.push({
         id: uid(),
+        view: prefs.view,
         text: text,
         date: keyOf(days[role]),
         time: prefs.view === "orari" ? timeInput.value || "" : "",
