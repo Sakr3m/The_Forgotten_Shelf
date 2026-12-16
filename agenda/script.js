@@ -97,13 +97,14 @@
 
   var PREFS_KEY = "tfs.agenda.prefs";
   var prefs = { aspect: "base", view: "orari", zoom: "1", flip: false };
-  var ZOOMS = ["0.75", "1", "1.25"];
+  var ZOOMS = ["1", "1.5"];
   try {
     var saved = JSON.parse(window.localStorage.getItem(PREFS_KEY) || "null");
     if (saved) {
       if (saved.aspect === "min") saved.aspect = "base"; // il vecchio "minimale" è diventato Default
       if (ASPECTS.some(function (a) { return a.id === saved.aspect; })) prefs.aspect = saved.aspect;
       if (VIEWS.some(function (v) { return v.id === saved.view; })) prefs.view = saved.view;
+      if (saved.zoom === "1.25") saved.zoom = "1.5"; // le vecchie misure (0,75 e 1,25) ora sono solo 1 e 1,5
       if (ZOOMS.indexOf(saved.zoom) >= 0) prefs.zoom = saved.zoom;
       prefs.flip = saved.flip === true;
     }
@@ -462,6 +463,41 @@
   // ---------- Modifiche ai promemoria (in tutte e tre le ante) ----------
   function find(id) { return data.items.filter(function (it) { return it.id === id; })[0]; }
 
+  // Conferma prima di eliminare: un piccolo riquadro con il testo del promemoria, "Annulla" e "Elimina"
+  var ask = document.getElementById("ag-ask");
+  var askItem = document.getElementById("ag-ask-item");
+  var askNo = document.getElementById("ag-ask-no");
+  var askYes = document.getElementById("ag-ask-yes");
+  var askId = null, askFrom = null;
+  function askDelete(id, from) {
+    var it = find(id);
+    if (!it) return;
+    askId = id;
+    askFrom = from;
+    document.getElementById("ag-ask-q").textContent = t("ag.delAsk");
+    askItem.textContent = it.text;
+    askNo.textContent = t("ag.delNo");
+    askYes.textContent = t("ag.delYes");
+    ask.hidden = false;
+    askNo.focus(); // il tasto sicuro è quello selezionato
+  }
+  function closeAsk() {
+    ask.hidden = true;
+    askId = null;
+    if (askFrom && document.body.contains(askFrom)) askFrom.focus();
+    askFrom = null;
+  }
+  askNo.addEventListener("click", closeAsk);
+  askYes.addEventListener("click", function () {
+    var id = askId;
+    closeAsk();
+    data.items = data.items.filter(function (it) { return it.id !== id; });
+    save(data);
+    render();
+  });
+  ask.addEventListener("click", function (e) { if (e.target === ask) closeAsk(); });
+  document.addEventListener("keydown", function (e) { if (!ask.hidden && e.key === "Escape") closeAsk(); });
+
   ROLES.forEach(function (role) {
     var el = doors[role];
     var input = el.querySelector(".ag__field");
@@ -471,9 +507,7 @@
     el.querySelector(".ag__list").addEventListener("click", function (e) {
       var del = e.target.closest("[data-del]");
       if (del) {
-        data.items = data.items.filter(function (it) { return it.id !== del.getAttribute("data-del"); });
-        save(data);
-        render();
+        askDelete(del.getAttribute("data-del"), del);
         return;
       }
       var hit = e.target.closest("[data-id]");
