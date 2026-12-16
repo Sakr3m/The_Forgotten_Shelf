@@ -816,3 +816,8 @@
     animation: none;
   }
 }
+
+/* Su Racconti brevi la scritta "Lavori in corso" non c'è: resta solo la barra del Muro dei Desideri */
+body[data-shell="game"] .site-footer > p {
+  display: none;
+}
