@@ -114,7 +114,8 @@
   function showTip(hit) {
     var text = t("info." + hit.key);
     if (!text) return;
-    if (hit.node.classList.contains("is-disabled") || hit.node.classList.contains("is-off")) {
+    // il Muro dei Desideri non ha "Non ancora disponibile." (si capisce da solo)
+    if (hit.key !== "wall" && (hit.node.classList.contains("is-disabled") || hit.node.classList.contains("is-off"))) {
       text += " " + (t("info.soon") || "");
     }
     tip.textContent = text;
@@ -125,12 +126,25 @@
       tip.style.top = "0px";
       var w = tip.offsetWidth;
       var h = tip.offsetHeight;
-      var gap = 22;
-      var left = Math.min(Math.max(8, mouse.x - w / 2), window.innerWidth - w - 8);
-      var below = mouse.y - h - gap < 8;
-      var top = below ? mouse.y + gap + 6 : mouse.y - h - gap;
+      // Elementi piccoli (pallini, pulsanti), lettore, lingua e Muro: il fumetto sta sopra l'elemento (o sotto, se sopra non c'è posto),
+      // con la codina al centro dell'elemento e poco fuori dal bordo (come la nuvoletta iniziale della "i").
+      // Il corpo del fumetto può spostarsi di lato per restare nella pagina, la codina no. Gli elementi grandi (lista, testo del racconto...)
+      // tengono il fumetto vicino al mouse.
+      var r = hit.node.getBoundingClientRect();
+      var anchored = (r.width <= 160 && r.height <= 160) || hit.node.matches(".music, .lang, .wall");
+      var ax = anchored ? r.left + r.width / 2 : mouse.x;
+      var left = Math.min(Math.max(8, ax - w / 2), window.innerWidth - w - 8);
+      var below, top;
+      if (anchored) {
+        below = r.top - h - 12 < 8;
+        top = below ? r.bottom + 12 : r.top - h - 12;
+      } else {
+        var gap = 22;
+        below = mouse.y - h - gap < 8;
+        top = below ? mouse.y + gap + 6 : mouse.y - h - gap;
+      }
       tip.classList.toggle("is-below", below);
-      tip.style.setProperty("--ax", Math.min(Math.max(14, mouse.x - left), w - 14) + "px");
+      tip.style.setProperty("--ax", Math.min(Math.max(14, ax - left), w - 14) + "px");
       tip.style.left = left + "px";
       tip.style.top = top + "px";
       tip.classList.add("is-on");
