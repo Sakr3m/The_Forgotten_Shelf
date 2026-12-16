@@ -16,7 +16,8 @@
 
   // ---------- Dati ----------
   // I promemoria stanno solo nel browser dell'utente (localStorage, chiave STORE_KEY), mai sul sito, come
-  // { "v": 1, "items": [ { "id": "...", "text": "...", "date": "AAAA-MM-GG", "time": "HH:MM" oppure "", "done": false } ] }
+  // { "v": 1, "items": [ { "id": "...", "text": "...", "date": "AAAA-MM-GG", "time": "HH:MM" oppure "", "part": "m", "p", "s" oppure "", "done": false } ] }
+  // (part è la fascia scelta nella visualizzazione mattina, pomeriggio, sera)
   var STORE_KEY = "tfs.agenda";
   var memory = null; // se il browser non permette di salvare, si resta in memoria finché la pagina è aperta
 
@@ -72,40 +73,82 @@
     }
   }
 
+  // ---------- Aspetto e visualizzazione (si ricordano nel browser) ----------
+  // Aspetto: colori e forma delle ante (mai i font). Il primo, il bianco, è quello di base.
+  // theme è il colore di tutta la pagina (lettore, pallini, barra): senza data-theme vale l'oro.
+  var ASPECTS = [
+    { id: "base",  key: "ag.asp.base",  theme: "white" },
+    { id: "niarh", key: "ag.asp.niarh", theme: "bronze" },
+    { id: "tfs",   key: "ag.asp.tfs",   theme: "" },
+    { id: "parch", key: "ag.asp.parch", theme: "parchment" },
+    { id: "min",   key: "ag.asp.min",   theme: "white" }
+  ];
+  // Visualizzazione: come sono organizzati i promemoria dentro le ante
+  var VIEWS = [
+    { id: "orari",     key: "ag.view.hours" },
+    { id: "obiettivi", key: "ag.view.goals" },
+    { id: "fasce",     key: "ag.view.parts" }
+  ];
+  var PARTS = [
+    { id: "",  key: "ag.allDay" },
+    { id: "m", key: "ag.part.m" },
+    { id: "p", key: "ag.part.p" },
+    { id: "s", key: "ag.part.e" }
+  ];
+
+  var PREFS_KEY = "tfs.agenda.prefs";
+  var prefs = { aspect: "base", view: "orari" };
+  try {
+    var saved = JSON.parse(window.localStorage.getItem(PREFS_KEY) || "null");
+    if (saved) {
+      if (ASPECTS.some(function (a) { return a.id === saved.aspect; })) prefs.aspect = saved.aspect;
+      if (VIEWS.some(function (v) { return v.id === saved.view; })) prefs.view = saved.view;
+    }
+  } catch (e) { /* si parte dal bianco, con gli orari */ }
+
+  function savePrefs() {
+    try { window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) { /* resta solo per questa visita */ }
+  }
+
+  function pick(list, id) { return list.filter(function (x) { return x.id === id; })[0] || list[0]; }
+
   // ---------- Le tre ante ----------
+  // L'anta di mezzo è sempre oggi. Quelle laterali partono da ieri e domani: le frecce le spostano di un giorno alla volta
+  // verso il passato (a sinistra) o verso il futuro (a destra), e il pulsante accanto le riporta a ieri e domani.
   var stage = document.getElementById("ag-stage");
+  var ARROW_RESET = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.6-5.7"/><path d="M4 4v4.5h4.5"/></svg>';
 
   function makeDoor(role) {
+    var side = role !== "center";
     var el = document.createElement("section");
-    el.className = "ag__door " + (role === "center" ? "ag__door--center" : "ag__door--side ag__door--" + role);
+    el.className = "ag__door " + (side ? "ag__door--side ag__door--" + role : "ag__door--center");
+    var header =
+      '<p class="ag__lab"></p><div class="ag__hd"><p class="ag__num"></p><div class="ag__hdtxt"><p class="ag__wd"></p><p class="ag__my"></p></div></div>';
     el.innerHTML =
       '<span class="ag__gem ag__gem--tl"></span><span class="ag__gem ag__gem--tr"></span><span class="ag__gem ag__gem--bl"></span><span class="ag__gem ag__gem--br"></span>' +
       '<span class="ag__orn" aria-hidden="true"><i></i><i></i><i></i><b></b><i></i><i></i><i></i></span>' +
-      '<p class="ag__lab"></p><div class="ag__hd"><p class="ag__num"></p><div class="ag__hdtxt"><p class="ag__wd"></p><p class="ag__my"></p></div></div>' +
+      (side
+        ? '<div class="ag__hdrow"><div class="ag__nav"><button class="ag__arr" type="button"></button>' +
+          '<button class="ag__rst" type="button">' + ARROW_RESET + '</button></div><div class="ag__hdcol">' + header + '</div></div>'
+        : header) +
       '<span class="ag__sep" aria-hidden="true"></span><p class="ag__todo"></p>' +
       '<ul class="ag__list"></ul>' +
-      (role === "center"
-        ? '<button class="ag__today" type="button"></button>' +
-          '<form class="ag__add" autocomplete="off"><input class="ag__field" type="text" maxlength="140">' +
-          '<input class="ag__at is-empty" type="time"><button type="submit"></button></form>'
-        : '<span class="ag__go" aria-hidden="true"></span>');
+      '<form class="ag__add" autocomplete="off"><input class="ag__field" type="text" maxlength="140">' +
+      '<input class="ag__at is-empty" type="time"><select class="ag__part"></select><button type="submit"></button></form>';
     stage.insertBefore(el, stage.firstChild);
     return el;
   }
 
-  // l'ordine nel DOM è ieri, oggi, domani (le inserisco davanti alla nota, quindi al contrario)
+  // l'ordine nel DOM è sinistra, oggi, destra (le inserisco davanti alla nota, quindi al contrario)
   var doors = {};
   doors.next = makeDoor("next");
   doors.center = makeDoor("center");
   doors.prev = makeDoor("prev");
 
-  var centerEl = doors.center;
-  var input = centerEl.querySelector(".ag__field");
-  var timeInput = centerEl.querySelector(".ag__at");
-  var addBtn = centerEl.querySelector(".ag__add button");
-  var todayBtn = centerEl.querySelector(".ag__today");
-
-  var focusDay = startOfDay(new Date());
+  var ROLES = ["prev", "center", "next"];
+  var back = 1;    // quanti giorni indietro sta l'anta di sinistra (1 = ieri)
+  var ahead = 1;   // quanti giorni avanti sta l'anta di destra (1 = domani)
+  var days = {};   // la data mostrata da ogni anta
 
   function paintCount(el, d, items) {
     var open = items.filter(function (it) { return !it.done; }).length;
@@ -118,33 +161,45 @@
 
   function byTime(a, b) { return a.time < b.time ? -1 : a.time > b.time ? 1 : 0; }
 
-  function paintList(el, d, editable) {
+  // la fascia di un promemoria: quella scelta, oppure (se ha un orario) quella dell'ora
+  function partOf(it) {
+    if (it.part) return it.part;
+    if (it.time) {
+      var h = parseInt(it.time, 10);
+      return h < 12 ? "m" : h < 18 ? "p" : "s";
+    }
+    return "";
+  }
+
+  function paintList(el, d, role) {
     var items = itemsOf(d);
-    var timed = items.filter(function (it) { return it.time; }).sort(byTime);
-    var plain = items.filter(function (it) { return !it.time; });
     var ul = el.querySelector(".ag__list");
     var scroll = ul.scrollTop;
     ul.textContent = "";
 
-    function group(label) {
+    function group(label, empty) {
       var g = document.createElement("li");
       g.className = "ag__grp";
       g.textContent = label;
       ul.appendChild(g);
+      if (empty) {
+        var n = document.createElement("li");
+        n.className = "ag__none";
+        n.textContent = t("ag.nothing");
+        ul.appendChild(n);
+      }
     }
 
-    function row(it) {
+    function row(it, showTime) {
       var li = document.createElement("li");
       li.className = "ag__it" + (it.done ? " is-done" : "");
-      var chk = document.createElement(editable ? "button" : "span");
+      var chk = document.createElement("button");
       chk.className = "ag__chk";
-      if (editable) {
-        chk.type = "button";
-        chk.setAttribute("aria-label", t(it.done ? "ag.markTodo" : "ag.markDone"));
-        chk.setAttribute("data-id", it.id);
-      }
+      chk.type = "button";
+      chk.setAttribute("aria-label", t(it.done ? "ag.markTodo" : "ag.markDone"));
+      chk.setAttribute("data-id", it.id);
       li.appendChild(chk);
-      if (it.time) {
+      if (showTime && it.time) {
         var tm = document.createElement("span");
         tm.className = "ag__tm";
         tm.textContent = it.time;
@@ -153,28 +208,40 @@
       var txt = document.createElement("span");
       txt.className = "ag__txt";
       txt.textContent = it.text;
-      if (editable) txt.setAttribute("data-id", it.id);
+      txt.setAttribute("data-id", it.id);
       li.appendChild(txt);
-      if (editable) {
-        var del = document.createElement("button");
-        del.type = "button";
-        del.className = "ag__del";
-        del.setAttribute("data-del", it.id);
-        del.setAttribute("aria-label", t("ag.delete"));
-        del.textContent = "×";
-        li.appendChild(del);
-      }
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "ag__del";
+      del.setAttribute("data-del", it.id);
+      del.setAttribute("aria-label", t("ag.delete"));
+      del.textContent = "×";
+      li.appendChild(del);
       ul.appendChild(li);
     }
 
-    // Nell'anta centrale, se ci sono promemoria a orario, due gruppi con il loro titolo; nelle laterali un elenco solo
-    var grouped = editable && timed.length > 0;
-    if (grouped) group(t("ag.timed"));
-    timed.forEach(row);
-    if (grouped && plain.length) group(t("ag.allDay"));
-    plain.forEach(row);
+    if (prefs.view === "orari") {
+      // con orari: prima quelli a orario (in ordine), poi quelli "durante la giornata"
+      var timed = items.filter(function (it) { return it.time; }).sort(byTime);
+      var plain = items.filter(function (it) { return !it.time; });
+      if (timed.length) group(t("ag.timed"));
+      timed.forEach(function (it) { row(it, true); });
+      if (timed.length && plain.length) group(t("ag.allDay"));
+      plain.forEach(function (it) { row(it, true); });
+    } else if (prefs.view === "obiettivi") {
+      // solo obiettivi: un elenco semplice, senza ore, nell'ordine in cui li scrivi
+      items.forEach(function (it) { row(it, false); });
+    } else {
+      // mattina, pomeriggio, sera: senza ore. Nell'anta di oggi si vedono sempre tutte le fasce, nelle laterali solo quelle con qualcosa
+      PARTS.forEach(function (pt) {
+        var g = items.filter(function (it) { return partOf(it) === pt.id; }).sort(byTime);
+        if (!g.length && role !== "center") return;
+        group(t(pt.key), !g.length);
+        g.forEach(function (it) { row(it, false); });
+      });
+    }
 
-    if (!items.length && editable) {
+    if (!items.length && role === "center" && prefs.view !== "fasce") {
       var p = document.createElement("li");
       p.className = "ag__empty";
       p.textContent = t("ag.empty");
@@ -184,35 +251,92 @@
     paintCount(el, d, items);
   }
 
-  function paintDoor(el, d, editable) {
-    var wd = format({ weekday: "long" }, d);
+  function paintDoor(role) {
+    var el = doors[role], d = days[role];
     el.querySelector(".ag__lab").textContent = relLabel(d);
     el.querySelector(".ag__num").textContent = d.getDate();
-    el.querySelector(".ag__wd").textContent = wd;
+    el.querySelector(".ag__wd").textContent = format({ weekday: "long" }, d);
     el.querySelector(".ag__my").textContent = format({ month: "long", year: "numeric" }, d);
-    if (!editable) {
-      el.setAttribute("role", "button");
-      el.setAttribute("tabindex", "0");
-      el.setAttribute("aria-label", wd + " " + d.getDate());
-    }
-    paintList(el, d, editable);
+    paintList(el, d, role);
   }
 
   function fixTexts() {
-    input.placeholder = t("ag.addPlaceholder");
-    input.setAttribute("aria-label", t("ag.addPlaceholder"));
-    timeInput.title = t("ag.timeLabel");
-    timeInput.setAttribute("aria-label", t("ag.timeLabel"));
-    addBtn.setAttribute("aria-label", t("ag.add"));
-    todayBtn.textContent = t("ag.backToday");
+    ROLES.forEach(function (role) {
+      var el = doors[role];
+      var inp = el.querySelector(".ag__field");
+      inp.placeholder = t("ag.addPlaceholder");
+      inp.setAttribute("aria-label", t("ag.addPlaceholder"));
+      var at = el.querySelector(".ag__at");
+      at.title = t("ag.timeLabel");
+      at.setAttribute("aria-label", t("ag.timeLabel"));
+      var sel = el.querySelector(".ag__part");
+      var cur = sel.value;
+      sel.textContent = "";
+      PARTS.forEach(function (pt) {
+        var o = document.createElement("option");
+        o.value = pt.id;
+        o.textContent = t(pt.key);
+        sel.appendChild(o);
+      });
+      sel.value = cur;
+      sel.title = t("ag.partLabel");
+      sel.setAttribute("aria-label", t("ag.partLabel"));
+      el.querySelector(".ag__add button").setAttribute("aria-label", t("ag.add"));
+    });
+    doors.prev.querySelector(".ag__arr").setAttribute("aria-label", t("ag.earlier"));
+    doors.next.querySelector(".ag__arr").setAttribute("aria-label", t("ag.later"));
+    var rp = doors.prev.querySelector(".ag__rst");
+    var rn = doors.next.querySelector(".ag__rst");
+    rp.setAttribute("aria-label", t("ag.resetPrev")); rp.title = t("ag.resetPrev");
+    rn.setAttribute("aria-label", t("ag.resetNext")); rn.title = t("ag.resetNext");
   }
 
+  // ---------- Pallini a sinistra ----------
+  var aspectBtn = document.getElementById("ag-aspect");
+  var viewBtn = document.getElementById("ag-view");
+  var aspectCap = document.getElementById("ag-aspect-cap");
+  var viewCap = document.getElementById("ag-view-cap");
+
+  function paintOptions() {
+    var asp = pick(ASPECTS, prefs.aspect), vw = pick(VIEWS, prefs.view);
+    stage.setAttribute("data-aspect", asp.id);
+    stage.setAttribute("data-view", vw.id);
+    if (asp.theme) document.body.setAttribute("data-theme", asp.theme);
+    else document.body.removeAttribute("data-theme");
+    aspectCap.textContent = t(asp.key);
+    viewCap.textContent = t(vw.key);
+    aspectBtn.setAttribute("aria-label", t("ag.aspect") + ": " + t(asp.key));
+    aspectBtn.title = t("ag.aspect") + ": " + t(asp.key);
+    viewBtn.setAttribute("aria-label", t("ag.view") + ": " + t(vw.key));
+    viewBtn.title = t("ag.view") + ": " + t(vw.key);
+  }
+
+  function next(list, id) {
+    var i = list.findIndex(function (x) { return x.id === id; });
+    return list[(i + 1) % list.length].id;
+  }
+
+  aspectBtn.addEventListener("click", function () {
+    prefs.aspect = next(ASPECTS, prefs.aspect);
+    savePrefs();
+    paintOptions();
+  });
+
+  viewBtn.addEventListener("click", function () {
+    prefs.view = next(VIEWS, prefs.view);
+    savePrefs();
+    paintOptions();
+    render();
+  });
+
   function render() {
+    var today = startOfDay(new Date());
+    days = { prev: addDays(today, -back), center: today, next: addDays(today, ahead) };
     fixTexts();
-    paintDoor(doors.prev, addDays(focusDay, -1), false);
-    paintDoor(doors.center, focusDay, true);
-    paintDoor(doors.next, addDays(focusDay, 1), false);
-    todayBtn.classList.toggle("is-on", dayDiff(focusDay, new Date()) !== 0);
+    paintOptions();
+    ROLES.forEach(paintDoor);
+    doors.prev.querySelector(".ag__rst").disabled = back === 1;
+    doors.next.querySelector(".ag__rst").disabled = ahead === 1;
   }
 
   // ---------- Il foglio di oggi (benvenuto) ----------
@@ -260,71 +384,74 @@
     setTimeout(function () { renderAll(); scheduleMidnight(); }, next - now);
   })();
 
-  // ---------- Cambio di giorno ----------
-  var busy = false;
-
-  function go(delta) {
-    if (busy || !delta) return;
-    busy = true;
-    stage.style.setProperty("--dir", delta > 0 ? 1 : -1);
-    stage.classList.add("is-leaving");
-    setTimeout(function () {
-      focusDay = addDays(focusDay, delta);
-      render();
-      stage.classList.remove("is-leaving");
-      stage.classList.add("is-snap");
-      void stage.offsetWidth; // le ante ripartono dal lato opposto, senza transizione
-      stage.classList.remove("is-snap");
-      setTimeout(function () { busy = false; }, 240);
-    }, reduceMotion ? 0 : 230);
+  // ---------- Frecce e ripristino delle ante laterali ----------
+  function swap(role) {
+    var el = doors[role];
+    el.classList.remove("is-swap");
+    void el.offsetWidth; // fa ripartire la dissolvenza
+    el.classList.add("is-swap");
   }
 
-  function sideKey(e, delta) {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    e.preventDefault();
-    go(delta);
+  function shift(role, n) {
+    if (role === "prev") back = Math.max(1, back + n);
+    else ahead = Math.max(1, ahead + n);
+    render();
+    swap(role);
   }
 
-  doors.prev.addEventListener("click", function () { go(-1); });
-  doors.next.addEventListener("click", function () { go(1); });
-  doors.prev.addEventListener("keydown", function (e) { sideKey(e, -1); });
-  doors.next.addEventListener("keydown", function (e) { sideKey(e, 1); });
-  todayBtn.addEventListener("click", function () { go(dayDiff(new Date(), focusDay)); });
+  doors.prev.querySelector(".ag__arr").addEventListener("click", function () { shift("prev", 1); });
+  doors.next.querySelector(".ag__arr").addEventListener("click", function () { shift("next", 1); });
+  doors.prev.querySelector(".ag__rst").addEventListener("click", function () { shift("prev", 1 - back); });
+  doors.next.querySelector(".ag__rst").addEventListener("click", function () { shift("next", 1 - ahead); });
 
-  // ---------- Modifiche ai promemoria (solo anta centrale) ----------
+  // ---------- Modifiche ai promemoria (in tutte e tre le ante) ----------
   function find(id) { return data.items.filter(function (it) { return it.id === id; })[0]; }
 
-  centerEl.querySelector(".ag__list").addEventListener("click", function (e) {
-    var del = e.target.closest("[data-del]");
-    if (del) {
-      data.items = data.items.filter(function (it) { return it.id !== del.getAttribute("data-del"); });
+  ROLES.forEach(function (role) {
+    var el = doors[role];
+    var input = el.querySelector(".ag__field");
+    var timeInput = el.querySelector(".ag__at");
+    var partSel = el.querySelector(".ag__part");
+
+    el.querySelector(".ag__list").addEventListener("click", function (e) {
+      var del = e.target.closest("[data-del]");
+      if (del) {
+        data.items = data.items.filter(function (it) { return it.id !== del.getAttribute("data-del"); });
+        save(data);
+        render();
+        return;
+      }
+      var hit = e.target.closest("[data-id]");
+      if (!hit) return;
+      var it = find(hit.getAttribute("data-id"));
+      if (!it) return;
+      it.done = !it.done;
       save(data);
       render();
-      return;
-    }
-    var hit = e.target.closest("[data-id]");
-    if (!hit) return;
-    var it = find(hit.getAttribute("data-id"));
-    if (!it) return;
-    it.done = !it.done;
-    save(data);
-    render();
-  });
+    });
 
-  timeInput.addEventListener("input", function () { timeInput.classList.toggle("is-empty", !timeInput.value); });
+    timeInput.addEventListener("input", function () { timeInput.classList.toggle("is-empty", !timeInput.value); });
 
-  centerEl.querySelector(".ag__add").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var text = input.value.trim();
-    if (!text) return;
-    data.items.push({ id: uid(), text: text, date: keyOf(focusDay), time: timeInput.value || "", done: false });
-    input.value = "";
-    timeInput.value = "";
-    timeInput.classList.add("is-empty");
-    save(data);
-    render();
-    var ul = centerEl.querySelector(".ag__list");
-    ul.scrollTop = ul.scrollHeight;
+    el.querySelector(".ag__add").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text) return;
+      data.items.push({
+        id: uid(),
+        text: text,
+        date: keyOf(days[role]),
+        time: prefs.view === "orari" ? timeInput.value || "" : "",
+        part: prefs.view === "fasce" ? partSel.value : "",
+        done: false
+      });
+      input.value = "";
+      timeInput.value = "";
+      timeInput.classList.add("is-empty");
+      save(data);
+      render();
+      var ul = el.querySelector(".ag__list");
+      ul.scrollTop = ul.scrollHeight;
+    });
   });
 
   // ---------- Ingresso ----------
@@ -346,14 +473,9 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.target.closest && e.target.closest(IGNORE)) return;
-    if (!entered) {
-      if (e.key !== "Enter" && e.key !== " ") return;
-      e.preventDefault();
-      enter();
-      return;
-    }
-    // dopo l'ingresso le frecce cambiano giorno (non mentre si scrive o si usano lingua e lettore)
-    if (e.key === "ArrowLeft") go(-1);
-    else if (e.key === "ArrowRight") go(1);
+    if (entered) return;
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    enter();
   });
 })();

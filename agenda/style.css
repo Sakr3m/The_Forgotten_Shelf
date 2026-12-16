@@ -180,12 +180,110 @@
 
 /* ---------- Le tre ante: ieri, oggi, domani ----------
    Compare dopo il click, quando il foglio di oggi si è strappato. Larghezza 1500 px a 1920 (ante laterali 430, centrale 580).
+   L'anta di mezzo è sempre oggi; quelle laterali partono da ieri e domani e si allontanano con le frecce.
    In alto e in basso è ancorato come Racconti brevi: i rombi in alto sporgono di 10 px e restano a 50 px dal lettore musicale
    (che finisce a 130 px), la nota in fondo finisce a 50 px dai pulsanti in basso (che cominciano a 1000 su 1080).
    Le distanze verticali usano --v (vw), così non cambiano con l'altezza della finestra; il resto scala con --p. */
 .ag {
   --p: min(0.0520833vw, 0.0925926vh); /* 1 px a 1920x1080 */
   --v: 0.0520833vw;                   /* 1 px a 1920, solo in larghezza */
+}
+
+/* Colore di base: bianco (body data-theme="white"). Gli "aspetti" (data-aspect sull'anta, scelti col pallino a sinistra) cambiano
+   colori e forma ma mai i font; script.js sceglie anche il colore di tutta la pagina (lettore, pallini, barra) con data-theme sul body.
+   Qui sotto le variabili che gli aspetti ridefiniscono; i valori di base sono quelli del bianco con le cornici decorate. */
+.ag__stage {
+  --ag-ink-rgb: 244, 240, 232;          /* testo dei promemoria */
+  --ag-ink-strong: #ffffff;             /* testo che si scrive */
+  --ag-cut: #07070c;                    /* fondo dell'ornamento in alto e dei pulsanti sul bordo */
+  --ag-pbg: linear-gradient(180deg, rgba(var(--t-main-rgb), 0.075), rgba(var(--t-main-rgb), 0.02) 38%, rgba(0, 0, 0, 0.28));
+  --ag-glow-in: inset 0 0 calc(40 * var(--p)) rgba(var(--t-glow-rgb), 0.04);
+  --ag-glow-strong: inset 0 0 calc(60 * var(--p)) rgba(var(--t-glow-rgb), 0.07), 0 0 calc(50 * var(--p)) rgba(var(--t-glow-rgb), 0.12);
+  --ag-ts: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.55), 0 0 calc(20 * var(--p)) rgba(var(--t-glow-rgb), 0.25);
+  --ag-ts-s: 0 0 calc(5 * var(--p)) rgba(var(--t-halo-rgb), 0.3);
+  --ag-radius: 0px;
+  --ag-gem: block;                      /* rombi sugli angoli */
+  --ag-inner: block;                    /* filetto interno */
+  --ag-orn: flex;                       /* ornamento in alto */
+  --ag-sepdot: block;                   /* rombo sul filetto */
+  --ag-chk-rot: rotate(45deg);          /* casella: rombo o quadrato */
+  --ag-chk-radius: 0px;
+  --ag-chk-inset: 12%;
+  --ag-btn-clip: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  --ag-btn-radius: 0px;
+  --ag-note-rgb: var(--t-text-rgb);     /* la nota sta sul fondo scuro della pagina, non sulle ante */
+  --ag-cs: dark;
+}
+
+/* Ni'Arh: bronzo (il colore lo dà body data-theme="bronze") */
+.ag__stage[data-aspect="niarh"] {
+  --ag-ink-rgb: 232, 223, 196;
+  --ag-ink-strong: #f3ead0;
+}
+
+/* The Forgotten Shelf: oro, come la home (body senza data-theme) */
+.ag__stage[data-aspect="tfs"] {
+  --ag-ink-rgb: 232, 223, 196;
+  --ag-ink-strong: #f3ead0;
+}
+
+/* Pergamena: ante di carta chiara con inchiostro marrone, senza luci. Il colore della pagina intorno resta un beige chiaro (body data-theme="parchment") */
+.ag__stage[data-aspect="parch"] {
+  --t-main-rgb: 112, 78, 42;
+  --t-text-rgb: 96, 66, 34;
+  --t-light-rgb: 150, 100, 48;
+  --t-bright-rgb: 58, 34, 12;
+  --t-glow-rgb: 150, 100, 48;
+  --t-halo-rgb: 150, 100, 48;
+  --t-main: rgb(var(--t-main-rgb));
+  --t-text: rgb(var(--t-text-rgb));
+  --t-light: rgb(var(--t-light-rgb));
+  --t-bright: rgb(var(--t-bright-rgb));
+  --t-glow: rgb(var(--t-glow-rgb));
+  --t-halo: rgb(var(--t-halo-rgb));
+  --t-edge: rgb(var(--t-main-rgb));
+  --ag-ink-rgb: 48, 32, 16;
+  --ag-ink-strong: #2a1a0a;
+  --ag-cut: #ead9b6;
+  --ag-pbg: linear-gradient(180deg, #efe1c2, #e4d1a8 60%, #d9c394);
+  --ag-glow-in: inset 0 0 calc(50 * var(--p)) rgba(120, 80, 30, 0.18);
+  --ag-glow-strong: inset 0 0 calc(50 * var(--p)) rgba(120, 80, 30, 0.22), 0 calc(5 * var(--p)) calc(30 * var(--p)) rgba(0, 0, 0, 0.55);
+  --ag-ts: none;
+  --ag-ts-s: none;
+  --ag-note-rgb: 205, 184, 146;
+  --ag-cs: light;
+}
+
+/* Minimale: bianco, bordi sottili e angoli morbidi, niente ornamenti */
+.ag__stage[data-aspect="min"] {
+  --ag-pbg: linear-gradient(180deg, rgba(var(--t-main-rgb), 0.05), rgba(0, 0, 0, 0.25));
+  --ag-glow-in: none;
+  --ag-glow-strong: 0 0 calc(40 * var(--p)) rgba(var(--t-glow-rgb), 0.1);
+  --ag-ts: none;
+  --ag-ts-s: none;
+  --ag-radius: calc(15 * var(--p));
+  --ag-gem: none;
+  --ag-inner: none;
+  --ag-orn: none;
+  --ag-sepdot: none;
+  --ag-chk-rot: none;
+  --ag-chk-radius: calc(5 * var(--p));
+  --ag-chk-inset: 0%;
+  --ag-btn-clip: none;
+  --ag-btn-radius: 50%;
+}
+
+body[data-theme="parchment"] {
+  --t-main-rgb: 214, 190, 140;
+  --t-text-rgb: 214, 190, 140;
+  --t-light-rgb: 232, 210, 160;
+  --t-bright-rgb: 245, 230, 190;
+  --t-glow-rgb: 230, 200, 140;
+  --t-halo-rgb: 230, 200, 140;
+  --t-soft: #ecd9a8;
+  --t-dim: #b8a578;
+  --t-menu: #dcc690;
+  --t-edge-a: 1;
 }
 
 .ag__stage {
@@ -216,6 +314,84 @@
   transition: opacity var(--fade-ms, 1000ms) ease 0.9s;
 }
 
+/* ---------- Pallini a sinistra: aspetto e visualizzazione ----------
+   Stessa misura e stile dei pallini in basso (50 px, a 50 px dal bordo); il primo parte alla stessa altezza delle ante.
+   Sotto ognuno, in piccolo, c'è la scelta attuale. */
+.ag__opts {
+  position: absolute;
+  left: 0;
+  top: calc(190 * var(--v));
+  width: calc(150 * var(--v));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(40 * var(--v));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+.ag.is-entered .ag__opts {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease 0.9s;
+}
+
+.ag__opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(10 * var(--v));
+  width: 100%;
+  padding: 0 calc(10 * var(--v));
+}
+
+.ag__optbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(50 * var(--v));
+  height: calc(50 * var(--v));
+  padding: 0;
+  color: var(--t-text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ag__optbtn svg {
+  width: calc(25 * var(--v));
+  height: calc(25 * var(--v));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ag__optbtn:hover,
+.ag__optbtn:focus-visible {
+  color: var(--t-bright);
+  border-color: var(--t-light);
+  box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.4);
+  outline: none;
+}
+
+.ag__cap {
+  min-height: 2.4em;
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: calc(15 * var(--v));
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(var(--t-text-rgb), 0.8);
+}
+
 /* ---------- Anta ---------- */
 .ag__door {
   --dim: 1;
@@ -225,11 +401,11 @@
   flex-direction: column;
   padding: calc(35 * var(--p)) calc(20 * var(--p)) calc(20 * var(--p));
   border: 2px solid rgba(var(--t-main-rgb), 0.55);
-  background:
-    linear-gradient(180deg, rgba(var(--t-main-rgb), 0.075), rgba(var(--t-main-rgb), 0.02) 38%, rgba(0, 0, 0, 0.28));
-  box-shadow: inset 0 0 calc(40 * var(--p)) rgba(var(--t-glow-rgb), 0.04);
-  opacity: 0.72;
-  transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  border-radius: var(--ag-radius);
+  background: var(--ag-pbg);
+  box-shadow: var(--ag-glow-in);
+  opacity: 0.85;
+  transition: opacity 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   min-width: 0;
   min-height: 0;
 }
@@ -237,25 +413,26 @@
 /* filetto interno sottile, come i bordi doppi della pagina di Racconti brevi */
 .ag__door::before {
   content: "";
+  display: var(--ag-inner);
   position: absolute;
   inset: calc(10 * var(--p));
   border: 1px solid rgba(var(--t-main-rgb), 0.2);
   pointer-events: none;
 }
 
-.ag__door--side { cursor: pointer; }
-.ag__door--side:hover { opacity: 0.97; border-color: rgba(var(--t-light-rgb), 0.9); box-shadow: inset 0 0 calc(40 * var(--p)) rgba(var(--t-glow-rgb), 0.09), 0 0 calc(25 * var(--p)) rgba(var(--t-halo-rgb), 0.18); }
+.ag__door--side:hover { opacity: 0.97; border-color: rgba(var(--t-light-rgb), 0.9); }
 
 .ag__door--center {
   height: 100%;
   opacity: 1;
   padding: calc(40 * var(--p)) calc(30 * var(--p)) calc(30 * var(--p));
   border-color: rgba(var(--t-main-rgb), 0.85);
-  box-shadow: inset 0 0 calc(60 * var(--p)) rgba(var(--t-glow-rgb), 0.07), 0 0 calc(50 * var(--p)) rgba(var(--t-glow-rgb), 0.12);
+  box-shadow: var(--ag-glow-strong);
 }
 
 /* rombi sugli angoli (sporgono al massimo 15 px) */
 .ag__gem {
+  display: var(--ag-gem);
   position: absolute;
   width: calc(20 * var(--p));
   height: calc(20 * var(--p));
@@ -274,34 +451,16 @@
   left: 50%;
   top: calc(-10 * var(--p));
   transform: translateX(-50%);
-  display: flex;
+  display: var(--ag-orn);
   align-items: center;
   gap: calc(5 * var(--p));
   padding: 0 calc(10 * var(--p));
-  background: #07070c;
+  background: var(--ag-cut);
   pointer-events: none;
 }
 .ag__orn i { width: calc(5 * var(--p)); height: calc(5 * var(--p)); border-radius: 50%; background: rgba(var(--t-main-rgb), 0.85); }
 .ag__orn b { width: calc(15 * var(--p)); height: calc(15 * var(--p)); background: var(--t-light); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .ag__door--side .ag__orn i:nth-child(-n+1), .ag__door--side .ag__orn i:nth-last-child(-n+1) { display: none; }
-
-/* freccia verso il centro, compare al passaggio del mouse sulle ante laterali */
-.ag__go {
-  position: absolute;
-  top: 50%;
-  width: calc(25 * var(--p));
-  height: calc(25 * var(--p));
-  margin-top: calc(-15 * var(--p));
-  border-top: calc(5 * var(--p)) solid var(--t-bright);
-  border-right: calc(5 * var(--p)) solid var(--t-bright);
-  opacity: 0;
-  filter: drop-shadow(0 0 calc(5 * var(--p)) rgba(var(--t-halo-rgb), 0.8));
-  transition: opacity 0.25s ease;
-  pointer-events: none;
-}
-.ag__door--prev .ag__go { right: calc(15 * var(--p)); transform: rotate(45deg); }
-.ag__door--next .ag__go { left: calc(15 * var(--p)); transform: rotate(-135deg); }
-.ag__door--side:hover .ag__go { opacity: 0.9; }
 
 /* ---------- Intestazione dell'anta: numero piccolo accanto a giorno e mese, per dare spazio ai promemoria ---------- */
 .ag__lab {
@@ -313,7 +472,7 @@
   text-transform: uppercase;
   color: rgba(var(--t-text-rgb), 0.7);
 }
-.ag__door--center .ag__lab { font-size: calc(15 * var(--p)); letter-spacing: calc(5 * var(--p)); padding-left: calc(5 * var(--p)); color: rgba(var(--t-text-rgb), 0.85); }
+.ag__door--center .ag__lab { color: rgba(var(--t-text-rgb), 0.85); }
 
 .ag__hd {
   display: flex;
@@ -322,7 +481,7 @@
   gap: calc(15 * var(--p));
   margin-top: calc(10 * var(--p));
 }
-.ag__door--center .ag__hd { gap: calc(20 * var(--p)); margin-top: calc(10 * var(--p)); }
+.ag__door--center .ag__hd { gap: calc(20 * var(--p)); }
 
 .ag__num {
   margin: 0;
@@ -332,7 +491,7 @@
   font-size: calc(45 * var(--p));
   line-height: 1;
   color: var(--t-bright);
-  text-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.55), 0 0 calc(20 * var(--p)) rgba(var(--t-glow-rgb), 0.25);
+  text-shadow: var(--ag-ts);
 }
 .ag__door--center .ag__num { font-size: calc(70 * var(--p)); }
 
@@ -343,9 +502,9 @@
   letter-spacing: calc(5 * var(--p));
   text-transform: uppercase;
   line-height: 1.15;
-  text-shadow: 0 0 calc(5 * var(--p)) rgba(var(--t-halo-rgb), 0.3);
+  text-shadow: var(--ag-ts-s);
 }
-.ag__door--center .ag__wd { font-size: calc(25 * var(--p)); letter-spacing: calc(5 * var(--p)); }
+.ag__door--center .ag__wd { font-size: calc(25 * var(--p)); }
 
 .ag__my {
   margin: 2px 0 0;
@@ -355,6 +514,69 @@
   color: rgba(var(--t-text-rgb), 0.72);
 }
 .ag__door--center .ag__my { font-size: calc(20 * var(--p)); }
+
+/* Ante laterali: la freccia (con sotto il ripristino) sta dal lato esterno, all'altezza del giorno;
+   l'intestazione si sposta verso l'interno, cioè verso l'anta di oggi */
+.ag__hdrow {
+  display: flex;
+  align-items: center;
+}
+.ag__door--next .ag__hdrow { flex-direction: row-reverse; }
+.ag__hdcol { margin-left: auto; margin-right: calc(10 * var(--p)); }
+.ag__door--next .ag__hdcol { margin-left: calc(10 * var(--p)); margin-right: auto; }
+
+.ag__nav {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(10 * var(--p));
+  width: calc(35 * var(--p));
+}
+
+.ag__arr {
+  position: relative;
+  width: calc(35 * var(--p));
+  height: calc(35 * var(--p));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ag__arr::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(15 * var(--p));
+  height: calc(15 * var(--p));
+  border-top: calc(5 * var(--p)) solid rgba(var(--t-text-rgb), 0.85);
+  border-right: calc(5 * var(--p)) solid rgba(var(--t-text-rgb), 0.85);
+  transition: border-color 0.2s ease, filter 0.2s ease;
+}
+.ag__door--prev .ag__arr::before { transform: translate(-30%, -50%) rotate(-135deg); }
+.ag__door--next .ag__arr::before { transform: translate(-70%, -50%) rotate(45deg); }
+.ag__arr:hover::before, .ag__arr:focus-visible::before { border-color: var(--t-bright); filter: drop-shadow(0 0 calc(5 * var(--p)) rgba(var(--t-halo-rgb), 0.8)); }
+.ag__arr:focus-visible { outline: none; }
+
+.ag__rst {
+  width: calc(30 * var(--p));
+  height: calc(30 * var(--p));
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(var(--t-text-rgb), 0.85);
+  background: transparent;
+  border: 2px solid rgba(var(--t-main-rgb), 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.ag__rst svg { width: calc(15 * var(--p)); height: calc(15 * var(--p)); fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ag__rst:hover:not(:disabled), .ag__rst:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
+.ag__rst:disabled { opacity: 0.3; cursor: default; }
 
 .ag__sep {
   position: relative;
@@ -367,6 +589,7 @@
 }
 .ag__sep::after {
   content: "";
+  display: var(--ag-sepdot);
   position: absolute;
   left: 50%;
   top: 50%;
@@ -375,7 +598,6 @@
   background: rgba(var(--t-light-rgb), 0.9);
   transform: translate(-50%, -50%) rotate(45deg);
 }
-.ag__door--center .ag__sep { margin: calc(15 * var(--p)) auto calc(10 * var(--p)); }
 
 .ag__todo {
   margin: 0 0 calc(10 * var(--p));
@@ -384,32 +606,7 @@
   font-size: calc(20 * var(--p));
   color: rgba(var(--t-text-rgb), 0.85);
 }
-.ag__door--center .ag__todo { font-size: calc(20 * var(--p)); margin-bottom: calc(10 * var(--p)); }
 .ag__todo .ag__n { font-style: normal; color: var(--t-bright); }
-
-/* "Torna a oggi", solo se l'anta centrale non è oggi */
-.ag__today {
-  position: absolute;
-  left: 50%;
-  bottom: calc(-15 * var(--p));
-  transform: translateX(-50%);
-  padding: calc(5 * var(--p)) calc(15 * var(--p)) calc(5 * var(--p));
-  font: inherit;
-  font-size: calc(15 * var(--p));
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--t-bright);
-  background: #07070c;
-  border: 2px solid rgba(var(--t-main-rgb), 0.6);
-  border-radius: calc(20 * var(--p));
-  cursor: pointer;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0s linear 0.3s, border-color 0.2s ease;
-}
-.ag__today.is-on { opacity: 1; visibility: visible; transition: opacity 0.3s ease, border-color 0.2s ease; }
-.ag__today:hover { border-color: var(--t-light); }
 
 /* ---------- Elenco dei promemoria ---------- */
 .ag__list {
@@ -421,10 +618,9 @@
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(var(--t-main-rgb), 0.45) transparent;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26 * var(--p)), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 26 * var(--p)), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 25 * var(--p)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 25 * var(--p)), transparent);
 }
-.ag__door--side .ag__list { overflow: hidden; scrollbar-width: none; }
 
 .ag__it {
   position: relative;
@@ -436,7 +632,7 @@
   font-weight: 400;
   font-size: calc(15 * var(--p));
   line-height: 1.3;
-  color: #e8dfc4;
+  color: rgb(var(--ag-ink-rgb));
 }
 .ag__door--center .ag__it { font-size: calc(25 * var(--p)); padding: calc(10 * var(--p)) calc(5 * var(--p)); gap: calc(15 * var(--p)); }
 .ag__it + .ag__it { border-top: 1px solid rgba(var(--t-main-rgb), 0.12); }
@@ -450,18 +646,19 @@
   padding: 0;
   border: 0;
   background: transparent;
-  cursor: default;
+  cursor: pointer;
 }
-.ag__door--center .ag__chk { width: calc(20 * var(--p)); height: calc(20 * var(--p)); margin-top: calc(5 * var(--p)); cursor: pointer; }
+.ag__door--center .ag__chk { width: calc(20 * var(--p)); height: calc(20 * var(--p)); margin-top: calc(5 * var(--p)); }
 .ag__chk::before {
   content: "";
   position: absolute;
-  inset: 12%;
+  inset: var(--ag-chk-inset);
   border: 2px solid rgba(var(--t-main-rgb), 0.85);
-  transform: rotate(45deg);
+  border-radius: var(--ag-chk-radius);
+  transform: var(--ag-chk-rot);
   transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-.ag__door--center .ag__chk:hover::before { border-color: var(--t-bright); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.6); }
+.ag__chk:hover::before { border-color: var(--t-bright); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.6); }
 .ag__it.is-done .ag__chk::before { background: rgba(var(--t-light-rgb), 0.95); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.45); }
 
 .ag__tm {
@@ -489,14 +686,25 @@
   font-size: calc(15 * var(--p));
   letter-spacing: calc(5 * var(--p));
   text-transform: uppercase;
-  color: rgba(var(--t-text-rgb), 0.6);
+  color: rgba(var(--t-text-rgb), 0.7);
 }
 .ag__grp::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(var(--t-main-rgb), 0.3), transparent); }
 .ag__grp:first-child { margin-top: 0; }
 
-.ag__txt { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: default; }
-.ag__door--center .ag__txt { cursor: pointer; }
-.ag__it.is-done .ag__txt { color: rgba(232, 223, 196, 0.42); text-decoration: line-through; text-decoration-color: rgba(var(--t-main-rgb), 0.55); }
+/* fasce senza promemoria (solo nell'anta di oggi) */
+.ag__none {
+  margin: 0;
+  padding: 0 calc(5 * var(--p)) calc(5 * var(--p)) calc(30 * var(--p));
+  list-style: none;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(15 * var(--p));
+  color: rgba(var(--t-text-rgb), 0.45);
+}
+
+.ag__txt { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
+.ag__it.is-done .ag__txt { color: rgba(var(--ag-ink-rgb), 0.42); text-decoration: line-through; text-decoration-color: rgba(var(--t-main-rgb), 0.55); }
 
 .ag__del {
   flex: none;
@@ -514,6 +722,7 @@
   opacity: 0;
   transition: opacity 0.2s ease, color 0.2s ease;
 }
+.ag__door--side .ag__del { width: calc(20 * var(--p)); height: calc(20 * var(--p)); font-size: calc(20 * var(--p)); margin-top: 0; }
 .ag__it:hover .ag__del, .ag__del:focus-visible { opacity: 1; }
 .ag__del:hover { color: var(--t-bright); }
 
@@ -527,7 +736,7 @@
   color: rgba(var(--t-text-rgb), 0.5);
 }
 
-/* ---------- Aggiungere un promemoria (solo anta centrale) ---------- */
+/* ---------- Aggiungere un promemoria (in tutte e tre le ante: oggi, e il giorno mostrato a sinistra e a destra) ---------- */
 .ag__add {
   flex: none;
   display: flex;
@@ -544,7 +753,7 @@
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   font-weight: 400;
   font-size: calc(20 * var(--p));
-  color: #f3ead0;
+  color: var(--ag-ink-strong);
   background: transparent;
   border: 0;
   border-bottom: 2px solid rgba(var(--t-main-rgb), 0.4);
@@ -559,10 +768,36 @@
   padding: calc(5 * var(--p)) 2px;
   font-size: calc(20 * var(--p));
   text-align: center;
-  color-scheme: dark;
+  color-scheme: var(--ag-cs);
 }
 .ag__add .ag__at::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
 .ag__add .ag__at:not(:valid), .ag__add .ag__at.is-empty { color: rgba(var(--t-text-rgb), 0.5); }
+
+/* scelta della fascia (solo nella visualizzazione mattina, pomeriggio, sera) */
+.ag__add .ag__part {
+  flex: none;
+  width: calc(170 * var(--p));
+  padding: calc(5 * var(--p)) 2px;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 400;
+  font-size: calc(20 * var(--p));
+  color: var(--ag-ink-strong);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid rgba(var(--t-main-rgb), 0.4);
+  outline: none;
+  cursor: pointer;
+  color-scheme: var(--ag-cs);
+}
+.ag__add .ag__part:focus { border-bottom-color: var(--t-light); }
+.ag__add .ag__part option { color: #111; background: #f3f3f3; }
+.ag__door--side .ag__add .ag__part { width: calc(135 * var(--p)); font-size: calc(15 * var(--p)); }
+
+.ag__stage[data-view="orari"] .ag__part,
+.ag__stage[data-view="obiettivi"] .ag__part,
+.ag__stage[data-view="obiettivi"] .ag__at,
+.ag__stage[data-view="fasce"] .ag__at { display: none; }
+
 .ag__add button {
   flex: none;
   position: relative;
@@ -585,7 +820,8 @@
   color: var(--t-bright);
   background: rgba(var(--t-main-rgb), 0.12);
   border: 2px solid rgba(var(--t-main-rgb), 0.75);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  border-radius: var(--ag-btn-radius);
+  clip-path: var(--ag-btn-clip);
 }
 .ag__add button:hover::before { background: rgba(var(--t-main-rgb), 0.3); }
 
@@ -602,20 +838,29 @@
   font-style: italic;
   font-size: calc(20 * var(--p));
   line-height: 1.3;
-  color: rgba(var(--t-text-rgb), 0.75);
+  color: rgba(var(--ag-note-rgb), 0.8);
 }
-.ag__note .ag__ln { flex: 1; min-width: calc(30 * var(--p)); height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--t-main-rgb), 0.55)); }
-.ag__note .ag__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--t-main-rgb), 0.55)); }
-.ag__note .ag__dm { flex: none; width: calc(10 * var(--p)); height: calc(10 * var(--p)); background: rgba(var(--t-light-rgb), 0.9); transform: rotate(45deg); }
+.ag__note .ag__ln { flex: 1; min-width: calc(30 * var(--p)); height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--ag-note-rgb), 0.55)); }
+.ag__note .ag__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--ag-note-rgb), 0.55)); }
+.ag__note .ag__dm { flex: none; width: calc(10 * var(--p)); height: calc(10 * var(--p)); background: rgba(var(--ag-note-rgb), 0.9); transform: rotate(45deg); }
+.ag__stage[data-aspect="min"] .ag__note .ag__dm { border-radius: 50%; transform: none; }
 .ag__note .ag__tx { flex: none; max-width: 80%; text-align: center; }
 
-/* ---------- Passaggio da un giorno all'altro ---------- */
-.ag__stage.is-leaving .ag__door { opacity: 0; transform: translateX(calc(var(--dir) * -26 * var(--p))); }
-.ag__stage.is-snap .ag__door { transition: none; opacity: 0; transform: translateX(calc(var(--dir) * 26 * var(--p))); }
+/* ---------- Quando si sposta un'anta laterale di un giorno ---------- */
+.ag__door.is-swap .ag__hdcol,
+.ag__door.is-swap .ag__sep,
+.ag__door.is-swap .ag__todo,
+.ag__door.is-swap .ag__list { animation: ag-swap 0.25s ease; }
+
+@keyframes ag-swap {
+  from { opacity: 0; transform: translateY(calc(10 * var(--p))); }
+  to { opacity: 1; transform: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .ag__door { transition: none; }
-  .ag.is-entered .ag__stage { transition: none; }
+  .ag__door.is-swap * { animation: none !important; }
+  .ag.is-entered .ag__stage, .ag.is-entered .ag__opts { transition: none; }
 }
 
 
