@@ -106,7 +106,7 @@
   ];
 
   var PREFS_KEY = "tfs.agenda.prefs";
-  var prefs = { aspect: "base", view: "orari", zoom: "1", flip: false };
+  var prefs = { aspect: "base", view: "orari", zoom: "1", flip: false, zm: false };
   var ZOOMS = ["1", "1.5"];
   try {
     var saved = JSON.parse(window.localStorage.getItem(PREFS_KEY) || "null");
@@ -117,6 +117,7 @@
       if (saved.zoom === "1.25") saved.zoom = "1.5"; // le vecchie misure (0,75 e 1,25) ora sono solo 1 e 1,5
       if (ZOOMS.indexOf(saved.zoom) >= 0) prefs.zoom = saved.zoom;
       prefs.flip = saved.flip === true;
+      prefs.zm = saved.zm === true;
     }
   } catch (e) { /* si parte dal bianco, con gli orari */ }
 
@@ -350,8 +351,45 @@
     var fanBtn = zoomBox.querySelector(".ag__fan");
     fanBtn.textContent = "A";
     fanBtn.setAttribute("data-zoom", prefs.zoom);
+    zBtn.setAttribute("aria-pressed", prefs.zm ? "true" : "false");
+    zBtn.setAttribute("aria-label", t(prefs.zm ? "ag.zoomOn" : "ag.zoomOff"));
+    zName.textContent = t(prefs.zm ? "ag.zoomOn" : "ag.zoomOff");
     lookName.textContent = t("rb.textSize") + " " + zoomText(prefs.zoom) + " - " + t(prefs.flip ? "ag.styleToLeft" : "ag.styleToRight"); // come in Racconti brevi: dove andrà premendo la freccia
   }
+
+  // ---------- Modalità zoom ----------
+  // Z acceso: le ante si ingrandiscono subito di 1,5 davanti a tutto, il resto sta sfocato dietro. Un clic fuori le riporta a grandezza
+  // naturale (per usare i pulsanti) ma parte un timer di 3 secondi: allo scadere tornano ingrandite, finché la Z resta accesa.
+  var zBtn = document.getElementById("ag-z");
+  var zName = document.getElementById("ag-z-name");
+  var veil = document.getElementById("ag-veil");
+  var ZOOM_BACK_MS = 3000;
+  var zTimer = null;
+  function setZoomed(on) {
+    page.classList.toggle("is-zoomed", on);
+    stage.setAttribute("data-zoomed", on ? "1" : "0");
+  }
+  function stopZTimer() { if (zTimer) { window.clearTimeout(zTimer); zTimer = null; } }
+  function relaxZoom() { // clic fuori: grandezza naturale per 3 secondi
+    if (!prefs.zm || !page.classList.contains("is-zoomed")) return;
+    setZoomed(false);
+    stopZTimer();
+    zTimer = window.setTimeout(function () { zTimer = null; if (prefs.zm) setZoomed(true); }, ZOOM_BACK_MS);
+  }
+  function applyZoomMode() {
+    stopZTimer();
+    setZoomed(prefs.zm && page.classList.contains("is-entered"));
+  }
+  zBtn.addEventListener("click", function () {
+    prefs.zm = !prefs.zm;
+    savePrefs();
+    paintOptions();
+    applyZoomMode();
+  });
+  veil.addEventListener("click", relaxZoom);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.getElementById("ag-ask").hidden) relaxZoom();
+  });
 
   zoomBox.addEventListener("click", function (e) {
     var b = e.target.closest(".ag__size");
@@ -604,6 +642,7 @@
     // giorno dispari: il foglio scivola verso destra; giorno pari: verso sinistra
     leafEl.classList.add(new Date().getDate() % 2 === 0 ? "tear-left" : "tear-right");
     page.classList.add("is-entered");
+    applyZoomMode();
     document.body.classList.add("is-entered");
   }
 

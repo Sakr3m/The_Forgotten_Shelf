@@ -1058,12 +1058,38 @@ body[data-shell="game"] .site-footer > p {
   display: none;
 }
 
-/* pallino Z (per ora solo il segno) */
+/* ---------- Modalità zoom: pallino Z (interruttore, come la lettura tranquilla di Racconti brevi) ---------- */
 .ag__z {
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: calc(30 * var(--v));
   font-weight: 700;
 }
+.ag__z[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
+.ag__z[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
+
+/* velo: copre tutta la pagina (pulsanti, lettore, lingue) con sfocatura, sotto l'agenda ingrandita */
+.ag__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(calc(8 * var(--p)));
+  backdrop-filter: blur(calc(8 * var(--p)));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+.ag.is-zoomed .ag__veil { opacity: 1; visibility: visible; transition: opacity 0.5s ease; }
+
+/* agenda ingrandita di 1,5: le tre ante restano centrate sullo schermo e passano davanti a tutto */
+.ag__stage { transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms), transform 0.5s ease; }
+.ag.is-entered .ag__stage { transition: opacity var(--fade-ms, 1000ms) ease 1s, transform 0.5s ease; }
+.ag.is-zoomed .ag__stage {
+  z-index: 55;
+  transform: translateX(-50%) scale(1.5);
+  transform-origin: 50% calc((100% - 50 * var(--p)) / 2); /* centro delle ante: la nota sotto esce dallo schermo e resta nascosta */
+}
+.ag.is-zoomed .ag__note { opacity: 0; }
 
 /* ---------- Conferma di eliminazione ---------- */
 .ag__ask {
