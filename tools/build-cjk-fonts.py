@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rigenera i font per giapponese, cinese e coreano dei pulsanti del menu.
 
-Prende Noto Serif (JP, SC, TC, KR) SemiBold e tiene solo i caratteri dei testi "menu.*", "wall.*" e "rb.*" di js/i18n.js,
+Prende Noto Serif (JP, SC, TC, KR) SemiBold e tiene solo i caratteri dei testi "menu.*", "wall.*", "rb.*", "ng.*" e "ag.*" di js/i18n.js,
 così ogni file pesa pochi KB. Va rilanciato ogni volta che cambia un testo di menu in queste lingue.
 
 Uso:  python3 tools/build-cjk-fonts.py <cartella con node_modules>
@@ -28,7 +28,7 @@ targets = {
 
 for key, (pkg, ttf, out) in targets.items():
     block = re.search(r"^    %s: \{(.*?)\n    \}" % re.escape(key), i18n, re.S | re.M).group(1)
-    texts = re.findall(r'"(?:menu|wall|rb|ng)\.[A-Za-z.]+": "([^"]*)"', block)
+    texts = re.findall(r'"(?:menu|wall|rb|ng|ag)\.[A-Za-z.]+": "([^"]*)"', block)
     # anche i nomi brevi delle varianti cinesi (tag in i18n.js), che compaiono accanto ai pallini
     tags = re.findall(r'tag: "([^"]*)"', i18n) if key in ('"zh-CN"', '"zh-TW"') else []
     chars = "".join(sorted({c for t in texts + tags for c in t if ord(c) > 127}))
