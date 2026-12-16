@@ -84,8 +84,8 @@
   ];
   // Visualizzazione: come sono organizzati i promemoria dentro le ante
   var VIEWS = [
-    { id: "orari",     key: "ag.view.hours" },
     { id: "obiettivi", key: "ag.view.goals" },
+    { id: "orari",     key: "ag.view.hours" },
     { id: "fasce",     key: "ag.view.parts" }
   ];
   var PARTS = [
@@ -174,6 +174,12 @@
     return "";
   }
 
+  // la fascia di adesso: è quella che propone il menu per i nuovi promemoria
+  function nowPart() {
+    var h = new Date().getHours();
+    return h < 12 ? "m" : h < 18 ? "p" : "s";
+  }
+
   function paintList(el, d, role) {
     var items = itemsOf(d);
     var ul = el.querySelector(".ag__list");
@@ -239,6 +245,7 @@
       PARTS.forEach(function (pt) {
         var g = items.filter(function (it) { return partOf(it) === pt.id; }).sort(byTime);
         if (!g.length && role !== "center") return;
+        if (!pt.id) { g.forEach(function (it) { row(it, false); }); return; } // senza fascia (scritti in un'altra visualizzazione): in cima, senza titolo
         group(t(pt.key), !g.length);
         g.forEach(function (it) { row(it, false); });
       });
@@ -275,13 +282,13 @@
       var sel = el.querySelector(".ag__part");
       var cur = sel.value;
       sel.textContent = "";
-      PARTS.forEach(function (pt) {
+      PARTS.slice(1).forEach(function (pt) { // niente "durante la giornata": qui si sceglie tra mattina, pomeriggio e sera
         var o = document.createElement("option");
         o.value = pt.id;
         o.textContent = t(pt.key);
         sel.appendChild(o);
       });
-      sel.value = cur;
+      sel.value = cur || nowPart();
       sel.title = t("ag.partLabel");
       sel.setAttribute("aria-label", t("ag.partLabel"));
       el.querySelector(".ag__add button").setAttribute("aria-label", t("ag.add"));
