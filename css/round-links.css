@@ -82,6 +82,30 @@
   outline: none;
 }
 
+/* Ko-fi (la tazza) lampeggia piano, in tutte le pagine: ogni 2 secondi si accende e si spegne (fermo e acceso al passaggio del mouse) */
+@keyframes coffee-blink {
+  0%, 100% {
+    color: var(--t-text);
+    border-color: var(--t-edge);
+    box-shadow: 0 0 0 rgba(var(--t-glow-rgb), 0);
+  }
+  50% {
+    color: var(--t-bright);
+    border-color: var(--t-light);
+    box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.55);
+  }
+}
+
+.round-link--coffee:not(.is-disabled):not(:hover):not(:focus-visible) {
+  animation: coffee-blink 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .round-link--coffee:not(.is-disabled):not(:hover):not(:focus-visible) {
+    animation: none;
+  }
+}
+
 .round-link:not(.is-disabled):active {
   transform: scale(0.95);
 }
