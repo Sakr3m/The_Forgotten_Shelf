@@ -58,4 +58,14 @@
     setTimeout(resolve, MAX_WAIT_MS);
   });
   Promise.race([done, timeout]).then(reveal);
+
+  // Almendra (la storia scritta di Ni'Arh) non serve alla prima schermata: si scarica in sottofondo, senza far aspettare la pagina,
+  // e di solito è già pronta quando si sceglie la modalità di gioco
+  if (document.querySelector("[data-font-almendra]")) {
+    window.addEventListener("load", function () {
+      ["A", "\u0142"].forEach(function (sample) {
+        document.fonts.load('400 25px "Almendra"', sample).catch(function () {});
+      });
+    });
+  }
 })();
