@@ -96,12 +96,29 @@
   }
 }
 
-.round-link--coffee:not(.is-disabled):not(:hover):not(:focus-visible) {
+/* Nota: con body.is-entered ogni pallino ha già l'animazione di comparsa (shell-reveal, css/home.css). Se il passaggio del mouse la
+   togliesse e rimettesse, ripartirebbe la dissolvenza (un lampo): per questo la lista resta di due voci e al passaggio del mouse
+   si spegne solo la seconda (l'intermittenza), così la comparsa non si tocca. */
+body.is-entered .round-link--coffee:not(.is-disabled) {
+  animation: shell-reveal var(--fade-ms) ease, coffee-blink 5s ease-in-out infinite;
+}
+body:not(.is-entered) .round-link--coffee:not(.is-disabled) {
   animation: coffee-blink 5s ease-in-out infinite;
+}
+body.is-entered .round-link--coffee:not(.is-disabled):hover,
+body.is-entered .round-link--coffee:not(.is-disabled):focus-visible {
+  animation-name: shell-reveal, none;
+}
+body:not(.is-entered) .round-link--coffee:not(.is-disabled):hover,
+body:not(.is-entered) .round-link--coffee:not(.is-disabled):focus-visible {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .round-link--coffee:not(.is-disabled):not(:hover):not(:focus-visible) {
+  body.is-entered .round-link--coffee:not(.is-disabled) {
+    animation-name: shell-reveal, none;
+  }
+  body:not(.is-entered) .round-link--coffee:not(.is-disabled) {
     animation: none;
   }
 }
