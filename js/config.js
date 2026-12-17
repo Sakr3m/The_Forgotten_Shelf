@@ -14,7 +14,8 @@ window.TFS_CONFIG = {
     racconti: "racconti-brevi/",
     videogioco: "ni-arh/",
     libri: "libri/",
-    agenda: "agenda/"
+    agenda: "agenda/",
+    generatorenomi: "generatore-di-nomi/"
   },
 
   // File pesanti (immagini, musica...): stanno su Cloudflare R2, in un bucket unico per tutto il sito.

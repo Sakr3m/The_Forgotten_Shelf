@@ -1,0 +1,73 @@
+/* Stili solo della pagina "Generatore di nomi" (quelli comuni a tutte le pagine interne stanno in css/page.css).
+   Per ora c'è solo la schermata d'ingresso con il titolo. Misure in vw, riferimento 1920 px. */
+
+/* Prima del click vale tutta la pagina per entrare (come nella home) */
+.gn {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gn.is-entered {
+  cursor: default;
+  user-select: auto;
+}
+
+.gn__welcome {
+  position: relative; /* titolo e filetto stanno al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
+  text-align: center;
+}
+
+/* Titolo: Cormorant maiuscolo spaziato, con l'alone dorato del tema */
+.gn__title {
+  margin: 0;
+  max-width: 62.5vw; /* 1200 px: in tedesco o russo va a capo invece di uscire */
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: 3.125vw; /* 60 px */
+  line-height: 1.2;
+  letter-spacing: 0.25em; /* 15 px */
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--t-bright);
+  text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.3);
+}
+
+/* Filetto con rombo sotto il titolo (lo stesso dell'Agenda) */
+.gn__rule {
+  position: relative;
+  display: block;
+  width: 15.625vw; /* 300 px */
+  height: 1px;
+  margin: 1.5625vw auto 0; /* 30 px sotto il titolo */
+  background: linear-gradient(90deg, transparent, rgba(var(--t-main-rgb), 0.7) 30%, rgba(var(--t-main-rgb), 0.7) 70%, transparent);
+}
+
+.gn__rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.52083vw; /* 10 px */
+  height: 0.52083vw;
+  background: rgba(var(--t-light-rgb), 0.9);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.gn__hint-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 1.04167vw; /* 20 px dal filetto */
+  display: flex;
+  justify-content: center;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+/* Dopo il click il titolo resta dov'è: svanisce solo "Clicca per entrare" */
+.gn.is-entered .gn__hint-box {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
