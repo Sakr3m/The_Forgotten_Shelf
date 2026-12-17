@@ -540,7 +540,7 @@ body[data-theme="parchment"] {
 .ag__door {
   --dim: 1;
   position: relative;
-  height: 87.5%; /* 630 px dei 720 della scheda centrale */
+  height: 90.2778%; /* 650 px dei 720 della scheda centrale */
   display: flex;
   flex-direction: column;
   padding: calc(35 * var(--p)) calc(20 * var(--p)) calc(20 * var(--p));
