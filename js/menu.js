@@ -43,6 +43,10 @@
       ctx.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
       var m = ctx.measureText(ref);
       var inkCenter = baseline - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+      // testo su più righe: la linea di base misurata è quella dell'ultima, il centro del blocco sta più in alto
+      var lineH = parseFloat(cs.lineHeight);
+      var lines = lineH > 0 ? Math.max(1, Math.round(text.getBoundingClientRect().height / lineH)) : 1;
+      inkCenter -= (lines - 1) * lineH / 2;
       var box = button.getBoundingClientRect();
       var shift = (box.top + box.bottom) / 2 - inkCenter;
       text.style.top = Math.round(shift * 2) / 2 + "px"; // a passi di mezzo pixel
