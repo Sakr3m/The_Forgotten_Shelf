@@ -156,10 +156,18 @@
   color: var(--t-bright);
   text-shadow: 0 0 12px rgba(var(--t-halo-rgb), 0.8);
   border-color: var(--t-light);
-  background-position: 0% 0, 0 0;
   box-shadow:
     0 0 2em rgba(var(--t-glow-rgb), 0.35),
     inset 0 0 1.8em rgba(var(--t-glow-rgb), 0.14);
+}
+
+/* Tre tipi di pulsante (la legenda sta sotto "Lavori in corso", js/legend.js):
+   - .is-complete: acceso, con il riflesso di luce che scorre da una parte all'altra all'hover (pagine con la struttura completa);
+   - .is-wip: acceso ma senza riflesso (pagine in costruzione): stesso aspetto, la fascia di luce resta ferma fuori dal riquadro;
+   - .is-disabled: spento e barrato (pagine in arrivo). */
+.menu-button.is-complete:hover,
+.menu-button.is-complete:focus-visible {
+  background-position: 0% 0, 0 0;
 }
 
 .menu-button:hover::before,

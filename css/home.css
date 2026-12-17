@@ -178,3 +178,75 @@ body.is-entered .site-footer {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+
+/* ---------- Legenda dei pulsanti: compare passando il mouse su "Lavori in corso" (js/legend.js, solo in questa schermata) ---------- */
+.site-footer p.legend-trigger {
+  pointer-events: auto; /* il resto del piè di pagina non prende il mouse: la scritta sì */
+  cursor: help;
+}
+
+/* Sopra la scritta il ciclo di dissolvenza si ferma (resta visibile); quando il mouse se ne va riparte dal tratto fermo, senza salti */
+.site-footer p.legend-trigger:hover {
+  animation: none;
+  color: rgba(var(--t-text-rgb), 0.9);
+}
+.site-footer p.legend-trigger.is-seen {
+  animation-delay: -2s;
+}
+
+/* Fumetto: stesso aspetto dei fumetti informativi delle altre pagine (corsivo Playfair, fondo nero, bordo chiaro) */
+.legend-tip {
+  position: fixed;
+  z-index: 60;
+  box-sizing: border-box;
+  width: 23.4375vw; /* 450 px */
+  padding: 0.78125vw 1.04167vw; /* 15 px 20 px */
+  font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
+  font-style: italic;
+  font-variant-numeric: lining-nums;
+  font-weight: 400;
+  font-size: 0.78125vw; /* 15 px */
+  line-height: 1.5;
+  text-align: left;
+  color: var(--t-bright);
+  background: #000;
+  border: 1px solid var(--t-light);
+  border-radius: 0.52083vw;
+  box-shadow: 0 0 0.9375vw rgba(var(--t-halo-rgb), 0.35);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.legend-tip.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0s;
+}
+
+.legend-tip p {
+  margin: 0;
+}
+
+.legend-tip p + p {
+  margin-top: 0.52083vw; /* 10 px */
+  padding-top: 0.52083vw;
+  border-top: 1px solid rgba(var(--t-light-rgb), 0.35);
+}
+
+.legend-tip::after { /* codina verso il basso, sulla scritta */
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  left: calc(var(--ax, 50%) - 1px);
+  bottom: -0.30208vw;
+  width: 0.52083vw;
+  height: 0.52083vw;
+  margin-left: -0.26042vw;
+  background: #000;
+  border: 1px solid var(--t-light);
+  border-top: 0;
+  border-left: 0;
+  transform: rotate(45deg);
+}
