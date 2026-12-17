@@ -25,7 +25,7 @@
   var LIGHTS = 3;                  // lucine presenti insieme
   var FIRST = [1500, 3500, 6500];  // dall'apertura della pagina: quando compaiono le prime (ms)
   var SHOW = [1500, 2000, 1500];   // frase: comparsa, pausa, scomparsa (ms)
-  var NEXT = [3500, 9000];         // dopo che una si è accesa: tra quanto ne nasce un'altra (ms, a caso)
+  var NEXT = [3500, 10000];         // dopo che una si è accesa: tra quanto ne nasce un'altra (ms, a caso)
 
   var entered = false;
   var spots = [];
