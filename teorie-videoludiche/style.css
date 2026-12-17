@@ -119,9 +119,10 @@
 /* La frase è come un fantasma: sottile, un po' trasparente. In circa 5 secondi compare in 1,5 s, resta 2 s e svanisce in 1,5 s (i tempi li dà script.js) */
 .tv__phrase {
   position: absolute;
+  margin: 0; /* senza, il paragrafo si abbassa di 20 px rispetto alla lucina */
   max-width: 36vw;
   text-align: center;
-  font-family: "Marck Script", var(--btn-font, "Marck Script"), var(--serif); /* cursiva a pennino: come un appunto scritto a mano accanto a una teoria */
+  font-family: "Literata", var(--btn-font, "Literata"), var(--serif); /* serif da lettura lunga: sarà anche il font del testo della pagina */
   font-style: normal;
   font-weight: 400;
   font-size: 1.04167vw; /* 20 px: riga alta 28 px */

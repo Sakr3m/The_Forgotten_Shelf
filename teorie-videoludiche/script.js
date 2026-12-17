@@ -63,7 +63,7 @@
   }
   function takePhrase() { lastPhrase = bag.pop(); }
 
-  // Dove starà la frase di una lucina in (x,y): centrata, dentro la finestra e, se tocca titolo o comandi, spostata sopra o sotto
+  // Dove starà la frase di una lucina in (x,y): sempre alla stessa altezza della lucina, centrata e, se serve, spostata di lato per restare nella finestra
   function layout(x, y, i) {
     var m = document.createElement("p");
     m.className = "tv__phrase";
@@ -73,13 +73,7 @@
     var w = m.offsetWidth, h = m.offsetHeight;
     field.removeChild(m);
     var left = Math.max(0.03 * W, Math.min(W - 0.03 * W - w, x - w / 2));
-    var top = Math.max(0.05 * H, Math.min(H - 0.05 * H - h, y - h / 2));
-    obstacles().forEach(function (o) {
-      var r = { l: left, r: left + w, t: top, b: top + h };
-      if (!over(r, o)) return;
-      top = y < (o.t + o.b) / 2 ? o.t - h : o.b;
-    });
-    return { left: left, top: top, w: w, h: h };
+    return { left: left, top: y - h / 2, w: w, h: h };
   }
 
   function box(b, pad) { return { l: b.left - pad, r: b.left + b.w + pad, t: b.top - pad, b: b.top + b.h + pad }; }
@@ -98,6 +92,7 @@
       if (spots.some(function (s) { return Math.hypot(s.x - x, s.y - y) < 0.18 * W; })) continue;
       if (!idx) idx = peekPhrase();
       lay = layout(x, y, idx);
+      if (obs.some(function (o) { return over(box(lay, 0), o); })) continue; // la frase, sulla riga della lucina, non deve toccare titolo e comandi
       var mine = box(lay, pad);
       // la frase di questa lucina non deve toccare le altre lucine, le loro frasi e le frasi già accese
       if (spots.some(function (s) { return over(mine, box(s.lay, pad)) || over(box(lay, 0), { l: s.x, r: s.x, t: s.y, b: s.y }) || over(box(s.lay, 0), r); })) continue;
@@ -166,13 +161,13 @@
     H = window.innerHeight;
   }
 
-  // Marck Script si scarica una volta sola, con le lettere che servono alla lingua; poi partono le lucine
+  // Literata si scarica una volta sola, con le lettere che servono alla lingua; poi partono le lucine
   function start() {
     W = window.innerWidth;
     H = window.innerHeight;
     var all = "";
     for (var i = 1; i <= PHRASES; i++) all += T(i);
-    if (document.fonts && document.fonts.load) document.fonts.load('400 20px "Marck Script"', all).then(reset, reset);
+    if (document.fonts && document.fonts.load) document.fonts.load('400 20px "Literata"', all).then(reset, reset);
     else reset();
   }
   start();

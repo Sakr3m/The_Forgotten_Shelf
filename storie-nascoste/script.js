@@ -223,12 +223,12 @@
     if (!stopped) raf = requestAnimationFrame(loop);
   }
 
-  // Il corsivo Playfair si scarica una volta sola, con le lettere che servono alla lingua; poi si misurano le frasi
+  // Il corsivo Alegreya si scarica una volta sola, con le lettere che servono alla lingua; poi si misurano le frasi
   function start() {
     var all = "";
     for (var i = 1; i <= PHRASES; i++) all += T(i);
     var go = function () { build(); };
-    if (document.fonts && document.fonts.load) document.fonts.load('italic 400 15px "Playfair Display"', all).then(go, go);
+    if (document.fonts && document.fonts.load) document.fonts.load('italic 400 15px "Alegreya"', all).then(go, go);
     else go();
   }
 
