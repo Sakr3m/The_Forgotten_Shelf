@@ -223,12 +223,12 @@
     if (!stopped) raf = requestAnimationFrame(loop);
   }
 
-  // Source Serif 4 si scarica una volta sola, con le lettere che servono alla lingua; poi si misurano le frasi
+  // Alegreya si scarica una volta sola, con le lettere che servono alla lingua; poi si misurano le frasi
   function start() {
     var all = "";
     for (var i = 1; i <= PHRASES; i++) all += T(i);
     var go = function () { build(); };
-    if (document.fonts && document.fonts.load) document.fonts.load('400 15px "Source Serif 4"', all).then(go, go);
+    if (document.fonts && document.fonts.load) document.fonts.load('400 15px "Alegreya"', all).then(go, go);
     else go();
   }
 
