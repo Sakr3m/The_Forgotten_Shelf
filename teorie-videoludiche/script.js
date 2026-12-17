@@ -20,13 +20,14 @@
 
   var PHRASES = 8;         // quante frasi ci sono in i18n (tv.p1 ... tv.p8)
   var SHOWN = 6;           // quante ne esistono insieme sulla pagina
-  var LENS = 300 / 1920;   // diametro della lente (frazione della larghezza)
+  var LENS = 100 / 1920;   // diametro della lente (frazione della larghezza)
   var ZOOM = 1.5;          // ingrandimento
   var WANDER = 170 / 1920; // velocità di giro (larghezze al secondo)
   var READ = 135 / 1920;   // velocità di lettura
 
   var entered = false;
-  var lens, mag, phrases, W, H, k, cx, cy, vx, vy, target, mode, rd, last, raf;
+  var stopped = false;
+  var lens, mag, phrases, W, H, k, cx, cy, vx, vy, target, way, mode, rd, last, raf;
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function T(i) { return window.TFS_T ? window.TFS_T("tv.p" + i) : ""; }
@@ -41,6 +42,48 @@
     out.push({ l: 0.8 * W, r: W, t: 0, b: 0.1 * H });
     out.push({ l: 0, r: W, t: 0.84 * H, b: H });
     return out;
+  }
+
+  // Zona che il centro della lente non deve toccare: titolo, filetto e "Clicca per entrare", allargati del raggio della lente più un po' d'aria
+  function block() {
+    var t = welcome.getBoundingClientRect();
+    var h = welcome.querySelector(".tv__hint-box");
+    var hb = h ? h.getBoundingClientRect() : t;
+    var m = LENS * W / 2 + 0.02 * W;
+    return { l: t.left - m, r: t.right + m, t: t.top - m, b: Math.max(t.bottom, hb.bottom) + m };
+  }
+
+  function hits(ax, ay, bx, by, r) { // il tratto da (ax,ay) a (bx,by) passa dentro il rettangolo?
+    for (var i = 0; i <= 40; i++) {
+      var x = ax + (bx - ax) * i / 40, y = ay + (by - ay) * i / 40;
+      if (x > r.l + 2 && x < r.r - 2 && y > r.t + 2 && y < r.b - 2) return true;
+    }
+    return false;
+  }
+
+  // Strada da (ax,ay) a (bx,by) girando attorno al rettangolo: una tappa, o due se serve
+  function route(ax, ay, bx, by, r) {
+    if (!hits(ax, ay, bx, by, r)) return [];
+    var c = [[r.l, r.t], [r.r, r.t], [r.r, r.b], [r.l, r.b]], best = null, bd = 1e9;
+    c.forEach(function (p) {
+      if (hits(ax, ay, p[0], p[1], r) || hits(p[0], p[1], bx, by, r)) return;
+      var d = Math.hypot(p[0] - ax, p[1] - ay) + Math.hypot(bx - p[0], by - p[1]);
+      if (d < bd) { bd = d; best = [p]; }
+    });
+    for (var i = 0; i < 4 && !best; i++) {
+      var p1 = c[i], p2 = c[(i + 1) % 4];
+      if (hits(ax, ay, p1[0], p1[1], r) || hits(p2[0], p2[1], bx, by, r)) continue;
+      var d2 = Math.hypot(p1[0] - ax, p1[1] - ay) + Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) + Math.hypot(bx - p2[0], by - p2[1]);
+      if (d2 < bd) { bd = d2; best = [p1, p2]; }
+    }
+    return best || [];
+  }
+
+  function newTarget() { // un punto a caso fuori dalla zona vietata, con la strada per arrivarci
+    var r = block(), x, y;
+    do { x = rnd(0.1 * W, 0.9 * W); y = rnd(0.12 * H, 0.88 * H); } while (x > r.l && x < r.r && y > r.t && y < r.b);
+    target = [x, y];
+    way = route(cx, cy, x, y, r);
   }
 
   function over(a, b) { return !(a.r < b.l || a.l > b.r || a.b < b.t || a.t > b.b); }
@@ -87,10 +130,10 @@
     lens.appendChild(mag);
     field.appendChild(lens);
 
-    cx = rnd(0.2 * W, 0.8 * W);
-    cy = rnd(0.2 * H, 0.8 * H);
+    var bl = block();
+    do { cx = rnd(0.2 * W, 0.8 * W); cy = rnd(0.2 * H, 0.8 * H); } while (cx > bl.l && cx < bl.r && cy > bl.t && cy < bl.b);
     vx = vy = 0;
-    target = [rnd(0.1 * W, 0.9 * W), rnd(0.1 * H, 0.9 * H)];
+    newTarget();
     mode = "wander";
     rd = null;
 
@@ -114,8 +157,9 @@
     var D = LENS * W;
 
     if (mode === "wander") {
-      var dx = target[0] - cx, dy = target[1] - cy, d = Math.hypot(dx, dy);
-      if (d < 0.03 * W) target = [rnd(0.1 * W, 0.9 * W), rnd(0.12 * H, 0.88 * H)];
+      var goal = way.length ? way[0] : target;
+      var dx = goal[0] - cx, dy = goal[1] - cy, d = Math.hypot(dx, dy);
+      if (d < 0.015 * W) { if (way.length) way.shift(); else newTarget(); }
       var sp = WANDER * W;
       vx += ((dx / (d || 1)) * sp - vx) * dt * 1.6;
       vy += ((dy / (d || 1)) * sp - vy) * dt * 1.6;
@@ -158,17 +202,21 @@
         rd.p.cool = true;
         mode = "wander";
         vx = vy = 0;
-        target = [W - cx + rnd(-0.1, 0.1) * W, rnd(0.12 * H, 0.88 * H)];
-        target[0] = Math.max(0.1 * W, Math.min(0.9 * W, target[0]));
         rd = null;
+        newTarget();
       }
     }
 
     cx = Math.max(D / 2, Math.min(W - D / 2, cx));
     cy = Math.max(D / 2, Math.min(H - D / 2, cy));
+    var bk = block(); // per sicurezza: se per un attimo finisce dentro la zona vietata viene rimessa sul bordo più vicino
+    if (cx > bk.l && cx < bk.r && cy > bk.t && cy < bk.b) {
+      var ds = [cx - bk.l, bk.r - cx, cy - bk.t, bk.b - cy], mi = ds.indexOf(Math.min.apply(null, ds));
+      if (mi === 0) cx = bk.l; else if (mi === 1) cx = bk.r; else if (mi === 2) cy = bk.t; else cy = bk.b;
+    }
     lens.style.transform = "translate(" + (cx - D / 2) + "px," + (cy - D / 2) + "px)";
     mag.style.transform = "translate(" + (D / 2 - cx * ZOOM) + "px," + (D / 2 - cy * ZOOM) + "px) scale(" + ZOOM + ")";
-    raf = requestAnimationFrame(loop);
+    if (!stopped) raf = requestAnimationFrame(loop);
   }
 
   // Il corsivo Playfair si scarica una volta sola, con le lettere che servono alla lingua; poi si misurano le frasi
@@ -194,6 +242,8 @@
     entered = true;
     page.classList.add("is-entered");
     document.body.classList.add("is-entered");
+    // la lente svanisce (il CSS la dissolve in 1 s) e poi smette di girare
+    setTimeout(function () { cancelAnimationFrame(raf); stopped = true; }, reduceMotion ? 0 : cfg.transition.fadeMs);
   }
 
   // Vale tutta la pagina (come nella home e nelle altre pagine). Lingua, lettore, pallini e barra stanno fuori da #page.

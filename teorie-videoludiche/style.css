@@ -79,6 +79,14 @@
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s;
+}
+
+/* Al click la lente sparisce con una dissolvenza di 1 s */
+.tv.is-entered .tv__field {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
 /* La lente: un cerchio che ingrandisce. Dentro c'è una copia della pagina con le frasi (.tv__mag), ingrandita e spostata da script.js */
