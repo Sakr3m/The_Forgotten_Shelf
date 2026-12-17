@@ -79,7 +79,7 @@
   pointer-events: auto;
   cursor: default;
   opacity: 0;
-  animation: tv-in 1.6s ease forwards;
+  animation: tv-in 1.5s ease forwards;
 }
 
 .tv__spot.is-out { /* sfiorata col mouse: sparisce subito, coperta dalla frase */
@@ -133,7 +133,7 @@
   transition: opacity 1.5s ease;
 }
 
-.tv__phrase.is-on { opacity: 0.7; }
+.tv__phrase.is-on { opacity: 0.75; }
 
 @media (prefers-reduced-motion: reduce) {
   .tv__spot { animation: none; opacity: 1; }
