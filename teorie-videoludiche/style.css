@@ -1,0 +1,136 @@
+/* Stili solo della pagina "Teorie videoludiche" (quelli comuni a tutte le pagine interne stanno in css/page.css).
+   Schermata d'ingresso con il titolo; dopo il click una lente rotonda gira da sola e, quando passa su una frase nascosta, la legge.
+   Misure in vw, riferimento 1920 px. */
+
+/* Prima del click vale tutta la pagina per entrare (come nella home) */
+.tv {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tv.is-entered {
+  cursor: default;
+  user-select: auto;
+}
+
+.tv__welcome {
+  position: relative; /* titolo e filetto stanno al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
+  z-index: 5;         /* sopra a lente e lucine */
+  text-align: center;
+}
+
+.tv__title {
+  margin: 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: 2.60417vw; /* 50 px */
+  line-height: 1.2;
+  letter-spacing: 0.25em;
+  padding-left: 0.25em; /* compensa lo spazio dopo l'ultima lettera */
+  text-transform: uppercase;
+  color: var(--t-bright);
+  text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.3);
+}
+
+/* Filetto con rombo sotto il titolo (lo stesso dell'Agenda) */
+.tv__rule {
+  position: relative;
+  display: block;
+  width: 15.625vw; /* 300 px */
+  height: 1px;
+  margin: 1.5625vw auto 0; /* 30 px sotto il titolo */
+  background: linear-gradient(90deg, transparent, rgba(var(--t-main-rgb), 0.7) 30%, rgba(var(--t-main-rgb), 0.7) 70%, transparent);
+}
+
+.tv__rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.52083vw; /* 10 px */
+  height: 0.52083vw;
+  background: rgba(var(--t-light-rgb), 0.9);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.tv__hint-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 1.04167vw; /* 20 px dal filetto */
+  display: flex;
+  justify-content: center;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+/* Dopo il click il titolo resta dov'è: svanisce solo "Clicca per entrare" */
+.tv.is-entered .tv__hint-box {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+/* Il campo (lente o lucine) copre tutta la finestra, non prende il mouse e compare con 1 s di dissolvenza dopo il click */
+.tv__field {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+.tv.is-entered .tv__field {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+/* La lente: un cerchio che ingrandisce. Dentro c'è una copia della pagina con le frasi (.tv__mag), ingrandita e spostata da script.js */
+.tv__lens {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 0.15625vw solid rgba(var(--t-light-rgb), 0.8);
+  background: radial-gradient(ellipse at center, #0d0d13, #050508);
+  box-shadow: 0 0 1.77083vw rgba(var(--t-glow-rgb), 0.3), inset 0 0 2.08333vw rgba(0, 0, 0, 0.75);
+  will-change: transform;
+}
+
+.tv__lens::after { /* riflesso sul vetro */
+  content: "";
+  position: absolute;
+  left: 14%;
+  top: 9%;
+  width: 34%;
+  height: 20%;
+  border-radius: 50%;
+  background: linear-gradient(rgba(255, 255, 255, 0.14), transparent);
+  transform: rotate(-28deg);
+}
+
+.tv__mag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+/* Le frasi vivono solo qui dentro: fuori dalla lente non si vedono */
+.tv__mag span {
+  position: absolute;
+  white-space: nowrap;
+  font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.82292vw; /* 35 px */
+  line-height: 1.3;
+  color: var(--t-bright);
+  text-shadow: 0 0 0.625vw rgba(var(--t-halo-rgb), 0.55);
+}

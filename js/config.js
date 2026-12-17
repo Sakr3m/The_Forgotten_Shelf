@@ -15,7 +15,9 @@ window.TFS_CONFIG = {
     videogioco: "ni-arh/",
     libri: "libri/",
     agenda: "agenda/",
-    generatorenomi: "generatore-di-nomi/"
+    generatorenomi: "generatore-di-nomi/",
+    teorie: "teorie-videoludiche/",
+    storienascoste: "storie-nascoste/"
   },
 
   // File pesanti (immagini, musica...): stanno su Cloudflare R2, in un bucket unico per tutto il sito.

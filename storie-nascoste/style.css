@@ -1,0 +1,161 @@
+/* Stili solo della pagina "Storie nascoste" (quelli comuni a tutte le pagine interne stanno in css/page.css).
+   Schermata d'ingresso con il titolo; dopo il click compaiono qua e là delle lucine: passandoci sopra col mouse la lucina si spegne e si accende una frase.
+   Misure in vw, riferimento 1920 px. */
+
+/* Prima del click vale tutta la pagina per entrare (come nella home) */
+.sn {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sn.is-entered {
+  cursor: default;
+  user-select: auto;
+}
+
+.sn__welcome {
+  position: relative; /* titolo e filetto stanno al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
+  z-index: 5;         /* sopra a lente e lucine */
+  text-align: center;
+}
+
+.sn__title {
+  margin: 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: 2.60417vw; /* 50 px */
+  line-height: 1.2;
+  letter-spacing: 0.25em;
+  padding-left: 0.25em; /* compensa lo spazio dopo l'ultima lettera */
+  text-transform: uppercase;
+  color: var(--t-bright);
+  text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.3);
+}
+
+/* Filetto con rombo sotto il titolo (lo stesso dell'Agenda) */
+.sn__rule {
+  position: relative;
+  display: block;
+  width: 15.625vw; /* 300 px */
+  height: 1px;
+  margin: 1.5625vw auto 0; /* 30 px sotto il titolo */
+  background: linear-gradient(90deg, transparent, rgba(var(--t-main-rgb), 0.7) 30%, rgba(var(--t-main-rgb), 0.7) 70%, transparent);
+}
+
+.sn__rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.52083vw; /* 10 px */
+  height: 0.52083vw;
+  background: rgba(var(--t-light-rgb), 0.9);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.sn__hint-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 1.04167vw; /* 20 px dal filetto */
+  display: flex;
+  justify-content: center;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+/* Dopo il click il titolo resta dov'è: svanisce solo "Clicca per entrare" */
+.sn.is-entered .sn__hint-box {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+/* Il campo (lente o lucine) copre tutta la finestra, non prende il mouse e compare con 1 s di dissolvenza dopo il click */
+.sn__field {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+.sn.is-entered .sn__field {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+/* Lucina: la zona che prende il mouse è più grande del puntino, così non serve mira */
+.sn__spot {
+  position: absolute;
+  width: 4.16667vw; /* 80 px */
+  height: 4.16667vw;
+  margin: -2.08333vw 0 0 -2.08333vw;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: default;
+  opacity: 0;
+  animation: sn-in 1.6s ease forwards;
+}
+
+.sn__spot.is-out {
+  pointer-events: none;
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.sn__dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.625vw; /* 12 px */
+  height: 0.625vw;
+  margin: -0.3125vw 0 0 -0.3125vw;
+  border-radius: 50%;
+  background: var(--t-bright);
+  box-shadow: 0 0 0.52083vw rgba(var(--t-glow-rgb), 0.9), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.45);
+  animation: sn-pulse 3.4s ease-in-out infinite;
+  transition: transform 0.4s ease;
+}
+
+.sn__spot:hover .sn__dot { transform: scale(1.7); }
+
+@keyframes sn-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes sn-pulse {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
+/* La frase che si accende: compare piano, resta il tempo di leggerla e svanisce */
+.sn__phrase {
+  position: absolute;
+  max-width: 36vw;
+  text-align: center;
+  font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.82292vw; /* 35 px */
+  line-height: 1.35;
+  color: var(--t-bright);
+  text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.3);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.sn__phrase.is-on { opacity: 1; }
+.sn__phrase.is-fading { opacity: 0; transition-duration: 1.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sn__spot { animation: none; opacity: 1; }
+  .sn__dot { animation: none; }
+}
