@@ -73,8 +73,8 @@
 }
 
 /* Giorno della settimana: maiuscolo e spaziato come i pulsanti del menu */
-.ag__weekday {
-  margin-top: 0.78125vw !important; /* 15 px */
+.ag__leaf .ag__weekday {
+  margin-top: 0.78125vw; /* 15 px */
   font-size: 1.82292vw; /* 35 px */
   line-height: 1.2;
   letter-spacing: 0.52083vw; /* 10 px */
@@ -84,8 +84,8 @@
 }
 
 /* Mese e anno, in corsivo (giapponese, cinese e coreano restano dritti) */
-.ag__month {
-  margin-top: 0.26042vw !important; /* 5 px */
+.ag__leaf .ag__month {
+  margin-top: 0.26042vw; /* 5 px */
   font-size: 1.5625vw; /* 30 px */
   line-height: 1.3;
   font-style: italic;
