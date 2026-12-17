@@ -172,7 +172,7 @@
   border: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 0.3s ease, text-shadow 0.3s ease;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 
 .rb__home:hover,
@@ -251,7 +251,7 @@
   font-weight: 700;
   white-space: nowrap;
   color: var(--genre-text, var(--t-bright));
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
 .rb__listwrap {
@@ -321,7 +321,7 @@
   box-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.35);
   cursor: grab;
   z-index: 1;
-  transition: box-shadow 0.3s ease, width 0.2s ease, margin 0.2s ease;
+  transition: box-shadow 0.25s ease, width 0.25s ease, margin 0.25s ease;
 }
 
 .rb__bar:hover .rb__thumb,
@@ -339,7 +339,7 @@
   border: 0;
   border-left: 3px solid var(--genre);
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background 0.25s ease;
 }
 
 .rb__row:hover,
@@ -397,7 +397,7 @@
   border-radius: 50%;
   box-shadow: 0 0 0.6em rgba(var(--t-halo-rgb), 0.4);
   cursor: pointer;
-  transition: width 0.3s ease, margin 0.3s ease, opacity 0.3s ease, border-width 0.3s ease, transform 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: width 0.25s ease, margin 0.25s ease, opacity 0.25s ease, border-width 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 /* chiuso: restano nascosti (dietro al pallino scelto) quelli non scelti */
 .rb__ver:not(.is-open) .rb__ver-b[aria-checked="false"] {
@@ -695,7 +695,7 @@
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .rb__size[data-zoom="0.75"] { font-size: 0.78125vw; }  /* 15 px */
@@ -706,7 +706,7 @@
 .rb__zoom:has(:focus-visible) .rb__size {
   opacity: 1;
   visibility: visible;
-  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* aperto: a ventaglio verso il centro della pagina (a sinistra se le opzioni sono a destra, e viceversa) */
@@ -722,8 +722,8 @@
 .rb__size:hover, .rb__size:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
 
 /* ---------- Lettura tranquilla: quello che non è testo sparisce (1 s) e torna al passaggio del mouse (mezzo secondo) ---------- */
-.rb-calm { transition: opacity 0.5s ease !important; }
-.rb-calm.is-away { opacity: 0 !important; transition: opacity 1s ease !important; }
+.rb-calm.rb-calm { transition: opacity 0.5s ease; } /* classe ripetuta: alza la specificità */
+.rb-calm.rb-calm.is-away { opacity: 0; transition: opacity 1s ease; }
 
 /* freccia dell'interruttore: a destra quando la lista sta a sinistra, e viceversa */
 .rb__to-left, .rb__ui.is-flipped ~ .rb__opts .rb__to-right { display: none; }
