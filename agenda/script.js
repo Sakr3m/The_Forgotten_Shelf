@@ -361,37 +361,26 @@
   }
 
   // ---------- Modalità zoom ----------
-  // La Z (accesa o spenta) si ricorda per utente, ma l'agenda parte sempre piccola: se la Z è accesa, appena le ante sono apparse del tutto
-  // (1 s di attesa + 1 s di dissolvenza) si ingrandiscono di 1,5 davanti a tutto, il resto sta sfocato dietro. Premendo la Z l'ingrandimento è subito.
-  // Con l'agenda ingrandita, un clic fuori dalle ante la riporta a grandezza naturale (per usare i pulsanti). Così resta finché l'utente non
-  // clicca su uno spazio nero fuori dall'agenda (e fuori da pulsanti, scritte, lettore). Nessun timer di ritorno.
+  // La Z (accesa o spenta) si ricorda per utente, ma l'agenda parte sempre piccola, anche con la Z accesa: la Z è solo l'interruttore che
+  // abilita il clic sugli spazi vuoti per ingrandirla. Accendendo la Z l'agenda si ingrandisce subito di 1,5 davanti a tutto, col resto sfocato dietro.
+  // Un clic fuori dalle ante la riporta a grandezza naturale (per usare i pulsanti) e resta così finché l'utente non clicca su uno spazio nero
+  // fuori dall'agenda (e fuori da pulsanti, scritte, lettore). Nessun timer.
   var zBtn = document.getElementById("ag-z");
   var zName = document.getElementById("ag-z-name");
   var veil = document.getElementById("ag-veil");
-  var zTimer = null;
   function setZoomed(on) {
     page.classList.toggle("is-zoomed", on);
     stage.setAttribute("data-zoomed", on ? "1" : "0");
   }
-  function stopZTimer() { if (zTimer) { window.clearTimeout(zTimer); zTimer = null; } }
   function relaxZoom() { // grandezza naturale (anche se la Z risultasse spenta: l'agenda non deve mai restare ingrandita da sola)
-    stopZTimer();
     if (!page.classList.contains("is-zoomed")) return;
     setZoomed(false);
-  }
-  function applyZoomMode(delayMs) { // delayMs: attesa prima di ingrandire (solo all'ingresso nella pagina)
-    stopZTimer();
-    var want = prefs.zm && page.classList.contains("is-entered");
-    if (!want) { setZoomed(false); return; }
-    if (!delayMs) { setZoomed(true); return; }
-    setZoomed(false);
-    zTimer = window.setTimeout(function () { zTimer = null; if (prefs.zm) setZoomed(true); }, delayMs);
   }
   zBtn.addEventListener("click", function () {
     prefs.zm = !prefs.zm;
     savePrefs();
     paintOptions();
-    applyZoomMode(0);
+    setZoomed(prefs.zm && page.classList.contains("is-entered"));
   });
   veil.addEventListener("click", relaxZoom);
   document.addEventListener("keydown", function (e) {
@@ -427,7 +416,6 @@
     // piccola: si guarda solo fuori dall'agenda, e solo dove c'è nero
     if (inAgenda(e.clientX, e.clientY)) return;
     if (e.target.closest && e.target.closest(NOT_EMPTY)) return;
-    stopZTimer();
     setZoomed(true);
   }, true);
 
@@ -700,7 +688,6 @@
     // giorno dispari: il foglio scivola verso destra; giorno pari: verso sinistra
     leafEl.classList.add(new Date().getDate() % 2 === 0 ? "tear-left" : "tear-right");
     page.classList.add("is-entered");
-    applyZoomMode(reduceMotion ? 0 : 1000 + cfg.transition.fadeMs); // l'agenda parte piccola e si ingrandisce quando le ante sono apparse del tutto
     document.body.classList.add("is-entered");
   }
 
