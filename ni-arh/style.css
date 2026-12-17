@@ -158,7 +158,8 @@
 }
 
 .ng:not(.logo-ready) .ng__hint {
-  visibility: hidden; /* appare quando arriva il Titolo */
+  opacity: 0;
+  visibility: hidden; /* appare quando arriva il Titolo, insieme a lui e con la stessa dissolvenza */
 }
 
 .ng.is-entered .ng__hint {

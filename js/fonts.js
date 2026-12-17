@@ -1,14 +1,20 @@
 /* Caricamento dei font all'avvio.
    Si scaricano subito tutti i font del sito (latino, cirillico e quelli per giapponese, cinese e coreano),
    così cambiare lingua o aprire il menu non mostra mai un attimo col font sbagliato. La pagina, nascosta
-   dalla classe "fonts-loading" messa in index.html, compare appena sono pronti o dopo al massimo 3 secondi. */
+   dalla classe "fonts-loading" messa in index.html, compare appena sono pronti o dopo al massimo 3 secondi, con una dissolvenza di --fade-ms (1 secondo). */
 
 (function () {
   var root = document.documentElement;
   var MAX_WAIT_MS = 3000;
 
+  // La classe si toglie dopo che il browser ha disegnato almeno un fotogramma con la pagina ancora trasparente:
+  // così la dissolvenza (css/base.css, --fade-ms) parte sempre, anche se i font sono già in cache
   function reveal() {
-    root.classList.remove("fonts-loading");
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        root.classList.remove("fonts-loading");
+      });
+    });
   }
 
   if (!document.fonts || !document.fonts.load) {

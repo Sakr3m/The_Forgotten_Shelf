@@ -134,11 +134,17 @@ body:lang(ko) {
     "Noto Serif KR", serif;
 }
 
-/* Finché i font non sono pronti (js/fonts.js) la pagina resta invisibile, poi compare con una dissolvenza */
+/* Ogni pagina compare con una dissolvenza di --fade-ms (1 s): resta invisibile finché i font non sono pronti (js/fonts.js)
+   e, quando si lascia la pagina, svanisce con la stessa durata prima del cambio (js/transition.js) */
 body {
-  transition: opacity 0.35s ease;
+  transition: opacity var(--fade-ms) ease;
 }
 
-html.fonts-loading body {
+html.fonts-loading body,
+html.is-leaving body {
   opacity: 0;
+}
+
+html.is-leaving {
+  pointer-events: none; /* durante la dissolvenza in uscita i clic non fanno più niente */
 }

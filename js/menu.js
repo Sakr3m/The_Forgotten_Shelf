@@ -8,7 +8,7 @@
     button.addEventListener("click", function () {
       var target = pages[button.dataset.page];
       // pagina non ancora costruita: nessuna azione
-      if (target) window.location.href = target;
+      if (target) { if (window.TFS_GO) window.TFS_GO(target); else window.location.href = target; }
     });
   });
 })();
