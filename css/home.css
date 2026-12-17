@@ -250,3 +250,12 @@ body.is-entered .site-footer {
   border-left: 0;
   transform: rotate(45deg);
 }
+
+/* Giapponese, cinese, coreano: niente corsivo finto (inclinerebbe gli ideogrammi), come nei fumetti informativi */
+body:lang(ja) .legend-tip,
+body:lang(zh) .legend-tip,
+body:lang(ko) .legend-tip {
+  font-family: var(--btn-font), var(--serif);
+  font-style: normal;
+  font-weight: 600;
+}
