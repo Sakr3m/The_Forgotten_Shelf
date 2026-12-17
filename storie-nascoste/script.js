@@ -19,6 +19,7 @@
   var PHRASES = 12;                // quante frasi ci sono in i18n (sn.p1 ... sn.p12)
   var LIGHTS = 3;                  // lucine presenti insieme
   var FIRST = [1500, 3500, 6500];  // dall'apertura della pagina: quando compaiono le prime (ms)
+  var SHOW = [1500, 2000, 1500];   // frase: comparsa, pausa, scomparsa (ms)
   var NEXT = [3500, 9000];         // dopo che una si è accesa: tra quanto ne nasce un'altra (ms, a caso)
 
   var entered = false;
@@ -57,7 +58,7 @@
   }
 
   function spawn() {
-    if (spots.length >= LIGHTS) return;
+    if (entered || spots.length >= LIGHTS) return;
     W = window.innerWidth;
     H = window.innerHeight;
     var obs = obstacles(), x = 0, y = 0;
@@ -85,7 +86,7 @@
     if (s.used) return;
     s.used = true;
     s.el.classList.add("is-out");
-    later(function () { if (s.el.parentNode) s.el.parentNode.removeChild(s.el); }, 800);
+    if (s.el.parentNode) s.el.parentNode.removeChild(s.el);
     spots.splice(spots.indexOf(s), 1);
 
     var p = document.createElement("p");
@@ -104,14 +105,15 @@
     p.style.top = top + "px";
     requestAnimationFrame(function () { requestAnimationFrame(function () { p.classList.add("is-on"); }); });
 
-    var len = p.textContent.length;
-    later(function () { p.classList.add("is-fading"); }, 2500 + len * 75);
-    later(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 2500 + len * 75 + 1400);
+    // circa 5 secondi: 1,5 s per comparire, 2 s ferma, 1,5 s per svanire
+    later(function () { p.classList.remove("is-on"); }, SHOW[0] + SHOW[1]);
+    later(function () { if (p.parentNode) p.parentNode.removeChild(p); }, SHOW[0] + SHOW[1] + SHOW[2] + 100);
 
     later(spawn, rnd(NEXT[0], NEXT[1])); // più avanti ne compare un'altra
   }
 
   function reset() { // al ridimensionamento della finestra si ricomincia da capo
+    if (entered) return;
     timers.forEach(clearTimeout);
     timers = [];
     spots = [];
@@ -124,6 +126,10 @@
     entered = true;
     page.classList.add("is-entered");
     document.body.classList.add("is-entered");
+    // lucine e frasi svaniscono (il CSS le dissolve in 1 s) e non ne nascono altre
+    timers.forEach(clearTimeout);
+    timers = [];
+    later(function () { field.textContent = ""; spots = []; }, reduceMotion ? 0 : cfg.transition.fadeMs);
     W = window.innerWidth;
     H = window.innerHeight;
   }
@@ -140,7 +146,7 @@
   start();
 
   var rt;
-  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { W = window.innerWidth; H = window.innerHeight; reset(); }, 300); });
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (entered) return; W = window.innerWidth; H = window.innerHeight; reset(); }, 300); });
 
   // Vale tutta la pagina (come nella home e nelle altre pagine). Lingua, lettore, pallini e barra stanno fuori da #page.
   page.addEventListener("click", enter);

@@ -79,6 +79,14 @@
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s;
+}
+
+/* Al click lucine e frasi spariscono con la stessa dissolvenza di 1 s della home */
+.sn.is-entered .sn__field {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
 /* Lucina: la zona che prende il mouse è più grande del puntino, così non serve mira */
@@ -94,11 +102,8 @@
   animation: sn-in 1.6s ease forwards;
 }
 
-.sn__spot.is-out {
-  pointer-events: none;
-  animation: none;
-  opacity: 0;
-  transition: opacity 0.7s ease;
+.sn__spot.is-out { /* sfiorata col mouse: sparisce subito, coperta dalla frase */
+  display: none;
 }
 
 /* Il puntino è una stellina a quattro punte da 25 px; il bagliore sta sulla lucina intera (un filtro sul puntino verrebbe tagliato dalla forma) */
@@ -131,24 +136,23 @@
   50%      { opacity: 1; }
 }
 
-/* La frase che si accende: compare piano, resta il tempo di leggerla e svanisce */
+/* La frase è come un fantasma: sottile, un po' trasparente. In circa 5 secondi compare in 1,5 s, resta 2 s e svanisce in 1,5 s (i tempi li dà script.js) */
 .sn__phrase {
   position: absolute;
   max-width: 36vw;
   text-align: center;
   font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 400; /* il più sottile che il corsivo Playfair ha */
   font-size: 1.30208vw; /* 25 px: riga alta 35 px */
   line-height: 1.4;
-  color: var(--t-bright);
-  text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.3);
+  color: var(--t-main);
+  text-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.3);
   opacity: 0;
-  transition: opacity 0.9s ease;
+  transition: opacity 1.5s ease;
 }
 
-.sn__phrase.is-on { opacity: 1; }
-.sn__phrase.is-fading { opacity: 0; transition-duration: 1.2s; }
+.sn__phrase.is-on { opacity: 0.7; }
 
 @media (prefers-reduced-motion: reduce) {
   .sn__spot { animation: none; opacity: 1; }
