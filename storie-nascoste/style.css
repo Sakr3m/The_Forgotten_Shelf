@@ -24,11 +24,11 @@
   margin: 0;
   font-family: "Alegreya", var(--btn-font, "Alegreya"), var(--serif); /* calligrafico, da libro di fiabe */
   font-weight: 700;
-  font-size: 2.60417vw; /* 50 px */
+  font-style: italic; /* come una storia sussurrata: corsivo e minuscole, a differenza di Teorie videoludiche */
+  font-size: 3.125vw; /* 60 px: il corsivo minuscolo è più piccolo del maiuscolo, quindi un po' più grande */
   line-height: 1.2;
-  letter-spacing: 0.25em;
-  padding-left: 0.25em; /* compensa lo spazio dopo l'ultima lettera */
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-left: 0.06em; /* compensa lo spazio dopo l'ultima lettera */
   color: var(--t-bright);
   text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.3);
 }
@@ -132,6 +132,16 @@
   line-height: 1.5;
   color: var(--t-bright);
   text-shadow: 0 0 0.625vw rgba(var(--t-halo-rgb), 0.55);
+}
+
+/* Titolo in giapponese, cinese, coreano: dritto e con la spaziatura delle altre pagine */
+body:lang(ja) .sn__title,
+body:lang(zh) .sn__title,
+body:lang(ko) .sn__title {
+  font-style: normal;
+  font-size: 2.60417vw; /* 50 px */
+  letter-spacing: 0.25em;
+  padding-left: 0.25em;
 }
 
 /* Giapponese, cinese, coreano: niente corsivo finto (inclinerebbe gli ideogrammi), come nei fumetti informativi */

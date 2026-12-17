@@ -134,13 +134,13 @@
     H = window.innerHeight;
   }
 
-  // il corsivo Playfair si scarica una volta sola, con le lettere che servono alla lingua; poi partono le lucine
+  // il corsivo Old Standard TT si scarica una volta sola, con le lettere che servono alla lingua; poi partono le lucine
   function start() {
     W = window.innerWidth;
     H = window.innerHeight;
     var all = "";
     for (var i = 1; i <= PHRASES; i++) all += T(i);
-    if (document.fonts && document.fonts.load) document.fonts.load('italic 400 25px "Playfair Display"', all).then(reset, reset);
+    if (document.fonts && document.fonts.load) document.fonts.load('italic 400 25px "Old Standard TT"', all).then(reset, reset);
     else reset();
   }
   start();

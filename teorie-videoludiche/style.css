@@ -141,9 +141,9 @@
   position: absolute;
   max-width: 36vw;
   text-align: center;
-  font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
+  font-family: "Old Standard TT", var(--btn-font, "Old Standard TT"), var(--serif); /* il corsivo del titolo: inclinato e "da studioso" */
   font-style: italic;
-  font-weight: 400; /* il più sottile che il corsivo Playfair ha */
+  font-weight: 400;
   font-size: 1.30208vw; /* 25 px: riga alta 35 px */
   line-height: 1.4;
   color: var(--t-main);
