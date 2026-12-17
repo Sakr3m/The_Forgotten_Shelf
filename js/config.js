@@ -5,7 +5,7 @@ window.TFS_CONFIG = {
   // Transizione home -> menu
   transition: {
     fadeMs: 1000, // durata di dissolvenza (uscita del titolo e comparsa del menu)
-    gapMs: 1000   // pausa a schermo vuoto tra la fine del fade-out e l'arrivo del menu
+    gapMs: 0      // pausa a schermo vuoto tra la fine del fade-out e l'arrivo del menu (per ora nessuna; prima era 1000)
   },
 
   // Pagine raggiungibili dai pulsanti del menu (chiave = data-page del pulsante).

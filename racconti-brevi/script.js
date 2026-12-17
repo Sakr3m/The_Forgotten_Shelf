@@ -19,7 +19,6 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fadeMs = reduceMotion ? 0 : cfg.transition.fadeMs;
-  var gapMs = reduceMotion ? 0 : cfg.transition.gapMs;
   document.documentElement.style.setProperty("--fade-ms", fadeMs + "ms");
 
   /* ---------- 1) Benvenuto ---------- */
