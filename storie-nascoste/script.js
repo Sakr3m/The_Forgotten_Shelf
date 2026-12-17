@@ -1,5 +1,5 @@
 /* Logica solo della pagina "Storie nascoste" (controllo dispositivo e titolo della scheda sono in ../js/page.js).
-   Benvenuto con il titolo e "Clicca per entrare". Dopo il click compaiono, una alla volta, delle lucine in punti a caso attorno al titolo
+   Benvenuto con il titolo e "Clicca per entrare". Fin da subito (anche prima del click) compaiono, una alla volta, delle lucine in punti a caso attorno al titolo
    (mai sopra alle scritte): se ci si passa sopra col mouse la lucina si spegne e al suo posto si accende una frase (testi in js/i18n.js,
    chiavi sn.p1...). Più avanti, dopo un po' di tempo a caso, ne compare un'altra. */
 
@@ -18,7 +18,7 @@
 
   var PHRASES = 12;                // quante frasi ci sono in i18n (sn.p1 ... sn.p12)
   var LIGHTS = 3;                  // lucine presenti insieme
-  var FIRST = [1200, 3500, 6500];  // dopo il click: quando compaiono le prime (ms)
+  var FIRST = [1500, 3500, 6500];  // dall'apertura della pagina: quando compaiono le prime (ms)
   var NEXT = [3500, 9000];         // dopo che una si è accesa: tra quanto ne nasce un'altra (ms, a caso)
 
   var entered = false;
@@ -38,10 +38,10 @@
     var out = [];
     var t = welcome.getBoundingClientRect();
     out.push({ l: t.left - 0.05 * W, r: t.right + 0.05 * W, t: t.top - 0.04 * W, b: t.bottom + 0.06 * W });
-    Array.prototype.forEach.call(document.querySelectorAll(".lang, .music, .round-link, .wall, .site-footer p"), function (e) {
-      var r = e.getBoundingClientRect();
-      if (r.width && r.height) out.push({ l: r.left - 0.02 * W, r: r.right + 0.02 * W, t: r.top - 0.02 * W, b: r.bottom + 0.02 * W });
-    });
+    // i comandi fissi compaiono solo dopo il click, ma i loro posti si tengono liberi da subito: lettore in alto a sinistra, lingua in alto a destra, barra e pallini in basso
+    out.push({ l: 0, r: 0.22 * W, t: 0, b: 0.2 * H });
+    out.push({ l: 0.8 * W, r: W, t: 0, b: 0.1 * H });
+    out.push({ l: 0, r: W, t: 0.84 * H, b: H });
     return out;
   }
 
@@ -57,7 +57,7 @@
   }
 
   function spawn() {
-    if (!entered || spots.length >= LIGHTS) return;
+    if (spots.length >= LIGHTS) return;
     W = window.innerWidth;
     H = window.innerHeight;
     var obs = obstacles(), x = 0, y = 0;
@@ -126,15 +126,21 @@
     document.body.classList.add("is-entered");
     W = window.innerWidth;
     H = window.innerHeight;
-    // il corsivo Playfair si scarica una volta sola, con le lettere che servono alla lingua
-    var all = "";
-    for (var i = 1; i <= PHRASES; i++) all += T(i);
-    if (document.fonts && document.fonts.load) document.fonts.load('italic 400 35px "Playfair Display"', all);
-    reset();
   }
 
+  // il corsivo Playfair si scarica una volta sola, con le lettere che servono alla lingua; poi partono le lucine
+  function start() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    var all = "";
+    for (var i = 1; i <= PHRASES; i++) all += T(i);
+    if (document.fonts && document.fonts.load) document.fonts.load('italic 400 25px "Playfair Display"', all).then(reset, reset);
+    else reset();
+  }
+  start();
+
   var rt;
-  window.addEventListener("resize", function () { if (!entered) return; clearTimeout(rt); rt = setTimeout(reset, 300); });
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { W = window.innerWidth; H = window.innerHeight; reset(); }, 300); });
 
   // Vale tutta la pagina (come nella home e nelle altre pagine). Lingua, lettore, pallini e barra stanno fuori da #page.
   page.addEventListener("click", enter);

@@ -72,22 +72,13 @@
   transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
-/* Il campo (lente o lucine) copre tutta la finestra, non prende il mouse e compare con 1 s di dissolvenza dopo il click */
+/* Il campo (lente o lucine) copre tutta la finestra e non prende il mouse: c'è già nella schermata d'ingresso, prima del click */
 .tv__field {
   position: fixed;
   inset: 0;
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
-}
-
-.tv.is-entered .tv__field {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity var(--fade-ms, 1000ms) ease;
 }
 
 /* La lente: un cerchio che ingrandisce. Dentro c'è una copia della pagina con le frasi (.tv__mag), ingrandita e spostata da script.js */
@@ -129,8 +120,8 @@
   font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 1.82292vw; /* 35 px */
-  line-height: 1.3;
+  font-size: 1.04167vw; /* 20 px; nella lente, ingrandite 1,5 volte, righe alte 45 px */
+  line-height: 1.5;
   color: var(--t-bright);
   text-shadow: 0 0 0.625vw rgba(var(--t-halo-rgb), 0.55);
 }

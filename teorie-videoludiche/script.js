@@ -1,5 +1,5 @@
 /* Logica solo della pagina "Teorie videoludiche" (controllo dispositivo e titolo della scheda sono in ../js/page.js).
-   Benvenuto con il titolo e "Clicca per entrare". Dopo il click compare una lente rotonda che gira da sola sulla pagina: le frasi
+   Benvenuto con il titolo e "Clicca per entrare"; la lente rotonda gira da sola sulla pagina fin da subito (anche prima del click): le frasi
    (teorie sul sito stesso, testi in js/i18n.js, chiavi tv.p1...) sono invisibili e si leggono solo dentro la lente.
    Quando la lente passa su una frase la segue tutta, da sinistra a destra, poi riprende a girare; la frase appena letta, quando la lente
    si è allontanata, viene sostituita da un'altra in un altro punto. */
@@ -20,7 +20,7 @@
 
   var PHRASES = 8;         // quante frasi ci sono in i18n (tv.p1 ... tv.p8)
   var SHOWN = 6;           // quante ne esistono insieme sulla pagina
-  var LENS = 380 / 1920;   // diametro della lente (frazione della larghezza)
+  var LENS = 300 / 1920;   // diametro della lente (frazione della larghezza)
   var ZOOM = 1.5;          // ingrandimento
   var WANDER = 170 / 1920; // velocità di giro (larghezze al secondo)
   var READ = 135 / 1920;   // velocità di lettura
@@ -36,10 +36,10 @@
     var out = [];
     var t = welcome.getBoundingClientRect();
     out.push({ l: t.left - 0.05 * W, r: t.right + 0.05 * W, t: t.top - 0.04 * W, b: t.bottom + 0.06 * W });
-    Array.prototype.forEach.call(document.querySelectorAll(".lang, .music, .round-link, .wall, .site-footer p"), function (e) {
-      var r = e.getBoundingClientRect();
-      if (r.width && r.height) out.push({ l: r.left - 0.02 * W, r: r.right + 0.02 * W, t: r.top - 0.02 * W, b: r.bottom + 0.02 * W });
-    });
+    // i comandi fissi compaiono solo dopo il click, ma i loro posti si tengono liberi da subito: lettore in alto a sinistra, lingua in alto a destra, barra e pallini in basso
+    out.push({ l: 0, r: 0.22 * W, t: 0, b: 0.2 * H });
+    out.push({ l: 0.8 * W, r: W, t: 0, b: 0.1 * H });
+    out.push({ l: 0, r: W, t: 0.84 * H, b: H });
     return out;
   }
 
@@ -104,7 +104,7 @@
       place(p, obs);
     }
     last = performance.now();
-    if (entered) loop();
+    loop();
   }
 
   function loop() {
@@ -176,7 +176,7 @@
     var all = "";
     for (var i = 1; i <= PHRASES; i++) all += T(i);
     var go = function () { build(); };
-    if (document.fonts && document.fonts.load) document.fonts.load('italic 400 35px "Playfair Display"', all).then(go, go);
+    if (document.fonts && document.fonts.load) document.fonts.load('italic 400 20px "Playfair Display"', all).then(go, go);
     else go();
   }
 
@@ -194,7 +194,6 @@
     entered = true;
     page.classList.add("is-entered");
     document.body.classList.add("is-entered");
-    build(); // ora che i comandi fissi sono comparsi le frasi si mettono lontano da loro
   }
 
   // Vale tutta la pagina (come nella home e nelle altre pagine). Lingua, lettore, pallini e barra stanno fuori da #page.

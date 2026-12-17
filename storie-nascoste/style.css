@@ -72,22 +72,13 @@
   transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
-/* Il campo (lente o lucine) copre tutta la finestra, non prende il mouse e compare con 1 s di dissolvenza dopo il click */
+/* Il campo (lente o lucine) copre tutta la finestra e non prende il mouse: c'è già nella schermata d'ingresso, prima del click */
 .sn__field {
   position: fixed;
   inset: 0;
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
-}
-
-.sn.is-entered .sn__field {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity var(--fade-ms, 1000ms) ease;
 }
 
 /* Lucina: la zona che prende il mouse è più grande del puntino, così non serve mira */
@@ -110,21 +101,25 @@
   transition: opacity 0.7s ease;
 }
 
+/* Il puntino è una stellina a quattro punte da 25 px; il bagliore sta sulla lucina intera (un filtro sul puntino verrebbe tagliato dalla forma) */
+.sn__spot {
+  filter: drop-shadow(0 0 0.41667vw rgba(var(--t-glow-rgb), 0.9)) drop-shadow(0 0 1.04167vw rgba(var(--t-glow-rgb), 0.45));
+}
+
 .sn__dot {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 0.625vw; /* 12 px */
-  height: 0.625vw;
-  margin: -0.3125vw 0 0 -0.3125vw;
-  border-radius: 50%;
+  width: 1.30208vw; /* 25 px */
+  height: 1.30208vw;
+  margin: -0.65104vw 0 0 -0.65104vw;
   background: var(--t-bright);
-  box-shadow: 0 0 0.52083vw rgba(var(--t-glow-rgb), 0.9), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.45);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
   animation: sn-pulse 3.4s ease-in-out infinite;
   transition: transform 0.4s ease;
 }
 
-.sn__spot:hover .sn__dot { transform: scale(1.7); }
+.sn__spot:hover .sn__dot { transform: scale(1.5) rotate(45deg); }
 
 @keyframes sn-in {
   from { opacity: 0; }
@@ -144,8 +139,8 @@
   font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 1.82292vw; /* 35 px */
-  line-height: 1.35;
+  font-size: 1.30208vw; /* 25 px: riga alta 35 px */
+  line-height: 1.4;
   color: var(--t-bright);
   text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.3);
   opacity: 0;
