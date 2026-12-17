@@ -371,8 +371,8 @@
     page.classList.toggle("is-zoomed", on);
     stage.setAttribute("data-zoomed", on ? "1" : "0");
   }
-  function relaxZoom() { // clic fuori: grandezza naturale
-    if (!prefs.zm || !page.classList.contains("is-zoomed")) return;
+  function relaxZoom() { // clic fuori: grandezza naturale (anche se la Z risultasse spenta: l'agenda non deve mai restare ingrandita da sola)
+    if (!page.classList.contains("is-zoomed")) return;
     setZoomed(false);
   }
   function applyZoomMode() {
@@ -388,11 +388,17 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && document.getElementById("ag-ask").hidden) relaxZoom();
   });
-  // Spazio vuoto = tutto ciò che non è un comando o un contenuto da usare (pulsanti, link, campi, menu, promemoria, lingua, lettore, barra, piè di pagina)
-  var NOT_EMPTY = "button, a, input, select, textarea, label, .ag__it, .ag__ask, .lang, .music, .round-link, .wall, .site-footer, [role=radio], [role=slider]";
+  // Spazio vuoto = tutto ciò che non sta dentro a un comando o a un contenuto da usare. Contano come "non vuoti" non solo i pulsanti, i link e i campi,
+  // ma anche l'intera area dei loro contenitori (colonne delle opzioni con i loro spazi fra i pulsanti, ventaglio della grandezza, frecce, riga
+  // per scrivere un promemoria), i promemoria, lingua, lettore, barra dei desideri e piè di pagina
+  var NOT_EMPTY = "button, a, input, select, textarea, label, form, .ag__opts, .ag__zoom, .ag__nav, .ag__add, .ag__it, .ag__ask, .lang, .music, .round-link, .wall, .site-footer, [role=radio], [role=slider]";
   // In fase di cattura: così il clic che ha appena rimpicciolito l'agenda (sul velo) non la reingrandisce subito
   document.addEventListener("click", function (e) {
-    if (!prefs.zm || !page.classList.contains("is-entered") || page.classList.contains("is-zoomed")) return;
+    if (!prefs.zm) { // Z spenta: niente ingrandimento, mai
+      if (page.classList.contains("is-zoomed")) setZoomed(false);
+      return;
+    }
+    if (!page.classList.contains("is-entered") || page.classList.contains("is-zoomed")) return;
     if (!document.getElementById("ag-ask").hidden) return;
     if (e.target.closest && e.target.closest(NOT_EMPTY)) return;
     setZoomed(true);
