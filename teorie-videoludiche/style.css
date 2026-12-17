@@ -1,5 +1,5 @@
 /* Stili solo della pagina "Teorie videoludiche" (quelli comuni a tutte le pagine interne stanno in css/page.css).
-   Schermata d'ingresso con il titolo; fin da subito compaiono qua e là delle lucine: passandoci sopra col mouse la lucina si spegne e si accende una frase.
+   Schermata d'ingresso con solo "Clicca per entrare"; fin da subito compaiono qua e là delle lucine: passandoci sopra col mouse la lucina si spegne e si accende una frase.
    Misure in vw, riferimento 1920 px. */
 
 /* Prima del click vale tutta la pagina per entrare (come nella home) */
@@ -15,57 +15,37 @@
 }
 
 .tv__welcome {
-  position: relative; /* titolo e filetto stanno al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
+  position: relative; /* c'è solo "Clicca per entrare", al centro esatto della pagina */
   z-index: 5;         /* sopra a lente e lucine */
   text-align: center;
 }
 
+/* Il titolo non si vede (la pagina si presenta solo con "Clicca per entrare"), ma resta nel codice: il suo testo, già tradotto, è il titolo della scheda del browser */
 .tv__title {
-  margin: 0;
-  font-family: "Kurale", var(--btn-font, "Kurale"), var(--serif); /* dritto, con il tratto da pennino stilografico */
-  font-weight: 400; /* Kurale ha solo il tondo normale */
-  font-size: 2.60417vw; /* 50 px */
-  line-height: 1.2;
-  letter-spacing: 0.25em;
-  padding-left: 0.25em; /* compensa lo spazio dopo l'ultima lettera */
-  text-transform: uppercase;
-  color: var(--t-bright);
-  text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.3);
-}
-
-/* Filetto con rombo sotto il titolo (lo stesso dell'Agenda) */
-.tv__rule {
-  position: relative;
-  display: block;
-  width: 15.625vw; /* 300 px */
-  height: 1px;
-  margin: 1.5625vw auto 0; /* 30 px sotto il titolo */
-  background: linear-gradient(90deg, transparent, rgba(var(--t-main-rgb), 0.7) 30%, rgba(var(--t-main-rgb), 0.7) 70%, transparent);
-}
-
-.tv__rule::after {
-  content: "";
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0.52083vw; /* 10 px */
-  height: 0.52083vw;
-  background: rgba(var(--t-light-rgb), 0.9);
-  transform: translate(-50%, -50%) rotate(45deg);
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
+/* "Clicca per entrare" (posizionato da css/home.css rispetto al riquadro qui sotto): la scritta sta al centro esatto della pagina */
 .tv__hint-box {
   position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  margin-top: 1.04167vw; /* 20 px dal filetto */
-  display: flex;
-  justify-content: center;
+  top: -0.65104vw; /* mezza riga (12,5 px) sopra il centro, così la scritta è centrata */
+  left: -50vw;
+  width: 100vw;
+  height: 0;
   transition: opacity var(--fade-ms, 1000ms) ease;
 }
 
-/* Dopo il click il titolo resta dov'è: svanisce solo "Clicca per entrare" */
+.tv__hint-box .home__hint {
+  margin-top: 0;
+}
+
+/* Dopo il click svanisce "Clicca per entrare" */
 .tv.is-entered .tv__hint-box {
   opacity: 0;
   visibility: hidden;

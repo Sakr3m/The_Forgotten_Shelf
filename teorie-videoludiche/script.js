@@ -10,6 +10,11 @@
   var page = document.getElementById("page");
   var field = document.getElementById("tv-field");
   var welcome = document.getElementById("tv-welcome");
+  function hintRect() { // dove sta davvero la scritta "Clicca per entrare"
+    var r = document.createRange();
+    r.selectNodeContents(welcome.querySelector(".home__hint"));
+    return r.getBoundingClientRect();
+  }
 
   var reduceMotion =
     window.matchMedia &&
@@ -38,7 +43,7 @@
   // Rettangoli da tenere liberi: titolo con "Clicca per entrare" e i comandi fissi della pagina (lingua, lettore, pallini, barra, scritta in basso)
   function obstacles() {
     var out = [];
-    var t = welcome.getBoundingClientRect();
+    var t = hintRect();
     out.push({ l: t.left - 0.05 * W, r: t.right + 0.05 * W, t: t.top - 0.04 * W, b: t.bottom + 0.06 * W });
     // i comandi fissi compaiono solo dopo il click, ma i loro posti si tengono liberi da subito: lettore in alto a sinistra, lingua in alto a destra, barra e pallini in basso
     out.push({ l: 0, r: 0.22 * W, t: 0, b: 0.2 * H });

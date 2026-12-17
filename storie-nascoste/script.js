@@ -11,6 +11,11 @@
   var page = document.getElementById("page");
   var field = document.getElementById("sn-field");
   var welcome = document.getElementById("sn-welcome");
+  function hintRect() { // dove sta davvero la scritta "Clicca per entrare"
+    var r = document.createRange();
+    r.selectNodeContents(welcome.querySelector(".home__hint"));
+    return r.getBoundingClientRect();
+  }
   var title = document.getElementById("page-title");
 
   var reduceMotion =
@@ -35,7 +40,7 @@
   // Rettangoli da tenere liberi: titolo con "Clicca per entrare" e i comandi fissi della pagina (lingua, lettore, pallini, barra, scritta in basso)
   function obstacles() {
     var out = [];
-    var t = welcome.getBoundingClientRect();
+    var t = hintRect();
     out.push({ l: t.left - 0.05 * W, r: t.right + 0.05 * W, t: t.top - 0.04 * W, b: t.bottom + 0.06 * W });
     // i comandi fissi compaiono solo dopo il click, ma i loro posti si tengono liberi da subito: lettore in alto a sinistra, lingua in alto a destra, barra e pallini in basso
     out.push({ l: 0, r: 0.22 * W, t: 0, b: 0.2 * H });
@@ -46,9 +51,8 @@
 
   // Zona che il centro della lente non deve toccare: titolo, filetto e "Clicca per entrare", allargati del raggio della lente più un po' d'aria
   function block() {
-    var t = welcome.getBoundingClientRect();
-    var h = welcome.querySelector(".sn__hint-box");
-    var hb = h ? h.getBoundingClientRect() : t;
+    var t = hintRect();
+    var hb = t;
     var m = LENS * W / 2 + 0.02 * W;
     return { l: t.left - m, r: t.right + m, t: t.top - m, b: Math.max(t.bottom, hb.bottom) + m };
   }
