@@ -82,17 +82,19 @@
   outline: none;
 }
 
-/* Ko-fi (la tazza): intermittenza lenta, in tutte le pagine. In 5 secondi sfuma da spenta ad accesa e torna spenta (ferma e accesa al passaggio del mouse) */
+/* Ko-fi (la tazza): intermittenza lenta, in tutte le pagine. In 5 secondi parte da accesa, sfuma a spenta e torna accesa.
+   "Accesa" è identica allo stato al passaggio del mouse (qui sopra): quando il mouse se ne va l'animazione ricomincia da capo, cioè
+   da accesa, quindi non c'è nessun salto, qualunque fosse il punto del ciclo quando il mouse è arrivato. */
 @keyframes coffee-blink {
-  0%, 100% { /* spenta: tazza e bordo sbiaditi, senza alone (ben diversa dagli altri pulsanti, che restano accesi) */
+  0%, 100% { /* accesa, come al passaggio del mouse */
+    color: var(--t-bright);
+    border-color: var(--t-light);
+    box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35);
+  }
+  50% { /* spenta: tazza e bordo sbiaditi, senza alone (ben diversa dagli altri pulsanti, che restano accesi) */
     color: rgba(var(--t-text-rgb), 0.35);
     border-color: rgba(var(--t-main-rgb), 0.3);
     box-shadow: 0 0 0 rgba(var(--t-glow-rgb), 0);
-  }
-  50% {
-    color: var(--t-bright);
-    border-color: var(--t-light);
-    box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.55);
   }
 }
 
@@ -102,15 +104,15 @@
 body.is-entered .round-link--coffee:not(.is-disabled) {
   animation: shell-reveal var(--fade-ms) ease, coffee-blink 5s ease-in-out infinite;
 }
-body:not(.is-entered) .round-link--coffee:not(.is-disabled) {
+body[data-shell="page"]:not(.is-entered) .round-link--coffee:not(.is-disabled) { /* nelle altre pagine i pallini sono nascosti fino all'ingresso: l'intermittenza parte da lì, da accesa */
   animation: coffee-blink 5s ease-in-out infinite;
 }
 body.is-entered .round-link--coffee:not(.is-disabled):hover,
 body.is-entered .round-link--coffee:not(.is-disabled):focus-visible {
   animation-name: shell-reveal, none;
 }
-body:not(.is-entered) .round-link--coffee:not(.is-disabled):hover,
-body:not(.is-entered) .round-link--coffee:not(.is-disabled):focus-visible {
+body[data-shell="page"]:not(.is-entered) .round-link--coffee:not(.is-disabled):hover,
+body[data-shell="page"]:not(.is-entered) .round-link--coffee:not(.is-disabled):focus-visible {
   animation: none;
 }
 
@@ -118,7 +120,7 @@ body:not(.is-entered) .round-link--coffee:not(.is-disabled):focus-visible {
   body.is-entered .round-link--coffee:not(.is-disabled) {
     animation-name: shell-reveal, none;
   }
-  body:not(.is-entered) .round-link--coffee:not(.is-disabled) {
+  body[data-shell="page"]:not(.is-entered) .round-link--coffee:not(.is-disabled) {
     animation: none;
   }
 }
