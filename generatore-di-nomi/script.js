@@ -1,5 +1,5 @@
 /* Logica solo della pagina "Generatore di nomi" (controllo dispositivo e titolo della scheda sono in ../js/page.js).
-   Per ora c'è solo il benvenuto: il titolo al centro e "Clicca per entrare". Il click (o Invio/Spazio) fa svanire
+   Per ora c'è solo il benvenuto: il titolo (scritto dalle rune) al centro e "Clicca per entrare". Il click (o Invio/Spazio) fa svanire
    "Clicca per entrare" e comparire lettore, pallini, barra e "Lavori in corso" (prima c'è solo la lingua). */
 
 (function () {
@@ -12,6 +12,59 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.style.setProperty("--fade-ms", (reduceMotion ? 0 : cfg.transition.fadeMs) + "ms");
+
+  // ---------- Titolo scritto dalle rune ----------
+  // Una runa (un simbolo inventato, sempre lo stesso per la stessa lettera) sopra a ogni lettera del titolo nella lingua attuale.
+  var title = document.getElementById("page-title");
+  var runes = document.getElementById("gn-runes");
+
+  function seeded(n) { // numeri "casuali" ripetibili: stessa lettera, stessa runa
+    var s = n * 9301 + 49297;
+    return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  }
+
+  function runePath(ch) { // gambo verticale con 2-3 rami e, a volte, un trattino
+    var r = seeded(ch.toLowerCase().codePointAt(0) * 13);
+    var d = "M30 6 V78";
+    var n = 2 + Math.floor(r() * 2);
+    for (var i = 0; i < n; i++) {
+      var y = 16 + r() * 44;
+      var side = r() < 0.5 ? -1 : 1;
+      var len = 14 + r() * 14;
+      var dy = (r() < 0.5 ? -1 : 1) * (8 + r() * 14);
+      d += " M30 " + y.toFixed(1) + " L" + (30 + side * len).toFixed(1) + " " + (y + dy).toFixed(1);
+    }
+    if (r() < 0.5) d += " M" + (20 + r() * 6).toFixed(1) + " " + (30 + r() * 20).toFixed(1) + " H" + (34 + r() * 8).toFixed(1);
+    return d;
+  }
+
+  function buildRunes() {
+    var text = (title.textContent || "").trim();
+    // la prima volta (pagina ancora nascosta) si aspetta il fade-in; se il titolo si riscrive dopo (cambio lingua) parte subito
+    var first = document.documentElement.classList.contains("fonts-loading");
+    runes.style.setProperty("--gn-base", first ? "var(--fade-ms, 1000ms)" : "0ms");
+    runes.textContent = "";
+    var i = 0;
+    Array.from(text).forEach(function (ch) {
+      var cell = document.createElement("span");
+      if (/\s/.test(ch)) {
+        cell.className = "gn__r gn__r--sp";
+      } else {
+        cell.className = "gn__r";
+        cell.style.setProperty("--i", i++);
+        cell.innerHTML = '<svg viewBox="0 0 60 84"><path d="' + runePath(ch) + '"/></svg><span class="gn__l"></span>';
+        cell.lastChild.textContent = ch;
+      }
+      runes.appendChild(cell);
+    });
+  }
+
+  buildRunes();
+  new MutationObserver(function () {
+    var now = (title.textContent || "").trim();
+    if (now !== runes.getAttribute("data-text")) { runes.setAttribute("data-text", now); buildRunes(); }
+  }).observe(title, { childList: true, characterData: true, subtree: true });
+  runes.setAttribute("data-text", (title.textContent || "").trim());
 
   var entered = false;
 

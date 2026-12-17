@@ -18,19 +18,87 @@
   text-align: center;
 }
 
-/* Titolo: Cormorant maiuscolo spaziato, con l'alone dorato del tema */
+/* Il titolo vero (h1) resta per i lettori di schermo e per la scheda del browser; a vederlo sono le rune qui sotto */
 .gn__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   margin: 0;
-  max-width: 62.5vw; /* 1200 px: in tedesco o russo va a capo invece di uscire */
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Titolo scritto dalle rune: una runa sopra a ogni lettera (le spaziature fra le parole sono celle vuote).
+   Ogni runa si accende e subito dopo compare la sua lettera; a fine animazione restano le lettere e le rune spente.
+   L'animazione parte quando la pagina inizia a comparire, dopo 1 secondo (--fade-ms) di dissolvenza: lo stesso istante di "Clicca per entrare". */
+.gn__runes {
+  --gn-base: var(--fade-ms, 1000ms); /* attesa iniziale: script.js la porta a 0 se il titolo si riscrive (cambio lingua) */
+  --gn-step: 0.2s;                   /* distanza fra una lettera e la successiva */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.72917vw; /* 14 px */
+  max-width: 90vw;
+  margin: 0 auto;
+}
+
+.gn__r {
+  width: 3.125vw; /* 60 px */
+  text-align: center;
+}
+
+.gn__r--sp { width: 2.60417vw; } /* 50 px: spazio fra le parole */
+
+.gn__r svg {
+  display: block;
+  width: 2.34375vw;  /* 45 px */
+  height: 3.28125vw; /* 63 px */
+  margin: 0 auto;
+  fill: none;
+  stroke: rgba(var(--t-main-rgb), 0.28);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.gn__r .gn__l {
+  display: block;
+  margin-top: 0.625vw; /* 12 px */
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-weight: 700;
-  font-size: 2.60417vw; /* 50 px: il nome è lungo (Generatore Di Nomi) */
+  font-size: 2.60417vw; /* 50 px, come il titolo di prima */
   line-height: 1.2;
-  letter-spacing: 0.25em; /* 12,5 px */
   text-transform: uppercase;
-  text-wrap: balance;
   color: var(--t-bright);
   text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.3);
+}
+
+@keyframes gn-rune {
+  0%   { stroke: rgba(var(--t-main-rgb), 0.28); filter: none; }
+  25%  { stroke: rgb(var(--t-light-rgb)); filter: drop-shadow(0 0 0.36458vw rgba(var(--t-glow-rgb), 0.8)); }
+  100% { stroke: rgba(var(--t-main-rgb), 0.28); filter: none; }
+}
+
+@keyframes gn-letter { /* dissolvenza da 0 a 1: la usano le rune (a inizio animazione) e le lettere */
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Lo stato di base è quello finale (lettere visibili, rune spente); le animazioni partono dopo il fade-in della pagina */
+/* Prima compaiono tutte le rune spente (0,5 s, insieme a "Clicca per entrare"), poi si accendono una a una */
+html:not(.fonts-loading) .gn__r svg {
+  animation:
+    gn-letter 0.5s ease var(--gn-base) backwards,
+    gn-rune 0.9s ease calc(var(--gn-base) + 0.5s + var(--i) * var(--gn-step)) backwards;
+}
+
+html:not(.fonts-loading) .gn__r .gn__l {
+  animation: gn-letter 0.6s ease calc(var(--gn-base) + 0.5s + var(--i) * var(--gn-step) + 0.15s) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.fonts-loading) .gn__r svg,
+  html:not(.fonts-loading) .gn__r .gn__l { animation: none; }
 }
 
 /* Filetto con rombo sotto il titolo (lo stesso dell'Agenda) */

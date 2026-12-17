@@ -27,9 +27,11 @@
   <script src="../js/shell.js?v=20261219b"></script>
 
   <main class="scene page gn" id="page">
-    <!-- Benvenuto: il titolo della pagina (anche titolo della scheda del browser, js/page.js) e il solito "Clicca per entrare" -->
+    <!-- Benvenuto: il titolo della pagina (anche titolo della scheda del browser, js/page.js; sulla pagina si vede scritto dalle rune) e il solito "Clicca per entrare" -->
     <div class="gn__welcome">
       <h1 class="gn__title" id="page-title" data-i18n="menu.nameGenerator">Name Generator</h1>
+      <!-- Il titolo si "scrive" da solo: una runa per ogni lettera si accende e sotto compare la lettera (le crea script.js dal testo del titolo) -->
+      <div class="gn__runes" id="gn-runes" aria-hidden="true"></div>
       <span class="gn__rule" aria-hidden="true"></span>
       <div class="gn__hint-box"><p class="home__hint" data-i18n="home.hint">Click to enter</p></div>
     </div>
