@@ -1688,7 +1688,7 @@ window.TFS_I18N = {
       "ag.zoomOff": "放大已關閉",
       "ag.styleToRight": "樣式移到右側",
       "ag.styleToLeft": "樣式移到左側",
-      "ag.delAsk": "確定要刪除這則提醒嗎？",
+      "ag.delAsk": "確定要刪除這則提醒嗎?",
       "ag.delYes": "刪除",
       "ag.delNo": "取消",
       "ag.repeat": "每天重複",
