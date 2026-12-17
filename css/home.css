@@ -103,6 +103,20 @@
   50%      { opacity: 1; }
 }
 
+/* "Clicca per entrare" compare per ultimo: dopo il secondo di dissolvenza della pagina (css/base.css) o del logo (Ni'Arh),
+   con una sua dissolvenza di mezzo secondo (--fade-ms / 2). Parte quando la pagina inizia a comparire (finiti i font).
+   Il lampeggio parte 0,6 s prima, così alla fine della dissolvenza (1,5 s) è esattamente al massimo (metà del ciclo di 1,8 s)
+   e prosegue senza salti; la dissolvenza, messa dopo, vince finché dura. */
+@keyframes hint-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+html:not(.fonts-loading) .home__hint {
+  animation: hint-blink 1.8s ease-in-out calc(var(--fade-ms) * 0.6) infinite,
+             hint-in calc(var(--fade-ms) * 0.5) ease var(--fade-ms) backwards;
+}
+
 /* Messaggio mostrato a chi apre il sito da telefono/tablet */
 .device-error {
   position: fixed;
@@ -136,7 +150,8 @@
     animation: none;
   }
 
-  .home__hint {
+  .home__hint,
+  html:not(.fonts-loading) .home__hint {
     animation: none;
     opacity: 0.85;
   }

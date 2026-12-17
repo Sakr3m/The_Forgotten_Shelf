@@ -158,8 +158,7 @@
 }
 
 .ng:not(.logo-ready) .ng__hint {
-  opacity: 0;
-  visibility: hidden; /* appare quando arriva il Titolo, insieme a lui e con la stessa dissolvenza */
+  visibility: hidden; /* appare quando arriva il Titolo */
 }
 
 .ng.is-entered .ng__hint {
@@ -182,6 +181,17 @@
 @keyframes ng-blink {
   0%, 100% { opacity: 0.15; }
   50%      { opacity: 1; }
+}
+
+/* Come nelle altre pagine: compare mezzo secondo di dissolvenza dopo il secondo di dissolvenza del logo (hint-in: css/home.css);
+   il lampeggio parte 0,6 s prima per essere al massimo proprio quando la dissolvenza finisce */
+.ng.logo-ready .ng__hint-text {
+  animation: ng-blink 1.8s ease-in-out calc(var(--fade-ms) * 0.6) infinite,
+             hint-in calc(var(--fade-ms) * 0.5) ease var(--fade-ms) backwards;
+}
+.ng:not(.logo-ready) .ng__hint-text {
+  animation: none;
+  opacity: 0;
 }
 
 /* Menu da videogioco: quattro voci una sotto l'altra, alte 60 px, distanza 11 px, tutte larghe come la più lunga (minimo 700 px) */
@@ -270,7 +280,8 @@
   .logo__halo, .logo__spike, .logo__needle, .logo__art, .logo__gold { transition: none; }
   .ng.logo-ready .logo__halo:not(.logo__halo2),
   .ng.spike-on .logo__halo2 { animation: none; opacity: 0.5; }
-  .ng__hint-text { opacity: 0.85; }
+  .ng__hint-text,
+  .ng.logo-ready .ng__hint-text { animation: none; opacity: 0.85; }
   .logo { transition: none; }
 }
 
