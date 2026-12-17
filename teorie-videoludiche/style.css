@@ -1,5 +1,5 @@
 /* Stili solo della pagina "Teorie videoludiche" (quelli comuni a tutte le pagine interne stanno in css/page.css).
-   Schermata d'ingresso con il titolo; dopo il click una lente rotonda gira da sola e, quando passa su una frase nascosta, la legge.
+   Schermata d'ingresso con il titolo; fin da subito compaiono qua e là delle lucine: passandoci sopra col mouse la lucina si spegne e si accende una frase.
    Misure in vw, riferimento 1920 px. */
 
 /* Prima del click vale tutta la pagina per entrare (come nella home) */
@@ -82,62 +82,87 @@
   transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s;
 }
 
-/* Al click la lente sparisce con una dissolvenza di 1 s */
+/* Al click lucine e frasi spariscono con la stessa dissolvenza di 1 s della home */
 .tv.is-entered .tv__field {
   opacity: 0;
   visibility: hidden;
   transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
-/* La lente: un cerchio che ingrandisce. Dentro c'è una copia della pagina con le frasi (.tv__mag), ingrandita e spostata da script.js */
-.tv__lens {
+/* Lucina: la zona che prende il mouse è più grande del puntino, così non serve mira */
+.tv__spot {
   position: absolute;
-  left: 0;
-  top: 0;
-  overflow: hidden;
+  width: 4.16667vw; /* 80 px */
+  height: 4.16667vw;
+  margin: -2.08333vw 0 0 -2.08333vw;
   border-radius: 50%;
-  border: 0.15625vw solid rgba(var(--t-light-rgb), 0.8);
-  background: radial-gradient(ellipse at center, #0d0d13, #050508);
-  box-shadow: 0 0 1.77083vw rgba(var(--t-glow-rgb), 0.3), inset 0 0 2.08333vw rgba(0, 0, 0, 0.75);
-  will-change: transform;
+  pointer-events: auto;
+  cursor: default;
+  opacity: 0;
+  animation: tv-in 1.6s ease forwards;
 }
 
-.tv__lens::after { /* riflesso sul vetro */
-  content: "";
-  position: absolute;
-  left: 14%;
-  top: 9%;
-  width: 34%;
-  height: 20%;
-  border-radius: 50%;
-  background: linear-gradient(rgba(255, 255, 255, 0.14), transparent);
-  transform: rotate(-28deg);
+.tv__spot.is-out { /* sfiorata col mouse: sparisce subito, coperta dalla frase */
+  display: none;
 }
 
-.tv__mag {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform-origin: 0 0;
+/* Il puntino è una stellina a quattro punte da 25 px; il bagliore sta sulla lucina intera (un filtro sul puntino verrebbe tagliato dalla forma) */
+.tv__spot {
+  filter: drop-shadow(0 0 0.41667vw rgba(var(--t-glow-rgb), 0.9)) drop-shadow(0 0 1.04167vw rgba(var(--t-glow-rgb), 0.45));
 }
 
-/* Le frasi vivono solo qui dentro: fuori dalla lente non si vedono */
-.tv__mag span {
+.tv__dot {
   position: absolute;
-  white-space: nowrap;
+  left: 50%;
+  top: 50%;
+  width: 1.30208vw; /* 25 px */
+  height: 1.30208vw;
+  margin: -0.65104vw 0 0 -0.65104vw;
+  background: var(--t-bright);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: tv-pulse 3.4s ease-in-out infinite;
+  transition: transform 0.4s ease;
+}
+
+.tv__spot:hover .tv__dot { transform: scale(1.5) rotate(45deg); }
+
+@keyframes tv-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes tv-pulse {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
+/* La frase è come un fantasma: sottile, un po' trasparente. In circa 5 secondi compare in 1,5 s, resta 2 s e svanisce in 1,5 s (i tempi li dà script.js) */
+.tv__phrase {
+  position: absolute;
+  max-width: 36vw;
+  text-align: center;
   font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
   font-style: italic;
-  font-weight: 400;
-  font-size: 1.04167vw; /* 20 px; nella lente, ingrandite 1,5 volte, righe alte 45 px */
-  line-height: 1.5;
-  color: var(--t-bright);
-  text-shadow: 0 0 0.625vw rgba(var(--t-halo-rgb), 0.55);
+  font-weight: 400; /* il più sottile che il corsivo Playfair ha */
+  font-size: 1.30208vw; /* 25 px: riga alta 35 px */
+  line-height: 1.4;
+  color: var(--t-main);
+  text-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.3);
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.tv__phrase.is-on { opacity: 0.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tv__spot { animation: none; opacity: 1; }
+  .tv__dot { animation: none; }
 }
 
 /* Giapponese, cinese, coreano: niente corsivo finto (inclinerebbe gli ideogrammi), come nei fumetti informativi */
-body:lang(ja) .tv__mag span,
-body:lang(zh) .tv__mag span,
-body:lang(ko) .tv__mag span {
+body:lang(ja) .tv__phrase,
+body:lang(zh) .tv__phrase,
+body:lang(ko) .tv__phrase {
   font-family: var(--btn-font), var(--serif);
   font-style: normal;
   font-weight: 600;
