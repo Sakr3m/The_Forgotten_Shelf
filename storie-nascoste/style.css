@@ -22,7 +22,7 @@
 
 .sn__title {
   margin: 0;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-family: "Alegreya", var(--btn-font, "Alegreya"), var(--serif); /* calligrafico, da libro di fiabe */
   font-weight: 700;
   font-size: 2.60417vw; /* 50 px */
   line-height: 1.2;

@@ -55,6 +55,16 @@
   if (document.querySelector("[data-font-numerals]")) {
     loads.push(document.fonts.load('700 20px "Playfair Display"', "0"));
   }
+  // Font dei titoli delle singole pagine: l'elemento chiede quelli che servono con data-font-extra="Famiglia|peso|stile" (separati da ;)
+  document.querySelectorAll("[data-font-extra]").forEach(function (el) {
+    el.getAttribute("data-font-extra").split(";").forEach(function (spec) {
+      var p = spec.split("|");
+      if (p.length < 3) return;
+      ["A", "\u0142", "\u042f"].forEach(function (sample) {
+        loads.push(document.fonts.load(p[2] + " " + p[1] + " 20px \"" + p[0] + "\"", sample));
+      });
+    });
+  });
   ["JP", "SC", "TC", "KR"].forEach(function (id) {
     loads.push(document.fonts.load('700 20px "TFS Serif ' + id + '"', "\u56fd"));
   });

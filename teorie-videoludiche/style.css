@@ -22,7 +22,7 @@
 
 .tv__title {
   margin: 0;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-family: "Old Standard TT", var(--btn-font, "Old Standard TT"), var(--serif); /* da trattato accademico: le teorie si "dimostrano" */
   font-weight: 700;
   font-size: 2.60417vw; /* 50 px */
   line-height: 1.2;

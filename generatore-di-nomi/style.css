@@ -64,7 +64,7 @@
 .gn__r .gn__l {
   display: block;
   margin-top: 0.625vw; /* 12 px */
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-family: "Philosopher", var(--btn-font, "Philosopher"), var(--serif); /* aste appuntite, in tono con le rune */
   font-weight: 700;
   font-size: 2.60417vw; /* 50 px, come il titolo di prima */
   line-height: 1.2;
