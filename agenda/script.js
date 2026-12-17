@@ -240,7 +240,6 @@
       rep.setAttribute("data-rep", it.id);
       rep.setAttribute("aria-pressed", on ? "true" : "false");
       rep.setAttribute("aria-label", t("ag.repeat"));
-      rep.title = t("ag.repeat");
       li.appendChild(rep);
       var del = document.createElement("button");
       del.type = "button";
