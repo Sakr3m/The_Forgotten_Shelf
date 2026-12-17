@@ -361,46 +361,73 @@
   }
 
   // ---------- Modalità zoom ----------
-  // Z acceso: le ante si ingrandiscono subito di 1,5 davanti a tutto, il resto sta sfocato dietro. Un clic fuori le riporta a grandezza
-  // naturale (per usare i pulsanti); restano così finché l'utente non clicca su uno spazio vuoto (niente pulsanti, promemoria o campi),
-  // oppure spegne e riaccende la Z. Nessun timer.
+  // La Z (accesa o spenta) si ricorda per utente, ma l'agenda parte sempre piccola: se la Z è accesa, appena le ante sono apparse del tutto
+  // (1 s di attesa + 1 s di dissolvenza) si ingrandiscono di 1,5 davanti a tutto, il resto sta sfocato dietro. Premendo la Z l'ingrandimento è subito.
+  // Con l'agenda ingrandita, un clic fuori dalle ante la riporta a grandezza naturale (per usare i pulsanti). Così resta finché l'utente non
+  // clicca su uno spazio nero fuori dall'agenda (e fuori da pulsanti, scritte, lettore). Nessun timer di ritorno.
   var zBtn = document.getElementById("ag-z");
   var zName = document.getElementById("ag-z-name");
   var veil = document.getElementById("ag-veil");
+  var zTimer = null;
   function setZoomed(on) {
     page.classList.toggle("is-zoomed", on);
     stage.setAttribute("data-zoomed", on ? "1" : "0");
   }
-  function relaxZoom() { // clic fuori: grandezza naturale (anche se la Z risultasse spenta: l'agenda non deve mai restare ingrandita da sola)
+  function stopZTimer() { if (zTimer) { window.clearTimeout(zTimer); zTimer = null; } }
+  function relaxZoom() { // grandezza naturale (anche se la Z risultasse spenta: l'agenda non deve mai restare ingrandita da sola)
+    stopZTimer();
     if (!page.classList.contains("is-zoomed")) return;
     setZoomed(false);
   }
-  function applyZoomMode() {
-    setZoomed(prefs.zm && page.classList.contains("is-entered"));
+  function applyZoomMode(delayMs) { // delayMs: attesa prima di ingrandire (solo all'ingresso nella pagina)
+    stopZTimer();
+    var want = prefs.zm && page.classList.contains("is-entered");
+    if (!want) { setZoomed(false); return; }
+    if (!delayMs) { setZoomed(true); return; }
+    setZoomed(false);
+    zTimer = window.setTimeout(function () { zTimer = null; if (prefs.zm) setZoomed(true); }, delayMs);
   }
   zBtn.addEventListener("click", function () {
     prefs.zm = !prefs.zm;
     savePrefs();
     paintOptions();
-    applyZoomMode();
+    applyZoomMode(0);
   });
   veil.addEventListener("click", relaxZoom);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && document.getElementById("ag-ask").hidden) relaxZoom();
   });
-  // Spazio vuoto = tutto ciò che non sta dentro a un comando o a un contenuto da usare. Contano come "non vuoti" non solo i pulsanti, i link e i campi,
-  // ma anche l'intera area dei loro contenitori (colonne delle opzioni con i loro spazi fra i pulsanti, ventaglio della grandezza, frecce, riga
-  // per scrivere un promemoria), i promemoria, lingua, lettore, barra dei desideri e piè di pagina
-  var NOT_EMPTY = "button, a, input, select, textarea, label, form, .ag__opts, .ag__zoom, .ag__nav, .ag__add, .ag__it, .ag__ask, .lang, .music, .round-link, .wall, .site-footer, [role=radio], [role=slider]";
-  // In fase di cattura: così il clic che ha appena rimpicciolito l'agenda (sul velo) non la reingrandisce subito
+
+  // L'agenda = il rettangolo che racchiude le tre ante (con l'ingrandimento già applicato, perché getBoundingClientRect lo include)
+  function inAgenda(x, y) {
+    var l = 1e9, tp = 1e9, r = -1e9, bt = -1e9;
+    Array.prototype.forEach.call(stage.querySelectorAll(".ag__door"), function (d) {
+      var q = d.getBoundingClientRect();
+      if (q.width === 0 || q.height === 0) return;
+      l = Math.min(l, q.left); tp = Math.min(tp, q.top); r = Math.max(r, q.right); bt = Math.max(bt, q.bottom);
+    });
+    return x >= l && x <= r && y >= tp && y <= bt;
+  }
+  // Fuori dall'agenda, "non vuoto" = pulsanti, link, campi e tutta l'area delle colonne delle opzioni (con le loro scritte), lingua, lettore, barra dei desideri,
+  // piè di pagina, nota sotto le ante e conferma di eliminazione. Tutto il nero che resta è vuoto.
+  var NOT_EMPTY = "button, a, input, select, textarea, label, form, .ag__opts, .ag__note, .ag__ask, .lang, .music, .round-link, .wall, .site-footer, [role=radio], [role=slider]";
+  // In fase di cattura (prima di tutti gli altri gestori), così un clic non fa due cose
   document.addEventListener("click", function (e) {
+    var zoomed = page.classList.contains("is-zoomed");
     if (!prefs.zm) { // Z spenta: niente ingrandimento, mai
-      if (page.classList.contains("is-zoomed")) setZoomed(false);
+      if (zoomed) setZoomed(false);
       return;
     }
-    if (!page.classList.contains("is-entered") || page.classList.contains("is-zoomed")) return;
+    if (!page.classList.contains("is-entered")) return;
     if (!document.getElementById("ag-ask").hidden) return;
+    if (zoomed) { // ingrandita: tutto ciò che sta fuori dalle ante la riporta piccola (i pulsanti sotto sono comunque coperti dal velo)
+      if (!inAgenda(e.clientX, e.clientY)) relaxZoom();
+      return;
+    }
+    // piccola: si guarda solo fuori dall'agenda, e solo dove c'è nero
+    if (inAgenda(e.clientX, e.clientY)) return;
     if (e.target.closest && e.target.closest(NOT_EMPTY)) return;
+    stopZTimer();
     setZoomed(true);
   }, true);
 
@@ -673,7 +700,7 @@
     // giorno dispari: il foglio scivola verso destra; giorno pari: verso sinistra
     leafEl.classList.add(new Date().getDate() % 2 === 0 ? "tear-left" : "tear-right");
     page.classList.add("is-entered");
-    applyZoomMode();
+    applyZoomMode(reduceMotion ? 0 : 1000 + cfg.transition.fadeMs); // l'agenda parte piccola e si ingrandisce quando le ante sono apparse del tutto
     document.body.classList.add("is-entered");
   }
 
