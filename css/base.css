@@ -22,11 +22,7 @@ body {
   font-family: var(--serif);
 }
 
-[hidden] {
-  display: none !important;
-}
-
-/* L'attributo hidden deve sempre nascondere, anche dove una classe imposta display (flex, grid...). Attributo ripetuto: specificità più alta di una classe, senza !important */
+/* L'attributo hidden deve sempre nascondere, anche dove una classe imposta display (flex, grid...). Attributo ripetuto: specificità più alta di una classe */
 [hidden][hidden] {
   display: none;
 }
