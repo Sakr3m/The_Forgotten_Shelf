@@ -105,8 +105,8 @@
 .sn__mag span {
   position: absolute;
   white-space: nowrap;
-  font-family: "Alegreya", var(--btn-font, "Alegreya"), var(--serif); /* corsivo da narrativa: sarà anche il font del testo della pagina */
-  font-style: italic;
+  font-family: "Source Serif 4", var(--btn-font, "Source Serif 4"), var(--serif); /* affine al Newsreader di Racconti brevi, ma con il cirillico: sarà anche il font del testo della pagina */
+  font-style: normal;
   font-weight: 400;
   font-size: 0.78125vw; /* 15 px; nella lente, ingrandite 1,5 volte, righe alte 34 px */
   line-height: 1.5;

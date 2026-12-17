@@ -122,8 +122,8 @@
   margin: 0; /* senza, il paragrafo si abbassa di 20 px rispetto alla lucina */
   max-width: 36vw;
   text-align: center;
-  font-family: "Literata", var(--btn-font, "Literata"), var(--serif); /* serif da lettura lunga: sarà anche il font del testo della pagina */
-  font-style: normal;
+  font-family: "Lora", var(--btn-font, "Lora"), var(--serif); /* corsivo morbido e un po' calligrafico: sarà anche il font del testo della pagina */
+  font-style: italic;
   font-weight: 400;
   font-size: 1.04167vw; /* 20 px: riga alta 28 px */
   line-height: 1.4;
