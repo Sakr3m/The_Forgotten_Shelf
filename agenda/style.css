@@ -353,7 +353,7 @@ body[data-theme="parchment"] {
 .ag__stage {
   position: absolute;
   left: 50%;
-  top: calc(190 * var(--v));
+  top: calc(180 * var(--v)); /* 50 px sotto il lettore (che finisce a 130), come i 50 px tra la nota e i pallini in basso */
   bottom: calc(130 * var(--v));
   width: calc(1020 * var(--p));
   transform: translateX(-50%);
@@ -540,7 +540,7 @@ body[data-theme="parchment"] {
 .ag__door {
   --dim: 1;
   position: relative;
-  height: 88.7324%; /* 630 px dei 710 della scheda centrale */
+  height: 87.5%; /* 630 px dei 720 della scheda centrale */
   display: flex;
   flex-direction: column;
   padding: calc(35 * var(--p)) calc(20 * var(--p)) calc(20 * var(--p));
