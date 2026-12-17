@@ -26,6 +26,11 @@ body {
   display: none !important;
 }
 
+/* L'attributo hidden deve sempre nascondere, anche dove una classe imposta display (flex, grid...). Attributo ripetuto: specificità più alta di una classe, senza !important */
+[hidden][hidden] {
+  display: none;
+}
+
 /* Durata di fade e transizioni: il valore vero arriva da js/config.js */
 :root {
   --fade-ms: 1000ms;

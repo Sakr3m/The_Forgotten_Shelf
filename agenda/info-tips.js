@@ -16,6 +16,8 @@ window.TFS_INFO_TIPS = [
   [".ag__rep", "agRep", true],                             // pallino della ripetizione
   [".ag__chk", "agChk", true],                             // casella "fatto"
   [".ag__fw", "agField", true],                            // campo dove si scrive il promemoria
+  [".ag__at", "agTime", true],                             // casella dell'orario (vista Con orario)
+  [".ag__part", "agPart", true],                           // menu della fase del giorno (vista Fasi del giorno)
   [".ag__add button", "agAdd", true],                      // più (aggiungi)
   [".ag__door--prev .ag__arr", "agArrPrev", true],         // frecce e ritorno dell'anta di sinistra...
   [".ag__door--next .ag__arr", "agArrNext", true],         // ...e di destra
