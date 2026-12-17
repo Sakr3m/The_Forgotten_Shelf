@@ -24,7 +24,7 @@
   max-width: 62.5vw; /* 1200 px: in tedesco o russo va a capo invece di uscire */
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-weight: 700;
-  font-size: 2.60417vw; /* 50 px: il nome è lungo (Generatore di nomi fantasy) */
+  font-size: 2.60417vw; /* 50 px: il nome è lungo (Generatore Di Nomi) */
   line-height: 1.2;
   letter-spacing: 0.25em; /* 12,5 px */
   text-transform: uppercase;

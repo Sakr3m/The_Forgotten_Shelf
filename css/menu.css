@@ -39,7 +39,7 @@
   letter-spacing: 0.25em; /* 5 px (il testo è a 20 px) */
 }
 
-/* Il Generatore di nomi fantasy ha un nome lungo: se non sta in una riga va a capo (righe bilanciate) invece di sbordare dalla cornice */
+/* Il Generatore Di Nomi ha un nome lungo: se non sta in una riga va a capo (righe bilanciate) invece di sbordare dalla cornice */
 .menu-button[data-page="generatorenomi"] .menu-button__text {
   white-space: normal;
   text-wrap: balance;
