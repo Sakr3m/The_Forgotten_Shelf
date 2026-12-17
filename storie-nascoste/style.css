@@ -128,7 +128,7 @@
   font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 1.04167vw; /* 20 px; nella lente, ingrandite 1,5 volte, righe alte 45 px */
+  font-size: 0.78125vw; /* 15 px; nella lente, ingrandite 1,5 volte, righe alte 34 px */
   line-height: 1.5;
   color: var(--t-bright);
   text-shadow: 0 0 0.625vw rgba(var(--t-halo-rgb), 0.55);

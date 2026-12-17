@@ -224,7 +224,7 @@
     var all = "";
     for (var i = 1; i <= PHRASES; i++) all += T(i);
     var go = function () { build(); };
-    if (document.fonts && document.fonts.load) document.fonts.load('italic 400 20px "Playfair Display"', all).then(go, go);
+    if (document.fonts && document.fonts.load) document.fonts.load('italic 400 15px "Playfair Display"', all).then(go, go);
     else go();
   }
 

@@ -24,6 +24,7 @@
 
   var entered = false;
   var spots = [];
+  var shown = [];   // spazi occupati dalle frasi accese in questo momento
   var bag = [];
   var lastPhrase = 0;
   var timers = [];
@@ -46,37 +47,67 @@
     return out;
   }
 
-  // Una frase alla volta, senza ripetere finché non sono uscite tutte
-  function nextPhrase() {
+  // Una frase alla volta, senza ripetere finché non sono uscite tutte. Ogni lucina riceve la sua frase quando nasce (peek = guarda, take = la assegna)
+  function peekPhrase() {
     if (!bag.length) {
       for (var i = 1; i <= PHRASES; i++) bag.push(i);
       for (var j = bag.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)); var x = bag[j]; bag[j] = bag[r]; bag[r] = x; }
       if (bag[bag.length - 1] === lastPhrase) bag.unshift(bag.pop());
     }
-    lastPhrase = bag.pop();
-    return T(lastPhrase);
+    return bag[bag.length - 1];
   }
+  function takePhrase() { lastPhrase = bag.pop(); }
+
+  // Dove starà la frase di una lucina in (x,y): centrata, dentro la finestra e, se tocca titolo o comandi, spostata sopra o sotto
+  function layout(x, y, i) {
+    var m = document.createElement("p");
+    m.className = "tv__phrase";
+    m.style.visibility = "hidden";
+    m.textContent = T(i);
+    field.appendChild(m);
+    var w = m.offsetWidth, h = m.offsetHeight;
+    field.removeChild(m);
+    var left = Math.max(0.03 * W, Math.min(W - 0.03 * W - w, x - w / 2));
+    var top = Math.max(0.05 * H, Math.min(H - 0.05 * H - h, y - h / 2));
+    obstacles().forEach(function (o) {
+      var r = { l: left, r: left + w, t: top, b: top + h };
+      if (!over(r, o)) return;
+      top = y < (o.t + o.b) / 2 ? o.t - h : o.b;
+    });
+    return { left: left, top: top, w: w, h: h };
+  }
+
+  function box(b, pad) { return { l: b.left - pad, r: b.left + b.w + pad, t: b.top - pad, b: b.top + b.h + pad }; }
 
   function spawn() {
     if (entered || spots.length >= LIGHTS) return;
     W = window.innerWidth;
     H = window.innerHeight;
-    var obs = obstacles(), x = 0, y = 0;
-    for (var n = 0; n < 200; n++) {
+    var obs = obstacles(), x = 0, y = 0, idx = 0, lay = null, ok = false;
+    var pad = 0.025 * W; // aria tra una frase e l'altra (e tra le frasi e le altre lucine)
+    for (var n = 0; n < 300 && !ok; n++) {
       x = rnd(0.07 * W, 0.93 * W);
       y = rnd(0.1 * H, 0.9 * H);
       var r = { l: x, r: x, t: y, b: y };
       if (obs.some(function (o) { return over(r, o); })) continue;
       if (spots.some(function (s) { return Math.hypot(s.x - x, s.y - y) < 0.18 * W; })) continue;
-      break;
+      if (!idx) idx = peekPhrase();
+      lay = layout(x, y, idx);
+      var mine = box(lay, pad);
+      // la frase di questa lucina non deve toccare le altre lucine, le loro frasi e le frasi già accese
+      if (spots.some(function (s) { return over(mine, box(s.lay, pad)) || over(box(lay, 0), { l: s.x, r: s.x, t: s.y, b: s.y }) || over(box(s.lay, 0), r); })) continue;
+      if (shown.some(function (q) { return over(mine, q); })) continue;
+      ok = true;
     }
+    if (!ok) { later(spawn, 1500); return; }
+    takePhrase();
     var el = document.createElement("div");
     el.className = "tv__spot";
     el.innerHTML = '<span class="tv__dot"></span>';
     el.style.left = x + "px";
     el.style.top = y + "px";
     field.appendChild(el);
-    var s = { el: el, x: x, y: y };
+    var s = { el: el, x: x, y: y, i: idx, lay: lay };
     spots.push(s);
     el.addEventListener("mouseenter", function () { light(s); });
   }
@@ -89,25 +120,20 @@
     if (s.el.parentNode) s.el.parentNode.removeChild(s.el);
     spots.splice(spots.indexOf(s), 1);
 
+    var lay = layout(s.x, s.y, s.i); // si ricalcola: nel frattempo la lingua o la finestra potrebbero essere cambiate
     var p = document.createElement("p");
     p.className = "tv__phrase";
-    p.textContent = nextPhrase();
+    p.textContent = T(s.i);
+    p.style.left = lay.left + "px";
+    p.style.top = lay.top + "px";
     field.appendChild(p);
-    var w = p.offsetWidth, h = p.offsetHeight;
-    var left = Math.max(0.03 * W, Math.min(W - 0.03 * W - w, s.x - w / 2));
-    var top = Math.max(0.05 * H, Math.min(H - 0.05 * H - h, s.y - h / 2));
-    obstacles().forEach(function (o) { // se la frase tocca titolo o comandi, si sposta sopra o sotto
-      var r = { l: left, r: left + w, t: top, b: top + h };
-      if (!over(r, o)) return;
-      top = s.y < (o.t + o.b) / 2 ? o.t - h : o.b;
-    });
-    p.style.left = left + "px";
-    p.style.top = top + "px";
+    var mine = box(lay, 0.025 * W);
+    shown.push(mine);
     requestAnimationFrame(function () { requestAnimationFrame(function () { p.classList.add("is-on"); }); });
 
     // circa 5 secondi: 1,5 s per comparire, 2 s ferma, 1,5 s per svanire
     later(function () { p.classList.remove("is-on"); }, SHOW[0] + SHOW[1]);
-    later(function () { if (p.parentNode) p.parentNode.removeChild(p); }, SHOW[0] + SHOW[1] + SHOW[2] + 100);
+    later(function () { if (p.parentNode) p.parentNode.removeChild(p); shown.splice(shown.indexOf(mine), 1); }, SHOW[0] + SHOW[1] + SHOW[2] + 100);
 
     later(spawn, rnd(NEXT[0], NEXT[1])); // più avanti ne compare un'altra
   }
@@ -117,6 +143,7 @@
     timers.forEach(clearTimeout);
     timers = [];
     spots = [];
+    shown = [];
     field.textContent = "";
     FIRST.slice(0, LIGHTS).forEach(function (ms) { later(spawn, ms); });
   }
@@ -129,18 +156,18 @@
     // lucine e frasi svaniscono (il CSS le dissolve in 1 s) e non ne nascono altre
     timers.forEach(clearTimeout);
     timers = [];
-    later(function () { field.textContent = ""; spots = []; }, reduceMotion ? 0 : cfg.transition.fadeMs);
+    later(function () { field.textContent = ""; spots = []; shown = []; }, reduceMotion ? 0 : cfg.transition.fadeMs);
     W = window.innerWidth;
     H = window.innerHeight;
   }
 
-  // il corsivo Old Standard TT si scarica una volta sola, con le lettere che servono alla lingua; poi partono le lucine
+  // Kurale si scarica una volta sola, con le lettere che servono alla lingua; poi partono le lucine
   function start() {
     W = window.innerWidth;
     H = window.innerHeight;
     var all = "";
     for (var i = 1; i <= PHRASES; i++) all += T(i);
-    if (document.fonts && document.fonts.load) document.fonts.load('italic 400 25px "Old Standard TT"', all).then(reset, reset);
+    if (document.fonts && document.fonts.load) document.fonts.load('400 20px "Kurale"', all).then(reset, reset);
     else reset();
   }
   start();

@@ -22,8 +22,8 @@
 
 .tv__title {
   margin: 0;
-  font-family: "Old Standard TT", var(--btn-font, "Old Standard TT"), var(--serif); /* da trattato accademico: le teorie si "dimostrano" */
-  font-weight: 700;
+  font-family: "Kurale", var(--btn-font, "Kurale"), var(--serif); /* dritto, con il tratto da pennino stilografico */
+  font-weight: 400; /* Kurale ha solo il tondo normale */
   font-size: 2.60417vw; /* 50 px */
   line-height: 1.2;
   letter-spacing: 0.25em;
@@ -141,10 +141,10 @@
   position: absolute;
   max-width: 36vw;
   text-align: center;
-  font-family: "Old Standard TT", var(--btn-font, "Old Standard TT"), var(--serif); /* il corsivo del titolo: inclinato e "da studioso" */
-  font-style: italic;
+  font-family: "Kurale", var(--btn-font, "Kurale"), var(--serif); /* lo stesso tratto da stilografica del titolo, in tondo */
+  font-style: normal;
   font-weight: 400;
-  font-size: 1.30208vw; /* 25 px: riga alta 35 px */
+  font-size: 1.04167vw; /* 20 px: riga alta 28 px */
   line-height: 1.4;
   color: var(--t-main);
   text-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.3);
