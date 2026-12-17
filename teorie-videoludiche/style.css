@@ -141,7 +141,7 @@
   position: absolute;
   max-width: 36vw;
   text-align: center;
-  font-family: "Kurale", var(--btn-font, "Kurale"), var(--serif); /* lo stesso tratto da stilografica del titolo, in tondo */
+  font-family: "Marck Script", var(--btn-font, "Marck Script"), var(--serif); /* cursiva a pennino: come un appunto scritto a mano accanto a una teoria */
   font-style: normal;
   font-weight: 400;
   font-size: 1.04167vw; /* 20 px: riga alta 28 px */
