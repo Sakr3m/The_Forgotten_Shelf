@@ -39,8 +39,19 @@
   letter-spacing: 0.25em; /* 5 px (il testo è a 20 px) */
 }
 
-/* Il Generatore Di Nomi ha un nome lungo: se non sta in una riga va a capo (righe bilanciate) invece di sbordare dalla cornice */
-.menu-button[data-page="generatorenomi"] .menu-button__text {
+/* Alarion è censurato: una lettera ogni due diventa un quadratino pieno, del colore del testo (la larghezza e lo spazio fra le lettere seguono il testo) */
+.menu-censor {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.25em; /* come lo spazio fra le lettere */
+  background: currentColor;
+  vertical-align: 0;
+}
+
+/* I nomi lunghi (Generatore Di Nomi, Banco delle commissioni): se non stanno in una riga vanno a capo (righe bilanciate) invece di sbordare dalla cornice */
+.menu-button[data-page="generatorenomi"] .menu-button__text,
+.menu-button[data-page="commissioni"] .menu-button__text {
   white-space: normal;
   text-wrap: balance;
   line-height: 1.05; /* due righe strette: restano lontane dagli ornamenti in alto e in basso */
