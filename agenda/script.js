@@ -362,25 +362,20 @@
 
   // ---------- Modalità zoom ----------
   // Z acceso: le ante si ingrandiscono subito di 1,5 davanti a tutto, il resto sta sfocato dietro. Un clic fuori le riporta a grandezza
-  // naturale (per usare i pulsanti) ma parte un timer di 2,5 secondi: allo scadere tornano ingrandite, finché la Z resta accesa.
+  // naturale (per usare i pulsanti); restano così finché l'utente non clicca su uno spazio vuoto (niente pulsanti, promemoria o campi),
+  // oppure spegne e riaccende la Z. Nessun timer.
   var zBtn = document.getElementById("ag-z");
   var zName = document.getElementById("ag-z-name");
   var veil = document.getElementById("ag-veil");
-  var ZOOM_BACK_MS = 2500;
-  var zTimer = null;
   function setZoomed(on) {
     page.classList.toggle("is-zoomed", on);
     stage.setAttribute("data-zoomed", on ? "1" : "0");
   }
-  function stopZTimer() { if (zTimer) { window.clearTimeout(zTimer); zTimer = null; } }
-  function relaxZoom() { // clic fuori: grandezza naturale per 2,5 secondi
+  function relaxZoom() { // clic fuori: grandezza naturale
     if (!prefs.zm || !page.classList.contains("is-zoomed")) return;
     setZoomed(false);
-    stopZTimer();
-    zTimer = window.setTimeout(function () { zTimer = null; if (prefs.zm) setZoomed(true); }, ZOOM_BACK_MS);
   }
   function applyZoomMode() {
-    stopZTimer();
     setZoomed(prefs.zm && page.classList.contains("is-entered"));
   }
   zBtn.addEventListener("click", function () {
@@ -393,6 +388,15 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && document.getElementById("ag-ask").hidden) relaxZoom();
   });
+  // Spazio vuoto = tutto ciò che non è un comando o un contenuto da usare (pulsanti, link, campi, menu, promemoria, lingua, lettore, barra, piè di pagina)
+  var NOT_EMPTY = "button, a, input, select, textarea, label, .ag__it, .ag__ask, .lang, .music, .round-link, .wall, .site-footer, [role=radio], [role=slider]";
+  // In fase di cattura: così il clic che ha appena rimpicciolito l'agenda (sul velo) non la reingrandisce subito
+  document.addEventListener("click", function (e) {
+    if (!prefs.zm || !page.classList.contains("is-entered") || page.classList.contains("is-zoomed")) return;
+    if (!document.getElementById("ag-ask").hidden) return;
+    if (e.target.closest && e.target.closest(NOT_EMPTY)) return;
+    setZoomed(true);
+  }, true);
 
   zoomBox.addEventListener("click", function (e) {
     var b = e.target.closest(".ag__size");
