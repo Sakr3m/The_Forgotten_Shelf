@@ -95,26 +95,26 @@
   text-transform: uppercase;
   color: var(--t-text);
   text-shadow: 0 0 10px rgba(var(--t-halo-rgb), 0.55);
-  animation: hint-blink 1.8s ease-in-out infinite;
+  animation: hint-blink 1.5s ease-in-out infinite;
 }
 
 @keyframes hint-blink {
-  0%, 100% { opacity: 0.15; }
-  50%      { opacity: 1; }
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.15; }
 }
 
 /* "Clicca per entrare" compare per ultimo: dopo il secondo di dissolvenza della pagina (css/base.css) o del logo (Ni'Arh),
-   con una sua dissolvenza di mezzo secondo (--fade-ms / 2). Parte quando la pagina inizia a comparire (finiti i font).
-   Il lampeggio parte 0,6 s prima, così alla fine della dissolvenza (1,5 s) è esattamente al massimo (metà del ciclo di 1,8 s)
-   e prosegue senza salti; la dissolvenza, messa dopo, vince finché dura. */
+   con una sua dissolvenza di 0,75 s (--fade-ms * 0.75). Parte quando la pagina inizia a comparire (finiti i font).
+   Il lampeggio dura 1,5 s per ciclo (0,75 s per spegnersi e 0,75 s per riaccendersi) e parte dal massimo: comincia nello stesso
+   istante in cui finisce la dissolvenza (1 s + 0,75 s = --fade-ms * 1.75), quindi la scritta, appena accesa, inizia subito a spegnersi. */
 @keyframes hint-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 
 html:not(.fonts-loading) .home__hint {
-  animation: hint-blink 1.8s ease-in-out calc(var(--fade-ms) * 0.6) infinite,
-             hint-in calc(var(--fade-ms) * 0.5) ease var(--fade-ms) backwards;
+  animation: hint-blink 1.5s ease-in-out calc(var(--fade-ms) * 1.75) infinite,
+             hint-in calc(var(--fade-ms) * 0.75) ease var(--fade-ms) backwards;
 }
 
 /* Messaggio mostrato a chi apre il sito da telefono/tablet */
