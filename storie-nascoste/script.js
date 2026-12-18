@@ -29,7 +29,7 @@
   var ZOOM = 1.5;          // ingrandimento
   var WANDER = 170 / 1920; // velocità di giro (larghezze al secondo)
   var READ = 115 / 1920;   // velocità di lettura (prima 135, circa il 15% più lenta)
-  var LIFE = [8, 20];      // dopo quanti secondi una frase non ancora trovata sparisce e ne nasce un'altra altrove
+  var LIFE = [10, 20];      // dopo quanti secondi una frase non ancora trovata sparisce e ne nasce un'altra altrove
   var OUT = 1;             // dissolvenza della frase che sparisce o nasce (secondi)
 
   var entered = false;
