@@ -330,49 +330,9 @@
     }
   });
 
-  /* ---------- 4) Finestra "Nuova partita": scelta della modalita' ---------- */
+  /* ---------- 4) Nuova partita: parte subito la storia (il pulsante si sblocca con la modalita' creatore) ---------- */
 
-  var modal = document.getElementById("ng-modal");
-  var modalOpener = null;
-
-  var modalTimer = 0;
-
-  function openModal(opener) {
-    modalOpener = opener;
-    window.clearTimeout(modalTimer);
-    modal.classList.remove("is-leaving");
-    modal.hidden = false;
-    void modal.offsetWidth; // reflow: il fade-in parte davvero
-    modal.classList.add("is-open");
-    var first = modal.querySelector(".ng__mode:not(:disabled)") || document.getElementById("ng-close");
-    if (first) first.focus({ preventScroll: true });
-  }
-
-  function closeModal(slowMs) { // slowMs: dissolvenza lunga, usata quando si parte con Adventure
-    if (modal.hidden || modal.classList.contains("is-leaving")) return;
-    var slow = typeof slowMs === "number";
-    if (slow) modal.classList.add("is-leaving");
-    modal.classList.remove("is-open");
-    modalTimer = window.setTimeout(function () {
-      modal.hidden = true;
-      modal.classList.remove("is-leaving");
-    }, slow ? slowMs : reduceMotion ? 0 : 250);
-    if (modalOpener) modalOpener.focus({ preventScroll: true });
-  }
-
-  menu.querySelector('[data-action="new"]').addEventListener("click", function (e) { openModal(e.currentTarget); });
-  document.getElementById("ng-close").addEventListener("click", function () { closeModal(); });
-  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); }); // clic fuori dalla finestra
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeModal();
-    // il focus resta dentro la finestra finche' e' aperta
-    if (e.key === "Tab" && !modal.hidden) {
-      var f = Array.prototype.slice.call(modal.querySelectorAll("button:not(:disabled)"));
-      var i = f.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
-    }
-  });
+  var newBtn = menu.querySelector('[data-action="new"]');
 
   /* ---------- 5) Riquadri storia ---------- */
 
@@ -579,7 +539,6 @@
         afterPicture(run, PICTURE_MS);
       });
     }
-    closeModal(OUT_MS);
     menu.inert = true;
     clearOverlays();
     picture.classList.remove("is-in");
@@ -1215,13 +1174,9 @@
 
   NODES.forEach(function (el, i) { if (i) el.addEventListener("click", function () { goTo(i); }); });
 
-  // Adventure e Onward partono allo stesso modo; la scelta resta in body[data-ng-mode] ("adventure" o "onward") per le regole che verranno
-  ["adventure", "onward"].forEach(function (mode) {
-    modal.querySelector('[data-mode="' + mode + '"]').addEventListener("click", function () {
-      document.body.setAttribute("data-ng-mode", mode);
-      SAVE.reset(); NGB.resetParty(); // una nuova partita non eredita il falo' ne' i PV di prima
-      openStory();
-    });
+  newBtn.addEventListener("click", function () {
+    SAVE.reset(); NGB.resetParty(); // una nuova partita non eredita il falo' ne' i PV di prima
+    openStory();
   });
   // il tocco: se ne va e compare la striscia con la scritta; poco dopo il riquadro accetta il clic per andare avanti
   tap.addEventListener("click", function () {
@@ -1245,16 +1200,15 @@
   var creatorState = document.getElementById("ng-creator-state");
 
   // Modalita' creatore: sempre OFF al caricamento della pagina (non si salva).
-  // Per accenderla serve la password; da ON, Adventure e Onward si sbloccano.
+  // Per accenderla serve la password; da ON, "Nuova partita" si sblocca.
   var CREATOR_PASS = "1324";
-  var modeBtns = document.querySelectorAll(".ng__mode");
 
   function setCreator(on) {
     window.TFS_CREATOR = !!on; // il gioco leggera' questo valore per i viaggi rapidi
     document.body.classList.toggle("creator-mode", !!on);
     creatorBtn.setAttribute("aria-checked", on ? "true" : "false");
     creatorState.textContent = on ? "ON" : "OFF";
-    Array.prototype.forEach.call(modeBtns, function (m) { m.disabled = !on; });
+    newBtn.disabled = !on; // senza modalita' creatore la nuova partita resta bloccata
   }
   setCreator(false);
   creatorBtn.addEventListener("click", function () {
@@ -1290,6 +1244,5 @@
     }
   });
 
-  // Onward (data-mode="onward") resta spenta.
   // Le altre voci (continue, load-external) neppure: qui si collegano le azioni.
 })();

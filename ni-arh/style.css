@@ -255,20 +255,24 @@
 .ng__item::before { left: calc(1.04167 * var(--u)); }  /* 20 px dal bordo */
 .ng__item::after  { right: calc(1.04167 * var(--u)); }
 
-.ng__item:hover,
-.ng__item:focus-visible {
+.ng__item:not(:disabled):hover,
+.ng__item:focus-visible:not(:disabled) {
   color: var(--t-bright);
   text-shadow: 0 0 calc(0.72917 * var(--u)) rgba(180, 125, 70, 0.75);
   background: linear-gradient(90deg, rgba(110, 76, 44, 0) 0%, rgba(110, 76, 44, 0.3) 50%, rgba(110, 76, 44, 0) 100%);
   outline: none;
 }
 
-.ng__item:hover::before,
-.ng__item:hover::after,
-.ng__item:focus-visible::before,
-.ng__item:focus-visible::after {
+.ng__item:not(:disabled):hover::before,
+.ng__item:not(:disabled):hover::after,
+.ng__item:focus-visible:not(:disabled)::before,
+.ng__item:focus-visible:not(:disabled)::after {
   opacity: 1;
 }
+
+/* Voce non disponibile (Nuova partita senza modalita' creatore): spenta e barrata */
+.ng__item:disabled { cursor: not-allowed; }
+.ng__item:disabled .ng__text { opacity: 0.45; text-decoration: line-through; text-decoration-thickness: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .logo__halo,
@@ -553,61 +557,6 @@
 .ng__close:hover,
 .ng__close:focus-visible { color: var(--t-bright); outline: none; }
 
-.ng__modes {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  gap: calc(1.5625 * var(--u)); /* 30 px */
-}
-
-.ng__mode {
-  flex: 1;
-  min-width: 0;
-  padding: calc(1.04167 * var(--u)); /* 20 px */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: calc(1.04167 * var(--u)); /* 20 px */
-  text-align: center;
-  color: var(--t-dim);
-  background: transparent;
-  border: 2px solid var(--t-edge);
-  cursor: pointer;
-  transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-/* Modalita' non ancora disponibili: spente e col nome barrato; la descrizione resta leggibile */
-.ng__mode:disabled { cursor: not-allowed; color: var(--t-text); }
-.ng__mode:disabled .ng__mode-name { opacity: 0.45; text-decoration: line-through; text-decoration-thickness: 2px; }
-.ng__mode:disabled .ng__mode-desc { opacity: 0.8; }
-
-.ng__mode:not(:disabled):hover,
-.ng__mode:focus-visible {
-  color: var(--t-bright);
-  background: rgba(var(--t-main-rgb), 0.08);
-  box-shadow: 0 0 calc(1.5625 * var(--u)) rgba(var(--t-halo-rgb), 0.3);
-  outline: none;
-}
-
-.ng__mode-name {
-  font-family: "TFS Stencil", "Cormorant Garamond", var(--serif);
-  font-size: calc(1.82292 * var(--u)); /* 35 px */
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.ng__mode-desc {
-  text-wrap: balance; /* due righe di lunghezza simile: niente parola sola a capo */
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: calc(1.04167 * var(--u)); /* 20 px */
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  opacity: 0.7;
-  line-height: calc(1.30208 * var(--u)); /* 25 px */
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ng__modal { transition: none; }
 }
@@ -617,8 +566,6 @@
 
 /* dentro la cornice: margini come nella bozza approvata e riquadri delle modalità più discreti, così le crepe non li toccano */
 .ng__dialog { padding: calc(2.08333 * var(--u)) calc(3.125 * var(--u)) calc(3.38542 * var(--u)); } /* 40, 60, 65 px */
-.ng__mode { border: 1px solid #6e4c2c; }
-.ng__mode:not(:disabled):hover, .ng__mode:not(:disabled):focus-visible { border-color: var(--t-bright); }
 
 /* opzioni: una riga per opzione, stesso stile dei riquadri delle modalità */
 .ng__opts { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: calc(1.04167 * var(--u)); } /* 20 px */
