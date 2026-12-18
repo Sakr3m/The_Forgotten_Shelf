@@ -771,8 +771,10 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
    La tavola resta dietro e si sfoca (0,5 s); sopra si apre un grande riquadro con zoom e dissolvenza (0,45 s). La scena e' uno schermo virtuale 1920x1080 che script.js scala. */
 .ng__board.is-away { pointer-events: none; filter: blur(14px); }
 
-.ngb { position: absolute; inset: 0; z-index: 5; overflow: hidden; opacity: 0; transition: opacity 0.5s ease; font-family: "Cormorant Garamond", var(--serif); font-weight: 700; color: #bf9f7a; }
+.ngb { position: absolute; inset: 0; z-index: 30; overflow: hidden; opacity: 0; transition: opacity 0.5s ease; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); /* sopra i pulsanti della pagina, e tutto quello che sta sotto (tavola e pulsanti) e sfocato */ font-family: "Cormorant Garamond", var(--serif); font-weight: 700; color: #bf9f7a; }
 .ngb.is-in { opacity: 1; }
+/* con il riquadro aperto la pagina sale sopra i pulsanti fissi (lettore, lingua, pallini, barra in basso): finiscono sotto il riquadro e sfocati insieme alla tavola */
+body:has(.ngb:not([hidden])) .ng { z-index: 20; }
 .ngb[hidden] { display: none; }
 .ngb__stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
 .ngb__scene { position: absolute; inset: 0; transform: scale(0.94); transition: transform 0.5s ease-out; }
