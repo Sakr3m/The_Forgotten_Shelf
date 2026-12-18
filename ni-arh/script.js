@@ -1243,19 +1243,25 @@
   var optTimer = 0;
   var creatorBtn = document.getElementById("ng-creator");
   var creatorState = document.getElementById("ng-creator-state");
-  var CREATOR_KEY = "tfs-ni-arh-creator";
 
-  function setCreator(on, save) {
+  // Modalita' creatore: sempre OFF al caricamento della pagina (non si salva).
+  // Per accenderla serve la password; da ON, Adventure e Onward si sbloccano.
+  var CREATOR_PASS = "1324";
+  var modeBtns = document.querySelectorAll(".ng__mode");
+
+  function setCreator(on) {
     window.TFS_CREATOR = !!on; // il gioco leggera' questo valore per i viaggi rapidi
     document.body.classList.toggle("creator-mode", !!on);
     creatorBtn.setAttribute("aria-checked", on ? "true" : "false");
     creatorState.textContent = on ? "ON" : "OFF";
-    if (save) { try { localStorage.setItem(CREATOR_KEY, on ? "1" : "0"); } catch (err) {} }
+    Array.prototype.forEach.call(modeBtns, function (m) { m.disabled = !on; });
   }
-  var savedCreator = false;
-  try { savedCreator = localStorage.getItem(CREATOR_KEY) === "1"; } catch (err) {}
-  setCreator(savedCreator, false);
-  creatorBtn.addEventListener("click", function () { setCreator(!window.TFS_CREATOR, true); });
+  setCreator(false);
+  creatorBtn.addEventListener("click", function () {
+    if (window.TFS_CREATOR) { setCreator(false); return; }
+    var pw = window.prompt("Password");
+    if (pw !== null && pw.trim() === CREATOR_PASS) setCreator(true);
+  });
 
   function openOptions(opener) {
     optOpener = opener;
