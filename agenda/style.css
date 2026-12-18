@@ -523,8 +523,8 @@ body[data-theme="parchment"] {
   visibility: hidden;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.ag__size[data-zoom="1"]   { font-size: calc(20 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 65 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
-.ag__size[data-zoom="1.5"] { font-size: calc(30 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 65 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
+.ag__size[data-zoom="1"]   { font-size: calc(20 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 65 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
+.ag__size[data-zoom="1.5"] { font-size: calc(30 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 65 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
 .ag__zoom:hover .ag__size,
 .ag__zoom:has(:focus-visible) .ag__size {
   opacity: 1;
