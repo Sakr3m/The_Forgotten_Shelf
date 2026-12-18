@@ -326,16 +326,22 @@
 /* rombi pieni di rame sugli angoli: 25 px di larghezza e altezza, centrati sull'angolo esterno */
 .ng__gem {
   position: absolute;
-  width: calc(1.30208 * var(--u));   /* 25 px */
-  height: calc(1.30208 * var(--u));
+  width: calc(1.5625 * var(--u));   /* 30 px */
+  height: calc(1.5625 * var(--u));
   background: #b87333;
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   pointer-events: none;
 }
-.ng__gem--tl { left: calc(-0.65104 * var(--u)); top: calc(-0.65104 * var(--u)); }
-.ng__gem--tr { right: calc(-0.65104 * var(--u)); top: calc(-0.65104 * var(--u)); }
-.ng__gem--bl { left: calc(-0.65104 * var(--u)); bottom: calc(-0.65104 * var(--u)); }
-.ng__gem--br { right: calc(-0.65104 * var(--u)); bottom: calc(-0.65104 * var(--u)); }
+.ng__gem--tl { left: calc(-0.651042 * var(--u)); top: calc(-0.651042 * var(--u)); }
+.ng__gem--tr { right: calc(-0.651042 * var(--u)); top: calc(-0.651042 * var(--u)); }
+.ng__gem--bl { left: calc(-0.651042 * var(--u)); bottom: calc(-0.651042 * var(--u)); }
+.ng__gem--br { right: calc(-0.651042 * var(--u)); bottom: calc(-0.651042 * var(--u)); }
+/* ghirigori della cornice, come lo stile Ni'Arh dell'Agenda: sul bordo in alto un rombo con 3 pallini per lato;
+   insieme ai rombi sugli angoli. Misure in px a 1920x1080 (1 px = 0,0520833 u) */
+.ng__box { --p1: calc(0.0520833 * var(--u)); }
+.ng__orn { position: absolute; z-index: 3; left: 50%; top: calc(1.5 * var(--p1)); transform: translate(-50%, -50%); display: flex; align-items: center; gap: calc(10 * var(--p1)); padding: 0 calc(15 * var(--p1)); background: #0b0806; pointer-events: none; }
+.ng__orn i { flex: none; width: calc(7.5 * var(--p1)); height: calc(7.5 * var(--p1)); border-radius: 50%; background: rgba(184,115,51,0.85); }
+.ng__orn b { flex: none; width: calc(25 * var(--p1)); height: calc(25 * var(--p1)); background: #d9a05f; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .ng__story .ng__picture { opacity: 0; }
 .ng__story .ng__picture.is-in { opacity: 1; transition: opacity 2s ease; }
 
@@ -389,8 +395,8 @@
   content: "";
   position: absolute;
   z-index: -1; /* uno strato sotto le lettere, centrato sulla scritta: sfuma uguale in ogni direzione */
-  top: calc(-0.78125 * var(--u));    /* 15 px oltre le parole, sopra e sotto */
-  bottom: calc(-0.78125 * var(--u));
+  top: calc(-0.65104 * var(--u));    /* 15 px oltre le parole, sopra e sotto */
+  bottom: calc(-0.65104 * var(--u));
   left: calc(-2.60417 * var(--u));   /* 50 px ai lati */
   right: calc(-2.60417 * var(--u));
   border-radius: 50%  / 40%;
@@ -668,12 +674,13 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
 
 .ng__board { opacity: 0; }
 .ng__board[hidden] { display: none; }
-.ng__board.is-in { opacity: 1; transition: opacity 1s ease; }
+.ng__board.is-in { opacity: 1; transition: opacity 1s ease, filter 0.5s ease; }
 
 /* 1000 px di larghezza: la zona dove si gioca. I pallini sono da 50 px, come quelli in basso a sinistra */
 .ng__track {
   --node: 2.60417vw;      /* 50 px */
   --run: 52.08333vw;      /* 1000 px */
+  --s: calc((var(--run) - var(--node)) / 3); /* passo tra un pallino e il successivo: A, B, C, D a distanza uguale */
   position: relative;
   width: var(--run);
   height: var(--node);
@@ -690,19 +697,34 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   background: rgba(0, 0, 0, 0.55);
   border: 2px solid #b87333;
   border-radius: 50%;
-  cursor: pointer;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+  pointer-events: none; /* si può cliccare solo il pallino successivo (.is-next), a tavola pronta */
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.8s ease;
 }
-.ng__node--b { left: auto; right: 0; }
-.ng__node:hover, .ng__node:focus-visible { border-color: var(--t-bright); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
+/* B, C e D sono scontri: niente cerchio, solo l'immagine del mostro (A resta un pallino vuoto) */
+.ng__node--fight { display: block; background: none; border: 0; border-radius: 0; color: #b87333; }
+.ng__node--fight svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ng__mk { fill: none; stroke: currentColor; stroke-width: 1.92; stroke-linejoin: round; stroke-linecap: round; }
+.ng__mk--t { stroke-width: 1.5; }
+.ng__mk-d { fill: currentColor; }
+.ng__node--fight svg { transition: filter 0.25s ease; }
+.ng__board.is-ready .ng__node--fight.is-next:hover svg, .ng__board.is-ready .ng__node--fight.is-next:focus-visible svg { filter: drop-shadow(0 0 0.6vw rgba(var(--t-glow-rgb), 0.7)); }
+.ng__board.is-ready .ng__node.ng__node--fight.is-next:hover, .ng__board.is-ready .ng__node.ng__node--fight.is-next:focus-visible { box-shadow: none; color: var(--t-bright); }
+.ng__node[style*="--n"] { left: calc(var(--s) * var(--n)); }
+.ng__board.is-ready .ng__node.is-next { pointer-events: auto; cursor: pointer; }
+.ng__board.is-ready .ng__node.is-next:hover, .ng__board.is-ready .ng__node.is-next:focus-visible { border-color: var(--t-bright); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
 
-/* linea tratteggiata tra i due pallini */
+/* C e D (e le strade per arrivarci) non sono ancora raggiungibili: semi invisibili, poi si rivelano */
+.ng__node.is-future, .ng__path.is-future, .ng__label.is-future { opacity: 0.22; }
+
+/* linea tratteggiata tra un pallino e il successivo */
 .ng__path {
   position: absolute;
-  left: calc(var(--node) + 0.8vw);
-  right: calc(var(--node) + 0.8vw);
+  left: calc(var(--s) * var(--i) + var(--node) + 0.8vw);
+  width: calc(var(--s) - var(--node) - 1.6vw);
   top: calc(var(--node) / 2 - 1px);
   border-top: 2px dashed rgba(184, 115, 51, 0.7);
+  transition: opacity 0.8s ease;
 }
 
 .ng__label {
@@ -714,9 +736,9 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   font-size: 1.04167vw; /* 20 px */
   font-weight: 700;
   color: var(--t-text);
+  left: calc(var(--s) * var(--n));
+  transition: opacity 0.8s ease;
 }
-.ng__label--a { left: 0; }
-.ng__label--b { right: 0; }
 
 /* la pedina sta sul pallino A (stessa larghezza del pallino, così per andare su B basta spostarla di tutta la corsa meno un pallino) */
 .ng__pawn {
@@ -729,14 +751,154 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  transition: transform 2s ease-in-out;
+  transition: transform 1.4s ease-in-out;
 }
 .ng__pawn svg { display: block; width: 1.35vw; height: 1.9vw; overflow: visible; fill: #f3e2c8; stroke: #6e4c2c; stroke-width: 0.8; stroke-linejoin: round; }
-.ng__pawn[data-at="b"] { transform: translateX(calc(var(--run) - var(--node))); }
-.ng__pawn.is-moving .ng__pawn-body { animation: ng-hop 0.5s ease-in-out 4; }
+.ng__pawn { transform: translateX(calc(var(--s) * var(--at, 0))); } /* --at = 0, 1, 2, 3 per A, B, C, D (lo imposta lo script) */
+.ng__pawn.is-moving .ng__pawn-body { animation: ng-hop 0.4667s ease-in-out 3; }
 @keyframes ng-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .ng__pawn { transition: none; }
   .ng__pawn.is-moving .ng__pawn-body { animation: none; }
 }
+
+
+/* ---------- Nuvoletta del personaggio ---------- */
+.ng__bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 1.5625vw); /* 30 px sopra il cerchietto (la codina occupa gli ultimi 10 px) */
+  box-sizing: border-box;
+  width: 14.0625vw; /* 270 px */
+  height: 3.125vw; /* 60 px */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.75vw;
+  text-align: center;
+  font-family: "TFS Comic", "Cormorant Garamond", var(--serif); /* da fumetto; fuori dal latino ricade sui font del sito */
+  font-size: 0.78125vw; /* 15 px */
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--t-text);
+  background: rgba(11, 8, 6, 0.95);
+  border: 1px solid #6e4c2c;
+  box-shadow: 0 0 1.2vw rgba(var(--t-halo-rgb), 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(0.4vw);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+  pointer-events: none;
+  cursor: pointer;
+}
+.ng__bw { animation: ng-bw 0.2s ease both; }
+@keyframes ng-bw { from { opacity: 0; } to { opacity: 1; } }
+.ng__bubble.is-in { opacity: 1; visibility: visible; transform: translateX(-50%); transition-delay: 0s; pointer-events: auto; }
+.ng__bubble::after { /* la codina verso il personaggio */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.38vw;
+  width: 0.7vw;
+  height: 0.7vw;
+  background: #0b0806;
+  border-right: 1px solid #6e4c2c;
+  border-bottom: 1px solid #6e4c2c;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* ---------- Combattimento ----------
+   La tavola resta dietro e si sfoca (0,5 s); sopra si apre un grande riquadro con zoom e dissolvenza (0,45 s). La scena e' uno schermo virtuale 1920x1080 che script.js scala. */
+.ng__board.is-away { pointer-events: none; filter: blur(14px); }
+
+.ngb { position: absolute; inset: 0; z-index: 5; overflow: hidden; opacity: 0; transition: opacity 0.5s ease; font-family: "Cormorant Garamond", var(--serif); font-weight: 700; color: #bf9f7a; }
+.ngb.is-in { opacity: 1; }
+.ngb[hidden] { display: none; }
+.ngb__stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.ngb__scene { position: absolute; inset: 0; transform: scale(0.94); transition: transform 0.5s ease-out; }
+.ngb.is-in .ngb__scene { transform: none; }
+.ngb__stencil { font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); letter-spacing: 0.14em; text-transform: uppercase; }
+.ngb__panel { position: absolute; left: 60px; top: 40px; width: 1800px; height: 1000px; box-sizing: border-box; overflow: hidden; background: rgba(11,8,6,0.9); border: 2px solid #b87333; box-shadow: 0 0 60px rgba(0,0,0,0.7), 0 0 30px rgba(200,147,90,0.12); }
+/* cornice del riquadro: stessi ghirigori del riquadro storia (rombi sugli angoli, filetto interno, rombo con pallini in alto) */
+.ngb__deco { position: absolute; left: 60px; top: 40px; width: 1800px; height: 1000px; pointer-events: none; z-index: 1; }
+.ngb__gem { position: absolute; width: 30px; height: 30px; background: #b87333; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.ngb__gem--tl { left: -12.5px; top: -12.5px; }
+.ngb__gem--tr { right: -12.5px; top: -12.5px; }
+.ngb__gem--bl { left: -12.5px; bottom: -12.5px; }
+.ngb__gem--br { right: -12.5px; bottom: -12.5px; }
+.ngb__orn { position: absolute; left: 50%; top: 1px; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 0 15px; background: #0b0806; }
+.ngb__orn i { flex: none; width: 7.5px; height: 7.5px; border-radius: 50%; background: rgba(184,115,51,0.85); }
+.ngb__orn b { flex: none; width: 25px; height: 25px; background: #d9a05f; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.ngb__floor { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 62%, rgba(184,115,51,0.14) 0%, rgba(0,0,0,0) 60%); }
+.ngb__win { position: absolute; box-sizing: border-box; background: rgba(11,8,6,0.94); border: 1px solid #6e4c2c; box-shadow: 0 0 30px rgba(200,147,90,0.16); }
+
+.ngb__msg { left: 460px; top: 70px; width: 1000px; height: 100px; display: flex; align-items: center; justify-content: center; padding: 0 34px; text-align: center; font-size: 36px; line-height: 1.25; color: #efd9b4; }
+
+/* personaggi (a sinistra) e mostri (a destra): pallini 50x50 a terra, creati da script.js. Al posto del pallino andra' la GIF. */
+.ngb__unit { position: absolute; z-index: 1; width: 50px; height: 50px; }
+.ngb__mover { width: 100%; height: 100%; transition: transform 0.22s ease-out; }
+.ngb__bob { width: 100%; height: 100%; animation: ngb-bob 2.6s ease-in-out infinite; }
+.ngb__bob--hero { animation-duration: 1.8s; }
+@keyframes ngb-bob { 50% { transform: translateY(-6px); } }
+.ngb__ball { display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 2px solid #b87333; }
+.ngb__ball--hero { background: #efd9b4; }
+.ngb__ball--mon { background: #3a1a12; border-color: #8a4630; }
+.ngb__shadow { position: absolute; left: -10%; right: -10%; bottom: -8px; height: 14px; border-radius: 50%; background: rgba(0,0,0,0.55); z-index: -1; }
+.ngb__lunge { transform: translate(var(--lx, 0px), var(--ly, 0px)); }
+.ngb__hit { animation: ngb-hit 0.38s linear; }
+@keyframes ngb-hit { 0%, 100% { transform: translateX(0); filter: none; } 15% { transform: translateX(-16px); filter: brightness(2.4); } 35% { transform: translateX(14px); } 55% { transform: translateX(-10px); filter: brightness(1.6); } 75% { transform: translateX(6px); } }
+.ngb__dead { opacity: 0; transition: opacity 1s ease; }
+.ngb__unit.is-dead .ngb__nameplate { opacity: 0; transition: opacity 0.6s ease; }
+.ngb__unit.is-ko { opacity: 0.3; }
+.ngb__unit.is-ko .ngb__bob { animation: none; }
+.ngb__hname { position: absolute; left: 50%; top: 68px; transform: translateX(-50%); white-space: nowrap; font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); letter-spacing: 0.14em; text-transform: uppercase; font-size: 20px; color: #bf9f7a; }
+.ngb__nameplate { position: absolute; left: 50%; top: -70px; width: 300px; transform: translateX(-50%); text-align: center; font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); letter-spacing: 0.14em; text-transform: uppercase; font-size: 24px; color: #efd9b4; }
+.ngb__nameplate .ngb__bar2 { margin-top: 6px; height: 14px; }
+.ngb__mon.is-target { cursor: pointer; }
+.ngb__mon.is-target::after { content: ""; position: absolute; inset: -20px; }
+.ngb__mon.is-target .ngb__ball { border-color: #efd9b4; box-shadow: 0 0 18px rgba(239,217,180,0.6); }
+
+.ngb__cmd { background: transparent; border: 1px solid #6e4c2c; cursor: pointer; font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; color: #bf9f7a; transition: color 0.2s, border-color 0.2s, background 0.2s; }
+.ngb__cmd:hover:not(:disabled), .ngb__cmd:focus-visible { color: #efd9b4; border-color: #efd9b4; background: rgba(184,115,51,0.12); outline: none; }
+.ngb__cmd:disabled { opacity: 0.35; cursor: default; }
+.ngb__cmd small { font-family: "Cormorant Garamond", var(--serif); font-size: 20px; letter-spacing: 0.02em; text-transform: none; color: #8c7358; }
+/* comandi dietro al personaggio di turno (la posizione la mette script.js): pallino 50x50 con icona, nome a sinistra */
+.ngb__cmds { position: absolute; width: 240px; height: 120px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 3; }
+.ngb__cmds.is-on { opacity: 1; pointer-events: auto; }
+.ngb__cb { position: absolute; right: 0; width: 240px; height: 50px; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 14px; padding: 0; background: transparent; border: 0; cursor: pointer; color: #b87333; transition: color 0.2s; }
+.ngb__cb[data-c="attack"] { top: 0; }
+.ngb__cb[data-c="skill"] { top: 70px; }
+.ngb__cl { font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: #bf9f7a; transition: color 0.2s; }
+.ngb__ci { flex: none; width: 50px; height: 50px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 50%; background: rgba(0,0,0,0.55); transition: border-color 0.2s, box-shadow 0.2s; }
+.ngb__ci svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.ngb__cb:hover:not(:disabled), .ngb__cb:focus-visible { color: #efd9b4; outline: none; }
+.ngb__cb:hover:not(:disabled) .ngb__cl, .ngb__cb:focus-visible .ngb__cl { color: #efd9b4; }
+.ngb__cb:hover:not(:disabled) .ngb__ci, .ngb__cb:focus-visible .ngb__ci { box-shadow: 0 0 16px rgba(230,160,100,0.45); }
+.ngb__cb:disabled { opacity: 0.35; cursor: default; }
+.ngb__sub { display: none; left: 90px; top: 640px; width: 330px; height: 90px; flex-direction: column; gap: 8px; padding: 12px; z-index: 3; }
+.ngb__sub.is-open { display: flex; }
+.ngb__sub .ngb__cmd { flex: 1; font-size: 25px; text-align: left; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+
+.ngb__status { left: 560px; top: 800px; width: 800px; height: 170px; padding: 16px 24px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.ngb__h { display: flex; align-items: center; gap: 16px; padding: 8px 12px; border: 1px solid transparent; transition: border-color 0.2s, background 0.2s; }
+.ngb__h.is-turn { border-color: #b87333; background: rgba(184,115,51,0.1); }
+.ngb__h.is-ko { opacity: 0.4; }
+.ngb__h b { width: 150px; font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-weight: 700; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: #efd9b4; }
+.ngb__h span { width: 130px; text-align: right; font-size: 26px; color: #efd9b4; font-variant-numeric: lining-nums tabular-nums; }
+.ngb__bar2 { flex: 1; height: 20px; background: #1a120c; border: 1px solid #6e4c2c; overflow: hidden; box-sizing: border-box; }
+.ngb__f { height: 100%; width: 100%; transition: width 0.5s ease; }
+.ngb__f--hp { background: linear-gradient(#d9ad55, #8f6a2a); }
+.ngb__f--mh { background: linear-gradient(#bd5036, #6e2a1c); }
+
+.ngb__fx { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.ngb__dmg { position: absolute; font-family: "TFS Stencil", var(--serif); font-size: 64px; color: #f3e2c8; text-shadow: 0 0 12px #000, 0 0 4px #b87333; animation: ngb-up 1s ease-out forwards; }
+.ngb__dmg--heal { color: #9fd4a0; }
+.ngb__dmg--take { color: #ffb18a; }
+@keyframes ngb-up { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-90px); } }
+
+.ngb__result { left: 560px; top: 330px; width: 800px; height: 340px; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; z-index: 6; text-align: center; }
+.ngb__result.is-open { display: flex; }
+.ngb__result h2 { margin: 0; font-size: 56px; font-weight: 700; color: #efd9b4; }
+.ngb__result p { margin: 0; font-size: 30px; }
+.ngb__result .ngb__cmd { padding: 10px 44px; }

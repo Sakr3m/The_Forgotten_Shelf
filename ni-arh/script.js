@@ -382,9 +382,10 @@
     { image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: ["ng.story1"], look: 0 },
     // auto: la scritta compare da sola 1 s dopo l'immagine (niente tocco); più frasi = un clic per passare alla successiva
     { image: "Ni'Arh/Storia Atto 1/Terremoto Atto 1.jpeg", text: ["ng.story2a", "ng.story2b", "ng.story2c"], auto: true, look: 1 },
-    // look = numero del filtro in style.css (data-look). La 4 segue la 3 senza pausa: stesso filtro, taglio netto, la scritta non sparisce
+    // look = numero del filtro in style.css (data-look). La 4 segue la 3 senza pausa: stesso filtro, taglio netto, la scritta non sparisce.
+    // swapAt: l'immagine della 4 non arriva con la sua prima frase ma quando inizia la frase numero swapAt (0 = la prima, 1 = la seconda)
     { image: "Ni'Arh/Storia Atto 1/Rifugio Atto 1.jpeg", text: ["ng.story3a", "ng.story3b"], auto: true, look: 2 },
-    { image: "Ni'Arh/Storia Atto 1/Rifugio Aperto Atto 1.jpeg", text: ["ng.story4a", "ng.story4b"], instant: true, look: 2 }
+    { image: "Ni'Arh/Storia Atto 1/Rifugio Aperto Atto 1.jpeg", text: ["ng.story4a", "ng.story4b"], instant: true, swapAt: 1, look: 2 }
   ];
 
   var story = document.getElementById("ng-story");
@@ -402,6 +403,7 @@
   var OUT_MS = 1500, PICTURE_MS = 2000, SWAP_MS = 500;
   var storyRun = 0; // cambia a ogni apertura/chiusura: un caricamento vecchio non fa più nulla
   var index = 0;
+  var pendingSwap = null; // immagine di un riquadro "instant" che aspetta la frase giusta (swapAt)
 
   // Carica l'immagine di un riquadro (una volta sola) e avvisa: true = c'è, false = non trovata
   var cache = {};
@@ -441,7 +443,6 @@
   }
 
   var part = 0;          // frase mostrata del riquadro attuale
-  var pendingSwap = null; // cambio d'immagine rimandato: parte nell'istante in cui comincia la frase successiva (riquadro 4)
   var phraseTimer = 0;
   var GUARD_MS = 1000;   // dopo una frase il clic-avanti riparte dopo 1 s: un doppio clic non salta la frase
 
@@ -509,10 +510,14 @@
     window.clearTimeout(phraseTimer);
     phraseTimer = window.setTimeout(function () {
       if (run !== storyRun || at !== index) return;
-      if (pendingSwap) { var swapNow = pendingSwap; pendingSwap = null; swapNow(); } // l'immagine nuova arriva proprio quando comincia a scriversi la frase
       renderWords(list[part]);
       words.classList.remove("is-out");
       armNext(run, at);
+      if (pendingSwap && pendingSwap.at === at && STORY[at].swapAt === part) { // l'immagine cambia di colpo quando inizia questa frase
+        frameEl.setAttribute("data-look", STORY[at].look);
+        if (pendingSwap.url) picture.src = pendingSwap.url;
+        pendingSwap = null;
+      }
     }, 500);
   }
 
@@ -527,7 +532,6 @@
     words.classList.remove("is-out");
     words.removeAttribute("data-i18n");
     part = 0;
-    pendingSwap = null;
     window.clearTimeout(phraseTimer);
   }
 
@@ -564,6 +568,7 @@
     var run = ++storyRun;
     var waiting = 2, url = null;
     index = 0;
+    pendingSwap = null;
     function step() {
       if (--waiting || run !== storyRun) return;
       place(url, function () {
@@ -589,10 +594,9 @@
     load(STORY[0]).then(function (u) { url = u; step(); });
   }
 
-  // Riquadro che prosegue il precedente: la scritta passa alla sua prima frase (sull'immagine vecchia) e l'immagine cambia di colpo quando comincia la seconda frase
+  // Riquadro che prosegue il precedente: la scritta passa alla prima frase della nuova e l'immagine cambia di colpo proprio quando quella frase finisce di comparire
   function goInstant() {
     var run = storyRun;
-    pendingSwap = null;
     index += 1;
     var at = index;
     next.hidden = true;
@@ -608,14 +612,16 @@
         if (run !== storyRun || at !== index) return;
         phraseTimer = window.setTimeout(function () {
           if (run !== storyRun || at !== index) return;
-          renderWords(phrasesOf(STORY[at])[0]);
+          var ms = renderWords(phrasesOf(STORY[at])[0]);
           words.classList.remove("is-out");
           armNext(run, at);
-          // la prima frase si scrive ancora sull'immagine vecchia; l'immagine cambia di colpo quando comincia la seconda (vedi nextPhrase)
-          pendingSwap = function () {
+          if (STORY[at].swapAt) { pendingSwap = { at: at, url: url }; return; } // l'immagine arrivera' con una frase successiva (vedi nextPhrase)
+          // altrimenti cambia di colpo nell'istante in cui la prima frase finisce di comparire
+          window.setTimeout(function () {
+            if (run !== storyRun || at !== index) return;
             frameEl.setAttribute("data-look", STORY[at].look);
             if (url) picture.src = url;
-          };
+          }, ms);
         }, 200);
       }
       var probe = new Image();
@@ -667,18 +673,341 @@
       board.hidden = false;
       void board.offsetWidth;
       board.classList.add("is-in");
+      enterBoard();
     }, OUT_MS);
   }
 
-  // Tavola: la pedina sta su A; il clic su B la porta lì. Il clic su A non fa nulla.
-  document.getElementById("ng-node-b").addEventListener("click", function () {
-    if (pawn.getAttribute("data-at") === "b" || pawn.classList.contains("is-moving")) return;
-    pawn.classList.add("is-moving");
-    pawn.setAttribute("data-at", "b");
-    window.setTimeout(function () { pawn.classList.remove("is-moving"); }, reduceMotion ? 0 : 2000);
-  });
+  // Tavola (modalità Onward, solo avanti): A, B, C, D. La pedina parte da A. Dopo un secondo compare la nuvoletta; quando si chiude
+  // (clic o 5 s) si può cliccare B. Arrivata su B, C o D la pedina fa partire un combattimento; finito quello, si rivela il pallino dopo e, se c'è un dialogo, si abilita solo quando finisce (vedi DIALOGS).
+  var NODES = ["ng-node-a", "ng-node-b", "ng-node-c", "ng-node-d"].map(function (id) { return document.getElementById(id); });
+  var PATHS = board.querySelectorAll(".ng__path");
+  var bubble = document.getElementById("ng-bubble");
+  var bubbleDone = false, moving = false;
+  var BUBBLE_DELAY = reduceMotion ? 0 : 1000, MOVE_MS = reduceMotion ? 0 : 1500, LINE_GAP = reduceMotion ? 0 : 250;
 
-  modal.querySelector('[data-mode="adventure"]').addEventListener("click", openStory);
+  function setNext(n) { NODES.forEach(function (el, i) { el.classList.toggle("is-next", i === n); }); }
+
+  // ---- Dialoghi (nuvoletta sopra la pedina) ----
+  // Dopo la storia ("start") e dopo ogni scontro ("fight1" = dopo B, "fight2" = dopo C, "fight3" = dopo D) puo' esserci un dialogo oppure no.
+  // Senza dialogo (lista vuota) il giocatore e' libero di muoversi. Con un dialogo il gioco e' bloccato: niente pallino successivo, niente
+  // ritorno indietro, finche' il dialogo non finisce. Ogni battuta e' { key: chiave di js/i18n.js, auto: ms (facoltativo) }: senza "auto"
+  // si va avanti solo con un clic. Il clic vale sul dialogo e su tutta l'area vuota (pallini compresi, che pero' non si muovono);
+  // i pulsanti della pagina (lettore audio, lingue, pulsanti in basso, ecc.) funzionano come sempre e NON fanno andare avanti il dialogo.
+  var DIALOGS = {
+    start: [{ key: "ng.bubble1" }],
+    fight1: [],
+    fight2: [],
+    fight3: []
+  };
+  var dlg = null; // il dialogo in corso, se c'e'
+
+  // i pulsanti, i link e le finestre della pagina: fuori dalla tavola di gioco
+  function isPageUi(t) {
+    if (!t || !t.closest) return false;
+    if (t.closest("#ng-options, #ng-menu")) return true;
+    return !!t.closest("button, a, input, select, summary, label, [role='button'], [role='option'], [role='menuitem']") && !t.closest("#ng-board");
+  }
+  function startDialog(name, delay, done) {
+    var lines = DIALOGS[name] || [];
+    if (!lines.length) { done(); return; }
+    dlg = { lines: lines, i: -1, done: done, timer: 0, busy: false };
+    board.classList.remove("is-ready");
+    setNext(-1);
+    dlg.timer = window.setTimeout(function () { showLine(0); }, delay);
+    document.addEventListener("click", dlgClick, true);
+  }
+  // La frase si scrive a parole: circa 0,5 s per una riga (36 caratteri), meno se e' piu' corta, di piu' se e' piu' lunga
+  function writeLine(el, text) {
+    var wrap = document.createElement("span"), parts = [], at = 0;
+    (text.match(/\S+\s*|\s+/g) || []).forEach(function (t) {
+      if (t.replace(/\s+$/, "").length > 8) Array.from(t).forEach(function (c) { parts.push(c); }); // testi senza spazi (cinese, giapponese): un carattere alla volta
+      else parts.push(t);
+    });
+    var total = reduceMotion ? 0 : Math.max(100, Math.round(500 * text.length / 36));
+    parts.forEach(function (p) {
+      var w = document.createElement("span");
+      w.className = "ng__bw";
+      w.textContent = p;
+      w.style.animationDelay = Math.round(total * at / Math.max(1, text.length)) + "ms";
+      wrap.appendChild(w);
+      at += p.length;
+    });
+    el.textContent = "";
+    el.appendChild(wrap);
+  }
+  function showLine(i) {
+    var d = dlg;
+    if (!d) return;
+    window.clearTimeout(d.timer);
+    d.i = i; d.busy = false;
+    var ln = d.lines[i];
+    bubble.setAttribute("data-i18n", ln.key); // cosi' segue anche il cambio di lingua
+    writeLine(bubble, (window.TFS_T && window.TFS_T(ln.key)) || bubble.textContent);
+    bubble.classList.add("is-in");
+    if (ln.auto) d.timer = window.setTimeout(advance, ln.auto);
+  }
+  function advance() {
+    var d = dlg;
+    if (!d || d.busy) return;
+    window.clearTimeout(d.timer);
+    var next = Math.max(d.i, 0) + 1; // un clic prima che la battuta compaia la salta
+    bubble.classList.remove("is-in");
+    if (next < d.lines.length) { d.busy = true; d.timer = window.setTimeout(function () { showLine(next); }, LINE_GAP); return; }
+    document.removeEventListener("click", dlgClick, true);
+    dlg = null;
+    d.done();
+  }
+  function dlgClick(e) {
+    if (!dlg || isPageUi(e.target)) return;
+    e.stopPropagation(); // il clic che fa andare avanti il dialogo non fa muovere la pedina
+    advance();
+  }
+
+  function enterBoard() {
+    if (bubbleDone) return;
+    bubbleDone = true;
+    startDialog("start", BUBBLE_DELAY, function () {
+      board.classList.add("is-ready"); // ora il giocatore puo' muoversi
+      setNext(1);
+    });
+  }
+
+  function goTo(n) {
+    if (dlg || moving || !NODES[n].classList.contains("is-next")) return;
+    moving = true;
+    setNext(-1);
+    pawn.classList.add("is-moving");
+    pawn.style.setProperty("--at", n);
+    pawn.setAttribute("data-at", "abcd".charAt(n));
+    window.setTimeout(function () { pawn.classList.remove("is-moving"); startBattle(n); }, MOVE_MS);
+  }
+
+  // Si arriva sul pallino e il combattimento parte subito, senza scelte: la tavola resta dietro e si sfoca (0,5 s), sopra si apre un grande
+  // riquadro (zoom e dissolvenza). A fine combattimento il riquadro si chiude e la tavola torna nitida.
+  // ---- Schermata di combattimento (segnaposto, solo italiano) ----
+  // Ordine: a ogni giro agiscono tutti, dal piu' veloce al piu' lento (la VEL decide solo l'ordine; a parita' prima i personaggi).
+  // Personaggi sempre a sinistra, mostri a destra. Danno = potenza x ATT x ATT / (ATT + DEF), x 0,9-1,1 a caso, x 1,5 se critico (10%), minimo 1.
+  // I PV dei personaggi restano da uno scontro all'altro (per ora non c'e' ancora il falo').
+  var NGB = (function () {
+    var root = document.getElementById("ngb"), stage = document.getElementById("ngb-stage");
+    var $ = function (id) { return document.getElementById("ngb-" + id); };
+    var sleep = function (ms) { return new Promise(function (r) { window.setTimeout(r, ms); }); };
+    var rand = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+    var alive = function (u) { return u.hp > 0; };
+    var SLOW = reduceMotion ? 0 : 1; // con "riduci movimento" niente corse e pause lunghe
+    var PARTY = [
+      { side: "h", name: "Xeron", max: 87, hp: 87, atk: 14, def: 10, vel: 8, skill: { name: "Astio", pot: 1.5 } },
+      { side: "h", name: "Faskel", max: 74, hp: 74, atk: 12, def: 8, vel: 12, skill: null }
+    ];
+    var LUPO = { name: "Lupo", max: 20, atk: 9, def: 4, vel: 6 }; // segnaposto del tutorial: una specie di lupo
+    var FIGHTS = [ { heroes: 1, mons: 1 }, { heroes: 1, mons: 1 }, { heroes: 1, mons: 1 } ]; // per ora c'e' solo Xeron: tre scontri 1 contro 1 (poi si aggiungeranno personaggi e mostri)
+    var INTRO = ["", "Un lupo ti sbarra la strada!", "Due lupi ti sbarrano la strada!", "Tre lupi ti sbarrano la strada!"];
+    var heroes = [], mons = [], snap = [], runId = 0, active = false, curFight = 1, onEnd = null, waiting = null, picking = null;
+
+    function fit() {
+      var w = window.innerWidth, h = window.innerHeight, s = Math.min(w / 1920, h / 1080);
+      stage.style.transform = "translate(" + ((w - 1920 * s) / 2) + "px," + ((h - 1080 * s) / 2) + "px) scale(" + s + ")";
+    }
+    window.addEventListener("resize", fit);
+
+    function say(t) { $("msg-text").textContent = t; }
+    function danni(v) { return v === 1 ? "1 danno" : v + " danni"; }
+    function ys(n) { return n === 1 ? [470] : n === 2 ? [405, 535] : [340, 470, 600]; }
+    function makeUnit(u, x, y) {
+      var h = u.side === "h", el = document.createElement("div");
+      el.className = "ngb__unit " + (h ? "ngb__hero" : "ngb__mon");
+      el.style.left = x + "px"; el.style.top = y + "px";
+      el.innerHTML = (h ? '<span class="ngb__hname"></span>' : '<div class="ngb__nameplate"><span></span><div class="ngb__bar2"><div class="ngb__f ngb__f--mh"></div></div></div>') +
+        '<div class="ngb__mover"><div class="ngb__bob' + (h ? " ngb__bob--hero" : "") + '"><i class="ngb__ball ngb__ball--' + (h ? "hero" : "mon") + '"></i></div></div><i class="ngb__shadow"></i>';
+      el.querySelector(h ? ".ngb__hname" : ".ngb__nameplate span").textContent = u.name;
+      u.el = el; u.x = x; u.y = y; u.mover = el.querySelector(".ngb__mover"); u.bob = el.querySelector(".ngb__bob");
+      if (!h) {
+        u.bar = el.querySelector(".ngb__f");
+        el.addEventListener("click", function () {
+          if (!picking || !alive(u)) return;
+          var r = picking; picking = null;
+          mons.forEach(function (m) { m.el.classList.remove("is-target"); });
+          r(u);
+        });
+      }
+      $("units").appendChild(el);
+    }
+    function renderAll() {
+      heroes.forEach(function (h) {
+        h.row.querySelector(".ngb__f").style.width = (100 * h.hp / h.max) + "%";
+        h.row.querySelector("span").textContent = h.hp + " / " + h.max;
+        h.row.classList.toggle("is-ko", h.hp <= 0); h.el.classList.toggle("is-ko", h.hp <= 0);
+      });
+      mons.forEach(function (m) { m.bar.style.width = (100 * Math.max(0, m.hp) / m.max) + "%"; });
+    }
+    function setTurn(h) { heroes.forEach(function (x) { x.row.classList.toggle("is-turn", x === h); }); }
+    function cmds(on, h) {
+      var box = $("cmdbox");
+      if (on && h) { box.style.left = (h.x - 300) + "px"; box.style.top = (h.y - 35) + "px"; } // dietro al personaggio, a sinistra
+      box.classList.toggle("is-on", !!on);
+      [].forEach.call(box.querySelectorAll(".ngb__cb"), function (b) {
+        b.disabled = !on || (b.getAttribute("data-c") === "skill" && !(h && h.skill));
+      });
+      if (!on) closeSub();
+    }
+    function closeSub() { var s = $("sub"); s.classList.remove("is-open"); s.innerHTML = ""; s.setAttribute("data-k", ""); }
+    function pop(txt, cls, el) {
+      var r = el.getBoundingClientRect(), st = stage.getBoundingClientRect(), k = st.width / 1920;
+      var d = document.createElement("div"); d.className = "ngb__dmg" + (cls ? " ngb__dmg--" + cls : ""); d.textContent = txt;
+      d.style.left = ((r.left - st.left) / k + (r.width / k) / 2 - 30) + "px"; d.style.top = ((r.top - st.top) / k - 60) + "px";
+      $("fx").appendChild(d); window.setTimeout(function () { d.remove(); }, 1000);
+    }
+    [].forEach.call(document.querySelectorAll("#ngb-cmdbox .ngb__cb"), function (b) {
+      var c = b.getAttribute("data-c");
+      b.addEventListener("click", function () {
+        if (!waiting) return;
+        if (c === "attack") { act("attack"); return; }
+        if (c === "skill") {
+          var sb = $("sub");
+          if (sb.classList.contains("is-open")) { closeSub(); return; }
+          var sk = waiting.hero.skill, o = document.createElement("button");
+          o.type = "button"; o.className = "ngb__cmd"; o.innerHTML = sk.name + "<small>Potenza " + String(sk.pot).replace(".", ",") + "</small>";
+          o.addEventListener("click", function () { act("skill"); });
+          sb.innerHTML = ""; sb.appendChild(o); sb.classList.add("is-open");
+        }
+      });
+    });
+
+    function reset(n, again) {
+      runId++; curFight = n; var f = FIGHTS[n - 1];
+      if (again) PARTY.forEach(function (h, i) { h.hp = snap[i]; }); else snap = PARTY.map(function (h) { return h.hp; });
+      heroes = PARTY.slice(0, f.heroes); mons = [];
+      for (var i = 0; i < f.mons; i++) mons.push({ side: "m", name: f.mons > 1 ? LUPO.name + " " + "ABC".charAt(i) : LUPO.name, hp: LUPO.max, max: LUPO.max, atk: LUPO.atk, def: LUPO.def, vel: LUPO.vel });
+      $("units").innerHTML = ""; $("status").innerHTML = "";
+      var hy = ys(heroes.length), my = ys(mons.length);
+      heroes.forEach(function (h, i) {
+        makeUnit(h, 460, hy[i]);
+        var r = document.createElement("div"); r.className = "ngb__h";
+        r.innerHTML = '<b></b><div class="ngb__bar2"><div class="ngb__f ngb__f--hp"></div></div><span></span>';
+        r.firstChild.textContent = h.name; h.row = r; $("status").appendChild(r);
+      });
+      mons.forEach(function (m, i) { makeUnit(m, 1410, my[i]); });
+      $("result").classList.remove("is-open"); picking = null; waiting = null;
+      closeSub(); cmds(false); renderAll(); say(INTRO[f.mons]);
+    }
+
+    async function run(id) {
+      while (id === runId && active) {
+        var order = heroes.concat(mons).filter(alive).sort(function (a, b) { return (b.vel - a.vel) || ((b.side === "h" ? 1 : 0) - (a.side === "h" ? 1 : 0)); });
+        for (var i = 0; i < order.length; i++) {
+          var u = order[i];
+          if (id !== runId || !active) return;
+          if (!alive(u)) continue;
+          var r = u.side === "h" ? await heroTurn(u, id) : await monTurn(u, id);
+          if (r === "end" || id !== runId) return;
+        }
+      }
+    }
+    async function heroTurn(h) {
+      say("Tocca a " + h.name + "!"); setTurn(h); cmds(true, h);
+      var r = await new Promise(function (res) { waiting = { hero: h, resolve: res }; });
+      setTurn(null); return r;
+    }
+    function pick() {
+      var al = mons.filter(alive);
+      if (al.length === 1) return Promise.resolve(al[0]);
+      say("Scegli il bersaglio.");
+      al.forEach(function (m) { m.el.classList.add("is-target"); });
+      return new Promise(function (res) { picking = res; });
+    }
+    async function strike(a, d, pot) {
+      var v = pot * a.atk * a.atk / (a.atk + d.def) * (0.9 + Math.random() * 0.2), crit = Math.random() < 0.1;
+      if (crit) v *= 1.5;
+      v = Math.max(1, Math.round(v));
+      a.mover.style.setProperty("--lx", (d.x - a.x + (a.side === "h" ? -60 : 60)) + "px"); a.mover.style.setProperty("--ly", (d.y - a.y) + "px");
+      a.mover.classList.add("ngb__lunge"); await sleep(230 * SLOW);
+      d.hp = Math.max(0, d.hp - v); d.mover.classList.add("ngb__hit"); pop((crit ? "! " : "") + "-" + v, a.side === "h" ? "" : "take", d.bob); renderAll();
+      await sleep(420 * SLOW); d.mover.classList.remove("ngb__hit"); a.mover.classList.remove("ngb__lunge"); await sleep(250 * SLOW);
+      return { v: v, crit: crit };
+    }
+    async function act(kind) {
+      if (!waiting) return;
+      var w = waiting, h = w.hero, run = runId; waiting = null; cmds(false);
+      var t = await pick(); if (run !== runId) return;
+      say(kind === "skill" ? h.name + " usa " + h.skill.name + " su " + t.name + "!" : h.name + " attacca " + t.name + "!");
+      var x = await strike(h, t, kind === "skill" ? h.skill.pot : 1); if (run !== runId) return;
+      say((x.crit ? "Colpo critico! " : "") + t.name + " subisce " + danni(x.v) + ".");
+      await sleep(600 * SLOW); if (run !== runId) return;
+      if (!alive(t)) {
+        t.mover.classList.add("ngb__dead"); t.el.classList.add("is-dead"); say(t.name + " è sconfitto."); await sleep(900 * SLOW); if (run !== runId) return;
+        if (!mons.some(alive)) { await victory(run); w.resolve("end"); return; }
+      }
+      w.resolve("ok");
+    }
+    async function monTurn(m, run) {
+      var al = heroes.filter(alive), t = al[rand(0, al.length - 1)];
+      say(m.name + " attacca " + t.name + "!");
+      var x = await strike(m, t, 1); if (run !== runId) return "end";
+      say((x.crit ? "Colpo critico! " : "") + t.name + " subisce " + danni(x.v) + ".");
+      await sleep(700 * SLOW); if (run !== runId) return "end";
+      if (!alive(t)) { say(t.name + " crolla a terra!"); await sleep(900 * SLOW); if (run !== runId) return "end"; }
+      if (!heroes.some(alive)) { await defeat(run); return "end"; }
+    }
+    function showResult(title, text, text2, btn, fn) {
+      $("res-title").textContent = title; $("res-text").textContent = text; $("res-text2").textContent = text2; $("res-btn").textContent = btn;
+      $("res-btn").onclick = function () { $("res-btn").onclick = null; fn(); };
+      $("result").classList.add("is-open"); $("res-btn").focus({ preventScroll: true });
+    }
+    async function victory(run) {
+      await sleep(300 * SLOW); if (run !== runId) return;
+      showResult("Vittoria", mons.length > 1 ? "Lupi sconfitti" : "Lupo sconfitto", heroes.map(function (h) { return h.name + " " + h.hp + "/" + h.max; }).join(" · "), "Continua", function () { if (onEnd) onEnd(); });
+    }
+    async function defeat(run) {
+      await sleep(400 * SLOW); if (run !== runId) return;
+      showResult("Sconfitta", "Segnaposto: nel gioco vero non si perde nel tutorial", "", "Riprova", function () { reset(curFight, true); run2(); });
+    }
+    function run2() { run(runId); }
+
+    // apre lo scontro n (1 = B, 2 = C, 3 = D)
+    function open(n) {
+      active = true; onEnd = function () { active = false; runId++; endBattle(n); };
+      reset(n, false); fit();
+      root.hidden = false; void root.offsetWidth; root.classList.add("is-in");
+      return sleep(1000 * SLOW).then(function () { run(runId); }); // il riquadro compare in 0,5 s, il primo turno parte 0,5 s dopo
+    }
+    function close() {
+      root.classList.remove("is-in");
+      return sleep(500 * SLOW).then(function () { root.hidden = true; });
+    }
+    return { open: open, close: close };
+  })();
+
+  function startBattle(n) {
+    board.classList.add("is-away"); // prima la tavola si sfoca (0,5 s), poi compare il riquadro (0,5 s)
+    window.setTimeout(function () { NGB.open(n); }, reduceMotion ? 0 : 500);
+  }
+  // Fine scontro: il riquadro sfuma (0,5 s), poi la tavola torna nitida (0,5 s) e dopo altri 0,5 s parte l'eventuale dialogo.
+  // Senza dialogo il pallino successivo si abilita appena la tavola e' nitida.
+  function endBattle(n) {
+    NGB.close().then(function () {
+      board.classList.remove("is-away");
+      if (n < 3) { // si rivela il pallino successivo (con la strada che porta li')
+        NODES[n + 1].classList.remove("is-future");
+        PATHS[n].classList.remove("is-future");
+      }
+      window.setTimeout(function () { // la tavola e' tornata nitida
+        startDialog("fight" + n, reduceMotion ? 0 : 500, function () { // dopo l'eventuale dialogo si abilita il pallino successivo
+          moving = false;
+          board.classList.add("is-ready");
+          if (n < 3) setNext(n + 1);
+        });
+      }, reduceMotion ? 0 : 500);
+    });
+  }
+  NODES.forEach(function (el, i) { if (i) el.addEventListener("click", function () { goTo(i); }); });
+
+  // Adventure e Onward partono allo stesso modo; la scelta resta in body[data-ng-mode] ("adventure" o "onward") per le regole che verranno
+  ["adventure", "onward"].forEach(function (mode) {
+    modal.querySelector('[data-mode="' + mode + '"]').addEventListener("click", function () {
+      document.body.setAttribute("data-ng-mode", mode);
+      openStory();
+    });
+  });
   // il tocco: se ne va e compare la striscia con la scritta; poco dopo il riquadro accetta il clic per andare avanti
   tap.addEventListener("click", function () {
     var run = storyRun, at = index;
