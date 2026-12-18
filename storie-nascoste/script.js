@@ -30,6 +30,7 @@
   var WANDER = 170 / 1920; // velocità di giro (larghezze al secondo)
   var READ = 115 / 1920;   // velocità di lettura (prima 135, circa il 15% più lenta)
   var LIFE = [10, 20];      // dopo quanti secondi una frase non ancora trovata sparisce e ne nasce un'altra altrove
+  var COOL = 0.5;          // dissolvenza della frase appena letta, quando la lente riparte (secondi)
   var OUT = 1;             // dissolvenza della frase che sparisce o nasce (secondi)
 
   var entered = false;
@@ -190,11 +191,14 @@
       phrases.forEach(function (p) {
         var r = rect(p);
         var mid = [(r.l + r.r) / 2, (r.t + r.b) / 2];
-        if (p.cool) { // dopo la lettura: quando la lente è lontana la frase cambia posto e testo
-          if (Math.hypot(mid[0] - cx, mid[1] - cy) > 0.42 * W) {
+        if (p.cool) { // dopo la lettura: appena la lente riparte la frase svanisce, poi rinasce con un altro testo altrove
+          p.coolT -= dt;
+          if (p.coolT <= 0) {
             p.cool = false;
             fresh(p);
             place(p, obs || (obs = obstacles()));
+            p.el.style.transitionDuration = "";
+            p.el.style.opacity = "";
           }
           return;
         }
@@ -222,6 +226,9 @@
         if (g >= 1) { mode = "end"; rd.t = 0; }
       } else if (rd.t > 0.9) { // una pausa e riparte
         rd.p.cool = true;
+        rd.p.coolT = COOL;
+        rd.p.el.style.transitionDuration = COOL + "s";
+        rd.p.el.style.opacity = "0";
         mode = "wander";
         vx = vy = 0;
         rd = null;
