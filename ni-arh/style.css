@@ -635,7 +635,7 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
 
 .ng__node {
   position: absolute;
-  top: 0;
+  top: calc(var(--y, 0) * var(--run) / 1000); /* quota del pallino (la imposta lo script): il primo sta sulla linea, gli altri un po' sopra o sotto */
   left: 0;
   box-sizing: border-box;
   width: var(--node);
@@ -669,15 +669,18 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
 /* C e D (e le strade per arrivarci) non sono ancora raggiungibili: semi invisibili, poi si rivelano */
 .ng__node.is-future, .ng__path.is-future, .ng__label.is-future { opacity: 0.22; }
 
-/* linea tratteggiata tra un pallino e il successivo */
+/* sentiero tratteggiato tra un pallino e il successivo: una curva (il disegno lo calcola lo script, in unita' 1000 x 50 come la corsa) */
 .ng__path {
   position: absolute;
-  left: calc(var(--s) * var(--i) + var(--node) + 0.8vw);
-  width: calc(var(--s) - var(--node) - 1.6vw);
-  top: calc(var(--node) / 2 - 1px);
-  border-top: 2px dashed rgba(184, 115, 51, 0.7);
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
   transition: opacity 0.8s ease;
 }
+.ng__path path { fill: none; stroke: rgba(184, 115, 51, 0.7); stroke-width: 2; stroke-dasharray: 8 7; }
 
 .ng__label {
   position: absolute;
@@ -706,7 +709,7 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   transition: transform 1.4s ease-in-out;
 }
 .ng__pawn svg { display: block; width: 1.35vw; height: 1.9vw; overflow: visible; fill: #f3e2c8; stroke: #6e4c2c; stroke-width: 0.8; stroke-linejoin: round; }
-.ng__pawn { transform: translateX(calc(var(--s) * var(--at, 0))); } /* --at = 0, 1, 2, 3 per A, B, C, D (lo imposta lo script) */
+/* la posizione della pedina la imposta lo script (placePawn / walkPawn), lungo il sentiero */
 .ng__pawn.is-moving .ng__pawn-body { animation: ng-hop 0.4667s ease-in-out 3; }
 @keyframes ng-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
 

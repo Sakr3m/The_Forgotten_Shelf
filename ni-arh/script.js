@@ -645,6 +645,42 @@
   var bubbleDone = false, moving = false;
   var BUBBLE_DELAY = reduceMotion ? 0 : 1000, MOVE_MS = reduceMotion ? 0 : 1500, LINE_GAP = reduceMotion ? 0 : 250;
 
+  // Geometria della tavola, in unita' della corsa (1000 x 50, a 1920 px sono pixel): il primo pallino sta sulla linea, gli altri sono spostati su e giu'
+  // e i sentieri tratteggiati sono curve a S, cosi' sembra un percorso. La pedina li segue camminando sulla stessa curva.
+  var NODE_Y = [0, -50, 45, -30];
+  var STEP = (1000 - 50) / 3;
+  var track = board.querySelector(".ng__track");
+  function nodeC(n) { return { x: STEP * n + 25, y: NODE_Y[n] + 25 }; }
+  function bez(a, b, t) { // curva dal centro di un pallino al centro del successivo (tangenti orizzontali)
+    var h = (b.x - a.x) / 2, u = 1 - t;
+    var x1 = a.x + h, y1 = a.y, x2 = b.x - h, y2 = b.y;
+    return { x: u*u*u*a.x + 3*u*u*t*x1 + 3*u*t*t*x2 + t*t*t*b.x, y: u*u*u*a.y + 3*u*u*t*y1 + 3*u*t*t*y2 + t*t*t*b.y };
+  }
+  function dist(p, q) { return Math.sqrt((p.x - q.x) * (p.x - q.x) + (p.y - q.y) * (p.y - q.y)); }
+  NODES.forEach(function (el, i) { el.style.setProperty("--y", NODE_Y[i]); });
+  Array.prototype.forEach.call(PATHS, function (svg, i) { // il tratto tratteggiato lascia 40 unita' libere attorno a ogni pallino
+    var a = nodeC(i), b = nodeC(i + 1), d = "";
+    for (var s = 0; s <= 60; s++) {
+      var p = bez(a, b, s / 60);
+      if (dist(p, a) >= 40 && dist(p, b) >= 40) d += (d ? "L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1);
+    }
+    svg.querySelector("path").setAttribute("d", d);
+  });
+  function pawnAt(x, y) { var k = track.clientWidth / 1000; pawn.style.transform = "translate(" + ((x - 25) * k) + "px," + ((y - 25) * k) + "px)"; }
+  function placePawn(n) { var c = nodeC(n); pawnAt(c.x, c.y); }
+  function walkPawn(from, to) { // la pedina cammina lungo la curva, in MOVE_MS, partendo e arrivando piano
+    if (!MOVE_MS) { placePawn(to); return; }
+    var a = nodeC(from), b = nodeC(to), t0 = performance.now();
+    pawn.style.transition = "none";
+    function frame(now) {
+      var t = Math.min(1, (now - t0) / MOVE_MS), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, p = bez(a, b, e);
+      pawnAt(p.x, p.y);
+      if (t < 1) window.requestAnimationFrame(frame); else pawn.style.transition = "";
+    }
+    window.requestAnimationFrame(frame);
+  }
+  window.addEventListener("resize", function () { placePawn("abcd".indexOf(pawn.getAttribute("data-at"))); });
+
   function setNext(n) { NODES.forEach(function (el, i) { el.classList.toggle("is-next", i === n); }); }
 
   // ---- Dialoghi (nuvoletta sopra la pedina) ----
@@ -748,7 +784,7 @@
     moving = true;
     setNext(-1);
     pawn.classList.add("is-moving");
-    pawn.style.setProperty("--at", n);
+    walkPawn("abcd".indexOf(pawn.getAttribute("data-at")), n);
     pawn.setAttribute("data-at", "abcd".charAt(n));
     window.setTimeout(function () {
       pawn.classList.remove("is-moving");
@@ -1116,7 +1152,7 @@
       });
       PATHS[0].classList.remove("is-future");
       pawn.style.transition = "none"; // la pedina compare gia' al suo posto, senza viaggiare
-      pawn.style.setProperty("--at", at);
+      placePawn(at);
       pawn.setAttribute("data-at", "abcd".charAt(at));
       void pawn.offsetWidth;
       pawn.style.transition = "";
