@@ -28,7 +28,9 @@
   var LENS = 100 / 1920;   // diametro della lente (frazione della larghezza)
   var ZOOM = 1.5;          // ingrandimento
   var WANDER = 170 / 1920; // velocità di giro (larghezze al secondo)
-  var READ = 135 / 1920;   // velocità di lettura
+  var READ = 115 / 1920;   // velocità di lettura (prima 135, circa il 15% più lenta)
+  var LIFE = [8, 20];      // dopo quanti secondi una frase non ancora trovata sparisce e ne nasce un'altra altrove
+  var OUT = 1;             // dissolvenza della frase che sparisce o nasce (secondi)
 
   var entered = false;
   var stopped = false;
@@ -115,6 +117,8 @@
     p.el.textContent = T(i);
     p.w = p.el.offsetWidth;
     p.h = p.el.offsetHeight;
+    p.life = rnd(LIFE[0], LIFE[1]);
+    p.out = 0;
   }
 
   function build() {
@@ -160,6 +164,19 @@
     last = now;
     var D = LENS * W;
 
+    // le frasi non ancora trovate possono sparire e ricomparire altrove; quella che la lente sta raggiungendo o leggendo no
+    phrases.forEach(function (p) {
+      if (rd && rd.p === p) { p.life = Math.max(p.life, LIFE[0]); return; }
+      if (p.cool) return;
+      if (p.out > 0) {
+        p.out -= dt;
+        if (p.out <= 0) { fresh(p); place(p, obstacles()); p.el.style.opacity = ""; }
+        return;
+      }
+      p.life -= dt;
+      if (p.life <= 0) { p.out = OUT; p.el.style.opacity = "0"; }
+    });
+
     if (mode === "wander") {
       var goal = way.length ? way[0] : target;
       var dx = goal[0] - cx, dy = goal[1] - cy, d = Math.hypot(dx, dy);
@@ -181,6 +198,7 @@
           }
           return;
         }
+        if (p.out > 0) return; // una frase che sta sparendo non si legge
         if (mode === "wander" && Math.abs(cy - mid[1]) < 0.045 * W && cx > r.l - 0.02 * W && cx < r.r + 0.02 * W) {
           mode = "go";
           rd = { p: p, r: r, t: 0, from: [cx, cy] };

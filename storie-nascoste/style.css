@@ -112,6 +112,7 @@
   line-height: 1.5;
   color: var(--t-bright);
   text-shadow: 0 0 0.625vw rgba(var(--t-halo-rgb), 0.55);
+  transition: opacity 1s ease;
 }
 
 /* Giapponese, cinese, coreano: niente corsivo finto (inclinerebbe gli ideogrammi), come nei fumetti informativi */
