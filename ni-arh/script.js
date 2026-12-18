@@ -682,6 +682,7 @@
   var NODES = ["ng-node-a", "ng-node-b", "ng-node-c", "ng-node-d"].map(function (id) { return document.getElementById(id); });
   var PATHS = board.querySelectorAll(".ng__path");
   var bubble = document.getElementById("ng-bubble");
+  var bubbleUi = { box: bubble, who: document.getElementById("ng-bubble-who"), text: document.getElementById("ng-bubble-text") }; // la nuvoletta della tavola
   var bubbleDone = false, moving = false;
   var BUBBLE_DELAY = reduceMotion ? 0 : 1000, MOVE_MS = reduceMotion ? 0 : 1500, LINE_GAP = reduceMotion ? 0 : 250;
 
@@ -690,14 +691,18 @@
   // ---- Dialoghi (nuvoletta sopra la pedina) ----
   // Dopo la storia ("start") e dopo ogni scontro ("fight1" = dopo B, "fight2" = dopo C, "fight3" = dopo D) puo' esserci un dialogo oppure no.
   // Senza dialogo (lista vuota) il giocatore e' libero di muoversi. Con un dialogo il gioco e' bloccato: niente pallino successivo, niente
-  // ritorno indietro, finche' il dialogo non finisce. Ogni battuta e' { key: chiave di js/i18n.js, auto: ms (facoltativo) }: senza "auto"
-  // si va avanti solo con un clic. Il clic vale sul dialogo e su tutta l'area vuota (pallini compresi, che pero' non si muovono);
+  // ritorno indietro, finche' il dialogo non finisce. Ogni battuta e' { key: chiave di js/i18n.js, who: nome di chi parla (si scrive sopra il
+  // testo, non si traduce), auto: ms (facoltativo) }: senza "auto" si va avanti solo con un clic.
+  // Dentro i combattimenti i dialoghi funzionano allo stesso modo (stesse tempistiche, il clic manda avanti il dialogo e non il combattimento)
+  // e compaiono in una nuvoletta vicino a chi parla (il nome in "who" deve essere quello di un personaggio o mostro in campo, se no parla il primo personaggio): "in1".."in3" = a inizio scontro (dopo la frase d'apertura), "out1".."out3" = a scontro vinto. Il clic vale sul dialogo e su tutta l'area vuota (pallini compresi, che pero' non si muovono);
   // i pulsanti della pagina (lettore audio, lingue, pulsanti in basso, ecc.) funzionano come sempre e NON fanno andare avanti il dialogo.
   var DIALOGS = {
-    start: [{ key: "ng.bubble1" }],
+    start: [{ key: "ng.bubble1", who: "Xeron" }],
     fight1: [],
     fight2: [],
-    fight3: []
+    fight3: [],
+    in1: [], in2: [], in3: [],
+    out1: [], out2: [], out3: []
   };
   var dlg = null; // il dialogo in corso, se c'e'
 
@@ -705,14 +710,13 @@
   function isPageUi(t) {
     if (!t || !t.closest) return false;
     if (t.closest("#ng-options, #ng-menu")) return true;
-    return !!t.closest("button, a, input, select, summary, label, [role='button'], [role='option'], [role='menuitem']") && !t.closest("#ng-board");
+    return !!t.closest("button, a, input, select, summary, label, [role='button'], [role='option'], [role='menuitem']") && !t.closest("#ng-board, #ngb");
   }
-  function startDialog(name, delay, done) {
+  function startDialog(name, delay, done, ui) { // ui: dove si scrive (di solito la nuvoletta della tavola; nel combattimento il riquadro in alto)
     var lines = DIALOGS[name] || [];
     if (!lines.length) { done(); return; }
-    dlg = { lines: lines, i: -1, done: done, timer: 0, busy: false };
-    board.classList.remove("is-ready");
-    setNext(-1);
+    dlg = { lines: lines, i: -1, done: done, timer: 0, busy: false, ui: ui || bubbleUi };
+    if (!ui) { board.classList.remove("is-ready"); setNext(-1); }
     dlg.timer = window.setTimeout(function () { showLine(0); }, delay);
     document.addEventListener("click", dlgClick, true);
   }
@@ -741,9 +745,12 @@
     window.clearTimeout(d.timer);
     d.i = i; d.busy = false;
     var ln = d.lines[i];
-    bubble.setAttribute("data-i18n", ln.key); // cosi' segue anche il cambio di lingua
-    writeLine(bubble, (window.TFS_T && window.TFS_T(ln.key)) || bubble.textContent);
-    bubble.classList.add("is-in");
+    var ui = d.ui;
+    ui.who.textContent = ln.who || "";
+    if (ui.place) ui.place(ln); // nel combattimento la nuvoletta si mette vicino a chi parla
+    if (ln.key) ui.text.setAttribute("data-i18n", ln.key); else ui.text.removeAttribute("data-i18n"); // cosi' segue anche il cambio di lingua
+    writeLine(ui.text, (ln.key && window.TFS_T && window.TFS_T(ln.key)) || ln.text || ui.text.textContent); // "text" = testo diretto, solo per prove
+    ui.box.classList.add("is-in");
     if (ln.auto) d.timer = window.setTimeout(advance, ln.auto);
   }
   function advance() {
@@ -751,7 +758,7 @@
     if (!d || d.busy) return;
     window.clearTimeout(d.timer);
     var next = Math.max(d.i, 0) + 1; // un clic prima che la battuta compaia la salta
-    bubble.classList.remove("is-in");
+    d.ui.box.classList.remove("is-in");
     if (next < d.lines.length) { d.busy = true; d.timer = window.setTimeout(function () { showLine(next); }, LINE_GAP); return; }
     document.removeEventListener("click", dlgClick, true);
     dlg = null;
@@ -772,6 +779,11 @@
     });
   }
 
+  // Le mappe: tipo di ogni pallino (A e' sempre il vuoto di partenza). Mappa 1 = tutorial (3 scontri), mappa 2 = si riparte da un pallino vuoto e poi c'e' il falo'.
+  var MAP_TYPES = { 1: ["start", "fight", "fight", "fight"], 2: ["start", "fire"] };
+  var mapNo = 1;
+  var FIRE_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="ng__mk" d="M24 4C28 13 36 17 34 29C33 36 28 40 24 40C20 40 15 36 14 29C13 22 19 20 20 13C22 15 23 10 24 4z"/><path class="ng__mk ng__mk--i ng__mk--t" d="M24 22C26 26 29 28 28 33C27 36 25 37 24 37C22 37 20 35 20 32C20 28 23 26 24 22z"/><path class="ng__mk ng__mk--l" d="M7 45L41 39M7 39L41 45"/></svg>';
+
   function goTo(n) {
     if (dlg || moving || !NODES[n].classList.contains("is-next")) return;
     moving = true;
@@ -779,7 +791,10 @@
     pawn.classList.add("is-moving");
     pawn.style.setProperty("--at", n);
     pawn.setAttribute("data-at", "abcd".charAt(n));
-    window.setTimeout(function () { pawn.classList.remove("is-moving"); startBattle(n); }, MOVE_MS);
+    window.setTimeout(function () {
+      pawn.classList.remove("is-moving");
+      if (MAP_TYPES[mapNo][n] === "fire") startFire(n); else startBattle(n);
+    }, MOVE_MS);
   }
 
   // Si arriva sul pallino e il combattimento parte subito, senza scelte: la tavola resta dietro e si sfoca (0,5 s), sopra si apre un grande
@@ -788,6 +803,12 @@
   // Ordine: a ogni giro agiscono tutti, dal piu' veloce al piu' lento (la VEL decide solo l'ordine; a parita' prima i personaggi).
   // Personaggi sempre a sinistra, mostri a destra. Danno = potenza x ATT x ATT / (ATT + DEF), x 0,9-1,1 a caso, x 1,5 se critico (10%), minimo 1.
   // I PV dei personaggi restano da uno scontro all'altro (per ora non c'e' ancora il falo').
+  // porta il riquadro 1920x1080 (combattimento, falo') alla finestra, centrato
+  function fitStage(st) {
+    var w = window.innerWidth, h = window.innerHeight, k = Math.min(w / 1920, h / 1080);
+    st.style.transform = "translate(" + ((w - 1920 * k) / 2) + "px," + ((h - 1080 * k) / 2) + "px) scale(" + k + ")";
+  }
+
   var NGB = (function () {
     var root = document.getElementById("ngb"), stage = document.getElementById("ngb-stage");
     var $ = function (id) { return document.getElementById("ngb-" + id); };
@@ -795,34 +816,64 @@
     var rand = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
     var alive = function (u) { return u.hp > 0; };
     var SLOW = reduceMotion ? 0 : 1; // con "riduci movimento" niente corse e pause lunghe
+    // astio = barra 0-100 (come il turbo di FFX): si riempie con i PV persi (% dei PV massimi, per ASTIO_K), non cala con le cure, resta tra uno scontro e l'altro
+    // e nei falo', si svuota quando il personaggio cade. Carica (100) sblocca la lista "limits" (mosse Astio: {name, pot}), per ora vuota. skill = abilita' normali.
+    var ASTIO_K = 1;
     var PARTY = [
-      { side: "h", name: "Xeron", max: 87, hp: 87, atk: 14, def: 10, vel: 8, skill: { name: "Astio", pot: 1.5 } },
-      { side: "h", name: "Faskel", max: 74, hp: 74, atk: 12, def: 8, vel: 12, skill: null }
+      { side: "h", name: "Xeron", max: 85, hp: 85, mpMax: 25, mp: 25, atk: 14, def: 10, vel: 9, skill: null, limits: [], astio: 0 },
+      { side: "h", name: "Faskel", max: 74, hp: 74, mpMax: 30, mp: 30, atk: 12, def: 8, vel: 12, skill: null, limits: [], astio: 0 },
+      { side: "h", name: "Liria", max: 79, hp: 79, mpMax: 40, mp: 40, atk: 9, def: 5, vel: 7, skill: null, limits: [], astio: 0 }
+    ]; // MP di Faskel e Liria: segnaposto. Liria per ora non combatte nel tutorial (vedi heroes in FIGHTS)
+    // Nemici segnaposto del tutorial (nomi provvisori). Un lupo toglie circa 4 PV a Xeron e muore in 2 suoi colpi (o 1 di Xeron + 1 di Faskel, o 2 di Faskel);
+    // il capobranco toglie circa 6 PV a Xeron e muore in 3 suoi colpi.
+    var LUPO = { name: "Lupo", max: 16, atk: 9, def: 4, vel: 7 };
+    // size = lato del pallino: 50 normale (anche i personaggi), 100 mini boss, 150 boss dell'atto
+    var CAPO = { name: "Capobranco", max: 26, atk: 11, def: 5, vel: 9.5, boss: true, size: 100 };
+    var FIGHTS = [
+      { heroes: 1, mons: [LUPO], win: "Lupo sconfitto" },
+      { heroes: 2, mons: [LUPO, LUPO], win: "Lupi sconfitti" },
+      { heroes: 2, mons: [LUPO, LUPO, CAPO], win: "Lupi e capobranco sconfitti" }
     ];
-    var LUPO = { name: "Lupo", max: 20, atk: 9, def: 4, vel: 6 }; // segnaposto del tutorial: una specie di lupo
-    var FIGHTS = [ { heroes: 1, mons: 1 }, { heroes: 1, mons: 1 }, { heroes: 1, mons: 1 } ]; // per ora c'e' solo Xeron: tre scontri 1 contro 1 (poi si aggiungeranno personaggi e mostri)
-    var INTRO = ["", "Un lupo ti sbarra la strada!", "Due lupi ti sbarrano la strada!", "Tre lupi ti sbarrano la strada!"];
-    var heroes = [], mons = [], snap = [], runId = 0, active = false, curFight = 1, onEnd = null, waiting = null, picking = null;
+    var heroes = [], mons = [], snap = [], snapA = [], runId = 0, active = false, curFight = 1, onEnd = null, waiting = null, picking = null;
 
-    function fit() {
-      var w = window.innerWidth, h = window.innerHeight, s = Math.min(w / 1920, h / 1080);
-      stage.style.transform = "translate(" + ((w - 1920 * s) / 2) + "px," + ((h - 1080 * s) / 2) + "px) scale(" + s + ")";
-    }
+    function fit() { fitStage(stage); }
     window.addEventListener("resize", fit);
 
-    function say(t) { $("msg-text").textContent = t; }
-    function danni(v) { return v === 1 ? "1 danno" : v + " danni"; }
+    // dialogo dentro il combattimento (vedi DIALOGS): se non c'e' si prosegue subito
+    var dlgUi = {
+      box: $("dlg"), who: $("dlg-who"), text: $("dlg-text"),
+      place: function (ln) { // di lato a chi parla: i personaggi sono impilati e i mostri hanno la targhetta sopra la testa, quindi sopra la nuvoletta coprirebbe i vicini
+        var u = heroes.concat(mons).filter(function (x) { return x.name === ln.who || x.name.replace(/ [A-Z]$/, "") === ln.who; })[0] || heroes[0];
+        if (!u) return;
+        var b = $("dlg"), right = u.side === "h"; // i personaggi parlano verso destra, i mostri verso sinistra
+        b.classList.toggle("is-r", right); b.classList.toggle("is-l", !right);
+        b.style.left = (right ? u.x + 50 + 30 : u.x + 25 - (u.size || 50) / 2 - 300 - 30) + "px";
+        b.style.top = (u.y + 25 - 43) + "px";
+      }
+    };
+    function talk(name) {
+      return new Promise(function (res) {
+        if (!(DIALOGS[name] || []).length) { res(); return; }
+        root.classList.add("is-talking");
+        startDialog(name, reduceMotion ? 0 : 250, function () { root.classList.remove("is-talking"); res(); }, dlgUi);
+      });
+    }
     function ys(n) { return n === 1 ? [470] : n === 2 ? [405, 535] : [340, 470, 600]; }
+    // i mostri si impilano in blocchi alti (lato del pallino + 80 px: targhetta sopra e un po' d'aria), centrati sulla stessa fascia dei personaggi
+    function monYs(list) {
+      var tot = list.reduce(function (a, m) { return a + (m.size || 50) + 80; }, 0), at = 465 - tot / 2;
+      return list.map(function (m) { var s = m.size || 50, cy = at + 70 + s / 2; at += s + 80; return cy - 25; }); // y del riquadro 50x50 che ha lo stesso centro
+    }
     function makeUnit(u, x, y) {
       var h = u.side === "h", el = document.createElement("div");
-      el.className = "ngb__unit " + (h ? "ngb__hero" : "ngb__mon");
-      el.style.left = x + "px"; el.style.top = y + "px";
-      el.innerHTML = (h ? '<span class="ngb__hname"></span>' : '<div class="ngb__nameplate"><span></span><div class="ngb__bar2"><div class="ngb__f ngb__f--mh"></div></div></div>') +
-        '<div class="ngb__mover"><div class="ngb__bob' + (h ? " ngb__bob--hero" : "") + '"><i class="ngb__ball ngb__ball--' + (h ? "hero" : "mon") + '"></i></div></div><i class="ngb__shadow"></i>';
-      el.querySelector(h ? ".ngb__hname" : ".ngb__nameplate span").textContent = u.name;
+      el.className = "ngb__unit " + (h ? "ngb__hero" : "ngb__mon") + (u.boss ? " ngb__mon--boss" : "");
+      var sz = u.size || 50; u.size = sz; // x, y = angolo del riquadro 50x50; il pallino piu' grande tiene lo stesso centro
+      el.style.left = (x + 25 - sz / 2) + "px"; el.style.top = (y + 25 - sz / 2) + "px"; el.style.width = sz + "px"; el.style.height = sz + "px";
+      el.innerHTML = '<span class="ngb__hname"></span>' + // il nome sta sotto il pallino, per tutti (dei mostri non si vedono i PV)
+        '<div class="ngb__mover"><div class="ngb__bob' + (h ? " ngb__bob--hero" : "") + '"><i class="ngb__ball ngb__ball--' + (h ? "hero" : "mon") + '"></i></div>' + (h ? '<svg class="ngb__astio" viewBox="0 0 100 100" aria-hidden="true"><path class="ngb__atr" d="M38.9 80.5 A32.5 32.5 0 0 1 38.9 19.5" pathLength="100"/><path class="ngb__afl" d="M38.9 80.5 A32.5 32.5 0 0 1 38.9 19.5" pathLength="100"/></svg>' : '') + '</div><i class="ngb__shadow"></i>';
+      el.querySelector(".ngb__hname").textContent = u.name; el.querySelector(".ngb__hname").style.top = (sz + 15) + "px";
       u.el = el; u.x = x; u.y = y; u.mover = el.querySelector(".ngb__mover"); u.bob = el.querySelector(".ngb__bob");
       if (!h) {
-        u.bar = el.querySelector(".ngb__f");
         el.addEventListener("click", function () {
           if (!picking || !alive(u)) return;
           var r = picking; picking = null;
@@ -835,21 +886,70 @@
     function renderAll() {
       heroes.forEach(function (h) {
         h.row.querySelector(".ngb__f").style.width = (100 * h.hp / h.max) + "%";
-        h.row.querySelector("span").textContent = h.hp + " / " + h.max;
+        h.row.querySelector(".ngb__hv").textContent = h.hp + " / " + h.max;
+        h.row.querySelector(".ngb__f--mp").style.width = (100 * h.mp / h.mpMax) + "%";
+        h.row.querySelector(".ngb__mv").textContent = h.mp + " / " + h.mpMax;
+        h.el.querySelector(".ngb__afl").style.strokeDasharray = h.astio + " 100"; // arco Astio sotto il cerchio
+        h.el.classList.toggle("is-astio", h.astio >= 100 && h.hp > 0);
         h.row.classList.toggle("is-ko", h.hp <= 0); h.el.classList.toggle("is-ko", h.hp <= 0);
       });
-      mons.forEach(function (m) { m.bar.style.width = (100 * Math.max(0, m.hp) / m.max) + "%"; });
+      renderTurns();
+    }
+    // barra dei turni: chi manca in questo giro (il primo e' di turno), poi il giro dopo e cosi' via fino a 10 turni, senza separatori (uno puo' giocare due volte di fila); i caduti spariscono
+    var turnOrder = [], turnAt = 0;
+    function byTurn(list) { return list.filter(alive).sort(function (a, b) { return (b.vel - a.vel) || ((b.side === "h" ? 1 : 0) - (a.side === "h" ? 1 : 0)); }); }
+    function renderTurns() {
+      var box = $("turns"), rest = turnOrder.slice(Math.max(0, turnAt)).filter(alive), items = [], n = 0;
+      box.innerHTML = "";
+      if (!active || !turnOrder.length) return;
+      function add(u, now) {
+        var k = document.createElement("span"), m = u.name.match(/^(\S)\S*( [A-Z])?$/);
+        k.className = "ngb__tk" + (u.side === "h" ? "" : " ngb__tk--mon") + (u.boss ? " ngb__tk--boss" : "") + (now ? " is-now" : "");
+        k.textContent = m ? m[1] + (m[2] || "").trim() : u.name.charAt(0); k.title = u.name;
+        box.appendChild(k); n++;
+      }
+      rest.forEach(function (u, i) { if (n < 10) add(u, i === 0 && turnAt >= 0); });
+      var full = byTurn(heroes.concat(mons)); // poi i giri dopo, ripetendo lo stesso ordine, finche' non si arriva a 10 turni
+      while (n < 10 && full.length) {
+        full.forEach(function (u) { if (n < 10) add(u, false); });
+      }
     }
     function setTurn(h) { heroes.forEach(function (x) { x.row.classList.toggle("is-turn", x === h); }); }
     function cmds(on, h) {
       var box = $("cmdbox");
-      if (on && h) { box.style.left = (h.x - 300) + "px"; box.style.top = (h.y - 35) + "px"; } // dietro al personaggio, a sinistra
+      box.classList.toggle("has-limit", !!(on && h && h.astio >= 100));
+      if (on && h) { box.style.left = (h.x - 300) + "px"; box.style.top = (h.y + 25 - 130) + "px"; } // dietro al personaggio, a sinistra, centrati sul suo pallino
       box.classList.toggle("is-on", !!on);
       [].forEach.call(box.querySelectorAll(".ngb__cb"), function (b) {
-        b.disabled = !on || (b.getAttribute("data-c") === "skill" && !(h && h.skill));
+        var c = b.getAttribute("data-c"); b.disabled = !on || !(c === "attack" || (c === "skill" && h && h.skill)); // Magia e Oggetti: ancora senza contenuto
       });
-      if (!on) closeSub();
+      if (!on) { closeSub(); closeLim(); }
     }
+    // finestrella delle mosse Astio: si apre dopo 0,25 s col mouse sull'Attacco (o col clic sulla freccetta) e si chiude se il mouse se ne va
+    var limT = 0;
+    function closeLim() { window.clearTimeout(limT); var l = $("limlist"); l.classList.remove("is-open"); l.innerHTML = ""; }
+    function openLim() {
+      var h = waiting && waiting.hero, l = $("limlist");
+      if (!h || h.astio < 100) return;
+      l.innerHTML = '<b class="ngb__limt">Astio</b>';
+      if (!h.limits.length) { var p = document.createElement("p"); p.className = "ngb__limnone"; p.textContent = "Nessuna mossa per ora"; l.appendChild(p); }
+      h.limits.forEach(function (lm) {
+        var o = document.createElement("button");
+        o.type = "button"; o.className = "ngb__cmd"; o.innerHTML = lm.name + "<small>Potenza " + String(lm.pot).replace(".", ",") + "</small>";
+        o.addEventListener("click", function () { act("limit", lm); });
+        l.appendChild(o);
+      });
+      l.classList.add("is-open");
+    }
+    function limOpenSoon() { window.clearTimeout(limT); if (!$("limlist").classList.contains("is-open")) limT = window.setTimeout(openLim, 250 * SLOW); }
+    function limKeep() { window.clearTimeout(limT); }
+    function limCloseSoon() { window.clearTimeout(limT); limT = window.setTimeout(closeLim, 400); }
+    (function () {
+      var atk = document.querySelector('#ngb-cmdbox .ngb__cb[data-c="attack"]');
+      atk.addEventListener("mouseenter", limOpenSoon); atk.addEventListener("mouseleave", limCloseSoon);
+      [$("arrow"), $("limlist")].forEach(function (e) { e.addEventListener("mouseenter", limKeep); e.addEventListener("mouseleave", limCloseSoon); });
+      $("arrow").addEventListener("click", function () { if ($("limlist").classList.contains("is-open")) closeLim(); else openLim(); });
+    })();
     function closeSub() { var s = $("sub"); s.classList.remove("is-open"); s.innerHTML = ""; s.setAttribute("data-k", ""); }
     function pop(txt, cls, el) {
       var r = el.getBoundingClientRect(), st = stage.getBoundingClientRect(), k = st.width / 1920;
@@ -875,43 +975,47 @@
 
     function reset(n, again) {
       runId++; curFight = n; var f = FIGHTS[n - 1];
-      if (again) PARTY.forEach(function (h, i) { h.hp = snap[i]; }); else snap = PARTY.map(function (h) { return h.hp; });
+      if (again) PARTY.forEach(function (h, i) { h.hp = snap[i]; h.astio = snapA[i]; }); else { snap = PARTY.map(function (h) { return h.hp; }); snapA = PARTY.map(function (h) { return h.astio; }); }
       heroes = PARTY.slice(0, f.heroes); mons = [];
-      for (var i = 0; i < f.mons; i++) mons.push({ side: "m", name: f.mons > 1 ? LUPO.name + " " + "ABC".charAt(i) : LUPO.name, hp: LUPO.max, max: LUPO.max, atk: LUPO.atk, def: LUPO.def, vel: LUPO.vel });
+      f.mons.forEach(function (t, i) {
+        var same = f.mons.filter(function (x) { return x === t; }).length, before = f.mons.slice(0, i).filter(function (x) { return x === t; }).length;
+        mons.push({ side: "m", name: same > 1 ? t.name + " " + "ABC".charAt(before) : t.name, hp: t.max, max: t.max, atk: t.atk, def: t.def, vel: t.vel, boss: !!t.boss, size: t.size || 50 });
+      });
       $("units").innerHTML = ""; $("status").innerHTML = "";
-      var hy = ys(heroes.length), my = ys(mons.length);
+      var hy = ys(heroes.length), my = monYs(mons);
       heroes.forEach(function (h, i) {
-        makeUnit(h, 460, hy[i]);
+        makeUnit(h, 410, hy[i]);
         var r = document.createElement("div"); r.className = "ngb__h";
-        r.innerHTML = '<b></b><div class="ngb__bar2"><div class="ngb__f ngb__f--hp"></div></div><span></span>';
+        r.innerHTML = '<b></b><div class="ngb__st"><em>PV</em><div class="ngb__bar2"><div class="ngb__f ngb__f--hp"></div></div><span class="ngb__hv"></span></div><div class="ngb__st"><em>PM</em><div class="ngb__bar2"><div class="ngb__f ngb__f--mp"></div></div><span class="ngb__mv"></span></div>';
         r.firstChild.textContent = h.name; h.row = r; $("status").appendChild(r);
       });
-      mons.forEach(function (m, i) { makeUnit(m, 1410, my[i]); });
+      mons.forEach(function (m, i) { makeUnit(m, 1460, my[i]); });
       $("result").classList.remove("is-open"); picking = null; waiting = null;
-      closeSub(); cmds(false); renderAll(); say(INTRO[f.mons]);
+      turnOrder = byTurn(heroes.concat(mons)); turnAt = -1; closeSub(); cmds(false); renderAll();
     }
 
     async function run(id) {
+      await talk("in" + curFight); if (id !== runId || !active) return; // eventuale dialogo a inizio scontro
       while (id === runId && active) {
-        var order = heroes.concat(mons).filter(alive).sort(function (a, b) { return (b.vel - a.vel) || ((b.side === "h" ? 1 : 0) - (a.side === "h" ? 1 : 0)); });
+        var order = turnOrder = byTurn(heroes.concat(mons));
         for (var i = 0; i < order.length; i++) {
           var u = order[i];
           if (id !== runId || !active) return;
           if (!alive(u)) continue;
+          turnAt = i; renderTurns();
           var r = u.side === "h" ? await heroTurn(u, id) : await monTurn(u, id);
           if (r === "end" || id !== runId) return;
         }
       }
     }
     async function heroTurn(h) {
-      say("Tocca a " + h.name + "!"); setTurn(h); cmds(true, h);
+      setTurn(h); cmds(true, h);
       var r = await new Promise(function (res) { waiting = { hero: h, resolve: res }; });
       setTurn(null); return r;
     }
     function pick() {
       var al = mons.filter(alive);
       if (al.length === 1) return Promise.resolve(al[0]);
-      say("Scegli il bersaglio.");
       al.forEach(function (m) { m.el.classList.add("is-target"); });
       return new Promise(function (res) { picking = res; });
     }
@@ -919,33 +1023,33 @@
       var v = pot * a.atk * a.atk / (a.atk + d.def) * (0.9 + Math.random() * 0.2), crit = Math.random() < 0.1;
       if (crit) v *= 1.5;
       v = Math.max(1, Math.round(v));
-      a.mover.style.setProperty("--lx", (d.x - a.x + (a.side === "h" ? -60 : 60)) + "px"); a.mover.style.setProperty("--ly", (d.y - a.y) + "px");
+      a.mover.style.setProperty("--lx", (d.x - a.x + (a.side === "h" ? -60 - ((d.size || 50) - 50) / 2 : 60)) + "px"); a.mover.style.setProperty("--ly", (d.y - a.y) + "px");
       a.mover.classList.add("ngb__lunge"); await sleep(230 * SLOW);
-      d.hp = Math.max(0, d.hp - v); d.mover.classList.add("ngb__hit"); pop((crit ? "! " : "") + "-" + v, a.side === "h" ? "" : "take", d.bob); renderAll();
+      var before = d.hp; d.hp = Math.max(0, d.hp - v);
+      if (d.side === "h") d.astio = d.hp <= 0 ? 0 : Math.min(100, d.astio + ASTIO_K * 100 * (before - d.hp) / d.max); // PV persi -> Astio; se cade si svuota
+      d.mover.classList.add("ngb__hit"); pop((crit ? "! " : "") + "-" + v, a.side === "h" ? "" : "take", d.bob); renderAll();
       await sleep(420 * SLOW); d.mover.classList.remove("ngb__hit"); a.mover.classList.remove("ngb__lunge"); await sleep(250 * SLOW);
       return { v: v, crit: crit };
     }
-    async function act(kind) {
+    async function act(kind, lim) {
       if (!waiting) return;
       var w = waiting, h = w.hero, run = runId; waiting = null; cmds(false);
       var t = await pick(); if (run !== runId) return;
-      say(kind === "skill" ? h.name + " usa " + h.skill.name + " su " + t.name + "!" : h.name + " attacca " + t.name + "!");
-      var x = await strike(h, t, kind === "skill" ? h.skill.pot : 1); if (run !== runId) return;
-      say((x.crit ? "Colpo critico! " : "") + t.name + " subisce " + danni(x.v) + ".");
+      var mv = kind === "limit" ? lim : kind === "skill" ? h.skill : null;
+      if (kind === "limit") { h.astio = 0; renderAll(); } // usare una mossa Astio svuota tutta la barra
+      var x = await strike(h, t, mv ? mv.pot : 1); if (run !== runId) return;
       await sleep(600 * SLOW); if (run !== runId) return;
       if (!alive(t)) {
-        t.mover.classList.add("ngb__dead"); t.el.classList.add("is-dead"); say(t.name + " è sconfitto."); await sleep(900 * SLOW); if (run !== runId) return;
+        t.mover.classList.add("ngb__dead"); t.el.classList.add("is-dead"); await sleep(900 * SLOW); if (run !== runId) return;
         if (!mons.some(alive)) { await victory(run); w.resolve("end"); return; }
       }
       w.resolve("ok");
     }
     async function monTurn(m, run) {
       var al = heroes.filter(alive), t = al[rand(0, al.length - 1)];
-      say(m.name + " attacca " + t.name + "!");
       var x = await strike(m, t, 1); if (run !== runId) return "end";
-      say((x.crit ? "Colpo critico! " : "") + t.name + " subisce " + danni(x.v) + ".");
       await sleep(700 * SLOW); if (run !== runId) return "end";
-      if (!alive(t)) { say(t.name + " crolla a terra!"); await sleep(900 * SLOW); if (run !== runId) return "end"; }
+      if (!alive(t)) { await sleep(900 * SLOW); if (run !== runId) return "end"; }
       if (!heroes.some(alive)) { await defeat(run); return "end"; }
     }
     function showResult(title, text, text2, btn, fn) {
@@ -954,14 +1058,19 @@
       $("result").classList.add("is-open"); $("res-btn").focus({ preventScroll: true });
     }
     async function victory(run) {
+      turnOrder = []; renderTurns();
       await sleep(300 * SLOW); if (run !== runId) return;
-      showResult("Vittoria", mons.length > 1 ? "Lupi sconfitti" : "Lupo sconfitto", heroes.map(function (h) { return h.name + " " + h.hp + "/" + h.max; }).join(" · "), "Continua", function () { if (onEnd) onEnd(); });
+      await talk("out" + curFight); if (run !== runId) return; // eventuale dialogo a scontro vinto
+      showResult("Vittoria", FIGHTS[curFight - 1].win, heroes.map(function (h) { return h.name + " " + h.hp + "/" + h.max; }).join(" · "), "Continua", function () { if (onEnd) onEnd(); });
     }
+    // Game over: cosa succede lo decide la partita (vedi setDefeat): se c'e' un salvataggio si torna all'ultimo falo', altrimenti si ricomincia da capo
+    var defeatInfo = null;
     async function defeat(run) {
+      turnOrder = []; renderTurns();
       await sleep(400 * SLOW); if (run !== runId) return;
-      showResult("Sconfitta", "Segnaposto: nel gioco vero non si perde nel tutorial", "", "Riprova", function () { reset(curFight, true); run2(); });
+      var d = defeatInfo ? defeatInfo() : { text: "", btn: "Riprova", go: function () { reset(curFight, true); run(runId); } };
+      showResult("Game over", d.text, "", d.btn, d.go);
     }
-    function run2() { run(runId); }
 
     // apre lo scontro n (1 = B, 2 = C, 3 = D)
     function open(n) {
@@ -974,7 +1083,31 @@
       root.classList.remove("is-in");
       return sleep(500 * SLOW).then(function () { root.hidden = true; });
     }
-    return { open: open, close: close };
+    return {
+      open: open, close: close,
+      setDefeat: function (fn) { defeatInfo = fn; },
+      hp: function () { return PARTY.map(function (h) { return h.hp; }); },
+      astio: function () { return PARTY.map(function (h) { return h.astio; }); },
+      restore: function (arr, as) { PARTY.forEach(function (h, i) { h.hp = arr && arr[i] > 0 ? arr[i] : h.max; h.astio = as && as[i] > 0 && h.hp > 0 ? as[i] : 0; }); },
+      resetParty: function () { PARTY.forEach(function (h) { h.hp = h.max; h.astio = 0; }); }
+    };
+  })();
+
+  // ---- Salvataggio ----
+  // REGOLA: il gioco salva SOLO al falo' (appena ci si arriva e a ogni scelta fatta nel riquadro falo', finche' non lo si lascia). Mai altrove: niente
+  // salvataggi dopo i combattimenti o le mappe, se no si rovinerebbe a chi vuole cambiare qualcosa al falo'. Prima del primo falo' non c'e' nulla da
+  // caricare: con un game over si ricomincia da capo. Con un salvataggio, un game over riporta al falo' (con i PV di quando si e' arrivati).
+  // Per ora il salvataggio resta in memoria e in localStorage, ma non c'e' ancora "Continua" dal menu: una nuova partita lo azzera.
+  var SAVE = (function () {
+    var KEY = "tfs-ni-arh-save", data = null;
+    return {
+      write: function (map, node, left) {
+        data = { v: 1, map: map, node: node, left: !!left, party: NGB.hp(), astio: NGB.astio() };
+        try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (err) {}
+      },
+      get: function () { return data; },
+      reset: function () { data = null; }
+    };
   })();
 
   function startBattle(n) {
@@ -992,19 +1125,101 @@
       }
       window.setTimeout(function () { // la tavola e' tornata nitida
         startDialog("fight" + n, reduceMotion ? 0 : 500, function () { // dopo l'eventuale dialogo si abilita il pallino successivo
-          moving = false;
-          board.classList.add("is-ready");
-          if (n < 3) setNext(n + 1);
+          if (n === 3) { changeMap(2, 0, enableNext); return; } // finito il terzo scontro (e il suo dialogo) cambia la mappa
+          enableNext();
+          setNext(n + 1);
         });
       }, reduceMotion ? 0 : 500);
     });
   }
+  function enableNext() {
+    moving = false;
+    board.classList.add("is-ready");
+  }
+
+  // Cambio di mappa: la tavola sfuma in 0,5 s, si ricompone (pedina su "at") e torna in 0,5 s. Poi "after" (di solito si abilita il pallino successivo).
+  function changeMap(m, at, after) {
+    var ms = reduceMotion ? 0 : 500;
+    moving = true;
+    board.classList.remove("is-ready");
+    setNext(-1);
+    board.style.transition = "opacity " + ms + "ms ease";
+    board.classList.remove("is-in");
+    window.setTimeout(function () {
+      mapNo = m;
+      var types = MAP_TYPES[m];
+      NODES.forEach(function (el, i) {
+        var gone = i >= types.length;
+        el.classList.toggle("is-gone", gone);
+        PATHS[i > 0 ? i - 1 : 0].classList.toggle("is-gone", i > 0 && gone);
+        if (!gone) el.classList.remove("is-future");
+        if (types[i] === "fire") { el.classList.add("ng__node--fire"); el.setAttribute("aria-label", "Falò"); el.innerHTML = FIRE_SVG; }
+      });
+      PATHS[0].classList.remove("is-future");
+      pawn.style.transition = "none"; // la pedina compare gia' al suo posto, senza viaggiare
+      pawn.style.setProperty("--at", at);
+      pawn.setAttribute("data-at", "abcd".charAt(at));
+      void pawn.offsetWidth;
+      pawn.style.transition = "";
+      board.classList.add("is-in");
+      window.setTimeout(function () {
+        board.style.transition = "";
+        after();
+        if (!dlg && after === enableNext) setNext(1);
+      }, ms);
+    }, ms);
+  }
+  // game over: dopo l'ultimo salvataggio (falo') si torna li', con i PV di quando ci si era arrivati
+  function loadSave() {
+    var sv = SAVE.get();
+    NGB.restore(sv.party, sv.astio);
+    changeMap(sv.map, sv.node, function () { startFire(sv.node); });
+  }
+  NGB.setDefeat(function () {
+    var sv = SAVE.get();
+    return {
+      text: sv ? "Torni all'ultimo falò." : "Niente è stato salvato: si ricomincia da capo.",
+      btn: "Continua",
+      go: sv ? function () { NGB.close().then(function () { board.classList.remove("is-away"); loadSave(); }); } : function () { window.location.reload(); }
+    };
+  });
+
+  // ---- Riquadro falo' (segnaposto): grande come quello di combattimento. Si salva appena si apre; "Lascia il falo'" lo chiude e riporta alla tavola ----
+  var FIRE = (function () {
+    var root = document.getElementById("ngf"), stage = document.getElementById("ngf-stage"), at = 0;
+    var sleep = function (ms) { return new Promise(function (r) { window.setTimeout(r, ms); }); };
+    window.addEventListener("resize", function () { fitStage(stage); });
+    document.getElementById("ngf-leave").addEventListener("click", function () {
+      SAVE.write(mapNo, at, true); // da qui in poi un game over riporta a questo falo'
+      root.classList.remove("is-in");
+      sleep(reduceMotion ? 0 : 500).then(function () { root.hidden = true; endFire(); });
+    });
+    return {
+      open: function (n) {
+        at = n;
+        SAVE.write(mapNo, n, false); // si salva appena si arriva
+        fitStage(stage);
+        root.hidden = false; void root.offsetWidth; root.classList.add("is-in");
+      }
+    };
+  })();
+  // come il combattimento: prima la tavola si sfoca (0,5 s), poi compare il riquadro (0,5 s)
+  function startFire(n) {
+    board.classList.add("is-away");
+    window.setTimeout(function () { FIRE.open(n); }, reduceMotion ? 0 : 500);
+  }
+  function endFire() {
+    board.classList.remove("is-away");
+    window.setTimeout(function () { enableNext(); setNext(1); }, reduceMotion ? 0 : 500); // si puo' tornare sul falo' quando si vuole
+  }
+
   NODES.forEach(function (el, i) { if (i) el.addEventListener("click", function () { goTo(i); }); });
 
   // Adventure e Onward partono allo stesso modo; la scelta resta in body[data-ng-mode] ("adventure" o "onward") per le regole che verranno
   ["adventure", "onward"].forEach(function (mode) {
     modal.querySelector('[data-mode="' + mode + '"]').addEventListener("click", function () {
       document.body.setAttribute("data-ng-mode", mode);
+      SAVE.reset(); NGB.resetParty(); // una nuova partita non eredita il falo' ne' i PV di prima
       openStory();
     });
   });
