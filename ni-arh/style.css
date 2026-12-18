@@ -175,7 +175,7 @@
   text-transform: uppercase;
   color: var(--t-text);
   text-shadow: 0 0 10px rgba(150, 100, 55, 0.6);
-  animation: ng-blink 1.5s ease-in-out infinite;
+  animation: ng-blink 1.5s var(--hint-ease) infinite;
 }
 
 @keyframes ng-blink {
@@ -186,8 +186,8 @@
 /* Come nelle altre pagine: compare con 0,75 s di dissolvenza dopo il secondo di dissolvenza del logo (hint-in: css/home.css);
    il lampeggio (1,5 s a ciclo) parte dal massimo proprio quando la dissolvenza finisce */
 .ng.logo-ready .ng__hint-text {
-  animation: ng-blink 1.5s ease-in-out calc(var(--fade-ms) * 1.75) infinite,
-             hint-in calc(var(--fade-ms) * 0.75) ease var(--fade-ms) backwards;
+  animation: ng-blink 1.5s var(--hint-ease) calc(var(--fade-ms) * 1.75) infinite,
+             hint-in calc(var(--fade-ms) * 0.75) var(--hint-ease) var(--fade-ms) backwards;
 }
 .ng:not(.logo-ready) .ng__hint-text {
   animation: none;
