@@ -148,3 +148,602 @@ body:lang(ko) .tv__phrase {
   font-style: normal;
   font-weight: 600;
 }
+
+/* ----- copiato da Racconti brevi (titolo, colonna, lettore, opzioni, lettura tranquilla) ----- */
+/* Intestazione: il pulsante "Racconti brevi" */
+.tv__head {
+  position: absolute;
+  left: 11.71875vw;
+  top: 9.11458vw; /* 175 px: 52 px visibili tra il lettore musicale e le lettere */
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.30208vw;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--t-soft);
+  text-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45);
+  z-index: 3;
+}
+
+.tv__home {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  text-shadow: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.tv__home:hover,
+.tv__home:focus-visible {
+  color: var(--t-bright);
+  text-shadow: 0 0 1.04167vw rgba(var(--t-halo-rgb), 0.8);
+  outline: none;
+}
+
+
+/* ---------- Colonna della lista ---------- */
+.tv__panel {
+  position: absolute;
+  left: 2.60417vw;
+  top: 10.67708vw; /* 205 px: i pallini dei generi stanno sotto il titolo come quelli delle opzioni (34 px tra le scritte e il pallino) */
+  bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
+  width: 18.22917vw; /* 350 px: esattamente la larghezza del lettore musicale (da 50 a 400) */
+  display: flex;
+  flex-direction: column;
+}
+
+
+.tv__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.78125vw;
+  margin-top: 1.35417vw;
+}
+
+.tv__gdot {
+  position: relative;
+  flex: none;
+  width: 1.5625vw;
+  height: 1.5625vw;
+  padding: 0;
+  background: var(--genre, var(--t-light));
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease; /* anche il colore interno cambia piano (serve al pallino Tutti, bianco/nero) */
+}
+.tv__gdot:hover,
+.tv__gdot:focus-visible { opacity: 1; transform: scale(1.18); outline: none; }
+.tv__gdot.is-on {
+  opacity: 1;
+  border-color: var(--t-bright);
+  box-shadow: 0 0 0.78125vw var(--genre, rgba(var(--t-halo-rgb), 0.45));
+}
+/* "Tutti" è bianco: da scelto diventa nero con il bordo bianco, così si vede che è acceso */
+.tv__gdot[data-filter="all"].is-on { background: #000; }
+
+
+.tv__genre-name {
+  margin: 0.36458vw 0 1.25vw; /* 7 px sotto i pallini (15 px visibili) e 24 px prima della lista (39 px visibili) */
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.04167vw;
+  line-height: 1.5625vw;
+  font-style: italic;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--genre-text, var(--t-bright));
+  transition: color 0.25s ease;
+}
+
+.tv__row {
+  display: block;
+  width: 100%;
+  margin: 0 0 0.3125vw;
+  padding: 0.52083vw 0 0.625vw 0.9375vw;
+  text-align: left;
+  color: var(--t-bright);
+  background: transparent;
+  border: 0;
+  border-left: 3px solid var(--genre);
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.tv__row:hover,
+.tv__row:focus-visible,
+.tv__row.is-on {
+  background: linear-gradient(to right, var(--genre-soft), transparent 90%);
+  outline: none;
+}
+
+.tv__row-title {
+  display: block;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.04167vw;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.tv__row-sub {
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 500;
+  font-size: 0.78125vw;
+  letter-spacing: 0.05em;
+  color: var(--t-dim);
+}
+
+
+.tv__reader {
+  position: absolute;
+  left: 50%;
+  top: 5.20833vw; /* 100 px: il titolo del racconto ha il centro alla stessa altezza di "Racconti brevi" */
+  bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
+  width: 42.1875vw; /* 810 px: la barra di scorrimento (5 px) sta a 30 px dalla prima barretta; il testo resta largo 760 px */
+  margin-left: -21.09375vw;
+  padding: 2.60417vw 1.04167vw 2.08333vw 1.30208vw; /* 20 px a destra (poi la barra), 25 a sinistra: il testo resta centrato */
+  overflow-y: auto;
+  /* due sfumature: il testo (sopra 40 px, sotto 60 px) e la striscia della barra di scorrimento (5 px a destra),
+     che sfuma sopra e sotto allo stesso modo, per 60 px dalle estremità della sua corsa */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - 3.125vw), transparent 100%),
+    linear-gradient(to bottom, transparent 0, transparent 2.60417vw, #000 calc(2.60417vw + 3.125vw), #000 calc(100% - 3.125vw), transparent 100%);
+  mask-image:
+    linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - 3.125vw), transparent 100%),
+    linear-gradient(to bottom, transparent 0, transparent 2.60417vw, #000 calc(2.60417vw + 3.125vw), #000 calc(100% - 3.125vw), transparent 100%);
+  -webkit-mask-size: calc(100% - 0.26042vw) 100%, 0.26042vw 100%;
+  mask-size: calc(100% - 0.26042vw) 100%, 0.26042vw 100%;
+  -webkit-mask-position: left top, right top;
+  mask-position: left top, right top;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Barra di scorrimento: 5 px; la corsa parte dall'altezza delle barrette (il lettore comincia 50 px sopra) */
+.tv__reader::-webkit-scrollbar { width: 0.26042vw; }
+.tv__reader::-webkit-scrollbar-track { background: transparent; margin-top: 2.60417vw; }
+.tv__reader::-webkit-scrollbar-thumb { background: rgba(var(--t-main-rgb), 0.5); border-radius: 0.15625vw; }
+@supports not selector(::-webkit-scrollbar) {
+  .tv__reader { scrollbar-width: thin; scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent; }
+}
+
+.tv__rtitle {
+  margin: 1.04167vw 0 0; /* centro del titolo alla stessa altezza di "Racconti brevi" */
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.5625vw; /* 30 px */
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--t-bright);
+}
+
+/* V1 / V2 accanto al titolo nella lettura: più piccola del titolo */
+.tv__rver {
+  margin-left: 0.5em;
+  font-size: 0.58333em; /* 17,5 px */
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.08em;
+  color: var(--t-text);
+}
+.tv__rver:empty { display: none; }
+
+/* riga del copyright: sottile e discreta, a circa 10 px dal titolo */
+.tv__rights {
+  margin: 0.41667vw 0 2.08333vw; /* circa 10 px dal titolo; 40 px prima del testo */
+  font-family: "Source Sans 3", var(--btn-font, "Source Sans 3"), sans-serif; /* sobrio, "da nota di copyright" */
+  font-size: 0.78125vw; /* 15 px */
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  color: var(--t-text);
+  opacity: 0.6;
+}
+
+.tv__rbody p,
+.tv__placeholder {
+  margin: 0 0 1.14583vw;
+  font-family: "Newsreader", "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); /* solo il testo; senza cirillico, per il russo ripiega su EB Garamond */
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  font-size: calc(1.04167vw * var(--tv-zoom, 1)); /* 15, 20 o 25 px: la grandezza scelta in "Aspetto" */
+  line-height: 1.75;
+  color: var(--t-text);
+}
+
+.tv__placeholder { font-style: italic; color: var(--t-dim); }
+
+/* ---------- Opzioni ----------
+   Colonna larga quanto il lettore (350 px), dalla parte opposta alla lista, con il titolo alla stessa altezza di "Racconti brevi".
+   I pallini sono come quelli in basso: 50 px, bordo 2 px, icona 25 px, 50 px tra uno e l'altro */
+.tv__opts {
+  position: absolute;
+  left: 79.16667vw;  /* da 1520 a 1870 px */
+  top: 9.11458vw; /* 175 px */
+  width: 18.22917vw;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+  z-index: 1;
+}
+
+.tv.is-entered .tv__opts { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s; }
+
+.tv__opt-title,
+.tv__opt-value {
+  margin: 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.04167vw; /* 20 px */
+  line-height: 1.5625vw;
+  font-weight: 700;
+  color: var(--t-bright);
+  white-space: nowrap;
+}
+
+.tv__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
+.tv__opt-value { display: flex; justify-content: center; /* se la riga e' piu' larga della colonna esce da entrambi i lati, non solo a destra */ font-variant-numeric: lining-nums; margin-top: 0.46875vw; font-style: italic; color: var(--t-text); }
+
+
+.tv__pals {
+  display: flex;
+  justify-content: center;
+  gap: 2.60417vw; /* 50 px */
+  margin-top: 1.35417vw; /* 35 px visibili sotto il titolo */
+}
+
+.tv__pal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.60417vw;
+  height: 2.60417vw;
+  padding: 0;
+  color: var(--t-text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+}
+
+.tv__pal svg {
+  width: 1.30208vw;
+  height: 1.30208vw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tv__pal:hover,
+.tv__pal:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; opacity: 1; }
+.tv__pal:active { transform: scale(0.95); }
+
+/* le visualizzazioni non scelte restano in ombra; l'interruttore dei lati e' sempre acceso */
+.tv__view[aria-checked="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
+.tv__view[aria-checked="true"],
+.tv__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+
+
+.tv__rule {
+  height: 2px;
+  margin: 1.61458vw 0 1.66667vw; /* 40 px visibili sopra e sotto */
+  background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
+}
+
+/* ---------- Aspetto: grandezza del testo e lettura tranquilla ---------- */
+
+.tv__quiet[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
+.tv__quiet[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+
+.tv__zoom { position: relative; width: 2.60417vw; height: 2.60417vw; }
+
+.tv__fan {
+  position: relative;
+  z-index: 2;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.04167vw; /* 20 px */
+  font-weight: 700;
+}
+/* il pallino chiuso mostra una A della grandezza scelta (15, 20 o 25 px) */
+.tv__fan[data-zoom="0.75"] { font-size: 0.78125vw; }
+.tv__fan[data-zoom="1.25"] { font-size: 1.30208vw; }
+
+/* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
+.tv__zoom:hover::before {
+  content: "";
+  position: absolute;
+  top: -1.82292vw;
+  bottom: -1.82292vw;
+  right: 100%;
+  width: 3.125vw;
+}
+
+/* le tre scelte: pallini da 40 px nascosti dietro a quello grande */
+.tv__size {
+  position: absolute;
+  top: 0.26042vw;
+  left: 0.26042vw;
+  width: 2.08333vw;
+  height: 2.08333vw;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--t-text);
+  background: #000;
+  border: 2px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tv__size[data-zoom="0.75"] { font-size: 0.78125vw; }  /* 15 px */
+.tv__size[data-zoom="1"]    { font-size: 1.04167vw; }  /* 20 px */
+.tv__size[data-zoom="1.25"] { font-size: 1.30208vw; }  /* 25 px */
+
+.tv__zoom:hover .tv__size,
+.tv__zoom:has(:focus-visible) .tv__size {
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* aperto: a ventaglio verso il centro della pagina (a sinistra se le opzioni sono a destra, e viceversa) */
+.tv__zoom:hover, .tv__zoom:has(:focus-visible) { --fan: 1; }
+.tv__zoom { --fan: 0; --dir: -1; }
+.tv__ui.is-flipped ~ .tv__opts .tv__zoom { --dir: 1; }
+.tv__ui.is-flipped ~ .tv__opts .tv__zoom:hover::before { right: auto; left: 100%; }
+.tv__size[data-zoom="0.75"] { transform: translate(calc(var(--fan) * var(--dir) * 2.86458vw), calc(var(--fan) * 2.34375vw)); }
+.tv__size[data-zoom="1"]    { transform: translate(calc(var(--fan) * var(--dir) * 3.90625vw), 0); }
+.tv__size[data-zoom="1.25"] { transform: translate(calc(var(--fan) * var(--dir) * 2.86458vw), calc(var(--fan) * -2.34375vw)); }
+
+.tv__size[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+.tv__size:hover, .tv__size:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
+
+.tv-calm.tv-calm { transition: opacity 0.5s ease; } /* classe ripetuta: alza la specificità */
+.tv-calm.tv-calm.is-away { opacity: 0; transition: opacity 1s ease; }
+
+.tv__to-left, .tv__ui.is-flipped ~ .tv__opts .tv__to-right { display: none; }
+.tv__ui.is-flipped ~ .tv__opts .tv__to-left { display: block; }
+
+/* ===== Dopo il click: generi, giochi, costellazione, lettura, opzioni =====
+   Le parti sotto (titolo, colonna dei giochi, lettore, opzioni, lettura tranquilla) sono come in Racconti brevi, con lo stesso aspetto e le stesse misure.
+   Misure a 1920 px, scritte in vw (px / 19,2). */
+.tv__ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* i click passano alla pagina; solo i pezzi qui sotto li prendono */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+.tv.is-entered .tv__ui {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s;
+}
+.tv__ui > * { pointer-events: auto; }
+
+/* Generi: i pallini stanno in alto al centro, alla stessa altezza del titolo */
+.tv__genres {
+  position: absolute;
+  left: 50%;
+  top: 9.11458vw; /* 175 px */
+  width: 31.25vw; /* 600 px */
+  margin-left: -15.625vw;
+}
+.tv__genres .tv__dots { margin-top: 0; }
+.tv__genres { transition: opacity 0.5s ease, visibility 0s; }
+/* in lettura i pallini lasciano spazio al testo */
+.tv__ui[data-state="read"] .tv__genres { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+.tv__genres .tv__genre-name { margin-bottom: 0; }
+
+/* colonna dei giochi */
+.tv__panel { top: 13.02083vw; /* 250 px: sotto ai pallini dei generi, alla stessa altezza della costellazione */ display: flex; flex-direction: column; }
+.tv__plist { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.tv__plist::-webkit-scrollbar { display: none; }
+
+/* avviso al centro: nessuna teoria, scegli un gioco */
+.tv__msg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 31.25vw;
+  margin: 0 0 0 -15.625vw;
+  text-align: center;
+  font-family: "Fraunces", var(--btn-font, "Fraunces"), var(--serif);
+  font-style: italic;
+  font-size: 1.30208vw; /* 25 px */
+  line-height: 1.5;
+  color: var(--t-dim);
+  pointer-events: none;
+}
+.tv__msg:empty { display: none; }
+
+/* Costellazione: contenitore centrale largo 810 px come il lettore */
+.tv__sky {
+  position: absolute;
+  left: 50%;
+  top: 13.02083vw; /* 250 px: sotto ai pallini dei generi */
+  bottom: 6.77083vw; /* 130 px */
+  width: 42.1875vw; /* 810 px */
+  margin-left: -21.09375vw;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+.tv__ui[data-state="sky"] .tv__sky { opacity: 1; visibility: visible; transition: opacity 0.5s ease, visibility 0s; }
+.tv__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.tv__lines line { stroke-linecap: round; }
+.tv__spoke { stroke: var(--genre); stroke-opacity: 0.6; stroke-width: 0.08333vw; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tv-draw 0.9s ease-out forwards; }
+.tv__link { stroke: var(--t-light); stroke-opacity: 0.9; stroke-width: 0.10417vw; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tv-draw 0.9s ease-out 0.7s forwards; }
+@keyframes tv-draw { to { stroke-dashoffset: 0; } }
+
+.tv__core {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+.tv__core::before { /* alone dietro al nome del gioco */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14vw;
+  height: 14vw;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--t-glow-rgb), 0.14), transparent 65%);
+  z-index: -1;
+}
+.tv__core-name {
+  display: block;
+  max-width: 11vw;
+  font-family: "Fraunces", var(--btn-font, "Fraunces"), var(--serif);
+  font-style: italic;
+  font-size: 1.5625vw; /* 30 px */
+  line-height: 1.2;
+  color: var(--t-bright);
+  text-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.6);
+}
+.tv__core-genre {
+  display: block;
+  margin-top: 0.3125vw;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-size: 0.57292vw; /* 11 px */
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--genre);
+}
+
+/* stella: una teoria del gioco, o un altro gioco con la stessa teoria */
+.tv__star {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.46875vw;
+  padding: 0.15625vw 0.20833vw;
+  margin: 0;
+  transform: translate(-0.3125vw, -0.5vw);
+  text-align: left;
+  color: var(--t-bright);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  animation: tv-in 0.6s ease both;
+}
+.tv__star.is-left { flex-direction: row-reverse; transform: translate(calc(-100% + 0.3125vw), -0.5vw); text-align: right; }
+.tv__star i {
+  flex: none;
+  width: 0.72917vw;
+  height: 0.72917vw;
+  margin-top: 0.20833vw;
+  border-radius: 50%;
+  background: var(--genre);
+  box-shadow: 0 0 0.72917vw var(--genre);
+  transition: transform 0.25s ease;
+}
+.tv__star:hover i, .tv__star:focus-visible i { transform: scale(1.5); }
+.tv__star:focus-visible { outline: none; }
+.tv__star-t {
+  display: block;
+  max-width: 7.8125vw; /* 150 px */
+  font-family: "Fraunces", var(--btn-font, "Fraunces"), var(--serif);
+  font-style: italic;
+  font-size: 0.72917vw; /* 14 px */
+  line-height: 1.25;
+  color: var(--t-bright);
+}
+.tv__star-s {
+  display: block;
+  margin-top: 0.15625vw;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-size: 0.52083vw; /* 10 px */
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--t-dim);
+}
+.tv__star:hover .tv__star-t, .tv__star:focus-visible .tv__star-t { text-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.8); }
+.tv__star--ext i { width: 0.46875vw; height: 0.46875vw; margin-top: 0.3125vw; background: var(--t-light); box-shadow: 0 0 0.46875vw var(--t-light); }
+.tv__star--ext .tv__star-t { font-family: var(--btn-font, "Cormorant Garamond"), var(--serif); font-style: normal; font-weight: 700; font-size: 0.67708vw; color: var(--t-text); }
+@keyframes tv-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* lettura: sostituisce la costellazione al centro */
+.tv__back {
+  position: absolute;
+  left: 50%;
+  top: 6.77083vw; /* 130 px */
+  margin-left: -21.09375vw;
+  padding: 0 0 0 1.30208vw;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 0.83333vw; /* 16 px */
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--t-soft);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s, color 0.25s ease;
+}
+.tv__back::before { content: "\2190\00a0"; }
+.tv__back:hover, .tv__back:focus-visible { color: var(--t-bright); outline: none; }
+.tv__ui[data-state="read"] .tv__back { opacity: 1; visibility: visible; transition: opacity 0.5s ease 0.25s, visibility 0s, color 0.25s ease; }
+.tv__ui[data-state="read"] .tv__reader { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.5s ease 0.25s, visibility 0s; }
+.tv__reader { top: 8.85417vw; /* 170 px: sotto a "Costellazione" */ }
+.tv__reader { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+
+.tv__rtitle { font-family: "Fraunces", var(--btn-font, "Fraunces"), var(--serif); font-style: italic; font-weight: 400; margin-top: 0; }
+.tv__rline { margin: 0.52083vw 0 2.08333vw; font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); font-size: 0.78125vw; letter-spacing: 0.1em; text-transform: uppercase; color: var(--t-dim); }
+.tv__rline .tv__tg { color: var(--genre); }
+.tv__rbody p, .tv__placeholder {
+  font-family: "Fraunces", var(--btn-font, "Fraunces"), var(--serif);
+  font-style: italic;
+  font-size: calc(1.04167vw * var(--tv-zoom, 1));
+  line-height: 1.7;
+}
+.tv__twin { margin: 2.60417vw 0 1.5625vw; }
+.tv__twin:empty { display: none; }
+.tv__twin h3 { margin: 0 0 0.52083vw; font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); font-size: 0.83333vw; letter-spacing: 0.2em; text-transform: uppercase; color: var(--t-dim); }
+.tv__twin button { display: block; margin: 0; padding: 0.15625vw 0; font-family: var(--btn-font, "Cormorant Garamond"), var(--serif); font-size: 1.04167vw; font-weight: 700; color: var(--t-soft); background: transparent; border: 0; cursor: pointer; text-align: left; }
+.tv__twin button:hover, .tv__twin button:focus-visible { color: var(--t-bright); outline: none; }
+
+/* Giapponese, cinese e coreano: niente corsivo finto */
+body:lang(ja) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__core-name, .tv__star-t),
+body:lang(zh) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__core-name, .tv__star-t),
+body:lang(ko) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__core-name, .tv__star-t) {
+  font-family: var(--btn-font), var(--serif);
+  font-style: normal;
+}
+.tv__genre-name:lang(ja), .tv__genre-name:lang(zh), .tv__genre-name:lang(ko),
+.tv__opt-value:lang(ja), .tv__opt-value:lang(zh), .tv__opt-value:lang(ko) { font-style: normal; letter-spacing: 0.1em; }
+
+/* Lati scambiati: giochi a destra, opzioni a sinistra */
+.tv__ui.is-flipped .tv__head { left: 88.28125vw; }
+.tv__ui.is-flipped .tv__panel { left: 79.16667vw; }
+.tv__ui.is-flipped ~ .tv__opts { left: 2.60417vw; }
+.tv__ui.is-flipped ~ .tv__opts .tv__look { flex-direction: row-reverse; }
+.tv__ui.is-flipped .tv__row { padding-left: 0; padding-right: 0.9375vw; border-left: 0; border-right: 3px solid var(--genre); }
+.tv__ui.is-flipped .tv__row:hover,
+.tv__ui.is-flipped .tv__row:focus-visible,
+.tv__ui.is-flipped .tv__row.is-on { background-image: linear-gradient(to left, var(--genre-soft), transparent 90%); }

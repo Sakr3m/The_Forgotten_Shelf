@@ -35,6 +35,56 @@
 
     <!-- Lucine che compaiono qua e là; passandoci sopra col mouse si accende una frase (le crea script.js; testi in js/i18n.js, chiavi tv.p1...) -->
     <div class="tv__field" id="tv-field" aria-hidden="true"></div>
+
+    <!-- Dopo il click: titolo, generi (pallini) in alto, giochi a sinistra, al centro la costellazione del gioco scelto o il testo di una teoria, opzioni a destra.
+         Tutto nasce da teorie.json (lo riempie script.js); finché è vuoto compare solo un avviso -->
+    <div class="tv__ui" id="tv-ui" data-state="empty">
+      <h2 class="tv__head" id="tv-head"><button class="tv__home" id="tv-home" type="button" data-i18n="menu.theories">Gaming Theories</button></h2>
+
+      <div class="tv__genres" id="tv-genres">
+        <div class="tv__dots" id="tv-dots" role="radiogroup" aria-labelledby="tv-head"></div>
+        <p class="tv__genre-name" id="tv-genre-name"></p>
+      </div>
+
+      <aside class="tv__panel" id="tv-panel"><div class="tv__plist" id="tv-plist"></div></aside>
+
+      <p class="tv__msg" id="tv-msg"></p>
+
+      <!-- Costellazione: il gioco al centro, intorno le sue teorie; una linea chiara porta a un altro gioco con la stessa teoria -->
+      <div class="tv__sky" id="tv-sky"></div>
+
+      <button class="tv__back" id="tv-back" type="button" data-i18n="tv.back">Constellation</button>
+      <article class="tv__reader" id="tv-reader" aria-live="polite">
+        <h1 class="tv__rtitle" id="tv-rtitle"></h1>
+        <p class="tv__rline" id="tv-rline"></p>
+        <div class="tv__rbody" id="tv-rbody"></div>
+        <div class="tv__twin" id="tv-twin"></div>
+      </article>
+    </div>
+
+    <!-- Opzioni come in Racconti brevi: aspetto (grandezza del testo, lato) e lettura tranquilla -->
+    <div class="tv__opts" id="tv-opts">
+      <p class="tv__opt-title" data-i18n="rb.look">Look</p>
+      <div class="tv__pals tv__look">
+        <div class="tv__zoom" id="tv-zoom">
+          <button class="tv__pal tv__fan" type="button" data-i18n-label="rb.textSize">A</button>
+          <div class="tv__petals" role="radiogroup" data-i18n-label="rb.textSize">
+            <button class="tv__size" type="button" role="radio" data-zoom="0.75">A</button>
+            <button class="tv__size" type="button" role="radio" data-zoom="1">A</button>
+            <button class="tv__size" type="button" role="radio" data-zoom="1.25">A</button>
+          </div>
+        </div>
+        <button class="tv__pal tv__side" type="button" id="tv-side" aria-describedby="tv-side-name"><svg class="tv__to-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="tv__to-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      </div>
+      <p class="tv__opt-value" id="tv-look-name"></p>
+      <div class="tv__rule"></div>
+      <p class="tv__opt-title" data-i18n="rb.readMode">Reading mode</p>
+      <div class="tv__pals">
+        <button class="tv__pal tv__quiet" type="button" id="tv-quiet" aria-pressed="false" data-i18n-label="rb.quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <p class="tv__opt-value" id="tv-quiet-name"></p>
+      <p class="tv__opt-value" id="tv-side-name" hidden></p>
+    </div>
   </main>
 
   <script src="../js/fonts.js?v=20261221i"></script>
@@ -47,6 +97,7 @@
   <script src="../js/round-links.js?v=20261221i"></script>
   <script src="../js/music.js?v=20261221i"></script>
   <script src="script.js?v=20261221i"></script>
+  <script src="ui.js?v=20261221i"></script>
   <script src="../js/info.js?v=20261221i"></script>
 </body>
 </html>
