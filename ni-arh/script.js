@@ -1281,4 +1281,23 @@
   });
 
   // Le altre voci (continue, load-external) neppure: qui si collegano le azioni.
+
+  /* ---------- Minimizza: dentro i riquadri combattimento e falo' un pulsante li rende trasparenti per 5 s, cosi' si puo' usare il lettore audio o le info ---------- */
+  var MIN_MS = 5000;
+  ["ngb", "ngf"].forEach(function (id) {
+    var root = document.getElementById(id), timer = 0;
+    var btn = document.createElement("button");
+    btn.className = "ngb__min";
+    btn.type = "button";
+    btn.title = "Minimizza per 5 secondi";
+    btn.setAttribute("aria-label", btn.title);
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation(); // il clic non deve mandare avanti un dialogo
+      root.classList.add("is-min");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { root.classList.remove("is-min"); }, reduceMotion ? 0 : MIN_MS);
+    });
+    root.querySelector(".ngb__scene").appendChild(btn);
+  });
 })();
