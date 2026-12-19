@@ -339,13 +339,13 @@
   // Un riquadro = { image: percorso nel bucket R2, text: elenco delle frasi (chiavi di js/i18n.js; vuoto/null = nessuna), auto: scritta senza tocco }
   // Su R2 le maiuscole contano. Le frasi sono tradotte in tutte le lingue.
   var STORY = [
-    { image: "Ni'Arh/Storia Atto 1/Ago Atto 1.jpeg", text: ["ng.story1"], look: 0 },
+    { image: "Ni'Arh/Atto 1/Prologo/Ago Atto 1.jpeg", text: ["ng.story1"], look: 0 },
     // auto: la scritta compare da sola 1 s dopo l'immagine (niente tocco); più frasi = un clic per passare alla successiva
-    { image: "Ni'Arh/Storia Atto 1/Terremoto Atto 1.jpeg", text: ["ng.story2a", "ng.story2b", "ng.story2c"], auto: true, look: 1 },
+    { image: "Ni'Arh/Atto 1/Prologo/Terremoto Atto 1.jpeg", text: ["ng.story2a", "ng.story2b", "ng.story2c"], auto: true, look: 1 },
     // look = numero del filtro in style.css (data-look). La 4 segue la 3 senza pausa: stesso filtro, taglio netto, la scritta non sparisce.
     // swapAt: l'immagine della 4 non arriva con la sua prima frase ma quando inizia la frase numero swapAt (0 = la prima, 1 = la seconda)
-    { image: "Ni'Arh/Storia Atto 1/Rifugio Atto 1.jpeg", text: ["ng.story3a", "ng.story3b"], auto: true, look: 2 },
-    { image: "Ni'Arh/Storia Atto 1/Rifugio Aperto Atto 1.jpeg", text: ["ng.story4a", "ng.story4b"], instant: true, swapAt: 1, look: 2 }
+    { image: "Ni'Arh/Atto 1/Prologo/Rifugio Atto 1.jpeg", text: ["ng.story3a", "ng.story3b"], auto: true, look: 2 },
+    { image: "Ni'Arh/Atto 1/Prologo/Rifugio Aperto Atto 1.jpeg", text: ["ng.story4a", "ng.story4b"], instant: true, swapAt: 1, look: 2 }
   ];
 
   var story = document.getElementById("ng-story");
