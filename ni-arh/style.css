@@ -578,7 +578,7 @@
   justify-content: space-between;
   color: var(--t-dim);
   background: transparent;
-  border: 1px solid #6e4c2c;
+  border: 2px solid #6e4c2c;
   cursor: pointer;
   transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -742,7 +742,7 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   line-height: 1.25;
   color: var(--t-text);
   background: rgba(11, 8, 6, 0.95);
-  border: 1px solid #6e4c2c;
+  border: 2px solid #6e4c2c;
   box-shadow: 0 0 1.2vw rgba(var(--t-halo-rgb), 0.2);
   opacity: 0;
   visibility: hidden;
@@ -765,8 +765,8 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   width: 0.78125vw; /* 15 px */
   height: 0.78125vw;
   background: #0b0806;
-  border-right: 1px solid #6e4c2c;
-  border-bottom: 1px solid #6e4c2c;
+  border-right: 2px solid #6e4c2c;
+  border-bottom: 2px solid #6e4c2c;
   transform: translateX(-50%) rotate(45deg);
 }
 
@@ -801,7 +801,7 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 .ngb__orn i { flex: none; width: 7.5px; height: 7.5px; border-radius: 50%; background: rgba(184,115,51,0.85); }
 .ngb__orn b { flex: none; width: 25px; height: 25px; background: #d9a05f; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .ngb__floor { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 62%, rgba(184,115,51,0.14) 0%, rgba(0,0,0,0) 60%); }
-.ngb__win { position: absolute; box-sizing: border-box; background: rgba(11,8,6,0.94); border: 1px solid #6e4c2c; box-shadow: 0 0 30px rgba(200,147,90,0.16); }
+.ngb__win { position: absolute; box-sizing: border-box; background: rgba(11,8,6,0.94); border: 2px solid #6e4c2c; box-shadow: 0 0 30px rgba(200,147,90,0.16); }
 
 
 /* personaggi (a sinistra) e mostri (a destra): pallini 50x50 a terra, creati da script.js. Al posto del pallino andra' la GIF. */
@@ -822,7 +822,7 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 .ngb__mon.is-target::after { content: ""; position: absolute; inset: -20px; }
 .ngb__mon.is-target .ngb__ball { border-color: #efd9b4; box-shadow: 0 0 18px rgba(239,217,180,0.6); }
 
-.ngb__cmd { background: transparent; border: 1px solid #6e4c2c; cursor: pointer; font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; color: #bf9f7a; transition: color 0.2s, border-color 0.2s, background 0.2s; }
+.ngb__cmd { background: transparent; border: 2px solid #6e4c2c; cursor: pointer; font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; color: #bf9f7a; transition: color 0.2s, border-color 0.2s, background 0.2s; }
 .ngb__cmd:hover:not(:disabled), .ngb__cmd:focus-visible { color: #efd9b4; border-color: #efd9b4; background: rgba(184,115,51,0.12); outline: none; }
 .ngb__cmd:disabled { opacity: 0.35; cursor: default; }
 .ngb__cmd small { font-family: "Cormorant Garamond", var(--serif); font-size: 20px; letter-spacing: 0.02em; text-transform: none; color: #8c7358; }
@@ -866,11 +866,11 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 .ngb__tk--mon { background: #3a1a12; border-color: #8a4630; color: #efd9b4; }
 .ngb__tk--boss { background: #5a2616; border-color: #d9a05f; }
 /* nuvoletta dei dialoghi in combattimento: come quella della tavola (400 x 100 px), di lato a chi parla */
-.ngb__bubble { position: absolute; z-index: 4; box-sizing: border-box; width: 400px; height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 0 15px; text-align: center; font-family: "TFS Comic", "Cormorant Garamond", var(--serif); font-size: 20px; font-weight: 700; line-height: 1.25; color: #efd9b4; background: rgba(11,8,6,0.95); border: 1px solid #6e4c2c; box-shadow: 0 0 23px rgba(180,125,70,0.2); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; pointer-events: none; cursor: pointer; }
+.ngb__bubble { position: absolute; z-index: 4; box-sizing: border-box; width: 400px; height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 0 15px; text-align: center; font-family: "TFS Comic", "Cormorant Garamond", var(--serif); font-size: 20px; font-weight: 700; line-height: 1.25; color: #efd9b4; background: rgba(11,8,6,0.95); border: 2px solid #6e4c2c; box-shadow: 0 0 23px rgba(180,125,70,0.2); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; pointer-events: none; cursor: pointer; }
 .ngb__bubble.is-in { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
 .ngb__bubble::after { content: ""; position: absolute; top: 50%; width: 15px; height: 15px; background: #0b0806; }
-.ngb__bubble.is-r::after { left: -8px; border-left: 1px solid #6e4c2c; border-bottom: 1px solid #6e4c2c; transform: translateY(-50%) rotate(45deg); }
-.ngb__bubble.is-l::after { right: -8px; border-right: 1px solid #6e4c2c; border-top: 1px solid #6e4c2c; transform: translateY(-50%) rotate(45deg); }
+.ngb__bubble.is-r::after { left: -8px; border-left: 2px solid #6e4c2c; border-bottom: 2px solid #6e4c2c; transform: translateY(-50%) rotate(45deg); }
+.ngb__bubble.is-l::after { right: -8px; border-right: 2px solid #6e4c2c; border-top: 2px solid #6e4c2c; transform: translateY(-50%) rotate(45deg); }
 .ngb__bwho { font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase; color: #d9a05f; }
 .ngb__bwho:empty { display: none; }
 .ngb__mon--boss .ngb__ball--mon { border-color: #d9a05f; }
@@ -887,7 +887,7 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 .ngb__st em { width: 35px; font-style: normal; font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 18px; letter-spacing: 0.1em; color: #d9a05f; }
 .ngb__st span { width: 90px; text-align: right; font-size: 22px; color: #efd9b4; font-variant-numeric: lining-nums tabular-nums; }
 .ngb__st .ngb__bar2 { height: 15px; }
-.ngb__bar2 { flex: 1; height: 20px; background: #1a120c; border: 1px solid #6e4c2c; overflow: hidden; box-sizing: border-box; }
+.ngb__bar2 { flex: 1; height: 20px; background: #1a120c; border: 2px solid #6e4c2c; overflow: hidden; box-sizing: border-box; }
 .ngb__f { height: 100%; width: 100%; transition: width 0.5s ease; }
 .ngb__f--hp { background: linear-gradient(#d9ad55, #8f6a2a); }
 .ngb__f--mp { background: linear-gradient(#6f9fd0, #2f5a8a); }
