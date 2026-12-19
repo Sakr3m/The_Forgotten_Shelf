@@ -768,7 +768,9 @@
   function enterBoard() {
     if (bubbleDone) return;
     bubbleDone = true;
+    bubble.classList.add("is-first"); // solo per la prima nuvoletta: fade in di 1 s (vedi style.css)
     startDialog("start", BUBBLE_DELAY, function () {
+      bubble.classList.remove("is-first");
       board.classList.add("is-ready"); // ora il giocatore puo' muoversi
       setNext(1);
     });
