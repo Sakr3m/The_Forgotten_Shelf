@@ -1087,14 +1087,12 @@ body[data-shell="game"] .site-footer > p {
 .ag__z[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
 .ag__z[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
 
-/* velo: copre tutta la pagina (pulsanti, lettore, lingue) con sfocatura, sotto l'agenda ingrandita */
+/* velo: copre tutta la pagina (pulsanti, lettore, lingue), sotto l'agenda ingrandita */
 .ag__veil {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(0, 0, 0, 0.55);
-  -webkit-backdrop-filter: blur(calc(8 * var(--p)));
-  backdrop-filter: blur(calc(8 * var(--p)));
+  background: rgba(0, 0, 0, 0.94); /* niente backdrop-filter: lo sfocato si ricalcolava a ogni fotogramma (60 -> 12 fps), quindi il velo è più scuro */
   opacity: 0;
   visibility: hidden;
   pointer-events: none; /* appena l'agenda torna piccola il velo non intercetta più i clic (altrimenti per mezzo secondo bloccherebbe i pulsanti) */
