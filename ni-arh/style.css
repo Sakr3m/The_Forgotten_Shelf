@@ -829,19 +829,19 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 /* comandi a sinistra del personaggio di turno (la posizione la mette script.js): pallino 50x50 con icona; il nome compare a sinistra solo col mouse sul pallino */
 .ngb__cmds { position: absolute; width: 240px; height: 260px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease, visibility 0s linear 0.25s; z-index: 3; }
 .ngb__cmds.is-on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.25s ease var(--cd, 0s), visibility 0s linear var(--cd, 0s); } /* --cd = attesa prima del fade in, la mette script.js */
-.ngb__cb { position: absolute; right: 0; width: 50px; height: 50px; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 15px; padding: 0; background: transparent; border: 0; cursor: pointer; color: rgba(184,115,51,0.6); transition: color 0.25s ease; } /* semi accesi; col mouse sopra si accendono del tutto, subito, come i pulsanti tondi del sito */
+.ngb__cb { position: absolute; right: 0; width: 50px; height: 50px; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 15px; padding: 0; background: transparent; border: 0; cursor: pointer; color: rgba(184,115,51,0.6); } /* semi accesi; col mouse sopra si accendono del tutto e si spengono subito, senza transizione */
 .ngb__cb[data-c="attack"] { top: 0; }
 .ngb__cb[data-c="skill"] { top: 70px; }
 .ngb__cb[data-c="item"] { top: 140px; }
 .ngb__cb[data-c="flee"] { top: 210px; }
-.ngb__cl { font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: #bf9f7a; position: absolute; right: 65px; top: 50%; transform: translateY(-50%); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, color 0.25s ease; } /* il nome compare in 0,25 s col mouse sul pallino e sparisce nello stesso tempo */
+.ngb__cl { font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: #bf9f7a; position: absolute; right: 65px; top: 50%; transform: translateY(-50%); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; } /* il nome compare in 0,25 s col mouse sul pallino e sparisce nello stesso tempo */
 .ngb__cb:hover .ngb__cl, .ngb__cb:focus-visible .ngb__cl { opacity: 1; }
 .ngb__cmds.has-menu .ngb__cb:hover .ngb__cl, .ngb__cmds.has-menu .ngb__cb:focus-visible .ngb__cl { opacity: 0; } /* col menu aperto i nomi restano nascosti sotto di lui */
-.ngb__ci { flex: none; width: 50px; height: 50px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 50%; background: rgba(0,0,0,0.55); transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+.ngb__ci { flex: none; width: 50px; height: 50px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 50%; background: rgba(0,0,0,0.55); }
 .ngb__ci svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
-.ngb__cb:hover:not(:disabled), .ngb__cb:focus-visible { color: #efd9b4; outline: none; transition: none; } /* acceso subito al passaggio del mouse; se ne va con 0,25 s */
+.ngb__cb:hover:not(:disabled), .ngb__cb:focus-visible { color: #efd9b4; outline: none; }
 .ngb__cb:hover:not(:disabled) .ngb__cl, .ngb__cb:focus-visible .ngb__cl { color: #efd9b4; }
-.ngb__cb:hover:not(:disabled) .ngb__ci, .ngb__cb:focus-visible .ngb__ci { box-shadow: 0 0 16px rgba(230,160,100,0.45); transition: none; }
+.ngb__cb:hover:not(:disabled) .ngb__ci, .ngb__cb:focus-visible .ngb__ci { box-shadow: 0 0 16px rgba(230,160,100,0.45); }
 .ngb__cb:disabled { opacity: 0.35; cursor: default; }
 /* Astio: barra sotto i PV, aura sul personaggio a barra carica; a barra carica il pulsante Attacco lampeggia e apre il menu con l'Attacco semplice e le mosse Astio */
 .ngb__cmds.has-limit .ngb__cb[data-c="attack"]:not(:hover) .ngb__ci { animation: ngb-blink-ci 1.2s ease-in-out infinite; }
