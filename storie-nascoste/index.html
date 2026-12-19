@@ -35,6 +35,28 @@
 
     <!-- La lente gira da sola sulla pagina e legge le frasi nascoste (le crea script.js; testi in js/i18n.js, chiavi sn.p1...) -->
     <div class="sn__field" id="sn-field" aria-hidden="true"></div>
+
+    <!-- Dopo il click: gli stendardi (uno per saga) cadono dall'asta; cliccandone uno si strappa e lascia il posto alla lettura.
+         Il brandello rimasto in alto riporta agli stendardi. Tutto nasce da storie.json (lo riempie ui.js); finché è vuoto compare solo un avviso -->
+    <div class="sn__ui" id="sn-ui" data-state="empty">
+      <div class="sn__glow" id="sn-glow"></div>
+      <h2 class="sn__head" data-i18n="menu.hiddenStories">Hidden Stories</h2>
+      <div class="sn__rod" id="sn-rod"></div>
+      <div class="sn__flags" id="sn-flags"></div>
+      <p class="sn__pick" id="sn-pick" data-i18n="sn.pick">Choose a banner</p>
+      <p class="sn__msg" id="sn-msg"></p>
+      <article class="sn__rd" id="sn-rd" aria-live="polite">
+        <div class="sn__sc" id="sn-sc">
+          <div class="sn__col">
+            <h1 class="sn__rtitle" id="sn-rtitle"></h1>
+            <div class="sn__tabs" id="sn-tabs" role="tablist"></div>
+            <p class="sn__rline" id="sn-rline"></p>
+            <div class="sn__rbody" id="sn-rbody"></div>
+          </div>
+        </div>
+      </article>
+      <p class="sn__note" data-i18n="note.exp">The games and studies shown here are chosen from my own experience: a personal selection, not a complete list.</p>
+    </div>
   </main>
 
   <script src="../js/fonts.js?v=20261221j"></script>
@@ -47,6 +69,7 @@
   <script src="../js/round-links.js?v=20261221j"></script>
   <script src="../js/music.js?v=20261221j"></script>
   <script src="script.js?v=20261221j"></script>
+  <script src="ui.js?v=20261221j"></script>
   <script src="../js/info.js?v=20261221j"></script>
 </body>
 </html>

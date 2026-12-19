@@ -123,3 +123,265 @@ body:lang(ko) .sn__mag span {
   font-style: normal;
   font-weight: 600;
 }
+
+/* ===== Dopo il click: gli stendardi (una saga ciascuno), la lettura =====
+   Misure a 1920 px, scritte in vw (px / 19,2). Le dimensioni degli stendardi le calcola ui.js in base a quanti sono. */
+.sn__ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* i click passano alla pagina; solo i pezzi qui sotto li prendono */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+.sn.is-entered .sn__ui {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s;
+}
+.sn__ui > * { pointer-events: auto; }
+
+.sn__glow { /* alone del colore della saga, dietro al testo */
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 12%, hsla(var(--h, 40), 50%, 30%, 0.5), transparent 60%);
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+.sn__ui[data-state="tear"] .sn__glow,
+.sn__ui[data-state="read"] .sn__glow { opacity: 1; }
+
+.sn__head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2.86458vw; /* 55 px */
+  margin: 0;
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.45833vw; /* 28 px */
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-light);
+  pointer-events: none;
+}
+
+/* l'asta: la misura la dà ui.js, per stare attorno agli stendardi */
+.sn__rod {
+  position: absolute;
+  top: 8.59375vw; /* 165 px */
+  height: 0.72917vw; /* 14 px */
+  border-radius: 0.36458vw;
+  background: linear-gradient(rgba(var(--t-light-rgb), 0.7), rgba(var(--t-light-rgb), 0.25));
+  box-shadow: 0 0.3125vw 0.9375vw rgba(0, 0, 0, 0.6);
+  z-index: 3;
+  pointer-events: none;
+}
+.sn__rod::before,
+.sn__rod::after {
+  content: "";
+  position: absolute;
+  top: -0.3125vw;
+  width: 1.35417vw; /* 26 px */
+  height: 1.35417vw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--t-bright), rgba(var(--t-light-rgb), 0.45));
+}
+.sn__rod::before { left: -0.9375vw; }
+.sn__rod::after { right: -0.9375vw; }
+
+.sn__flags { position: absolute; inset: 0; pointer-events: none; }
+.sn__flag {
+  position: absolute;
+  top: 9.16667vw; /* 176 px */
+  height: 33.33333vw; /* 640 px */
+  transform-origin: 50% 0;
+  cursor: pointer;
+  visibility: hidden;
+  pointer-events: auto;
+  z-index: 2;
+}
+.sn__flag:focus-visible { outline: none; }
+.sn__cord {
+  position: absolute;
+  left: 50%;
+  top: -0.72917vw;
+  width: 0.10417vw;
+  height: 0.72917vw;
+  background: rgba(var(--t-light-rgb), 0.5);
+}
+.sn__cloth {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 93%, 0 100%);
+  background:
+    var(--img, linear-gradient(transparent, transparent)) center / cover no-repeat,
+    radial-gradient(ellipse at 50% 35%, hsl(var(--h, 40), 38%, 30%), hsl(var(--h, 40), 32%, 12%) 75%),
+    linear-gradient(180deg, hsl(var(--h, 40), 30%, 16%), hsl(var(--h, 40), 35%, 10%));
+  transition: filter 0.3s ease;
+}
+.sn__cloth::before { /* cucitura */
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  inset: 0.52083vw 0.52083vw 1.875vw;
+  border: 0.05208vw solid hsla(var(--h, 40), 50%, 65%, 0.45);
+  outline: 0.05208vw dashed hsla(var(--h, 40), 40%, 60%, 0.25);
+  outline-offset: -0.3125vw;
+}
+.sn__flag:hover .sn__cloth,
+.sn__flag:focus-visible .sn__cloth { filter: brightness(1.35); }
+.sn__nm {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 4.6875vw 0.625vw 4.375vw;
+  text-align: center;
+  background: linear-gradient(transparent, rgba(4, 4, 8, 0.6) 60%, rgba(4, 4, 8, 0.25));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 93%, 0 100%);
+}
+.sn__nm span {
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.5625vw; /* 30 px */
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--t-bright);
+  text-shadow: 0 0.10417vw 0.625vw rgba(0, 0, 0, 0.8);
+}
+/* i pezzi dello stendardo strappato; il brandello in alto è il pulsante per tornare */
+.sn__piece { position: absolute; inset: 0; pointer-events: none; }
+.sn__piece.sn__top { pointer-events: auto; cursor: pointer; }
+.sn__piece.sn__top:hover,
+.sn__piece.sn__top:focus-visible { filter: brightness(1.6); outline: none; }
+.sn__rlab {
+  position: absolute;
+  left: 50%;
+  top: 8.33333vw; /* 160 px */
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.14583vw; /* 22 px */
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t-light);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 9;
+}
+.sn__piece.sn__top:hover ~ .sn__rlab,
+.sn__piece.sn__top:focus-visible ~ .sn__rlab { opacity: 1; }
+
+.sn__pick,
+.sn__msg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: "Alegreya", var(--btn-font, "Alegreya"), var(--serif);
+  font-size: 1.30208vw; /* 25 px */
+  line-height: 1.5;
+  color: var(--t-dim);
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.sn__pick { top: 45.3125vw; /* 870 px */ opacity: 0; }
+.sn__ui[data-state="pick"] .sn__pick { opacity: 1; }
+.sn__msg { top: 50%; font-size: 1.30208vw; /* 25 px */ }
+.sn__msg:empty { display: none; }
+.sn__rod, .sn__flags { opacity: 1; }
+.sn__ui[data-state="empty"] .sn__rod { display: none; }
+
+/* lettura */
+.sn__rd { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.75s ease, visibility 0s linear 0.75s; pointer-events: none; }
+.sn__ui[data-state="read"] .sn__rd { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.75s ease, visibility 0s; }
+.sn__sc {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 17.1875vw; /* 330 px: sotto al brandello */
+  bottom: 7.8125vw; /* 150 px */
+  overflow-y: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 1.5625vw, #000 calc(100% - 2.08333vw), transparent);
+  mask-image: linear-gradient(transparent, #000 1.5625vw, #000 calc(100% - 2.08333vw), transparent);
+}
+.sn__sc::-webkit-scrollbar { display: none; }
+.sn__col { width: 57.29167vw; /* 1100 px */ margin: 0 auto; padding: 0.52083vw 0 3.125vw; }
+.sn__rtitle {
+  margin: 0 0 0.52083vw;
+  font-family: "Alegreya", var(--btn-font, "Alegreya"), var(--serif);
+  font-size: 3.38542vw; /* 65 px */
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--t-bright);
+}
+.sn__tabs { display: flex; flex-wrap: wrap; gap: 0.52083vw 1.5625vw; margin: 0.52083vw 0 0.3125vw; }
+.sn__tabs:empty { display: none; }
+.sn__tab {
+  padding: 0.20833vw 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.14583vw; /* 22 px */
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--t-dim);
+  background: transparent;
+  border: 0;
+  border-bottom: 0.10417vw solid transparent;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.sn__tab:hover,
+.sn__tab:focus-visible { color: var(--t-bright); outline: none; }
+.sn__tab[aria-selected="true"] { color: var(--t-bright); border-bottom-color: var(--t-light); }
+.sn__rline {
+  margin: 0.52083vw 0 1.5625vw;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-size: 0.9375vw; /* 18 px */
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--t-dim);
+}
+.sn__rbody p,
+.sn__placeholder {
+  margin: 0 0 1.04167vw;
+  font-family: "Alegreya", var(--btn-font, "Alegreya"), var(--serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.30208vw; /* 25 px */
+  line-height: 1.8;
+  color: var(--t-text);
+}
+.sn__placeholder { color: var(--t-dim); }
+.sn__rbody hr { width: 30%; margin: 1.5625vw auto; border: 0; border-top: 0.05208vw solid rgba(var(--t-light-rgb), 0.35); }
+
+/* piccola nota in alto: la scelta dei giochi nasce dall'esperienza di chi scrive */
+.sn__note {
+  position: absolute;
+  left: 50%;
+  top: 4.94792vw; /* 95 px: sotto al titolo, in alto al centro */
+  width: 57.29167vw; /* 1100 px */
+  margin: 0 0 0 -28.64583vw;
+  text-align: center;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-style: italic;
+  font-size: 0.78125vw; /* 15 px */
+  line-height: 1.4;
+  color: var(--t-dim);
+  pointer-events: none;
+}
+
+/* Giapponese, cinese e coreano: niente corsivo finto, il font dei pulsanti */
+body:lang(ja) :is(.sn__rtitle, .sn__rbody p, .sn__placeholder, .sn__msg, .sn__pick, .sn__nm span, .sn__tab, .sn__note, .sn__rline),
+body:lang(zh) :is(.sn__rtitle, .sn__rbody p, .sn__placeholder, .sn__msg, .sn__pick, .sn__nm span, .sn__tab, .sn__note, .sn__rline),
+body:lang(ko) :is(.sn__rtitle, .sn__rbody p, .sn__placeholder, .sn__msg, .sn__pick, .sn__nm span, .sn__tab, .sn__note, .sn__rline) {
+  font-family: var(--btn-font), var(--serif);
+  font-style: normal;
+}

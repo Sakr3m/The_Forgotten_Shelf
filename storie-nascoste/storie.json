@@ -1,0 +1,4 @@
+{
+  "_nota": "Una saga per ogni stendardo. saghe: [{ id, nome: {lingua: testo}, tinta (0-360, il colore dello stendardo e dello sfondo), immagine (percorso, facoltativa: occupa tutto lo stendardo, verticale circa 1 a 2,6), capitoli: [{ id, nome: {lingua: testo}, minuti, immagine (facoltativa: sostituisce quella della saga), testo (percorso di un file come testi/nome.json con {\"lingua\": \"it\", \"testi\": {\"it\": [\"paragrafo\", \"---\"]}}) }] }]. Una saga con un solo capitolo non mostra le schede. Le saghe senza capitoli non compaiono. Le lingue mancanti ricadono su en-US.",
+  "saghe": []
+}
