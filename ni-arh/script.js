@@ -636,14 +636,14 @@
     }, OUT_MS);
   }
 
-  // Tavola (modalità Onward, solo avanti): A, B, C, D. La pedina parte da A. Dopo il fade in della tavola (1 s) e altri 0,5 s compare la nuvoletta; quando si chiude
+  // Tavola (modalità Onward, solo avanti): A, B, C, D. La pedina parte da A. Il fade in della tavola dura 1 s; 0,25 s prima che finisca parte il fade in (1 s) della nuvoletta; quando si chiude
   // (clic o 5 s) si può cliccare B. Arrivata su B, C o D la pedina fa partire un combattimento; finito quello, si rivela il pallino dopo e, se c'è un dialogo, si abilita solo quando finisce (vedi DIALOGS).
   var NODES = ["ng-node-a", "ng-node-b", "ng-node-c", "ng-node-d"].map(function (id) { return document.getElementById(id); });
   var PATHS = board.querySelectorAll(".ng__path");
   var bubble = document.getElementById("ng-bubble");
   var bubbleUi = { box: bubble, who: document.getElementById("ng-bubble-who"), text: document.getElementById("ng-bubble-text") }; // la nuvoletta della tavola
   var bubbleDone = false, moving = false;
-  var BUBBLE_DELAY = reduceMotion ? 0 : 1500, MOVE_MS = reduceMotion ? 0 : 1500, LINE_GAP = reduceMotion ? 0 : 250;
+  var BUBBLE_DELAY = reduceMotion ? 0 : 1250, MOVE_MS = reduceMotion ? 0 : 1500, LINE_GAP = reduceMotion ? 0 : 250;
 
   // Geometria della tavola, in unita' della corsa (1000 x 50, a 1920 px sono pixel): il primo pallino sta sulla linea, gli altri sono spostati su e giu'
   // e i sentieri tratteggiati sono curve a S, cosi' sembra un percorso. La pedina li segue camminando sulla stessa curva.
