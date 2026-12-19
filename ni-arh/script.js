@@ -692,7 +692,7 @@
   // e compaiono in una nuvoletta vicino a chi parla (il nome in "who" deve essere quello di un personaggio o mostro in campo, se no parla il primo personaggio): "in1".."in3" = a inizio scontro (dopo la frase d'apertura), "out1".."out3" = a scontro vinto. Il clic vale sul dialogo e su tutta l'area vuota (pallini compresi, che pero' non si muovono);
   // i pulsanti della pagina (lettore audio, lingue, pulsanti in basso, ecc.) funzionano come sempre e NON fanno andare avanti il dialogo.
   var DIALOGS = {
-    start: [{ key: "ng.bubble1", who: "Xeron", auto: 2500 }, { key: "ng.bubble2", who: "Xeron", auto: 3000, gap: 1000 }], // gap = pausa (ms) tra la battuta prima e questa: 0,5 s di fade out + 0,5 s di silenzio
+    start: [{ key: "ng.bubble1", who: "Xeron" }, { key: "ng.bubble2", who: "Xeron" }],
     fight1: [],
     fight2: [],
     fight3: [],
@@ -762,6 +762,7 @@
     d.i = i; d.busy = false;
     var ln = d.lines[i];
     var ui = d.ui;
+    ui.text.style.transition = "none"; ui.text.style.opacity = ""; // dopo il cambio frase nella stessa vignetta
     ui.who.textContent = ln.who || "";
     if (ui.place) ui.place(ln); // nel combattimento la nuvoletta si mette vicino a chi parla
     if (ln.key) ui.text.setAttribute("data-i18n", ln.key); else ui.text.removeAttribute("data-i18n"); // cosi' segue anche il cambio di lingua
@@ -775,8 +776,15 @@
     if (!d || d.busy) return;
     window.clearTimeout(d.timer);
     var next = Math.max(d.i, 0) + 1; // un clic prima che la battuta compaia la salta
+    if (d.i >= 0 && next < d.lines.length && (d.lines[next].who || "") === (d.lines[d.i].who || "")) { // stesso personaggio: la vignetta resta, sfuma solo la frase (0,25 s) e poi compare la nuova
+      d.busy = true;
+      d.ui.text.style.transition = reduceMotion ? "none" : "opacity 0.25s ease";
+      d.ui.text.style.opacity = "0";
+      d.timer = window.setTimeout(function () { showLine(next); }, reduceMotion ? 0 : 250);
+      return;
+    }
     d.ui.box.classList.remove("is-in");
-    if (next < d.lines.length) { var gp = d.lines[next].gap; d.busy = true; d.timer = window.setTimeout(function () { showLine(next); }, reduceMotion ? 0 : (gp == null ? LINE_GAP : gp)); return; }
+    if (next < d.lines.length) { d.busy = true; d.timer = window.setTimeout(function () { showLine(next); }, LINE_GAP); return; }
     document.removeEventListener("click", dlgClick, true);
     dlg = null;
     d.done();
@@ -792,7 +800,7 @@
     bubbleDone = true;
     bubble.classList.add("is-first"); // solo per la prima nuvoletta: fade in di 1 s (vedi style.css)
     startDialog("start", BUBBLE_DELAY, function () {
-      window.setTimeout(function () { bubble.classList.remove("is-first"); }, reduceMotion ? 0 : 500); // l'ultima battuta sfuma in 0,5 s come la prima
+      bubble.classList.remove("is-first");
       board.classList.add("is-ready"); // ora il giocatore puo' muoversi
       setNext(1);
     });
