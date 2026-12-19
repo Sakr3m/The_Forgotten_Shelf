@@ -774,6 +774,8 @@
     });
   }
 
+  // Regola: nel prologo (mappa 1) si va solo avanti: e' abilitato soltanto il pallino successivo (setNext), mai quelli gia' fatti. Il ritorno libero
+  // inizia dall'area 1, che comincia con il falo' (mappa 2 in poi).
   // Le mappe: tipo di ogni pallino (A e' sempre il vuoto di partenza). Mappa 1 = tutorial (3 scontri), mappa 2 = si riparte da un pallino vuoto e poi c'e' il falo'.
   var MAP_TYPES = { 1: ["start", "fight", "fight", "fight"], 2: ["start", "fire"] };
   var mapNo = 1;
