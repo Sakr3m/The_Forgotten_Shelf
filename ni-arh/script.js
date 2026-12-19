@@ -1023,12 +1023,12 @@
       $("units").innerHTML = ""; $("status").innerHTML = "";
       var hy = ys(heroes.length), my = monYs(mons);
       heroes.forEach(function (h, i) {
-        makeUnit(h, 410, hy[i]);
+        makeUnit(h, 460, hy[i]);
         var r = document.createElement("div"); r.className = "ngb__h";
         r.innerHTML = '<b></b><div class="ngb__st"><em>PV</em><div class="ngb__bar2"><div class="ngb__f ngb__f--hp"></div></div><span class="ngb__hv"></span></div><div class="ngb__st"><em>PM</em><div class="ngb__bar2"><div class="ngb__f ngb__f--mp"></div></div><span class="ngb__mv"></span></div>';
         r.firstChild.textContent = h.name; h.row = r; $("status").appendChild(r);
       });
-      mons.forEach(function (m, i) { makeUnit(m, 1460, my[i]); });
+      mons.forEach(function (m, i) { makeUnit(m, 1410, my[i]); });
       $("result").classList.remove("is-open"); picking = null; waiting = null;
       turnOrder = byTurn(heroes.concat(mons)); turnAt = -1; closeSub(); cmds(false); renderAll();
     }
