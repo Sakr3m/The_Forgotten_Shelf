@@ -756,6 +756,7 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
 .ng__bw { animation: ng-bw 0.2s ease both; }
 @keyframes ng-bw { from { opacity: 0; } to { opacity: 1; } }
 .ng__bubble.is-in { opacity: 1; visibility: visible; transform: translateX(-50%); transition-delay: 0s; pointer-events: auto; }
+.ng__bubble.is-first { transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s linear 0.5s; } /* le battute del monologo spariscono in 0,5 s */
 .ng__bubble.is-first.is-in { transition: opacity 1s ease, transform 1s ease; } /* la prima nuvoletta (monologo di Xeron) compare in 1 s */
 .ng__bubble::after { /* la codina verso il personaggio */
   content: "";
