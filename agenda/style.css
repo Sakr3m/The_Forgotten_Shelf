@@ -1078,12 +1078,7 @@ body[data-shell="game"] .site-footer > p {
   display: none;
 }
 
-/* ---------- Modalità zoom: pallino Z (interruttore, come la lettura tranquilla di Racconti brevi) ---------- */
-.ag__z {
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: calc(30 * var(--v));
-  font-weight: 700;
-}
+/* ---------- Modalità zoom: pallino con la lente (interruttore, come la lettura tranquilla di Racconti brevi) ---------- */
 .ag__z[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
 .ag__z[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
 
