@@ -641,7 +641,7 @@
   var NODES = ["ng-node-a", "ng-node-b", "ng-node-c", "ng-node-d"].map(function (id) { return document.getElementById(id); });
   var PATHS = board.querySelectorAll(".ng__path");
   var bubble = document.getElementById("ng-bubble");
-  var bubbleUi = { box: bubble, who: document.getElementById("ng-bubble-who"), text: document.getElementById("ng-bubble-text") }; // la nuvoletta della tavola
+  var bubbleUi = { box: bubble, who: document.getElementById("ng-bubble-who"), text: document.getElementById("ng-bubble-text"), fit: function () { fitBubble(bubbleUi, "vw"); } }; // la nuvoletta della tavola
   var bubbleDone = false, moving = false;
   var BUBBLE_DELAY = reduceMotion ? 0 : 1000, MOVE_MS = reduceMotion ? 0 : 1500, LINE_GAP = reduceMotion ? 0 : 250;
 
@@ -734,6 +734,27 @@
     el.textContent = "";
     el.appendChild(wrap);
   }
+  // La nuvoletta si stringe al testo: altezza sempre 100 px, larghezza = riga piu' lunga + 20 px per lato, tra 200 e 400 px (multipli di 5, a 1920 px).
+  // Si misura a 400 px (larghezza piena) e si divide per la scala attuale; "vw" per la tavola, "px" per il combattimento (schermo virtuale scalato).
+  function fitBubble(ui, unit) {
+    var box = ui.box, spans = ui.text.querySelectorAll(".ng__bw");
+    box.style.width = "";
+    var full = box.getBoundingClientRect().width;
+    if (!spans.length || !full) return;
+    var k = full / 400, rows = [];
+    Array.prototype.forEach.call(spans, function (el) {
+      var r = el.getBoundingClientRect();
+      if (!r.width) return;
+      var row = rows.filter(function (x) { return Math.abs(x.top - r.top) < 4; })[0];
+      if (!row) { row = { top: r.top, l: r.left, r: r.right }; rows.push(row); }
+      row.l = Math.min(row.l, r.left); row.r = Math.max(row.r, r.right);
+    });
+    if (!rows.length) return;
+    var wide = Math.max.apply(null, rows.map(function (x) { return x.r - x.l; })) / k;
+    var w = Math.min(400, Math.max(200, Math.ceil((wide + 40) / 5) * 5));
+    box.style.width = unit === "vw" ? (w / 19.2) + "vw" : w + "px";
+    if (ui.refit) ui.refit(w);
+  }
   function showLine(i) {
     var d = dlg;
     if (!d) return;
@@ -745,6 +766,7 @@
     if (ui.place) ui.place(ln); // nel combattimento la nuvoletta si mette vicino a chi parla
     if (ln.key) ui.text.setAttribute("data-i18n", ln.key); else ui.text.removeAttribute("data-i18n"); // cosi' segue anche il cambio di lingua
     writeLine(ui.text, (ln.key && window.TFS_T && window.TFS_T(ln.key)) || ln.text || ui.text.textContent); // "text" = testo diretto, solo per prove
+    if (ui.fit) ui.fit();
     ui.box.classList.add("is-in");
     if (ln.auto) d.timer = window.setTimeout(advance, ln.auto);
   }
@@ -841,12 +863,15 @@
     // dialogo dentro il combattimento (vedi DIALOGS): se non c'e' si prosegue subito
     var dlgUi = {
       box: $("dlg"), who: $("dlg-who"), text: $("dlg-text"),
+      fit: function () { fitBubble(dlgUi, "px"); },
+      refit: function (w) { if ($("dlg").classList.contains("is-l")) $("dlg").style.left = (dlgUi.lx - w - 30) + "px"; }, // la nuvoletta si e' stretta: resta a 30 px da chi parla
       place: function (ln) { // di lato a chi parla: i personaggi sono impilati e i mostri hanno la targhetta sopra la testa, quindi sopra la nuvoletta coprirebbe i vicini
         var u = heroes.concat(mons).filter(function (x) { return x.name === ln.who || x.name.replace(/ [A-Z]$/, "") === ln.who; })[0] || heroes[0];
         if (!u) return;
         var b = $("dlg"), right = u.side === "h"; // i personaggi parlano verso destra, i mostri verso sinistra
         b.classList.toggle("is-r", right); b.classList.toggle("is-l", !right);
-        b.style.left = (right ? u.x + 50 + 30 : u.x + 25 - (u.size || 50) / 2 - 400 - 30) + "px";
+        dlgUi.lx = u.x + 25 - (u.size || 50) / 2; // bordo sinistro di chi parla: se la nuvoletta sta a sinistra si ancora li' (vedi refit)
+        b.style.left = (right ? u.x + 50 + 30 : dlgUi.lx - 400 - 30) + "px";
         b.style.top = (u.y + 25 - 50) + "px";
       }
     };
