@@ -208,6 +208,9 @@
       transparent calc(50% + 1px)
     ),
     linear-gradient(180deg, rgba(var(--t-main-rgb), 0.14) 0%, rgba(var(--t-main-rgb), 0.03) 100%);
+  background-size: 84% 64%, 100% 100%; /* la barra sta dentro la cornice interna: non arriva agli angoli né agli ornamenti */
+  background-position: center, 0 0;
+  background-repeat: no-repeat;
   outline: none;
 }
 
