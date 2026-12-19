@@ -901,10 +901,6 @@
       el.innerHTML = '<span class="ngb__hname"></span>' + // il nome sta sotto il pallino, per tutti (dei mostri non si vedono i PV)
         '<div class="ngb__mover"><div class="ngb__bob' + (h ? " ngb__bob--hero" : "") + '"><i class="ngb__ball ngb__ball--' + (h ? "hero" : "mon") + '"></i></div>' + (h ? '<svg class="ngb__astio" viewBox="0 0 100 100" aria-hidden="true"><path class="ngb__atr" d="M38.9 80.5 A32.5 32.5 0 0 1 38.9 19.5" pathLength="100"/><path class="ngb__afl" d="M38.9 80.5 A32.5 32.5 0 0 1 38.9 19.5" pathLength="100"/></svg>' : '') + '</div><i class="ngb__shadow"></i>';
       el.querySelector(".ngb__hname").textContent = dname(u); el.querySelector(".ngb__hname").style.top = (sz + 15) + "px";
-      if (h) { // i comandi compaiono col mouse sul personaggio di turno
-        el.addEventListener("mouseenter", function () { if (waiting && waiting.hero === u) hoverIn(); });
-        el.addEventListener("mouseleave", function () { if (waiting && waiting.hero === u) hoverOut(); });
-      }
       u.el = el; u.x = x; u.y = y; u.mover = el.querySelector(".ngb__mover"); u.bob = el.querySelector(".ngb__bob");
       if (!h) {
         el.addEventListener("click", function () {
@@ -953,34 +949,20 @@
       box.classList.toggle("has-limit", !!(on && h && h.astio >= 100));
       if (on && h) { box.style.left = "170px"; box.style.top = (h.y + 25 - 130) + "px"; } // a sinistra: il bordo destro dei pallini sta sulla stessa linea del lato sinistro della barra dei turni (410 px); in verticale centrati sul pallino del personaggio
       box.classList.toggle("is-on", !!on);
-      armed = !!on; window.clearTimeout(hT);
-      if (!on) { box.classList.remove("is-show"); closeSub(); } // i comandi sono nascosti finche' il mouse non passa sul personaggio di turno
+      if (!on) closeSub();
       [].forEach.call(box.querySelectorAll(".ngb__cb"), function (b) {
         var c = b.getAttribute("data-c"); b.disabled = !on || !(c === "attack" || c === "skill" || (c === "flee" && FIGHTS[curFight - 1] && FIGHTS[curFight - 1].flee)); // Oggetti: ancora senza contenuto; Fuga: solo nei combattimenti ripetuti all'indietro
       });
-      if (on && h && h.el && h.el.matches(":hover")) hoverIn(); // il mouse era gia' sul personaggio
     }
-    // Comandi: compaiono a sinistra del personaggio di turno quando il mouse passa su di lui (o sui comandi), dopo 0,25 s, e se ne vanno dopo 0,25 s
-    // da quando il mouse esce da tutta la zona (personaggio, comandi, finestrella aperta). Nel frattempo la finestrella resta aperta.
-    var armed = false, hT = 0;
-    function hoverIn() {
-      if (!armed) return;
-      window.clearTimeout(hT); // annulla l'eventuale scomparsa in arrivo
-      if (!$("cmdbox").classList.contains("is-show")) hT = window.setTimeout(function () { if (armed) $("cmdbox").classList.add("is-show"); }, 250 * SLOW);
-    }
-    function hoverOut() {
-      window.clearTimeout(hT);
-      hT = window.setTimeout(function () { $("cmdbox").classList.remove("is-show"); closeSub(); }, 250 * SLOW);
-    }
-    [$("cmdbox"), $("sub")].forEach(function (e) { e.addEventListener("mouseenter", hoverIn); e.addEventListener("mouseleave", hoverOut); });
-    function closeSub() { var s = $("sub"); s.classList.remove("is-open"); s.innerHTML = ""; s.setAttribute("data-k", ""); }
+    // Comandi: i pallini restano visibili per tutto il turno; il nome di ciascuno compare a sinistra (in 0,25 s) quando il mouse e' sul pallino (vedi CSS .ngb__cl)
+    function closeSub() { $("cmdbox").classList.remove("has-menu"); var s = $("sub"); s.classList.remove("is-open"); s.innerHTML = ""; s.setAttribute("data-k", ""); }
     function pop(txt, cls, el) {
       var r = el.getBoundingClientRect(), st = stage.getBoundingClientRect(), k = st.width / 1920;
       var d = document.createElement("div"); d.className = "ngb__dmg" + (cls ? " ngb__dmg--" + cls : ""); d.textContent = txt;
       d.style.left = ((r.left - st.left) / k + (r.width / k) / 2 - 30) + "px"; d.style.top = ((r.top - st.top) / k - 60) + "px";
       $("fx").appendChild(d); window.setTimeout(function () { d.remove(); }, 1000);
     }
-    // Menu a sinistra, sotto i comandi: "skill" = Magie e Abilita' (solo le colonne che il personaggio ha); "attack" (con l'Astio carico) = Attacco semplice e mosse Astio
+    // Menu a sinistra dei pallini, sopra i nomi dei comandi: "skill" = Magie e Abilita' (solo le colonne che il personaggio ha); "attack" (con l'Astio carico) = Attacco semplice e mosse Astio
     function openMenu(k) {
       var sb = $("sub"), hh = waiting.hero, box = $("cmdbox"), cols = [];
       if (sb.classList.contains("is-open") && sb.getAttribute("data-k") === k) { closeSub(); return; }
@@ -1008,9 +990,9 @@
           d.className = "ngb__subc"; t.className = "ngb__limt"; setK(t, col[0]); d.appendChild(t); addMoves(d, col[1], "skill"); sb.appendChild(d); cols.push(d);
         });
       }
-      sb.setAttribute("data-k", k); sb.classList.toggle("is-one", cols.length === 1); sb.classList.add("is-open");
-      sb.style.left = (410 - sb.offsetWidth) + "px"; // bordo destro sulla stessa linea dei pallini dei comandi
-      sb.style.top = Math.max(200, Math.min(parseFloat(box.style.top) + 270, 840 - sb.offsetHeight)) + "px"; // sotto i comandi (10 px di distanza), senza finire sulle schede
+      sb.setAttribute("data-k", k); sb.classList.add("is-open"); box.classList.add("has-menu"); // coi nomi nascosti: il menu e' sopra il loro posto
+      sb.style.left = (345 - sb.offsetWidth) + "px"; // a sinistra dei pallini (15 px di distanza, come i nomi), sopra i nomi dei comandi
+      sb.style.top = Math.max(200, Math.min(parseFloat(box.style.top), 840 - sb.offsetHeight)) + "px"; // in alto allineato ai comandi, senza finire sulle schede
     }
     [].forEach.call(document.querySelectorAll("#ngb-cmdbox .ngb__cb"), function (b) {
       var c = b.getAttribute("data-c");
@@ -1032,12 +1014,12 @@
       $("units").innerHTML = ""; $("status").innerHTML = "";
       var hy = ys(heroes.length), my = monYs(mons);
       heroes.forEach(function (h, i) {
-        makeUnit(h, 510, hy[i]);
+        makeUnit(h, 560, hy[i]);
         var r = document.createElement("div"); r.className = "ngb__h";
         r.innerHTML = '<b></b><div class="ngb__st"><em>PV</em><div class="ngb__bar2"><div class="ngb__f ngb__f--hp"></div></div><span class="ngb__hv"></span></div><div class="ngb__st"><em>PM</em><div class="ngb__bar2"><div class="ngb__f ngb__f--mp"></div></div><span class="ngb__mv"></span></div>';
         r.firstChild.textContent = h.name; h.row = r; $("status").appendChild(r);
       });
-      mons.forEach(function (m, i) { makeUnit(m, 1360, my[i]); });
+      mons.forEach(function (m, i) { makeUnit(m, 1310, my[i]); });
       $("result").classList.remove("is-open"); picking = null; waiting = null;
       turnOrder = byTurn(heroes.concat(mons)); turnAt = -1; closeSub(); cmds(false); renderAll();
     }
