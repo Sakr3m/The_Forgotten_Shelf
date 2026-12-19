@@ -724,19 +724,19 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
 .ng__bubble {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 1.5625vw); /* 30 px sopra il cerchietto (la codina occupa gli ultimi 10 px) */
+  bottom: calc(100% + 2.34375vw); /* 45 px sopra il cerchietto (la codina occupa gli ultimi 15 px) */
   box-sizing: border-box;
-  width: 15.625vw; /* 300 px */
-  height: 4.42708vw; /* 85 px: il nome di chi parla sopra, il testo sotto */
+  width: 23.4375vw; /* 450 px */
+  height: 6.51042vw; /* 125 px: il nome di chi parla sopra, il testo sotto */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.26042vw; /* 5 px */
-  padding: 0 0.78125vw; /* 15 px */
+  gap: 0.520833vw; /* 10 px */
+  padding: 0 1.30208vw; /* 25 px */
   text-align: center;
   font-family: "TFS Comic", "Cormorant Garamond", var(--serif); /* da fumetto; fuori dal latino ricade sui font del sito */
-  font-size: 0.78125vw; /* 15 px */
+  font-size: 1.171875vw; /* 22,5 px */
   font-weight: 700;
   line-height: 1.25;
   color: var(--t-text);
@@ -750,7 +750,7 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   pointer-events: none;
   cursor: pointer;
 }
-.ng__bwho { font-size: 0.78125vw; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #d9a05f; }
+.ng__bwho { font-size: 1.171875vw; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #d9a05f; }
 .ng__bwho:empty { display: none; }
 .ng__bw { animation: ng-bw 0.2s ease both; }
 @keyframes ng-bw { from { opacity: 0; } to { opacity: 1; } }
@@ -760,9 +760,9 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   content: "";
   position: absolute;
   left: 50%;
-  bottom: -0.38vw;
-  width: 0.78125vw; /* 15 px */
-  height: 0.78125vw;
+  bottom: -0.651042vw;
+  width: 1.30208vw; /* 25 px */
+  height: 1.30208vw;
   background: #0b0806;
   border-right: 1px solid #6e4c2c;
   border-bottom: 1px solid #6e4c2c;
@@ -861,13 +861,13 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 .ngb__tk { position: relative; flex: none; width: 50px; height: 50px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid #b87333; background: #efd9b4; color: #1a120c; font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
 .ngb__tk--mon { background: #3a1a12; border-color: #8a4630; color: #efd9b4; }
 .ngb__tk--boss { background: #5a2616; border-color: #d9a05f; }
-/* nuvoletta dei dialoghi in combattimento: come quella della tavola (300 x 85 px), di lato a chi parla */
-.ngb__bubble { position: absolute; z-index: 4; box-sizing: border-box; width: 300px; height: 85px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0 15px; text-align: center; font-family: "TFS Comic", "Cormorant Garamond", var(--serif); font-size: 15px; font-weight: 700; line-height: 1.25; color: #efd9b4; background: rgba(11,8,6,0.95); border: 1px solid #6e4c2c; box-shadow: 0 0 23px rgba(180,125,70,0.2); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; pointer-events: none; cursor: pointer; }
+/* nuvoletta dei dialoghi in combattimento: come quella della tavola (450 x 125 px), di lato a chi parla */
+.ngb__bubble { position: absolute; z-index: 4; box-sizing: border-box; width: 450px; height: 125px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 0 25px; text-align: center; font-family: "TFS Comic", "Cormorant Garamond", var(--serif); font-size: 22.5px; font-weight: 700; line-height: 1.25; color: #efd9b4; background: rgba(11,8,6,0.95); border: 1px solid #6e4c2c; box-shadow: 0 0 23px rgba(180,125,70,0.2); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; pointer-events: none; cursor: pointer; }
 .ngb__bubble.is-in { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
-.ngb__bubble::after { content: ""; position: absolute; top: 50%; width: 15px; height: 15px; background: #0b0806; }
-.ngb__bubble.is-r::after { left: -8px; border-left: 1px solid #6e4c2c; border-bottom: 1px solid #6e4c2c; transform: translateY(-50%) rotate(45deg); }
-.ngb__bubble.is-l::after { right: -8px; border-right: 1px solid #6e4c2c; border-top: 1px solid #6e4c2c; transform: translateY(-50%) rotate(45deg); }
-.ngb__bwho { font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: #d9a05f; }
+.ngb__bubble::after { content: ""; position: absolute; top: 50%; width: 25px; height: 25px; background: #0b0806; }
+.ngb__bubble.is-r::after { left: -12.5px; border-left: 1px solid #6e4c2c; border-bottom: 1px solid #6e4c2c; transform: translateY(-50%) rotate(45deg); }
+.ngb__bubble.is-l::after { right: -12.5px; border-right: 1px solid #6e4c2c; border-top: 1px solid #6e4c2c; transform: translateY(-50%) rotate(45deg); }
+.ngb__bwho { font-size: 22.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #d9a05f; }
 .ngb__bwho:empty { display: none; }
 .ngb__mon--boss .ngb__ball--mon { border-color: #d9a05f; }
 /* schede in basso, una per personaggio (350 px, 25 px tra l'una e l'altra, sempre centrate: 1 = quella al centro, 2 = a meta' strada, 3 = tutta la riga): nome, PV e MP. Quella di chi e' di turno si illumina un po' */

@@ -846,8 +846,8 @@
         if (!u) return;
         var b = $("dlg"), right = u.side === "h"; // i personaggi parlano verso destra, i mostri verso sinistra
         b.classList.toggle("is-r", right); b.classList.toggle("is-l", !right);
-        b.style.left = (right ? u.x + 50 + 30 : u.x + 25 - (u.size || 50) / 2 - 300 - 30) + "px";
-        b.style.top = (u.y + 25 - 43) + "px";
+        b.style.left = (right ? u.x + 50 + 45 : u.x + 25 - (u.size || 50) / 2 - 450 - 45) + "px";
+        b.style.top = (u.y + 25 - 62.5) + "px";
       }
     };
     function talk(name) {
