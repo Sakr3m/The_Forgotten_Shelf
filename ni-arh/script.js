@@ -947,7 +947,7 @@
     function cmds(on, h) {
       var box = $("cmdbox");
       box.classList.toggle("has-limit", !!(on && h && h.astio >= 100));
-      if (on && h) { box.style.left = (h.x - 300) + "px"; box.style.top = (h.y + 25 - 130) + "px"; } // dietro al personaggio, a sinistra, centrati sul suo pallino
+      if (on && h) { box.style.left = "170px"; box.style.top = (h.y + 25 - 130) + "px"; } // a sinistra: il bordo destro dei pallini sta sulla stessa linea del lato sinistro della barra dei turni (410 px); in verticale centrati sul pallino del personaggio
       box.classList.toggle("is-on", !!on);
       [].forEach.call(box.querySelectorAll(".ngb__cb"), function (b) {
         var c = b.getAttribute("data-c"); b.disabled = !on || !(c === "attack" || c === "skill" || (c === "flee" && FIGHTS[curFight - 1] && FIGHTS[curFight - 1].flee)); // Oggetti: ancora senza contenuto; Fuga: solo nei combattimenti ripetuti all'indietro
