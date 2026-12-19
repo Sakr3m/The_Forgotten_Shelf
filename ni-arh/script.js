@@ -838,12 +838,12 @@
     var alive = function (u) { return u.hp > 0; };
     var SLOW = reduceMotion ? 0 : 1; // con "riduci movimento" niente corse e pause lunghe
     // astio = barra 0-100 (come il turbo di FFX): si riempie con i PV persi (% dei PV massimi, per ASTIO_K), non cala con le cure, resta tra uno scontro e l'altro
-    // e nei falo', si svuota quando il personaggio cade. Carica (100) sblocca la lista "limits" (mosse Astio: {name, pot}), per ora vuota. skill = abilita' normali.
+    // e nei falo', si svuota quando il personaggio cade. Carica (100) sblocca la lista "limits" (mosse Astio: {name, pot}), per ora vuota. skills = abilita', spells = magie ({name, pot}), per ora vuote.
     var ASTIO_K = 1;
     var PARTY = [
-      { side: "h", name: "Xeron", max: 85, hp: 85, mpMax: 25, mp: 25, atk: 14, def: 10, vel: 9, skill: null, limits: [], astio: 0 },
-      { side: "h", name: "Faskel", max: 74, hp: 74, mpMax: 30, mp: 30, atk: 12, def: 8, vel: 12, skill: null, limits: [], astio: 0 },
-      { side: "h", name: "Liria", max: 79, hp: 79, mpMax: 40, mp: 40, atk: 9, def: 5, vel: 7, skill: null, limits: [], astio: 0 }
+      { side: "h", name: "Xeron", max: 85, hp: 85, mpMax: 25, mp: 25, atk: 14, def: 10, vel: 9, skills: [], spells: [], limits: [], astio: 0 },
+      { side: "h", name: "Faskel", max: 74, hp: 74, mpMax: 30, mp: 30, atk: 12, def: 8, vel: 12, skills: [], spells: [], limits: [], astio: 0 },
+      { side: "h", name: "Liria", max: 79, hp: 79, mpMax: 40, mp: 40, atk: 9, def: 5, vel: 7, skills: [], spells: [], limits: [], astio: 0 }
     ]; // MP di Faskel e Liria: segnaposto. Liria per ora non combatte nel tutorial (vedi heroes in FIGHTS)
     // Nemici segnaposto del tutorial (nomi provvisori). Un lupo toglie circa 4 PV a Xeron e muore in 2 suoi colpi (o 1 di Xeron + 1 di Faskel, o 2 di Faskel);
     // il capobranco toglie circa 6 PV a Xeron e muore in 3 suoi colpi.
@@ -851,9 +851,10 @@
     // size = lato del pallino: 50 normale (anche i personaggi), 100 mini boss, 150 boss dell'atto
     var CAPO = { name: "Capobranco", max: 26, atk: 11, def: 5, vel: 9.5, boss: true, size: 100 };
     var FIGHTS = [
-      { heroes: 1, mons: [LUPO], win: "Lupo sconfitto" },
-      { heroes: 2, mons: [LUPO, LUPO], win: "Lupi sconfitti" },
-      { heroes: 2, mons: [LUPO, LUPO, CAPO], win: "Lupi e capobranco sconfitti" }
+      // flee: la Fuga e' abilitata solo nei combattimenti ripetuti andando indietro (ancora non esistono); negli scontri scriptati in avanti e' sempre spenta
+      { heroes: 1, mons: [LUPO], win: "Lupo sconfitto", flee: false },
+      { heroes: 2, mons: [LUPO, LUPO], win: "Lupi sconfitti", flee: false },
+      { heroes: 2, mons: [LUPO, LUPO, CAPO], win: "Lupi e capobranco sconfitti", flee: false }
     ];
     var heroes = [], mons = [], snap = [], snapA = [], runId = 0, active = false, curFight = 1, onEnd = null, waiting = null, picking = null;
 
@@ -945,7 +946,7 @@
       if (on && h) { box.style.left = (h.x - 300) + "px"; box.style.top = (h.y + 25 - 130) + "px"; } // dietro al personaggio, a sinistra, centrati sul suo pallino
       box.classList.toggle("is-on", !!on);
       [].forEach.call(box.querySelectorAll(".ngb__cb"), function (b) {
-        var c = b.getAttribute("data-c"); b.disabled = !on || !(c === "attack" || (c === "skill" && h && h.skill)); // Magia e Oggetti: ancora senza contenuto
+        var c = b.getAttribute("data-c"); b.disabled = !on || !(c === "attack" || c === "skill" || (c === "flee" && FIGHTS[curFight - 1] && FIGHTS[curFight - 1].flee)); // Oggetti: ancora senza contenuto; Fuga: solo nei combattimenti ripetuti all'indietro
       });
       if (!on) { closeSub(); closeLim(); }
     }
@@ -989,10 +990,24 @@
         if (c === "skill") {
           var sb = $("sub");
           if (sb.classList.contains("is-open")) { closeSub(); return; }
-          var sk = waiting.hero.skill, o = document.createElement("button");
-          o.type = "button"; o.className = "ngb__cmd"; o.innerHTML = sk.name + "<small>Potenza " + String(sk.pot).replace(".", ",") + "</small>";
-          o.addEventListener("click", function () { act("skill"); });
-          sb.innerHTML = ""; sb.appendChild(o); sb.classList.add("is-open");
+          var hh = waiting.hero, cols = [];
+          if (hh.spells.length) cols.push(["Magie", hh.spells]);
+          if (hh.skills.length) cols.push(["Abilità", hh.skills]);
+          if (!cols.length) cols = [["Magie", []], ["Abilità", []]]; // nessuna ancora: la finestra si vede lo stesso, con le due colonne vuote
+          sb.innerHTML = "";
+          cols.forEach(function (col) {
+            var d = document.createElement("div"), t = document.createElement("b");
+            d.className = "ngb__subc"; t.className = "ngb__limt"; t.textContent = col[0]; d.appendChild(t);
+            if (!col[1].length) { var np = document.createElement("p"); np.className = "ngb__limnone"; np.textContent = "Nessuna"; d.appendChild(np); }
+            col[1].forEach(function (mv) { // il costo in PM delle magie e' ancora da decidere
+              var o = document.createElement("button");
+              o.type = "button"; o.className = "ngb__cmd"; o.innerHTML = mv.name + "<small>Potenza " + String(mv.pot).replace(".", ",") + "</small>";
+              o.addEventListener("click", function () { act("skill", mv); });
+              d.appendChild(o);
+            });
+            sb.appendChild(d);
+          });
+          sb.classList.toggle("is-one", cols.length === 1); sb.classList.add("is-open");
         }
       });
     });
@@ -1059,7 +1074,7 @@
       if (!waiting) return;
       var w = waiting, h = w.hero, run = runId; waiting = null; cmds(false);
       var t = await pick(); if (run !== runId) return;
-      var mv = kind === "limit" ? lim : kind === "skill" ? h.skill : null;
+      var mv = kind === "limit" || kind === "skill" ? lim : null; // mossa scelta nelle finestrelle (Astio o Abilita'/Magie)
       if (kind === "limit") { h.astio = 0; renderAll(); } // usare una mossa Astio svuota tutta la barra
       var x = await strike(h, t, mv ? mv.pot : 1); if (run !== runId) return;
       await sleep(600 * SLOW); if (run !== runId) return;
@@ -1085,7 +1100,7 @@
       turnOrder = []; renderTurns();
       await sleep(300 * SLOW); if (run !== runId) return;
       await talk("out" + curFight); if (run !== runId) return; // eventuale dialogo a scontro vinto
-      showResult("Vittoria", FIGHTS[curFight - 1].win, heroes.map(function (h) { return h.name + " " + h.hp + "/" + h.max; }).join(" · "), "Continua", function () { if (onEnd) onEnd(); });
+      showResult("Vittoria", FIGHTS[curFight - 1].win, "Ricompense: nessuna per ora", "Continua", function () { if (onEnd) onEnd(); }); // la finestrella compare con un fade in di 0,5 s; "Continua" fa sparire insieme finestrella e riquadro
     }
     // Game over: cosa succede lo decide la partita (vedi setDefeat): se c'e' un salvataggio si torna all'ultimo falo', altrimenti si ricomincia da capo
     var defeatInfo = null;

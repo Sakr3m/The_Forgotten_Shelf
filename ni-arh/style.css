@@ -717,6 +717,7 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   .ng__pawn { transition: none; }
   .ng__pawn.is-moving .ng__pawn-body { animation: none; }
   .ng__bubble.is-first.is-in { transition: none; }
+  .ngb__result { transition: none; }
 }
 
 
@@ -831,8 +832,8 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 .ngb__cb { position: absolute; right: 0; width: 240px; height: 50px; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 15px; padding: 0; background: transparent; border: 0; cursor: pointer; color: #b87333; transition: color 0.2s; }
 .ngb__cb[data-c="attack"] { top: 0; }
 .ngb__cb[data-c="skill"] { top: 70px; }
-.ngb__cb[data-c="magic"] { top: 140px; }
-.ngb__cb[data-c="item"] { top: 210px; }
+.ngb__cb[data-c="item"] { top: 140px; }
+.ngb__cb[data-c="flee"] { top: 210px; }
 .ngb__cl { font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: #bf9f7a; transition: color 0.2s; }
 .ngb__ci { flex: none; width: 50px; height: 50px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 50%; background: rgba(0,0,0,0.55); transition: border-color 0.2s, box-shadow 0.2s; }
 .ngb__ci svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
@@ -852,9 +853,12 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 .ngb__limt { font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: #d9a05f; }
 .ngb__limlist .ngb__cmd { flex: none; height: 50px; white-space: nowrap; font-size: 25px; text-align: left; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
 .ngb__limnone { margin: 0; padding: 5px 0; font-size: 22px; color: #8c7358; }
-.ngb__sub { display: none; left: 90px; top: 640px; width: 330px; height: 90px; flex-direction: column; gap: 8px; padding: 10px; z-index: 3; }
+/* finestrella di Abilita': a sinistra le magie, a destra le abilita' (solo le colonne che il personaggio ha) */
+.ngb__sub { display: none; left: 90px; top: 640px; width: 500px; flex-direction: row; align-items: flex-start; gap: 20px; padding: 10px 20px 15px; z-index: 3; }
+.ngb__sub.is-one { width: 280px; }
 .ngb__sub.is-open { display: flex; }
-.ngb__sub .ngb__cmd { flex: 1; font-size: 25px; text-align: left; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+.ngb__subc { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.ngb__sub .ngb__cmd { flex: none; height: 50px; white-space: nowrap; font-size: 25px; text-align: left; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
 
 /* barra dei turni in alto: prima chi deve ancora giocare in questo giro (il primo e' quello di turno), poi una barretta e il giro dopo */
 .ngb__turns { left: 410px; top: 75px; width: 1100px; height: 100px; border-width: 2px; display: flex; align-items: center; justify-content: center; gap: 15px; }
@@ -900,8 +904,8 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 .ngb__dmg--take { color: #ffb18a; }
 @keyframes ngb-up { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-90px); } }
 
-.ngb__result { left: 560px; top: 330px; width: 800px; height: 340px; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; z-index: 6; text-align: center; }
-.ngb__result.is-open { display: flex; }
+.ngb__result { left: 560px; top: 330px; width: 800px; height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; z-index: 6; text-align: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.5s ease, visibility 0s linear 0.5s; } /* compare con un fade in di 0,5 s sopra il riquadro; sparisce insieme a lui */
+.ngb__result.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .ngb__result h2 { margin: 0; font-size: 56px; font-weight: 700; color: #efd9b4; }
 .ngb__result p { margin: 0; font-size: 30px; }
 .ngb__result .ngb__cmd { padding: 10px 45px; }
