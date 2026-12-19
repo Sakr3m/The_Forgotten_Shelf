@@ -605,6 +605,8 @@
   opacity: 0.45;
 }
 .ng__toggle[aria-checked="true"] .ng__toggle-state { opacity: 1; color: var(--t-bright); }
+.ng__toggle--dev { display: none; } /* solo per chi sviluppa: compare con la modalita' creatore */
+body.creator-mode .ng__toggle--dev { display: flex; }
 
 /* con Adventure la finestra delle modalità se ne va insieme alla home, in 1,5 s */
 .ng__modal.is-leaving { transition: opacity 1.5s ease; pointer-events: none; }

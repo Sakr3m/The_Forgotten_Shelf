@@ -1141,6 +1141,12 @@
       root.hidden = false; void root.offsetWidth; root.classList.add("is-in"); openedAt = performance.now();
       return sleep(1000 * SLOW).then(function () { run(runId); }); // il riquadro compare in 0,5 s, il primo turno parte 0,5 s dopo
     }
+    // prova dei dialoghi (modalita' creatore): il riquadro si apre (0,5 s) e si richiude subito, lo scontro conta come vinto e non parte
+    function skip(n) {
+      active = true; reset(n, false); fit();
+      root.hidden = false; void root.offsetWidth; root.classList.add("is-in");
+      return sleep(500 * SLOW).then(function () { active = false; runId++; endBattle(n); });
+    }
     function close() {
       root.classList.remove("is-in");
       return sleep(500 * SLOW).then(function () { root.hidden = true; });
@@ -1151,7 +1157,7 @@
       if (active) renderTurns();
     });
     return {
-      open: open, close: close,
+      open: open, close: close, skip: skip,
       setDefeat: function (fn) { defeatInfo = fn; },
       hp: function () { return PARTY.map(function (h) { return h.hp; }); },
       astio: function () { return PARTY.map(function (h) { return h.astio; }); },
@@ -1179,7 +1185,7 @@
 
   function startBattle(n) {
     board.classList.add("is-away"); // prima la tavola si sfoca (0,5 s), poi compare il riquadro (0,5 s)
-    window.setTimeout(function () { NGB.open(n); }, reduceMotion ? 0 : 500);
+    window.setTimeout(function () { if (window.TFS_CREATOR && window.TFS_SKIP_FIGHTS) NGB.skip(n); else NGB.open(n); }, reduceMotion ? 0 : 500);
   }
   // Fine scontro: il riquadro sfuma (0,5 s), poi la tavola torna nitida (0,5 s) e dopo altri 0,5 s parte l'eventuale dialogo.
   // Senza dialogo il pallino successivo si abilita appena la tavola e' nitida.
@@ -1327,6 +1333,19 @@
     var pw = window.prompt("Password");
     if (pw !== null && pw.trim() === CREATOR_PASS) setCreator(true);
   });
+
+  // Solo con la modalita' creatore: "Salta combattimenti" = si prova la storia senza combattere (il riquadro si apre e si chiude, poi parte il dialogo)
+  var skipBtn = document.getElementById("ng-skip"), skipState = document.getElementById("ng-skip-state"), SKIP_KEY = "tfs.niarh.skipfights";
+  function setSkip(on) {
+    window.TFS_SKIP_FIGHTS = !!on;
+    skipBtn.setAttribute("aria-checked", on ? "true" : "false");
+    skipState.textContent = on ? "ON" : "OFF";
+    try { if (on) localStorage.setItem(SKIP_KEY, "1"); else localStorage.removeItem(SKIP_KEY); } catch (e) {}
+  }
+  var skipSaved = false;
+  try { skipSaved = localStorage.getItem(SKIP_KEY) === "1"; } catch (e) {}
+  setSkip(skipSaved);
+  skipBtn.addEventListener("click", function () { setSkip(!window.TFS_SKIP_FIGHTS); });
 
   function openOptions(opener) {
     optOpener = opener;
