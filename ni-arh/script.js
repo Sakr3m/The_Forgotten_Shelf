@@ -779,8 +779,8 @@
     if (ui.place) ui.place(ln); // nel combattimento la nuvoletta si mette vicino a chi parla
     if (ln.key) ui.text.setAttribute("data-i18n", ln.key); else ui.text.removeAttribute("data-i18n"); // cosi' segue anche il cambio di lingua
     if (!swap) fitBubble(ui, speakerTexts(d, ln.who)); // cambia solo quando parla un altro personaggio
-    // le parole cominciano a comparire quando la vignetta e' gia' visibile (fade in: 1 s la prima del monologo, 0,25 s le altre)
-    writeLine(ui.text, lineText(ln) || ui.text.textContent, swap || reduceMotion ? 0 : (ui.box.classList.contains("is-first") ? 1000 : 250));
+    // le parole cominciano a comparire quando la vignetta e' gia' visibile (fade in: 1 s la prima del monologo, 0,25 s le altre) piu' 0,25 s di attesa
+    writeLine(ui.text, lineText(ln) || ui.text.textContent, swap || reduceMotion ? 0 : (ui.box.classList.contains("is-first") ? 1250 : 500));
     ui.box.classList.add("is-in");
     if (ln.auto) d.timer = window.setTimeout(advance, ln.auto);
   }
