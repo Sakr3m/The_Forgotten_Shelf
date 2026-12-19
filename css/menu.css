@@ -190,7 +190,7 @@
   outline-offset: 0.9em;
 }
 
-/* Pulsante non ancora raggiungibile: spento e barrato (stessa barra rossa dei pallini spenti), senza effetti all'hover */
+/* Pulsante non ancora raggiungibile: spento e barrato (stessa barra rossa dei pallini spenti; è una linea vera da angolo ad angolo, non un gradiente che si può ripetere negli altri angoli), senza effetti all'hover */
 .menu-button.is-disabled,
 .menu-button.is-disabled:hover,
 .menu-button.is-disabled:focus-visible {
@@ -200,17 +200,10 @@
   border-color: rgba(var(--t-main-rgb), 0.3);
   box-shadow: none;
   background:
-    linear-gradient(
-      to top right,
-      transparent calc(50% - 1px),
-      rgba(200, 80, 72, 0.9) calc(50% - 1px),
-      rgba(200, 80, 72, 0.9) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cline x1='0' y1='0' x2='100' y2='100' stroke='rgb(200,80,72)' stroke-opacity='0.9' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat,
     linear-gradient(180deg, rgba(var(--t-main-rgb), 0.14) 0%, rgba(var(--t-main-rgb), 0.03) 100%);
-  background-size: 84% 64%, 100% 100%; /* la barra sta dentro la cornice interna: non arriva agli angoli né agli ornamenti */
-  background-position: center, 0 0;
-  background-repeat: no-repeat;
+  background-origin: border-box; /* la barra va da angolo a angolo della cornice esterna... */
+  background-repeat: no-repeat; /* ...e senza ripetizione: il tassello ripetuto sotto il bordo lasciava un pezzetto di barra negli altri due angoli */
   outline: none;
 }
 
