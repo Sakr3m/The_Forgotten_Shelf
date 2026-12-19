@@ -708,7 +708,7 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   pointer-events: none;
   transition: transform 1.4s ease-in-out;
 }
-.ng__pawn svg { display: block; width: 1.35vw; height: 1.9vw; overflow: visible; fill: #f3e2c8; stroke: #6e4c2c; stroke-width: 0.8; stroke-linejoin: round; }
+.ng__pawn svg { display: block; width: 1.30208vw; height: 1.82292vw; /* 25 x 35 px */ overflow: visible; fill: #f3e2c8; stroke: #6e4c2c; stroke-width: 0.8; stroke-linejoin: round; }
 /* la posizione della pedina la imposta lo script (placePawn / walkPawn), lungo il sentiero */
 .ng__pawn.is-moving .ng__pawn-body { animation: ng-hop 0.4667s ease-in-out 3; }
 @keyframes ng-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
@@ -732,7 +732,7 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   align-items: center;
   justify-content: center;
   gap: 0.26042vw; /* 5 px */
-  padding: 0 0.75vw;
+  padding: 0 0.78125vw; /* 15 px */
   text-align: center;
   font-family: "TFS Comic", "Cormorant Garamond", var(--serif); /* da fumetto; fuori dal latino ricade sui font del sito */
   font-size: 0.78125vw; /* 15 px */
@@ -759,8 +759,8 @@ body.ng-story-on .site-footer p { filter: opacity(0); }
   position: absolute;
   left: 50%;
   bottom: -0.38vw;
-  width: 0.7vw;
-  height: 0.7vw;
+  width: 0.78125vw; /* 15 px */
+  height: 0.78125vw;
   background: #0b0806;
   border-right: 1px solid #6e4c2c;
   border-bottom: 1px solid #6e4c2c;
@@ -779,7 +779,7 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 /* minimizzato: il riquadro diventa trasparente e lascia passare i clic, cosi' si usano i pulsanti della pagina (poi torna da solo) */
 .ngb.is-in.is-min { opacity: 0; pointer-events: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .ngb__min { position: absolute; left: 85px; top: 920px; z-index: 3; width: 50px; height: 50px; padding: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #b87333; background: rgba(0,0,0,0.55); border: 2px solid currentColor; border-radius: 50%; cursor: pointer; transition: color 0.2s, box-shadow 0.2s; }
-.ngb__min svg { width: 26px; height: 26px; }
+.ngb__min svg { width: 25px; height: 25px; }
 .ngb__min:hover, .ngb__min:focus-visible { color: #e6a064; box-shadow: 0 0 14px rgba(200,147,90,0.35); outline: none; }
 .ngb[hidden] { display: none; }
 .ngb__stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
@@ -807,7 +807,7 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 .ngb__bob { width: 100%; height: 100%; } /* i pallini stanno fermi (si muovono solo quando attaccano o vengono colpiti) */
 .ngb__ball { display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%; border: 2px solid #b87333; background: transparent; }
 .ngb__ball--mon { border-color: #a8503a; }
-.ngb__shadow { position: absolute; left: -10%; right: -10%; bottom: -8px; height: 14px; border-radius: 50%; background: rgba(0,0,0,0.55); z-index: -1; }
+.ngb__shadow { position: absolute; left: -10%; right: -10%; bottom: -8px; height: 15px; border-radius: 50%; background: rgba(0,0,0,0.55); z-index: -1; }
 .ngb__lunge { transform: translate(var(--lx, 0px), var(--ly, 0px)); }
 .ngb__hit { animation: ngb-hit 0.38s linear; }
 @keyframes ngb-hit { 0%, 100% { transform: translateX(0); filter: none; } 15% { transform: translateX(-16px); filter: brightness(2.4); } 35% { transform: translateX(14px); } 55% { transform: translateX(-10px); filter: brightness(1.6); } 75% { transform: translateX(6px); } }
@@ -826,14 +826,14 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 /* comandi dietro al personaggio di turno (la posizione la mette script.js): pallino 50x50 con icona, nome a sinistra */
 .ngb__cmds { position: absolute; width: 240px; height: 260px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 3; }
 .ngb__cmds.is-on { opacity: 1; pointer-events: auto; }
-.ngb__cb { position: absolute; right: 0; width: 240px; height: 50px; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 14px; padding: 0; background: transparent; border: 0; cursor: pointer; color: #b87333; transition: color 0.2s; }
+.ngb__cb { position: absolute; right: 0; width: 240px; height: 50px; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 15px; padding: 0; background: transparent; border: 0; cursor: pointer; color: #b87333; transition: color 0.2s; }
 .ngb__cb[data-c="attack"] { top: 0; }
 .ngb__cb[data-c="skill"] { top: 70px; }
 .ngb__cb[data-c="magic"] { top: 140px; }
 .ngb__cb[data-c="item"] { top: 210px; }
 .ngb__cl { font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: #bf9f7a; transition: color 0.2s; }
 .ngb__ci { flex: none; width: 50px; height: 50px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 50%; background: rgba(0,0,0,0.55); transition: border-color 0.2s, box-shadow 0.2s; }
-.ngb__ci svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.ngb__ci svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .ngb__cb:hover:not(:disabled), .ngb__cb:focus-visible { color: #efd9b4; outline: none; }
 .ngb__cb:hover:not(:disabled) .ngb__cl, .ngb__cb:focus-visible .ngb__cl { color: #efd9b4; }
 .ngb__cb:hover:not(:disabled) .ngb__ci, .ngb__cb:focus-visible .ngb__ci { box-shadow: 0 0 16px rgba(230,160,100,0.45); }
@@ -850,7 +850,7 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 .ngb__limt { font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: #d9a05f; }
 .ngb__limlist .ngb__cmd { flex: none; height: 50px; white-space: nowrap; font-size: 25px; text-align: left; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
 .ngb__limnone { margin: 0; padding: 5px 0; font-size: 22px; color: #8c7358; }
-.ngb__sub { display: none; left: 90px; top: 640px; width: 330px; height: 90px; flex-direction: column; gap: 8px; padding: 12px; z-index: 3; }
+.ngb__sub { display: none; left: 90px; top: 640px; width: 330px; height: 90px; flex-direction: column; gap: 8px; padding: 10px; z-index: 3; }
 .ngb__sub.is-open { display: flex; }
 .ngb__sub .ngb__cmd { flex: 1; font-size: 25px; text-align: left; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
 
@@ -862,15 +862,15 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 /* nuvoletta dei dialoghi in combattimento: come quella della tavola (300 x 85 px), di lato a chi parla */
 .ngb__bubble { position: absolute; z-index: 4; box-sizing: border-box; width: 300px; height: 85px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0 15px; text-align: center; font-family: "TFS Comic", "Cormorant Garamond", var(--serif); font-size: 15px; font-weight: 700; line-height: 1.25; color: #efd9b4; background: rgba(11,8,6,0.95); border: 1px solid #6e4c2c; box-shadow: 0 0 23px rgba(180,125,70,0.2); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; pointer-events: none; cursor: pointer; }
 .ngb__bubble.is-in { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
-.ngb__bubble::after { content: ""; position: absolute; top: 50%; width: 13px; height: 13px; background: #0b0806; }
-.ngb__bubble.is-r::after { left: -7px; border-left: 1px solid #6e4c2c; border-bottom: 1px solid #6e4c2c; transform: translateY(-50%) rotate(45deg); }
-.ngb__bubble.is-l::after { right: -7px; border-right: 1px solid #6e4c2c; border-top: 1px solid #6e4c2c; transform: translateY(-50%) rotate(45deg); }
+.ngb__bubble::after { content: ""; position: absolute; top: 50%; width: 15px; height: 15px; background: #0b0806; }
+.ngb__bubble.is-r::after { left: -8px; border-left: 1px solid #6e4c2c; border-bottom: 1px solid #6e4c2c; transform: translateY(-50%) rotate(45deg); }
+.ngb__bubble.is-l::after { right: -8px; border-right: 1px solid #6e4c2c; border-top: 1px solid #6e4c2c; transform: translateY(-50%) rotate(45deg); }
 .ngb__bwho { font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: #d9a05f; }
 .ngb__bwho:empty { display: none; }
 .ngb__mon--boss .ngb__ball--mon { border-color: #d9a05f; }
 /* schede in basso, una per personaggio (350 px, 25 px tra l'una e l'altra, sempre centrate: 1 = quella al centro, 2 = a meta' strada, 3 = tutta la riga): nome, PV e MP. Quella di chi e' di turno si illumina un po' */
 .ngb__status { position: absolute; left: 410px; top: 850px; width: 1100px; height: 140px; display: flex; justify-content: center; gap: 25px; }
-.ngb__h { position: relative; flex: 0 1 350px; min-width: 0; box-sizing: border-box; padding: 12px 18px; display: flex; flex-direction: column; justify-content: center; gap: 10px; background: rgba(11,8,6,0.94); border: 2px solid #6e4c2c; box-shadow: 0 0 20px rgba(200,147,90,0.1); transition: border-color 0.25s, box-shadow 0.25s; }
+.ngb__h { position: relative; flex: 0 1 350px; min-width: 0; box-sizing: border-box; padding: 10px 20px; display: flex; flex-direction: column; justify-content: center; gap: 10px; background: rgba(11,8,6,0.94); border: 2px solid #6e4c2c; box-shadow: 0 0 20px rgba(200,147,90,0.1); transition: border-color 0.25s, box-shadow 0.25s; }
 .ngb__h::before { content: ""; position: absolute; left: 50%; top: -7px; width: 10px; height: 10px; background: #b87333; transform: translateX(-50%) rotate(45deg); transition: background 0.25s; }
 .ngb__h.is-turn { border-color: #e6a064; animation: ngb-card 1.2s ease-in-out infinite alternate; }
 @keyframes ngb-card { from { box-shadow: 0 0 6px rgba(230,160,100,0.2); } to { box-shadow: 0 0 20px rgba(230,160,100,0.8); } }
@@ -898,8 +898,8 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 .ngb__dmg--take { color: #ffb18a; }
 @keyframes ngb-up { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-90px); } }
 
-.ngb__result { left: 560px; top: 330px; width: 800px; height: 340px; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; z-index: 6; text-align: center; }
+.ngb__result { left: 560px; top: 330px; width: 800px; height: 340px; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; z-index: 6; text-align: center; }
 .ngb__result.is-open { display: flex; }
 .ngb__result h2 { margin: 0; font-size: 56px; font-weight: 700; color: #efd9b4; }
 .ngb__result p { margin: 0; font-size: 30px; }
-.ngb__result .ngb__cmd { padding: 10px 44px; }
+.ngb__result .ngb__cmd { padding: 10px 45px; }
