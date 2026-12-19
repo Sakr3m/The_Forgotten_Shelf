@@ -692,8 +692,8 @@
   // e compaiono in una nuvoletta vicino a chi parla (il nome in "who" deve essere quello di un personaggio o mostro in campo, se no parla il primo personaggio): "in1".."in3" = a inizio scontro (dopo la frase d'apertura), "out1".."out3" = a scontro vinto. Il clic vale sul dialogo e su tutta l'area vuota (pallini compresi, che pero' non si muovono);
   // i pulsanti della pagina (lettore audio, lingue, pulsanti in basso, ecc.) funzionano come sempre e NON fanno andare avanti il dialogo.
   var DIALOGS = {
-    start: [{ key: "ng.bubble1", who: "Xeron" }, { key: "ng.bubble2", who: "Xeron" }],
-    fight1: [],
+    start: [{ key: "ng.bubble1", who: "Xeron" }, { key: "ng.bubble2", who: "Xeron" }, { key: "ng.bubble3", who: "Xeron" }],
+    fight1: [{ key: "ng.shout1", who: "", from: "left" }], // voce fuori campo da sinistra: nessun nome, vignetta 100 px a sinistra del personaggio con la codina verso il bordo sinistro
     fight2: [],
     fight3: [],
     in1: [], in2: [], in3: [],
@@ -777,6 +777,7 @@
     ui.text.style.transition = "none"; ui.text.style.opacity = ""; // dopo il cambio frase nella stessa vignetta
     ui.who.textContent = ln.who || "";
     if (ui.place) ui.place(ln); // nel combattimento la nuvoletta si mette vicino a chi parla
+    if (ui === bubbleUi) bubble.classList.toggle("is-left", ln.from === "left"); // "from: left" = la voce arriva da sinistra
     if (ln.key) ui.text.setAttribute("data-i18n", ln.key); else ui.text.removeAttribute("data-i18n"); // cosi' segue anche il cambio di lingua
     if (!swap) fitBubble(ui, speakerTexts(d, ln.who)); // cambia solo quando parla un altro personaggio
     // le parole cominciano a comparire 0,25 s prima della fine del fade in della vignetta (1 s la prima del monologo, 0,25 s le altre)
