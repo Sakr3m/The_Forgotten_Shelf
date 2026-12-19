@@ -833,6 +833,10 @@
   var NGB = (function () {
     var root = document.getElementById("ngb"), stage = document.getElementById("ngb-stage");
     var $ = function (id) { return document.getElementById("ngb-" + id); };
+    var TT = function (k) { return (window.TFS_T && window.TFS_T(k)) || ""; }; // testo tradotto di una chiave (js/i18n.js)
+    // scrive nell'elemento il testo di una chiave e lo segue al cambio lingua; chiave vuota = nessun testo
+    function setK(el, key) { if (key) { el.setAttribute("data-i18n", key); el.textContent = TT(key); } else { el.removeAttribute("data-i18n"); el.textContent = ""; } }
+    function dname(u) { return u.nk ? (TT(u.nk) || u.name.replace(/ [A-Z]$/, "")) + (u.sfx || "") : u.name; } // nome mostrato (i mostri si traducono, i personaggi no)
     var sleep = function (ms) { return new Promise(function (r) { window.setTimeout(r, ms); }); };
     var rand = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
     var alive = function (u) { return u.hp > 0; };
@@ -847,14 +851,14 @@
     ]; // MP di Faskel e Liria: segnaposto. Liria per ora non combatte nel tutorial (vedi heroes in FIGHTS)
     // Nemici segnaposto del tutorial (nomi provvisori). Un lupo toglie circa 4 PV a Xeron e muore in 2 suoi colpi (o 1 di Xeron + 1 di Faskel, o 2 di Faskel);
     // il capobranco toglie circa 6 PV a Xeron e muore in 3 suoi colpi.
-    var LUPO = { name: "Lupo", max: 16, atk: 9, def: 4, vel: 7 };
+    var LUPO = { name: "Lupo", nk: "nb.wolf", max: 16, atk: 9, def: 4, vel: 7 };
     // size = lato del pallino: 50 normale (anche i personaggi), 100 mini boss, 150 boss dell'atto
-    var CAPO = { name: "Capobranco", max: 26, atk: 11, def: 5, vel: 9.5, boss: true, size: 100 };
+    var CAPO = { name: "Capobranco", nk: "nb.leader", max: 26, atk: 11, def: 5, vel: 9.5, boss: true, size: 100 };
     var FIGHTS = [
       // flee: la Fuga e' abilitata solo nei combattimenti ripetuti andando indietro (ancora non esistono); negli scontri scriptati in avanti e' sempre spenta
-      { heroes: 1, mons: [LUPO], win: "Lupo sconfitto", flee: false },
-      { heroes: 2, mons: [LUPO, LUPO], win: "Lupi sconfitti", flee: false },
-      { heroes: 2, mons: [LUPO, LUPO, CAPO], win: "Lupi e capobranco sconfitti", flee: false }
+      { heroes: 1, mons: [LUPO], win: "nb.win1", flee: false },
+      { heroes: 2, mons: [LUPO, LUPO], win: "nb.win2", flee: false },
+      { heroes: 2, mons: [LUPO, LUPO, CAPO], win: "nb.win3", flee: false }
     ];
     var heroes = [], mons = [], snap = [], snapA = [], runId = 0, active = false, curFight = 1, onEnd = null, waiting = null, picking = null;
 
@@ -896,7 +900,7 @@
       el.style.left = (x + 25 - sz / 2) + "px"; el.style.top = (y + 25 - sz / 2) + "px"; el.style.width = sz + "px"; el.style.height = sz + "px";
       el.innerHTML = '<span class="ngb__hname"></span>' + // il nome sta sotto il pallino, per tutti (dei mostri non si vedono i PV)
         '<div class="ngb__mover"><div class="ngb__bob' + (h ? " ngb__bob--hero" : "") + '"><i class="ngb__ball ngb__ball--' + (h ? "hero" : "mon") + '"></i></div>' + (h ? '<svg class="ngb__astio" viewBox="0 0 100 100" aria-hidden="true"><path class="ngb__atr" d="M38.9 80.5 A32.5 32.5 0 0 1 38.9 19.5" pathLength="100"/><path class="ngb__afl" d="M38.9 80.5 A32.5 32.5 0 0 1 38.9 19.5" pathLength="100"/></svg>' : '') + '</div><i class="ngb__shadow"></i>';
-      el.querySelector(".ngb__hname").textContent = u.name; el.querySelector(".ngb__hname").style.top = (sz + 15) + "px";
+      el.querySelector(".ngb__hname").textContent = dname(u); el.querySelector(".ngb__hname").style.top = (sz + 15) + "px";
       u.el = el; u.x = x; u.y = y; u.mover = el.querySelector(".ngb__mover"); u.bob = el.querySelector(".ngb__bob");
       if (!h) {
         el.addEventListener("click", function () {
@@ -928,9 +932,9 @@
       box.innerHTML = "";
       if (!active || !turnOrder.length) return;
       function add(u, now) {
-        var k = document.createElement("span"), m = u.name.match(/^(\S)\S*( [A-Z])?$/);
+        var k = document.createElement("span"), dn = dname(u), m = dn.match(/^(\S)\S*( [A-Z])?$/);
         k.className = "ngb__tk" + (u.side === "h" ? "" : " ngb__tk--mon") + (u.boss ? " ngb__tk--boss" : "") + (now ? " is-now" : "");
-        k.textContent = m ? m[1] + (m[2] || "").trim() : u.name.charAt(0); k.title = u.name;
+        k.textContent = m ? m[1] + (m[2] || "").trim() : dn.charAt(0); k.title = dn;
         box.appendChild(k); n++;
       }
       rest.forEach(function (u, i) { if (n < 10) add(u, i === 0 && turnAt >= 0); });
@@ -956,11 +960,11 @@
     function openLim() {
       var h = waiting && waiting.hero, l = $("limlist");
       if (!h || h.astio < 100) return;
-      l.innerHTML = '<b class="ngb__limt">Astio</b>';
-      if (!h.limits.length) { var p = document.createElement("p"); p.className = "ngb__limnone"; p.textContent = "Nessuna mossa per ora"; l.appendChild(p); }
+      l.innerHTML = '<b class="ngb__limt" data-i18n="nb.astio">' + TT("nb.astio") + '</b>';
+      if (!h.limits.length) { var p = document.createElement("p"); p.className = "ngb__limnone"; setK(p, "nb.nomove"); l.appendChild(p); }
       h.limits.forEach(function (lm) {
         var o = document.createElement("button");
-        o.type = "button"; o.className = "ngb__cmd"; o.innerHTML = lm.name + "<small>Potenza " + String(lm.pot).replace(".", ",") + "</small>";
+        o.type = "button"; o.className = "ngb__cmd"; o.innerHTML = lm.name + '<small><span data-i18n="nb.power">' + TT("nb.power") + "</span> " + String(lm.pot).replace(".", ",") + "</small>";
         o.addEventListener("click", function () { act("limit", lm); });
         l.appendChild(o);
       });
@@ -991,17 +995,17 @@
           var sb = $("sub");
           if (sb.classList.contains("is-open")) { closeSub(); return; }
           var hh = waiting.hero, cols = [];
-          if (hh.spells.length) cols.push(["Magie", hh.spells]);
-          if (hh.skills.length) cols.push(["Abilità", hh.skills]);
-          if (!cols.length) cols = [["Magie", []], ["Abilità", []]]; // nessuna ancora: la finestra si vede lo stesso, con le due colonne vuote
+          if (hh.spells.length) cols.push(["nb.magic", hh.spells]);
+          if (hh.skills.length) cols.push(["nb.skill", hh.skills]);
+          if (!cols.length) cols = [["nb.magic", []], ["nb.skill", []]]; // nessuna ancora: la finestra si vede lo stesso, con le due colonne vuote
           sb.innerHTML = "";
           cols.forEach(function (col) {
             var d = document.createElement("div"), t = document.createElement("b");
-            d.className = "ngb__subc"; t.className = "ngb__limt"; t.textContent = col[0]; d.appendChild(t);
-            if (!col[1].length) { var np = document.createElement("p"); np.className = "ngb__limnone"; np.textContent = "Nessuna"; d.appendChild(np); }
+            d.className = "ngb__subc"; t.className = "ngb__limt"; setK(t, col[0]); d.appendChild(t);
+            if (!col[1].length) { var np = document.createElement("p"); np.className = "ngb__limnone"; setK(np, "nb.none"); d.appendChild(np); }
             col[1].forEach(function (mv) { // il costo in PM delle magie e' ancora da decidere
               var o = document.createElement("button");
-              o.type = "button"; o.className = "ngb__cmd"; o.innerHTML = mv.name + "<small>Potenza " + String(mv.pot).replace(".", ",") + "</small>";
+              o.type = "button"; o.className = "ngb__cmd"; o.innerHTML = mv.name + '<small><span data-i18n="nb.power">' + TT("nb.power") + "</span> " + String(mv.pot).replace(".", ",") + "</small>";
               o.addEventListener("click", function () { act("skill", mv); });
               d.appendChild(o);
             });
@@ -1018,7 +1022,7 @@
       heroes = PARTY.slice(0, f.heroes); mons = [];
       f.mons.forEach(function (t, i) {
         var same = f.mons.filter(function (x) { return x === t; }).length, before = f.mons.slice(0, i).filter(function (x) { return x === t; }).length;
-        mons.push({ side: "m", name: same > 1 ? t.name + " " + "ABC".charAt(before) : t.name, hp: t.max, max: t.max, atk: t.atk, def: t.def, vel: t.vel, boss: !!t.boss, size: t.size || 50 });
+        mons.push({ side: "m", nk: t.nk, sfx: same > 1 ? " " + "ABC".charAt(before) : "", name: same > 1 ? t.name + " " + "ABC".charAt(before) : t.name, hp: t.max, max: t.max, atk: t.atk, def: t.def, vel: t.vel, boss: !!t.boss, size: t.size || 50 });
       });
       $("units").innerHTML = ""; $("status").innerHTML = "";
       var hy = ys(heroes.length), my = monYs(mons);
@@ -1092,7 +1096,7 @@
       if (!heroes.some(alive)) { await defeat(run); return "end"; }
     }
     function showResult(title, text, text2, btn, fn) {
-      $("res-title").textContent = title; $("res-text").textContent = text; $("res-text2").textContent = text2; $("res-btn").textContent = btn;
+      setK($("res-title"), title); setK($("res-text"), text); setK($("res-text2"), text2); setK($("res-btn"), btn); // sono chiavi di js/i18n.js
       $("res-btn").onclick = function () { $("res-btn").onclick = null; fn(); };
       $("result").classList.add("is-open"); $("res-btn").focus({ preventScroll: true });
     }
@@ -1100,15 +1104,15 @@
       turnOrder = []; renderTurns();
       await sleep(300 * SLOW); if (run !== runId) return;
       await talk("out" + curFight); if (run !== runId) return; // eventuale dialogo a scontro vinto
-      showResult("Vittoria", FIGHTS[curFight - 1].win, "Ricompense: nessuna per ora", "Continua", function () { if (onEnd) onEnd(); }); // la finestrella compare con un fade in di 0,5 s; "Continua" fa sparire insieme finestrella e riquadro
+      showResult("nb.victory", FIGHTS[curFight - 1].win, "nb.rewards", "nb.continue", function () { if (onEnd) onEnd(); }); // la finestrella compare con un fade in di 0,5 s; "Continua" fa sparire insieme finestrella e riquadro
     }
     // Game over: cosa succede lo decide la partita (vedi setDefeat): se c'e' un salvataggio si torna all'ultimo falo', altrimenti si ricomincia da capo
     var defeatInfo = null;
     async function defeat(run) {
       turnOrder = []; renderTurns();
       await sleep(400 * SLOW); if (run !== runId) return;
-      var d = defeatInfo ? defeatInfo() : { text: "", btn: "Riprova", go: function () { reset(curFight, true); run(runId); } };
-      showResult("Game over", d.text, "", d.btn, d.go);
+      var d = defeatInfo ? defeatInfo() : { text: "", btn: "nb.retry", go: function () { reset(curFight, true); run(runId); } };
+      showResult("nb.gameover", d.text, "", d.btn, d.go);
     }
 
     // apre lo scontro n (1 = B, 2 = C, 3 = D)
@@ -1122,6 +1126,11 @@
       root.classList.remove("is-in");
       return sleep(500 * SLOW).then(function () { root.hidden = true; });
     }
+    // cambio lingua durante lo scontro: i nomi dei mostri (sotto i pallini e nella barra dei turni) si riscrivono
+    document.addEventListener("tfs:lang", function () {
+      heroes.concat(mons).forEach(function (u) { var n = u.el && u.el.querySelector(".ngb__hname"); if (n) n.textContent = dname(u); });
+      if (active) renderTurns();
+    });
     return {
       open: open, close: close,
       setDefeat: function (fn) { defeatInfo = fn; },
@@ -1192,7 +1201,7 @@
         el.classList.toggle("is-gone", gone);
         PATHS[i > 0 ? i - 1 : 0].classList.toggle("is-gone", i > 0 && gone);
         if (!gone) el.classList.remove("is-future");
-        if (types[i] === "fire") { el.classList.add("ng__node--fire"); el.setAttribute("aria-label", "Falò"); el.innerHTML = FIRE_SVG; }
+        if (types[i] === "fire") { el.classList.add("ng__node--fire"); el.setAttribute("aria-label", (window.TFS_T && window.TFS_T("nf.title")) || "Falò"); el.setAttribute("data-i18n-label", "nf.title"); el.innerHTML = FIRE_SVG; }
       });
       PATHS[0].classList.remove("is-future");
       pawn.style.transition = "none"; // la pedina compare gia' al suo posto, senza viaggiare
@@ -1217,8 +1226,8 @@
   NGB.setDefeat(function () {
     var sv = SAVE.get();
     return {
-      text: sv ? "Torni all'ultimo falò." : "Niente è stato salvato: si ricomincia da capo.",
-      btn: "Continua",
+      text: sv ? "nb.d.saved" : "nb.d.none",
+      btn: "nb.continue",
       go: sv ? function () { NGB.close().then(function () { board.classList.remove("is-away"); loadSave(); }); } : function () { window.location.reload(); }
     };
   });
@@ -1336,8 +1345,8 @@
     var btn = document.createElement("button");
     btn.className = "ngb__min";
     btn.type = "button";
-    btn.title = "Minimizza per 5 secondi";
-    btn.setAttribute("aria-label", btn.title);
+    var setMinTitle = function () { btn.title = (window.TFS_T && window.TFS_T("nb.min")) || "Minimizza per 5 secondi"; btn.setAttribute("aria-label", btn.title); };
+    setMinTitle(); document.addEventListener("tfs:lang", setMinTitle);
     btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     btn.addEventListener("click", function (e) {
       e.stopPropagation(); // il clic non deve mandare avanti un dialogo

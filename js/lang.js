@@ -166,6 +166,7 @@
     });
 
     renderVariants(code);
+    document.dispatchEvent(new Event("tfs:lang")); // i testi creati dal gioco si aggiornano da soli
   }
 
   // Costruisce le voci della tendina: una per gruppo
