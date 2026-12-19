@@ -861,6 +861,7 @@
       { heroes: 2, mons: [LUPO, LUPO, CAPO], win: "nb.win3", flee: false }
     ];
     var heroes = [], mons = [], snap = [], snapA = [], runId = 0, active = false, curFight = 1, onEnd = null, waiting = null, picking = null;
+    var turnsDone = 0, openedAt = 0; // turni cominciati in questo scontro; quando si e' aperto il riquadro (per far comparire i comandi)
 
     function fit() { fitStage(stage); }
     window.addEventListener("resize", fit);
@@ -944,8 +945,9 @@
       }
     }
     function setTurn(h) { heroes.forEach(function (x) { x.row.classList.toggle("is-turn", x === h); }); }
-    function cmds(on, h) {
+    function cmds(on, h, delay) { // delay: ms prima che i comandi comincino a comparire (fade in)
       var box = $("cmdbox");
+      box.style.setProperty("--cd", (on ? delay || 0 : 0) + "ms");
       box.classList.toggle("has-limit", !!(on && h && h.astio >= 100));
       if (on && h) { box.style.left = "170px"; box.style.top = (h.y + 25 - 130) + "px"; } // a sinistra: il bordo destro dei pallini sta sulla stessa linea del lato sinistro della barra dei turni (410 px); in verticale centrati sul pallino del personaggio
       box.classList.toggle("is-on", !!on);
@@ -1004,7 +1006,7 @@
     });
 
     function reset(n, again) {
-      runId++; curFight = n; var f = FIGHTS[n - 1];
+      runId++; curFight = n; turnsDone = 0; var f = FIGHTS[n - 1];
       if (again) PARTY.forEach(function (h, i) { h.hp = snap[i]; h.astio = snapA[i]; }); else { snap = PARTY.map(function (h) { return h.hp; }); snapA = PARTY.map(function (h) { return h.astio; }); }
       heroes = PARTY.slice(0, f.heroes); mons = [];
       f.mons.forEach(function (t, i) {
@@ -1032,14 +1034,16 @@
           var u = order[i];
           if (id !== runId || !active) return;
           if (!alive(u)) continue;
-          turnAt = i; renderTurns();
+          turnAt = i; turnsDone++; renderTurns();
           var r = u.side === "h" ? await heroTurn(u, id) : await monTurn(u, id);
           if (r === "end" || id !== runId) return;
         }
       }
     }
     async function heroTurn(h) {
-      setTurn(h); cmds(true, h);
+      setTurn(h);
+      // i comandi compaiono con un fade in: la prima volta 0,5 s dopo che il riquadro e' comparso (1 s dall'apertura), poi 0,25 s dopo l'inizio di ogni turno
+      cmds(true, h, SLOW * (turnsDone <= 1 ? Math.max(0, 1000 - (performance.now() - openedAt)) : 250));
       var r = await new Promise(function (res) { waiting = { hero: h, resolve: res }; });
       setTurn(null); return r;
     }
@@ -1106,7 +1110,7 @@
     function open(n) {
       active = true; onEnd = function () { active = false; runId++; endBattle(n); };
       reset(n, false); fit();
-      root.hidden = false; void root.offsetWidth; root.classList.add("is-in");
+      root.hidden = false; void root.offsetWidth; root.classList.add("is-in"); openedAt = performance.now();
       return sleep(1000 * SLOW).then(function () { run(runId); }); // il riquadro compare in 0,5 s, il primo turno parte 0,5 s dopo
     }
     function close() {
