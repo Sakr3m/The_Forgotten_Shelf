@@ -112,14 +112,12 @@
             <div class="ngb__bubble" id="ngb-dlg" role="status"><b class="ngb__bwho" id="ngb-dlg-who"></b><span id="ngb-dlg-text"></span></div>
             <!-- In basso una scheda per personaggio: nome, PV e MP; quella di chi e' di turno si illumina -->
             <div class="ngb__status" id="ngb-status"></div>
-            <!-- Comandi del personaggio di turno: pallini 50x50 dietro di lui (a sinistra), ognuno con icona e nome -->
+            <!-- Comandi del personaggio di turno: pallini 50x50 a sinistra, ognuno con icona e nome; compaiono col mouse sul personaggio -->
             <div class="ngb__cmds" id="ngb-cmdbox">
               <button class="ngb__cb" type="button" data-c="attack"><span class="ngb__cl" data-i18n="nb.attack">Attacco</span><i class="ngb__ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L9 15M7 13l4 4M9 15l-4 4"/><circle cx="4" cy="20" r="1.2"/></svg></i></button>
               <button class="ngb__cb" type="button" data-c="skill"><span class="ngb__cl" data-i18n="nb.skill">Abilità</span><i class="ngb__ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></i></button>
               <button class="ngb__cb" type="button" data-c="item"><span class="ngb__cl" data-i18n="nb.item">Oggetti</span><i class="ngb__ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5l-4 8a3 3 0 0 0 3 5h6a3 3 0 0 0 3-5l-4-8V3"/></svg></i></button>
               <button class="ngb__cb" type="button" data-c="flee"><span class="ngb__cl" data-i18n="nb.flee">Fuga</span><i class="ngb__ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg></i></button>
-              <!-- Mosse Astio: la freccetta lampeggia solo a barra carica; passando sull'Attacco per 0,25 s si apre la finestrella a destra -->
-              <div class="ngb__lim"><button class="ngb__arrow" id="ngb-arrow" type="button" aria-label="Mosse Astio" data-i18n-label="nb.astioaria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></button><div class="ngb__win ngb__limlist" id="ngb-limlist"></div></div>
             </div>
             <div class="ngb__win ngb__sub" id="ngb-sub"></div>
             <div class="ngb__win ngb__result" id="ngb-result"><h2 class="ngb__stencil" id="ngb-res-title"></h2><p id="ngb-res-text"></p><p id="ngb-res-text2"></p><button class="ngb__cmd" id="ngb-res-btn" type="button"></button></div>

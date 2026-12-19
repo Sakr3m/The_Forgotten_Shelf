@@ -901,6 +901,10 @@
       el.innerHTML = '<span class="ngb__hname"></span>' + // il nome sta sotto il pallino, per tutti (dei mostri non si vedono i PV)
         '<div class="ngb__mover"><div class="ngb__bob' + (h ? " ngb__bob--hero" : "") + '"><i class="ngb__ball ngb__ball--' + (h ? "hero" : "mon") + '"></i></div>' + (h ? '<svg class="ngb__astio" viewBox="0 0 100 100" aria-hidden="true"><path class="ngb__atr" d="M38.9 80.5 A32.5 32.5 0 0 1 38.9 19.5" pathLength="100"/><path class="ngb__afl" d="M38.9 80.5 A32.5 32.5 0 0 1 38.9 19.5" pathLength="100"/></svg>' : '') + '</div><i class="ngb__shadow"></i>';
       el.querySelector(".ngb__hname").textContent = dname(u); el.querySelector(".ngb__hname").style.top = (sz + 15) + "px";
+      if (h) { // i comandi compaiono col mouse sul personaggio di turno
+        el.addEventListener("mouseenter", function () { if (waiting && waiting.hero === u) hoverIn(); });
+        el.addEventListener("mouseleave", function () { if (waiting && waiting.hero === u) hoverOut(); });
+      }
       u.el = el; u.x = x; u.y = y; u.mover = el.querySelector(".ngb__mover"); u.bob = el.querySelector(".ngb__bob");
       if (!h) {
         el.addEventListener("click", function () {
@@ -949,36 +953,26 @@
       box.classList.toggle("has-limit", !!(on && h && h.astio >= 100));
       if (on && h) { box.style.left = "170px"; box.style.top = (h.y + 25 - 130) + "px"; } // a sinistra: il bordo destro dei pallini sta sulla stessa linea del lato sinistro della barra dei turni (410 px); in verticale centrati sul pallino del personaggio
       box.classList.toggle("is-on", !!on);
+      armed = !!on; window.clearTimeout(hT);
+      if (!on) { box.classList.remove("is-show"); closeSub(); } // i comandi sono nascosti finche' il mouse non passa sul personaggio di turno
       [].forEach.call(box.querySelectorAll(".ngb__cb"), function (b) {
         var c = b.getAttribute("data-c"); b.disabled = !on || !(c === "attack" || c === "skill" || (c === "flee" && FIGHTS[curFight - 1] && FIGHTS[curFight - 1].flee)); // Oggetti: ancora senza contenuto; Fuga: solo nei combattimenti ripetuti all'indietro
       });
-      if (!on) { closeSub(); closeLim(); }
+      if (on && h && h.el && h.el.matches(":hover")) hoverIn(); // il mouse era gia' sul personaggio
     }
-    // finestrella delle mosse Astio: si apre dopo 0,25 s col mouse sull'Attacco (o col clic sulla freccetta) e si chiude se il mouse se ne va
-    var limT = 0;
-    function closeLim() { window.clearTimeout(limT); var l = $("limlist"); l.classList.remove("is-open"); l.innerHTML = ""; }
-    function openLim() {
-      var h = waiting && waiting.hero, l = $("limlist");
-      if (!h || h.astio < 100) return;
-      l.innerHTML = '<b class="ngb__limt" data-i18n="nb.astio">' + TT("nb.astio") + '</b>';
-      if (!h.limits.length) { var p = document.createElement("p"); p.className = "ngb__limnone"; setK(p, "nb.nomove"); l.appendChild(p); }
-      h.limits.forEach(function (lm) {
-        var o = document.createElement("button");
-        o.type = "button"; o.className = "ngb__cmd"; o.innerHTML = lm.name + '<small><span data-i18n="nb.power">' + TT("nb.power") + "</span> " + String(lm.pot).replace(".", ",") + "</small>";
-        o.addEventListener("click", function () { act("limit", lm); });
-        l.appendChild(o);
-      });
-      l.classList.add("is-open");
+    // Comandi: compaiono a sinistra del personaggio di turno quando il mouse passa su di lui (o sui comandi), dopo 0,25 s, e se ne vanno dopo 0,25 s
+    // da quando il mouse esce da tutta la zona (personaggio, comandi, finestrella aperta). Nel frattempo la finestrella resta aperta.
+    var armed = false, hT = 0;
+    function hoverIn() {
+      if (!armed) return;
+      window.clearTimeout(hT); // annulla l'eventuale scomparsa in arrivo
+      if (!$("cmdbox").classList.contains("is-show")) hT = window.setTimeout(function () { if (armed) $("cmdbox").classList.add("is-show"); }, 250 * SLOW);
     }
-    function limOpenSoon() { window.clearTimeout(limT); if (!$("limlist").classList.contains("is-open")) limT = window.setTimeout(openLim, 250 * SLOW); }
-    function limKeep() { window.clearTimeout(limT); }
-    function limCloseSoon() { window.clearTimeout(limT); limT = window.setTimeout(closeLim, 400); }
-    (function () {
-      var atk = document.querySelector('#ngb-cmdbox .ngb__cb[data-c="attack"]');
-      atk.addEventListener("mouseenter", limOpenSoon); atk.addEventListener("mouseleave", limCloseSoon);
-      [$("arrow"), $("limlist")].forEach(function (e) { e.addEventListener("mouseenter", limKeep); e.addEventListener("mouseleave", limCloseSoon); });
-      $("arrow").addEventListener("click", function () { if ($("limlist").classList.contains("is-open")) closeLim(); else openLim(); });
-    })();
+    function hoverOut() {
+      window.clearTimeout(hT);
+      hT = window.setTimeout(function () { $("cmdbox").classList.remove("is-show"); closeSub(); }, 250 * SLOW);
+    }
+    [$("cmdbox"), $("sub")].forEach(function (e) { e.addEventListener("mouseenter", hoverIn); e.addEventListener("mouseleave", hoverOut); });
     function closeSub() { var s = $("sub"); s.classList.remove("is-open"); s.innerHTML = ""; s.setAttribute("data-k", ""); }
     function pop(txt, cls, el) {
       var r = el.getBoundingClientRect(), st = stage.getBoundingClientRect(), k = st.width / 1920;
@@ -986,33 +980,44 @@
       d.style.left = ((r.left - st.left) / k + (r.width / k) / 2 - 30) + "px"; d.style.top = ((r.top - st.top) / k - 60) + "px";
       $("fx").appendChild(d); window.setTimeout(function () { d.remove(); }, 1000);
     }
+    // Menu a sinistra, sotto i comandi: "skill" = Magie e Abilita' (solo le colonne che il personaggio ha); "attack" (con l'Astio carico) = Attacco semplice e mosse Astio
+    function openMenu(k) {
+      var sb = $("sub"), hh = waiting.hero, box = $("cmdbox"), cols = [];
+      if (sb.classList.contains("is-open") && sb.getAttribute("data-k") === k) { closeSub(); return; }
+      function addMoves(d, list, kind) {
+        if (!list.length) { var np = document.createElement("p"); np.className = "ngb__limnone"; setK(np, kind === "limit" ? "nb.nomove" : "nb.none"); d.appendChild(np); }
+        list.forEach(function (mv) { // il costo in PM delle magie e' ancora da decidere
+          var o = document.createElement("button");
+          o.type = "button"; o.className = "ngb__cmd"; o.innerHTML = mv.name + '<small><span data-i18n="nb.power">' + TT("nb.power") + "</span> " + String(mv.pot).replace(".", ",") + "</small>";
+          o.addEventListener("click", function () { act(kind, mv); });
+          d.appendChild(o);
+        });
+      }
+      sb.innerHTML = "";
+      if (k === "attack") {
+        var d = document.createElement("div"), plain = document.createElement("button"), t = document.createElement("b");
+        d.className = "ngb__subc"; plain.type = "button"; plain.className = "ngb__cmd"; setK(plain, "nb.attack"); plain.addEventListener("click", function () { act("attack"); }); d.appendChild(plain);
+        t.className = "ngb__limt"; setK(t, "nb.astio"); d.appendChild(t); addMoves(d, hh.limits, "limit"); sb.appendChild(d); cols = [d];
+      } else {
+        var defs = [];
+        if (hh.spells.length) defs.push(["nb.magic", hh.spells]);
+        if (hh.skills.length) defs.push(["nb.skill", hh.skills]);
+        if (!defs.length) defs = [["nb.magic", []], ["nb.skill", []]]; // nessuna ancora: la finestra si vede lo stesso, con le due colonne vuote
+        defs.forEach(function (col) {
+          var d = document.createElement("div"), t = document.createElement("b");
+          d.className = "ngb__subc"; t.className = "ngb__limt"; setK(t, col[0]); d.appendChild(t); addMoves(d, col[1], "skill"); sb.appendChild(d); cols.push(d);
+        });
+      }
+      sb.setAttribute("data-k", k); sb.classList.toggle("is-one", cols.length === 1); sb.classList.add("is-open");
+      sb.style.left = (410 - sb.offsetWidth) + "px"; // bordo destro sulla stessa linea dei pallini dei comandi
+      sb.style.top = Math.max(200, Math.min(parseFloat(box.style.top) + 270, 840 - sb.offsetHeight)) + "px"; // sotto i comandi (10 px di distanza), senza finire sulle schede
+    }
     [].forEach.call(document.querySelectorAll("#ngb-cmdbox .ngb__cb"), function (b) {
       var c = b.getAttribute("data-c");
       b.addEventListener("click", function () {
         if (!waiting) return;
-        if (c === "attack") { act("attack"); return; }
-        if (c === "skill") {
-          var sb = $("sub");
-          if (sb.classList.contains("is-open")) { closeSub(); return; }
-          var hh = waiting.hero, cols = [];
-          if (hh.spells.length) cols.push(["nb.magic", hh.spells]);
-          if (hh.skills.length) cols.push(["nb.skill", hh.skills]);
-          if (!cols.length) cols = [["nb.magic", []], ["nb.skill", []]]; // nessuna ancora: la finestra si vede lo stesso, con le due colonne vuote
-          sb.innerHTML = "";
-          cols.forEach(function (col) {
-            var d = document.createElement("div"), t = document.createElement("b");
-            d.className = "ngb__subc"; t.className = "ngb__limt"; setK(t, col[0]); d.appendChild(t);
-            if (!col[1].length) { var np = document.createElement("p"); np.className = "ngb__limnone"; setK(np, "nb.none"); d.appendChild(np); }
-            col[1].forEach(function (mv) { // il costo in PM delle magie e' ancora da decidere
-              var o = document.createElement("button");
-              o.type = "button"; o.className = "ngb__cmd"; o.innerHTML = mv.name + '<small><span data-i18n="nb.power">' + TT("nb.power") + "</span> " + String(mv.pot).replace(".", ",") + "</small>";
-              o.addEventListener("click", function () { act("skill", mv); });
-              d.appendChild(o);
-            });
-            sb.appendChild(d);
-          });
-          sb.classList.toggle("is-one", cols.length === 1); sb.classList.add("is-open");
-        }
+        if (c === "attack") { if (waiting.hero.astio >= 100) openMenu("attack"); else act("attack"); return; }
+        if (c === "skill") openMenu("skill");
       });
     });
 

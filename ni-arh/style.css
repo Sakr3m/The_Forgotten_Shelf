@@ -781,7 +781,7 @@ body:has(.ngb:not([hidden])) .ng { z-index: 20; }
 body:has(.ngb.is-min) .ng { z-index: auto; }
 /* minimizzato: il riquadro diventa trasparente e lascia passare i clic, cosi' si usano i pulsanti della pagina (poi torna da solo) */
 .ngb.is-in.is-min { opacity: 0; pointer-events: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.ngb__min { position: absolute; left: 85px; top: 920px; z-index: 3; width: 50px; height: 50px; padding: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #b87333; background: rgba(0,0,0,0.55); border: 2px solid currentColor; border-radius: 50%; cursor: pointer; transition: color 0.2s, box-shadow 0.2s; }
+.ngb__min { position: absolute; left: 110px; top: 940px; z-index: 3; width: 50px; height: 50px; padding: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #b87333; background: rgba(0,0,0,0.55); border: 2px solid currentColor; border-radius: 50%; cursor: pointer; transition: color 0.2s, box-shadow 0.2s; }
 .ngb__min svg { width: 25px; height: 25px; }
 .ngb__min:hover, .ngb__min:focus-visible { color: #e6a064; box-shadow: 0 0 14px rgba(200,147,90,0.35); outline: none; }
 .ngb[hidden] { display: none; }
@@ -827,31 +827,28 @@ body:has(.ngb.is-min) .ng { z-index: auto; }
 .ngb__cmd:disabled { opacity: 0.35; cursor: default; }
 .ngb__cmd small { font-family: "Cormorant Garamond", var(--serif); font-size: 20px; letter-spacing: 0.02em; text-transform: none; color: #8c7358; }
 /* comandi dietro al personaggio di turno (la posizione la mette script.js): pallino 50x50 con icona, nome a sinistra */
-.ngb__cmds { position: absolute; width: 240px; height: 260px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 3; }
-.ngb__cmds.is-on { opacity: 1; pointer-events: auto; }
-.ngb__cb { position: absolute; right: 0; width: 240px; height: 50px; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 15px; padding: 0; background: transparent; border: 0; cursor: pointer; color: #b87333; transition: color 0.2s; }
+.ngb__cmds { position: absolute; width: 240px; height: 260px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease, visibility 0s linear 0.25s; z-index: 3; }
+.ngb__cmds.is-show { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; } /* is-show lo mette script.js 0,25 s dopo che il mouse e' sul personaggio */
+.ngb__cmds::after { content: ""; position: absolute; left: 100%; top: 0; width: 100px; height: 100%; } /* ponte fino al personaggio (a 510 px): col mouse in mezzo i comandi non spariscono */
+.ngb__cb { position: absolute; right: 0; width: 240px; height: 50px; display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 15px; padding: 0; background: transparent; border: 0; cursor: pointer; color: rgba(184,115,51,0.6); transition: color 0.25s ease; } /* semi accesi; col mouse sopra si accendono del tutto, subito, come i pulsanti tondi del sito */
 .ngb__cb[data-c="attack"] { top: 0; }
 .ngb__cb[data-c="skill"] { top: 70px; }
 .ngb__cb[data-c="item"] { top: 140px; }
 .ngb__cb[data-c="flee"] { top: 210px; }
-.ngb__cl { font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: #bf9f7a; transition: color 0.2s; }
-.ngb__ci { flex: none; width: 50px; height: 50px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 50%; background: rgba(0,0,0,0.55); transition: border-color 0.2s, box-shadow 0.2s; }
+.ngb__cl { font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(191,159,122,0.6); transition: color 0.25s ease; }
+.ngb__ci { flex: none; width: 50px; height: 50px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 50%; background: rgba(0,0,0,0.55); transition: border-color 0.25s ease, box-shadow 0.25s ease; }
 .ngb__ci svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .ngb__cb:hover:not(:disabled), .ngb__cb:focus-visible { color: #efd9b4; outline: none; }
 .ngb__cb:hover:not(:disabled) .ngb__cl, .ngb__cb:focus-visible .ngb__cl { color: #efd9b4; }
 .ngb__cb:hover:not(:disabled) .ngb__ci, .ngb__cb:focus-visible .ngb__ci { box-shadow: 0 0 16px rgba(230,160,100,0.45); }
 .ngb__cb:disabled { opacity: 0.35; cursor: default; }
-/* Astio: barra sotto i PV, aura sul personaggio a barra carica, freccetta lampeggiante a destra dell'Attacco e finestrella delle mosse */
-.ngb__lim { position: absolute; left: 240px; top: 0; width: 0; height: 0; pointer-events: none; }
-.ngb__arrow { display: none; position: absolute; left: 10px; top: 10px; width: 30px; height: 30px; padding: 0; align-items: center; justify-content: center; background: transparent; border: 0; cursor: pointer; color: #ffd9a0; animation: ngb-arrow 1s ease-in-out infinite; }
-.ngb__arrow svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
-@keyframes ngb-arrow { 0%, 100% { opacity: 0.25; transform: translateX(0); } 50% { opacity: 1; transform: translateX(5px); } }
-.ngb__cmds.has-limit .ngb__arrow { display: flex; }
-.ngb__cmds.is-on .ngb__arrow, .ngb__cmds.is-on .ngb__limlist { pointer-events: auto; }
-.ngb__limlist { display: none; left: 130px; top: 0; width: 330px; flex-direction: column; gap: 5px; padding: 10px; z-index: 3; }
-.ngb__limlist.is-open { display: flex; }
+/* Astio: barra sotto i PV, aura sul personaggio a barra carica; a barra carica il pulsante Attacco lampeggia e apre il menu con l'Attacco semplice e le mosse Astio */
+.ngb__cmds.has-limit .ngb__cb[data-c="attack"]:not(:hover) .ngb__ci { animation: ngb-blink-ci 1.2s ease-in-out infinite; }
+.ngb__cmds.has-limit .ngb__cb[data-c="attack"]:not(:hover) .ngb__cl { animation: ngb-blink-cl 1.2s ease-in-out infinite; }
+@keyframes ngb-blink-ci { 0%, 100% { color: rgba(184,115,51,0.6); box-shadow: 0 0 0 rgba(255,217,160,0); } 50% { color: #ffd9a0; box-shadow: 0 0 18px rgba(255,217,160,0.6); } }
+@keyframes ngb-blink-cl { 0%, 100% { color: rgba(191,159,122,0.6); } 50% { color: #ffd9a0; } }
+@media (prefers-reduced-motion: reduce) { .ngb__cmds.has-limit .ngb__cb[data-c="attack"] .ngb__ci, .ngb__cmds.has-limit .ngb__cb[data-c="attack"] .ngb__cl { animation: none; color: #ffd9a0; } }
 .ngb__limt { font-family: "TFS Stencil", "Cormorant Garamond", var(--serif); font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: #d9a05f; }
-.ngb__limlist .ngb__cmd { flex: none; height: 50px; white-space: nowrap; font-size: 25px; text-align: left; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
 .ngb__limnone { margin: 0; padding: 5px 0; font-size: 22px; color: #8c7358; }
 /* finestrella di Abilita': a sinistra le magie, a destra le abilita' (solo le colonne che il personaggio ha) */
 .ngb__sub { display: none; left: 90px; top: 640px; width: 500px; flex-direction: row; align-items: flex-start; gap: 20px; padding: 10px 20px 15px; z-index: 3; }
