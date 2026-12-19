@@ -641,7 +641,7 @@
   var NODES = ["ng-node-a", "ng-node-b", "ng-node-c", "ng-node-d"].map(function (id) { return document.getElementById(id); });
   var PATHS = board.querySelectorAll(".ng__path");
   var bubble = document.getElementById("ng-bubble");
-  var bubbleUi = { box: bubble, who: document.getElementById("ng-bubble-who"), text: document.getElementById("ng-bubble-text"), fit: function (anim) { fitBubble(bubbleUi, "vw", anim); } }; // la nuvoletta della tavola
+  var bubbleUi = { box: bubble, who: document.getElementById("ng-bubble-who"), text: document.getElementById("ng-bubble-text"), unit: "vw" }; // la nuvoletta della tavola
   var bubbleDone = false, moving = false;
   var BUBBLE_DELAY = reduceMotion ? 0 : 1000, MOVE_MS = reduceMotion ? 0 : 1500, LINE_GAP = reduceMotion ? 0 : 250;
 
@@ -716,7 +716,7 @@
     document.addEventListener("click", dlgClick, true);
   }
   // La frase si scrive a parole: circa 0,5 s per una riga (36 caratteri), meno se e' piu' corta, di piu' se e' piu' lunga
-  function writeLine(el, text) {
+  function writeLine(el, text, wait) { // wait: ms prima che comincino a comparire le parole (la vignetta deve essere gia' visibile)
     var wrap = document.createElement("span"), parts = [], at = 0;
     (text.match(/\S+\s*|\s+/g) || []).forEach(function (t) {
       if (t.replace(/\s+$/, "").length > 8) Array.from(t).forEach(function (c) { parts.push(c); }); // testi senza spazi (cinese, giapponese): un carattere alla volta
@@ -727,21 +727,22 @@
       var w = document.createElement("span");
       w.className = "ng__bw";
       w.textContent = p;
-      w.style.animationDelay = Math.round(total * at / Math.max(1, text.length)) + "ms";
+      w.style.animationDelay = ((wait || 0) + Math.round(total * at / Math.max(1, text.length))) + "ms";
       wrap.appendChild(w);
       at += p.length;
     });
     el.textContent = "";
     el.appendChild(wrap);
   }
-  // La nuvoletta si stringe al testo: altezza sempre 100 px, larghezza = riga piu' lunga + 20 px per lato, tra 200 e 400 px (multipli di 5, a 1920 px).
+  // La nuvoletta e' larga quanto la frase piu' larga di chi parla (tra le sue battute del dialogo, nella lingua attuale) e non cambia mai durante i suoi interventi:
+  // altezza sempre 100 px, larghezza = riga piu' lunga + 20 px per lato, tra 200 e 400 px (multipli di 5, a 1920 px). Quando parla un altro personaggio si misura sulle sue frasi.
   // Si misura a 400 px (larghezza piena) e si divide per la scala attuale; "vw" per la tavola, "px" per il combattimento (schermo virtuale scalato).
-  function fitBubble(ui, unit, anim) { // anim: cambio frase nella stessa vignetta, la larghezza cambia in 0,25 s invece che di botto
-    var box = ui.box, spans = ui.text.querySelectorAll(".ng__bw"), oldW = box.style.width;
-    box.style.transition = "none"; ui.text.style.width = "";
-    box.style.width = "";
+  function lineText(ln) { return (ln.key && window.TFS_T && window.TFS_T(ln.key)) || ln.text || ""; } // "text" = testo diretto, solo per prove
+  function measureBubble(ui) { // larghezza (px a 1920) che serve al testo scritto ora nella vignetta, 0 se non si puo' misurare
+    var box = ui.box, spans = ui.text.querySelectorAll(".ng__bw");
+    ui.text.style.width = ""; box.style.width = "";
     var full = box.getBoundingClientRect().width;
-    if (!spans.length || !full) { box.style.transition = ""; return; }
+    if (!spans.length || !full) return 0;
     var k = full / 400, rows = [];
     Array.prototype.forEach.call(spans, function (el) {
       var r = el.getBoundingClientRect();
@@ -750,21 +751,22 @@
       if (!row) { row = { top: r.top, l: r.left, r: r.right }; rows.push(row); }
       row.l = Math.min(row.l, r.left); row.r = Math.max(row.r, r.right);
     });
-    if (!rows.length) { box.style.transition = ""; return; }
+    if (!rows.length) return 0;
     var wide = Math.max.apply(null, rows.map(function (x) { return x.r - x.l; })) / k;
-    var w = Math.min(400, Math.max(200, Math.ceil((wide + 40) / 5) * 5));
-    var to = function (v) { return unit === "vw" ? (v / 19.2) + "vw" : v + "px"; };
-    ui.text.style.width = to(w - 34); // il testo va a capo come alla larghezza finale anche mentre la vignetta si allarga (bordi 2+2, margini 15+15)
-    var move = anim && oldW && !reduceMotion;
-    box.style.width = move ? oldW : to(w);
-    void box.offsetWidth;
-    if (move) {
-      box.style.transition = "width 0.25s ease, left 0.25s ease, opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s";
-      box.style.width = to(w);
-      window.setTimeout(function () { box.style.transition = ""; }, 300);
-    } else box.style.transition = "";
+    return Math.min(400, Math.max(200, Math.ceil((wide + 40) / 5) * 5));
+  }
+  function fitBubble(ui, texts) { // texts: tutte le frasi del personaggio
+    var w = 0;
+    ui.text.style.visibility = "hidden"; // si scrivono qui solo per misurarle
+    texts.forEach(function (t) { writeLine(ui.text, t, 0); w = Math.max(w, measureBubble(ui)); });
+    ui.text.style.visibility = "";
+    if (!w) return;
+    var to = function (v) { return ui.unit === "vw" ? (v / 19.2) + "vw" : v + "px"; };
+    ui.box.style.width = to(w);
+    ui.text.style.width = to(w - 34); // il testo va a capo come alla larghezza della vignetta (bordi 2+2, margini 15+15)
     if (ui.refit) ui.refit(w);
   }
+  function speakerTexts(d, who) { return d.lines.filter(function (l) { return (l.who || "") === (who || ""); }).map(lineText); }
   function showLine(i, swap) {
     var d = dlg;
     if (!d) return;
@@ -776,8 +778,9 @@
     ui.who.textContent = ln.who || "";
     if (ui.place) ui.place(ln); // nel combattimento la nuvoletta si mette vicino a chi parla
     if (ln.key) ui.text.setAttribute("data-i18n", ln.key); else ui.text.removeAttribute("data-i18n"); // cosi' segue anche il cambio di lingua
-    writeLine(ui.text, (ln.key && window.TFS_T && window.TFS_T(ln.key)) || ln.text || ui.text.textContent); // "text" = testo diretto, solo per prove
-    if (ui.fit) ui.fit(!!swap);
+    if (!swap) fitBubble(ui, speakerTexts(d, ln.who)); // cambia solo quando parla un altro personaggio
+    // le parole cominciano a comparire quando la vignetta e' gia' visibile (fade in: 1 s la prima del monologo, 0,25 s le altre)
+    writeLine(ui.text, lineText(ln) || ui.text.textContent, swap || reduceMotion ? 0 : (ui.box.classList.contains("is-first") ? 1000 : 250));
     ui.box.classList.add("is-in");
     if (ln.auto) d.timer = window.setTimeout(advance, ln.auto);
   }
@@ -799,6 +802,13 @@
     dlg = null;
     d.done();
   }
+  document.addEventListener("tfs:lang", function () { // cambio lingua a dialogo aperto: si rimisura la vignetta e si riscrive la frase
+    var d = dlg;
+    if (!d || d.i < 0) return;
+    var ln = d.lines[d.i];
+    fitBubble(d.ui, speakerTexts(d, ln.who));
+    writeLine(d.ui.text, lineText(ln) || d.ui.text.textContent, 0);
+  });
   function dlgClick(e) {
     if (!dlg || isPageUi(e.target)) return;
     e.stopPropagation(); // il clic che fa andare avanti il dialogo non fa muovere la pedina
@@ -887,7 +897,7 @@
     // dialogo dentro il combattimento (vedi DIALOGS): se non c'e' si prosegue subito
     var dlgUi = {
       box: $("dlg"), who: $("dlg-who"), text: $("dlg-text"),
-      fit: function (anim) { fitBubble(dlgUi, "px", anim); },
+      unit: "px",
       refit: function (w) { if ($("dlg").classList.contains("is-l")) $("dlg").style.left = (dlgUi.lx - w - 30) + "px"; }, // la nuvoletta si e' stretta: resta a 30 px da chi parla
       place: function (ln) { // di lato a chi parla: i personaggi sono impilati e i mostri hanno la targhetta sopra la testa, quindi sopra la nuvoletta coprirebbe i vicini
         var u = heroes.concat(mons).filter(function (x) { return x.name === ln.who || x.name.replace(/ [A-Z]$/, "") === ln.who; })[0] || heroes[0];
