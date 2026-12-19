@@ -1239,9 +1239,9 @@
   var creatorBtn = document.getElementById("ng-creator");
   var creatorState = document.getElementById("ng-creator-state");
 
-  // Modalita' creatore: sempre OFF al caricamento della pagina (non si salva).
-  // Per accenderla serve la password; da ON, "Nuova partita" si sblocca.
-  var CREATOR_PASS = "1324";
+  // Modalita' creatore: per accenderla serve la password; da ON, "Nuova partita" si sblocca.
+  // Resta ON (anche dopo aver chiuso la pagina) finche' non la si mette OFF: si salva solo l'interruttore, mai la password.
+  var CREATOR_PASS = "1324", CREATOR_KEY = "tfs.niarh.creator";
 
   function setCreator(on) {
     window.TFS_CREATOR = !!on; // il gioco leggera' questo valore per i viaggi rapidi
@@ -1249,8 +1249,11 @@
     creatorBtn.setAttribute("aria-checked", on ? "true" : "false");
     creatorState.textContent = on ? "ON" : "OFF";
     newBtn.disabled = !on; // senza modalita' creatore la nuova partita resta bloccata
+    try { if (on) localStorage.setItem(CREATOR_KEY, "1"); else localStorage.removeItem(CREATOR_KEY); } catch (e) {}
   }
-  setCreator(false);
+  var creatorSaved = false;
+  try { creatorSaved = localStorage.getItem(CREATOR_KEY) === "1"; } catch (e) {}
+  setCreator(creatorSaved);
   creatorBtn.addEventListener("click", function () {
     if (window.TFS_CREATOR) { setCreator(false); return; }
     var pw = window.prompt("Password");
