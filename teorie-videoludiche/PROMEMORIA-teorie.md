@@ -35,6 +35,13 @@ Solo titoli, da elaborare quando ci lavoriamo.
 **Final Fantasy VIII**
 - [ ] Il volto cancellato di Rinoa
 - [ ] Laguna padre di Squall
+- [ ] Griever nasce dalla mente di Squall
+- [ ] Artemisia discende da Squall e Rinoa
+- [ ] Artemisia è Ellione
+- [ ] Il ciclo che non si spezza
+- [ ] Il Garden sapeva dei GF
+- [ ] Artemisia è stata creata dalla caccia alle streghe
+- [ ] Hyne vive ancora nelle streghe
 
 **Clair Obscur: Expedition 33**
 - [ ] Maelle consumata dalla Tela
