@@ -692,8 +692,8 @@
   // e compaiono in una nuvoletta vicino a chi parla (il nome in "who" deve essere quello di un personaggio o mostro in campo, se no parla il primo personaggio): "in1".."in3" = a inizio scontro (dopo la frase d'apertura), "out1".."out3" = a scontro vinto. Il clic vale sul dialogo e su tutta l'area vuota (pallini compresi, che pero' non si muovono);
   // i pulsanti della pagina (lettore audio, lingue, pulsanti in basso, ecc.) funzionano come sempre e NON fanno andare avanti il dialogo.
   var DIALOGS = {
-    start: [{ key: "ng.bubble1", who: "Xeron" }, { key: "ng.bubble2", who: "Xeron" }, { key: "ng.bubble3", who: "Xeron" }],
-    fight1: [{ key: "ng.shout1", who: "", from: "left" }], // voce fuori campo da sinistra: nessun nome, vignetta 100 px a sinistra del personaggio con la codina verso il bordo sinistro
+    start: [{ key: "ng.bubble1", who: "Xeron" }, { key: "ng.bubble2", who: "Xeron", mode: "thought" }, { key: "ng.bubble3", who: "Xeron", mode: "whisper" }], // mode: "whisper" | "thought" | "shout" (senza = detto)
+    fight1: [{ key: "ng.shout1", who: "", from: "left", mode: "shout" }], // voce fuori campo da sinistra: nessun nome, vignetta 100 px a sinistra del personaggio con la codina verso il bordo sinistro
     fight2: [],
     fight3: [],
     in1: [], in2: [], in3: [],
@@ -755,10 +755,12 @@
     var wide = Math.max.apply(null, rows.map(function (x) { return x.r - x.l; })) / k;
     return Math.min(400, Math.max(200, Math.ceil((wide + 40) / 5) * 5));
   }
-  function fitBubble(ui, texts) { // texts: tutte le frasi del personaggio
+  var MODES = ["whisper", "thought", "shout"]; // detto = nessuna classe
+  function setMode(ui, mode) { MODES.forEach(function (m) { ui.box.classList.toggle("is-" + m, mode === m); }); }
+  function fitBubble(ui, items) { // items: tutte le frasi del personaggio ({ t: testo, mode }), misurate con il loro stile (sussurro piu' piccolo, urlo piu' grande)
     var w = 0;
     ui.text.style.visibility = "hidden"; // si scrivono qui solo per misurarle
-    texts.forEach(function (t) { writeLine(ui.text, t, 0); w = Math.max(w, measureBubble(ui)); });
+    items.forEach(function (it) { setMode(ui, it.mode); writeLine(ui.text, it.t, 0); w = Math.max(w, measureBubble(ui)); });
     ui.text.style.visibility = "";
     if (!w) return;
     var to = function (v) { return ui.unit === "vw" ? (v / 19.2) + "vw" : v + "px"; };
@@ -766,7 +768,7 @@
     ui.text.style.width = to(w - 34); // il testo va a capo come alla larghezza della vignetta (bordi 2+2, margini 15+15)
     if (ui.refit) ui.refit(w);
   }
-  function speakerTexts(d, who) { return d.lines.filter(function (l) { return (l.who || "") === (who || ""); }).map(lineText); }
+  function speakerTexts(d, who) { return d.lines.filter(function (l) { return (l.who || "") === (who || ""); }).map(function (l) { return { t: lineText(l), mode: l.mode }; }); }
   function showLine(i, swap) {
     var d = dlg;
     if (!d) return;
@@ -780,6 +782,7 @@
     if (ui === bubbleUi) bubble.classList.toggle("is-left", ln.from === "left"); // "from: left" = la voce arriva da sinistra
     if (ln.key) ui.text.setAttribute("data-i18n", ln.key); else ui.text.removeAttribute("data-i18n"); // cosi' segue anche il cambio di lingua
     if (!swap) fitBubble(ui, speakerTexts(d, ln.who)); // cambia solo quando parla un altro personaggio
+    setMode(ui, ln.mode);
     // le parole cominciano a comparire 0,25 s prima della fine del fade in della vignetta (1 s la prima del monologo, 0,25 s le altre)
     writeLine(ui.text, lineText(ln) || ui.text.textContent, swap || reduceMotion ? 0 : (ui.box.classList.contains("is-first") ? 750 : 0));
     ui.box.classList.add("is-in");
@@ -808,6 +811,7 @@
     if (!d || d.i < 0) return;
     var ln = d.lines[d.i];
     fitBubble(d.ui, speakerTexts(d, ln.who));
+    setMode(d.ui, ln.mode);
     writeLine(d.ui.text, lineText(ln) || d.ui.text.textContent, 0);
   });
   function dlgClick(e) {
