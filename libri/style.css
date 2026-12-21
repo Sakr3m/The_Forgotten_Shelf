@@ -39,7 +39,7 @@
   transition: opacity var(--fade-ms, 1000ms) ease;
 }
 
-/* Dopo il click svaniscono la scritta e "Clicca per entrare", poi compare il libro */
+/* Dopo il click svaniscono la scritta e "Clicca per entrare", intanto compare il libro */
 .bk__intro {
   transition: opacity var(--fade-ms, 1000ms) ease;
 }
@@ -141,11 +141,11 @@
   border-color: rgba(var(--t-text-rgb), 0.25);
 }
 
-/* La comparsa parte quando la scritta è già svanita */
+/* Compare in 1 s, mentre la scritta svanisce (stesso ritmo di Racconti brevi) */
 .bk.is-entered .bk__book {
   opacity: 1;
   visibility: visible;
-  transition: opacity var(--fade-ms, 1000ms) ease var(--fade-ms, 1000ms), visibility 0s linear var(--fade-ms, 1000ms);
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
