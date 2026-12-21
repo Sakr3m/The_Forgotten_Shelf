@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="../css/footer.css?v=20261221n">
   <link rel="stylesheet" href="../css/music.css?v=20261221n">
   <link rel="stylesheet" href="../css/page.css?v=20261221n">
-  <link rel="stylesheet" href="style.css?v=20261221p">
+  <link rel="stylesheet" href="style.css?v=20261221q">
 </head>
 <body data-shell="game" data-theme="white">
   <script src="../js/shell.js?v=20261221n"></script>
@@ -40,7 +40,27 @@
     </div>
 
     <!-- Il libro, chiuso e per ora fermo: compare dopo "Clicca per entrare" al posto della scritta -->
-    <div class="bk__book" aria-hidden="true"></div>
+    <div class="bk__book" aria-hidden="true">
+      <div class="bk__pages"></div>
+      <div class="bk__cover">
+        <div class="bk__spine"><i></i><i></i><i></i><i></i></div>
+        <div class="bk__plate">
+          <svg class="bk__corner bk__corner--tl" viewBox="0 0 90 90"><path d="M2 2H88C74 8 62 9 52 9C55 20 47 27 40 23C34 19 37 12 43 14M2 2V88C8 74 9 62 9 52C20 55 27 47 23 40C19 34 12 37 14 43M9 9C24 12 30 20 31 31C20 30 12 24 9 9Z"/><circle cx="39" cy="39" r="2.5"/></svg>
+          <svg class="bk__corner bk__corner--tr" viewBox="0 0 90 90"><path d="M2 2H88C74 8 62 9 52 9C55 20 47 27 40 23C34 19 37 12 43 14M2 2V88C8 74 9 62 9 52C20 55 27 47 23 40C19 34 12 37 14 43M9 9C24 12 30 20 31 31C20 30 12 24 9 9Z"/><circle cx="39" cy="39" r="2.5"/></svg>
+          <svg class="bk__corner bk__corner--bl" viewBox="0 0 90 90"><path d="M2 2H88C74 8 62 9 52 9C55 20 47 27 40 23C34 19 37 12 43 14M2 2V88C8 74 9 62 9 52C20 55 27 47 23 40C19 34 12 37 14 43M9 9C24 12 30 20 31 31C20 30 12 24 9 9Z"/><circle cx="39" cy="39" r="2.5"/></svg>
+          <svg class="bk__corner bk__corner--br" viewBox="0 0 90 90"><path d="M2 2H88C74 8 62 9 52 9C55 20 47 27 40 23C34 19 37 12 43 14M2 2V88C8 74 9 62 9 52C20 55 27 47 23 40C19 34 12 37 14 43M9 9C24 12 30 20 31 31C20 30 12 24 9 9Z"/><circle cx="39" cy="39" r="2.5"/></svg>
+          <!-- Fregio centrale: rombo con tre pallini per lato, come sui pulsanti della home -->
+          <svg class="bk__emblem" viewBox="0 0 200 300">
+            <path d="M100 30L168 150L100 270L32 150Z"/>
+            <path class="bk__faint" d="M100 48L158 150L100 252L42 150Z"/>
+            <path d="M100 30C100 16 88 12 84 20C81 28 90 32 93 26M100 30C100 16 112 12 116 20C119 28 110 32 107 26M100 270C100 284 88 288 84 280C81 272 90 268 93 274M100 270C100 284 112 288 116 280C119 272 110 268 107 274M100 12V2M100 288V298"/>
+            <circle class="bk__faint" cx="100" cy="150" r="34"/>
+            <path class="bk__fill" d="M100 122L112 150L100 178L88 150Z"/>
+            <g class="bk__fill"><circle cx="78" cy="150" r="3"/><circle cx="67" cy="150" r="2.3"/><circle cx="58" cy="150" r="1.6"/><circle cx="122" cy="150" r="3"/><circle cx="133" cy="150" r="2.3"/><circle cx="142" cy="150" r="1.6"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
   </main>
 
   <script src="../js/fonts.js?v=20261221n"></script>
