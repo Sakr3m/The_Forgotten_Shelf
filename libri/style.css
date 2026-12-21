@@ -1,5 +1,5 @@
 /* Stili solo della pagina "Libri" (quelli comuni a tutte le pagine interne stanno in css/page.css).
-   Per ora c'è solo la schermata d'ingresso con la scritta centrale. Misure in vw, riferimento 1920 px. */
+   Per ora: schermata d'ingresso con la scritta centrale e, dopo il click, il libro chiuso e fermo. Misure in vw, riferimento 1920 px. */
 
 /* Il titolo c'è solo per i lettori di schermo e per la scheda del browser */
 .bk__title {
@@ -39,7 +39,12 @@
   transition: opacity var(--fade-ms, 1000ms) ease;
 }
 
-/* Dopo il click la scritta resta dov'è: svanisce solo "Clicca per entrare" */
+/* Dopo il click svaniscono la scritta e "Clicca per entrare", poi compare il libro */
+.bk__intro {
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+.bk.is-entered .bk__intro,
 .bk.is-entered .bk__hint-box {
   opacity: 0;
   visibility: hidden;
@@ -94,6 +99,53 @@
   letter-spacing: 0.08em; /* 2 px */
   text-align: right;
   color: rgba(var(--t-text-rgb), 0.75);
+}
+
+/* Il libro chiuso, al centro. Largo 300 px; in altezza arriva a 50 px dal lettore musicale (che finisce a 130 px
+   dall'alto) e a 50 px dai pallini in basso (che iniziano a 80 px dal fondo). "Lavori in corso" non conta. */
+.bk__book {
+  position: fixed;
+  top: 9.375vw;       /* 180 px */
+  bottom: 6.77083vw;  /* 130 px */
+  left: calc(50% - 7.8125vw);
+  box-sizing: border-box;
+  width: 15.625vw;    /* 300 px */
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0, rgba(255, 255, 255, 0.07) 6%, rgba(0, 0, 0, 0.45) 9%, transparent 14%), /* dorso e cerniera */
+    linear-gradient(160deg, #26262b, #121215 55%, #0b0b0d);
+  border: 2px solid var(--t-edge);
+  border-radius: 0.20833vw 0.52083vw 0.52083vw 0.20833vw; /* 4 px sul dorso, 10 px davanti */
+  box-shadow: 0 0 2.08333vw rgba(var(--t-glow-rgb), 0.18);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Doppia cornice sulla copertina */
+.bk__book::before,
+.bk__book::after {
+  content: "";
+  position: absolute;
+  top: 1.04167vw;    /* 20 px */
+  bottom: 1.04167vw;
+  left: 2.60417vw;   /* 50 px: oltre la cerniera */
+  right: 1.04167vw;
+  border: 1px solid rgba(var(--t-text-rgb), 0.55);
+}
+
+.bk__book::after {
+  top: 1.45833vw;    /* 28 px */
+  bottom: 1.45833vw;
+  left: 3.02083vw;   /* 58 px */
+  right: 1.45833vw;
+  border-color: rgba(var(--t-text-rgb), 0.25);
+}
+
+/* La comparsa parte quando la scritta è già svanita */
+.bk.is-entered .bk__book {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease var(--fade-ms, 1000ms), visibility 0s linear var(--fade-ms, 1000ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
