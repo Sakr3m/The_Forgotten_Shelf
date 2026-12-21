@@ -19,7 +19,38 @@ I testi qui sotto sono quelli originali, non corretti. Le correzioni sono annota
 
 ## Nuove teorie da aggiungere
 
-(ancora nessuna)
+Solo titoli, da elaborare quando ci lavoriamo.
+
+**Bloodborne**
+- [ ] La Bambola è un Grande Essere
+- [ ] La Bambola e Lady Maria
+- [ ] Oedon, il padre senza corpo
+- [ ] La Caccia al Sanguesmunto
+
+**Final Fantasy VII**
+- [ ] Shinra e Final Fantasy X
+- [ ] Tutto è una visione di Aerith
+- [ ] 500 anni dopo
+
+**Final Fantasy VIII**
+- [ ] Il volto cancellato di Rinoa
+- [ ] Laguna padre di Squall
+
+**Clair Obscur: Expedition 33**
+- [ ] Maelle consumata dalla Tela
+- [ ] Gustave dipinto da Renoir
+- [ ] L'incendio e gli Scrittori
+- [ ] Chi ha dipinto Lumière?
+
+**Hollow Knight**
+- [ ] Lo Splendore è la vera vittima
+- [ ] Nidosacro non l'ha costruito il Re Pallido
+- [ ] Il patto di Grimm
+
+**Gris**
+- [ ] A morire è la figlia
+- [ ] La creatura nera è Gris stessa
+- [ ] La salita finale è la morte
 
 ## Teorie della vecchia versione
 
