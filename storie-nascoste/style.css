@@ -197,6 +197,7 @@ body:lang(ko) .sn__mag span {
   position: absolute;
   top: 9.16667vw; /* 176 px */
   height: 33.33333vw; /* 640 px */
+  height: min(33.33333vw, 100vh - 21.66667vw); /* sugli schermi bassi si accorcia: resta posto per sn__pick e "Lavori in corso" */
   transform-origin: 50% 0;
   cursor: pointer;
   visibility: hidden;
@@ -292,7 +293,7 @@ body:lang(ko) .sn__mag span {
   pointer-events: none;
   transition: opacity 0.5s ease;
 }
-.sn__pick { top: 45.3125vw; /* 870 px */ opacity: 0; }
+.sn__pick { top: min(45.3125vw, 100vh - 10.9375vw); /* 870 px; sugli schermi bassi sale insieme agli stendardi */ opacity: 0; }
 .sn__ui[data-state="pick"] .sn__pick { opacity: 1; }
 .sn__msg { top: 50%; font-size: 1.30208vw; /* 25 px */ }
 .sn__msg:empty { display: none; }

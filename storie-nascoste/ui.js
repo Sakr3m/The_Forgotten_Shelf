@@ -127,7 +127,7 @@
     var a = anim(
       f,
       [
-        { transform: "translateY(-115%) rotate(0deg)" },
+        { transform: "translateY(calc(-100% - 10vw)) rotate(0deg)" },
         { transform: "translateY(0) rotate(2.2deg)", offset: 0.55 },
         { transform: "translateY(0) rotate(-1.3deg)", offset: 0.75 },
         { transform: "translateY(0) rotate(0.7deg)" }
@@ -147,7 +147,7 @@
 
   function lift(f, delay) {
     if (f._sw) f._sw.cancel();
-    return anim(f, [{ transform: "translateY(0)" }, { transform: "translateY(-125%)" }],
+    return anim(f, [{ transform: "translateY(0)" }, { transform: "translateY(calc(-100% - 10vw))" }],
       { duration: 750, delay: reduceMotion ? 0 : delay, easing: "cubic-bezier(.6,0,.9,.5)", fill: "forwards" });
   }
 
