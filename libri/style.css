@@ -136,13 +136,23 @@
   box-sizing: border-box;
 }
 
+/* Visto di fronte: del volume si scorge solo un filo di taglio a destra. I due piatti sono alti uguali e
+   le pagine restano dentro, un poco più piccole (l'unghiatura dei libri rilegati). */
+
 /* Piatto anteriore (fronte) e risguardo (retro): girano insieme attorno alla costola */
-.bk__flip,
-.bk__leaf {
+.bk__flip {
   top: 0;
-  bottom: 0.83333vw; /* sotto si vede il taglio delle pagine */
+  bottom: 0;
   left: 0;
-  right: 1.04167vw;
+  right: 0.625vw; /* 12 px: lo spessore che si vede a destra */
+}
+
+/* Prima pagina: rientra di 12 px dentro il piatto posteriore */
+.bk__leaf {
+  top: 0.625vw;
+  bottom: 0.625vw;
+  left: 0;
+  right: 0.625vw;
 }
 
 .bk__flip {
@@ -166,41 +176,52 @@
   background-blend-mode: normal, multiply, normal;
   border: 1px solid rgba(var(--tool-rgb), 0.55);
   border-radius: 0.3125vw 0.625vw 0.625vw 0.3125vw;
-  box-shadow: inset 0 0 3.125vw rgba(0, 0, 0, 0.8), 0 1.04167vw 2.08333vw rgba(0, 0, 0, 0.85), 0 0 1.82292vw rgba(var(--t-glow-rgb), 0.16);
+  box-shadow: inset 0 0 3.125vw rgba(0, 0, 0, 0.8), inset -1px 1px 0 rgba(255, 255, 255, 0.12), 0.15625vw 0 0.41667vw rgba(0, 0, 0, 0.6);
 }
 
-/* Taglio delle pagine, con il piatto posteriore che lo chiude */
+/* Piatto posteriore, dietro a tutto, grande come quello davanti */
 .bk__pages {
-  top: 0.67708vw;
+  top: 0;
   bottom: 0;
   left: 1.04167vw;
   right: 0;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 8%),
-    repeating-linear-gradient(90deg, #d9d2c0 0, #d9d2c0 2px, #8d877a 3px);
-  border-right: 0.26042vw solid var(--cover);
-  border-bottom: 0.26042vw solid var(--cover);
-  border-radius: 0 0.625vw 0.625vw 0.3125vw;
+  background: linear-gradient(90deg, var(--cover), #171720);
+  border: 1px solid rgba(var(--tool-rgb), 0.3);
+  border-radius: 0 0.625vw 0.625vw 0;
+  box-shadow: 0 1.04167vw 2.08333vw rgba(0, 0, 0, 0.85), 0 0 1.82292vw rgba(var(--t-glow-rgb), 0.16);
 }
 
-/* Dorso arrotondato, con la cerniera incavata e quattro nervi in rilievo */
+/* Il taglio delle pagine: più basso dei piatti, sporge appena dal piatto davanti */
+.bk__pages::before {
+  content: "";
+  position: absolute;
+  top: 0.41667vw; /* 8 px */
+  bottom: 0.41667vw;
+  left: 0;
+  right: 0.15625vw; /* 3 px: l'orlo del piatto posteriore */
+  background:
+    linear-gradient(90deg, transparent calc(100% - 0.72917vw), rgba(0, 0, 0, 0.45) calc(100% - 0.52083vw), transparent),
+    repeating-linear-gradient(90deg, #cfc8b6 0, #cfc8b6 1px, #9a9485 2px);
+  border-radius: 0 0.41667vw 0.41667vw 0;
+}
+
+/* Dorso: di fronte si vede solo la curva, con la cerniera incavata e le punte dei quattro nervi */
 .bk__spine {
   top: 0;
   bottom: 0;
   left: 0;
-  width: 2.70833vw; /* 52 px */
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.75), rgba(255, 255, 255, 0.11) 42%, rgba(0, 0, 0, 0.2) 75%, rgba(0, 0, 0, 0.75) 88%, rgba(255, 255, 255, 0.09));
+  width: 1.45833vw; /* 28 px */
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.7), rgba(255, 255, 255, 0.1) 35%, rgba(0, 0, 0, 0.1) 62%, rgba(0, 0, 0, 0.7) 82%, rgba(255, 255, 255, 0.1));
 }
 
 .bk__spine i {
   position: absolute;
   left: 0;
   right: 0.41667vw;
-  height: 0.9375vw; /* 18 px */
-  background: linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 40%, rgba(0, 0, 0, 0.6));
-  border-top: 1px solid rgba(var(--tool-rgb), 0.6);
-  border-bottom: 1px solid rgba(var(--tool-rgb), 0.6);
-  box-shadow: 0 0.20833vw 0.3125vw rgba(0, 0, 0, 0.7);
+  height: 0.52083vw; /* 10 px */
+  background: linear-gradient(rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.5));
+  border-top: 1px solid rgba(var(--tool-rgb), 0.45);
+  border-bottom: 1px solid rgba(var(--tool-rgb), 0.45);
 }
 
 .bk__spine i:nth-child(1) { top: 9%; }
@@ -230,7 +251,7 @@
 .bk__plate {
   top: 1.25vw;      /* 24 px */
   bottom: 1.25vw;
-  left: 3.95833vw;  /* 76 px */
+  left: 2.70833vw;  /* 52 px */
   right: 1.25vw;
   display: flex;
   flex-direction: column;
@@ -471,12 +492,12 @@
 }
 
 .bk__leaf { transition: visibility 0s linear 1s; }
+.bk__pages { transition: left 0s linear 1s; }
 
 .bk__book.is-open { transform: translateX(50%); }
+.bk__book.is-open .bk__pages { left: 0; transition: none; } /* aperto, il piatto posteriore arriva fino alla costola */
 .bk__book.is-open .bk__flip { transform: rotateY(-180deg); }
 .bk__book.is-open .bk__leaf { visibility: visible; transition: visibility 0s; }
-.bk__book.is-open .bk__pages { box-shadow: 0 1.04167vw 2.08333vw rgba(0, 0, 0, 0.85); }
-
 /* Compare in 1 s, mentre la scritta svanisce (stesso ritmo di Racconti brevi) */
 .bk.is-entered .bk__book {
   opacity: 1;
@@ -489,6 +510,7 @@
   .bk__book,
   .bk__flip,
   .bk__menu,
+  .bk__pages,
   .bk__leaf,
   .bk__book.is-open .bk__leaf {
     transition: none;
