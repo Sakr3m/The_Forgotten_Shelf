@@ -31,34 +31,43 @@
     enter();
   });
 
-  /* ----- Il libro: si apre e si chiude; il titolo apre il menu (verso l'alto) con cui si sceglie il libro ----- */
+  /* ----- Il libro: si apre e si chiude; titolo e capitolo aprono i loro menu (verso l'alto) ----- */
   var book = document.getElementById("bk-book");
   var openBtn = document.getElementById("bk-open");
   var closeBtn = document.getElementById("bk-close");
-  var nameBtn = document.getElementById("bk-name");
-  var menu = document.getElementById("bk-menu");
+  var pickers = Array.prototype.map.call(book.querySelectorAll(".bk__picker"), function (box) {
+    return { box: box, button: box.querySelector(".bk__name"), menu: box.querySelector(".bk__menu") };
+  });
 
-  function showMenu(show) {
-    menu.classList.toggle("is-open", show);
-    nameBtn.setAttribute("aria-expanded", show ? "true" : "false");
+  // Apre il menu indicato e chiude l'altro; senza argomento li chiude tutti
+  function showMenu(picker) {
+    pickers.forEach(function (p) {
+      p.menu.classList.toggle("is-open", p === picker);
+      p.button.setAttribute("aria-expanded", p === picker ? "true" : "false");
+    });
+  }
+
+  function openPicker() {
+    return pickers.filter(function (p) { return p.menu.classList.contains("is-open"); })[0];
   }
 
   function setOpen(open) {
-    showMenu(false);
+    showMenu();
     book.classList.toggle("is-open", open);
     openBtn.tabIndex = open ? -1 : 0;
-    nameBtn.tabIndex = open ? -1 : 0;
+    pickers.forEach(function (p) { p.button.tabIndex = open ? -1 : 0; });
     closeBtn.tabIndex = open ? 0 : -1;
   }
 
-  // Il nome scelto va sul pulsante e sul frontespizio; la chiave di traduzione lo segue al cambio lingua
-  function choose(option) {
-    book.setAttribute("data-cover", option.getAttribute("data-cover"));
-    [document.getElementById("bk-name-text"), book.querySelector(".bk__leaf-title")].forEach(function (el) {
+  // La voce scelta va sul suo pulsante e sul frontespizio; la chiave di traduzione lo segue al cambio lingua
+  function choose(picker, option) {
+    var isBook = option.hasAttribute("data-cover");
+    if (isBook) book.setAttribute("data-cover", option.getAttribute("data-cover"));
+    [picker.button.querySelector("span"), book.querySelector(isBook ? ".bk__leaf-title" : ".bk__leaf-chapter")].forEach(function (el) {
       el.setAttribute("data-i18n", option.getAttribute("data-key"));
       el.textContent = option.textContent;
     });
-    Array.prototype.forEach.call(menu.querySelectorAll(".bk__option"), function (o) {
+    Array.prototype.forEach.call(picker.menu.querySelectorAll(".bk__option"), function (o) {
       o.setAttribute("aria-current", o === option ? "true" : "false");
     });
   }
@@ -68,31 +77,33 @@
   // Si apre cliccando ovunque sul libro (pagine comprese) e si richiude allo stesso modo
   book.addEventListener("click", function (e) {
     if (e.target.closest(".bk__picker")) return;
-    if (menu.classList.contains("is-open")) { showMenu(false); return; }
+    if (openPicker()) { showMenu(); return; }
     var open = !book.classList.contains("is-open");
     setOpen(open);
     if (e.detail === 0) (open ? closeBtn : openBtn).focus(); // da tastiera il fuoco segue il libro
   });
 
-  nameBtn.addEventListener("click", function () {
-    showMenu(!menu.classList.contains("is-open"));
-  });
-
-  menu.addEventListener("click", function (e) {
-    var option = e.target.closest(".bk__option");
-    if (!option) return;
-    choose(option);
-    showMenu(false);
-    nameBtn.focus();
+  pickers.forEach(function (picker) {
+    picker.button.addEventListener("click", function () {
+      showMenu(openPicker() === picker ? null : picker);
+    });
+    picker.menu.addEventListener("click", function (e) {
+      var option = e.target.closest(".bk__option");
+      if (!option) return;
+      choose(picker, option);
+      showMenu();
+      picker.button.focus();
+    });
   });
 
   document.addEventListener("click", function (e) {
-    if (!e.target.closest(".bk__picker")) showMenu(false);
+    if (!e.target.closest(".bk__picker")) showMenu();
   });
 
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (menu.classList.contains("is-open")) { showMenu(false); nameBtn.focus(); }
+    var picker = openPicker();
+    if (picker) { showMenu(); picker.button.focus(); }
     else if (book.classList.contains("is-open")) setOpen(false);
   });
 })();
