@@ -1,4 +1,80 @@
 {
   "_nota": "Una saga per ogni stendardo. saghe: [{ id, nome: {lingua: testo}, tinta (0-360, il colore dello stendardo e dello sfondo), immagine (percorso, facoltativa: occupa tutto lo stendardo, verticale circa 1 a 2,6), capitoli: [{ id, nome: {lingua: testo}, minuti, immagine (facoltativa: sostituisce quella della saga), testo (percorso di un file come testi/nome.json con {\"lingua\": \"it\", \"testi\": {\"it\": [\"paragrafo\", \"---\"]}}) }] }]. Una saga con un solo capitolo non mostra le schede. Le saghe senza capitoli non compaiono. Le lingue mancanti ricadono su en-US.",
-  "saghe": []
+  "saghe": [
+    {
+      "id": "dark-souls",
+      "nome": {
+        "en-US": "Dark Souls"
+      },
+      "tinta": 30,
+      "capitoli": [
+        {
+          "id": "dark-souls",
+          "nome": {
+            "en-US": "Dark Souls"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bloodborne",
+      "nome": {
+        "en-US": "Bloodborne"
+      },
+      "tinta": 355,
+      "capitoli": [
+        {
+          "id": "bloodborne",
+          "nome": {
+            "en-US": "Bloodborne"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ender",
+      "nome": {
+        "en-US": "Ender"
+      },
+      "tinta": 215,
+      "capitoli": [
+        {
+          "id": "ender",
+          "nome": {
+            "en-US": "Ender"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mio",
+      "nome": {
+        "en-US": "MIO: Memories in Orbit"
+      },
+      "tinta": 175,
+      "capitoli": [
+        {
+          "id": "mio",
+          "nome": {
+            "en-US": "MIO: Memories in Orbit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "grime",
+      "nome": {
+        "en-US": "Grime"
+      },
+      "tinta": 280,
+      "capitoli": [
+        {
+          "id": "grime",
+          "nome": {
+            "en-US": "Grime"
+          }
+        }
+      ]
+    }
+  ]
 }
