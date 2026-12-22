@@ -303,15 +303,13 @@
 .bk__emblem .bk__faint { opacity: 0.4; }
 .bk__emblem .bk__fill { fill: var(--tool); stroke: none; }
 
-/* Titolo in alto e capitolo in basso: sono i pulsanti dei due menu. Stesse misure in tutte le lingue */
+/* Titolo in alto e capitolo in basso: solo scritte, le sceglie la lista a sinistra. Stesse misure in tutte le lingue */
 .bk__picker {
   position: relative;
   width: 15.10417vw; /* 290 px */
-  pointer-events: auto;
 }
 
-.bk__name,
-.bk__option {
+.bk__name {
   box-sizing: border-box;
   width: 100%;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
@@ -324,11 +322,11 @@
   text-wrap: balance;
   font-variant-numeric: lining-nums; /* i numeri dei capitoli alti come le maiuscole (l'1 non sembra una I) */
   color: var(--tool);
-  cursor: pointer;
 }
 
 .bk__name {
   display: flex;
+  margin: 0;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -337,7 +335,6 @@
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(var(--tool-rgb), 0.7);
   box-shadow: inset 0 0 0 0.20833vw rgba(0, 0, 0, 0.5), inset 0 0 0 0.26042vw rgba(var(--tool-rgb), 0.3);
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 /* il capitolo è un gradino sotto il titolo: più basso e più piccolo */
@@ -346,70 +343,8 @@
   font-size: 1.04167vw; /* 20 px */
 }
 
-/* la freccetta verso l'alto, appoggiata sul bordo superiore */
-.bk__name::before {
-  content: "";
-  position: absolute;
-  top: -0.3125vw;
-  left: 50%;
-  width: 0.52083vw;
-  height: 0.52083vw;
-  margin-left: -0.3125vw;
-  background: #15151c;
-  border-top: 1px solid var(--tool);
-  border-left: 1px solid var(--tool);
-  transform: rotate(45deg);
-  transition: transform 0.25s ease;
-}
-
-.bk__name[aria-expanded="true"]::before { transform: rotate(225deg); }
-
-.bk__name:hover,
-.bk__name:focus-visible {
-  border-color: var(--t-bright);
-  box-shadow: 0 0 1.04167vw rgba(var(--t-glow-rgb), 0.4);
-  outline: none;
-}
-
-/* Il menu sale verso l'alto */
-.bk__menu {
-  position: absolute;
-  bottom: calc(100% + 0.52083vw);
-  left: 0;
-  right: 0;
-  max-height: 15.625vw; /* 300 px: con tanti libri scorre */
-  overflow-y: auto;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  background: rgba(8, 8, 12, 0.96);
-  border: 1px solid rgba(var(--tool-rgb), 0.7);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(0.78125vw);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
-}
-
-.bk__menu.is-open {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
-}
-
-.bk__option {
-  min-height: 3.125vw; /* 60 px */
-  padding: 0.52083vw 0.78125vw;
-  font-size: 1.04167vw; /* 20 px */
-  background: none;
-  border: 0;
-}
-
-.bk__option:hover,
-.bk__option:focus-visible {
-  background: rgba(var(--tool-rgb), 0.14);
-  outline: none;
-}
+/* gli elenchi dentro la copertina restano solo come fonte dei dati */
+.bk__menu { display: none; }
 
 /* ----- Interno del libro ----- */
 .bk__inside,
@@ -511,7 +446,6 @@
   .bk.is-entered .bk__book,
   .bk__book,
   .bk__flip,
-  .bk__menu,
   .bk__pages,
   .bk__leaf,
   .bk__book.is-open .bk__leaf {
@@ -689,31 +623,18 @@
 
 .bk__plist::-webkit-scrollbar { display: none; }
 
-/* Ogni libro è una scheda con tutto insieme: titolo, genere, durata media (se c'è) e i capitoli come pallini sfusi, da cliccare.
-   La descrizione verrà dopo. */
+/* Ogni libro è una scheda senza cornice: titolo, genere, durata media (se c'è) e i capitoli in numeri romani.
+   Dietro, un'aura del colore del genere che sfuma da sinistra. La descrizione verrà dopo. */
 .bk__card {
   position: relative;
   margin: 0 0 1.04167vw;
   padding: 1.04167vw 0.9375vw 0.9375vw;
   text-align: center;
-  background: rgba(0, 0, 0, 0.45);
-  border: 2px solid rgba(var(--t-main-rgb), 0.3);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  background: linear-gradient(to right, var(--genre-soft), rgba(0, 0, 0, 0) 92%);
+  transition: box-shadow 0.25s ease, background 0.25s ease;
 }
 
-/* filo del colore del genere sul bordo alto */
-.bk__card::before {
-  content: "";
-  position: absolute;
-  top: -2px;
-  left: 18%;
-  right: 18%;
-  height: 3px;
-  background: var(--genre);
-  box-shadow: 0 0 0.78125vw var(--genre-soft);
-}
-
-.bk__card.is-on { border-color: rgba(var(--t-main-rgb), 0.6); box-shadow: 0 0 1.5625vw var(--genre-soft); }
+.bk__card.is-on { background: linear-gradient(to right, var(--genre-soft), rgba(0, 0, 0, 0.15) 96%); box-shadow: inset 0.15625vw 0 0 var(--genre-text); }
 
 .bk__card-title {
   margin: 0;
@@ -738,50 +659,44 @@
 }
 
 .bk__tag {
-  padding: 2px 0.625vw;
   font-weight: 500;
   font-size: 0.72917vw; /* 14 px */
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--genre-text);
-  border: 1px solid currentColor;
-  border-radius: 0.52083vw;
 }
 
 .bk__time { font-variant-numeric: lining-nums; letter-spacing: 0.05em; }
 
-/* i capitoli: pallini da 40 px con il numero; quello scelto è acceso */
+/* i capitoli: numeri romani senza cerchi, a capo se sono tanti; quello scelto è chiaro e sottolineato */
 .bk__dots {
   margin: 0.9375vw 0 0;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.78125vw; /* 15 px */
+  gap: 0.3125vw 1.25vw; /* 6 px tra le righe, 24 px tra i numeri */
 }
 
 .bk__dot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.08333vw;
-  height: 2.08333vw;
-  padding: 0;
+  min-width: 1.25vw;
+  padding: 0 0.15625vw 0.15625vw;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.04167vw; /* 20 px */
+  font-size: 1.25vw; /* 24 px */
   font-weight: 700;
   font-variant-numeric: lining-nums;
-  line-height: 1;
-  color: var(--t-text);
-  background: rgba(0, 0, 0, 0.55);
-  border: 2px solid var(--t-edge);
-  border-radius: 50%;
+  line-height: 1.2;
+  color: var(--t-dim);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
   cursor: pointer;
-  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  transition: color 0.25s ease, border-color 0.25s ease, text-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .bk__dot:hover,
-.bk__dot:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
+.bk__dot:focus-visible { color: var(--t-bright); text-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
 .bk__dot:active { transform: scale(0.95); }
-.bk__dot.is-on { color: var(--t-bright); border-color: var(--genre-text); background: var(--genre-soft); box-shadow: 0 0 0.78125vw var(--genre-soft); }
+.bk__dot.is-on { color: var(--t-bright); border-bottom-color: var(--genre-text); }
 
 /* nome del capitolo sotto i pallini: quello scelto, o quello su cui passa il mouse */
 .bk__dot-name {

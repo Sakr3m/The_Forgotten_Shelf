@@ -33,39 +33,26 @@
     enter();
   });
 
-  /* ----- Il libro: si apre e si chiude; titolo e capitolo aprono i loro menu (verso l'alto) ----- */
+  /* ----- Il libro: si apre e si chiude. Titolo e capitolo sulla copertina non si cambiano da lì: li sceglie la lista a sinistra ----- */
   var book = document.getElementById("bk-book");
   var openBtn = document.getElementById("bk-open");
   var closeBtn = document.getElementById("bk-close");
+  // gli elenchi nascosti dentro la copertina sono la fonte unica di libri e capitoli (la lista a sinistra li legge da qui)
   var pickers = Array.prototype.map.call(book.querySelectorAll(".bk__picker"), function (box) {
-    return { box: box, button: box.querySelector(".bk__name"), menu: box.querySelector(".bk__menu") };
+    return { box: box, label: box.querySelector(".bk__name span"), menu: box.querySelector(".bk__menu") };
   });
 
-  // Apre il menu indicato e chiude l'altro; senza argomento li chiude tutti
-  function showMenu(picker) {
-    pickers.forEach(function (p) {
-      p.menu.classList.toggle("is-open", p === picker);
-      p.button.setAttribute("aria-expanded", p === picker ? "true" : "false");
-    });
-  }
-
-  function openPicker() {
-    return pickers.filter(function (p) { return p.menu.classList.contains("is-open"); })[0];
-  }
-
   function setOpen(open) {
-    showMenu();
     book.classList.toggle("is-open", open);
     openBtn.tabIndex = open ? -1 : 0;
-    pickers.forEach(function (p) { p.button.tabIndex = open ? -1 : 0; });
     closeBtn.tabIndex = open ? 0 : -1;
   }
 
-  // La voce scelta va sul suo pulsante e sul frontespizio; la chiave di traduzione lo segue al cambio lingua
+  // La voce scelta va sul titolo/capitolo della copertina e sul frontespizio; la chiave di traduzione lo segue al cambio lingua
   function choose(picker, option) {
     var isBook = option.hasAttribute("data-cover");
     if (isBook) book.setAttribute("data-cover", option.getAttribute("data-cover"));
-    [picker.button.querySelector("span"), book.querySelector(isBook ? ".bk__leaf-title" : ".bk__leaf-chapter")].forEach(function (el) {
+    [picker.label, book.querySelector(isBook ? ".bk__leaf-title" : ".bk__leaf-chapter")].forEach(function (el) {
       el.setAttribute("data-i18n", option.getAttribute("data-key"));
       el.textContent = option.textContent;
     });
@@ -95,9 +82,17 @@
     return node;
   }
 
+  // 1 → I, 14 → XIV, 100 → C
+  function roman(n) {
+    var map = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+    var out = "";
+    map.forEach(function (m) { while (n >= m[0]) { out += m[1]; n -= m[0]; } });
+    return out;
+  }
+
   function showBook() { page.classList.remove("is-intro"); } // dalla frase si torna al libro scegliendo un capitolo
 
-  // Una scheda per libro: titolo, genere, durata media (data-minutes sul libro, se c'è) e un pallino per capitolo
+  // Una scheda per libro: titolo, genere, durata media (data-minutes sul libro, se c'è) e un numero romano per capitolo
   function buildList() {
     plist.textContent = "";
     Array.prototype.forEach.call(bookPicker.menu.querySelectorAll(".bk__option"), function (opt) {
@@ -127,7 +122,7 @@
         d.setAttribute("role", "radio");
         d.setAttribute("data-i18n-label", ch.getAttribute("data-key"));
         d.setAttribute("aria-label", tr(ch.getAttribute("data-key")));
-        d.textContent = String(i + 1);
+        d.textContent = roman(i + 1);
         d.bkChapter = ch;
         d.addEventListener("click", function () { choose(bookPicker, opt); choose(chapterPicker, ch); showBook(); });
         ["pointerenter", "focus"].forEach(function (type) { d.addEventListener(type, function () { setName(card, ch); }); });
@@ -169,42 +164,19 @@
 
   // "Libri": la frase torna al posto del libro (che intanto si chiude)
   document.getElementById("bk-home").addEventListener("click", function () {
-    showMenu();
     setOpen(false);
     page.classList.add("is-intro");
   });
 
   // Si apre cliccando ovunque sul libro (pagine comprese) e si richiude allo stesso modo
   book.addEventListener("click", function (e) {
-    if (e.target.closest(".bk__picker")) return;
-    if (openPicker()) { showMenu(); return; }
     var open = !book.classList.contains("is-open");
     setOpen(open);
     if (e.detail === 0) (open ? closeBtn : openBtn).focus(); // da tastiera il fuoco segue il libro
   });
 
-  pickers.forEach(function (picker) {
-    picker.button.addEventListener("click", function () {
-      showMenu(openPicker() === picker ? null : picker);
-    });
-    picker.menu.addEventListener("click", function (e) {
-      var option = e.target.closest(".bk__option");
-      if (!option) return;
-      choose(picker, option);
-      showMenu();
-      picker.button.focus();
-    });
-  });
-
-  document.addEventListener("click", function (e) {
-    if (!e.target.closest(".bk__picker")) showMenu();
-  });
-
   document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
-    var picker = openPicker();
-    if (picker) { showMenu(); picker.button.focus(); }
-    else if (book.classList.contains("is-open")) setOpen(false);
+    if (e.key === "Escape" && book.classList.contains("is-open")) setOpen(false);
   });
 
   /* ----- Modalità lettura: sparisce tutto quello che sta attorno al libro (../js/reading.js) e il libro si ingrandisce di 1,5
