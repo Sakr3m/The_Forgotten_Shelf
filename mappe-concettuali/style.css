@@ -97,7 +97,7 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
   top: 100%;
   left: 0;
   right: 0;
-  margin-top: -4.01042vw; /* il disegno ha vuoto in fondo e il suggerimento ha il suo spazio: la scritta sta a circa 45 px dai medaglioni */
+  margin-top: -2.05729vw; /* come nelle altre pagine: "Clicca per entrare" sta 65 px sotto il bordo più basso dell'ingresso (qui l'anello a puntini del medaglione più basso; il disegno ha vuoto in fondo) */
   display: flex;
   justify-content: center;
   transition: opacity var(--fade-ms, 1000ms) ease;
