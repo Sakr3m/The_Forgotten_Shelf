@@ -354,6 +354,42 @@
     });
   });
 
+  // ---------- lati delle due colonne (si ricorda nel browser) ----------
+  var SIDE_KEY = "tfs.mg.side";
+  var sideName = document.getElementById("mg-side-name");
+  var flipping = false;
+  function sideText() {
+    var label = t(page.classList.contains("is-flipped") ? "mg.editToRight" : "mg.editToLeft");
+    sideName.textContent = label;
+    document.getElementById("mg-side").setAttribute("aria-label", label);
+  }
+  function setSide(flipped) {
+    page.classList.toggle("is-flipped", flipped);
+    sideText();
+  }
+  // come nelle altre pagine: le colonne svaniscono dove sono (mezzo secondo) e ricompaiono dall'altra parte
+  document.getElementById("mg-side").addEventListener("click", function () {
+    if (flipping) return;
+    var flipped = !page.classList.contains("is-flipped");
+    try { localStorage.setItem(SIDE_KEY, flipped ? "1" : "0"); } catch (e) { /* niente */ }
+    var cols = Array.prototype.slice.call(document.querySelectorAll(".mg__opts"));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !cols[0].animate) return setSide(flipped);
+    flipping = true;
+    var out = cols.map(function (el) { return el.animate({ opacity: 0 }, { duration: 500, fill: "forwards" }); });
+    out[0].onfinish = function () {
+      setSide(flipped);
+      cols.forEach(function (el, i) {
+        out[i].cancel();
+        var back = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+        if (!i) back.onfinish = function () { flipping = false; };
+      });
+    };
+  });
+  document.addEventListener("tfs:lang", function () { window.setTimeout(sideText, 0); });
+  var savedSide = false;
+  try { savedSide = localStorage.getItem(SIDE_KEY) === "1"; } catch (e) { /* niente */ }
+  setSide(savedSide);
+
   // anche i pulsanti di immagine e file dicono il loro nome al passaggio del mouse
   var actions = document.getElementById("mg-actions");
   var actionName = document.getElementById("mg-val-actions");
