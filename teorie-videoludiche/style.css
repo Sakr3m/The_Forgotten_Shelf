@@ -154,7 +154,7 @@ body:lang(ko) .tv__phrase {
 .tv__head {
   position: absolute;
   left: 11.71875vw;
-  top: 9.11458vw; /* 175 px: 52 px visibili tra il lettore musicale e le lettere */
+  top: 9.01042vw; /* 173 px: le lettere partono esattamente 50 px sotto il lettore musicale */
   transform: translateX(-50%);
   margin: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
@@ -368,7 +368,7 @@ body:lang(ko) .tv__phrase {
 .tv__opts {
   position: absolute;
   left: 79.16667vw;  /* da 1520 a 1870 px */
-  top: 9.11458vw; /* 175 px */
+  top: 9.01042vw; /* 173 px: le lettere partono esattamente 50 px sotto il lettore musicale */
   width: 18.22917vw;
   text-align: center;
   opacity: 0;
@@ -545,7 +545,7 @@ body:lang(ko) .tv__phrase {
 .tv__genres {
   position: absolute;
   left: 50%;
-  top: 9.11458vw; /* 175 px */
+  top: 9.01042vw; /* 173 px: le lettere partono esattamente 50 px sotto il lettore musicale */
   width: 31.25vw; /* 600 px */
   margin-left: -15.625vw;
 }

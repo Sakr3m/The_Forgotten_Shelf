@@ -52,7 +52,7 @@
 .rb__page {
   position: absolute;
   left: 50%;
-  top: 7.8125vw;    /* 150 px */
+  top: 9.375vw;     /* 180 px: 50 px sotto il lettore musicale */
   bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
   width: 53.125vw; /* 1020 px: i filetti stanno a 50 px dal lettore musicale e dal blocco delle lingue */
   margin-left: -26.5625vw;
@@ -72,8 +72,8 @@
   background:
     linear-gradient(rgba(var(--t-main-rgb), 0.6), rgba(var(--t-main-rgb), 0.6)) left / 2px 100% no-repeat,
     linear-gradient(rgba(var(--t-main-rgb), 0.25), rgba(var(--t-main-rgb), 0.25)) right / 1px 100% no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 0.5%, #000 99.5%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 0.5%, #000 99.5%, transparent);
 }
 
 .rb__page::before { left: 0; }
@@ -146,7 +146,7 @@
 .rb__head {
   position: absolute;
   left: 11.71875vw;
-  top: 9.11458vw; /* 175 px: 52 px visibili tra il lettore musicale e le lettere */
+  top: 9.01042vw; /* 173 px: le lettere partono esattamente 50 px sotto il lettore musicale */
   transform: translateX(-50%);
   margin: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
@@ -280,7 +280,7 @@
   flex: none;
   position: relative;
   width: 0.52083vw; /* 10 px: finisce sul filo destro del lettore */
-  margin: 0.52083vw 0;
+  margin: 0.52083vw 0 0.20833vw; /* il rombo in fondo finisce 50 px sopra i pulsanti */
   cursor: pointer;
   touch-action: none;
 }
@@ -569,7 +569,7 @@
 .rb__opts {
   position: absolute;
   left: 79.16667vw;  /* da 1520 a 1870 px */
-  top: 9.11458vw; /* 175 px */
+  top: 9.01042vw; /* 173 px: le lettere partono esattamente 50 px sotto il lettore musicale */
   width: 18.22917vw;
   text-align: center;
   opacity: 0;

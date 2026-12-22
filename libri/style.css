@@ -463,7 +463,7 @@
 .bk__opts {
   position: absolute;
   left: 79.16667vw;
-  top: 9.11458vw;
+  top: 9.01042vw; /* 173 px: le lettere partono esattamente 50 px sotto il lettore musicale */
   width: 18.22917vw;
   text-align: center;
   opacity: 0;
@@ -572,7 +572,7 @@
 .bk__head {
   position: absolute;
   left: 11.71875vw;
-  top: 9.11458vw; /* 175 px, come "Racconti brevi" */
+  top: 9.01042vw; /* 173 px: le lettere partono esattamente 50 px sotto il lettore musicale */
   transform: translateX(-50%);
   margin: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);

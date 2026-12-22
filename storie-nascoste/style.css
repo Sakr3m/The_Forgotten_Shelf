@@ -171,7 +171,7 @@ body:lang(ko) .sn__mag span {
 /* l'asta: la misura la dà ui.js, per stare attorno agli stendardi */
 .sn__rod {
   position: absolute;
-  top: 8.59375vw; /* 165 px */
+  top: 9.6875vw; /* 186 px: i pomelli partono 50 px sotto il lettore musicale */
   height: 0.72917vw; /* 14 px */
   border-radius: 0.36458vw;
   background: linear-gradient(rgba(var(--t-light-rgb), 0.7), rgba(var(--t-light-rgb), 0.25));
@@ -195,9 +195,9 @@ body:lang(ko) .sn__mag span {
 .sn__flags { position: absolute; inset: 0; pointer-events: none; }
 .sn__flag {
   position: absolute;
-  top: 9.16667vw; /* 176 px */
+  top: 10.26042vw; /* 197 px */
   height: 33.33333vw; /* 640 px */
-  height: min(33.33333vw, 100vh - 21.66667vw); /* sugli schermi bassi si accorcia: resta posto per sn__pick e "Lavori in corso" */
+  height: min(33.33333vw, 100vh - 20.26042vw); /* sugli schermi bassi si accorcia: resta posto per sn__pick */
   transform-origin: 50% 0;
   cursor: pointer;
   visibility: hidden;
@@ -262,7 +262,7 @@ body:lang(ko) .sn__mag span {
 .sn__rlab {
   position: absolute;
   left: 50%;
-  top: 8.33333vw; /* 160 px */
+  top: 9.375vw; /* 180 px */
   transform: translateX(-50%);
   white-space: nowrap;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
@@ -293,7 +293,7 @@ body:lang(ko) .sn__mag span {
   pointer-events: none;
   transition: opacity 0.5s ease;
 }
-.sn__pick { top: min(45.3125vw, 100vh - 10.9375vw); /* 870 px; sugli schermi bassi sale insieme agli stendardi */ opacity: 0; }
+.sn__pick { top: calc(100vh - 8.4375vw); /* la scritta finisce 50 px sopra i pulsanti in basso */ opacity: 0; }
 .sn__ui[data-state="pick"] .sn__pick { opacity: 1; }
 .sn__msg { top: 50%; font-size: 1.30208vw; /* 25 px */ }
 .sn__msg:empty { display: none; }
@@ -308,7 +308,7 @@ body:lang(ko) .sn__mag span {
   left: 0;
   right: 0;
   top: 17.1875vw; /* 330 px: sotto al brandello */
-  bottom: 7.8125vw; /* 150 px */
+  bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso */
   overflow-y: auto;
   scrollbar-width: none;
   -webkit-mask-image: linear-gradient(transparent, #000 1.5625vw, #000 calc(100% - 2.08333vw), transparent);
