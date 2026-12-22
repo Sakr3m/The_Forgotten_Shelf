@@ -19,8 +19,7 @@ window.TFS_CONFIG = {
     mappeconcettuali: "mappe-concettuali/",
     teorie: "teorie-videoludiche/",
     storienascoste: "storie-nascoste/",
-    mathemory: "mathemory/",
-    prova: "prova/" // prova del generatore di fumetti
+    mathemory: "mathemory/"
   },
 
   // File pesanti (immagini, musica...): stanno su Cloudflare R2, in un bucket unico per tutto il sito.
