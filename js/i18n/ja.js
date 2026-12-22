@@ -200,7 +200,6 @@ window.TFS_I18N.strings["ja"] = {
   "cm.mind": "マインド",
   "cm.concept": "コンセプト",
   "cm.choose": "ボタンをクリックして入る",
-  "cm.new": "新規作成",
   "cm.map": "種類",
   "cm.mindMap": "マインドマップ",
   "cm.conceptMap": "概念マップ",

@@ -790,11 +790,11 @@
     EXAMPLES[mode].forEach(function (ex, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "cm__pal";
+      b.className = "cm__ex";
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", doc.ex === i);
-      b.setAttribute("aria-label", names[i] || "");
-      b.innerHTML = thumb(mode, build(mode, i));
+      b.innerHTML = '<span class="cm__exdot">' + thumb(mode, build(mode, i)) + '</span><span class="cm__exname"></span>';
+      b.lastChild.textContent = names[i] || "";
       b.addEventListener("click", function () {
         confirmLoss(function () {
           remember();
@@ -905,15 +905,7 @@
     row.addEventListener("click", function () { window.setTimeout(function () { nameRow(row); }, 0); });
   });
 
-  // nuova mappa: se c'è già qualcosa si chiede prima
-  function fresh() {
-    remember();
-    doc = state.docs[state.mode] = emptyDoc(state.mode);
-    doc.made = true;
-    sel = null;
-    changed();
-    center();
-  }
+  // prima di sostituire una mappa propria con un esempio o un file si chiede
   function used() { return doc.nodes.some(function (n) { return n.text; }) || doc.nodes.length > 1; }
   var onYes = null;
   function confirmLoss(run) {
@@ -922,7 +914,6 @@
     ask.hidden = false;
     document.getElementById("cm-no").focus();
   }
-  document.getElementById("cm-new").addEventListener("click", function () { closeEdit(true); confirmLoss(fresh); });
   document.getElementById("cm-yes").addEventListener("click", function () { ask.hidden = true; if (onYes) onYes(); onYes = null; });
   document.getElementById("cm-no").addEventListener("click", function () { ask.hidden = true; onYes = null; });
 

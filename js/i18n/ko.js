@@ -200,7 +200,6 @@ window.TFS_I18N.strings["ko"] = {
   "cm.mind": "마인드",
   "cm.concept": "개념",
   "cm.choose": "버튼을 클릭해 입장하세요",
-  "cm.new": "새 맵",
   "cm.map": "종류",
   "cm.mindMap": "마인드맵",
   "cm.conceptMap": "개념도",
