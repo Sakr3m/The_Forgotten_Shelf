@@ -42,7 +42,7 @@ window.TFS_CONFIG = {
   // Finestra Steam (js/steam.js): false = pulsante spento e barrato. Perle nascoste in steam/perle.json,
   // saldi dal Worker Cloudflare: i più venduti tra i giochi scontati.
   steam: {
-    enabled: false,
+    enabled: true,
     endpoint: "https://the-forgotten-shelf.sl-eternal-lux.workers.dev/steam-top"
   },
 
