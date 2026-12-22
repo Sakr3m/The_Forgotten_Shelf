@@ -6,12 +6,12 @@
 (function () {
   var cfg = window.TFS_CONFIG.steam;
   var base = window.TFS_BASE || "";
-  var SHOWN = 8;                  // giochi per colonna
+  var SHOWN = 8;                  // saldi mostrati (le perle si vedono tutte)
   var REFRESH_MS = 5 * 60 * 1000; // stesso ritmo della cache del Worker
 
   var els = {};
   var sales = null;  // scelta di giochi in saldo, null = non ancora arrivata
-  var gems = null;   // scelta di perle, null = non ancora caricate
+  var gems = null;   // tutte le perle, nell'ordine del file; null = non ancora caricate
   var failed = false;
   var loading = false;
   var loadedAt = 0;
@@ -113,7 +113,7 @@
   function loadGems() {
     if (gems) return;
     getJson(base + "steam/perle.json")
-      .then(function (json) { gems = pickRandom(json.perle || [], SHOWN); })
+      .then(function (json) { gems = json.perle || []; })
       .catch(function () { /* si riprova alla prossima apertura */ })
       .then(render);
   }
