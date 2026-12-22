@@ -179,8 +179,8 @@
     if (!E.doc.nodes.length) return;
     E.remember();
     if (E.state.mode === "mind") tidyMind(); else tidyConcept();
-    E.changed();
-    E.center();
+    E.changed(); // la vista resta dov'è: per inquadrare tutto c'è "Centra la vista"
+    E.redraw();
   }
   E.tidy = tidy;
 })();
