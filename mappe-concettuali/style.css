@@ -140,6 +140,7 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 .cm__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
 .cm__value { font-style: italic; color: var(--t-text); height: calc(29 * var(--v)); margin-top: calc(12 * var(--v)); }
 .cm__pals { display: flex; justify-content: center; gap: calc(50 * var(--v)); margin-top: calc(26 * var(--v)); }
+.cm__grid { display: grid; grid-template-columns: repeat(3, calc(50 * var(--v))); column-gap: calc(50 * var(--v)); row-gap: calc(25 * var(--v)); }
 .cm__sep { height: 2px; margin: calc(22 * var(--v)) 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
 .cm__big + .cm__opt-title { margin-top: calc(22 * var(--v)); }
 
@@ -171,7 +172,8 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 
 .cm__stage { left: calc(450 * var(--v)); right: calc(450 * var(--v)); top: calc(180 * var(--v)); bottom: calc(130 * var(--v)); /* sotto restano i 50 px della nota, fino ai pulsanti */ }
 .cm__board { position: relative; width: 100%; height: 100%; overflow: hidden; border: 2px solid var(--t-edge); box-sizing: border-box; box-shadow: 0 0 calc(40 * var(--v)) rgba(var(--t-halo-rgb), 0.12); }
-.cm__canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.cm__canvas { display: block; width: 100%; height: 100%; }
+.cm.is-full .cm__canvas { touch-action: none; }
 .cm__edit {
   position: absolute;
   z-index: 2;

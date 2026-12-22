@@ -17,6 +17,10 @@
   var ST = { bg: "#000000", line: "#ffffff" }; // la lavagna è sempre nera; riquadri, linee e scritte bianchi
   var FONT = '"Cormorant Garamond", Georgia, serif';
 
+  var EXAMPLES = window.TFS_CM_EXAMPLES;
+  var LAYOUTS = EXAMPLES.mind.map(function (x) { return x.layout; });
+  function isFull() { return page.classList.contains("is-full"); }
+
   function t(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
 
   // ---------- dati ----------
@@ -36,7 +40,9 @@
   // controlla un documento letto da file o dalla memoria del browser
   function clean(d, mode) {
     if (!d || !Array.isArray(d.nodes) || d.nodes.length > 600) throw new Error("bad");
-    var ids = {}, out = { nodes: [], edges: [], next: 1, manual: !!d.manual };
+    var ids = {}, out = { nodes: [], edges: [], next: 1, manual: !!d.manual, made: !!d.made };
+    if (LAYOUTS.indexOf(d.layout) >= 0) out.layout = d.layout;
+    if (d.ex >= 0 && d.ex < EXAMPLES[mode].length) out.ex = d.ex | 0; // esempio ancora intatto
     d.nodes.forEach(function (n) {
       if (!n || typeof n.text !== "string" || !isFinite(n.x) || !isFinite(n.y) || !(n.id > 0) || ids[n.id]) throw new Error("bad");
       ids[n.id] = true;
@@ -84,6 +90,8 @@
     h.push(before || snapshot());
     if (h.length > 100) h.shift();
     future[state.mode] = [];
+    delete doc.ex;
+    doc.made = true;
   }
   function travel(from, to) {
     var s = from[state.mode].pop();
@@ -132,29 +140,67 @@
   }
 
   // ---------- disposizione ----------
-  function layoutMind() {
-    var r = root();
-    r.x = 0; r.y = 0;
-    function height(n) {
-      var own = box(n).h + 18, sum = 0;
-      kids(n.id).forEach(function (k) { sum += height(k); });
+  // albero che cresce di lato (horiz) o in su/giù; dir = 1 destra o basso, -1 sinistra o alto
+  function grow(parent, children, dir, horiz) {
+    var gap = horiz ? 18 : 30;
+    function span(n) {
+      var own = (horiz ? box(n).h : box(n).w) + gap, sum = 0;
+      kids(n.id).forEach(function (k) { sum += span(k); });
       return Math.max(own, sum);
     }
-    [1, -1].forEach(function (side) {
-      var list = kids(r.id).filter(function (k) { return k.side === side; });
-      (function place(parent, children) {
-        var total = 0, hs = children.map(height);
-        hs.forEach(function (h) { total += h; });
-        var y = parent.y - total / 2, edgeX = parent.x + side * box(parent).w / 2;
-        children.forEach(function (c, i) {
-          c.side = side;
-          c.x = edgeX + side * (70 + box(c).w / 2);
-          c.y = y + hs[i] / 2;
-          y += hs[i];
-          place(c, kids(c.id));
-        });
-      })(r, list);
+    var spans = children.map(span), total = 0;
+    spans.forEach(function (v) { total += v; });
+    var at = (horiz ? parent.y : parent.x) - total / 2;
+    var from = horiz ? parent.x + dir * box(parent).w / 2 : parent.y + dir * box(parent).h / 2;
+    children.forEach(function (c, i) {
+      if (horiz) { c.side = dir; c.x = from + dir * (70 + box(c).w / 2); c.y = at + spans[i] / 2; }
+      else { c.side = 1; c.x = at + spans[i] / 2; c.y = from + dir * (65 + box(c).h / 2); }
+      at += spans[i];
+      grow(c, kids(c.id), dir, horiz);
     });
+  }
+
+  function layoutMind() {
+    var r = root(), kind = doc.layout || "sides", branches = kids(r.id);
+    r.x = 0; r.y = 0;
+    if (kind === "sides" || kind === "right" || kind === "left") {
+      if (kind !== "sides") branches.forEach(function (k) { k.side = kind === "right" ? 1 : -1; });
+      [1, -1].forEach(function (side) { grow(r, branches.filter(function (k) { return k.side === side; }), side, true); });
+    } else if (kind === "down" || kind === "up") {
+      grow(r, branches, kind === "down" ? 1 : -1, false);
+    } else if (kind === "cross") {
+      for (var d = 0; d < 4; d++) grow(r, branches.filter(function (k, i) { return i % 4 === d; }), d % 2 ? -1 : 1, d < 2);
+    } else if (kind === "radial") {
+      var leaves = function (n) { return kids(n.id).reduce(function (sum, k) { return sum + leaves(k); }, 0) || 1; };
+      (function spread(n, from, to, depth) {
+        var at = from, all = leaves(n);
+        kids(n.id).forEach(function (c) {
+          var part = (to - from) * leaves(c) / all, a = at + part / 2;
+          c.x = Math.cos(a) * depth * 250;
+          c.y = Math.sin(a) * depth * 170;
+          c.side = c.x < 0 ? -1 : 1;
+          spread(c, at, at + part, depth + 1);
+          at += part;
+        });
+      })(r, -Math.PI / 2, Math.PI * 1.5, 1);
+    } else if (kind === "timeline") {
+      var x = box(r).w / 2 + 40;
+      branches.forEach(function (c, i) {
+        var dir = i % 2 ? 1 : -1, sub = kids(c.id), w = box(c).w;
+        sub.forEach(function (k) { w = Math.max(w, box(k).w); });
+        c.side = 1; c.x = x + w / 2; c.y = dir * 90;
+        sub.forEach(function (k, j) { k.side = 1; k.x = c.x; k.y = c.y + dir * 70 * (j + 1); });
+        x += w * 0.6 + 60;
+      });
+    } else { // elenco rientrato
+      var y = box(r).h / 2 + 35, left = -box(r).w / 2;
+      (function list(n, depth) {
+        kids(n.id).forEach(function (c) {
+          c.side = 1; c.x = left + depth * 55 + box(c).w / 2; c.y = y; y += box(c).h + 14;
+          list(c, depth + 1);
+        });
+      })(r, 1);
+    }
     doc.manual = false;
   }
 
@@ -401,6 +447,42 @@
     c.closePath();
   }
 
+  function branch(c, p, n) {
+    var kind = doc.layout || "sides", pb = box(p), nb = box(n), horiz = true;
+    if (kind === "down" || kind === "up" || kind === "timeline") horiz = false;
+    if (kind === "cross") {
+      var top = n;
+      while (node(top.parent) && node(top.parent).parent) top = node(top.parent);
+      horiz = kids(top.parent).indexOf(top) % 4 < 2;
+    }
+    c.strokeStyle = ST.line;
+    c.lineWidth = p.parent ? 3 : 4;
+    c.beginPath();
+    if (kind === "list") {
+      var x0 = p.x - pb.w / 2 + 22;
+      c.moveTo(x0, p.y + pb.h / 2);
+      c.lineTo(x0, n.y);
+      c.lineTo(n.x - nb.w / 2, n.y);
+    } else if (kind === "radial") {
+      var a = border(p, n.x, n.y), b = border(n, p.x, p.y);
+      c.moveTo(a.x, a.y);
+      c.lineTo(b.x, b.y);
+    } else if (horiz) {
+      var side = n.x < p.x ? -1 : 1;
+      var x1 = p.x + side * (p.parent ? pb.w / 2 : 0), x2 = n.x - side * nb.w / 2, mx = (x1 + x2) / 2;
+      c.moveTo(x1, p.y);
+      c.bezierCurveTo(mx, p.y, mx, n.y, x2, n.y);
+    } else {
+      var up = n.y < p.y ? -1 : 1;
+      var x3 = kind === "timeline" && !p.parent ? p.x + pb.w / 2 : p.x;
+      var y1 = kind === "timeline" && !p.parent ? p.y : p.y + up * pb.h / 2, y2 = n.y - up * nb.h / 2, my = (y1 + y2) / 2;
+      c.moveTo(x3, y1);
+      if (kind === "timeline" && !p.parent) c.quadraticCurveTo(n.x, y1, n.x, y2);
+      else c.bezierCurveTo(x3, my, n.x, my, n.x, y2);
+    }
+    c.stroke();
+  }
+
   // disegna la mappa (usata sia a video sia per l'immagine da scaricare); ui = selezione e maniglie
   function paint(c, ui) {
     c.lineCap = "round";
@@ -411,14 +493,7 @@
       doc.nodes.forEach(function (n) {
         var p = n.parent && node(n.parent);
         if (!p) return;
-        var side = n.x < p.x ? -1 : 1;
-        var x1 = p.x + side * (p.parent ? box(p).w / 2 : 0), x2 = n.x - side * box(n).w / 2, mx = (x1 + x2) / 2;
-        c.strokeStyle = ST.line;
-        c.lineWidth = p.parent ? 3 : 5;
-        c.beginPath();
-        c.moveTo(x1, p.y);
-        c.bezierCurveTo(mx, p.y, mx, n.y, x2, n.y);
-        c.stroke();
+        branch(c, p, n);
       });
     }
     doc.edges.forEach(function (e) {
@@ -543,6 +618,7 @@
   }
 
   canvas.addEventListener("pointerdown", function (ev) {
+    if (!isFull()) return;
     if (ev.button > 1) return;
     // il mouse sulla lavagna non deve spostare il fuoco: il riquadro di testo appena aperto resta aperto
     ev.preventDefault();
@@ -578,6 +654,7 @@
   });
 
   canvas.addEventListener("pointermove", function (ev) {
+    if (!isFull()) { canvas.style.cursor = "default"; return; }
     var p = point(ev);
     if (!drag) {
       var s = selNode();
@@ -619,6 +696,7 @@
   canvas.addEventListener("pointercancel", release);
 
   canvas.addEventListener("dblclick", function (ev) {
+    if (!isFull()) return;
     var p = point(ev), n = hitNode(p);
     if (n) return edit(n);
     var e = hitEdge(p);
@@ -627,6 +705,7 @@
   });
 
   canvas.addEventListener("wheel", function (ev) {
+    if (!isFull()) return;
     ev.preventDefault();
     var before = point(ev);
     view.z = Math.max(0.2, Math.min(3, view.z * Math.exp(-ev.deltaY * 0.0012)));
@@ -652,7 +731,82 @@
       if (act === "delete") b.disabled = !sel || !!(n && isRoot(n));
       if (act === "undo") b.disabled = !history[state.mode].length;
     });
-    help.textContent = linking ? t("cm.helpLink") : t(mind ? "cm.helpMind" : doc.nodes.length ? "cm.helpConcept" : "cm.helpEmpty");
+    Array.prototype.forEach.call(exBox.children, function (b, i) { b.setAttribute("aria-checked", doc.ex === i); });
+    help.textContent = !isFull() ? t("cm.helpView") : linking ? t("cm.helpLink") : t(mind ? "cm.helpMind" : doc.nodes.length ? "cm.helpConcept" : "cm.helpEmpty");
+  }
+
+  // ---------- vetrina degli esempi ----------
+  var exBox = document.getElementById("cm-examples");
+
+  function words() { return t("cm.words").split("|"); }
+
+  // costruisce la mappa di un esempio nella lingua di adesso
+  function build(mode, i) {
+    var ex = EXAMPLES[mode][i], w = words(), d = { nodes: [], edges: [], next: 1, manual: false, made: true, ex: i };
+    function add(k, x, y, parent, side) {
+      var n = { id: d.next++, x: x, y: y, text: w[k] || "", parent: parent, side: side };
+      d.nodes.push(n);
+      return n;
+    }
+    if (mode === "concept") {
+      ex.nodes.forEach(function (n) { add(n[0], n[1], n[2], 0, 0); });
+      ex.edges.forEach(function (e) { d.edges.push({ id: d.next++, a: e[0] + 1, b: e[1] + 1, label: w[e[2]] || "" }); });
+    } else {
+      d.layout = ex.layout;
+      var top = add(ex.tree[0], 0, 0, 0, 0);
+      ex.tree.slice(1).forEach(function (part, j) {
+        var c = add(part[0], 0, 0, top.id, j % 2 ? -1 : 1);
+        part.slice(1).forEach(function (k) { add(k, 0, 0, c.id, c.side); });
+      });
+      var keep = doc;
+      doc = d;
+      layoutMind();
+      doc = keep;
+    }
+    return d;
+  }
+
+  // disegnino sul pulsante: le stesse posizioni dell'esempio, in piccolo
+  function thumb(mode, d) {
+    var at = {}, xs = [], ys = [];
+    d.nodes.forEach(function (n) { at[n.id] = n; xs.push(n.x); ys.push(n.y); });
+    var x1 = Math.min.apply(null, xs), y1 = Math.min.apply(null, ys), w = Math.max.apply(null, xs) - x1, h = Math.max.apply(null, ys) - y1;
+    function px(n) { return (w ? 3 + (n.x - x1) / w * 18 : 12).toFixed(1); }
+    function py(n) { return (h ? 3 + (n.y - y1) / h * 18 : 12).toFixed(1); }
+    var lines = (mode === "mind" ? d.nodes.filter(function (n) { return n.parent; }).map(function (n) { return [at[n.parent], n]; }) : d.edges.map(function (e) { return [at[e.a], at[e.b]]; }))
+      .map(function (p) { return "M" + px(p[0]) + " " + py(p[0]) + "L" + px(p[1]) + " " + py(p[1]); }).join("");
+    var dots = d.nodes.map(function (n) {
+      return mode === "mind"
+        ? '<circle cx="' + px(n) + '" cy="' + py(n) + '" r="' + (n.parent ? 1.3 : 2.6) + '" style="fill:currentColor;stroke:none"/>'
+        : '<rect x="' + (px(n) - 1.8) + '" y="' + (py(n) - 1.3) + '" width="3.6" height="2.6" style="fill:currentColor;stroke:none"/>';
+    }).join("");
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + lines + '" style="stroke-width:0.9"/>' + dots + "</svg>";
+  }
+
+  function showExamples() {
+    var mode = state.mode, names = t(mode === "mind" ? "cm.namesMind" : "cm.namesConcept").split("|");
+    document.getElementById("cm-extitle").textContent = t(mode === "mind" ? "cm.exMind" : "cm.exConcept");
+    exBox.textContent = "";
+    EXAMPLES[mode].forEach(function (ex, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cm__pal";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", doc.ex === i);
+      b.setAttribute("aria-label", names[i] || "");
+      b.innerHTML = thumb(mode, build(mode, i));
+      b.addEventListener("click", function () {
+        confirmLoss(function () {
+          remember();
+          doc = state.docs[mode] = build(mode, i);
+          sel = null;
+          changed();
+          center();
+          nameRows();
+        });
+      });
+      exBox.appendChild(b);
+    });
   }
 
   function setMode(mode) {
@@ -661,7 +815,11 @@
     doc = state.docs[mode];
     sel = null;
     linking = false;
+    // la prima volta si vede il primo esempio; se un esempio è intatto, segue la lingua
+    if (!doc.made && !used()) doc = state.docs[mode] = build(mode, 0);
+    else if (doc.ex >= 0) doc = state.docs[mode] = build(mode, doc.ex);
     relayout();
+    showExamples();
     refresh();
     center();
     save();
@@ -688,6 +846,9 @@
     paint(cg, false);
     c.toBlob(function (blob) { download(blob, state.mode === "mind" ? "mind-map.png" : "concept-map.png"); });
   }
+
+  // i concetti si cambiano solo in Modifica: dalla vista piccola il pulsante prima ci entra
+  function inEdit(run) { if (isFull()) run(); else setFull(true, run); }
 
   var ACTIONS = {
     add: function () {
@@ -721,7 +882,9 @@
       closeEdit(true);
       if (b.disabled) return;
       if (b.hasAttribute("data-mode")) return setMode(b.getAttribute("data-mode"));
-      ACTIONS[b.getAttribute("data-act")]();
+      var act = b.getAttribute("data-act");
+      if (act === "add" || act === "link") inEdit(ACTIONS[act]);
+      else ACTIONS[act]();
     });
   });
 
@@ -746,6 +909,7 @@
   function fresh() {
     remember();
     doc = state.docs[state.mode] = emptyDoc(state.mode);
+    doc.made = true;
     sel = null;
     changed();
     center();
@@ -753,7 +917,7 @@
   function used() { return doc.nodes.some(function (n) { return n.text; }) || doc.nodes.length > 1; }
   var onYes = null;
   function confirmLoss(run) {
-    if (!used()) return run();
+    if (doc.ex >= 0 || !used()) return run(); // un esempio intatto si può sempre riprendere
     onYes = run;
     ask.hidden = false;
     document.getElementById("cm-no").focus();
@@ -788,18 +952,21 @@
   var swapping = false;
   function applyFull(v) {
     page.classList.toggle("is-full", v);
+    sel = null;
+    linking = false;
+    refresh();
     center();
   }
-  function setFull(v) {
+  function setFull(v, then) {
     if (swapping || v === page.classList.contains("is-full")) return;
     closeEdit(true);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return applyFull(v);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { applyFull(v); if (then) then(); return; }
     swapping = true;
     page.classList.add("is-swapping", "is-out");
     window.setTimeout(function () {
       applyFull(v);
       page.classList.remove("is-out");
-      window.setTimeout(function () { page.classList.remove("is-swapping"); swapping = false; }, 500);
+      window.setTimeout(function () { page.classList.remove("is-swapping"); swapping = false; if (then) then(); }, 500);
     }, 500);
   }
   document.getElementById("cm-full").addEventListener("click", function () { setFull(true); });
@@ -807,6 +974,7 @@
   document.addEventListener("keydown", function (e) {
     if (!page.classList.contains("is-entered") || editing) return;
     if (!ask.hidden) { if (e.key === "Escape") ask.hidden = true; return; }
+    if (!isFull()) return;
     if (e.target.closest && e.target.closest(".lang, .music, .wall, input, textarea")) return;
     var onButton = e.target.closest && e.target.closest("button, a");
     var mod = e.ctrlKey || e.metaKey, n = selNode(), mind = state.mode === "mind";
@@ -822,7 +990,10 @@
   document.addEventListener("cm:enter", function (e) {
     setMode(e.detail);
   });
-  document.addEventListener("tfs:lang", function () { window.setTimeout(function () { nameRows(); refresh(); relayout(); redraw(); }, 0); });
+  document.addEventListener("tfs:lang", function () { window.setTimeout(function () {
+    if (page.classList.contains("is-entered")) setMode(state.mode);
+    nameRows();
+  }, 0); });
   window.addEventListener("resize", function () { if (page.classList.contains("is-entered")) center(); });
 
   load();
