@@ -4,6 +4,7 @@
   position: absolute;
   width: 1px;
   height: 1px;
+  font-size: 30px; /* titolo nascosto: serve ai lettori vocali */
   margin: 0;
   overflow: hidden;
   clip-path: inset(50%);

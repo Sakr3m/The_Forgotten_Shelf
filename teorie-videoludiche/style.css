@@ -25,6 +25,7 @@
   position: absolute;
   width: 1px;
   height: 1px;
+  font-size: 30px; /* titolo nascosto: serve ai lettori vocali */
   margin: -1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
