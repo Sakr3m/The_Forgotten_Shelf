@@ -100,13 +100,18 @@
     a.click();
     window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
-  function exportPng() {
+  // quanto verrà grande l'immagine: il doppio della mappa, ma con il lato lungo di almeno 3000 pixel (entro i limiti del browser)
+  function exportSize() {
     var r = E.bounds(), pad = 60;
     var w = r.x2 - r.x1 + pad * 2, h = r.y2 - r.y1 + pad * 2;
-    var k = Math.min(2, 12000 / w, 12000 / h, Math.sqrt(60e6 / (w * h)));
+    var k = Math.min(Math.max(2, 3000 / Math.max(w, h)), 12000 / w, 12000 / h, Math.sqrt(60e6 / (w * h)));
+    return { r: r, pad: pad, k: k, w: Math.round(w * k), h: Math.round(h * k) };
+  }
+  function exportPng() {
+    var size = exportSize(), r = size.r, pad = size.pad, k = size.k;
     var c = document.createElement("canvas");
-    c.width = Math.round(w * k);
-    c.height = Math.round(h * k);
+    c.width = size.w;
+    c.height = size.h;
     var cg = c.getContext("2d");
     cg.fillStyle = D.BG;
     cg.fillRect(0, 0, c.width, c.height);
@@ -157,7 +162,12 @@
   var rows = Array.prototype.slice.call(page.querySelectorAll(".cm__opts .cm__pals"));
   function nameRow(row, over) {
     var b = over || row.querySelector('[aria-checked="true"]');
-    row.nextElementSibling.textContent = b ? E.t(b.getAttribute("data-i18n-label")) || b.getAttribute("aria-label") : "";
+    var text = b ? E.t(b.getAttribute("data-i18n-label")) || b.getAttribute("aria-label") : "";
+    if (b && b.getAttribute("data-act") === "png") {
+      var size = exportSize();
+      text += " (" + size.w + " \u00d7 " + size.h + ")";
+    }
+    row.nextElementSibling.textContent = text;
   }
   E.nameRow = nameRow;
   function nameRows() {

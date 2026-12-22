@@ -450,7 +450,8 @@
   var actionName = document.getElementById("mg-val-actions");
   function nameAction(e) {
     var b = e.target.closest("button");
-    actionName.textContent = b ? t(b.getAttribute("data-i18n-label")) : "";
+    // per l'immagine si dice anche la sua grandezza in pixel: il doppio della mappa (vedi mg-png)
+    actionName.textContent = !b ? "" : t(b.getAttribute("data-i18n-label")) + (b.id === "mg-png" && world ? " (" + world.W * 2 + " \u00d7 " + world.H * 2 + ")" : "");
   }
   actions.addEventListener("mouseover", nameAction);
   actions.addEventListener("focusin", nameAction);
