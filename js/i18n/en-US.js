@@ -175,7 +175,7 @@ window.TFS_I18N.strings["en-US"] = {
   "rb.descSoon": "Description coming soon",
   "rb.placeholder": "The text of this story is coming soon.",
   "rb.views": "View",
-  "rb.readMode": "Focus mode",
+  "rb.readMode": "Essential mode",
   "rb.look": "Customization",
   "rb.quiet": "Quiet reading",
   "rb.allVisible": "All visible",

@@ -174,7 +174,7 @@ window.TFS_I18N.strings["pt"] = {
   "rb.descSoon": "Descrição em breve",
   "rb.placeholder": "O texto deste conto chegará em breve.",
   "rb.views": "Visualização",
-  "rb.readMode": "Modo de concentração",
+  "rb.readMode": "Modo essencial",
   "rb.look": "Personalização",
   "rb.quiet": "Leitura tranquila",
   "rb.allVisible": "Tudo visível",

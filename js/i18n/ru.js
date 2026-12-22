@@ -174,7 +174,7 @@ window.TFS_I18N.strings["ru"] = {
   "rb.descSoon": "Описание скоро появится",
   "rb.placeholder": "Текст этого рассказа скоро появится.",
   "rb.views": "Вид",
-  "rb.readMode": "Режим концентрации",
+  "rb.readMode": "Режим «Только главное»",
   "rb.look": "Настройка",
   "rb.quiet": "Спокойное чтение",
   "rb.allVisible": "Всё видно",

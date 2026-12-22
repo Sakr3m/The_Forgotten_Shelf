@@ -174,7 +174,7 @@ window.TFS_I18N.strings["ja"] = {
   "rb.descSoon": "紹介文は準備中",
   "rb.placeholder": "この物語の本文はまもなく公開されます。",
   "rb.views": "表示",
-  "rb.readMode": "集中モード",
+  "rb.readMode": "シンプルモード",
   "rb.look": "カスタマイズ",
   "rb.quiet": "集中して読む",
   "rb.allVisible": "すべて表示",

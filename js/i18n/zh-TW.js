@@ -174,7 +174,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "rb.descSoon": "簡介即將推出",
   "rb.placeholder": "這篇故事的正文即將上線。",
   "rb.views": "檢視",
-  "rb.readMode": "專注模式",
+  "rb.readMode": "精簡模式",
   "rb.look": "個人化",
   "rb.quiet": "安靜閱讀",
   "rb.allVisible": "全部顯示",
