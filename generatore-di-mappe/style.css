@@ -394,7 +394,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
   width: auto;
   z-index: 50;
   box-sizing: border-box;
-  padding: calc(10 * var(--v)) calc(130 * var(--v));
+  padding: calc(10 * var(--v)) calc(250 * var(--v)); /* ai lati ci stanno pallini e nomi */
   background: #08070a;
   border: 2px solid var(--t-edge);
   transition: none;
@@ -415,14 +415,16 @@ html:not(.fonts-loading) .mg__r .mg__l {
   transform: translateY(-50%);
   z-index: 51;
   flex-direction: column;
-  gap: calc(50 * var(--v)); /* tra un pallino e l'altro ci sta il suo nome, anche su due righe */
+  gap: calc(50 * var(--v));
 }
 
-.mg__rail--left { left: calc(65 * var(--v)); }
-.mg__rail--right { right: calc(65 * var(--v)); }
+/* a 50 px dalla cornice del banco (che sta a 25 px dallo schermo) */
+.mg__rail--left { left: 75px; top: 75px; bottom: 75px; transform: none; justify-content: space-between; gap: 0; }
+.mg__rail--right { right: 75px; }
+.mg__set { display: flex; flex-direction: column; gap: calc(25 * var(--v)); } /* vicini dentro il gruppo, staccati tra gruppi */
 .mg__gap { height: 0; }
 
-/* il nome della funzione: scritto sotto il suo pallino, sempre visibile */
+/* il nome della funzione, sempre visibile: nelle due colonne accanto al pallino, verso l'interno; nei menu sotto */
 .mg__rail .mg__pal { position: relative; flex: none; }
 .mg__lbl {
   position: absolute;
@@ -438,6 +440,17 @@ html:not(.fonts-loading) .mg__r .mg__l {
   color: var(--t-text);
   pointer-events: none;
 }
+.mg__rail--left .mg__set .mg__lbl,
+.mg__rail--right > .mg__pal .mg__lbl,
+.mg__rail--right > .mg__group .mg__lbl {
+  top: 50%;
+  width: max-content;
+  max-width: calc(140 * var(--v));
+  transform: translateY(-50%);
+}
+.mg__rail--left .mg__set .mg__lbl { left: calc(100% + 10 * var(--v)); text-align: left; }
+.mg__rail--right > .mg__pal .mg__lbl,
+.mg__rail--right > .mg__group .mg__lbl { left: auto; right: calc(100% + 10 * var(--v)); text-align: right; }
 /* gli strumenti non scelti si attenuano nel disegno, il nome resta leggibile */
 .mg__rail .mg__pal[aria-pressed="false"],
 .mg__rail .mg__pal[aria-checked="false"] { opacity: 1; }
@@ -461,8 +474,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
 }
 
 .mg__fly .mg__lbl { width: calc(100 * var(--v)); }
-.mg__fly--grid { grid-template-columns: repeat(4, calc(100 * var(--v))); left: calc(95 * var(--v)); top: 50%; transform: translateY(-50%); }
-#mg-sizes { right: calc(95 * var(--v)); top: calc(-22 * var(--v)); }
+.mg__fly--grid { grid-template-columns: repeat(4, calc(100 * var(--v))); left: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); }
+#mg-sizes { right: calc(215 * var(--v)); top: calc(-22 * var(--v)); }
 
 .mg__rail .mg__pal[aria-expanded="true"],
 .mg__rail .mg__pal.is-on { opacity: 1; color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
