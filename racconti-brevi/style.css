@@ -471,9 +471,9 @@
   left: 50%;
   top: 5.20833vw; /* 100 px: il titolo del racconto ha il centro alla stessa altezza di "Racconti brevi" */
   bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
-  width: 42.1875vw; /* 810 px: la barra di scorrimento (5 px) sta a 30 px dalla prima barretta; il testo resta largo 760 px */
-  margin-left: -21.09375vw;
-  padding: 2.60417vw 1.04167vw 2.08333vw 1.30208vw; /* 20 px a destra (poi la barra), 25 a sinistra: il testo resta centrato */
+  width: 44.53125vw; /* 855 px: testo largo 800 px (centrato nella pagina), 25 px di spazio e la barra di scorrimento da 5 px */
+  margin-left: -22.13542vw; /* -425 px: il testo (25 px dentro il riquadro) resta centrato, la barra sporge a destra */
+  padding: 2.60417vw 1.30208vw 2.08333vw 1.30208vw; /* 25 px a sinistra e 25 px a destra (poi la barra): dal testo alla barra */
   overflow-y: auto;
   /* due sfumature: il testo (sopra 40 px, sotto 60 px) e la striscia della barra di scorrimento (5 px a destra),
      che sfuma sopra e sotto allo stesso modo, per 60 px dalle estremità della sua corsa */
