@@ -143,9 +143,6 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 /* gli esempi: pallini staccati, tre per riga, e sotto il nome di quello scelto (come gli stili dell'Agenda) */
 .cm__pals--wrap { flex-wrap: wrap; row-gap: calc(50 * var(--v)); max-width: calc(250 * var(--v)); margin-left: auto; margin-right: auto; }
 .cm__sep { height: 2px; margin: calc(22 * var(--v)) 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
-.cm__pals--wrap svg { width: calc(35 * var(--v)); height: calc(35 * var(--v)); }
-.cm__pals--wrap svg path { stroke-width: 1.2; }
-.cm__pals--wrap svg .cm__solid { fill: currentColor; stroke: none; }
 .cm__big + .cm__opt-title { margin-top: calc(22 * var(--v)); }
 
 .cm__pal,

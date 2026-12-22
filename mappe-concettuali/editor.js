@@ -758,7 +758,7 @@
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", doc.ex === i);
       b.setAttribute("aria-label", names[i] || "");
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + EXAMPLES.icons[mode][i] + "</svg>";
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + EXAMPLES.icons[mode][i] + '"/></svg>';
       b.addEventListener("click", function () {
         confirmLoss(function () {
           remember();
