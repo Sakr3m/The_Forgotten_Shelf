@@ -389,11 +389,11 @@ body[data-theme="parchment"] {
 }
 
 /* ---------- Opzioni, ai due lati: stesse misure e stesso punto della pagina di Racconti brevi ----------
-   Due colonne larghe 350 px a 50 px dal bordo (a sinistra l'aspetto, a destra la visualizzazione), con il titolo a 175 px dall'alto.
+   Due colonne larghe 350 px a 50 px dal bordo (a sinistra l'aspetto, a destra la visualizzazione), con il titolo a 173 px dall'alto.
    Pallini come quelli in basso: 50 px, bordo 2 px, icona 25 px, 50 px tra uno e l'altro; sotto il pallino scelto c'è il suo nome, in corsivo. */
 .ag__opts {
   position: absolute;
-  top: calc(175 * var(--v));
+  top: calc(173 * var(--v)); /* le lettere partono esattamente 50 px sotto il lettore musicale */
   width: calc(350 * var(--v));
   text-align: center;
   opacity: 0;
