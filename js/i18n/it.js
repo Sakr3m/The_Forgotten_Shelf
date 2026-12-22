@@ -206,6 +206,7 @@ window.TFS_I18N.strings["it"] = {
   "info.info": "Clicca per attivare o disattivare le informazioni della pagina.",
   "info.steam": "Clicca per aprire la visualizzazione dei videogiochi in offerta su Steam e dei videogiochi indie consigliati.",
   "info.timeline": "Clicca per aprire la visualizzazione delle linee temporali delle storie delle saghe videoludiche più famose.",
+  "tl.title": "La Traccia del Tempo",
   "tl.close": "Chiudi",
   "tl.sagas": "Saghe",
   "tl.empty": "Le linee temporali stanno per arrivare.",

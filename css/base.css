@@ -148,3 +148,15 @@ html.is-leaving body {
 html.is-leaving {
   pointer-events: none; /* durante la dissolvenza in uscita i clic non fanno più niente */
 }
+
+/* Finestra aperta (Timeline, Steam: js/overlay.js): sta sopra a tutto, di fisso resta solo il suo pulsante */
+body.has-window > .round-link:not(.is-over),
+body.has-window > .lang,
+body.has-window > .music,
+body.has-window > .site-footer {
+  visibility: hidden;
+}
+
+body.has-window > .round-link.is-over {
+  z-index: 90;
+}

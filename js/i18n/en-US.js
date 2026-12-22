@@ -206,6 +206,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.info": "Click to turn the page information on or off.",
   "info.steam": "Click to open the view of video games on sale on Steam and recommended indie video games.",
   "info.timeline": "Click to open the view of the timelines of the stories of the most famous video game sagas.",
+  "tl.title": "Trace of Time",
   "tl.close": "Close",
   "tl.sagas": "Sagas",
   "tl.empty": "The timelines are coming soon.",

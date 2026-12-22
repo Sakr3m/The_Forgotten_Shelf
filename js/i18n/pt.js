@@ -205,6 +205,7 @@ window.TFS_I18N.strings["pt"] = {
   "info.info": "Clica para ativar ou desativar as informações da página.",
   "info.steam": "Clica para abrir a vista dos videojogos em promoção na Steam e dos videojogos indie recomendados.",
   "info.timeline": "Clica para abrir a vista das linhas temporais das histórias das sagas de videojogos mais famosas.",
+  "tl.title": "O Rastro do Tempo",
   "tl.close": "Fechar",
   "tl.sagas": "Sagas",
   "tl.empty": "As linhas temporais estão quase a chegar.",

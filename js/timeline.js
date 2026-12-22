@@ -40,7 +40,8 @@
     box.tabIndex = -1;
 
     var head = make("header", "tl__head", undefined, box);
-    make("h2", "tl__title", "Timeline", head).id = "tl-title";
+    els.title = make("h2", "tl__title", undefined, head);
+    els.title.id = "tl-title";
     els.close = make("button", "tl__close", "\u00d7", head);
     els.close.type = "button";
 
@@ -123,6 +124,7 @@
   }
 
   function render() {
+    els.title.textContent = t("tl.title");
     els.close.setAttribute("aria-label", t("tl.close"));
     renderSagas();
     renderLine();

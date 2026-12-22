@@ -205,6 +205,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.info": "Sayfa bilgilerini açmak veya kapatmak için tıkla.",
   "info.steam": "Steam'deki indirimli video oyunlarını ve önerilen bağımsız video oyunlarını görmek için tıkla.",
   "info.timeline": "En ünlü video oyunu serilerinin hikâyelerinin zaman çizelgelerini görmek için tıkla.",
+  "tl.title": "Zamanın İzi",
   "tl.close": "Kapat",
   "tl.sagas": "Seriler",
   "tl.empty": "Zaman çizelgeleri yakında geliyor.",

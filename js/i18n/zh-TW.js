@@ -205,6 +205,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.info": "點擊開啟或關閉頁面說明。",
   "info.steam": "點擊開啟 Steam 特價電玩遊戲與推薦獨立電玩遊戲的展示頁。",
   "info.timeline": "點擊開啟最著名電玩遊戲系列故事的時間線展示頁。",
+  "tl.title": "時間的軌跡",
   "tl.close": "關閉",
   "tl.sagas": "系列",
   "tl.empty": "時間線即將推出。",

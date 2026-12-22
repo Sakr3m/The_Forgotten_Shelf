@@ -205,6 +205,7 @@ window.TFS_I18N.strings["de"] = {
   "info.info": "Klicke, um die Informationen der Seite ein- oder auszuschalten.",
   "info.steam": "Klicke, um die Ansicht der reduzierten Videospiele auf Steam und der empfohlenen Indie-Videospiele zu öffnen.",
   "info.timeline": "Klicke, um die Ansicht der Zeitleisten der Geschichten der berühmtesten Videospiel-Sagas zu öffnen.",
+  "tl.title": "Die Spur der Zeit",
   "tl.close": "Schließen",
   "tl.sagas": "Sagas",
   "tl.empty": "Die Zeitleisten kommen bald.",

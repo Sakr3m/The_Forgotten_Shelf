@@ -205,6 +205,7 @@ window.TFS_I18N.strings["ko"] = {
   "info.info": "클릭하여 페이지 안내를 켜거나 끕니다.",
   "info.steam": "클릭하여 Steam 할인 비디오 게임과 추천 인디 비디오 게임 목록을 엽니다.",
   "info.timeline": "클릭하여 가장 유명한 게임 시리즈 이야기의 타임라인 보기를 엽니다.",
+  "tl.title": "시간의 흔적",
   "tl.close": "닫기",
   "tl.sagas": "시리즈",
   "tl.empty": "타임라인이 곧 공개됩니다.",

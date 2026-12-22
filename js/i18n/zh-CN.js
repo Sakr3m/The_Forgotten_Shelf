@@ -205,6 +205,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.info": "点击开启或关闭页面说明。",
   "info.steam": "点击打开 Steam 折扣电子游戏和推荐独立电子游戏的展示页。",
   "info.timeline": "点击打开最著名电子游戏系列故事的时间线展示页。",
+  "tl.title": "时间的轨迹",
   "tl.close": "关闭",
   "tl.sagas": "系列",
   "tl.empty": "时间线即将推出。",

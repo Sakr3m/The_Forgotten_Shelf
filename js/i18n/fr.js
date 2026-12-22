@@ -205,6 +205,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.info": "Clique pour activer ou désactiver les informations de la page.",
   "info.steam": "Clique pour ouvrir l'affichage des jeux vidéo en promotion sur Steam et des jeux vidéo indépendants recommandés.",
   "info.timeline": "Clique pour ouvrir l'affichage des chronologies des histoires des sagas de jeux vidéo les plus célèbres.",
+  "tl.title": "La Trace du Temps",
   "tl.close": "Fermer",
   "tl.sagas": "Sagas",
   "tl.empty": "Les chronologies arrivent bientôt.",

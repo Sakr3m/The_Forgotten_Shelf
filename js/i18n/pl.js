@@ -205,6 +205,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.info": "Kliknij, aby włączyć lub wyłączyć informacje o stronie.",
   "info.steam": "Kliknij, aby otworzyć widok przecen gier wideo na Steamie i polecanych niezależnych gier wideo.",
   "info.timeline": "Kliknij, aby otworzyć widok osi czasu historii najsłynniejszych sag growych.",
+  "tl.title": "Ślad czasu",
   "tl.close": "Zamknij",
   "tl.sagas": "Sagi",
   "tl.empty": "Osie czasu pojawią się wkrótce.",
