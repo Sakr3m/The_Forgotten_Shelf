@@ -142,7 +142,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-entered .mg__welcome {
   opacity: 0;
   visibility: hidden;
-  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
 }
 
 /* ---------- Mappa e comandi (stesse posizioni dell'Agenda) ---------- */
@@ -162,7 +162,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-entered .mg__opts {
   opacity: 1;
   visibility: visible;
-  transition: opacity var(--fade-ms, 1000ms) ease 0.8s;
+  transition: opacity 0.5s ease 0.5s;
 }
 
 .mg__stage {
@@ -393,10 +393,10 @@ html:not(.fonts-loading) .mg__r .mg__l {
   transition: none;
 }
 
-/* dissolvenza tra le due viste (le classi le mette editor.js): 0,25 s per uscire e 0,25 s per entrare */
+/* dissolvenza tra le due viste (le classi le mette editor.js): 0,5 s per uscire e 0,5 s per entrare */
 .mg.is-entered.is-swapping .mg__stage,
 .mg.is-entered.is-swapping .mg__opts,
-.mg.is-entered.is-swapping .mg__rail { transition: opacity 0.25s ease; pointer-events: none; }
+.mg.is-entered.is-swapping .mg__rail { transition: opacity 0.5s ease; pointer-events: none; }
 .mg.is-entered.is-swapping.is-out .mg__stage,
 .mg.is-entered.is-swapping.is-out .mg__opts,
 .mg.is-entered.is-swapping.is-out .mg__rail { opacity: 0; }

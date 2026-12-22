@@ -305,7 +305,7 @@
   }
 
   // ---------- banco di lavoro ----------
-  // passaggio tra postazione base e banco di lavoro: 0,25 s di dissolvenza in uscita, poi 0,25 s in entrata
+  // passaggio tra postazione base e banco di lavoro: 0,5 s di dissolvenza in uscita, poi 0,5 s in entrata
   var swapping = false;
   function setEditing(on) {
     if (swapping) return;
@@ -317,8 +317,8 @@
       applyEditing(on);
       void page.offsetWidth; // il nuovo stato parte invisibile, poi si accende
       page.classList.remove("is-out");
-      window.setTimeout(function () { page.classList.remove("is-swapping"); swapping = false; }, 250);
-    }, 250);
+      window.setTimeout(function () { page.classList.remove("is-swapping"); swapping = false; }, 500);
+    }, 500);
   }
 
   function applyEditing(on) {
