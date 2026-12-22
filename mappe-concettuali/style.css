@@ -224,28 +224,26 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 
 .cm__board { position: relative; width: 100%; height: 100%; overflow: hidden; border: 2px solid var(--t-edge); box-sizing: border-box; box-shadow: 0 0 calc(40 * var(--v)) rgba(var(--t-halo-rgb), 0.12); }
 .cm__canvas { display: block; width: 100%; height: 100%; }
-.cm.is-full .cm__canvas { touch-action: none; }
+.cm.is-full .cm__canvas { touch-action: none; user-select: none; -webkit-user-select: none; }
 .cm__edit {
   position: absolute;
   z-index: 2;
   box-sizing: border-box;
   margin: 0;
-  padding: 2px 6px;
+  padding: 0 4px;
   resize: none;
   overflow: hidden;
   text-align: center;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-weight: 700;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   line-height: 1.2;
   color: #fff;
   background: #000;
   border: 2px solid #fff;
-  border-radius: 6px;
+  border-radius: 8px;
   outline: none;
   user-select: text;
 }
 .cm__tip-line { position: absolute; left: 0; right: 0; bottom: calc(10 * var(--v)); margin: 0; text-align: center; font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); font-style: italic; font-size: calc(18 * var(--v)); color: rgba(var(--t-main-rgb), 0.5); pointer-events: none; }
-.cm__bar { position: absolute; left: 50%; bottom: calc(50 * var(--v)); transform: translateX(-50%); display: none; gap: calc(25 * var(--v)); padding: calc(10 * var(--v)) calc(25 * var(--v)); background: #0d0c10; border: 2px solid var(--t-edge); border-radius: calc(40 * var(--v)); }
 .cm__note { display: flex; align-items: center; gap: calc(15 * var(--v)); height: calc(50 * var(--v)); margin: 0; font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); font-style: italic; font-size: calc(20 * var(--v)); color: rgba(var(--t-text-rgb), 0.8); }
 .cm__ln { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
 .cm__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
@@ -254,10 +252,40 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 /* tutto schermo: la lavagna a 25 px dai bordi, mezzo secondo di dissolvenza per parte */
 .cm.is-entered.is-full .cm__stage { left: calc(25 * var(--v)); right: calc(25 * var(--v)); top: calc(25 * var(--v)); bottom: calc(25 * var(--v)); z-index: 50; background: #08070a; }
 .cm.is-full .cm__note { display: none; }
-.cm.is-full .cm__bar { display: flex; }
-.cm.is-full .cm__tip-line { bottom: calc(15 * var(--v)); }
+.cm.is-full .cm.is-full .cm__tip-line { bottom: calc(15 * var(--v)); }
 .cm.is-entered.is-swapping .cm__stage { transition: opacity 0.5s ease; pointer-events: none; }
 .cm.is-entered.is-swapping.is-out .cm__stage { opacity: 0; }
+
+/* le due colonne di pulsanti del banco, col nome accanto, come nel Generatore di mappe */
+.cm__rail { display: none; position: fixed; top: 50%; transform: translateY(-50%); z-index: 51; flex-direction: column; gap: calc(50 * var(--v)); transition: opacity 0.5s ease; }
+.cm__rail--left { left: calc(75 * var(--v)); }
+.cm__rail--right { right: calc(75 * var(--v)); }
+.cm.is-full .cm__rail { display: flex; }
+.cm.is-swapping.is-out .cm__rail { opacity: 0; }
+.cm__set { display: flex; flex-direction: column; gap: calc(25 * var(--v)); }
+.cm__rail .cm__pal,
+.cm__fly .cm__pal { position: relative; }
+.cm__rail .cm__pal[aria-pressed="false"] svg,
+.cm__rail .cm__pal[aria-expanded="false"]:not(.is-on) svg { opacity: 0.65; }
+.cm__rail .cm__pal[aria-expanded="true"],
+.cm__rail .cm__pal.is-on { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
+.cm__lbl { position: absolute; top: 50%; transform: translateY(-50%); width: max-content; max-width: calc(140 * var(--v)); font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); font-size: calc(16 * var(--v)); line-height: calc(19 * var(--v)); font-style: italic; font-weight: 700; color: var(--t-text); pointer-events: none; }
+.cm__rail--left .cm__lbl { left: calc(100% + 10 * var(--v)); text-align: left; }
+.cm__rail--right .cm__lbl { right: calc(100% + 10 * var(--v)); text-align: right; }
+.cm__fly { position: fixed; z-index: 52; left: calc(280 * var(--v)); padding: calc(20 * var(--v)) calc(20 * var(--v)) calc(12 * var(--v)); background: #0d0c10; border: 2px solid var(--t-edge); box-shadow: 0 0 calc(40 * var(--v)) rgba(0, 0, 0, 0.8); max-height: calc(100vh - 16px); box-sizing: border-box; overflow: auto; }
+.cm__fly[hidden] { display: none; }
+.cm__fly-title { margin: 0 0 calc(10 * var(--v)); text-align: center; font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); font-weight: 700; font-size: calc(17 * var(--v)); letter-spacing: 0.2em; text-transform: uppercase; color: var(--t-bright); }
+.cm__fly-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc(100 * var(--v)); justify-content: center; justify-items: center; row-gap: calc(12 * var(--v)); margin-bottom: calc(16 * var(--v)); }
+.cm__fly-row--4 { grid-auto-flow: row; grid-template-columns: repeat(4, calc(115 * var(--v))); }
+.cm__fly-row--5 { grid-auto-columns: calc(90 * var(--v)); }
+.cm__fly .cm__pal { margin-bottom: calc(24 * var(--v)); }
+.cm__fly .cm__lbl { top: calc(100% + 4 * var(--v)); left: 50%; transform: translateX(-50%); width: calc(96 * var(--v)); max-width: none; text-align: center; font-size: calc(15 * var(--v)); line-height: calc(17 * var(--v)); }
+.cm__fly-row { margin-bottom: calc(8 * var(--v)); }
+.cm__fly .cm__pal[aria-checked="false"] { opacity: 1; }
+.cm__fly .cm__pal[aria-checked="false"] svg,
+.cm__fly .cm__pal[aria-pressed="false"] svg { opacity: 0.6; }
+.cm__fly .cm__pal:disabled { opacity: 0.35; }
+.cm__pal svg .cm__letter { fill: currentColor; stroke: none; text-anchor: middle; font-family: "EB Garamond", var(--serif); font-size: 19px; }
 
 .cm__ask { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.75); }
 .cm__ask[hidden] { display: none; }
