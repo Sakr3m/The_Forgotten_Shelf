@@ -206,18 +206,18 @@
     if (e.key === "Escape" && book.classList.contains("is-open")) setOpen(false);
   });
 
-  /* ----- Modalità lettura: sparisce tutto quello che sta attorno al libro (../js/reading.js) e il libro si ingrandisce di 1,5
-     (se lo schermo è basso, quanto basta per restare intero: 3 % di margine), al centro dello schermo, in 1 s ----- */
+  /* ----- Modalità lettura: sparisce tutto quello che sta attorno al libro (../js/reading.js) e il libro si ingrandisce
+     fino a stare a 25 px esatti dal bordo di sopra e da quello di sotto, al centro dello schermo, in 1 s ----- */
   var readOn = false;
   function zoomBook() {
     var f = 1, dy = 0;
     if (readOn && entered) {
       var h = book.offsetHeight;
-      f = Math.min(1.5, Math.floor(window.innerHeight * 0.97 / h * 100) / 100);
+      f = (window.innerHeight - 50) / h;
       dy = window.innerHeight / 2 - (book.offsetTop + h / 2);
     }
     book.style.setProperty("--bk-z", f);
-    book.style.setProperty("--bk-dy", Math.round(dy) + "px");
+    book.style.setProperty("--bk-dy", dy + "px");
   }
   window.addEventListener("resize", zoomBook);
 

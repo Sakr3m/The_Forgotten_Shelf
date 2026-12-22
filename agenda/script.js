@@ -337,6 +337,7 @@
     var asp = pick(ASPECTS, prefs.aspect), vw = pick(VIEWS, prefs.view);
     stage.setAttribute("data-aspect", asp.id);
     stage.setAttribute("data-view", vw.id);
+    if (page.classList.contains("is-zoomed")) fitZoom(); // cambiando stile le ante cambiano altezza
     if (asp.theme) document.body.setAttribute("data-theme", asp.theme);
     else document.body.removeAttribute("data-theme");
     aspectName.textContent = t(asp.key);
@@ -362,13 +363,27 @@
 
   // ---------- Modalità zoom ----------
   // La Z (accesa o spenta) si ricorda per utente, ma l'agenda parte sempre piccola, anche con la Z accesa: la Z è solo l'interruttore che
-  // abilita il clic sugli spazi vuoti per ingrandirla. Accendendo la Z l'agenda si ingrandisce subito di 1,5 davanti a tutto, col resto sfocato dietro.
+  // abilita il clic sugli spazi vuoti per ingrandirla. Accendendo la Z l'agenda si ingrandisce subito davanti a tutto (a 25 px dai bordi), col resto sfocato dietro.
   // Un clic fuori dalle ante la riporta a grandezza naturale (per usare i pulsanti) e resta così finché l'utente non clicca su uno spazio nero
   // fuori dall'agenda (e fuori da pulsanti, scritte, lettore). Nessun timer.
   var zBtn = document.getElementById("ag-z");
   var zName = document.getElementById("ag-z-name");
   var veil = document.getElementById("ag-veil");
+  // ingrandita, l'anta di mezzo sta a 25 px esatti dal bordo di sopra e da quello di sotto (misure senza trasformazioni: offset*)
+  function fitZoom() {
+    var door = null;
+    Array.prototype.forEach.call(stage.querySelectorAll(".ag__door"), function (d) {
+      if (!door || d.offsetHeight > door.offsetHeight) door = d;
+    });
+    if (!door || !door.offsetHeight) return;
+    var s = (window.innerHeight - 50) / door.offsetHeight;
+    var off = door.offsetTop + door.offsetHeight / 2 - stage.offsetHeight / 2; // anta rispetto al centro del palco
+    stage.style.setProperty("--ag-s", s);
+    stage.style.setProperty("--ag-dy", (window.innerHeight / 2 - (stage.offsetTop + stage.offsetHeight / 2) - off * s) + "px");
+  }
+  window.addEventListener("resize", fitZoom);
   function setZoomed(on) {
+    if (on) fitZoom();
     page.classList.toggle("is-zoomed", on);
     stage.setAttribute("data-zoomed", on ? "1" : "0");
   }

@@ -366,7 +366,7 @@ body[data-theme="parchment"] {
   bottom: calc(130 * var(--v));
   width: calc(1020 * var(--p));
   z-index: 0; /* valore esplicito: così nel ritorno piccolo si può far scattare z-index solo a fine animazione (vedi .is-zoomed) */
-  transform: translateX(-50%) scale(1);
+  transform: translateX(-50%) translateY(0px) scale(1);
   transform-origin: 50% 50%; /* sempre lo stesso punto (centro delle ante), altrimenti allo zoom out salterebbe */
   display: grid;
   grid-template-columns: calc(310 * var(--p)) calc(370 * var(--p)) calc(310 * var(--p));
@@ -1093,14 +1093,14 @@ body[data-theme="parchment"] {
 }
 .ag.is-zoomed .ag__veil { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity var(--ag-zoom-ms) var(--ag-zoom-ease); }
 
-/* agenda ingrandita di 1,5: le tre ante restano centrate sullo schermo e passano davanti a tutto */
+/* agenda ingrandita (misura decisa da script.js: 25 px dai bordi): le tre ante restano centrate sullo schermo e passano davanti a tutto */
 .ag__stage { transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms), transform var(--ag-zoom-ms) var(--ag-zoom-ease), z-index 0s linear var(--ag-zoom-ms); }
 /* z-index: tornando piccola l'agenda resta davanti al velo fino a fine animazione (altrimenti il velo, ancora scuro, la coprirebbe di colpo: il "flash") */
 .ag.is-entered .ag__stage { transition: opacity var(--fade-ms, 1000ms) ease 1s, transform var(--ag-zoom-ms) var(--ag-zoom-ease), z-index 0s linear var(--ag-zoom-ms); }
 .ag.is-zoomed .ag__stage {
   z-index: 55;
   transition: opacity var(--fade-ms, 1000ms) ease 1s, transform var(--ag-zoom-ms) var(--ag-zoom-ease), z-index 0s; /* passando davanti al velo: subito */
-  transform: translateX(-50%) scale(1.5); /* centro delle ante: la nota sotto esce dallo schermo e resta nascosta */
+  transform: translateX(-50%) translateY(var(--ag-dy, 0px)) scale(var(--ag-s, 1));
 }
 .ag__note { transition: opacity var(--ag-zoom-ms) var(--ag-zoom-ease); }
 .ag.is-zoomed .ag__note { opacity: 0; }
