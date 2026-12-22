@@ -1,4 +1,4 @@
-/* Elementi dell'Agenda che il pulsante Info sa spiegare: [selettore, chiave] (testi: info.<chiave> in js/i18n.js).
+/* Elementi dell'Agenda che il pulsante Info sa spiegare: [selettore, chiave] (testi: info.<chiave> in js/i18n/).
    Vale l'elemento più interno: la X di un promemoria spiega la X, non l'anta.
    Terzo valore true: la codina punta al centro dell'elemento, non al mouse (le ante, grandi, seguono il mouse). */
 window.TFS_INFO_TIPS = [

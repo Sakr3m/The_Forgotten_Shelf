@@ -4,7 +4,7 @@
      da sola dopo 5 secondi oppure al primo clic del visitatore, dove vuole;
    - fermando il mouse 1,5 secondi su un elemento spiegabile compare un fumetto con la sua spiegazione (sopra o sotto l'elemento, o dove sta il mouse se è grande).
    Quali elementi si spiegano: la lista qui sotto (elementi comuni) più quelle della pagina (window.TFS_INFO_TIPS, [selettore, chiave]).
-   La chiave è il nome dopo "info." in js/i18n.js (es. "music" -> info.music). Vale l'elemento più interno che corrisponde.
+   La chiave è il nome dopo "info." in js/i18n/ (es. "music" -> info.music). Vale l'elemento più interno che corrisponde.
    Il fumetto non compare mentre la nuvoletta iniziale è visibile né con il menu delle lingue aperto.
    Si usa solo nelle pagine che includono questo file: nelle altre il pulsante Info resta spento e barrato. */
 

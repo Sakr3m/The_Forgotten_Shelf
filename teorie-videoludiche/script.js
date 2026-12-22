@@ -1,6 +1,6 @@
 /* Logica solo della pagina "Teorie videoludiche" (controllo dispositivo e titolo della scheda sono in ../js/page.js).
    Benvenuto con il titolo e "Clicca per entrare". Fin da subito (anche prima del click) compaiono, una alla volta, delle lucine in punti a caso attorno al titolo
-   (mai sopra alle scritte): se ci si passa sopra col mouse la lucina si spegne e al suo posto si accende una frase (testi in js/i18n.js,
+   (mai sopra alle scritte): se ci si passa sopra col mouse la lucina si spegne e al suo posto si accende una frase (testi in js/i18n/,
    chiavi tv.p1...). Più avanti, dopo un po' di tempo a caso, ne compare un'altra. */
 
 (function () {

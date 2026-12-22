@@ -6,7 +6,7 @@
         index = titolo, tempo di lettura e genere
         cards = schede con genere, tempo di lettura, titolo e descrizione
       Il testo si legge sempre al centro. La lista può stare a sinistra o a destra (le opzioni vanno dall'altra parte).
-      La lista nasce da racconti.json; i titoli sono tradotti in ../js/i18n.js (chiave rb.story.<id>) */
+      La lista nasce da racconti.json; i titoli sono tradotti in ../js/i18n/ (chiave rb.story.<id>) */
 
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
@@ -29,7 +29,7 @@
     if (entered) return;
     entered = true;
     page.classList.add("is-entered");
-    applyQuiet(); // il resto lo fa il css (dissolvenze di durata --fade-ms)
+    reading.applyQuiet(); // il resto lo fa il css (dissolvenze di durata --fade-ms)
     document.body.classList.add("is-entered"); // con la pagina compaiono anche lettore, pallini, barra e scritta (prima c'è solo la lingua)
     syncPreface();
   }
@@ -47,10 +47,6 @@
   /* ---------- 2) Visualizzazioni ---------- */
 
   var STORAGE_KEY = "tfs.rb.view";
-  var SIDE_KEY = "tfs.rb.side"; // lato della lista dei racconti
-  var QUIET_KEY = "tfs.rb.quiet"; // lettura tranquilla
-  var ZOOM_KEY = "tfs.rb.zoom"; // grandezza del testo dei racconti
-  var ZOOMS = ["0.75", "1", "1.25"];
   var VIEWS = ["list", "index", "cards"];
   var OLD_VIEWS = { panel: "list", contents: "index", drawer: "cards" }; // scelte salvate prima
   var GENRES = ["psychological", "romance", "horror", "legend", "elegy", "thriller", "surreal"];
@@ -68,6 +64,7 @@
   var current = null; // id del racconto aperto
   var filter = "all"; // filtro del pannello
   var view = "list";
+  var label = window.TFS_READING.label;
 
   var els = {
     chips: document.getElementById("rb-chips"),
@@ -142,42 +139,6 @@
     });
   }
 
-  // testo tradotto che segue anche i cambi di lingua
-  function label(el, key) {
-    el.setAttribute("data-i18n", key);
-    el.textContent = tr(key);
-  }
-
-  // Lista dei racconti a sinistra (opzioni a destra) o il contrario. Il pulsante dice dove la spingerà
-  function setSide(right, save) {
-    ui.classList.toggle("is-flipped", right);
-    label(document.getElementById("rb-side-name"), right ? "rb.listToLeft" : "rb.listToRight");
-    if (typeof lookName === "function" && fan) lookName();
-    if (save) {
-      try { window.localStorage.setItem(SIDE_KEY, right ? "right" : "left"); } catch (e) { /* ignora */ }
-    }
-  }
-
-  // Lo scambio non fa attraversare il centro alle colonne: svaniscono dove sono (mezzo secondo) e ricompaiono dall'altra parte
-  var swapping = false;
-
-  function swapSides() {
-    if (swapping) return;
-    var right = !ui.classList.contains("is-flipped");
-    var parts = ["rb-genres-title", "rb-panel", "rb-opts"].map(function (id) { return document.getElementById(id); });
-    if (reduceMotion || !parts[0].animate) { setSide(right, true); return; }
-    swapping = true;
-    var out = parts.map(function (el) { return el.animate({ opacity: 0 }, { duration: 500, fill: "forwards" }); });
-    out[0].onfinish = function () {
-      setSide(right, true);
-      parts.forEach(function (el, i) {
-        out[i].cancel();
-        var back = el.animate([{ opacity: 0 }, { opacity: getComputedStyle(el).opacity }], { duration: 500 });
-        if (!i) back.onfinish = function () { swapping = false; };
-      });
-    };
-  }
-
   function setView(next, save) {
     next = OLD_VIEWS[next] || next;
     if (VIEWS.indexOf(next) < 0) next = "list";
@@ -194,134 +155,6 @@
       try { window.localStorage.setItem(STORAGE_KEY, next); } catch (e) { /* ignora */ }
     }
   }
-
-  /* ----- aspetto: lettura tranquilla e grandezza del testo ----- */
-
-  function remember(key, value) {
-    try { window.localStorage.setItem(key, value); } catch (e) { /* ignora */ }
-  }
-  function recall(key) {
-    try { return window.localStorage.getItem(key); } catch (e) { return null; }
-  }
-
-  var quietBtn = document.getElementById("rb-quiet");
-  var fan = document.getElementById("rb-zoom");
-  var zoom = "1";
-  var quiet = false;
-  var mouse = null; // ultima posizione del mouse
-  var pressed = false; // si sta trascinando qualcosa: non far sparire niente
-
-  // Zone che in lettura tranquilla spariscono, ognuna per conto suo: resta solo il testo al centro
-  var ZONES = [
-    ".lang",
-    ".music",
-    ".round-link--discord, .round-link--twitch, .round-link--coffee, .round-link--home",
-    ".round-link--info, .round-link--steam, .round-link--timeline",
-    ".site-footer",
-    "#rb-genres-title, #rb-panel",
-    "#rb-opts"
-  ];
-
-  function zoomText(value) {
-    return "\u00d7" + Number(value).toLocaleString(document.documentElement.lang || "en");
-  }
-
-  // riga sotto i due pallini: dice cosa si sta toccando, a riposo lo stato
-  function lookName() {
-    // sotto Aspetto: sempre la grandezza del testo e dove andrà la lista premendo la freccia
-    var name = document.getElementById("rb-look-name");
-    name.removeAttribute("data-i18n");
-    name.textContent = tr("rb.textSize") + " " + zoomText(zoom) + " - " + tr(ui.classList.contains("is-flipped") ? "rb.listToLeft" : "rb.listToRight");
-    // sotto Modalità lettura: lo stato dell'occhio
-    label(document.getElementById("rb-quiet-name"), quiet || quietBtn.matches(":hover, :focus-visible") ? "rb.quiet" : "rb.allVisible");
-  }
-
-  function setZoom(value, save) {
-    if (value === "1.5") value = "1.25"; // vecchia scelta salvata (30 px), ora 25 px
-    zoom = ZOOMS.indexOf(value) < 0 ? "1" : value;
-    els.reader.style.setProperty("--rb-zoom", zoom);
-    Array.prototype.forEach.call(fan.querySelectorAll(".rb__size"), function (b) {
-      var z = b.getAttribute("data-zoom");
-      b.setAttribute("aria-label", zoomText(z));
-      b.setAttribute("aria-checked", z === zoom ? "true" : "false");
-    });
-    var fanBtn = fan.querySelector(".rb__fan");
-    fanBtn.textContent = "A"; // il pallino chiuso mostra la A della grandezza scelta
-    fanBtn.setAttribute("data-zoom", zoom);
-    lookName();
-    if (save) remember(ZOOM_KEY, zoom);
-  }
-
-  // il mouse è nell'area della zona (con 20 px di margine)?
-  function over(nodes) {
-    if (!mouse) return false;
-    var box = null;
-    nodes.forEach(function (node) {
-      [node].concat(Array.prototype.slice.call(node.querySelectorAll("*"))).forEach(function (el) {
-        if (el.classList.contains("site-footer")) return; // largo quanto lo schermo: contano i suoi pezzi
-        var r = el.getBoundingClientRect();
-        if (!r.width || !r.height || getComputedStyle(el).visibility === "hidden") return;
-        box = box
-          ? { l: Math.min(box.l, r.left), t: Math.min(box.t, r.top), r: Math.max(box.r, r.right), b: Math.max(box.b, r.bottom) }
-          : { l: r.left, t: r.top, r: r.right, b: r.bottom };
-      });
-    });
-    var pad = window.innerWidth / 96;
-    return !!box && mouse.x >= box.l - pad && mouse.x <= box.r + pad && mouse.y >= box.t - pad && mouse.y <= box.b + pad;
-  }
-
-  function updateZones() {
-    if (!quiet || !entered || pressed) return;
-    ZONES.forEach(function (selector) {
-      var nodes = Array.prototype.slice.call(document.querySelectorAll(selector));
-      var keep = over(nodes) || nodes.some(function (n) {
-        return n.matches(":focus-visible") || n.querySelector(":focus-visible") || n.querySelector("[aria-expanded=true]");
-      });
-      nodes.forEach(function (n) {
-        n.classList.add("rb-calm");
-        n.classList.toggle("is-away", !keep);
-      });
-    });
-  }
-
-  function applyQuiet() {
-    quietBtn.setAttribute("aria-pressed", quiet ? "true" : "false");
-    lookName();
-    if (quiet) { updateZones(); return; }
-    var calm = Array.prototype.slice.call(document.querySelectorAll(".rb-calm"));
-    calm.forEach(function (n) { n.classList.remove("is-away"); });
-    window.setTimeout(function () {
-      if (!quiet) calm.forEach(function (n) { n.classList.remove("rb-calm"); });
-    }, 600);
-  }
-
-  function track(e) {
-    if (e.pointerType === "touch") return;
-    mouse = { x: e.clientX, y: e.clientY };
-    updateZones();
-  }
-  document.addEventListener("pointermove", track);
-  document.addEventListener("pointerdown", function (e) { track(e); pressed = true; });
-  document.addEventListener("pointerup", function () { pressed = false; updateZones(); });
-  document.addEventListener("pointercancel", function () { pressed = false; });
-  document.documentElement.addEventListener("pointerleave", function () { mouse = null; updateZones(); });
-  document.addEventListener("focusin", updateZones);
-  document.addEventListener("focusout", function () { window.setTimeout(updateZones, 0); });
-
-  quietBtn.addEventListener("click", function () {
-    quiet = !quiet;
-    remember(QUIET_KEY, quiet ? "1" : "0");
-    applyQuiet();
-  });
-  fan.addEventListener("click", function (e) {
-    var b = e.target.closest(".rb__size");
-    if (b) setZoom(b.getAttribute("data-zoom"), true);
-  });
-  [quietBtn, fan, document.getElementById("rb-side")].forEach(function (el) {
-    ["pointerenter", "pointerleave", "focusin", "focusout"].forEach(function (type) {
-      el.addEventListener(type, function () { window.setTimeout(lookName, 0); });
-    });
-  });
 
   /* ----- disegno degli elenchi ----- */
 
@@ -491,7 +324,7 @@
     meta.appendChild(time(s, "rb__time"));
     row.appendChild(meta);
     row.appendChild(titleWithVer(s));
-    // breve descrizione: chiave rb.desc.<id> in js/i18n.js; finché non c'è, "in arrivo"
+    // breve descrizione: chiave rb.desc.<id> in js/i18n/; finché non c'è, "in arrivo"
     var text = make("span", "rb__card-text", tr("rb.desc." + s.id) ? "rb.desc." + s.id : "rb.descSoon");
     row.appendChild(text);
   }
@@ -549,32 +382,13 @@
     setState("story");
   }
 
-  // File del racconto: { "lingua": "it", "testi": { "it": ["...", "..."], "en-US": [...], ... } } ("lingua" = l'originale).
-  // Si legge nella lingua del sito (anche en-GB ed es-419, se c'è la loro versione); altrimenti en-GB usa en-US, es-419 usa es; senza traduzione resta l'originale.
-  function textLang(data) {
-    var code = document.documentElement.lang || "";
-    if (data.testi[code]) return code;
-    var base = code.split("-")[0];
-    var near = Object.keys(data.testi).filter(function (k) { return k.split("-")[0] === base; })[0];
-    return near || data.lingua;
-  }
   function loadText(s) {
     var file = textFile(s);
     fetch(file, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         if (current !== s.id || textFile(s) !== file) return; // nel frattempo se n'è aperto un altro (o un'altra versione)
-        var code = textLang(data);
-        els.rbody.textContent = "";
-        data.testi[code].forEach(function (testo) {
-          // "---" = linea di separazione (es. tra le pagine di un diario); "## " all'inizio = riga di data o titoletto
-          if (testo === "---") { els.rbody.appendChild(document.createElement("hr")); return; }
-          var p = document.createElement("p");
-          p.lang = code;
-          if (testo.indexOf("## ") === 0) { p.className = "rb__date"; testo = testo.slice(3); }
-          p.textContent = testo;
-          els.rbody.appendChild(p);
-        });
+        window.TFS_READING.fillText(els.rbody, data, "rb__date"); // "## " = riga di data o titoletto (es. diario)
       })
       .catch(function () {
         if (current !== s.id || textFile(s) !== file) return;
@@ -619,10 +433,6 @@
     if (b) setView(b.getAttribute("data-view"), true);
   });
 
-  document.getElementById("rb-side").addEventListener("click", function () {
-    swapSides();
-  });
-
   /* ----- avvio ----- */
 
   function render() {
@@ -633,7 +443,7 @@
   // cambiando lingua cambiano i titoli, quindi anche l'ordine
   new MutationObserver(function () {
     renderList();
-    setZoom(zoom, false); // la virgola o il punto seguono la lingua
+    reading.refresh(); // la virgola o il punto seguono la lingua
     var open = current && findStory(current);
     if (open && open.testo) loadText(open); // anche il racconto aperto cambia lingua
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -641,12 +451,18 @@
   var saved = null;
   try { saved = window.localStorage.getItem(STORAGE_KEY); } catch (e) { /* ignora */ }
   setView(saved, false);
-  var side = null;
-  try { side = window.localStorage.getItem(SIDE_KEY); } catch (e) { /* ignora */ }
-  setSide(side === "right", false);
-  quiet = recall(QUIET_KEY) === "1";
-  quietBtn.setAttribute("aria-pressed", quiet ? "true" : "false");
-  setZoom(recall(ZOOM_KEY), false);
+
+  // lato della lista, grandezza del testo e lettura tranquilla: ../js/reading.js
+  var reading = window.TFS_READING.setup({
+    page: "rb",
+    ui: ui,
+    reader: els.reader,
+    entered: function () { return entered; },
+    sideParts: ["rb-genres-title", "rb-panel", "rb-opts"],
+    zones: ["#rb-genres-title, #rb-panel", "#rb-opts"],
+    sideKeys: { toLeft: "rb.listToLeft", toRight: "rb.listToRight" },
+    zoomAliases: { "1.5": "1.25" } // vecchia scelta salvata (30 px), ora 25 px
+  });
 
   fetch("racconti.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })

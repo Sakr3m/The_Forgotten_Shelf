@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rigenera i font per giapponese, cinese e coreano dei pulsanti del menu.
 
-Prende Noto Serif (JP, SC, TC, KR) SemiBold e tiene solo i caratteri dei testi "menu.*", "wall.*", "rb.*", "ng.*" e "ag.*" di js/i18n.js,
+Prende Noto Serif (JP, SC, TC, KR) SemiBold e tiene solo i caratteri dei testi "menu.*", "wall.*", "rb.*", "ng.*" e "ag.*" dei file js/i18n/<lingua>.js,
 così ogni file pesa pochi KB. Va rilanciato ogni volta che cambia un testo di menu in queste lingue.
 
 Uso:  python3 tools/build-cjk-fonts.py <cartella con node_modules>
@@ -16,21 +16,21 @@ from fontTools import subset
 
 root = Path(__file__).resolve().parent.parent
 nm = Path(sys.argv[1]) / "node_modules" / "@expo-google-fonts"
-i18n = (root / "js" / "i18n.js").read_text(encoding="utf-8")
+i18n = (root / "js" / "i18n.js").read_text(encoding="utf-8")  # elenco delle lingue
 
-# lingua nel file i18n -> (pacchetto del font, nome file in uscita)
+# lingua -> (pacchetto del font, nome file in uscita)
 targets = {
     "ja": ("noto-serif-jp", "NotoSerifJP_600SemiBold.ttf", "tfs-serif-jp-600.woff2"),
-    '"zh-CN"': ("noto-serif-sc", "NotoSerifSC_600SemiBold.ttf", "tfs-serif-sc-600.woff2"),
-    '"zh-TW"': ("noto-serif-tc", "NotoSerifTC_600SemiBold.ttf", "tfs-serif-tc-600.woff2"),
+    "zh-CN": ("noto-serif-sc", "NotoSerifSC_600SemiBold.ttf", "tfs-serif-sc-600.woff2"),
+    "zh-TW": ("noto-serif-tc", "NotoSerifTC_600SemiBold.ttf", "tfs-serif-tc-600.woff2"),
     "ko": ("noto-serif-kr", "NotoSerifKR_600SemiBold.ttf", "tfs-serif-kr-600.woff2"),
 }
 
 for key, (pkg, ttf, out) in targets.items():
-    block = re.search(r"^    %s: \{(.*?)\n    \}" % re.escape(key), i18n, re.S | re.M).group(1)
+    block = (root / "js" / "i18n" / f"{key}.js").read_text(encoding="utf-8")
     texts = re.findall(r'"(?:menu|wall|rb|ng|ag)\.[A-Za-z.]+": "([^"]*)"', block)
     # anche i nomi brevi delle varianti cinesi (tag in i18n.js), che compaiono accanto ai pallini
-    tags = re.findall(r'tag: "([^"]*)"', i18n) if key in ('"zh-CN"', '"zh-TW"') else []
+    tags = re.findall(r'tag: "([^"]*)"', i18n) if key in ("zh-CN", "zh-TW") else []
     chars = "".join(sorted({c for t in texts + tags for c in t if ord(c) > 127}))
     opts = subset.Options()
     opts.flavor = "woff2"

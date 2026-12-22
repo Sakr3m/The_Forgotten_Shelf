@@ -50,7 +50,7 @@ function setNext(n) { NODES.forEach(function (el, i) { el.classList.toggle("is-n
 // ---- Dialoghi (nuvoletta sopra la pedina) ----
 // Dopo la storia ("start") e dopo ogni scontro ("fight1" = dopo B, "fight2" = dopo C, "fight3" = dopo D) puo' esserci un dialogo oppure no.
 // Senza dialogo (lista vuota) il giocatore e' libero di muoversi. Con un dialogo il gioco e' bloccato: niente pallino successivo, niente
-// ritorno indietro, finche' il dialogo non finisce. Ogni battuta e' { key: chiave di js/i18n.js, who: nome di chi parla (si scrive sopra il
+// ritorno indietro, finche' il dialogo non finisce. Ogni battuta e' { key: chiave di js/i18n/, who: nome di chi parla (si scrive sopra il
 // testo, non si traduce), auto: ms (facoltativo) }: senza "auto" si va avanti solo con un clic.
 // Dentro i combattimenti i dialoghi funzionano allo stesso modo (stesse tempistiche, il clic manda avanti il dialogo e non il combattimento)
 // e compaiono in una nuvoletta vicino a chi parla (il nome in "who" deve essere quello di un personaggio o mostro in campo, se no parla il primo personaggio): "in1".."in3" = a inizio scontro (dopo la frase d'apertura), "out1".."out3" = a scontro vinto. Il clic vale sul dialogo e su tutta l'area vuota (pallini compresi, che pero' non si muovono);

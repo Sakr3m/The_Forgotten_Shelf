@@ -2,7 +2,7 @@
 
 /* ---------- 5) Riquadri storia ---------- */
 
-// Un riquadro = { image: percorso nel bucket R2, text: elenco delle frasi (chiavi di js/i18n.js; vuoto/null = nessuna), auto: scritta senza tocco }
+// Un riquadro = { image: percorso nel bucket R2, text: elenco delle frasi (chiavi di js/i18n/; vuoto/null = nessuna), auto: scritta senza tocco }
 // Su R2 le maiuscole contano. Le frasi sono tradotte in tutte le lingue.
 var STORY = [
   { image: "Ni'Arh/Atto 1/Prologo/01 Ago.jpeg", text: ["ng.story1"], look: 0 },

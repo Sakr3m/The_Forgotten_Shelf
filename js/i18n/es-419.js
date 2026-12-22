@@ -1,0 +1,31 @@
+/* Spagnolo latinoamericano: solo le differenze rispetto allo spagnolo di Spagna (es.js). L'elenco delle lingue sta in ../i18n.js */
+
+window.TFS_I18N.strings["es-419"] = {
+  "rb.desc.breathlessWords": "Un simple «te amo».",
+  "home.hint": "Haz clic para ingresar",
+  "menu.loadExternal": "Cargar desde un guardado externo",
+  "ng.story1": "Apareció desgarrando el suelo a una velocidad antinatural. Un pilar colosal, inmóvil, surgido en el corazón de las tierras más pobladas de nuestra región.",
+  "ng.story2a": "Los terremotos que siguieron a su aparición arrasaron ciudades y pueblos a lo largo de cientos de kilómetros,",
+  "ng.story2b": "y muchos de los que no murieron bajo los escombros fueron devorados por los monstruos que el pilar había traído consigo.",
+  "ng.story2c": "Las mismas criaturas que desde ese día infestan nuestras tierras y nos dan caza.",
+  "ng.story3a": "Los sobrevivientes se reunieron en grupos, ocultos lo más lejos posible de aquel pilar, pero incapaces de confiar unos en otros.",
+  "ng.story3b": "Han pasado tres años desde que todo comenzó,",
+  "ng.story4a": "y yo soy uno de esos sobrevivientes,",
+  "ng.story4b": "huido del escondite para destruir aquel pilar que hemos bautizado Aguja.",
+  "ng.bubble1": "¡Por fin salí de ese agujero!",
+  "ng.bubble2": "...Desde aquí se ve la Aguja...",
+  "ng.bubble3": "...Ya llego.",
+  "ng.shout1": "¡ESPÉRAME!",
+  "menu.shortStories": "Cuentos cortos",
+  "info.rbViewList": "Haz clic para ver de forma ordenada solo los títulos y los géneros de los cuentos cortos.",
+  "info.rbViewIndex": "Haz clic para ver el título, el género y el tiempo medio de lectura de los cuentos cortos.",
+  "info.rbViewCards": "Haz clic para ver una ficha completa de los cuentos cortos: título, género, tiempo medio de lectura y una breve descripción.",
+  "rb.intro": "Siempre pensé que la grandeza de una historia no se mide en páginas. Ninguna de estas historias me pidió un libro entero para ser contada: llegaron pequeñas, ocuparon el espacio de una respiración y ahí dentro pusieron todo.",
+  "rb.viewCards": "Tarjetas",
+  "rb.placeholder": "El texto de este cuento llegará pronto.",
+  "rb.listToRight": "Lista de cuentos a la derecha",
+  "rb.listToLeft": "Lista de cuentos a la izquierda",
+  "info.rbSize": "Haz clic para abrir el abanico de tamaños y elegir el que prefieras para el texto de los cuentos.",
+  "info.rbSide": "Haz clic para mover la lista de cuentos a la derecha o a la izquierda de la página.",
+  "error.text": "Por ahora, The Forgotten Shelf solo está disponible en computadora. Vuelve a abrir el sitio desde una computadora."
+};

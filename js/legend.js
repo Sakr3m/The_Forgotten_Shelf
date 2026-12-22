@@ -1,6 +1,6 @@
 /* Legenda dei pulsanti del menu iniziale: passando il mouse su "Lavori in corso" compare un fumetto che spiega i tre tipi di pulsante
    (acceso con riflesso = pagina completa, acceso senza riflesso = in costruzione, barrato e spento = in arrivo).
-   Si usa solo nella schermata iniziale (index.html). I testi sono in js/i18n.js: legend.full, legend.wip, legend.soon. */
+   Si usa solo nella schermata iniziale (index.html). I testi sono in js/i18n/: legend.full, legend.wip, legend.soon. */
 
 (function () {
   var label = document.querySelector(".site-footer > p");

@@ -1,4 +1,4 @@
-/* Configurazione condivisa del sito (i testi tradotti stanno in js/i18n.js).
+/* Configurazione condivisa del sito (i testi tradotti stanno in js/i18n/).
    Tenuta in un file JS (non JSON) così funziona anche aprendo index.html da file locale. */
 
 window.TFS_CONFIG = {

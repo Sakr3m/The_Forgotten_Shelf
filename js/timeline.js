@@ -1,6 +1,6 @@
 /* Timeline: finestra a tutta pagina che si apre sopra qualunque pagina (saghe | filo del tempo | riassunto).
    Si costruisce alla prima apertura; i contenuti stanno in timeline/saghe.json (formato in timeline/README.md),
-   i testi dell'interfaccia in js/i18n.js (chiavi tl.*), l'aspetto in css/timeline.css.
+   i testi dell'interfaccia in js/i18n/ (chiavi tl.*), l'aspetto in css/timeline.css.
    Il pulsante resta spento finché config.js ha timeline.enabled = false. */
 
 (function () {

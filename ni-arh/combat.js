@@ -9,7 +9,7 @@ function fitStage(st) {
 var NGB = (function () {
   var root = document.getElementById("ngb"), stage = document.getElementById("ngb-stage");
   var $ = function (id) { return document.getElementById("ngb-" + id); };
-  var TT = function (k) { return (window.TFS_T && window.TFS_T(k)) || ""; }; // testo tradotto di una chiave (js/i18n.js)
+  var TT = function (k) { return (window.TFS_T && window.TFS_T(k)) || ""; }; // testo tradotto di una chiave (js/i18n/)
   // scrive nell'elemento il testo di una chiave e lo segue al cambio lingua; chiave vuota = nessun testo
   function setK(el, key) { if (key) { el.setAttribute("data-i18n", key); el.textContent = TT(key); } else { el.removeAttribute("data-i18n"); el.textContent = ""; } }
   function dname(u) { return u.nk ? (TT(u.nk) || u.name.replace(/ [A-Z]$/, "")) + (u.sfx || "") : u.name; } // nome mostrato (i mostri si traducono, i personaggi no)
@@ -263,7 +263,7 @@ var NGB = (function () {
     if (!heroes.some(alive)) { await defeat(run); return "end"; }
   }
   function showResult(title, text, text2, btn, fn) {
-    setK($("res-title"), title); setK($("res-text"), text); setK($("res-text2"), text2); setK($("res-btn"), btn); // sono chiavi di js/i18n.js
+    setK($("res-title"), title); setK($("res-text"), text); setK($("res-text2"), text2); setK($("res-btn"), btn); // sono chiavi di js/i18n/
     $("res-btn").onclick = function () { $("res-btn").onclick = null; fn(); };
     $("result").classList.add("is-open"); $("res-btn").focus({ preventScroll: true });
   }

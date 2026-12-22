@@ -1,6 +1,6 @@
 /* Logica solo della pagina "Storie nascoste" (controllo dispositivo e titolo della scheda sono in ../js/page.js).
    Benvenuto con il titolo e "Clicca per entrare"; la lente rotonda gira da sola sulla pagina fin da subito (anche prima del click): le frasi
-   (teorie sul sito stesso, testi in js/i18n.js, chiavi sn.p1...) sono invisibili e si leggono solo dentro la lente.
+   (teorie sul sito stesso, testi in js/i18n/, chiavi sn.p1...) sono invisibili e si leggono solo dentro la lente.
    Quando la lente passa su una frase la segue tutta, da sinistra a destra, poi riprende a girare; la frase appena letta, quando la lente
    si è allontanata, viene sostituita da un'altra in un altro punto. */
 

@@ -14,10 +14,6 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var SIDE_KEY = "tfs.tv.side"; // lato dei giochi
-  var QUIET_KEY = "tfs.tv.quiet"; // lettura tranquilla
-  var ZOOM_KEY = "tfs.tv.zoom"; // grandezza del testo
-  var ZOOMS = ["0.75", "1", "1.25"];
 
   var genres = [];
   var games = [];
@@ -42,10 +38,7 @@
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
   function entered() { return page.classList.contains("is-entered"); }
 
-  function label(el, key) {
-    el.setAttribute("data-i18n", key);
-    el.textContent = tr(key);
-  }
+  var label = window.TFS_READING.label;
 
   /* ---------- testi nella lingua del sito ---------- */
 
@@ -256,14 +249,6 @@
 
   /* ---------- lettura ---------- */
 
-  function textLang(data) {
-    var code = document.documentElement.lang || "";
-    if (data.testi[code]) return code;
-    var base = code.split("-")[0];
-    var near = Object.keys(data.testi).filter(function (k) { return k.split("-")[0] === base; })[0];
-    return near || data.lingua;
-  }
-
   function placeholder() {
     els.rbody.textContent = "";
     var p = document.createElement("p");
@@ -281,15 +266,7 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         if (key !== gameId + "/" + theoryIdx) return;
-        var code = textLang(data);
-        els.rbody.textContent = "";
-        data.testi[code].forEach(function (testo) {
-          if (testo === "---") { els.rbody.appendChild(document.createElement("hr")); return; }
-          var p = document.createElement("p");
-          p.lang = code;
-          p.textContent = testo;
-          els.rbody.appendChild(p);
-        });
+        window.TFS_READING.fillText(els.rbody, data);
       })
       .catch(function () { if (key === gameId + "/" + theoryIdx) placeholder(); });
   }
@@ -417,151 +394,19 @@
     refresh();
   });
 
-  /* ---------- aspetto: lato, grandezza del testo, lettura tranquilla (come in Racconti brevi) ---------- */
+  /* ---------- aspetto: lato, grandezza del testo, lettura tranquilla (../js/reading.js, come in Racconti brevi) ---------- */
 
-  function remember(key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* ignora */ } }
-  function recall(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
-
-  var quietBtn = document.getElementById("tv-quiet");
-  var fan = document.getElementById("tv-zoom");
-  var zoom = "1";
-  var quiet = false;
-  var mouse = null;
-  var pressed = false;
-
-  // Zone che in lettura tranquilla spariscono, ognuna per conto suo: resta solo il testo al centro
-  var ZONES = [
-    ".lang",
-    ".music",
-    ".round-link--discord, .round-link--twitch, .round-link--coffee, .round-link--home",
-    ".round-link--info, .round-link--steam, .round-link--timeline",
-    ".site-footer",
-    "#tv-head, #tv-genres, #tv-panel",
-    "#tv-opts"
-  ];
-
-  function zoomText(value) { return "\u00d7" + Number(value).toLocaleString(document.documentElement.lang || "en"); }
-
-  function lookName() {
-    var name = document.getElementById("tv-look-name");
-    name.removeAttribute("data-i18n");
-    name.textContent = tr("rb.textSize") + " " + zoomText(zoom) + " - " + tr(ui.classList.contains("is-flipped") ? "tv.listToLeft" : "tv.listToRight");
-    label(document.getElementById("tv-quiet-name"), quiet || quietBtn.matches(":hover, :focus-visible") ? "rb.quiet" : "rb.allVisible");
-  }
-
-  function setZoom(value, save) {
-    zoom = ZOOMS.indexOf(value) < 0 ? "1" : value;
-    els.reader.style.setProperty("--tv-zoom", zoom);
-    Array.prototype.forEach.call(fan.querySelectorAll(".tv__size"), function (b) {
-      var z = b.getAttribute("data-zoom");
-      b.setAttribute("aria-label", zoomText(z));
-      b.setAttribute("aria-checked", z === zoom ? "true" : "false");
-    });
-    var fanBtn = fan.querySelector(".tv__fan");
-    fanBtn.textContent = "A";
-    fanBtn.setAttribute("data-zoom", zoom);
-    lookName();
-    if (save) remember(ZOOM_KEY, zoom);
-  }
-
-  function setSide(right, save) {
-    ui.classList.toggle("is-flipped", right);
-    label(document.getElementById("tv-side-name"), right ? "tv.listToLeft" : "tv.listToRight");
-    lookName();
-    if (save) remember(SIDE_KEY, right ? "right" : "left");
-  }
-
-  // Lo scambio non fa attraversare il centro alle colonne: svaniscono dove sono (mezzo secondo) e ricompaiono dall'altra parte
-  var swapping = false;
-  function swapSides() {
-    if (swapping) return;
-    var right = !ui.classList.contains("is-flipped");
-    var parts = ["tv-head", "tv-panel", "tv-opts"].map(function (id) { return document.getElementById(id); });
-    if (reduceMotion || !parts[0].animate) { setSide(right, true); return; }
-    swapping = true;
-    var out = parts.map(function (el) { return el.animate({ opacity: 0 }, { duration: 500, fill: "forwards" }); });
-    out[0].onfinish = function () {
-      setSide(right, true);
-      parts.forEach(function (el, i) {
-        out[i].cancel();
-        var back = el.animate([{ opacity: 0 }, { opacity: getComputedStyle(el).opacity }], { duration: 500 });
-        if (!i) back.onfinish = function () { swapping = false; };
-      });
-    };
-  }
-
-  function over(nodes) {
-    if (!mouse) return false;
-    var box = null;
-    nodes.forEach(function (node) {
-      [node].concat(Array.prototype.slice.call(node.querySelectorAll("*"))).forEach(function (el) {
-        if (el.classList.contains("site-footer")) return;
-        var r = el.getBoundingClientRect();
-        if (!r.width || !r.height || getComputedStyle(el).visibility === "hidden") return;
-        box = box
-          ? { l: Math.min(box.l, r.left), t: Math.min(box.t, r.top), r: Math.max(box.r, r.right), b: Math.max(box.b, r.bottom) }
-          : { l: r.left, t: r.top, r: r.right, b: r.bottom };
-      });
-    });
-    var pad = window.innerWidth / 96;
-    return !!box && mouse.x >= box.l - pad && mouse.x <= box.r + pad && mouse.y >= box.t - pad && mouse.y <= box.b + pad;
-  }
-
-  function updateZones() {
-    if (!quiet || !entered() || pressed) return;
-    ZONES.forEach(function (selector) {
-      var nodes = Array.prototype.slice.call(document.querySelectorAll(selector));
-      var keep = over(nodes) || nodes.some(function (n) {
-        return n.matches(":focus-visible") || n.querySelector(":focus-visible") || n.querySelector("[aria-expanded=true]");
-      });
-      nodes.forEach(function (n) {
-        n.classList.add("tv-calm");
-        n.classList.toggle("is-away", !keep);
-      });
-    });
-  }
-
-  function applyQuiet() {
-    quietBtn.setAttribute("aria-pressed", quiet ? "true" : "false");
-    lookName();
-    if (quiet) { updateZones(); return; }
-    var calm = Array.prototype.slice.call(document.querySelectorAll(".tv-calm"));
-    calm.forEach(function (n) { n.classList.remove("is-away"); });
-    window.setTimeout(function () {
-      if (!quiet) calm.forEach(function (n) { n.classList.remove("tv-calm"); });
-    }, 600);
-  }
-
-  function track(e) {
-    if (e.pointerType === "touch") return;
-    mouse = { x: e.clientX, y: e.clientY };
-    updateZones();
-  }
-  document.addEventListener("pointermove", track);
-  document.addEventListener("pointerdown", function (e) { track(e); pressed = true; });
-  document.addEventListener("pointerup", function () { pressed = false; updateZones(); });
-  document.addEventListener("pointercancel", function () { pressed = false; });
-  document.documentElement.addEventListener("pointerleave", function () { mouse = null; updateZones(); });
-  document.addEventListener("focusin", updateZones);
-  document.addEventListener("focusout", function () { window.setTimeout(updateZones, 0); });
-
-  quietBtn.addEventListener("click", function () {
-    quiet = !quiet;
-    remember(QUIET_KEY, quiet ? "1" : "0");
-    applyQuiet();
-  });
-  fan.addEventListener("click", function (e) {
-    var b = e.target.closest(".tv__size");
-    if (b) setZoom(b.getAttribute("data-zoom"), true);
-  });
-  document.getElementById("tv-side").addEventListener("click", swapSides);
-  [quietBtn, fan, document.getElementById("tv-side")].forEach(function (el) {
-    ["pointerenter", "pointerleave", "focusin", "focusout"].forEach(function (type) {
-      el.addEventListener(type, function () { window.setTimeout(lookName, 0); });
-    });
+  var reading = window.TFS_READING.setup({
+    page: "tv",
+    ui: ui,
+    reader: els.reader,
+    entered: entered,
+    sideParts: ["tv-head", "tv-panel", "tv-opts"],
+    zones: ["#tv-head, #tv-genres, #tv-panel", "#tv-opts"],
+    sideKeys: { toLeft: "tv.listToLeft", toRight: "tv.listToRight" }
   });
   // la pagina si apre con la lettura tranquilla già accesa, se era scelta
-  new MutationObserver(function () { if (entered()) applyQuiet(); }).observe(page, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(function () { if (entered()) reading.applyQuiet(); }).observe(page, { attributes: true, attributeFilter: ["class"] });
 
   /* ---------- avvio ---------- */
 
@@ -576,14 +421,8 @@
     renderDots();
     renderList();
     refresh();
-    setZoom(zoom, false);
+    reading.refresh();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-
-  setSide(recall(SIDE_KEY) === "right", false);
-  quiet = recall(QUIET_KEY) === "1";
-  quietBtn.setAttribute("aria-pressed", quiet ? "true" : "false");
-  setZoom(recall(ZOOM_KEY), false);
-  lookName();
 
   fetch("teorie.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
