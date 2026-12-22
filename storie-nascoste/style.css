@@ -160,7 +160,7 @@ body:lang(ko) .sn__mag span {
   margin: 0;
   text-align: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.45833vw; /* 28 px */
+  font-size: 1.56250vw;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -172,8 +172,8 @@ body:lang(ko) .sn__mag span {
 .sn__rod {
   position: absolute;
   top: 9.6875vw; /* 186 px: i pomelli partono 50 px sotto il lettore musicale */
-  height: 0.72917vw; /* 14 px */
-  border-radius: 0.36458vw;
+  height: 0.78125vw; /* 15 px */
+  border-radius: 0.39063vw;
   background: linear-gradient(rgba(var(--t-light-rgb), 0.7), rgba(var(--t-light-rgb), 0.25));
   box-shadow: 0 0.3125vw 0.9375vw rgba(0, 0, 0, 0.6);
   z-index: 3;
@@ -184,8 +184,8 @@ body:lang(ko) .sn__mag span {
   content: "";
   position: absolute;
   top: -0.3125vw;
-  width: 1.35417vw; /* 26 px */
-  height: 1.35417vw;
+  width: 1.30208vw; /* 25 px */
+  height: 1.30208vw;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, var(--t-bright), rgba(var(--t-light-rgb), 0.45));
 }
@@ -274,7 +274,7 @@ body:lang(ko) .sn__mag span {
   transform: translateX(-50%);
   white-space: nowrap;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.14583vw; /* 22 px */
+  font-size: 1.04167vw;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -337,7 +337,7 @@ body:lang(ko) .sn__mag span {
 .sn__tab {
   padding: 0.20833vw 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.14583vw; /* 22 px */
+  font-size: 1.04167vw;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--t-dim);
@@ -353,7 +353,7 @@ body:lang(ko) .sn__mag span {
 .sn__rline {
   margin: 0.52083vw 0 1.5625vw;
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-size: 0.9375vw; /* 18 px */
+  font-size: 1.04167vw;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--t-dim);

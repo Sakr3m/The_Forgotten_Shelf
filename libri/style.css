@@ -146,15 +146,15 @@
   top: 0;
   bottom: 0;
   left: 0;
-  right: 0.625vw; /* 12 px: lo spessore che si vede a destra */
+  right: 0.52083vw; /* 10 px: lo spessore che si vede a destra */
 }
 
-/* Prima pagina: rientra di 12 px dentro il piatto posteriore */
+/* Prima pagina: rientra di 10 px dentro il piatto posteriore */
 .bk__leaf {
-  top: 0.625vw;
-  bottom: 0.625vw;
+  top: 0.52083vw;
+  bottom: 0.52083vw;
   left: 0;
-  right: 0.625vw;
+  right: 0.52083vw;
 }
 
 .bk__flip {
@@ -212,7 +212,7 @@
   top: 0;
   bottom: 0;
   left: 0;
-  width: 1.45833vw; /* 28 px */
+  width: 1.5625vw; /* 30 px */
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.7), rgba(255, 255, 255, 0.1) 35%, rgba(0, 0, 0, 0.1) 62%, rgba(0, 0, 0, 0.7) 82%, rgba(255, 255, 255, 0.1));
 }
 
@@ -643,7 +643,7 @@
 .bk__card-title {
   margin: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.14583vw; /* 22 px */
+  font-size: 1.04167vw;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -658,13 +658,13 @@
   align-items: baseline;
   gap: 0.625vw;
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-size: 0.83333vw; /* 16 px */
+  font-size: 0.78125vw;
   color: var(--t-dim);
 }
 
 .bk__tag {
   font-weight: 500;
-  font-size: 0.72917vw; /* 14 px */
+  font-size: 0.78125vw;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--genre-text);
@@ -678,14 +678,16 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.3125vw 1.25vw; /* 6 px tra le righe, 24 px tra i numeri */
+  gap: 0.26042vw 1.30208vw; /* 5 px tra le righe, 25 px tra i numeri */
 }
 
 .bk__dot {
-  min-width: 1.25vw;
-  padding: 0 0.15625vw 0.15625vw;
+  box-sizing: border-box;
+  width: 1.5625vw;   /* 30 x 35 */
+  height: 1.82292vw;
+  padding: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.25vw; /* 24 px */
+  font-size: 1.30208vw;
   font-weight: 700;
   font-variant-numeric: lining-nums;
   line-height: 1.2;

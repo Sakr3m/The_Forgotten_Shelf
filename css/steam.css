@@ -31,7 +31,7 @@
 
 .st__title {
   margin: 0 0 0.72917vw;
-  font-size: 1.25vw; /* 24 px */
+  font-size: 1.30208vw;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -91,7 +91,7 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis; /* i titoli lunghi non allungano la scheda */
-  font-size: 1.09vw; /* 21 px */
+  font-size: 1.04167vw;
   font-weight: 600;
 }
 
@@ -100,7 +100,7 @@
   white-space: nowrap;
   text-overflow: ellipsis; /* una riga sola: le schede restano uguali nelle due colonne */
   opacity: 0.7;
-  font-size: 0.89vw; /* 17 px */
+  font-size: 0.78125vw;
   font-weight: 400;
 }
 
@@ -114,7 +114,7 @@
 .st__was {
   display: flex;
   gap: 0.3125vw;
-  font-size: 0.89vw;
+  font-size: 0.78125vw;
   font-weight: 400;
 }
 
@@ -128,12 +128,12 @@
 
 .st__now {
   color: #66c0f4; /* azzurro di Steam */
-  font-size: 1.09vw;
+  font-size: 1.04167vw;
   font-weight: 600;
 }
 
 .st__msg {
   margin: 0;
-  font-size: 0.9375vw;
+  font-size: 1.04167vw;
   opacity: 0.7;
 }

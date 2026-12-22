@@ -214,3 +214,6 @@
   letter-spacing: 0.2em;
 }
 
+
+/* la sigla della lingua: 15 px; il riquadro resta misurato sulla sua unita di 16 px */
+#lang-current { font-size: 0.9375em; }

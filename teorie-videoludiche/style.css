@@ -628,7 +628,7 @@ body:lang(ko) .tv__phrase {
   display: block;
   margin-top: 0.3125vw;
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-size: 0.57292vw; /* 11 px */
+  font-size: 0.52083vw;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--genre);
@@ -668,7 +668,7 @@ body:lang(ko) .tv__phrase {
   max-width: 7.8125vw; /* 150 px */
   font-family: "Fraunces", var(--btn-font, "Fraunces"), var(--serif);
   font-style: italic;
-  font-size: 0.72917vw; /* 14 px */
+  font-size: 0.78125vw;
   line-height: 1.25;
   color: var(--t-bright);
 }
@@ -683,7 +683,7 @@ body:lang(ko) .tv__phrase {
 }
 .tv__star:hover .tv__star-t, .tv__star:focus-visible .tv__star-t { text-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.8); }
 .tv__star--ext i { width: 0.46875vw; height: 0.46875vw; margin-top: 0.3125vw; background: var(--t-light); box-shadow: 0 0 0.46875vw var(--t-light); }
-.tv__star--ext .tv__star-t { font-family: var(--btn-font, "Cormorant Garamond"), var(--serif); font-style: normal; font-weight: 700; font-size: 0.67708vw; color: var(--t-text); }
+.tv__star--ext .tv__star-t { font-family: var(--btn-font, "Cormorant Garamond"), var(--serif); font-style: normal; font-weight: 700; font-size: 0.78125vw; color: var(--t-text); }
 @keyframes tv-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* lettura: sostituisce la costellazione al centro */
@@ -694,7 +694,7 @@ body:lang(ko) .tv__phrase {
   margin-left: -21.09375vw;
   padding: 0 0 0 1.30208vw;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 0.83333vw; /* 16 px */
+  font-size: 0.78125vw;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -724,7 +724,7 @@ body:lang(ko) .tv__phrase {
 }
 .tv__twin { margin: 2.60417vw 0 1.5625vw; }
 .tv__twin:empty { display: none; }
-.tv__twin h3 { margin: 0 0 0.52083vw; font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); font-size: 0.83333vw; letter-spacing: 0.2em; text-transform: uppercase; color: var(--t-dim); }
+.tv__twin h3 { margin: 0 0 0.52083vw; font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); font-size: 0.78125vw; letter-spacing: 0.2em; text-transform: uppercase; color: var(--t-dim); }
 .tv__twin button { display: block; margin: 0; padding: 0.15625vw 0; font-family: var(--btn-font, "Cormorant Garamond"), var(--serif); font-size: 1.04167vw; font-weight: 700; color: var(--t-soft); background: transparent; border: 0; cursor: pointer; text-align: left; }
 .tv__twin button:hover, .tv__twin button:focus-visible { color: var(--t-bright); outline: none; }
 

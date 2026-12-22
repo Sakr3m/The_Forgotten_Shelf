@@ -202,7 +202,7 @@
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  gap: calc(0.57292 * var(--u)); /* 11 px: 50 px di vuoto fra un testo e il successivo */
+  gap: round(nearest, calc(0.52083 * var(--u)), 5px); /* 10 px */
   opacity: 0;
   transition: opacity var(--fade-ms) ease;
 }
@@ -214,7 +214,7 @@
 .ng__item {
   position: relative;
   min-width: calc(36.45833 * var(--u)); /* 700 px; se una scritta è più lunga le voci si allargano tutte insieme (le voci si allungano da sole alla larghezza del menu) */
-  height: calc(3.125 * var(--u)); /* 60 px */
+  height: round(nearest, calc(3.125 * var(--u)), 5px); /* 60 px; rimpicciolita con la finestra resta un multiplo di 5 */
   margin: 0;
   padding: 0 calc(3.90625 * var(--u)) 0 calc(3.90625 * var(--u) + 0.28571em); /* 75 px di margine per lato (i rombi stanno a 20 px dal bordo); l'em compensa lo spazio dopo l'ultima lettera */
   display: flex;
