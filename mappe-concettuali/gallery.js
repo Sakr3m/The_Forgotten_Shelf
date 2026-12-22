@@ -58,6 +58,7 @@
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", E.doc.ex === i);
       b.setAttribute("aria-label", names[i] || "");
+      b.setAttribute("data-tip", mode + i); // per la sua spiegazione (info-tips.js)
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + EXAMPLES.icons[mode][i] + '"/></svg>';
       b.addEventListener("click", function () {
         confirmLoss(function () {
