@@ -420,13 +420,13 @@ body[data-theme="parchment"] {
   white-space: nowrap;
 }
 .ag__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
-.ag__opt-value { display: flex; justify-content: center; margin-top: calc(10 * var(--v)); font-style: italic; color: var(--t-text); }
+.ag__opt-value { display: flex; justify-content: center; height: calc(29 * var(--v)); margin-top: calc(12 * var(--v)); font-style: italic; color: var(--t-text); }
 
 .ag__pals {
   display: flex;
   justify-content: center;
   gap: calc(50 * var(--v));
-  margin-top: calc(25 * var(--v));
+  margin-top: calc(26 * var(--v)); /* 35 px visibili sotto il titolo */
 }
 /* cinque aspetti: tre pallini sopra e due sotto */
 .ag__pals--wrap { flex-wrap: wrap; row-gap: calc(50 * var(--v)); max-width: calc(150 * var(--v)); margin-left: auto; margin-right: auto; }
@@ -471,7 +471,7 @@ body[data-theme="parchment"] {
 /* filetto tra una scelta e l'altra, come in Racconti brevi */
 .ag__orule {
   height: 2px;
-  margin: calc(40 * var(--v)) 0;
+  margin: calc(22 * var(--v)) 0; /* 30 px visibili sopra e sotto */
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
 }
 

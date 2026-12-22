@@ -391,7 +391,7 @@ body:lang(ko) .tv__phrase {
 }
 
 .tv__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
-.tv__opt-value { display: flex; justify-content: center; /* se la riga e' piu' larga della colonna esce da entrambi i lati, non solo a destra */ font-variant-numeric: lining-nums; margin-top: 0.46875vw; font-style: italic; color: var(--t-text); }
+.tv__opt-value { display: flex; justify-content: center; /* se la riga e' piu' larga della colonna esce da entrambi i lati, non solo a destra */ font-variant-numeric: lining-nums; height: 1.51042vw; margin-top: 0.625vw; font-style: italic; color: var(--t-text); }
 
 
 .tv__pals {
@@ -438,7 +438,7 @@ body:lang(ko) .tv__phrase {
 
 .tv__rule {
   height: 2px;
-  margin: 1.61458vw 0 1.66667vw; /* 40 px visibili sopra e sotto */
+  margin: 1.14583vw 0; /* 30 px visibili sopra e sotto */
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
 }
 

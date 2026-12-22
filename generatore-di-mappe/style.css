@@ -308,7 +308,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 
 .mg__gen {
   width: calc(350 * var(--v)); /* larghi quanto la colonna */
-  height: calc(60 * var(--v));
+  height: calc(50 * var(--v));
   font-size: calc(20 * var(--v));
   letter-spacing: 0.2em;
   text-indent: 0.2em;

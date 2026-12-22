@@ -490,7 +490,7 @@
 }
 
 .bk__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
-.bk__opt-value { display: flex; justify-content: center; font-variant-numeric: lining-nums; margin-top: 0.46875vw; font-style: italic; color: var(--t-text); }
+.bk__opt-value { display: flex; justify-content: center; font-variant-numeric: lining-nums; height: 1.51042vw; margin-top: 0.625vw; font-style: italic; color: var(--t-text); }
 .bk__opt-value:lang(ja), .bk__opt-value:lang(zh), .bk__opt-value:lang(ko) { font-style: normal; letter-spacing: 0.1em; } /* senza corsivo */
 
 .bk__pals {
@@ -734,7 +734,7 @@
 /* ---------- Personalizzazione: grandezza del testo (2 livelli, come nell'Agenda) e scambio dei lati (come in Racconti brevi) ---------- */
 .bk__rule {
   height: 2px;
-  margin: 1.61458vw 0 1.66667vw; /* 40 px visibili sopra e sotto */
+  margin: 1.14583vw 0; /* 30 px visibili sopra e sotto */
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
 }
 
