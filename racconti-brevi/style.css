@@ -806,10 +806,3 @@
     animation: none;
   }
 }
-
-
-/* La colonna va da 50 px sotto il lettore musicale a 50 px sopra i pulsanti in basso: le righe tra le sezioni si dividono lo spazio
-   che resta. In fondo si allinea la base delle lettere dell'ultima scritta. */
-.rb__opts { display: flex; flex-direction: column; bottom: calc(6.77083vw - var(--sotto-base, 0.41667vw)); }
-.rb__opts > * { flex: none; }
-.rb__opts > .rb__rule { flex: 1 0 2.08333vw; height: auto; margin: 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent) center / 100% 2px no-repeat; }

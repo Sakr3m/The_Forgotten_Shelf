@@ -1191,17 +1191,6 @@ body[data-theme="parchment"] {
 .ag__rep:focus-visible { outline: none; }
 .ag__rep.is-on::before { background: rgba(var(--t-light-rgb), 0.95); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.6); }
 
-/* La colonna va da 50 px sotto il lettore musicale a 50 px sopra i pulsanti in basso: le righe tra le sezioni si dividono lo spazio
-   che resta. In fondo si allinea la base delle lettere dell'ultima scritta. */
-.ag__opts { display: flex; flex-direction: column; bottom: calc(6.77083vw - var(--sotto-base, 0.41667vw)); }
-.ag__opts > * { flex: none; }
-.ag__opts > .ag__orule { flex: 1 0 2.08333vw; height: auto; margin: 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent) center / 100% 2px no-repeat; }
-
-/* a sinistra c'è solo lo Stile: i quattro pallini, più grandi, occupano tutta la colonna */
-.ag__opts--left > .ag__pals--wrap { flex: 1; flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: space-evenly; gap: 0; margin: 0; max-width: none; width: auto; }
-.ag__opts--left > .ag__pals--wrap .ag__pal { flex: none; width: calc(110 * var(--v)); height: calc(110 * var(--v)); }
-.ag__opts--left > .ag__pals--wrap .ag__pal svg { width: calc(55 * var(--v)); height: calc(55 * var(--v)); }
-
 /* cornici, rombi e rotoli di questi stili sporgono dalle ante: si rientra di altrettanto, così ciò che si vede sta tra 180 e 820 */
 .ag__stage[data-aspect="tfs"] { top: calc(180 * var(--v) + 3.4 * var(--p)); bottom: calc(130 * var(--v) + 3.4 * var(--p)); }
 .ag__stage[data-aspect="niarh"],

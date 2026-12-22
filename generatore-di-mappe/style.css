@@ -215,20 +215,30 @@ html:not(.fonts-loading) .mg__r .mg__l {
 /* nel banco di lavoro la riga sotto la mappa non c'è: i nomi compaiono sopra i pallini */
 .mg.is-editing .mg__note { display: none; }
 
-.mg__note { /* non ha un posto suo: sta dentro i 50 px tra la mappa e i pulsanti in basso, come nell'Agenda */
+/* la stessa frase dell'Agenda, identica: righette, rombi, font e misure. Sta dentro i 50 px tra la mappa e i pulsanti in basso */
+.mg__note {
+  --p: min(0.0520833vw, 0.0925926vh);
   position: absolute;
   top: 100%;
-  left: 0;
-  right: 0;
+  left: 50%;
+  width: calc(1020 * var(--p));
+  transform: translateX(-50%);
   height: calc(50 * var(--v));
+  display: flex;
+  align-items: center;
+  gap: calc(15 * var(--p));
   margin: 0;
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-size: calc(17 * var(--v));
-  line-height: calc(50 * var(--v));
+  font-weight: 400;
   font-style: italic;
+  font-size: calc(20 * var(--p));
+  line-height: calc(25 * var(--p));
   color: rgba(var(--t-text-rgb), 0.8);
-  text-align: center;
 }
+.mg__ln { flex: 1; min-width: calc(30 * var(--p)); height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
+.mg__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
+.mg__dm { flex: none; width: calc(10 * var(--p)); height: calc(10 * var(--p)); background: rgba(var(--t-text-rgb), 0.9); transform: rotate(45deg); }
+.mg__tx { flex: none; max-width: 90%; text-align: center; }
 
 .mg__opts {
   top: calc(180 * var(--v));
@@ -297,7 +307,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 }
 
 .mg__gen {
-  width: calc(260 * var(--v));
+  width: calc(350 * var(--v)); /* larghi quanto la colonna */
   height: calc(55 * var(--v));
   font-size: calc(20 * var(--v));
   letter-spacing: 0.2em;
@@ -330,6 +340,9 @@ html:not(.fonts-loading) .mg__r .mg__l {
   margin: calc(10 * var(--v)) 0;
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
 }
+
+/* sotto Genera e Modifica la riga sta alla stessa distanza che ha sotto le scritte dei pallini (17 px visibili) */
+.mg__gen + .mg__sep { margin-top: calc(17 * var(--v)); }
 
 /* domanda prima di buttare via i ritocchi */
 .mg__ask {
@@ -430,11 +443,3 @@ html:not(.fonts-loading) .mg__r .mg__l {
 
 .mg__rail .mg__pal[aria-expanded="true"],
 .mg__rail .mg__pal.is-on { opacity: 1; color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
-
-/* Le due colonne vanno da 180 a 820: le righe tra le sezioni si dividono lo spazio. A sinistra in fondo c'è una scritta
-   (si allinea la base delle lettere), a destra i pallini dei File. */
-.mg__opts { display: flex; flex-direction: column; bottom: calc(130 * var(--v)); }
-.mg__opts--left { bottom: calc(130 * var(--v) - var(--sotto-base, 0.3125vw)); }
-.mg__opts > * { flex: none; }
-.mg__opts > .mg__sep,
-.mg__opts > .mg__gen + .mg__sep { flex: 1 0 calc(20 * var(--v)); height: auto; margin: 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent) center / 100% 2px no-repeat; }

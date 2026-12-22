@@ -821,23 +821,3 @@
 /* Lista a destra: la striscia colorata sta a destra e l'aura sfuma verso l'interno, cioè verso sinistra */
 .bk__ui.is-flipped .bk__card { background: linear-gradient(to left, var(--genre-soft), rgba(0, 0, 0, 0) 92%); }
 .bk__ui.is-flipped .bk__card.is-on { background: linear-gradient(to left, var(--genre-soft), rgba(0, 0, 0, 0.15) 96%); box-shadow: inset -0.20833vw 0 0 var(--genre-text); }
-
-/* La colonna va da 50 px sotto il lettore musicale a 50 px sopra i pulsanti in basso: le righe tra le sezioni si dividono lo spazio
-   che resta. In fondo si allinea la base delle lettere dell'ultima scritta. */
-.bk__opts { display: flex; flex-direction: column; bottom: calc(6.77083vw - var(--sotto-base, 0.41667vw)); }
-.bk__opts > * { flex: none; }
-.bk__opts > .bk__rule { flex: 1 0 2.08333vw; height: auto; margin: 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent) center / 100% 2px no-repeat; }
-
-/* guida a destra della lista, con un rombo ai due capi come la barra di Racconti brevi: la colonna arriva a 50 px dai pulsanti */
-.bk__panel { padding-right: 1.30208vw; }
-.bk__panel::before,
-.bk__panel::after { content: ""; position: absolute; right: 0; width: 0.52083vw; pointer-events: none; }
-.bk__panel::before { top: 0.41667vw; bottom: 0.41667vw; background: linear-gradient(rgba(var(--t-main-rgb), 0.22), rgba(var(--t-main-rgb), 0.22)) center / 2px 100% no-repeat; }
-.bk__panel::after {
-  top: 0;
-  bottom: 0;
-  background:
-    linear-gradient(rgba(var(--t-main-rgb), 0.8), rgba(var(--t-main-rgb), 0.8)) top / 100% 0.52083vw no-repeat,
-    linear-gradient(rgba(var(--t-main-rgb), 0.8), rgba(var(--t-main-rgb), 0.8)) bottom / 100% 0.52083vw no-repeat;
-  clip-path: polygon(50% 0, 100% 0.26042vw, 50% 0.52083vw, 50% calc(100% - 0.52083vw), 100% calc(100% - 0.26042vw), 50% 100%, 0 calc(100% - 0.26042vw), 50% calc(100% - 0.52083vw), 50% 0.52083vw, 0 0.26042vw);
-}
