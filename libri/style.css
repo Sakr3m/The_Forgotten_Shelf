@@ -630,11 +630,11 @@
   margin: 0 0 1.04167vw;
   padding: 0.78125vw 0.9375vw 0.66667vw;
   text-align: center;
-  background: linear-gradient(to right, var(--genre-aura, var(--genre-soft)), rgba(0, 0, 0, 0) 92%);
+  background: linear-gradient(to right, var(--genre-soft), rgba(0, 0, 0, 0) 92%);
   transition: box-shadow 0.25s ease, background 0.25s ease;
 }
 
-.bk__card.is-on { background: linear-gradient(to right, var(--genre-aura, var(--genre-soft)), rgba(0, 0, 0, 0.15) 96%); box-shadow: inset 0.20833vw 0 0 var(--genre-bar, var(--genre-text)); }
+.bk__card.is-on { background: linear-gradient(to right, var(--genre-soft), rgba(0, 0, 0, 0.15) 96%); box-shadow: inset 0.20833vw 0 0 var(--genre-text); }
 
 .bk__card-title {
   margin: 0;
@@ -711,7 +711,7 @@
 }
 .bk__dot-name:lang(ja), .bk__dot-name:lang(zh), .bk__dot-name:lang(ko) { font-style: normal; letter-spacing: 0.1em; }
 
-[data-genre="psyhorror"] { --genre: #7b4aa3; --genre-text: #b583e0; --genre-soft: rgba(123, 74, 163, 0.34); --genre-aura: rgba(138, 80, 196, 0.55); --genre-bar: #9a5ad6; }
+[data-genre="psyhorror"] { --genre: #8f0f1a; --genre-text: #d0353c; --genre-soft: rgba(143, 15, 26, 0.40); } /* horror psicologico: stesso rosso dell'horror di Racconti brevi */
 
 /* La frase torna al posto del libro (pulsante "Libri"): il libro svanisce, la frase compare, in 1 s */
 .bk.is-entered.is-intro .bk__intro {
