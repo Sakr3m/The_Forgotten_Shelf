@@ -40,10 +40,10 @@ window.TFS_CONFIG = {
   },
 
   // Finestra Steam (js/steam.js): false = pulsante spento e barrato. Perle nascoste in steam/perle.json,
-  // saldi dal Worker Cloudflare (per ora quello della vecchia versione).
+  // saldi dal Worker Cloudflare: i più venduti tra i giochi scontati.
   steam: {
     enabled: false,
-    endpoint: "https://the-forgotten-shelf.sl-eternal-lux.workers.dev/steam-specials"
+    endpoint: "https://the-forgotten-shelf.sl-eternal-lux.workers.dev/steam-top"
   },
 
   // Lettore musicale. I brani stanno su Cloudflare R2: per aggiungerne uno basta una riga qui sotto

@@ -214,7 +214,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "tl.spoiler": "含剧透（包括结局）。",
   "tl.year": "第{n}年",
   "steam.close": "关闭",
-  "steam.sale": "正在特惠",
+  "steam.sale": "特惠热销游戏",
   "steam.gems": "独立游戏遗珠",
   "steam.soon": "遗珠即将上架。",
   "steam.loading": "加载中……",

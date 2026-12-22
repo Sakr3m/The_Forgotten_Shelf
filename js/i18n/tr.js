@@ -214,7 +214,7 @@ window.TFS_I18N.strings["tr"] = {
   "tl.spoiler": "Final dahil spoiler içerir.",
   "tl.year": "{n}. yıl",
   "steam.close": "Kapat",
-  "steam.sale": "Şu anda indirimde",
+  "steam.sale": "İndirimdeki çok satanlar",
   "steam.gems": "Gizli indie cevherler",
   "steam.soon": "Gizli cevherler yakında geliyor.",
   "steam.loading": "Yükleniyor…",

@@ -214,7 +214,7 @@ window.TFS_I18N.strings["es"] = {
   "tl.spoiler": "Contiene spoilers, final incluido.",
   "tl.year": "Año {n}",
   "steam.close": "Cerrar",
-  "steam.sale": "De oferta ahora",
+  "steam.sale": "Los más vendidos en oferta",
   "steam.gems": "Joyas indie ocultas",
   "steam.soon": "Las joyas ocultas están por llegar.",
   "steam.loading": "Cargando…",

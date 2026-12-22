@@ -214,7 +214,7 @@ window.TFS_I18N.strings["ja"] = {
   "tl.spoiler": "結末を含むネタバレがあります。",
   "tl.year": "{n}年",
   "steam.close": "閉じる",
-  "steam.sale": "今セール中",
+  "steam.sale": "セール中の売れ筋",
   "steam.gems": "隠れたインディーの名作",
   "steam.soon": "隠れた名作はまもなく登場します。",
   "steam.loading": "読み込み中…",

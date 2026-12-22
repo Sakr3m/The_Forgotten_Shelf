@@ -1,5 +1,5 @@
 /* Finestra Steam: sopra la pagina scurita, perle nascoste indie a sinistra e giochi in saldo a destra.
-   Saldi: rotta /steam-specials del Worker Cloudflare della vecchia versione (indirizzo in config.js: steam.endpoint).
+   Saldi: rotta /steam-top del Worker Cloudflare, i più venduti tra gli scontati (indirizzo in config.js: steam.endpoint).
    Perle: steam/perle.json (formato in steam/README.md). Testi in js/i18n/ (chiavi steam.*), aspetto in css/steam.css.
    Apertura e chiusura in js/overlay.js. Il pulsante resta spento finché config.js ha steam.enabled = false. */
 
@@ -26,15 +26,6 @@
     if (text !== undefined) el.textContent = text;
     if (parent) parent.appendChild(el);
     return el;
-  }
-
-  function pickRandom(list, n) {
-    var copy = list.slice();
-    for (var i = copy.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var x = copy[i]; copy[i] = copy[j]; copy[j] = x;
-    }
-    return copy.slice(0, n);
   }
 
   function price(cents, currency) {
@@ -100,7 +91,7 @@
     getJson(cfg.endpoint)
       .then(function (json) {
         if (!json.items || !json.items.length) throw new Error("vuoto");
-        sales = pickRandom(json.items, SHOWN);
+        sales = json.items.slice(0, SHOWN); // già in ordine di vendite
         failed = false;
         loadedAt = started;
       })

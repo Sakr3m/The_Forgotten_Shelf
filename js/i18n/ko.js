@@ -214,7 +214,7 @@ window.TFS_I18N.strings["ko"] = {
   "tl.spoiler": "결말을 포함한 스포일러가 있습니다.",
   "tl.year": "{n}년",
   "steam.close": "닫기",
-  "steam.sale": "지금 할인 중",
+  "steam.sale": "할인 중인 인기 판매작",
   "steam.gems": "숨은 인디 명작",
   "steam.soon": "숨은 명작이 곧 찾아옵니다.",
   "steam.loading": "불러오는 중…",
