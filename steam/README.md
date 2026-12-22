@@ -5,9 +5,10 @@ l'interruttore e l'indirizzo dei saldi in `js/config.js` (`steam`).
 Per vederla col pulsante ancora spento: aggiungere `?steam=anteprima` in fondo all'indirizzo di una pagina.
 
 - Saldi (a destra): rotta `/steam-specials` del Worker `the-forgotten-shelf`, lo stesso della vecchia versione.
-- Perle nascoste (a sinistra): `perle.json`, ne escono 8: quelle con `"fisso": true` sempre in cima, le altre a caso.
-  Ogni voce: `{ "appid": 1119980, "titolo": "In Sound Mind" }` (controllare l'appid sulla pagina Steam del gioco)
-  (la copertina si ricava dall'appid). Niente prezzi scritti a mano: invecchiano.
+- Perle nascoste (a sinistra): `perle.json`, ne escono 8 a caso, tutte alla pari. Solo giochi conosciuti per esperienza dall'autore del sito.
+  Ogni voce: `{ "appid": 1119980, "titolo": "In Sound Mind" }` (controllare l'appid sulla pagina Steam del gioco).
+  La copertina si ricava dall'appid; se per un gioco recente non compare, aggiungere `"cover": "<indirizzo>"`.
+  Niente prezzi scritti a mano: invecchiano.
 
 Da rifare in seguito (Worker e database, solo per questa versione del sito): prezzi veri anche per le perle,
 generi nella lingua del sito, mi piace, segnalazione bug.

@@ -113,13 +113,7 @@
   function loadGems() {
     if (gems) return;
     getJson(base + "steam/perle.json")
-      .then(function (json) {
-        // le voci "fisso" stanno sempre in cima, le altre si pescano a caso
-        var all = json.perle || [];
-        var pinned = all.filter(function (g) { return g.fisso; });
-        var rest = all.filter(function (g) { return !g.fisso; });
-        gems = pinned.concat(pickRandom(rest, SHOWN - pinned.length));
-      })
+      .then(function (json) { gems = pickRandom(json.perle || [], SHOWN); })
       .catch(function () { /* si riprova alla prossima apertura */ })
       .then(render);
   }
