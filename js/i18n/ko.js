@@ -199,7 +199,7 @@ window.TFS_I18N.strings["ko"] = {
   "cm.title": "맵",
   "cm.mind": "마인드",
   "cm.concept": "개념",
-  "cm.choose": "두 맵 중 하나를 클릭하세요",
+  "cm.choose": "버튼을 클릭해 입장하세요",
   "cm.new": "새 맵",
   "cm.map": "종류",
   "cm.mindMap": "마인드맵",
