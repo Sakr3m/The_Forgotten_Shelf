@@ -65,9 +65,14 @@
 
   /* ---------- generi (pulsanti a pillola) ---------- */
 
+  function sortedGenres() { // in ordine alfabetico nella lingua del sito
+    var coll = new Intl.Collator(document.documentElement.lang || "en");
+    return genres.slice().sort(function (a, b) { return coll.compare(L(a.nome), L(b.nome)); });
+  }
+
   function renderGenres() {
     els.pills.textContent = "";
-    genres.forEach(function (g) {
+    sortedGenres().forEach(function (g) {
       var b = document.createElement("button");
       b.className = "tv__pill" + (g.id === genreId ? " is-on" : "");
       b.type = "button";
@@ -394,7 +399,7 @@
     .then(function (data) {
       genres = (data && data.generi) || [];
       games = ((data && data.giochi) || []).filter(function (g) { return g.teorie && g.teorie.length; });
-      if (genres.length) genreId = genres[0].id;
+      if (genres.length) genreId = sortedGenres()[0].id;
       renderGenres();
       renderList();
       refresh();
