@@ -367,7 +367,6 @@
   actions.addEventListener("focusout", function () { actionName.textContent = ""; });
 
   document.getElementById("mg-generate").addEventListener("click", function () { generate(); });
-  document.getElementById("mg-undo").addEventListener("click", undoLast);
 
   function download(blob, name) {
     var a = document.createElement("a");
@@ -398,11 +397,14 @@
     if (!f) return;
     f.text().then(function (text) {
       var d = JSON.parse(text), w = unpack(d);
-      undo.push({ world: world, edited: edited });
-      edited = true;
-      if (M.STYLES[d.style]) opts.style = d.style;
-      setWorld(w);
-      sync();
+      // se ci sono ritocchi a mano si chiede prima: il file sostituisce la mappa
+      confirmLoss(function () {
+        undo.push({ world: world, edited: edited });
+        edited = true;
+        if (M.STYLES[d.style]) opts.style = d.style;
+        setWorld(w);
+        sync();
+      });
     }).catch(function () {
       note.textContent = t("mg.badFile");
       window.setTimeout(caption, 4000);
