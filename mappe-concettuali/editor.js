@@ -15,14 +15,13 @@
   var ask = document.getElementById("cm-ask");
 
   var ST = { bg: "#000000", line: "#ffffff" }; // la lavagna è sempre nera; riquadri, linee e scritte bianchi
-  var COLORS = [null, "#b4553a", "#4f7a45", "#3d6f9e"];
   var FONT = '"Cormorant Garamond", Georgia, serif';
 
   function t(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
 
   // ---------- dati ----------
   var state = { mode: "mind", docs: {} };
-  var doc;                       // mappa in uso: { nodes: [{id,x,y,text,color,parent,side}], edges: [{id,a,b,label}], next, manual }
+  var doc;                       // mappa in uso: { nodes: [{id,x,y,text,parent,side}], edges: [{id,a,b,label}], next, manual }
   var sel = null;                // { type: "node" | "edge", id }
   var view = { x: 0, y: 0, z: 1 };
   var history = { mind: [], concept: [] }, future = { mind: [], concept: [] };
@@ -30,7 +29,7 @@
 
   function emptyDoc(mode) {
     var d = { nodes: [], edges: [], next: 1, manual: false };
-    if (mode === "mind") d.nodes.push({ id: d.next++, x: 0, y: 0, text: "", color: 0, parent: 0, side: 0 });
+    if (mode === "mind") d.nodes.push({ id: d.next++, x: 0, y: 0, text: "", parent: 0, side: 0 });
     return d;
   }
 
@@ -41,7 +40,7 @@
     d.nodes.forEach(function (n) {
       if (!n || typeof n.text !== "string" || !isFinite(n.x) || !isFinite(n.y) || !(n.id > 0) || ids[n.id]) throw new Error("bad");
       ids[n.id] = true;
-      out.nodes.push({ id: n.id | 0, x: +n.x, y: +n.y, text: n.text.slice(0, 120), color: COLORS[n.color] ? n.color | 0 : 0, parent: n.parent | 0, side: n.side < 0 ? -1 : n.side > 0 ? 1 : 0 });
+      out.nodes.push({ id: n.id | 0, x: +n.x, y: +n.y, text: n.text.slice(0, 120), parent: n.parent | 0, side: n.side < 0 ? -1 : n.side > 0 ? 1 : 0 });
       out.next = Math.max(out.next, (n.id | 0) + 1);
     });
     (Array.isArray(d.edges) ? d.edges : []).forEach(function (e) {
@@ -132,9 +131,6 @@
     return { w: Math.max(isRoot(n) ? 150 : 100, w + 36), h: lines.length * fs * 1.2 + 22, lines: lines, fs: fs };
   }
 
-  // colore di un concetto: quello scelto, altrimenti quello della tipologia
-  function colorOf(n) { return COLORS[n.color] || null; }
-
   // ---------- disposizione ----------
   function layoutMind() {
     var r = root();
@@ -219,7 +215,7 @@
       side = count["1"] <= count["-1"] ? 1 : -1;
     }
     var sib = kids(parent.id).filter(function (k) { return k.side === side; });
-    var n = { id: doc.next++, x: parent.x + side * 220, y: sib.length ? Math.max.apply(null, sib.map(function (k) { return k.y; })) + 70 : parent.y, text: "", color: 0, parent: parent.id, side: side };
+    var n = { id: doc.next++, x: parent.x + side * 220, y: sib.length ? Math.max.apply(null, sib.map(function (k) { return k.y; })) + 70 : parent.y, text: "", parent: parent.id, side: side };
     doc.nodes.push(n);
     relayout();
     sel = { type: "node", id: n.id };
@@ -229,7 +225,7 @@
 
   function addConcept(x, y, from) {
     remember();
-    var n = { id: doc.next++, x: x, y: y, text: "", color: 0, parent: 0, side: 0 };
+    var n = { id: doc.next++, x: x, y: y, text: "", parent: 0, side: 0 };
     doc.nodes.push(n);
     var e = null;
     if (from) { e = { id: doc.next++, a: from, b: n.id, label: "" }; doc.edges.push(e); }
@@ -417,7 +413,7 @@
         if (!p) return;
         var side = n.x < p.x ? -1 : 1;
         var x1 = p.x + side * (p.parent ? box(p).w / 2 : 0), x2 = n.x - side * box(n).w / 2, mx = (x1 + x2) / 2;
-        c.strokeStyle = colorOf(n) || ST.line;
+        c.strokeStyle = ST.line;
         c.lineWidth = p.parent ? 3 : 5;
         c.beginPath();
         c.moveTo(x1, p.y);
@@ -451,12 +447,12 @@
       }
     });
     doc.nodes.forEach(function (n) {
-      var b = box(n), color = colorOf(n), on = ui && sel && sel.type === "node" && sel.id === n.id;
+      var b = box(n), on = ui && sel && sel.type === "node" && sel.id === n.id;
       var x = n.x - b.w / 2, y = n.y - b.h / 2;
       roundRect(c, x, y, b.w, b.h, state.mode === "mind" ? Math.min(b.h / 2, 24) : 8);
       c.fillStyle = ST.bg;
       c.fill();
-      c.strokeStyle = color || ST.line;
+      c.strokeStyle = ST.line;
       c.lineWidth = isRoot(n) ? 4 : 2.5;
       c.stroke();
       if (on) {
@@ -651,11 +647,6 @@
     buttons.forEach(function (b) {
       var act = b.getAttribute("data-act");
       if (b.hasAttribute("data-mode")) b.setAttribute("aria-checked", b.getAttribute("data-mode") === state.mode);
-      if (b.hasAttribute("data-color")) {
-        b.disabled = !n;
-        if (n) b.setAttribute("aria-checked", +b.getAttribute("data-color") === n.color);
-        else b.removeAttribute("aria-checked");
-      }
       if (act === "sibling") { b.hidden = !mind; b.disabled = !n || !n.parent; }
       if (act === "link") { b.hidden = mind; b.disabled = doc.nodes.length < 1; b.setAttribute("aria-pressed", linking); }
       if (act === "delete") b.disabled = !sel || !!(n && isRoot(n));
@@ -730,11 +721,6 @@
       closeEdit(true);
       if (b.disabled) return;
       if (b.hasAttribute("data-mode")) return setMode(b.getAttribute("data-mode"));
-      if (b.hasAttribute("data-color")) {
-        var n = selNode();
-        if (n) { remember(); n.color = +b.getAttribute("data-color"); changed(); }
-        return;
-      }
       ACTIONS[b.getAttribute("data-act")]();
     });
   });
