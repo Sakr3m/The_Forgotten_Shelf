@@ -383,7 +383,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 /* ---------- Banco di lavoro (modalità modifica): un riquadro che prende quasi tutta la pagina ---------- */
 .mg.is-entered.is-editing .mg__stage {
   position: fixed;
-  inset: calc(10 * var(--v));
+  inset: 25px; /* 25 px esatti dai quattro bordi dello schermo */
   width: auto;
   z-index: 50;
   box-sizing: border-box;
@@ -403,8 +403,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
   gap: calc(50 * var(--v)); /* tra un pallino e l'altro ci sta il suo nome, anche su due righe */
 }
 
-.mg__rail--left { left: calc(50 * var(--v)); }
-.mg__rail--right { right: calc(50 * var(--v)); }
+.mg__rail--left { left: calc(65 * var(--v)); }
+.mg__rail--right { right: calc(65 * var(--v)); }
 .mg__gap { height: 0; }
 
 /* il nome della funzione: scritto sotto il suo pallino, sempre visibile */

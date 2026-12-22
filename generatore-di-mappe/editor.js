@@ -219,6 +219,12 @@
     note.textContent = t("mg.note");
   }
 
+  // il nome sotto i pallini; per il riquadro anche la grandezza in pixel dell'immagine che si scarica (vedi mg-png: il doppio della mappa)
+  function nameOf(b) {
+    var size = b.parentNode.getAttribute("data-opt") === "shape" && M.SHAPES[b.getAttribute("data-value")];
+    return t(b.getAttribute("data-i18n-label")) + (size ? " (" + size[0] * 2 + " \u00d7 " + size[1] * 2 + ")" : "");
+  }
+
   function refresh() {
     groups.forEach(function (box) {
       var key = box.getAttribute("data-opt"), label = box.nextElementSibling;
@@ -227,7 +233,7 @@
       Array.prototype.forEach.call(box.children, function (b) {
         var on = b.getAttribute("data-value") === opts[key];
         b.setAttribute(box.getAttribute("role") === "group" ? "aria-pressed" : "aria-checked", on ? "true" : "false");
-        if (on && named) label.textContent = t(b.getAttribute("data-i18n-label"));
+        if (on && named) label.textContent = nameOf(b);
       });
     });
     // il pallino degli elementi mostra quello scelto
@@ -280,7 +286,7 @@
     if (!label || !label.classList.contains("mg__value")) return;
     box.addEventListener("mouseover", function (e) {
       var b = e.target.closest("button");
-      if (b) label.textContent = t(b.getAttribute("data-i18n-label"));
+      if (b) label.textContent = nameOf(b);
     });
     box.addEventListener("mouseleave", refresh);
   });
