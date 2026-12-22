@@ -64,13 +64,43 @@ window.TFS_MAP = window.TFS_MAP || {};
     return out;
   }
 
+  // Penisola: la terra entra da un lato del riquadro (e continua fuori, dove non si vede), con il mare sugli altri tre.
+  // Nei riquadri allungati entra da un lato corto, così ha spazio per allungarsi.
+  function peninsula(W, H, r) {
+    var side = W > H ? (r() < 0.5 ? 0 : 1) : H > W ? (r() < 0.5 ? 2 : 3) : Math.floor(r() * 4); // sinistra, destra, alto, basso
+    var bend = (r() - 0.5) * 0.24, phase = r() * 6.28, neck = 0.2 + r() * 0.07, head = 0.33 + r() * 0.09, tip = 0.76 + r() * 0.08;
+    // mezza larghezza lungo la penisola (0 = attacco, 1 = lato opposto): base larga, strozzatura, testa, punta
+    var profile = [[0, 0.52], [0.14, 0.38], [0.32, neck], [0.56, head], [0.68, head * 0.82], [tip, 0.1]];
+    function halfWidth(u) {
+      for (var i = 1; i < profile.length; i++) {
+        var a = profile[i - 1], b = profile[i];
+        if (u <= b[0]) return a[1] + (b[1] - a[1]) * Math.max(0, u - a[0]) / (b[0] - a[0]);
+      }
+      return profile[profile.length - 1][1];
+    }
+    return {
+      side: side,
+      land: function (px, py) { // quanto è "dentro" la terra il punto, come per le masse tonde: 1 al centro, 0 al bordo
+        var flat = side < 2;
+        var len = flat ? W : H, cross = flat ? H : W;
+        var u = (flat ? px : py) / len, v = (flat ? py : px) / cross;
+        if (side === 1 || side === 3) u = 1 - u;
+        var mid = 0.5 + bend * Math.sin(Math.max(0, u) * 3.4 + phase) * Math.min(1, Math.max(0, u) * 2);
+        var half = halfWidth(u);
+        var past = Math.max(0, u - tip) * len / cross;
+        return 1 - Math.sqrt((v - mid) * (v - mid) + past * past) / half;
+      }
+    };
+  }
+
   M.generate = function (seed, shape, type, full) {
     var W = M.SHAPES[shape][0], H = M.SHAPES[shape][1];
     var cols = W / CELL + 1, rows = H / CELL + 1;
     var h = new Float32Array(cols * rows);
     var fbm = noiseMaker(seed);
     var r = rng(seed ^ 0x9e3779b9);
-    var bs = blobs(type, r);
+    var pen = type === "peninsula" ? peninsula(W, H, r) : null;
+    var bs = pen ? [] : blobs(type, r);
     var minSide = Math.min(W, H);
     for (var y = 0; y < rows; y++) {
       for (var x = 0; x < cols; x++) {
@@ -78,7 +108,7 @@ window.TFS_MAP = window.TFS_MAP || {};
         // si "stortano" le coordinate, così le coste non sembrano cerchi
         var wx = px + (fbm(px / 190, py / 190, 4) - 0.5) * 230;
         var wy = py + (fbm(px / 190 + 40, py / 190 + 40, 4) - 0.5) * 230;
-        var best = 0;
+        var best = pen ? Math.max(0, pen.land(wx, wy)) : 0;
         for (var i = 0; i < bs.length; i++) {
           var dx = (wx - bs[i][0] * W) / (bs[i][2] * minSide * (W > H ? W / H * 0.85 : 1));
           var dy = (wy - bs[i][1] * H) / (bs[i][2] * minSide * (H > W ? H / W * 0.85 : 1));
@@ -87,8 +117,10 @@ window.TFS_MAP = window.TFS_MAP || {};
         }
         var n = fbm(px / 95 + 7, py / 95 + 7, 5) - 0.5;
         var val = 0.33 + best * 0.5 + n * (type === "archipelago" ? 0.62 : 0.55);
-        // il bordo del riquadro resta sempre mare
-        var edge = Math.min(px, py, W - px, H - py) / (minSide * 0.09);
+        // il bordo del riquadro resta sempre mare (nella penisola tranne il lato da cui entra la terra)
+        var side = pen ? pen.side : -1;
+        var edge = Math.min(side === 0 ? Infinity : px, side === 1 ? Infinity : W - px,
+          side === 2 ? Infinity : py, side === 3 ? Infinity : H - py) / (minSide * 0.09);
         if (edge < 1) val = val * edge + 0.3 * (1 - edge);
         h[y * cols + x] = Math.max(0, Math.min(1, val));
       }
@@ -190,7 +222,7 @@ window.TFS_MAP = window.TFS_MAP || {};
         for (var dy = -1; dy <= 1; dy++) {
           for (var dx = -1; dx <= 1; dx++) {
             var nx = x + dx, ny = y + dy;
-            if ((!dx && !dy) || dist[ny * w.cols + nx] >= here) continue;
+            if ((!dx && !dy) || nx < 0 || ny < 0 || nx >= w.cols || ny >= w.rows || dist[ny * w.cols + nx] >= here) continue;
             var score = fbm(nx / 9 + k * 13, ny / 9, 2);
             if (score < bestScore) { bestScore = score; best = [nx, ny]; }
           }

@@ -205,6 +205,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "mg.tall": "直向",
   "mg.lands": "陸地",
   "mg.continent": "大陸",
+  "mg.peninsula": "半島",
   "mg.island": "島嶼",
   "mg.archipelago": "群島",
   "mg.style": "風格",

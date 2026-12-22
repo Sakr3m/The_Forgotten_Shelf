@@ -205,6 +205,7 @@ window.TFS_I18N.strings["ko"] = {
   "mg.tall": "세로",
   "mg.lands": "땅",
   "mg.continent": "대륙",
+  "mg.peninsula": "반도",
   "mg.island": "섬",
   "mg.archipelago": "군도",
   "mg.style": "스타일",

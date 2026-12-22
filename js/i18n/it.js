@@ -206,6 +206,7 @@ window.TFS_I18N.strings["it"] = {
   "mg.tall": "Verticale",
   "mg.lands": "Terre",
   "mg.continent": "Continente",
+  "mg.peninsula": "Penisola",
   "mg.island": "Isola",
   "mg.archipelago": "Arcipelago",
   "mg.style": "Stile",

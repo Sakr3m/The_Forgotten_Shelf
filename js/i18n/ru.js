@@ -205,6 +205,7 @@ window.TFS_I18N.strings["ru"] = {
   "mg.tall": "Книжная",
   "mg.lands": "Земли",
   "mg.continent": "Континент",
+  "mg.peninsula": "Полуостров",
   "mg.island": "Остров",
   "mg.archipelago": "Архипелаг",
   "mg.style": "Стиль",

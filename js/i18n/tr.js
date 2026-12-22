@@ -205,6 +205,7 @@ window.TFS_I18N.strings["tr"] = {
   "mg.tall": "Dikey",
   "mg.lands": "Topraklar",
   "mg.continent": "Kıta",
+  "mg.peninsula": "Yarımada",
   "mg.island": "Ada",
   "mg.archipelago": "Takımada",
   "mg.style": "Stil",

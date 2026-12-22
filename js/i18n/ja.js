@@ -205,6 +205,7 @@ window.TFS_I18N.strings["ja"] = {
   "mg.tall": "縦長",
   "mg.lands": "陸地",
   "mg.continent": "大陸",
+  "mg.peninsula": "半島",
   "mg.island": "島",
   "mg.archipelago": "群島",
   "mg.style": "スタイル",

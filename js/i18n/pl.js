@@ -205,6 +205,7 @@ window.TFS_I18N.strings["pl"] = {
   "mg.tall": "Pionowa",
   "mg.lands": "Lądy",
   "mg.continent": "Kontynent",
+  "mg.peninsula": "Półwysep",
   "mg.island": "Wyspa",
   "mg.archipelago": "Archipelag",
   "mg.style": "Styl",

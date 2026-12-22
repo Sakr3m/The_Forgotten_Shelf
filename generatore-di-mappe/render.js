@@ -16,7 +16,9 @@ window.TFS_MAP = window.TFS_MAP || {};
   function coast(w) {
     var cols = w.cols, rows = w.rows, h = w.h, SEA = M.SEA, C = M.CELL;
     var next = new Map(), pts = new Map();
-    function val(x, y) { return x <= 0 || y <= 0 || x >= cols - 1 || y >= rows - 1 ? 0 : h[y * cols + x]; }
+    // gli anelli si chiudono un passo fuori dal riquadro: la terra che arriva al bordo continua oltre, senza costa
+    function val(x, y) { return x < 0 || y < 0 || x >= cols || y >= rows ? 0 : h[y * cols + x]; }
+    function id(x, y) { return (y + 1) * (cols + 2) + x + 1; }
     function point(key, ax, ay, av, bx, by, bv) {
       if (!pts.has(key)) {
         var t = (SEA - av) / (bv - av);
@@ -30,16 +32,16 @@ window.TFS_MAP = window.TFS_MAP || {};
       next.get(a).push(b);
       next.get(b).push(a);
     }
-    for (var y = 0; y < rows - 1; y++) {
-      for (var x = 0; x < cols - 1; x++) {
+    for (var y = -1; y < rows; y++) {
+      for (var x = -1; x < cols; x++) {
         var a = val(x, y), b = val(x + 1, y), c = val(x + 1, y + 1), d = val(x, y + 1);
         var m = (a >= SEA ? 8 : 0) | (b >= SEA ? 4 : 0) | (c >= SEA ? 2 : 0) | (d >= SEA ? 1 : 0);
         if (m === 0 || m === 15) continue;
         var cut = [];
-        if ((a >= SEA) !== (b >= SEA)) cut.push(point((y * cols + x) * 2, x, y, a, x + 1, y, b));
-        if ((b >= SEA) !== (c >= SEA)) cut.push(point((y * cols + x + 1) * 2 + 1, x + 1, y, b, x + 1, y + 1, c));
-        if ((d >= SEA) !== (c >= SEA)) cut.push(point(((y + 1) * cols + x) * 2, x, y + 1, d, x + 1, y + 1, c));
-        if ((a >= SEA) !== (d >= SEA)) cut.push(point((y * cols + x) * 2 + 1, x, y, a, x, y + 1, d));
+        if ((a >= SEA) !== (b >= SEA)) cut.push(point(id(x, y) * 2, x, y, a, x + 1, y, b));
+        if ((b >= SEA) !== (c >= SEA)) cut.push(point(id(x + 1, y) * 2 + 1, x + 1, y, b, x + 1, y + 1, c));
+        if ((d >= SEA) !== (c >= SEA)) cut.push(point(id(x, y + 1) * 2, x, y + 1, d, x + 1, y + 1, c));
+        if ((a >= SEA) !== (d >= SEA)) cut.push(point(id(x, y) * 2 + 1, x, y, a, x, y + 1, d));
         link(cut[0], cut[1]);
         if (cut.length === 4) link(cut[2], cut[3]);
       }
