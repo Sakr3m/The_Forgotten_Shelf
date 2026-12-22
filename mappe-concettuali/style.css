@@ -267,7 +267,8 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 .cm__fly .cm__pal { position: relative; }
 .cm__rail .cm__pal[aria-pressed="false"] svg,
 .cm__rail .cm__pal[aria-expanded="false"]:not(.is-on) svg { opacity: 0.65; }
-.cm__rail .cm__pal[aria-expanded="true"],
+/* menu aperto: solo il bordo chiaro, così non sembra scelto insieme allo strumento in uso */
+.cm__rail .cm__pal[aria-expanded="true"] { color: var(--t-bright); border-color: var(--t-light); }
 .cm__rail .cm__pal.is-on { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
 .cm__lbl { position: absolute; top: 50%; transform: translateY(-50%); width: max-content; max-width: calc(140 * var(--v)); font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); font-size: calc(16 * var(--v)); line-height: calc(19 * var(--v)); font-style: italic; font-weight: 700; color: var(--t-text); pointer-events: none; }
 .cm__rail--left .cm__lbl { left: calc(100% + 10 * var(--v)); text-align: left; }
@@ -286,6 +287,9 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 .cm__fly .cm__pal[aria-checked="false"] svg,
 .cm__fly .cm__pal[aria-pressed="false"] svg { opacity: 0.6; }
 .cm__fly .cm__pal:disabled { opacity: 0.35; }
+/* interruttori (si accendono e si spengono da soli, anche insieme ad altri): spento è un cerchio in ombra, acceso è un disco pieno */
+.cm__pal.cm__toggle[aria-pressed="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); }
+.cm__pal.cm__toggle[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
 .cm__pal svg .cm__letter { fill: currentColor; stroke: none; text-anchor: middle; font-family: "EB Garamond", var(--serif); font-size: 19px; }
 .cm__pal svg .cm__letter--b { font-weight: 700; }
 .cm__pal svg .cm__letter--i { font-style: italic; }
