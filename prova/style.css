@@ -1,81 +1,47 @@
-/* Prova del generatore di fumetti. Misure in vw, riferimento 1920 px. */
+/* Prova del generatore di fumetti: per ora solo il bivio fra Vignetta e Personaggi. Misure in vw, riferimento 1920 px. */
 .pv__h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-/* foglio: 50 px sotto il lettore e sopra i pulsanti in basso */
-.pv__stage {
-  position: fixed;
-  top: 9.375vw;      /* 180 px */
-  bottom: 6.77083vw; /* 130 px */
-  left: 23.4375vw;   /* 450 px */
-  right: 23.4375vw;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.pv__canvas { max-width: 100%; max-height: 100%; background: #fff; cursor: grab; touch-action: none; }
-.pv__canvas:active { cursor: grabbing; }
-.pv__opts {
-  position: fixed;
-  top: 9.375vw;
-  width: 18.22917vw; /* 350 px */
-  text-align: center;
+.pv__choice,
+.pv__part { transition: opacity var(--fade-ms, 1000ms) ease; }
+.pv__choice.is-out,
+.pv__part.is-out { opacity: 0; pointer-events: none; }
+
+.pv__choice { display: flex; gap: 10.41667vw; /* 200 px */ }
+
+.pv__door,
+.pv__tab {
   font-family: "Cormorant Garamond", var(--serif);
   font-weight: 700;
-}
-.pv__opts--left { left: 2.60417vw; }
-.pv__opts--right { right: 2.60417vw; }
-.pv__title { margin: 0 0 0.52083vw; font-size: 1.04167vw; letter-spacing: 0.2em; text-transform: uppercase; }
-.pv__pals { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.52083vw 2.60417vw; }
-.pv__value { margin: 0.26042vw 0 0; min-height: 1.2em; font-size: 0.78125vw; color: var(--t-dim); }
-.pv__sep { height: 1px; margin: 0.52083vw 2.60417vw; background: rgba(var(--t-main-rgb), 0.3); }
-.pv__pal {
-  width: 2.60417vw;
-  height: 2.60417vw;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font: inherit;
-  font-size: 1.04167vw;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: var(--t-text);
   background: rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(var(--t-main-rgb), 0.35);
+  border: 2px solid rgba(var(--t-main-rgb), 0.65);
+  cursor: pointer;
+}
+.pv__door {
+  width: 15.625vw; /* 300 px */
+  height: 15.625vw;
   border-radius: 50%;
-  cursor: pointer;
+  font-size: 1.5625vw;
 }
-.pv__pal svg { width: 1.30208vw; height: 1.30208vw; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.pv__pal:hover, .pv__pal:focus-visible { border-color: var(--t-light); }
-.pv__pal[aria-checked="true"] { color: #000; background: var(--t-main); border-color: var(--t-main); }
-.pv__text {
-  width: 100%;
-  height: 2.60417vw;
-  margin-top: 0.26042vw;
-  padding: 0 0.78125vw;
-  font: inherit;
-  font-size: 0.9375vw;
-  color: var(--t-text);
-  background: rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(var(--t-main-rgb), 0.35);
-  text-align: center;
+.pv__door:hover, .pv__door:focus-visible,
+.pv__tab:hover, .pv__tab:focus-visible {
+  border-color: var(--t-light);
+  box-shadow: 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.35);
 }
-.pv__pal[data-value] { font-weight: 700; }
-.pv__row { display: flex; gap: 0.52083vw; margin-top: 0.26042vw; }
-.pv__row .pv__text { flex: 1; min-width: 0; margin: 0; }
-.pv__row--end { justify-content: center; margin-top: 0.52083vw; }
-.pv__chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.26042vw; margin-top: 0.52083vw; }
-.pv__chip {
-  height: 2.08333vw; /* 40 px */
-  padding: 0 0.52083vw;
-  font: inherit;
-  font-size: 0.78125vw;
-  color: var(--t-text);
-  background: rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(var(--t-main-rgb), 0.35);
-  cursor: pointer;
-  white-space: nowrap;
+
+/* dentro una parte: in alto i due pulsanti per passare dall'una all'altra */
+.pv__tabs {
+  position: fixed;
+  top: 9.375vw; /* 180 px: 50 sotto il lettore */
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 2.60417vw;
 }
-.pv__chips .pv__chip { padding: 0; }
-.pv__row > .pv__chip { height: 2.60417vw; }
-.pv__chip:hover, .pv__chip:focus-visible { border-color: var(--t-light); }
-.pv__chip[aria-pressed="true"] { color: #000; background: var(--t-main); }
-.is-mobile .pv__opts, .is-mobile .pv__stage { display: none; }
+.pv__tab { width: 13.02083vw; height: 2.60417vw; font-size: 0.9375vw; }
+.pv__tab[aria-current="true"] { color: #000; background: var(--t-main); }
+
+.is-mobile .pv__choice, .is-mobile .pv__part { display: none; }
