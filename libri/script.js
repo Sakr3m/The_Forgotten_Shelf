@@ -14,12 +14,14 @@
   document.documentElement.style.setProperty("--fade-ms", (reduceMotion ? 0 : cfg.transition.fadeMs) + "ms");
 
   var entered = false;
+  var reading = null; // modalità lettura (vedi in fondo)
 
   function enter() {
     if (entered) return;
     entered = true;
     page.classList.add("is-entered");
     document.body.classList.add("is-entered");
+    if (reading) reading.applyQuiet(); // se era rimasta accesa dall'ultima visita, parte subito
   }
 
   // Vale tutta la pagina (come nella home e in Racconti brevi). Lingua, lettore, pallini e barra stanno fuori da #page.
@@ -107,13 +109,29 @@
     else if (book.classList.contains("is-open")) setOpen(false);
   });
 
-  /* ----- Modalità lettura: per ora nasconde quello che sta attorno al libro (../js/reading.js); lo zoom del libro verrà dopo ----- */
-  window.TFS_READING.setup({
+  /* ----- Modalità lettura: sparisce tutto quello che sta attorno al libro (../js/reading.js) e il libro si ingrandisce di 1,5
+     (se lo schermo è basso, quanto basta per restare intero: 3 % di margine), al centro dello schermo, in 1 s ----- */
+  var readOn = false;
+  function zoomBook() {
+    var f = 1, dy = 0;
+    if (readOn && entered) {
+      var h = book.offsetHeight;
+      f = Math.min(1.5, Math.floor(window.innerHeight * 0.97 / h * 100) / 100);
+      dy = window.innerHeight / 2 - (book.offsetTop + h / 2);
+    }
+    book.style.setProperty("--bk-z", f);
+    book.style.setProperty("--bk-dy", Math.round(dy) + "px");
+  }
+  window.addEventListener("resize", zoomBook);
+
+  reading = window.TFS_READING.setup({
     page: "bk",
     ui: page,
     reader: book,
     entered: function () { return entered; },
     zones: [".bk__opts"],
-    quietKey: "bk.readOn"
-  }).applyQuiet();
+    quietKey: "bk.readOn",
+    onQuiet: function (on) { readOn = on; zoomBook(); }
+  });
+  reading.applyQuiet();
 })();

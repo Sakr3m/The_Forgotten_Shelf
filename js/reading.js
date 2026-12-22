@@ -66,7 +66,8 @@
        zones: [selettore, ...],                  // zone della pagina che spariscono in lettura tranquilla
        sideKeys: { toLeft: chiave, toRight: chiave },
        zoomAliases: { "vecchio": "nuovo" },      // facoltativo: grandezze salvate in passato
-       quietKey: chiave                          // facoltativo: nome dell'interruttore quando è acceso (di base rb.quiet)
+       quietKey: chiave,                         // facoltativo: nome dell'interruttore quando è acceso (di base rb.quiet)
+       onQuiet: function (acceso)                // facoltativo: chiamata a ogni cambio dell'interruttore (e quando si chiama applyQuiet)
      }
      Senza il ventaglio della grandezza (<page>-zoom) o l'interruttore dei lati (<page>-side) la pagina può fare a meno di quelle parti
      (es. Libri: solo l'interruttore). */
@@ -191,6 +192,7 @@
 
     function applyQuiet() {
       quietBtn.setAttribute("aria-pressed", quiet ? "true" : "false");
+      if (o.onQuiet) o.onQuiet(quiet);
       lookName();
       if (quiet) { updateZones(); return; }
       var calm = Array.prototype.slice.call(document.querySelectorAll("." + calmClass));
