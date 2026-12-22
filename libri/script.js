@@ -84,7 +84,7 @@
   var chapterPicker = pickers[1];
   var GENRES = {
     psychological: "rb.genrePsychological", romance: "rb.genreRomance", horror: "rb.genreHorror", legend: "rb.genreLegend",
-    elegy: "rb.genreElegy", thriller: "rb.genreThriller", surreal: "rb.genreSurreal"
+    elegy: "rb.genreElegy", thriller: "rb.genreThriller", surreal: "rb.genreSurreal", psyhorror: "bk.genrePsyHorror"
   };
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
@@ -95,46 +95,73 @@
     return node;
   }
 
-  function showBook() { page.classList.remove("is-intro"); } // dalla frase si torna al libro scegliendo un libro o un capitolo
+  function showBook() { page.classList.remove("is-intro"); } // dalla frase si torna al libro scegliendo un capitolo
 
+  // Una scheda per libro: titolo, genere, durata media (data-minutes sul libro, se c'è) e un pallino per capitolo
   function buildList() {
     plist.textContent = "";
     Array.prototype.forEach.call(bookPicker.menu.querySelectorAll(".bk__option"), function (opt) {
-      var row = make("button", "bk__row");
-      row.type = "button";
-      row.setAttribute("data-genre", opt.getAttribute("data-genre") || "horror");
-      row.appendChild(make("span", "bk__row-title", opt.getAttribute("data-key")));
-      row.appendChild(make("span", "bk__row-sub", GENRES[opt.getAttribute("data-genre")] || GENRES.horror));
-      row.addEventListener("click", function () { choose(bookPicker, opt); showBook(); });
-      plist.appendChild(row);
+      var genre = opt.getAttribute("data-genre") || "horror";
+      var card = make("div", "bk__card");
+      card.setAttribute("data-genre", genre);
+      card.appendChild(make("h3", "bk__card-title", opt.getAttribute("data-key")));
+      var meta = make("p", "bk__card-meta");
+      meta.appendChild(make("span", "bk__tag", GENRES[genre] || GENRES.horror));
+      var minutes = opt.getAttribute("data-minutes");
+      if (minutes) {
+        var time = make("span", "bk__time");
+        time.textContent = "\u2248 " + minutes + " ";
+        time.appendChild(make("span", "", "rb.min"));
+        meta.appendChild(time);
+      }
+      card.appendChild(meta);
 
-      var box = make("div", "bk__chapters");
-      box.setAttribute("data-genre", row.getAttribute("data-genre"));
-      Array.prototype.forEach.call(chapterPicker.menu.querySelectorAll(".bk__option"), function (ch) {
-        var b = make("button", "bk__crow", ch.getAttribute("data-key"));
-        b.type = "button";
-        b.addEventListener("click", function () { choose(bookPicker, opt); choose(chapterPicker, ch); showBook(); });
-        box.appendChild(b);
+      var dots = make("div", "bk__dots");
+      dots.setAttribute("role", "radiogroup");
+      var name = make("p", "bk__dot-name");
+      card.bkName = name;
+      card.bkDots = [];
+      Array.prototype.forEach.call(chapterPicker.menu.querySelectorAll(".bk__option"), function (ch, i) {
+        var d = make("button", "bk__dot");
+        d.type = "button";
+        d.setAttribute("role", "radio");
+        d.setAttribute("data-i18n-label", ch.getAttribute("data-key"));
+        d.setAttribute("aria-label", tr(ch.getAttribute("data-key")));
+        d.textContent = String(i + 1);
+        d.bkChapter = ch;
+        d.addEventListener("click", function () { choose(bookPicker, opt); choose(chapterPicker, ch); showBook(); });
+        ["pointerenter", "focus"].forEach(function (type) { d.addEventListener(type, function () { setName(card, ch); }); });
+        ["pointerleave", "blur"].forEach(function (type) { d.addEventListener(type, function () { setName(card, null); }); });
+        dots.appendChild(d);
+        card.bkDots.push(d);
       });
-      plist.appendChild(box);
-      row.bkOption = opt;
-      row.bkChapters = box;
+      card.appendChild(dots);
+      card.appendChild(name);
+      card.bkOption = opt;
+      plist.appendChild(card);
     });
     markList();
   }
 
-  // il libro scelto è acceso e mostra i suoi capitoli; il capitolo scelto è acceso
+  // nome sotto i pallini: il capitolo toccato oppure, a riposo, quello scelto (se questo è il libro scelto)
+  function setName(card, ch) {
+    var current = chapterPicker.menu.querySelector('[aria-current="true"]');
+    var shown = ch || (card.classList.contains("is-on") ? current : null);
+    if (shown) { card.bkName.setAttribute("data-i18n", shown.getAttribute("data-key")); card.bkName.textContent = tr(shown.getAttribute("data-key")); }
+    else { card.bkName.removeAttribute("data-i18n"); card.bkName.textContent = ""; }
+  }
+
+  // il libro scelto ha la scheda accesa e il suo capitolo acceso
   function markList() {
-    Array.prototype.forEach.call(plist.querySelectorAll(".bk__row"), function (row) {
-      var on = row.bkOption.getAttribute("aria-current") === "true";
-      row.classList.toggle("is-on", on);
-      row.bkChapters.hidden = !on;
-    });
-    var chapters = Array.prototype.slice.call(chapterPicker.menu.querySelectorAll(".bk__option"));
-    Array.prototype.forEach.call(plist.querySelectorAll(".bk__chapters"), function (box) {
-      Array.prototype.forEach.call(box.children, function (b, i) {
-        b.classList.toggle("is-on", chapters[i] && chapters[i].getAttribute("aria-current") === "true");
+    Array.prototype.forEach.call(plist.querySelectorAll(".bk__card"), function (card) {
+      var on = card.bkOption.getAttribute("aria-current") === "true";
+      card.classList.toggle("is-on", on);
+      card.bkDots.forEach(function (d) {
+        var sel = on && d.bkChapter.getAttribute("aria-current") === "true";
+        d.classList.toggle("is-on", sel);
+        d.setAttribute("aria-checked", sel ? "true" : "false");
       });
+      setName(card, null);
     });
   }
 
@@ -199,7 +226,7 @@
   reading = window.TFS_READING.setup({
     page: "bk",
     ui: uiBox,
-    reader: uiBox,
+    reader: book, // la grandezza del testo (--bk-zoom) vale solo per il testo scritto dentro il libro
     entered: function () { return entered; },
     sideParts: ["bk-head", "bk-panel", "bk-opts"],
     zones: ["#bk-head, #bk-panel", "#bk-opts"],

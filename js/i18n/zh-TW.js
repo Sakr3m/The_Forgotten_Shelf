@@ -53,6 +53,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "bk.ch3": "第3章",
   "bk.listToRight": "書目列表移到右側",
   "bk.listToLeft": "書目列表移到左側",
+  "bk.genrePsyHorror": "心理恐怖",
   "ag.todayCount": "今天待辦：{n}",
   "ag.todayNone": "今天沒有待辦事項",
   "ag.count": "待辦：{n}",

@@ -689,62 +689,114 @@
 
 .bk__plist::-webkit-scrollbar { display: none; }
 
-.bk__row,
-.bk__crow {
-  display: block;
-  width: 100%;
-  text-align: left;
-  color: var(--t-bright);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
+/* Ogni libro è una scheda con tutto insieme: titolo, genere, durata media (se c'è) e i capitoli come pallini sfusi, da cliccare.
+   La descrizione verrà dopo. */
+.bk__card {
+  position: relative;
+  margin: 0 0 1.04167vw;
+  padding: 1.04167vw 0.9375vw 0.9375vw;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(var(--t-main-rgb), 0.3);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.bk__row {
-  margin: 0 0 0.3125vw;
-  padding: 0.52083vw 0 0.625vw 0.9375vw;
-  border-left: 3px solid var(--genre);
+/* filo del colore del genere sul bordo alto */
+.bk__card::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 18%;
+  right: 18%;
+  height: 3px;
+  background: var(--genre);
+  box-shadow: 0 0 0.78125vw var(--genre-soft);
 }
 
-.bk__row:hover,
-.bk__row:focus-visible,
-.bk__row.is-on {
-  background: linear-gradient(to right, var(--genre-soft), transparent 90%);
-  outline: none;
-}
+.bk__card.is-on { border-color: rgba(var(--t-main-rgb), 0.6); box-shadow: 0 0 1.5625vw var(--genre-soft); }
 
-.bk__row-title {
-  display: block;
+.bk__card-title {
+  margin: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: calc(1.04167vw * var(--bk-zoom, 1)); /* 20 o 30 px: la grandezza scelta in "Personalizzazione" */
+  font-size: 1.14583vw; /* 22 px */
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: var(--t-bright);
 }
 
-.bk__row-sub {
-  display: block;
+.bk__card-meta {
+  margin: 0.52083vw 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.625vw;
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-size: 0.83333vw; /* 16 px */
+  color: var(--t-dim);
+}
+
+.bk__tag {
+  padding: 2px 0.625vw;
   font-weight: 500;
-  font-size: calc(0.78125vw * var(--bk-zoom, 1));
-  letter-spacing: 0.05em;
+  font-size: 0.72917vw; /* 14 px */
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--genre-text);
+  border: 1px solid currentColor;
+  border-radius: 0.52083vw;
 }
 
-/* i capitoli del libro scelto, in colonna sotto il suo nome */
-.bk__chapters { margin: 0 0 0.52083vw 0.9375vw; padding: 0 0 0 0.9375vw; border-left: 1px solid rgba(var(--t-main-rgb), 0.3); }
+.bk__time { font-variant-numeric: lining-nums; letter-spacing: 0.05em; }
 
-.bk__crow {
-  padding: 0.26042vw 0.52083vw;
-  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-size: calc(0.9375vw * var(--bk-zoom, 1)); /* 18 o 27 px */
-  letter-spacing: 0.04em;
+/* i capitoli: pallini da 40 px con il numero; quello scelto è acceso */
+.bk__dots {
+  margin: 0.9375vw 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.78125vw; /* 15 px */
+}
+
+.bk__dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.08333vw;
+  height: 2.08333vw;
+  padding: 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.04167vw; /* 20 px */
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  color: var(--t-text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.bk__dot:hover,
+.bk__dot:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
+.bk__dot:active { transform: scale(0.95); }
+.bk__dot.is-on { color: var(--t-bright); border-color: var(--genre-text); background: var(--genre-soft); box-shadow: 0 0 0.78125vw var(--genre-soft); }
+
+/* nome del capitolo sotto i pallini: quello scelto, o quello su cui passa il mouse */
+.bk__dot-name {
+  margin: 0.52083vw 0 0;
+  min-height: 1.5625vw;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.04167vw;
+  line-height: 1.5625vw;
+  font-style: italic;
+  font-weight: 700;
   color: var(--t-text);
 }
+.bk__dot-name:lang(ja), .bk__dot-name:lang(zh), .bk__dot-name:lang(ko) { font-style: normal; letter-spacing: 0.1em; }
 
-.bk__crow:hover,
-.bk__crow:focus-visible { color: var(--t-bright); outline: none; }
-.bk__crow.is-on { color: var(--t-bright); background: linear-gradient(to right, var(--genre-soft), transparent 90%); }
+[data-genre="psyhorror"] { --genre: #7b4aa3; --genre-text: #b583e0; --genre-soft: rgba(123, 74, 163, 0.34); }
 
 /* La frase torna al posto del libro (pulsante "Libri"): il libro svanisce, la frase compare, in 1 s */
 .bk.is-entered.is-intro .bk__intro {
@@ -838,13 +890,4 @@
 .bk__ui.is-flipped ~ .bk__opts { left: 2.60417vw; }
 .bk__ui.is-flipped .bk__head { left: 88.28125vw; }
 .bk__ui.is-flipped .bk__panel { left: 79.16667vw; }
-.bk__ui.is-flipped .bk__row { padding-left: 0; padding-right: 0.9375vw; border-left: 0; border-right: 3px solid var(--genre); text-align: right; }
-.bk__ui.is-flipped .bk__row:hover,
-.bk__ui.is-flipped .bk__row:focus-visible,
-.bk__ui.is-flipped .bk__row.is-on { background-image: linear-gradient(to left, var(--genre-soft), transparent 90%); }
-.bk__ui.is-flipped .bk__chapters { margin: 0 0.9375vw 0.52083vw 0; padding: 0 0.9375vw 0 0; border-left: 0; border-right: 1px solid rgba(var(--t-main-rgb), 0.3); }
-.bk__ui.is-flipped .bk__crow { text-align: right; }
-.bk__ui.is-flipped .bk__crow.is-on { background-image: linear-gradient(to left, var(--genre-soft), transparent 90%); }
 
-/* Giapponese, cinese e coreano non hanno il corsivo e hanno il loro spazio tra i segni */
-.bk__row-sub:lang(ja), .bk__row-sub:lang(zh), .bk__row-sub:lang(ko) { letter-spacing: 0.1em; }
