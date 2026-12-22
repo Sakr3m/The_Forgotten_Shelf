@@ -7,6 +7,27 @@
         "it": "JRPG",
         "en-US": "JRPG"
       }
+    },
+    {
+      "id": "souls",
+      "nome": {
+        "it": "Souls-like",
+        "en-US": "Souls-like"
+      }
+    },
+    {
+      "id": "metroidvania",
+      "nome": {
+        "it": "Metroidvania",
+        "en-US": "Metroidvania"
+      }
+    },
+    {
+      "id": "platform",
+      "nome": {
+        "it": "Platform",
+        "en-US": "Platform"
+      }
     }
   ],
   "giochi": [
@@ -72,6 +93,82 @@
           "titolo": {
             "it": "La Vera Regista del Collasso",
             "en-US": "The True Director of the Collapse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chrono-trigger",
+      "genere": "jrpg",
+      "nome": {
+        "it": "Chrono Trigger",
+        "en-US": "Chrono Trigger"
+      },
+      "teorie": [
+        {
+          "id": "lavos-jenova",
+          "titolo": {
+            "it": "L'Ombra di Lavos in Jenova",
+            "en-US": "Lavos's Shadow in Jenova"
+          },
+          "gemella": "lavos-jenova"
+        }
+      ]
+    },
+    {
+      "id": "bloodborne",
+      "genere": "souls",
+      "nome": {
+        "it": "Bloodborne",
+        "en-US": "Bloodborne"
+      },
+      "teorie": [
+        {
+          "id": "sogno",
+          "titolo": {
+            "it": "Un Sogno Senza Fine",
+            "en-US": "A Dream Without End"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hollow-knight",
+      "genere": "metroidvania",
+      "nome": {
+        "it": "Hollow Knight",
+        "en-US": "Hollow Knight"
+      },
+      "teorie": [
+        {
+          "id": "ricettacolo",
+          "titolo": {
+            "it": "L'Unico Ricettacolo Davvero Vuoto",
+            "en-US": "The Only Truly Hollow Vessel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gris",
+      "genere": "platform",
+      "nome": {
+        "it": "Gris",
+        "en-US": "Gris"
+      },
+      "teorie": [
+        {
+          "id": "lutto",
+          "titolo": {
+            "it": "Il Viaggio Attraverso il Lutto",
+            "en-US": "The Journey Through Grief"
+          }
+        },
+        {
+          "id": "volto",
+          "titolo": {
+            "it": "Il Volto di Pietra",
+            "en-US": "The Face of Stone"
           }
         }
       ]

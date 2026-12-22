@@ -519,8 +519,8 @@ body:lang(ko) .tv__phrase {
   position: absolute;
   left: 50%;
   top: 9.375vw; /* 180 px: 50 px sotto il lettore musicale */
-  width: 31.25vw; /* 600 px */
-  margin-left: -15.625vw;
+  width: 42.1875vw; /* 810 px, come il centro: quattro pillole stanno su una riga */
+  margin-left: -21.09375vw;
 }
 .tv__genres { transition: opacity 0.5s ease, visibility 0s; }
 /* in lettura le pillole lasciano spazio al testo */
