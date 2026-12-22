@@ -348,6 +348,7 @@ window.TFS_I18N.strings["ru"] = {
   "cm.group": "Группы",
   "cm.redo": "Повторить",
   "cm.dup": "Дублировать",
+  "cm.gridOff": "Выкл.",
   "cm.grid": "Сетка",
   "cm.sh.circle": "Круг",
   "cm.sh.pill": "Капсула",

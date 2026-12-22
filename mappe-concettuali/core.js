@@ -35,7 +35,7 @@
   E.style = {                   // quello che avrà la prossima cosa disegnata
     shape: "pill", b: false, i: false, s: 25, n: 1, dash: 0, arrow: -1, route: -1
   };
-  E.grid = false;
+  E.grid = 0;                   // 0 spenta, altrimenti quanto si vede: 25 o 50 per cento
   E.panning = false;            // pulsante Sposta della vetrina
   E.hoverGroup = 0;
   E.hoverNode = 0;
@@ -54,7 +54,7 @@
       if (saved.dash >= 0 && saved.dash <= 3) E.style.dash = saved.dash | 0;
       if (saved.arrow >= -1 && saved.arrow <= 2) E.style.arrow = saved.arrow | 0;
       if (saved.route >= -1 && saved.route <= 2) E.style.route = saved.route | 0;
-      E.grid = !!saved.grid;
+      E.grid = saved.grid === true || saved.grid === 50 ? 50 : saved.grid === 25 ? 25 : 0;
     }
   } catch (e) { /* niente */ }
   function saveStyle() {

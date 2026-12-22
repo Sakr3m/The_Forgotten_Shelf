@@ -276,6 +276,7 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 /* le distanze che si vedono nei menu sono 20, 15 e 10 (i numeri dispari compensano il vuoto sopra e sotto le lettere) */
 .cm__fly { position: fixed; z-index: 52; left: calc(280 * var(--v)); padding: calc(20 * var(--v)) calc(20 * var(--v) - 2px) calc(10 * var(--v) - 2px); background: #0d0c10; border: 2px solid var(--t-edge); box-shadow: 0 0 calc(40 * var(--v)) rgba(0, 0, 0, 0.8); max-height: calc(100vh - 10px); box-sizing: border-box; overflow: auto; }
 .cm__fly[hidden] { display: none; }
+.cm__fly--right { left: auto; right: calc(280 * var(--v)); } /* i menu della colonna di destra si aprono verso il centro */
 .cm__fly > .cm__fly-title:first-child { margin-top: calc(-4 * var(--v)); }
 .cm__fly-title { margin: 0 0 calc(14 * var(--v)); text-align: center; font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); font-weight: 700; font-size: calc(17 * var(--v)); line-height: calc(20 * var(--v)); letter-spacing: 0.2em; text-transform: uppercase; color: var(--t-bright); }
 .cm__fly-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc(100 * var(--v)); justify-content: center; justify-items: center; row-gap: calc(10 * var(--v)); margin-bottom: calc(5 * var(--v)); }
@@ -291,6 +292,7 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 /* interruttori (si accendono e si spengono da soli, anche insieme ad altri): spento è un cerchio in ombra, acceso è un disco pieno */
 .cm__pal.cm__toggle[aria-pressed="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); }
 .cm__pal.cm__toggle[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
+.cm__rail .cm__pal.cm__toggle[aria-pressed="true"] svg { opacity: 1; }
 .cm__pal svg .cm__letter { fill: currentColor; stroke: none; text-anchor: middle; font-family: "EB Garamond", var(--serif); font-size: 19px; }
 .cm__pal svg .cm__letter--b { font-weight: 700; }
 .cm__pal svg .cm__letter--i { font-style: italic; }

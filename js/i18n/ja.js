@@ -348,6 +348,7 @@ window.TFS_I18N.strings["ja"] = {
   "cm.group": "グループ",
   "cm.redo": "やり直し",
   "cm.dup": "複製",
+  "cm.gridOff": "オフ",
   "cm.grid": "グリッド",
   "cm.sh.circle": "円",
   "cm.sh.pill": "カプセル",

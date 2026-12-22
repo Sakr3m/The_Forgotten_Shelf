@@ -348,6 +348,7 @@ window.TFS_I18N.strings["tr"] = {
   "cm.group": "Gruplar",
   "cm.redo": "Yinele",
   "cm.dup": "Çoğalt",
+  "cm.gridOff": "Kapalı",
   "cm.grid": "Izgara",
   "cm.sh.circle": "Daire",
   "cm.sh.pill": "Hap",

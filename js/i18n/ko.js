@@ -348,6 +348,7 @@ window.TFS_I18N.strings["ko"] = {
   "cm.group": "그룹",
   "cm.redo": "다시 실행",
   "cm.dup": "복제",
+  "cm.gridOff": "끄기",
   "cm.grid": "격자",
   "cm.sh.circle": "원",
   "cm.sh.pill": "알약형",

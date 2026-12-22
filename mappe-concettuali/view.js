@@ -228,10 +228,10 @@
       E.g.setTransform(k, 0, 0, k, W / 2 - E.view.x * k, H / 2 - E.view.y * k);
       var a = toWorld(0, 0), b = toWorld(s.w, s.h);
       if (E.grid && E.isFull()) {
-        // righe sottili al 50%; se si rimpicciolisce molto le maglie si allargano, così la griglia non sparisce mai
+        // righe sottili, al 25 o al 50%; se si rimpicciolisce molto le maglie si allargano, così la griglia non sparisce mai
         var step = E.GRID, x, y;
         while (step * scale() < 15) step *= 2;
-        E.g.strokeStyle = D.INK; E.g.globalAlpha = 0.5; E.g.lineWidth = 1 / scale();
+        E.g.strokeStyle = D.INK; E.g.globalAlpha = E.grid / 100; E.g.lineWidth = 1 / scale();
         E.g.beginPath();
         for (x = Math.ceil(a.x / step) * step; x < b.x; x += step) { E.g.moveTo(x, a.y); E.g.lineTo(x, b.y); }
         for (y = Math.ceil(a.y / step) * step; y < b.y; y += step) { E.g.moveTo(a.x, y); E.g.lineTo(b.x, y); }

@@ -348,6 +348,7 @@ window.TFS_I18N.strings["pt"] = {
   "cm.group": "Conjuntos",
   "cm.redo": "Refazer",
   "cm.dup": "Duplicar",
+  "cm.gridOff": "Desligada",
   "cm.grid": "Grade",
   "cm.sh.circle": "Círculo",
   "cm.sh.pill": "Pílula",

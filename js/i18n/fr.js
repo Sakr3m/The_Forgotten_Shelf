@@ -348,6 +348,7 @@ window.TFS_I18N.strings["fr"] = {
   "cm.group": "Ensembles",
   "cm.redo": "Rétablir",
   "cm.dup": "Dupliquer",
+  "cm.gridOff": "Aucune",
   "cm.grid": "Grille",
   "cm.sh.circle": "Cercle",
   "cm.sh.pill": "Pilule",

@@ -348,6 +348,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "cm.group": "分组",
   "cm.redo": "重做",
   "cm.dup": "复制一份",
+  "cm.gridOff": "关闭",
   "cm.grid": "网格",
   "cm.sh.circle": "圆形",
   "cm.sh.pill": "胶囊形",

@@ -44,6 +44,7 @@
     b.addEventListener("click", function () {
       var prop = b.getAttribute("data-set"), v = b.getAttribute("data-value");
       if (prop === "shape") { E.setShape(v); setTool("shape"); closeFlys(); }
+      else if (prop === "grid") { E.grid = +v; E.saveStyle(); E.redraw(); closeFlys(); }
       else if (prop === "b" || prop === "i") E.setText(prop, b.getAttribute("aria-pressed") !== "true");
       else if (prop === "pos" || prop === "always") {
         var list = E.ids(E.sel.groups).map(E.group).filter(Boolean);
@@ -104,7 +105,6 @@
       if (b.hasAttribute("data-mode")) return b.setAttribute("aria-checked", b.getAttribute("data-mode") === E.state.mode);
       if (act === "move") b.setAttribute("aria-pressed", E.panning);
       if (act === "tool-select" || act === "tool-move") b.setAttribute("aria-pressed", E.tool === act.slice(5));
-      if (act === "grid") b.setAttribute("aria-pressed", E.grid);
       if (act === "undo") off = !E.history[E.state.mode].length;
       if (act === "redo") off = !E.future[E.state.mode].length;
       if (act === "delete") off = !edges.length && !nodes.length && !groups.length;
@@ -116,6 +116,7 @@
       var fly = b.getAttribute("data-fly");
       if (fly === "cm-fly-shape") b.classList.toggle("is-on", E.tool === "shape");
       if (fly === "cm-fly-line") b.classList.toggle("is-on", E.tool === "line");
+      if (fly === "cm-fly-grid") b.setAttribute("aria-pressed", E.grid > 0);
     });
     drawIcons();
     var now = {
@@ -125,7 +126,8 @@
     };
     styleBtns.forEach(function (b) {
       var prop = b.getAttribute("data-set"), v = b.getAttribute("data-value");
-      if (prop === "b" || prop === "i") b.setAttribute("aria-pressed", now[prop] === true);
+      if (prop === "grid") b.setAttribute("aria-checked", E.grid === +v);
+      else if (prop === "b" || prop === "i") b.setAttribute("aria-pressed", now[prop] === true);
       else b.setAttribute("aria-checked", prop === "always" ? now.always === (v === "1") : String(now[prop]) === v);
       if (prop === "pos" || prop === "always") b.disabled = !groups.length;
     });

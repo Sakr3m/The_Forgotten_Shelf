@@ -127,7 +127,6 @@
       if (list.length) E.apply(list, "closed", !list.every(function (q) { return q.closed; }));
     },
     rename: function () { var id = E.ids(E.sel.groups)[0]; if (id) { E.closeFlys(); E.edit({ group: id }); } },
-    grid: function () { E.grid = !E.grid; E.saveStyle(); E.refresh(); E.redraw(); },
     tidy: E.tidy,
     center: E.center,
     move: function () { E.panning = !E.panning; canvas.style.cursor = "default"; E.refresh(); },
