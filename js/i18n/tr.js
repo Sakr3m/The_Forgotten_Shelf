@@ -200,6 +200,7 @@ window.TFS_I18N.strings["tr"] = {
   "cm.mind": "Zihin",
   "cm.concept": "Kavram",
   "cm.choose": "Girmek için bir düğmeye tıkla",
+  "cm.blank": "Boş sayfa",
   "cm.map": "Harita",
   "cm.mindMap": "Zihin",
   "cm.conceptMap": "Kavram",

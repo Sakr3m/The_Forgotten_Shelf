@@ -886,6 +886,18 @@
   });
 
   // prima di sostituire una mappa propria con un esempio o un file si chiede
+  // foglio vuoto, per partire da zero: si apre subito in Modifica, perché è lì che si scrive
+  document.getElementById("cm-blank").addEventListener("click", function () {
+    confirmLoss(function () {
+      remember();
+      doc = state.docs[state.mode] = emptyDoc(state.mode);
+      doc.made = true;
+      changed();
+      nameRows();
+      setFull(true);
+    });
+  });
+
   function used() { return doc.nodes.some(function (n) { return n.text; }) || doc.nodes.length > 1; }
   var onYes = null;
   function confirmLoss(run) {

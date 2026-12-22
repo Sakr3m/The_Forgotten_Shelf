@@ -200,6 +200,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "cm.mind": "心智",
   "cm.concept": "概念",
   "cm.choose": "點擊一個按鈕進入",
+  "cm.blank": "空白頁",
   "cm.map": "類型",
   "cm.mindMap": "心智圖",
   "cm.conceptMap": "概念圖",

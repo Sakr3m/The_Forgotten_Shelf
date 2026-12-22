@@ -200,6 +200,7 @@ window.TFS_I18N.strings["pl"] = {
   "cm.mind": "Myśli",
   "cm.concept": "Pojęć",
   "cm.choose": "Kliknij przycisk, aby wejść",
+  "cm.blank": "Pusta kartka",
   "cm.map": "Mapa",
   "cm.mindMap": "Myśli",
   "cm.conceptMap": "Pojęć",

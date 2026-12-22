@@ -200,6 +200,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "cm.mind": "思维",
   "cm.concept": "概念",
   "cm.choose": "点击一个按钮进入",
+  "cm.blank": "空白页",
   "cm.map": "类型",
   "cm.mindMap": "思维导图",
   "cm.conceptMap": "概念图",
