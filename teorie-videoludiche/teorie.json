@@ -7,13 +7,6 @@
         "it": "JRPG",
         "en-US": "JRPG"
       }
-    },
-    {
-      "id": "rpg",
-      "nome": {
-        "it": "RPG",
-        "en-US": "RPG"
-      }
     }
   ],
   "giochi": [
@@ -61,7 +54,7 @@
     },
     {
       "id": "expedition33",
-      "genere": "rpg",
+      "genere": "jrpg",
       "nome": {
         "it": "Clair Obscur: Expedition 33",
         "en-US": "Clair Obscur: Expedition 33"
