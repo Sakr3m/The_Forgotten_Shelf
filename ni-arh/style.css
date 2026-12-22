@@ -414,6 +414,3 @@ body.creator-mode .ng__toggle--dev { display: flex; }
 /* con Adventure la finestra delle modalità se ne va insieme alla home, in 1,5 s */
 .ng__modal.is-leaving { transition: opacity 1.5s ease; pointer-events: none; }
 
-/* a partita avviata "Lavori in corso" sfuma via. Con filter, così non litiga con la sua animazione */
-.site-footer p { transition: filter 1.5s ease; }
-body.ng-story-on .site-footer p { filter: opacity(0); }

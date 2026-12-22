@@ -1073,11 +1073,6 @@ body[data-theme="parchment"] {
 }
 
 
-/* Nell'Agenda la scritta "Lavori in corso" non c'è (come in Racconti brevi): resta solo la barra del Muro dei Desideri, e la nota sotto le ante sta a 50 px dai pulsanti */
-body[data-shell="game"] .site-footer > p {
-  display: none;
-}
-
 /* ---------- Modalità zoom: pallino con la lente (interruttore, come la lettura tranquilla di Racconti brevi) ---------- */
 .ag__z[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
 .ag__z[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }

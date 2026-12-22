@@ -1,4 +1,4 @@
-/* Parte fissa in basso al centro: sopra la scritta "Work in progress", sotto la barra di ricerca "Muro dei Desideri".
+/* Parte fissa in basso al centro: (solo nella home) sopra la scritta "Work in progress", sotto la barra di ricerca "Muro dei Desideri".
    Misure a 1920 di larghezza: barra 500x50 px, bordo 2 px, a 30 px dal bordo basso (stessa fascia dei pallini),
    scritta 30 px sopra la barra. Tutto in vw, quindi scala con la risoluzione. */
 
@@ -26,6 +26,11 @@
   text-transform: uppercase;
   color: rgba(var(--t-text-rgb), 0.55);
   animation: wip-fade 10s linear infinite;
+}
+
+/* "Lavori in corso" si vede solo nella home (la schermata iniziale, body senza data-shell): in tutte le altre pagine resta solo la barra del Muro dei Desideri */
+body[data-shell] .site-footer > p {
+  display: none;
 }
 
 /* "Lavori in corso": 2 s di dissolvenza in entrata, 6 s ferma, 2 s in uscita, poi ricomincia */
