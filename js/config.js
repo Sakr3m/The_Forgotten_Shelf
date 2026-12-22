@@ -15,7 +15,8 @@ window.TFS_CONFIG = {
     videogioco: "ni-arh/",
     libri: "libri/",
     agenda: "agenda/",
-    generatorenomi: "generatore-di-nomi/",
+    generatoremappe: "generatore-di-mappe/",
+    mappeconcettuali: "mappe-concettuali/",
     teorie: "teorie-videoludiche/",
     storienascoste: "storie-nascoste/"
   },

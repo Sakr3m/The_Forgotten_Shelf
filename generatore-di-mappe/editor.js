@@ -1,0 +1,444 @@
+/* Generatore di mappe: comandi, strumenti, salvataggio ed esportazione.
+   Tutto resta nel browser del visitatore (localStorage) o in file che scarica lui: al sito non va niente. */
+
+(function () {
+  if (window.TFS_DEVICE.isMobile) return;
+
+  var M = window.TFS_MAP;
+  var KEY = "tfs-map-v1";
+  var page = document.getElementById("page");
+  var stage = document.getElementById("mg-stage");
+  var frame = document.getElementById("mg-frame");
+  var canvas = document.getElementById("mg-canvas");
+  var g = canvas.getContext("2d");
+  var nameInput = document.getElementById("mg-name");
+  var ask = document.getElementById("mg-ask");
+
+  var opts = { shape: "wide", type: "continent", style: "parch", tool: "move", size: "m" };
+  var world = null;
+  var rev = 0;
+  var edited = false; // ci sono ritocchi a mano che una nuova generazione butterebbe via
+  var undo = [];
+  var view = { z: 1, x: 0, y: 0 };
+
+  function t(key) { return (window.TFS_T && window.TFS_T(key)) || key; }
+
+  // ---------- salvataggio ----------
+  function pack() {
+    var bytes = new Uint8Array(world.h.length), s = "";
+    for (var i = 0; i < bytes.length; i++) {
+      // l'arrotondamento non deve mai far passare una cella da mare a terra
+      var v = Math.round(world.h[i] * 255);
+      bytes[i] = world.h[i] >= M.SEA ? Math.max(128, v) : Math.min(127, v);
+    }
+    for (i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return { app: "tfs-map", v: 1, seed: world.seed, shape: world.shape, type: world.type, style: opts.style, edited: edited,
+      h: btoa(s), stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels };
+  }
+
+  // Controlla un salvataggio (anche un file scelto dal visitatore): se qualcosa non torna, lancia un errore
+  function unpack(d) {
+    if (!d || d.app !== "tfs-map" || !M.SHAPES[d.shape]) throw new Error("file");
+    var W = M.SHAPES[d.shape][0], H = M.SHAPES[d.shape][1], cols = W / M.CELL + 1, rows = H / M.CELL + 1;
+    var s = atob(d.h);
+    if (s.length !== cols * rows) throw new Error("size");
+    var h = new Float32Array(s.length);
+    for (var i = 0; i < s.length; i++) h[i] = s.charCodeAt(i) / 255;
+    function num(n) { return typeof n === "number" && isFinite(n); }
+    function paths(a) {
+      return a.filter(function (p) { return Array.isArray(p) && p.every(function (q) { return num(q[0]) && num(q[1]); }) && p.length > 1; });
+    }
+    return { seed: d.seed | 0, shape: d.shape, type: d.type, W: W, H: H, cols: cols, rows: rows, h: h,
+      stamps: d.stamps.filter(function (x) { return M.STAMPS.indexOf(x.t) >= 0 && num(x.x) && num(x.y) && num(x.s) && num(x.v); }),
+      rivers: paths(d.rivers), roads: paths(d.roads),
+      labels: d.labels.filter(function (l) { return typeof l.text === "string" && num(l.x) && num(l.y) && num(l.s); }) };
+  }
+
+  var saveTimer = 0;
+  function save() {
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(flush, 500);
+  }
+  function flush() {
+    window.clearTimeout(saveTimer);
+    if (!world) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(pack()));
+      localStorage.setItem(KEY + "-opts", JSON.stringify(opts));
+    } catch (e) { /* memoria piena o non disponibile: la mappa resta finché la pagina è aperta */ }
+  }
+  window.addEventListener("pagehide", flush);
+
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY + "-opts"));
+      Object.keys(opts).forEach(function (k) { if (o && typeof o[k] === "string") opts[k] = o[k]; });
+    } catch (e) { /* niente */ }
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY));
+      world = unpack(d);
+      edited = !!d.edited;
+    } catch (e) { world = null; }
+  }
+
+  // ---------- disegno ----------
+  var pending = false;
+  function redraw() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () {
+      pending = false;
+      var k = canvas.width / world.W;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, canvas.width, canvas.height);
+      g.setTransform(k * view.z, 0, 0, k * view.z, -view.x * k * view.z, -view.y * k * view.z);
+      M.render(g, world, opts.style, rev);
+    });
+  }
+
+  // il riquadro della mappa prende tutto lo spazio possibile mantenendo la sua forma
+  function fit() {
+    if (!world) return;
+    var W = stage.clientWidth, H = stage.clientHeight - document.getElementById("mg-note").offsetHeight;
+    var k = Math.min(W / world.W, H / world.H);
+    frame.style.width = Math.floor(world.W * k) + "px";
+    frame.style.height = Math.floor(world.H * k) + "px";
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.floor(world.W * k * dpr);
+    canvas.height = Math.floor(world.H * k * dpr);
+    redraw();
+  }
+  window.addEventListener("resize", fit);
+
+  function clampView() {
+    view.x = Math.max(0, Math.min(world.W - world.W / view.z, view.x));
+    view.y = Math.max(0, Math.min(world.H - world.H / view.z, view.y));
+  }
+
+  function setWorld(w) {
+    world = w;
+    rev++;
+    view = { z: 1, x: 0, y: 0 };
+    closeName(false);
+    fit();
+    save();
+  }
+
+  // ---------- annulla ----------
+  function snapshot() {
+    undo.push({ h: world.h.slice(), edited: edited,
+      data: JSON.stringify({ stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels }) });
+    if (undo.length > 30) undo.shift();
+    edited = true;
+  }
+  function undoLast() {
+    var s = undo.pop();
+    if (!s) return;
+    if (s.world) { // si era generata o aperta un'altra mappa: si torna a quella di prima
+      edited = s.edited;
+      opts.shape = s.world.shape;
+      opts.type = s.world.type;
+      setWorld(s.world);
+      refresh();
+      return;
+    }
+    world.h.set(s.h);
+    var d = JSON.parse(s.data);
+    world.stamps = d.stamps;
+    world.rivers = d.rivers;
+    world.roads = d.roads;
+    world.labels = d.labels;
+    edited = s.edited;
+    rev++;
+    redraw();
+    save();
+  }
+
+  // ---------- generare ----------
+  function confirmLoss(then) {
+    if (!edited) return then();
+    ask.hidden = false;
+    document.getElementById("mg-yes").onclick = function () { ask.hidden = true; then(); };
+    document.getElementById("mg-no").onclick = function () { ask.hidden = true; };
+    document.getElementById("mg-no").focus();
+  }
+
+  function generate(change) {
+    confirmLoss(function () {
+      Object.keys(change || {}).forEach(function (k) { opts[k] = change[k]; });
+      // la mappa di prima si può sempre recuperare con "Annulla"
+      if (world) undo.push({ world: world, edited: edited });
+      edited = false;
+      setWorld(M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type));
+      refresh();
+    });
+  }
+
+  // ---------- pulsanti ----------
+  var groups = Array.prototype.slice.call(document.querySelectorAll("[data-opt]"));
+
+  function refresh() {
+    groups.forEach(function (box) {
+      var key = box.getAttribute("data-opt"), label = document.getElementById("mg-val-" + key);
+      Array.prototype.forEach.call(box.children, function (b) {
+        var on = b.getAttribute("data-value") === opts[key];
+        b.setAttribute("aria-checked", on ? "true" : "false");
+        if (on && label) label.textContent = t(b.getAttribute("data-i18n-label"));
+      });
+    });
+    canvas.setAttribute("data-tool", opts.tool);
+  }
+
+  groups.forEach(function (box) {
+    var key = box.getAttribute("data-opt");
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      var value = b.getAttribute("data-value");
+      if (key === "shape" || key === "type") {
+        var change = {};
+        change[key] = value;
+        if (value !== opts[key]) generate(change);
+        return;
+      }
+      opts[key] = value;
+      closeName(true);
+      refresh();
+      redraw();
+      save();
+    });
+    // passando sopra un pallino si legge il suo nome
+    box.addEventListener("mouseover", function (e) {
+      var b = e.target.closest("button"), label = document.getElementById("mg-val-" + key);
+      if (b && label) label.textContent = t(b.getAttribute("data-i18n-label"));
+    });
+    box.addEventListener("mouseleave", refresh);
+  });
+
+  // anche i pulsanti di annulla, immagine e file dicono il loro nome al passaggio del mouse
+  var actions = document.getElementById("mg-actions");
+  var actionName = document.getElementById("mg-val-actions");
+  function nameAction(e) {
+    var b = e.target.closest("button");
+    actionName.textContent = b ? t(b.getAttribute("data-i18n-label")) : "";
+  }
+  actions.addEventListener("mouseover", nameAction);
+  actions.addEventListener("focusin", nameAction);
+  actions.addEventListener("mouseleave", function () { actionName.textContent = ""; });
+  actions.addEventListener("focusout", function () { actionName.textContent = ""; });
+
+  document.getElementById("mg-generate").addEventListener("click", function () { generate(); });
+  document.getElementById("mg-undo").addEventListener("click", undoLast);
+
+  function download(blob, name) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+  }
+  document.getElementById("mg-png").addEventListener("click", function () {
+    closeName(true);
+    var out = document.createElement("canvas");
+    out.width = world.W * 2;
+    out.height = world.H * 2;
+    var og = out.getContext("2d");
+    og.scale(2, 2);
+    M.render(og, world, opts.style, rev);
+    out.toBlob(function (blob) { if (blob) download(blob, "the-forgotten-shelf-map.png"); }, "image/png");
+  });
+  document.getElementById("mg-save").addEventListener("click", function () {
+    closeName(true);
+    download(new Blob([JSON.stringify(pack())], { type: "application/json" }), "the-forgotten-shelf-map.json");
+  });
+  var file = document.getElementById("mg-file");
+  document.getElementById("mg-open").addEventListener("click", function () { file.click(); });
+  file.addEventListener("change", function () {
+    var f = file.files[0];
+    file.value = "";
+    if (!f) return;
+    f.text().then(function (text) {
+      var d = JSON.parse(text), w = unpack(d);
+      undo.push({ world: world, edited: edited });
+      edited = true;
+      opts.shape = w.shape;
+      opts.type = w.type;
+      if (M.STYLES[d.style]) opts.style = d.style;
+      setWorld(w);
+      refresh();
+    }).catch(function () {
+      var note = document.getElementById("mg-note");
+      note.textContent = t("mg.badFile");
+      window.setTimeout(function () { note.textContent = t("mg.note"); }, 4000);
+    });
+  });
+
+  // ---------- nomi (li scrive solo il visitatore) ----------
+  var naming = null;
+  function openName(p, e) {
+    closeName(true);
+    var box = frame.getBoundingClientRect();
+    naming = p;
+    nameInput.hidden = false;
+    nameInput.value = "";
+    nameInput.placeholder = t("mg.namePrompt");
+    nameInput.style.left = (e.clientX - box.left) + "px";
+    nameInput.style.top = (e.clientY - box.top) + "px";
+    nameInput.focus();
+  }
+  function closeName(keep) {
+    if (!naming) return;
+    var p = naming, text = nameInput.value.trim();
+    naming = null;
+    nameInput.hidden = true;
+    if (keep && text) {
+      snapshot();
+      world.labels.push({ x: Math.round(p.x), y: Math.round(p.y), s: { s: 22, m: 32, l: 52 }[opts.size], text: text });
+      redraw();
+      save();
+    }
+  }
+  nameInput.addEventListener("keydown", function (e) {
+    e.stopPropagation();
+    if (e.key === "Enter") closeName(true);
+    if (e.key === "Escape") closeName(false);
+  });
+  nameInput.addEventListener("blur", function () { closeName(true); });
+
+  // ---------- strumenti sul canvas ----------
+  var RADIUS = { s: 22, m: 45, l: 85 };
+  var SCALE = { s: 0.75, m: 1.1, l: 1.7 };
+  var drag = null;
+
+  function point(e) {
+    var box = canvas.getBoundingClientRect();
+    return { x: view.x + (e.clientX - box.left) / box.width * world.W / view.z,
+             y: view.y + (e.clientY - box.top) / box.height * world.H / view.z };
+  }
+
+  function paint(p, dir) {
+    var R = RADIUS[opts.size], C = M.CELL;
+    for (var y = Math.max(1, Math.floor((p.y - R) / C)); y <= Math.min(world.rows - 2, Math.ceil((p.y + R) / C)); y++) {
+      for (var x = Math.max(1, Math.floor((p.x - R) / C)); x <= Math.min(world.cols - 2, Math.ceil((p.x + R) / C)); x++) {
+        var d = Math.hypot(x * C - p.x, y * C - p.y) / R;
+        if (d >= 1) continue;
+        var i = y * world.cols + x;
+        // il rumore fisso per cella rende la nuova costa frastagliata come le altre
+        var rough = (((x * 73856093) ^ (y * 19349663)) >>> 3 & 255) / 255 - 0.5;
+        world.h[i] = Math.max(0, Math.min(1, world.h[i] + dir * (1 - d * d) * (0.09 + rough * 0.05)));
+      }
+    }
+    // quello che finisce sott'acqua sparisce
+    if (dir < 0) world.stamps = world.stamps.filter(function (s) { return M.heightAt(world, s.x, s.y) >= M.SEA; });
+    rev++;
+  }
+
+  function stampAt(p) {
+    if (M.heightAt(world, p.x, p.y) < M.SEA) return;
+    var s = { t: opts.tool, x: Math.round(p.x), y: Math.round(p.y), s: SCALE[opts.size], v: Math.floor(Math.random() * 1000) };
+    if (opts.tool === "mountain" || opts.tool === "forest" || opts.tool === "hill") {
+      s.x += Math.round((Math.random() - 0.5) * 10);
+      s.s *= 0.85 + Math.random() * 0.3;
+    }
+    world.stamps.push(s);
+  }
+
+  function erase(p) {
+    var R = RADIUS[opts.size] * 0.7;
+    function near(x, y) { return Math.hypot(x - p.x, y - p.y) < R; }
+    world.stamps = world.stamps.filter(function (s) { return !near(s.x, s.y - 12 * s.s); });
+    world.labels = world.labels.filter(function (l) { return !(Math.abs(l.y - p.y) < l.s && Math.abs(l.x - p.x) < l.s * l.text.length * 0.28); });
+    var keep = function (path) { return !path.some(function (q) { return near(q[0], q[1]); }); };
+    world.rivers = world.rivers.filter(keep);
+    world.roads = world.roads.filter(keep);
+  }
+
+  function apply(p, first) {
+    var tool = opts.tool;
+    if (tool === "land" || tool === "sea") paint(p, tool === "land" ? 1 : -1);
+    else if (tool === "erase") erase(p);
+    else if (tool === "river" || tool === "road") {
+      var line = drag.line;
+      var last = line[line.length - 1];
+      if (first || Math.hypot(p.x - last[0], p.y - last[1]) > 16) line.push([Math.round(p.x), Math.round(p.y)]);
+      if (line.length === 2) (tool === "river" ? world.rivers : world.roads).push(line);
+    } else {
+      var gap = { mountain: 28, hill: 28, forest: 24 }[tool];
+      // montagne, colline e foreste si "seminano" trascinando; gli edifici uno per clic
+      if (first || (gap && Math.hypot(p.x - drag.at.x, p.y - drag.at.y) > gap * SCALE[opts.size])) {
+        stampAt(p);
+        drag.at = p;
+      }
+    }
+    redraw();
+  }
+
+  canvas.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0 || !world) return;
+    var p = point(e);
+    if (opts.tool === "name") {
+      e.preventDefault();
+      openName(p, e);
+      return;
+    }
+    canvas.setPointerCapture(e.pointerId);
+    if (opts.tool === "move") {
+      drag = { pan: true, x: e.clientX, y: e.clientY };
+      return;
+    }
+    snapshot();
+    drag = { line: [], at: p };
+    apply(p, true);
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    if (drag.pan) {
+      var k = world.W / view.z / canvas.getBoundingClientRect().width;
+      view.x -= (e.clientX - drag.x) * k;
+      view.y -= (e.clientY - drag.y) * k;
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      clampView();
+      redraw();
+    } else {
+      apply(point(e), false);
+    }
+  });
+  function end() {
+    if (!drag) return;
+    if (!drag.pan) save();
+    drag = null;
+  }
+  canvas.addEventListener("pointerup", end);
+  canvas.addEventListener("pointercancel", end);
+  canvas.addEventListener("wheel", function (e) { // rotella: ingrandisce dove sta il mouse
+    e.preventDefault();
+    var p = point(e), z = Math.max(1, Math.min(5, view.z * (e.deltaY < 0 ? 1.2 : 1 / 1.2)));
+    view.x = p.x - (p.x - view.x) * view.z / z;
+    view.y = p.y - (p.y - view.y) * view.z / z;
+    view.z = z;
+    clampView();
+    redraw();
+  }, { passive: false });
+
+  document.addEventListener("keydown", function (e) {
+    if (!page.classList.contains("is-entered")) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undoLast(); }
+    if (e.key === "Escape") ask.hidden = true;
+  });
+
+  document.addEventListener("tfs:lang", function () { window.setTimeout(function () { refresh(); fit(); }, 0); });
+
+  // ---------- avvio: la mappa si prepara al primo ingresso ----------
+  var started = false;
+  document.addEventListener("mg:enter", function () {
+    if (started) return;
+    started = true;
+    load();
+    if (!world) world = M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type);
+    opts.shape = world.shape;
+    opts.type = world.type;
+    refresh();
+    setWorld(world);
+  });
+})();

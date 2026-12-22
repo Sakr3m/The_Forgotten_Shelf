@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Name Generator | The Forgotten Shelf</title>
+  <title>Concept Maps | The Forgotten Shelf</title>
   <link rel="preload" href="../assets/fonts/cormorant-garamond-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/cormorant-garamond-latin-ext-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/cormorant-garamond-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,14 +28,16 @@
 <body data-shell="game">
   <script src="../js/shell.js?v=20261223i"></script>
 
-  <main class="scene page gn" id="page">
-    <!-- Benvenuto: il titolo della pagina (anche titolo della scheda del browser, js/page.js; sulla pagina si vede scritto dalle rune) e il solito "Clicca per entrare" -->
-    <div class="gn__welcome">
-      <h1 class="gn__title" id="page-title" data-font-extra="Philosopher|700|normal" data-i18n="menu.nameGenerator">Name Generator</h1>
-      <!-- Il titolo si "scrive" da solo: una runa per ogni lettera si accende e sotto compare la lettera (le crea script.js dal testo del titolo) -->
-      <div class="gn__runes" id="gn-runes" aria-hidden="true"></div>
-      <span class="gn__rule" aria-hidden="true"></span>
-      <div class="gn__hint-box"><p class="home__hint" data-i18n="home.hint">Click to enter</p></div>
+  <main class="scene page cm" id="page">
+    <h1 class="cm__title" id="page-title" data-i18n="menu.conceptMaps">Concept Maps</h1>
+    <!-- Benvenuto: una piccola mappa concettuale (due nodi e una freccia) e il solito "Clicca per entrare". Il riquadro di lavoro arriverà dopo -->
+    <div class="cm__welcome">
+      <div class="cm__map" aria-hidden="true" data-font-extra="Philosopher|700|normal">
+        <span class="cm__node cm__node--a" data-i18n="cm.first">Concept</span>
+        <svg class="cm__arrow" viewBox="0 0 200 60"><path class="cm__line" pathLength="1" d="M6 34 C60 2 130 62 188 30"/><path class="cm__head" d="M172 28 L190 29 L181 45"/></svg>
+        <span class="cm__node cm__node--b" data-i18n="cm.second">Map</span>
+      </div>
+      <div class="cm__hint-box"><p class="home__hint" data-i18n="home.hint">Click to enter</p></div>
     </div>
   </main>
 

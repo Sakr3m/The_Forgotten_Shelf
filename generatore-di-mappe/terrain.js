@@ -1,0 +1,250 @@
+/* Generatore di mappe: il terreno. Solo calcoli, niente disegno.
+   Il mondo è una griglia di altezze (0..1) con celle di 4 unità; sopra SEA è terra, sotto è mare.
+   Stesso seme = stessa mappa. Non genera nessun nome: li scrive solo il visitatore. */
+
+window.TFS_MAP = window.TFS_MAP || {};
+
+(function (M) {
+  var CELL = 4;
+  var SEA = 0.5;
+  M.CELL = CELL;
+  M.SEA = SEA;
+  M.SHAPES = { wide: [1500, 1000], square: [1200, 1200], tall: [900, 1200] };
+
+  function rng(seed) { // mulberry32
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  M.rng = rng;
+
+  function noiseMaker(seed) {
+    function hash(x, y) {
+      var h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(seed, 2246822519);
+      h = Math.imul(h ^ (h >>> 13), 1274126177);
+      return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+    }
+    function smooth(t) { return t * t * (3 - 2 * t); }
+    function value(x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), xf = smooth(x - xi), yf = smooth(y - yi);
+      var a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+      return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf;
+    }
+    return function fbm(x, y, oct) {
+      var sum = 0, amp = 0.5, tot = 0;
+      for (var i = 0; i < oct; i++) {
+        sum += value(x, y) * amp;
+        tot += amp;
+        x = x * 2.03 + 11.7;
+        y = y * 2.03 + 5.3;
+        amp *= 0.52;
+      }
+      return sum / tot;
+    };
+  }
+
+  // Centri delle masse di terra: [x, y, raggio] in frazioni del lato
+  function blobs(type, r) {
+    var out = [], i;
+    function between(a, b) { return a + r() * (b - a); }
+    if (type === "island") {
+      out.push([between(0.44, 0.56), between(0.44, 0.56), 0.36]);
+      for (i = 0; i < 3; i++) out.push([between(0.3, 0.7), between(0.3, 0.7), between(0.1, 0.19)]);
+    } else if (type === "archipelago") {
+      for (i = 0; i < 16; i++) out.push([between(0.1, 0.9), between(0.1, 0.9), between(0.07, 0.17)]);
+    } else { // continente
+      out.push([between(0.38, 0.62), between(0.38, 0.62), 0.42]);
+      for (i = 0; i < 6; i++) out.push([between(0.18, 0.82), between(0.18, 0.82), between(0.14, 0.28)]);
+    }
+    return out;
+  }
+
+  M.generate = function (seed, shape, type) {
+    var W = M.SHAPES[shape][0], H = M.SHAPES[shape][1];
+    var cols = W / CELL + 1, rows = H / CELL + 1;
+    var h = new Float32Array(cols * rows);
+    var fbm = noiseMaker(seed);
+    var r = rng(seed ^ 0x9e3779b9);
+    var bs = blobs(type, r);
+    var minSide = Math.min(W, H);
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        var px = x * CELL, py = y * CELL;
+        // si "stortano" le coordinate, così le coste non sembrano cerchi
+        var wx = px + (fbm(px / 190, py / 190, 4) - 0.5) * 230;
+        var wy = py + (fbm(px / 190 + 40, py / 190 + 40, 4) - 0.5) * 230;
+        var best = 0;
+        for (var i = 0; i < bs.length; i++) {
+          var dx = (wx - bs[i][0] * W) / (bs[i][2] * minSide * (W > H ? W / H * 0.85 : 1));
+          var dy = (wy - bs[i][1] * H) / (bs[i][2] * minSide * (H > W ? H / W * 0.85 : 1));
+          var v = 1 - Math.sqrt(dx * dx + dy * dy);
+          if (v > best) best = v;
+        }
+        var n = fbm(px / 95 + 7, py / 95 + 7, 5) - 0.5;
+        var val = 0.33 + best * 0.5 + n * (type === "archipelago" ? 0.62 : 0.55);
+        // il bordo del riquadro resta sempre mare
+        var edge = Math.min(px, py, W - px, H - py) / (minSide * 0.09);
+        if (edge < 1) val = val * edge + 0.3 * (1 - edge);
+        h[y * cols + x] = Math.max(0, Math.min(1, val));
+      }
+    }
+    var world = { seed: seed, shape: shape, type: type, W: W, H: H, cols: cols, rows: rows, h: h,
+      stamps: [], rivers: [], roads: [], labels: [] };
+    decorate(world, fbm, rng(seed + 17));
+    return world;
+  };
+
+  M.heightAt = function (w, px, py) {
+    var x = Math.round(px / CELL), y = Math.round(py / CELL);
+    if (x < 0 || y < 0 || x >= w.cols || y >= w.rows) return 0;
+    return w.h[y * w.cols + x];
+  };
+
+  // Distanza (in celle) dal mare: serve per le montagne all'interno e per far scendere i fiumi fino alla costa
+  function seaDistance(w) {
+    var d = new Int32Array(w.cols * w.rows).fill(-1);
+    var q = [], i;
+    for (i = 0; i < d.length; i++) if (w.h[i] < SEA) { d[i] = 0; q.push(i); }
+    for (var k = 0; k < q.length; k++) {
+      var c = q[k], x = c % w.cols;
+      var nb = [x > 0 ? c - 1 : -1, x < w.cols - 1 ? c + 1 : -1, c - w.cols, c + w.cols];
+      for (i = 0; i < 4; i++) {
+        var n = nb[i];
+        if (n >= 0 && n < d.length && d[n] < 0) { d[n] = d[c] + 1; q.push(n); }
+      }
+    }
+    return d;
+  }
+
+  function decorate(w, fbm, r) {
+    var dist = seaDistance(w);
+    function cellDist(px, py) { return dist[Math.round(py / CELL) * w.cols + Math.round(px / CELL)]; }
+    function free(px, py, gap) {
+      for (var i = 0; i < w.stamps.length; i++) {
+        var s = w.stamps[i];
+        if ((s.x - px) * (s.x - px) + (s.y - py) * (s.y - py) < gap * gap) return false;
+      }
+      return true;
+    }
+    function put(t, x, y, s) { w.stamps.push({ t: t, x: Math.round(x), y: Math.round(y), s: s, v: Math.floor(r() * 1000) }); }
+    function scatter(t, tries, gap, test, size) {
+      for (var i = 0; i < tries; i++) {
+        var x = 20 + r() * (w.W - 40), y = 20 + r() * (w.H - 40);
+        if (M.heightAt(w, x, y) < SEA + 0.015) continue;
+        if (!test(x, y, cellDist(x, y)) || !free(x, y, gap)) continue;
+        put(t, x, y, size());
+      }
+    }
+
+    // insediamenti per primi (il resto si tiene alla larga): città vicino alle coste, poi castelli, villaggi, torri, rovine
+    var coast = function (x, y, d) { return d >= 3 && d <= 9; };
+    var inland = function (x, y, d) { return d >= 8; };
+    function some(t, n, test, gap) {
+      var before = w.stamps.length;
+      for (var i = 0; i < 600 && w.stamps.length - before < n; i++) scatter(t, 1, gap, test, function () { return 1; });
+    }
+    some("city", 4, coast, 190);
+    some("castle", 2, inland, 160);
+    some("village", 7, function (x, y, d) { return d >= 3; }, 95);
+    some("tower", 2, coast, 120);
+    some("ruins", 2, inland, 120);
+
+    // catene montuose: dove un rumore "a creste" è alto, lontano dalla costa
+    scatter("mountain", 5200, 30, function (x, y, d) {
+      return d >= 7 && Math.abs(fbm(x / 260 + 90, y / 260 + 90, 3) - 0.5) < 0.035;
+    }, function () { return 0.75 + r() * 0.55; });
+    scatter("hill", 1400, 34, function (x, y, d) {
+      var v = Math.abs(fbm(x / 260 + 90, y / 260 + 90, 3) - 0.5);
+      return d >= 5 && v >= 0.04 && v < 0.065;
+    }, function () { return 0.8 + r() * 0.4; });
+    scatter("forest", 4200, 27, function (x, y, d) {
+      return d >= 3 && fbm(x / 170 + 210, y / 170 + 210, 4) > 0.615;
+    }, function () { return 0.8 + r() * 0.35; });
+
+    // fiumi: partono da una montagna lontana dal mare e scendono verso la distanza più piccola, serpeggiando
+    var peaks = w.stamps.filter(function (s) { return s.t === "mountain" && cellDist(s.x, s.y) >= 14; });
+    var wanted = w.type === "archipelago" ? 3 : 6;
+    for (var k = 0; k < 40 && w.rivers.length < wanted && peaks.length; k++) {
+      var p = peaks.splice(Math.floor(r() * peaks.length), 1)[0];
+      if (w.rivers.some(function (rv) { return Math.hypot(rv[0][0] - p.x, rv[0][1] - p.y) < 150; })) continue;
+      var x = Math.round(p.x / CELL), y = Math.round((p.y + 8) / CELL), path = [], steps = 0;
+      while (steps++ < 400) {
+        var here = dist[y * w.cols + x];
+        path.push([x * CELL, y * CELL]);
+        if (here === 0) break;
+        var best = null, bestScore = 1e9;
+        for (var dy = -1; dy <= 1; dy++) {
+          for (var dx = -1; dx <= 1; dx++) {
+            var nx = x + dx, ny = y + dy;
+            if ((!dx && !dy) || dist[ny * w.cols + nx] >= here) continue;
+            var score = fbm(nx / 9 + k * 13, ny / 9, 2);
+            if (score < bestScore) { bestScore = score; best = [nx, ny]; }
+          }
+        }
+        if (!best) break;
+        x = best[0];
+        y = best[1];
+      }
+      if (path.length > 14) {
+        var thin = path.filter(function (_, i) { return i % 4 === 0 || i === path.length - 1; });
+        // un po' di serpeggio: senza, nei tratti dritti verso la costa sembrano righe
+        w.rivers.push(thin.map(function (q, i) {
+          if (!i || i === thin.length - 1) return q;
+          var side = (i % 2 ? 1 : -1) * (3 + fbm(i * 1.7 + k, k * 3.1, 2) * 9);
+          var a = thin[i - 1], b = thin[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+          return [Math.round(q[0] - (b[1] - a[1]) / l * side), Math.round(q[1] + (b[0] - a[0]) / l * side)];
+        }));
+      }
+    }
+
+    // strade: ogni città o castello si collega al più vicino già collegato, se non c'è mare in mezzo
+    var places = w.stamps.filter(function (s) { return s.t === "city" || s.t === "castle"; });
+    for (var i = 1; i < places.length; i++) {
+      var a = places[i];
+      var near = places.slice(0, i).sort(function (m, n) {
+        return Math.hypot(m.x - a.x, m.y - a.y) - Math.hypot(n.x - a.x, n.y - a.y);
+      });
+      for (var j = 0; j < near.length; j++) {
+        var road = line(w, a, near[j], fbm);
+        if (road) { w.roads.push(road); break; }
+      }
+    }
+
+    // fiumi e strade restano in vista: si sgombera ciò che li coprirebbe (non gli insediamenti)
+    var room = { mountain: 30, hill: 20, forest: 17 };
+    var paths = w.rivers.concat(w.roads);
+    w.stamps = w.stamps.filter(function (s) {
+      return !room[s.t] || !paths.some(function (p) {
+        for (var i = 1; i < p.length; i++) {
+          if (segDist(s.x, s.y - 10, p[i - 1], p[i]) < room[s.t] * s.s) return true;
+        }
+        return false;
+      });
+    });
+  }
+
+  function segDist(x, y, a, b) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy;
+    var k = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0;
+    return Math.hypot(x - a[0] - dx * k, y - a[1] - dy * k);
+  }
+
+  function line(w, a, b, fbm) {
+    var len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len > 520) return null;
+    var n = Math.max(2, Math.round(len / 34)), pts = [];
+    for (var i = 0; i <= n; i++) {
+      var t = i / n, bend = Math.sin(Math.PI * t);
+      var x = a.x + (b.x - a.x) * t + (fbm(t * 4 + a.x, 1.3, 3) - 0.5) * 90 * bend;
+      var y = a.y + (b.y - a.y) * t + (fbm(t * 4 + a.y, 7.9, 3) - 0.5) * 90 * bend;
+      if (M.heightAt(w, x, y) < SEA) return null;
+      pts.push([Math.round(x), Math.round(y)]);
+    }
+    return pts;
+  }
+})(window.TFS_MAP);

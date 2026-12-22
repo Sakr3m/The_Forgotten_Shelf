@@ -49,8 +49,9 @@
   vertical-align: 0;
 }
 
-/* I nomi lunghi (Generatore Di Nomi, Banco delle commissioni): se non stanno in una riga vanno a capo (righe bilanciate) invece di sbordare dalla cornice */
-.menu-button[data-page="generatorenomi"] .menu-button__text,
+/* I nomi lunghi (Generatore Di Mappe, Mappe Concettuali, Banco delle commissioni): se non stanno in una riga vanno a capo (righe bilanciate) invece di sbordare dalla cornice */
+.menu-button[data-page="generatoremappe"] .menu-button__text,
+.menu-button[data-page="mappeconcettuali"] .menu-button__text,
 .menu-button[data-page="commissioni"] .menu-button__text {
   white-space: normal;
   text-wrap: balance;

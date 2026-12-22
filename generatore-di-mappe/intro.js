@@ -1,6 +1,5 @@
-/* Logica solo della pagina "Generatore di nomi" (controllo dispositivo e titolo della scheda sono in ../js/page.js).
-   Per ora c'è solo il benvenuto: il titolo (scritto dalle rune) al centro e "Clicca per entrare". Il click (o Invio/Spazio) fa svanire
-   "Clicca per entrare" e comparire lettore, pallini, barra e "Lavori in corso" (prima c'è solo la lingua). */
+/* Ingresso della pagina "Generatore di mappe" (controllo dispositivo e titolo della scheda sono in ../js/page.js).
+   Il titolo è scritto dalle rune; il click (o Invio/Spazio) fa svanire il benvenuto e compaiono mappa, comandi, lettore e pallini. */
 
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
@@ -16,7 +15,7 @@
   // ---------- Titolo scritto dalle rune ----------
   // Una runa (un simbolo inventato, sempre lo stesso per la stessa lettera) sopra a ogni lettera del titolo nella lingua attuale.
   var title = document.getElementById("page-title");
-  var runes = document.getElementById("gn-runes");
+  var runes = document.getElementById("mg-runes");
 
   function seeded(n) { // numeri "casuali" ripetibili: stessa lettera, stessa runa
     var s = n * 9301 + 49297;
@@ -42,17 +41,17 @@
     var text = (title.textContent || "").trim();
     // la prima volta (pagina ancora nascosta) si aspetta il fade-in; se il titolo si riscrive dopo (cambio lingua) parte subito
     var first = document.documentElement.classList.contains("fonts-loading");
-    runes.style.setProperty("--gn-base", first ? "var(--fade-ms, 1000ms)" : "0ms");
+    runes.style.setProperty("--mg-base", first ? "var(--fade-ms, 1000ms)" : "0ms");
     runes.textContent = "";
     var i = 0;
     Array.from(text).forEach(function (ch) {
       var cell = document.createElement("span");
       if (/\s/.test(ch)) {
-        cell.className = "gn__r gn__r--sp";
+        cell.className = "mg__r mg__r--sp";
       } else {
-        cell.className = "gn__r";
+        cell.className = "mg__r";
         cell.style.setProperty("--i", i++);
-        cell.innerHTML = '<svg viewBox="0 0 60 84"><path d="' + runePath(ch) + '"/></svg><span class="gn__l"></span>';
+        cell.innerHTML = '<svg viewBox="0 0 60 84"><path d="' + runePath(ch) + '"/></svg><span class="mg__l"></span>';
         cell.lastChild.textContent = ch;
       }
       runes.appendChild(cell);
@@ -73,12 +72,13 @@
     entered = true;
     page.classList.add("is-entered");
     document.body.classList.add("is-entered");
+    document.dispatchEvent(new Event("mg:enter"));
   }
 
   // Vale tutta la pagina (come nella home e nelle altre pagine). Lingua, lettore, pallini e barra stanno fuori da #page.
-  page.addEventListener("click", enter);
+  page.addEventListener("click", enter); // il primo click entra; i successivi non fanno niente
   document.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter" && e.key !== " ") return;
+    if (entered || (e.key !== "Enter" && e.key !== " ")) return;
     if (e.target.closest && e.target.closest(".lang, .music, .round-link, .wall, button, a, input, select, textarea, [role=slider]")) return;
     e.preventDefault();
     enter();

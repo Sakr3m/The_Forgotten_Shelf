@@ -1,0 +1,361 @@
+/* Stili solo della pagina "Generatore di mappe" (quelli comuni a tutte le pagine interne stanno in css/page.css).
+   Qui la schermata d'ingresso (le rune) e, dopo il click, mappa e comandi. Misure in vw, riferimento 1920 px. */
+
+/* Prima del click vale tutta la pagina per entrare (come nella home) */
+.mg {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mg.is-entered {
+  cursor: default;
+  user-select: auto;
+}
+
+.mg__welcome {
+  position: relative; /* titolo e filetto stanno al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
+  text-align: center;
+}
+
+/* Il titolo vero (h1) resta per i lettori di schermo e per la scheda del browser; a vederlo sono le rune qui sotto */
+.mg__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Titolo scritto dalle rune: una runa sopra a ogni lettera (le spaziature fra le parole sono celle vuote).
+   Ogni runa si accende e subito dopo compare la sua lettera; a fine animazione restano le lettere e le rune spente.
+   L'animazione parte quando la pagina inizia a comparire, dopo 1 secondo (--fade-ms) di dissolvenza: lo stesso istante di "Clicca per entrare". */
+.mg__runes {
+  --mg-base: var(--fade-ms, 1000ms); /* attesa iniziale: script.js la porta a 0 se il titolo si riscrive (cambio lingua) */
+  --mg-step: 0.2s;                   /* distanza fra una lettera e la successiva */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.72917vw; /* 14 px */
+  max-width: 90vw;
+  margin: 0 auto;
+}
+
+.mg__r {
+  width: 3.125vw; /* 60 px */
+  text-align: center;
+}
+
+.mg__r--sp { width: 2.60417vw; } /* 50 px: spazio fra le parole */
+
+.mg__r svg {
+  display: block;
+  width: 2.34375vw;  /* 45 px */
+  height: 3.28125vw; /* 63 px */
+  margin: 0 auto;
+  fill: none;
+  stroke: rgba(var(--t-main-rgb), 0.28);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.mg__r .mg__l {
+  display: block;
+  margin-top: 0.625vw; /* 12 px */
+  font-family: "Philosopher", var(--btn-font, "Philosopher"), var(--serif); /* aste appuntite, in tono con le rune */
+  font-weight: 700;
+  font-size: 2.60417vw; /* 50 px, come il titolo di prima */
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--t-bright);
+  text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.3);
+}
+
+@keyframes mg-rune {
+  0%   { stroke: rgba(var(--t-main-rgb), 0.28); filter: none; }
+  25%  { stroke: rgb(var(--t-light-rgb)); filter: drop-shadow(0 0 0.36458vw rgba(var(--t-glow-rgb), 0.8)); }
+  100% { stroke: rgba(var(--t-main-rgb), 0.28); filter: none; }
+}
+
+@keyframes mg-letter { /* dissolvenza da 0 a 1: la usano le rune (a inizio animazione) e le lettere */
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Lo stato di base è quello finale (lettere visibili, rune spente); le animazioni partono dopo il fade-in della pagina */
+/* Prima compaiono tutte le rune spente (0,5 s, insieme a "Clicca per entrare"), poi si accendono una a una */
+html:not(.fonts-loading) .mg__r svg {
+  animation:
+    mg-letter 0.5s ease var(--mg-base) backwards,
+    mg-rune 0.9s ease calc(var(--mg-base) + 0.5s + var(--i) * var(--mg-step)) backwards;
+}
+
+html:not(.fonts-loading) .mg__r .mg__l {
+  animation: mg-letter 0.6s ease calc(var(--mg-base) + 0.5s + var(--i) * var(--mg-step) + 0.15s) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.fonts-loading) .mg__r svg,
+  html:not(.fonts-loading) .mg__r .mg__l { animation: none; }
+}
+
+/* Filetto con rombo sotto il titolo (lo stesso dell'Agenda) */
+.mg__rule {
+  position: relative;
+  display: block;
+  width: 15.625vw; /* 300 px */
+  height: 1px;
+  margin: 1.5625vw auto 0; /* 30 px sotto il titolo */
+  background: linear-gradient(90deg, transparent, rgba(var(--t-main-rgb), 0.7) 30%, rgba(var(--t-main-rgb), 0.7) 70%, transparent);
+}
+
+.mg__rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.52083vw; /* 10 px */
+  height: 0.52083vw;
+  background: rgba(var(--t-light-rgb), 0.9);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.mg__hint-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 1.04167vw; /* 20 px dal filetto */
+  display: flex;
+  justify-content: center;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+/* Dopo il click le rune svaniscono e al loro posto compaiono la mappa e le due colonne di comandi */
+.mg__welcome {
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+.mg.is-entered .mg__welcome {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+/* ---------- Mappa e comandi (stesse posizioni dell'Agenda) ---------- */
+.mg {
+  --v: 0.0520833vw; /* 1 px a 1920 */
+}
+
+.mg__stage,
+.mg__opts {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+.mg.is-entered .mg__stage,
+.mg.is-entered .mg__opts {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease 0.8s;
+}
+
+.mg__stage {
+  left: calc(450 * var(--v));
+  width: calc(1020 * var(--v));
+  top: calc(165 * var(--v));
+  bottom: calc(115 * var(--v));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.mg__frame {
+  position: relative;
+  border: 2px solid rgba(var(--t-main-rgb), 0.75);
+  box-sizing: content-box;
+  box-shadow: 0 0 calc(40 * var(--v)) rgba(var(--t-glow-rgb), 0.14);
+}
+
+.mg__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.mg__canvas[data-tool="move"] { cursor: grab; }
+.mg__canvas[data-tool="move"]:active { cursor: grabbing; }
+.mg__canvas[data-tool="name"] { cursor: text; }
+
+.mg__name {
+  position: absolute;
+  width: calc(300 * var(--v));
+  padding: calc(5 * var(--v)) calc(10 * var(--v));
+  transform: translate(-50%, -50%);
+  font-family: "Cormorant Garamond", var(--serif);
+  font-size: calc(25 * var(--v));
+  font-weight: 700;
+  text-align: center;
+  color: var(--t-bright);
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid var(--t-light);
+  outline: none;
+}
+
+.mg__note {
+  margin: 0;
+  padding-top: calc(10 * var(--v));
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: calc(17 * var(--v));
+  font-style: italic;
+  font-weight: 700;
+  color: rgba(var(--t-text-rgb), 0.7);
+  text-align: center;
+}
+
+.mg__opts {
+  top: calc(165 * var(--v));
+  width: calc(350 * var(--v));
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+}
+
+.mg__opts--left { left: calc(50 * var(--v)); }
+.mg__opts--right { left: calc(1520 * var(--v)); }
+
+.mg__title,
+.mg__value {
+  margin: 0;
+  font-size: calc(20 * var(--v));
+  line-height: calc(30 * var(--v));
+  color: var(--t-bright);
+  white-space: nowrap;
+}
+
+.mg__title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
+.mg__value { font-style: italic; color: var(--t-text); min-height: calc(30 * var(--v)); margin-top: calc(5 * var(--v)); }
+
+.mg__pals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(30 * var(--v));
+  margin-top: calc(10 * var(--v));
+}
+
+.mg__pals--tools {
+  gap: calc(14 * var(--v)) calc(22 * var(--v));
+  max-width: calc(266 * var(--v));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mg__pal,
+.mg__gen,
+.mg__yesno {
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--t-text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-edge);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.mg__pal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(50 * var(--v));
+  height: calc(50 * var(--v));
+  padding: 0;
+  border-radius: 50%;
+  font-size: calc(20 * var(--v));
+}
+
+.mg__pal svg {
+  width: calc(27 * var(--v));
+  height: calc(27 * var(--v));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mg__gen {
+  width: calc(260 * var(--v));
+  height: calc(55 * var(--v));
+  font-size: calc(20 * var(--v));
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-bright);
+  border-color: var(--t-light);
+}
+
+.mg__pal:hover,
+.mg__pal:focus-visible,
+.mg__gen:hover,
+.mg__gen:focus-visible,
+.mg__yesno:hover,
+.mg__yesno:focus-visible {
+  color: var(--t-bright);
+  border-color: var(--t-light);
+  box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35);
+  outline: none;
+  opacity: 1;
+}
+
+.mg__pal[aria-checked="false"] { opacity: 0.55; }
+.mg__pal[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
+
+.mg__sep {
+  height: 2px;
+  margin: calc(16 * var(--v)) 0;
+  background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
+}
+
+/* domanda prima di buttare via i ritocchi */
+.mg__ask {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.mg__askbox {
+  max-width: calc(640 * var(--v));
+  padding: calc(35 * var(--v)) calc(45 * var(--v));
+  text-align: center;
+  background: #0b0a0d;
+  border: 2px solid var(--t-edge);
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: calc(22 * var(--v));
+  color: var(--t-bright);
+}
+
+.mg__askbtns {
+  display: flex;
+  justify-content: center;
+  gap: calc(30 * var(--v));
+}
+
+.mg__yesno {
+  min-width: calc(180 * var(--v));
+  padding: calc(10 * var(--v)) calc(20 * var(--v));
+  font-size: calc(19 * var(--v));
+}

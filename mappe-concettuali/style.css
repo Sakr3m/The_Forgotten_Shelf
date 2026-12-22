@@ -1,0 +1,92 @@
+/* Stili solo della pagina "Mappe concettuali". Misure in vw, riferimento 1920 px. */
+
+.cm__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cm { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.cm.is-entered { cursor: default; user-select: auto; }
+.cm__welcome { position: relative; }
+
+.cm__map {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.52083vw;
+}
+
+.cm__node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18.75vw;  /* 360 px */
+  height: 7.8125vw;    /* 150 px */
+  padding: 0 2.60417vw;
+  font-family: "Philosopher", var(--btn-font, "Philosopher"), var(--serif);
+  font-size: 2.60417vw; /* 50 px */
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--t-bright);
+  text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6);
+  border: 2px solid rgba(var(--t-main-rgb), 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.2), inset 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.1);
+}
+
+/* il primo nodo un po' più in alto, il secondo un po' più in basso: come su un foglio */
+.cm__node--a { transform: translateY(-1.5625vw); }
+.cm__node--b { transform: translateY(1.5625vw); }
+
+.cm__arrow {
+  width: 10.41667vw; /* 200 px */
+  height: 3.125vw;
+  fill: none;
+  stroke: var(--t-light);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* prima il nodo di partenza, poi la freccia si disegna, poi il nodo di arrivo */
+@keyframes cm-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.cm__line { stroke-dasharray: 1; }
+
+html:not(.fonts-loading) .cm__node--a { animation: cm-in 0.6s ease var(--fade-ms, 1000ms) backwards; }
+html:not(.fonts-loading) .cm__line { animation: cm-draw 0.8s ease calc(var(--fade-ms, 1000ms) + 0.6s) backwards; }
+html:not(.fonts-loading) .cm__head { animation: cm-in 0.3s ease calc(var(--fade-ms, 1000ms) + 1.3s) backwards; }
+html:not(.fonts-loading) .cm__node--b { animation: cm-in 0.6s ease calc(var(--fade-ms, 1000ms) + 1.4s) backwards; }
+/* a tratto non ancora iniziato le estremità tonde lascerebbero un puntino */
+html:not(.fonts-loading) .cm__arrow { animation: cm-in 0.1s linear calc(var(--fade-ms, 1000ms) + 0.6s) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.fonts-loading) .cm__node,
+  html:not(.fonts-loading) .cm__arrow,
+  html:not(.fonts-loading) .cm__line,
+  html:not(.fonts-loading) .cm__head { animation: none; }
+}
+
+.cm__hint-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 2.60417vw;
+  display: flex;
+  justify-content: center;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+.cm.is-entered .cm__hint-box {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
