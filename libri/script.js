@@ -72,9 +72,80 @@
     Array.prototype.forEach.call(picker.menu.querySelectorAll(".bk__option"), function (o) {
       o.setAttribute("aria-current", o === option ? "true" : "false");
     });
+    markList();
   }
 
   setOpen(false);
+
+  /* ----- La lista a sinistra: gli stessi libri e capitoli dei due menu della copertina (una sola fonte) ----- */
+  var uiBox = document.getElementById("bk-ui");
+  var plist = document.getElementById("bk-plist");
+  var bookPicker = pickers[0];
+  var chapterPicker = pickers[1];
+  var GENRES = {
+    psychological: "rb.genrePsychological", romance: "rb.genreRomance", horror: "rb.genreHorror", legend: "rb.genreLegend",
+    elegy: "rb.genreElegy", thriller: "rb.genreThriller", surreal: "rb.genreSurreal"
+  };
+
+  function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
+  function make(tag, className, key) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (key) { node.setAttribute("data-i18n", key); node.textContent = tr(key); } // lang.js lo aggiorna al cambio lingua
+    return node;
+  }
+
+  function showBook() { page.classList.remove("is-intro"); } // dalla frase si torna al libro scegliendo un libro o un capitolo
+
+  function buildList() {
+    plist.textContent = "";
+    Array.prototype.forEach.call(bookPicker.menu.querySelectorAll(".bk__option"), function (opt) {
+      var row = make("button", "bk__row");
+      row.type = "button";
+      row.setAttribute("data-genre", opt.getAttribute("data-genre") || "horror");
+      row.appendChild(make("span", "bk__row-title", opt.getAttribute("data-key")));
+      row.appendChild(make("span", "bk__row-sub", GENRES[opt.getAttribute("data-genre")] || GENRES.horror));
+      row.addEventListener("click", function () { choose(bookPicker, opt); showBook(); });
+      plist.appendChild(row);
+
+      var box = make("div", "bk__chapters");
+      box.setAttribute("data-genre", row.getAttribute("data-genre"));
+      Array.prototype.forEach.call(chapterPicker.menu.querySelectorAll(".bk__option"), function (ch) {
+        var b = make("button", "bk__crow", ch.getAttribute("data-key"));
+        b.type = "button";
+        b.addEventListener("click", function () { choose(bookPicker, opt); choose(chapterPicker, ch); showBook(); });
+        box.appendChild(b);
+      });
+      plist.appendChild(box);
+      row.bkOption = opt;
+      row.bkChapters = box;
+    });
+    markList();
+  }
+
+  // il libro scelto è acceso e mostra i suoi capitoli; il capitolo scelto è acceso
+  function markList() {
+    Array.prototype.forEach.call(plist.querySelectorAll(".bk__row"), function (row) {
+      var on = row.bkOption.getAttribute("aria-current") === "true";
+      row.classList.toggle("is-on", on);
+      row.bkChapters.hidden = !on;
+    });
+    var chapters = Array.prototype.slice.call(chapterPicker.menu.querySelectorAll(".bk__option"));
+    Array.prototype.forEach.call(plist.querySelectorAll(".bk__chapters"), function (box) {
+      Array.prototype.forEach.call(box.children, function (b, i) {
+        b.classList.toggle("is-on", chapters[i] && chapters[i].getAttribute("aria-current") === "true");
+      });
+    });
+  }
+
+  buildList();
+
+  // "Libri": la frase torna al posto del libro (che intanto si chiude)
+  document.getElementById("bk-home").addEventListener("click", function () {
+    showMenu();
+    setOpen(false);
+    page.classList.add("is-intro");
+  });
 
   // Si apre cliccando ovunque sul libro (pagine comprese) e si richiude allo stesso modo
   book.addEventListener("click", function (e) {
@@ -124,12 +195,16 @@
   }
   window.addEventListener("resize", zoomBook);
 
+  // lato della lista, grandezza del testo (la lista) e modalità lettura: ../js/reading.js
   reading = window.TFS_READING.setup({
     page: "bk",
-    ui: page,
-    reader: book,
+    ui: uiBox,
+    reader: uiBox,
     entered: function () { return entered; },
-    zones: [".bk__opts"],
+    sideParts: ["bk-head", "bk-panel", "bk-opts"],
+    zones: ["#bk-head, #bk-panel", "#bk-opts"],
+    sideKeys: { toLeft: "bk.listToLeft", toRight: "bk.listToRight" },
+    zooms: ["1", "1.5"],
     quietKey: "bk.readOn",
     onQuiet: function (on) { readOn = on; zoomBook(); }
   });

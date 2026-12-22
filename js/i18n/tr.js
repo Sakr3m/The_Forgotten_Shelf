@@ -51,6 +51,8 @@ window.TFS_I18N.strings["tr"] = {
   "bk.readOn": "Okuma açık",
   "bk.ch2": "2. Bölüm",
   "bk.ch3": "3. Bölüm",
+  "bk.listToRight": "Kitap listesi sağa",
+  "bk.listToLeft": "Kitap listesi sola",
   "ag.todayCount": "Bugün yapılacak: {n}",
   "ag.todayNone": "Bugün yapılacak bir şey yok",
   "ag.count": "Yapılacak: {n}",

@@ -601,3 +601,250 @@
 /* Quello che non è il libro sparisce (1 s) e torna al passaggio del mouse (mezzo secondo) */
 .bk-calm.bk-calm { transition: opacity 0.5s ease; } /* classe ripetuta: alza la specificità */
 .bk-calm.bk-calm.is-away { opacity: 0; transition: opacity 1s ease; }
+
+
+/* ---------- Colonna sinistra: "Libri" e la lista dei libri con i capitoli (come in Racconti brevi, senza i pallini dei generi) ----------
+   Misure a 1920 px in vw (px / 19,2). Ogni libro ha il suo genere (data-genre) e il suo colore */
+.bk__ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* i click passano alla pagina; solo i pezzi qui sotto li prendono */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+.bk.is-entered .bk__ui {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s;
+}
+
+.bk__ui > * { pointer-events: auto; }
+
+[data-genre="psychological"] { --genre: #3f78c0; --genre-text: #3f78c0; --genre-soft: rgba(63, 120, 192, 0.30); }
+[data-genre="romance"]       { --genre: #f291b5; --genre-text: #f291b5; --genre-soft: rgba(242, 145, 181, 0.24); }
+[data-genre="horror"]        { --genre: #8f0f1a; --genre-text: #d0353c; --genre-soft: rgba(143, 15, 26, 0.40); }
+[data-genre="legend"]        { --genre: #d9a441; --genre-text: #d9a441; --genre-soft: rgba(217, 164, 65, 0.24); }
+[data-genre="elegy"]         { --genre: #d63f9e; --genre-text: #d63f9e; --genre-soft: rgba(214, 63, 158, 0.26); }
+[data-genre="thriller"]      { --genre: #ec7a2c; --genre-text: #ec7a2c; --genre-soft: rgba(236, 122, 44, 0.24); }
+[data-genre="surreal"]       { --genre: #38c9b9; --genre-text: #38c9b9; --genre-soft: rgba(56, 201, 185, 0.24); }
+
+/* Titolo: il pulsante "Libri" (riporta la frase al posto del libro) */
+.bk__head {
+  position: absolute;
+  left: 11.71875vw;
+  top: 9.11458vw; /* 175 px, come "Racconti brevi" */
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.30208vw;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--t-soft);
+  text-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45);
+  z-index: 3;
+}
+
+.bk__home {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  text-shadow: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.bk__home:hover,
+.bk__home:focus-visible {
+  color: var(--t-bright);
+  text-shadow: 0 0 1.04167vw rgba(var(--t-halo-rgb), 0.8);
+  outline: none;
+}
+
+.bk__panel {
+  position: absolute;
+  left: 2.60417vw;
+  top: 12.23958vw; /* 235 px */
+  bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso */
+  width: 18.22917vw; /* 350 px: come il lettore musicale */
+  display: flex;
+  flex-direction: column;
+}
+
+.bk__plist {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.bk__plist::-webkit-scrollbar { display: none; }
+
+.bk__row,
+.bk__crow {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--t-bright);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.bk__row {
+  margin: 0 0 0.3125vw;
+  padding: 0.52083vw 0 0.625vw 0.9375vw;
+  border-left: 3px solid var(--genre);
+}
+
+.bk__row:hover,
+.bk__row:focus-visible,
+.bk__row.is-on {
+  background: linear-gradient(to right, var(--genre-soft), transparent 90%);
+  outline: none;
+}
+
+.bk__row-title {
+  display: block;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: calc(1.04167vw * var(--bk-zoom, 1)); /* 20 o 30 px: la grandezza scelta in "Personalizzazione" */
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.bk__row-sub {
+  display: block;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 500;
+  font-size: calc(0.78125vw * var(--bk-zoom, 1));
+  letter-spacing: 0.05em;
+  color: var(--genre-text);
+}
+
+/* i capitoli del libro scelto, in colonna sotto il suo nome */
+.bk__chapters { margin: 0 0 0.52083vw 0.9375vw; padding: 0 0 0 0.9375vw; border-left: 1px solid rgba(var(--t-main-rgb), 0.3); }
+
+.bk__crow {
+  padding: 0.26042vw 0.52083vw;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-size: calc(0.9375vw * var(--bk-zoom, 1)); /* 18 o 27 px */
+  letter-spacing: 0.04em;
+  color: var(--t-text);
+}
+
+.bk__crow:hover,
+.bk__crow:focus-visible { color: var(--t-bright); outline: none; }
+.bk__crow.is-on { color: var(--t-bright); background: linear-gradient(to right, var(--genre-soft), transparent 90%); }
+
+/* La frase torna al posto del libro (pulsante "Libri"): il libro svanisce, la frase compare, in 1 s */
+.bk.is-entered.is-intro .bk__intro {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s;
+}
+
+.bk.is-entered.is-intro .bk__book {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--fade-ms, 1000ms) ease, transform 1s ease-in-out, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+/* ---------- Personalizzazione: grandezza del testo (2 livelli, come nell'Agenda) e scambio dei lati (come in Racconti brevi) ---------- */
+.bk__rule {
+  height: 2px;
+  margin: 1.61458vw 0 1.66667vw; /* 40 px visibili sopra e sotto */
+  background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
+}
+
+.bk__zoom { position: relative; width: 2.60417vw; height: 2.60417vw; --fan: 0; --dir: -1; }
+.bk__zoom:hover, .bk__zoom:has(:focus-visible) { --fan: 1; }
+.bk__ui.is-flipped ~ .bk__opts .bk__zoom { --dir: 1; }
+
+.bk__fan {
+  position: relative;
+  z-index: 2;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.04167vw; /* 20 px */
+  font-weight: 700;
+}
+.bk__fan[data-zoom="1.5"] { font-size: 1.5625vw; } /* 30 px */
+
+/* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
+.bk__zoom:hover::before {
+  content: "";
+  position: absolute;
+  top: -1.82292vw;
+  bottom: -1.82292vw;
+  right: 100%;
+  width: 3.125vw;
+}
+.bk__ui.is-flipped ~ .bk__opts .bk__zoom:hover::before { right: auto; left: 100%; }
+
+.bk__size {
+  position: absolute;
+  top: 0.26042vw;
+  left: 0.26042vw;
+  width: 2.08333vw;
+  height: 2.08333vw;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--t-text);
+  background: #000;
+  border: 2px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.bk__size[data-zoom="1"]   { font-size: 1.04167vw; transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), calc(var(--fan) * 1.5625vw)); }
+.bk__size[data-zoom="1.5"] { font-size: 1.5625vw; transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), calc(var(--fan) * -1.5625vw)); }
+
+.bk__zoom:hover .bk__size,
+.bk__zoom:has(:focus-visible) .bk__size {
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bk__size[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+.bk__size:hover, .bk__size:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
+
+/* l'interruttore dei lati è sempre acceso; l'ordine dei pallini va sempre dal centro verso il bordo */
+.bk__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+.bk__ui.is-flipped ~ .bk__opts .bk__look { flex-direction: row-reverse; }
+
+/* freccia: a destra quando la lista sta a sinistra, e viceversa */
+.bk__to-left, .bk__ui.is-flipped ~ .bk__opts .bk__to-right { display: none; }
+.bk__ui.is-flipped ~ .bk__opts .bk__to-left { display: block; }
+
+/* ---------- Lati scambiati: lista a destra, opzioni a sinistra ---------- */
+.bk__ui.is-flipped ~ .bk__opts { left: 2.60417vw; }
+.bk__ui.is-flipped .bk__head { left: 88.28125vw; }
+.bk__ui.is-flipped .bk__panel { left: 79.16667vw; }
+.bk__ui.is-flipped .bk__row { padding-left: 0; padding-right: 0.9375vw; border-left: 0; border-right: 3px solid var(--genre); text-align: right; }
+.bk__ui.is-flipped .bk__row:hover,
+.bk__ui.is-flipped .bk__row:focus-visible,
+.bk__ui.is-flipped .bk__row.is-on { background-image: linear-gradient(to left, var(--genre-soft), transparent 90%); }
+.bk__ui.is-flipped .bk__chapters { margin: 0 0.9375vw 0.52083vw 0; padding: 0 0.9375vw 0 0; border-left: 0; border-right: 1px solid rgba(var(--t-main-rgb), 0.3); }
+.bk__ui.is-flipped .bk__crow { text-align: right; }
+.bk__ui.is-flipped .bk__crow.is-on { background-image: linear-gradient(to left, var(--genre-soft), transparent 90%); }
+
+/* Giapponese, cinese e coreano non hanno il corsivo e hanno il loro spazio tra i segni */
+.bk__row-sub:lang(ja), .bk__row-sub:lang(zh), .bk__row-sub:lang(ko) { letter-spacing: 0.1em; }

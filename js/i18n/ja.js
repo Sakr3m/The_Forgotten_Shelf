@@ -51,6 +51,8 @@ window.TFS_I18N.strings["ja"] = {
   "bk.readOn": "読書中",
   "bk.ch2": "第2章",
   "bk.ch3": "第3章",
+  "bk.listToRight": "本の一覧を右へ",
+  "bk.listToLeft": "本の一覧を左へ",
   "ag.todayCount": "今日やること：{n}件",
   "ag.todayNone": "今日やることはありません",
   "ag.count": "やること：{n}件",

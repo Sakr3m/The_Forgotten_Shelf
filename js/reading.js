@@ -66,6 +66,7 @@
        zones: [selettore, ...],                  // zone della pagina che spariscono in lettura tranquilla
        sideKeys: { toLeft: chiave, toRight: chiave },
        zoomAliases: { "vecchio": "nuovo" },      // facoltativo: grandezze salvate in passato
+       zooms: ["1", "1.5"],                      // facoltativo: le grandezze del testo (di base 0,75 / 1 / 1,25)
        quietKey: chiave,                         // facoltativo: nome dell'interruttore quando è acceso (di base rb.quiet)
        onQuiet: function (acceso)                // facoltativo: chiamata a ogni cambio dell'interruttore (e quando si chiama applyQuiet)
      }
@@ -142,7 +143,7 @@
     function setZoom(value, save) {
       if (!fan) return;
       if (o.zoomAliases && o.zoomAliases[value]) value = o.zoomAliases[value];
-      zoom = ZOOMS.indexOf(value) < 0 ? "1" : value;
+      zoom = (o.zooms || ZOOMS).indexOf(value) < 0 ? "1" : value;
       o.reader.style.setProperty("--" + o.page + "-zoom", zoom);
       Array.prototype.forEach.call(fan.querySelectorAll("." + o.page + "__size"), function (b) {
         var z = b.getAttribute("data-zoom");

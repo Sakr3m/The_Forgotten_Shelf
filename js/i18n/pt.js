@@ -51,6 +51,8 @@ window.TFS_I18N.strings["pt"] = {
   "bk.readOn": "Leitura ativa",
   "bk.ch2": "Capítulo 2",
   "bk.ch3": "Capítulo 3",
+  "bk.listToRight": "Lista de livros à direita",
+  "bk.listToLeft": "Lista de livros à esquerda",
   "ag.todayCount": "Para fazer hoje: {n}",
   "ag.todayNone": "Nada para fazer hoje",
   "ag.count": "Por fazer: {n}",

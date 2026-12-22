@@ -51,6 +51,8 @@ window.TFS_I18N.strings["ko"] = {
   "bk.readOn": "읽는 중",
   "bk.ch2": "2장",
   "bk.ch3": "3장",
+  "bk.listToRight": "책 목록을 오른쪽으로",
+  "bk.listToLeft": "책 목록을 왼쪽으로",
   "ag.todayCount": "오늘 할 일: {n}",
   "ag.todayNone": "오늘 할 일이 없습니다",
   "ag.count": "할 일: {n}",

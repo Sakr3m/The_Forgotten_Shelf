@@ -51,6 +51,8 @@ window.TFS_I18N.strings["ru"] = {
   "bk.readOn": "Чтение включено",
   "bk.ch2": "Глава 2",
   "bk.ch3": "Глава 3",
+  "bk.listToRight": "Список книг вправо",
+  "bk.listToLeft": "Список книг влево",
   "ag.todayCount": "На сегодня дел: {n}",
   "ag.todayNone": "На сегодня дел нет",
   "ag.count": "Дел: {n}",

@@ -41,6 +41,15 @@
       <div class="bk__hint-box"><p class="home__hint" data-i18n="home.hint">Click to enter</p></div>
     </div>
 
+    <!-- Dopo il click: il titolo "Libri" (pulsante: fa tornare la frase al posto del libro) e la lista dei libri con i loro capitoli,
+         che script.js costruisce dai due menu della copertina (stessi libri, stessi capitoli) -->
+    <div class="bk__ui" id="bk-ui">
+      <h2 class="bk__head" id="bk-head"><button class="bk__home" id="bk-home" type="button" data-i18n="menu.books">Books</button></h2>
+      <aside class="bk__panel" id="bk-panel">
+        <div class="bk__plist" id="bk-plist"></div>
+      </aside>
+    </div>
+
     <!-- Il libro: compare dopo "Clicca per entrare" al posto della scritta. Si apre cliccandolo; il titolo in alto
          apre il menu dei libri, il pulsante in basso quello dei capitoli. data-cover sceglie l'estetica della copertina (vedi style.css) -->
     <div class="bk__book" id="bk-book" data-cover="custode">
@@ -66,7 +75,7 @@
             <svg class="bk__corner bk__corner--br" viewBox="0 0 90 90"><path d="M2 2H88C74 8 62 9 52 9C55 20 47 27 40 23C34 19 37 12 43 14M2 2V88C8 74 9 62 9 52C20 55 27 47 23 40C19 34 12 37 14 43M9 9C24 12 30 20 31 31C20 30 12 24 9 9Z"/><circle cx="39" cy="39" r="2.5"/></svg>
             <div class="bk__picker bk__picker--book">
               <ul class="bk__menu" id="bk-menu">
-                <li><button class="bk__option" type="button" data-cover="custode" data-key="menu.keeper" data-i18n="menu.keeper" aria-current="true">The Keeper of the Void</button></li>
+                <li><button class="bk__option" type="button" data-cover="custode" data-genre="horror" data-key="menu.keeper" data-i18n="menu.keeper" aria-current="true">The Keeper of the Void</button></li>
               </ul>
               <button class="bk__name" id="bk-name" type="button" aria-expanded="false" aria-controls="bk-menu">
                 <span id="bk-name-text" data-i18n="menu.keeper">The Keeper of the Void</span>
@@ -106,11 +115,26 @@
     <!-- Modalità lettura, sotto il selettore della lingua (come in Racconti brevi): per ora nasconde quello che sta attorno al libro,
          poi ingrandirà anche il libro -->
     <div class="bk__opts" id="bk-opts">
+      <p class="bk__opt-title" data-i18n="rb.look">Look</p>
+      <div class="bk__pals bk__look">
+        <!-- grandezza del testo (2 livelli, come nell'Agenda): al passaggio del mouse si apre a ventaglio verso il centro della pagina -->
+        <div class="bk__zoom" id="bk-zoom">
+          <button class="bk__pal bk__fan" type="button" data-i18n-label="rb.textSize">A</button>
+          <div class="bk__petals" role="radiogroup" data-i18n-label="rb.textSize">
+            <button class="bk__size" type="button" role="radio" data-zoom="1">A</button>
+            <button class="bk__size" type="button" role="radio" data-zoom="1.5">A</button>
+          </div>
+        </div>
+        <button class="bk__pal bk__side" type="button" id="bk-side" aria-describedby="bk-side-name"><svg class="bk__to-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="bk__to-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      </div>
+      <p class="bk__opt-value" id="bk-look-name"></p>
+      <div class="bk__rule"></div>
       <p class="bk__opt-title" data-i18n="bk.readMode">Reading mode</p>
       <div class="bk__pals">
         <button class="bk__pal bk__quiet" type="button" id="bk-quiet" aria-pressed="false" data-i18n-label="bk.readMode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.500 7 4 3 4.500v14c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500v-14C17 4 14 4.500 12 6zM12 6v14"/></svg></button>
       </div>
       <p class="bk__opt-value" id="bk-quiet-name"></p>
+      <p class="bk__opt-value" id="bk-side-name" hidden></p>
     </div>
   </main>
 
