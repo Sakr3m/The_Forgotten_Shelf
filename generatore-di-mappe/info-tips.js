@@ -11,6 +11,7 @@ window.TFS_INFO_TIPS = [
   ["[data-opt=\"content\"] [data-value=\"bare\"]", "mgBare", true],
   ["[data-opt=\"content\"] [data-value=\"full\"]", "mgFull", true],
   ["#mg-edit", "mgEdit", true],
+  ["[data-opt=\"style\"] [data-value=\"ink\"]", "mgInk", true],
   ["[data-opt=\"style\"] [data-value=\"parch\"]", "mgParch", true],
   ["[data-opt=\"style\"] [data-value=\"night\"]", "mgNight", true],
   ["[data-opt=\"style\"] [data-value=\"color\"]", "mgColor", true],

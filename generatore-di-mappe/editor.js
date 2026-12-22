@@ -15,7 +15,7 @@
   var nameBox = document.getElementById("mg-namebox");
   var ask = document.getElementById("mg-ask");
 
-  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", tool: "move", size: "m", textSize: "m" };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "ink", styleSet: "", tool: "move", size: "m", textSize: "m" };
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
   var rev = 0;
@@ -75,6 +75,7 @@
     try {
       var o = JSON.parse(localStorage.getItem(KEY + "-opts"));
       Object.keys(opts).forEach(function (k) { if (o && typeof o[k] === "string") opts[k] = o[k]; });
+      if (!opts.styleSet) opts.style = "ink"; // chi non ha mai scelto la tipologia parte da quella di base
     } catch (e) { /* niente */ }
     try {
       var d = JSON.parse(localStorage.getItem(KEY));
@@ -276,6 +277,7 @@
       }
       if (key === "content") return setContent(value);
       opts[key] = value;
+      if (key === "style") opts.styleSet = "1";
       closeName(true);
       closeFlyouts();
       refresh();
@@ -391,11 +393,11 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && palette.classList.contains("is-open")) { openFan(false); fan.focus(); }
   });
-  // colore della pagina: bianco di base, oro (senza data-theme, come la home) o bronzo di Ni'Arh
+  // colore della pagina: bianco di base, avorio di Racconti brevi (data-theme="white"), oro (senza data-theme, come la home) o bronzo di Ni'Arh
   var THEME_KEY = "tfs.mg.theme";
   function setTheme(id) {
     if (id === "gold") document.body.removeAttribute("data-theme");
-    else document.body.setAttribute("data-theme", id);
+    else document.body.setAttribute("data-theme", id === "ivory" ? "white" : id);
     colors.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-color") === id ? "true" : "false"); });
     fan.setAttribute("data-color", id);
     lookText();
@@ -436,7 +438,7 @@
   var savedSide = false;
   try { savedSide = localStorage.getItem(SIDE_KEY) === "1"; } catch (e) { /* niente */ }
   setSide(savedSide);
-  setTheme(savedTheme === "gold" || savedTheme === "bronze" ? savedTheme : "pure");
+  setTheme(["ivory", "gold", "bronze"].indexOf(savedTheme) >= 0 ? savedTheme : "pure");
 
   // anche i pulsanti di immagine e file dicono il loro nome al passaggio del mouse
   var actions = document.getElementById("mg-actions");
@@ -485,7 +487,7 @@
       confirmLoss(function () {
         undo.push({ world: world, edited: edited });
         edited = true;
-        if (M.STYLES[d.style]) opts.style = d.style;
+        if (M.STYLES[d.style]) { opts.style = d.style; opts.styleSet = "1"; }
         setWorld(w);
         sync();
       });

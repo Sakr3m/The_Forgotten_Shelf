@@ -4,6 +4,9 @@ window.TFS_MAP = window.TFS_MAP || {};
 
 (function (M) {
   M.STYLES = {
+    // inchiostro: nero su bianco, senza tinte né grana, da stampare e da colorare a mano
+    ink: { sea: "#ffffff", land: "#ffffff", ink: "#111111", ripple: "17,17,17", fill: "#ffffff", shade: "#c4c4c4",
+      leaf: "#ffffff", roof: "#8a8a8a", river: "#111111", road: "#333333", text: "#000000", halo: "#ffffff", grain: "" },
     parch: { sea: "#d9c79c", land: "#efe2bd", ink: "#4a3117", ripple: "74,49,23", fill: "#f3e8c8", shade: "#b99c6b",
       leaf: "#a8a066", roof: "#a9633f", river: "#6d7f86", road: "#7a4a26", text: "#2e1c0a", halo: "#efe2bd", grain: "120,85,35" },
     night: { sea: "#0d0f16", land: "#1c1a17", ink: "#d9c58a", ripple: "217,197,138", fill: "#242119", shade: "#4c4430",
@@ -193,8 +196,10 @@ window.TFS_MAP = window.TFS_MAP || {};
     });
 
     compass(g, c, w.W - 92, w.H - 92);
-    g.fillStyle = g.createPattern(grain(c.grain), "repeat");
-    g.fillRect(0, 0, w.W, w.H);
+    if (c.grain) {
+      g.fillStyle = g.createPattern(grain(c.grain), "repeat");
+      g.fillRect(0, 0, w.W, w.H);
+    }
     g.lineWidth = 3;
     g.strokeStyle = c.ink;
     g.strokeRect(14, 14, w.W - 28, w.H - 28);

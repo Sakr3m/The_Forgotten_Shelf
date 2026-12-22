@@ -271,16 +271,17 @@ html:not(.fonts-loading) .mg__r .mg__l {
 /* lati scambiati (pulsante con la freccia): Modifica a sinistra, Genera a destra */
 .mg.is-flipped .mg__opts--left { left: calc(1520 * var(--v)); }
 .mg.is-flipped .mg__opts--right { left: calc(50 * var(--v)); }
-/* Colore della pagina: un pallino che, premuto, apre a ventaglio i tre colori verso il centro della pagina
-   (come il ventaglio delle grandezze di Racconti brevi, un po' più stretto in verticale per non toccare il titolo) */
+/* Colore della pagina: un pallino che, premuto, apre i colori in cerchio intorno a sé (per ora un arco dalla parte del centro
+   della pagina). Mentre è aperto il titolo sopra si fa da parte. */
 .mg__palette { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); --fan: 0; --dir: -1; }
 .mg__palette.is-open { --fan: 1; }
 .mg.is-flipped .mg__palette { --dir: 1; }
 .mg__opts .mg__fan { position: relative; z-index: 2; color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
 .mg__opts .mg__fan svg circle { fill: #ffffff; }
+.mg__opts .mg__fan[data-color="ivory"] svg circle { fill: rgb(234, 226, 206); }
 .mg__opts .mg__fan[data-color="gold"] svg circle { fill: rgb(217, 197, 138); }
 .mg__opts .mg__fan[data-color="bronze"] svg circle { fill: rgb(191, 159, 122); }
-/* i tre colori: pallini pieni da 40 px nascosti dietro quello grande; il bianco da scelto diventa nero, così si vede il cerchietto bianco */
+/* i quattro colori: pallini pieni da 40 px nascosti dietro quello grande; bianco e avorio da scelti diventano neri, così si vede il cerchietto */
 .mg__opts .mg__color {
   position: absolute;
   top: calc(5 * var(--v));
@@ -291,19 +292,24 @@ html:not(.fonts-loading) .mg__r .mg__l {
   border-color: transparent;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
-.mg__opts .mg__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * -40 * var(--v))); }
-.mg__opts .mg__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 80 * var(--v)), 0); }
-.mg__opts .mg__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * 40 * var(--v))); }
+.mg__opts .mg__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 80 * var(--v)), calc(var(--fan) * -80 * var(--v))); }
+.mg__opts .mg__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 105 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
+.mg__opts .mg__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 105 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
+.mg__opts .mg__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 80 * var(--v)), calc(var(--fan) * 80 * var(--v))); }
 .mg__opts .mg__color[aria-checked="false"] { opacity: 0.8; }
 .mg__opts .mg__color:hover,
 .mg__opts .mg__color:focus-visible { border-color: #ffffff; opacity: 1; }
 .mg__opts .mg__color[aria-checked="true"] { border-color: #ffffff; }
-.mg__opts .mg__color[data-color="pure"][aria-checked="true"] { background: #000; }
+.mg__opts .mg__color[data-color="pure"][aria-checked="true"],
+.mg__opts .mg__color[data-color="ivory"][aria-checked="true"] { background: #000; }
+.mg__opts .mg__color[data-color="ivory"][aria-checked="true"] { border-color: rgb(234, 226, 206); }
 .mg__opts .mg__palette:not(.is-open) .mg__color {
   opacity: 0;
   visibility: hidden;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s;
 }
+.mg__opt-title:has(+ .mg__look) { transition: opacity 0.25s ease; }
+.mg__opt-title:has(+ .mg__look .mg__palette.is-open) { opacity: 0.15; }
 /* lati scambiati: la fila si rovescia e la freccia resta dalla parte del bordo */
 .mg.is-flipped .mg__look { flex-direction: row-reverse; }
 .mg__opts .mg__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
