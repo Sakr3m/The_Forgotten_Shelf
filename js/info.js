@@ -11,6 +11,9 @@
 (function () {
   var btn = document.getElementById("info");
   if (!btn) return;
+  // Una pagina può avere altri interruttori uguali (attributo data-info-toggle), dove la "i" è coperta: fanno la stessa cosa
+  var others = Array.prototype.slice.call(document.querySelectorAll("[data-info-toggle]"));
+  var popFrom = btn;    // il pulsante da cui è stata accesa: la nuvoletta iniziale punta lì
 
   var DWELL_MS = 1500;      // tempo da fermi su un elemento prima del fumetto
   var POP_DELAY_MS = 250;   // dopo l'accensione la nuvoletta iniziale compare con questo ritardo
@@ -56,7 +59,7 @@
 
   // ---------- nuvoletta iniziale ----------
   function placePop() {
-    var r = btn.getBoundingClientRect();
+    var r = popFrom.getBoundingClientRect();
     var w = pop.offsetWidth;
     var h = pop.offsetHeight;
     var left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
@@ -236,8 +239,10 @@
   // ---------- interruttore ----------
   function setOn(v) {
     on = v;
-    btn.classList.toggle("is-on", on);
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    [btn].concat(others).forEach(function (b) {
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
     document.body.classList.toggle("is-info", on);
     hideTip();
     cur = null;
@@ -264,10 +269,14 @@
   btn.setAttribute("tabindex", "0");
   btn.addEventListener("click", function (e) {
     e.preventDefault();
+    popFrom = btn;
     setOn(!on);
   });
+  others.forEach(function (b) {
+    b.addEventListener("click", function () { popFrom = b; setOn(!on); });
+  });
   btn.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOn(!on); }
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); popFrom = btn; setOn(!on); }
   });
 
 })();

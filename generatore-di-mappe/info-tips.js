@@ -46,5 +46,6 @@ window.TFS_INFO_TIPS = [
   ["#mg-blank", "mgBlank", true],
   ["#mg-back", "mgUndo", true],
   ["#mg-done", "mgDone", true],
-  [".mg:not(.is-editing) .mg__canvas", "mgMap"] // la mappa si spiega solo nella vista piccola: nel banco di lavoro darebbe fastidio
+  ["#mg-info", "info", true],
+  [".mg:not(.is-editing) .mg__canvas", "mgMap", true] // la mappa si spiega solo nella vista piccola: nel banco di lavoro darebbe fastidio
 ];
