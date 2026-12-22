@@ -232,9 +232,10 @@
     });
     // il pallino degli elementi mostra quello scelto
     var chosen = document.querySelector('#mg-fly [data-value="' + opts.tool + '"]');
-    addBtn.innerHTML = chosen ? chosen.innerHTML : addIcon;
+    addBtn.innerHTML = chosen ? chosen.querySelector("svg").outerHTML : addIcon;
     addBtn.classList.toggle("is-on", !!chosen);
     canvas.setAttribute("data-tool", opts.tool);
+    railNames();
     caption();
   }
 
@@ -284,29 +285,23 @@
     box.addEventListener("mouseleave", refresh);
   });
 
-  // nel banco di lavoro il nome di ogni pallino compare sopra di lui al passaggio (mouse o pennino) e sparisce al clic
-  var tip = document.getElementById("mg-tip");
-  function hideTip() { tip.hidden = true; }
-  function showTip(b) {
-    tip.textContent = t(b.getAttribute("data-i18n-label"));
-    tip.hidden = false;
-    var r = b.getBoundingClientRect(), w = tip.offsetWidth;
-    tip.style.left = Math.max(2, Math.min(window.innerWidth - w - 2, r.left + r.width / 2 - w / 2)) + "px";
-    tip.style.top = (r.top - tip.offsetHeight - 4) + "px";
+  // nel banco di lavoro ogni pallino ha il suo nome scritto sotto, sempre visibile
+  function railNames() {
+    Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__pal"), function (b) {
+      var name = b.querySelector(".mg__lbl");
+      if (!name) {
+        name = b.appendChild(document.createElement("span"));
+        name.className = "mg__lbl";
+        name.setAttribute("aria-hidden", "true");
+      }
+      name.textContent = t(b.getAttribute("data-i18n-label"));
+    });
   }
-  Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__pal"), function (b) {
-    b.addEventListener("pointerenter", function () { showTip(b); });
-    b.addEventListener("pointerleave", hideTip);
-    b.addEventListener("click", hideTip);
-    b.addEventListener("focus", function () { if (b.matches(":focus-visible")) showTip(b); });
-    b.addEventListener("blur", hideTip);
-  });
 
   // ---------- banco di lavoro ----------
   function setEditing(on) {
     closeName(true);
     closeFlyouts();
-    hideTip();
     editing = on;
     drag = null;
     opts.tool = "move";
@@ -519,7 +514,6 @@
 
   canvas.addEventListener("pointerdown", function (e) {
     closeFlyouts();
-    hideTip();
     if (e.pointerType === "pen") penSeen = Date.now();
     if (!editing || !world || drag) return;
     if (e.pointerType === "touch" && Date.now() - penSeen < 1500) return;
