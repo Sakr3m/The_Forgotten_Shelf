@@ -85,6 +85,7 @@
   // t = traits(semi); o = { pose, mood, view, style, px }. px = pixel per unità (serve allo spessore delle linee)
   function draw(ctx, t, o) {
     if (t.lib === "peeps") return window.PV_PEEPS_LIB.draw(ctx, t, o); // personaggio di un'altra libreria: vedi peeps.js
+    if (t.lib === "vrm") return window.PV_VRM_LIB.draw(ctx, t, o); // e vrm.js
     const P = POSES[o.pose] || POSES.stand, mood = o.mood || "neutral";
     const st = STYLES[o.style] || STYLES.manga;
     const view = VIEWS[o.view] ? o.view : "side", back = view === "back", front = view === "front";

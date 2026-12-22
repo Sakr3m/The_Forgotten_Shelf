@@ -37,7 +37,8 @@
       ctx.save(); ctx.translate(a.x, a.y); ctx.scale(a.s * (a.flip ? -1 : 1), a.s);
       C.draw(ctx, L.traits(who(a)), { pose: a.pose, mood: a.mood, view: a.view, style: state.style, px: a.s });
       ctx.restore();
-      boxes.push({ item: a, r: [a.x - 80 * a.s, a.y - 430 * a.s, 160 * a.s, 430 * a.s] });
+      const top = Math.min(a.y - 430 * a.s, heads.get(a)[1] - 70 * a.s); // le teste alte escono dalla misura base
+      boxes.push({ item: a, r: [a.x - 80 * a.s, top, 160 * a.s, a.y - top] });
     }
     FX.draw(ctx, W, H, state.effect, state.seed, "front", focus);
     for (const o of state.texts) {
@@ -91,7 +92,8 @@
 
   $("pp-add").addEventListener("click", () => {
     const [, W, H] = SHAPES[state.shape], n = state.actors.length;
-    selected = { id: "a" + Date.now(), cast: $("pp-who").value, pose: "stand", mood: "neutral", view: "side", x: W * [0.3, 0.7, 0.5][n % 3], y: H * 0.96, s: H * 0.88 / 430, flip: n % 2 === 1 };
+    const tall = L.traits(who({ cast: $("pp-who").value })).body.h;
+    selected = { id: "a" + Date.now(), cast: $("pp-who").value, pose: "stand", mood: "neutral", view: "side", x: W * [0.3, 0.7, 0.5][n % 3], y: H * 0.96, s: H * 0.88 / (430 * tall), flip: n % 2 === 1 };
     state.actors.push(selected); sync();
   });
   function addText(o) { state.texts.push(o); selected = o; sync(); }
@@ -170,5 +172,6 @@
   S.fill($("pp-pose"), Object.entries(C.POSES).map(([k, p]) => [k, p.name]));
   S.fill($("pp-mood"), Object.entries(C.MOODS));
   document.addEventListener("pv:cast", archive);
+  document.addEventListener("pv:ready", () => { if (canvas.offsetParent) paint(true); }); // è arrivato un modello VRoid
   document.addEventListener("pv:show", (e) => { if (e.detail === "panel") { archive(); sync(); } });
 })();
