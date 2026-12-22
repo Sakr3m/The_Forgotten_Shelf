@@ -14,21 +14,39 @@
     ruins:    { name: "Rovine", inside: false }
   };
 
-  function draw(ctx, W, H, place, seed, details) {
+  // tinte per gli stili a colori: [cielo o parete, chiaro, medio, scuro, pieno, terreno]
+  const TINTS = {
+    none:   ["#fdf6e3", "#ffffff", "#e8ddc0", "#b8a77f", "#2b2b33", "#fdf6e3"],
+    wall:   ["#e8d9c0", "#f4ead8", "#cdb695", "#9c8264", "#3a2f28", "#e8d9c0"],
+    class:  ["#e9dcc3", "#fbf6ea", "#c99a63", "#8a6a45", "#24503c", "#b98d5b"],
+    hall:   ["#dfe6e4", "#f6f8f7", "#a9bcbb", "#6f8685", "#33474a", "#dfe6e4"],
+    room:   ["#d9cfe6", "#f5f1fb", "#a993c4", "#6d5a8c", "#34294a", "#b08a68"],
+    street: ["#a8d5f2", "#f6ecd9", "#b9b3ac", "#b4553f", "#5a3a30", "#a9c488"],
+    city:   ["#f2b88a", "#d8dbe6", "#9a94b5", "#665f85", "#2e2a45", "#77748a"],
+    park:   ["#b5e0f7", "#fdfdfd", "#7fc267", "#4f9a46", "#2c5a2a", "#a6d478"],
+    forest: ["#bcd9b0", "#e3efd6", "#8a6a48", "#3f7a45", "#2c241c", "#7ea35c"],
+    roof:   ["#f7c59a", "#e4e1ea", "#9a94b5", "#665f85", "#2e2a45", "#b9b3ac"],
+    ruins:  ["#d9b98c", "#e6dccb", "#a89a86", "#776a59", "#3a332a", "#b59a72"]
+  };
+
+  function draw(ctx, W, H, place, seed, details, style) {
     const C = window.PV_CHARACTER, r = C.rng(seed * 97 + 5);
     const g = H * 0.72; // linea dell'orizzonte
+    const tint = C.STYLES[style] && C.STYLES[style].color ? TINTS[place] : null;
+    const toneOf = (n) => tint ? tint[1 + n] : C.tone(ctx, n);
     ctx.save();
     ctx.lineWidth = 2; ctx.strokeStyle = "#111"; ctx.lineJoin = "round";
-    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
-    const box = (x, y, w, h, n) => { ctx.fillStyle = C.tone(ctx, n || 0); ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h); };
-    const poly = (pts, n) => { ctx.beginPath(); pts.forEach((p, i) => ctx[i ? "lineTo" : "moveTo"](p[0], p[1])); ctx.closePath(); ctx.fillStyle = C.tone(ctx, n || 0); ctx.fill(); ctx.stroke(); };
+    ctx.fillStyle = tint ? tint[0] : "#fff"; ctx.fillRect(0, 0, W, H);
+    if (tint) { ctx.fillStyle = tint[5]; ctx.fillRect(0, g, W, H - g); }
+    const box = (x, y, w, h, n) => { ctx.fillStyle = toneOf(n || 0); ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h); };
+    const poly = (pts, n) => { ctx.beginPath(); pts.forEach((p, i) => ctx[i ? "lineTo" : "moveTo"](p[0], p[1])); ctx.closePath(); ctx.fillStyle = toneOf(n || 0); ctx.fill(); ctx.stroke(); };
     const line = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
-    const puff = (x, y, rad, n) => { ctx.beginPath(); for (let i = 0; i <= 10; i++) { const a = i / 10 * 6.283, m = a - 0.314; if (!i) ctx.moveTo(x + rad, y); else ctx.quadraticCurveTo(x + Math.cos(m) * rad * 1.3, y + Math.sin(m) * rad * 1.3, x + Math.cos(a) * rad, y + Math.sin(a) * rad); } ctx.fillStyle = C.tone(ctx, n); ctx.fill(); ctx.stroke(); };
+    const puff = (x, y, rad, n) => { ctx.beginPath(); for (let i = 0; i <= 10; i++) { const a = i / 10 * 6.283, m = a - 0.314; if (!i) ctx.moveTo(x + rad, y); else ctx.quadraticCurveTo(x + Math.cos(m) * rad * 1.3, y + Math.sin(m) * rad * 1.3, x + Math.cos(a) * rad, y + Math.sin(a) * rad); } ctx.fillStyle = toneOf(n); ctx.fill(); ctx.stroke(); };
     const window_ = (x, y, w, h) => { box(x, y, w, h); line(x + w / 2, y, x + w / 2, y + h); line(x, y + h / 2, x + w, y + h / 2); line(x + w * 0.1, y + h * 0.4, x + w * 0.3, y + h * 0.1); };
 
     if (PLACES[place].inside) {
       if (!details || place === "wall") { // solo la parete, con un'ombra in un angolo
-        ctx.fillStyle = C.tone(ctx, 1);
+        ctx.fillStyle = toneOf(1);
         ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W * (0.18 + r() * 0.2), 0); ctx.lineTo(0, H * (0.3 + r() * 0.3)); ctx.fill();
         if (details) { line(0, g, W, g); line(W * 0.8, 0, W * 0.8, g); }
       } else if (place === "class") {

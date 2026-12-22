@@ -52,12 +52,14 @@
         <div class="pv__stage"><canvas id="pc-canvas" class="pv__canvas pv__canvas--cast" width="800" height="700"></canvas></div>
         <div class="pv__col pv__col--right">
           <h2 class="pv__title">Prova</h2>
+          <label class="pv__row"><span class="pv__label">Stile</span><select class="pv__field" id="pc-style"></select></label>
           <label class="pv__row"><span class="pv__label">Posa</span><select class="pv__field" id="pc-pose"></select></label>
           <label class="pv__row"><span class="pv__label">Faccia</span><select class="pv__field" id="pc-mood"></select></label>
           <h2 class="pv__title">Salva</h2>
           <input class="pv__field" id="pc-name" type="text" maxlength="30" placeholder="Nome" aria-label="Nome">
           <button class="pv__btn" type="button" id="pc-save">Salva</button>
           <button class="pv__btn" type="button" id="pc-copy">Salva come nuovo</button>
+          <button class="pv__btn" type="button" id="pc-sheet">Scarica scheda</button>
           <h2 class="pv__title">Archivio</h2>
           <div class="pv__list" id="pc-list"></div>
           <button class="pv__btn" type="button" id="pc-delete">Elimina</button>
@@ -67,6 +69,7 @@
       <div class="pv__view" data-view="panel">
         <div class="pv__col pv__col--left">
           <h2 class="pv__title">Scena</h2>
+          <label class="pv__row"><span class="pv__label">Stile</span><select class="pv__field" id="pp-style"></select></label>
           <label class="pv__row"><span class="pv__label">Forma</span><select class="pv__field" id="pp-shape"></select></label>
           <label class="pv__row"><span class="pv__label">Luogo</span><select class="pv__field" id="pp-place"></select></label>
           <label class="pv__row"><span class="pv__label">Dettagli interni</span><input class="pv__check" id="pp-details" type="checkbox"></label>
@@ -88,6 +91,7 @@
           <p class="pv__note" id="pp-hint">Prima salva qualcuno nella parte Personaggi.</p>
           <div class="pv__group" id="pp-actor" hidden>
             <h2 class="pv__title">Scelto</h2>
+            <label class="pv__row"><span class="pv__label">Vista</span><select class="pv__field" id="pp-view"></select></label>
             <label class="pv__row"><span class="pv__label">Posa</span><select class="pv__field" id="pp-pose"></select></label>
             <label class="pv__row"><span class="pv__label">Faccia</span><select class="pv__field" id="pp-mood"></select></label>
             <label class="pv__row"><span class="pv__label">Grandezza</span><input class="pv__range" id="pp-size" type="range" min="0.4" max="5" step="0.05"></label>
@@ -120,12 +124,12 @@
   <script src="../js/overlay.js?v=20261227h"></script>
   <script src="../js/timeline.js?v=20261227h"></script>
   <script src="../js/steam.js?v=20261227h"></script>
-  <script src="character.js?v=5"></script>
-  <script src="scene.js?v=5"></script>
-  <script src="effects.js?v=5"></script>
-  <script src="store.js?v=5"></script>
-  <script src="cast.js?v=5"></script>
-  <script src="panel.js?v=5"></script>
-  <script src="script.js?v=5"></script>
+  <script src="character.js?v=6"></script>
+  <script src="scene.js?v=6"></script>
+  <script src="effects.js?v=6"></script>
+  <script src="store.js?v=6"></script>
+  <script src="cast.js?v=6"></script>
+  <script src="panel.js?v=6"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

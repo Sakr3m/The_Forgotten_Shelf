@@ -23,19 +23,29 @@
     for (const [k] of C.PARTS) inputs[k].value = current.seeds[k];
     $("pc-code").value = code(current.seeds);
     $("pc-name").value = current.name;
-    const t = C.traits(current.seeds), pose = $("pc-pose").value, mood = $("pc-mood").value;
-    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    // figura intera a sinistra, primo piano a destra
-    ctx.save(); ctx.translate(235, 660); ctx.scale(1.25, 1.25); C.draw(ctx, t, pose, mood, 1.25); ctx.restore();
-    ctx.save();
-    ctx.beginPath(); ctx.rect(470, 25, 305, 330); ctx.clip();
-    ctx.fillStyle = "#fff"; ctx.fillRect(470, 25, 305, 330);
-    const probe = document.createElement("canvas").getContext("2d");
-    const { head } = C.draw(probe, t, "stand", mood, 1);
-    ctx.translate(620 - head[0] * 2, 205 - head[1] * 2); ctx.scale(2, 2); C.draw(ctx, t, "stand", mood, 2);
-    ctx.restore();
-    ctx.lineWidth = 3; ctx.strokeStyle = "#111"; ctx.strokeRect(470, 25, 305, 330);
+    sheet();
     S.save("draft", current);
+  }
+
+  // scheda del personaggio: primo piano in alto, sotto fronte, tre quarti e retro
+  function sheet() {
+    const t = C.traits(current.seeds), pose = $("pc-pose").value, mood = $("pc-mood").value, style = $("pc-style").value;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.font = '700 18px "Cormorant Garamond", serif';
+    Object.entries(C.VIEWS).forEach(([view, label], i) => {
+      const x = 135 + i * 265;
+      ctx.save(); ctx.translate(x, 660); ctx.scale(0.95, 0.95); C.draw(ctx, t, { pose, mood, view, style, px: 0.95 }); ctx.restore();
+      ctx.fillStyle = "#111"; ctx.fillText(label.toUpperCase(), x, 690);
+    });
+    const face = { pose: "stand", mood, view: "front", style };
+    const probe = document.createElement("canvas").getContext("2d");
+    const { head } = C.draw(probe, t, face);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(280, 15, 240, 210); ctx.clip();
+    ctx.fillStyle = "#fff"; ctx.fillRect(280, 15, 240, 210);
+    ctx.translate(400 - head[0] * 1.3, 130 - head[1] * 1.3); ctx.scale(1.3, 1.3); C.draw(ctx, t, { ...face, px: 1.3 });
+    ctx.restore();
+    ctx.lineWidth = 3; ctx.strokeStyle = "#111"; ctx.strokeRect(280, 15, 240, 210);
   }
 
   function list() {
@@ -78,6 +88,12 @@
     S.save("cast", S.cast);
     render(); list();
     document.dispatchEvent(new Event("pv:cast"));
+  });
+  S.fill($("pc-style"), Object.entries(C.STYLES).map(([key, v]) => [key, v.name]));
+  $("pc-style").addEventListener("change", render);
+  $("pc-sheet").addEventListener("click", () => {
+    const link = document.createElement("a");
+    link.download = (current.name || "personaggio") + ".png"; link.href = canvas.toDataURL("image/png"); link.click();
   });
   S.fill($("pc-pose"), Object.entries(C.POSES).map(([k, p]) => [k, p.name]));
   S.fill($("pc-mood"), Object.entries(C.MOODS));

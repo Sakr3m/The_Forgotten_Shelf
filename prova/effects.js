@@ -32,14 +32,14 @@
   }
 
   // onomatopea: restituisce il rettangolo per trascinarla
-  function sfx(ctx, o) {
+  function sfx(ctx, o, color) {
     ctx.save();
     ctx.translate(o.x, o.y); ctx.rotate(o.rot * Math.PI / 180);
     ctx.font = `italic 900 ${o.size}px Impact, "Arial Black", sans-serif`;
     ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
     ctx.lineWidth = o.size * 0.24; ctx.strokeStyle = "#111"; ctx.strokeText(o.text, 0, 0);
-    ctx.lineWidth = o.size * 0.11; ctx.strokeStyle = "#fff"; ctx.strokeText(o.text, 0, 0);
-    ctx.fillStyle = "#111"; ctx.fillText(o.text, 0, 0);
+    ctx.lineWidth = o.size * 0.11; ctx.strokeStyle = color ? "#d7322b" : "#fff"; ctx.strokeText(o.text, 0, 0);
+    ctx.fillStyle = color ? "#ffd83d" : "#111"; ctx.fillText(o.text, 0, 0);
     const w = ctx.measureText(o.text).width;
     ctx.restore();
     return [o.x - w / 2, o.y - o.size / 2, w, o.size];

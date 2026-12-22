@@ -4,14 +4,14 @@
   const $ = (id) => document.getElementById(id);
   const canvas = $("pp-canvas"), ctx = canvas.getContext("2d");
   const SHAPES = { wide: ["Orizzontale", 1100, 620], square: ["Quadrata", 700, 700], tall: ["Verticale", 500, 700], slant: ["Diagonale", 1100, 620] };
-  const empty = () => ({ shape: "wide", place: "wall", details: false, seed: 1, effect: "none", actors: [], texts: [] });
+  const empty = () => ({ style: "manga", shape: "wide", place: "wall", details: false, seed: 1, effect: "none", actors: [], texts: [] });
   const state = Object.assign(empty(), S.load("panel", {}));
   let selected = null, boxes = [], drag = null;
 
   const who = (a) => S.cast.find((c) => c.id === a.cast);
   const headOf = (a) => {
     const probe = document.createElement("canvas").getContext("2d");
-    const { head } = C.draw(probe, C.traits(who(a).seeds), a.pose, a.mood, 1);
+    const { head } = C.draw(probe, C.traits(who(a).seeds), { pose: a.pose, mood: a.mood, view: a.view, style: state.style });
     return [a.x + head[0] * a.s * (a.flip ? -1 : 1), a.y + head[1] * a.s];
   };
 
@@ -28,20 +28,20 @@
       ctx.closePath();
     };
     frame(); ctx.clip();
-    SC.draw(ctx, W, H, state.place, state.seed, state.details);
+    SC.draw(ctx, W, H, state.place, state.seed, state.details, state.style);
     const heads = new Map(state.actors.map((a) => [a, headOf(a)]));
     const focus = state.actors.length ? heads.get(state.actors.includes(selected) ? selected : state.actors[0]) : null;
     FX.draw(ctx, W, H, state.effect, state.seed, "back", focus);
     for (const a of state.actors) {
       ctx.save(); ctx.translate(a.x, a.y); ctx.scale(a.s * (a.flip ? -1 : 1), a.s);
-      C.draw(ctx, C.traits(who(a).seeds), a.pose, a.mood, a.s);
+      C.draw(ctx, C.traits(who(a).seeds), { pose: a.pose, mood: a.mood, view: a.view, style: state.style, px: a.s });
       ctx.restore();
       boxes.push({ item: a, r: [a.x - 80 * a.s, a.y - 430 * a.s, 160 * a.s, 430 * a.s] });
     }
     FX.draw(ctx, W, H, state.effect, state.seed, "front", focus);
     for (const o of state.texts) {
       const speaker = state.actors.find((a) => a.id === o.actor);
-      const r = o.type === "sfx" ? FX.sfx(ctx, o) : FX.balloon(ctx, o, speaker ? heads.get(speaker) : null);
+      const r = o.type === "sfx" ? FX.sfx(ctx, o, C.STYLES[state.style].color) : FX.balloon(ctx, o, speaker ? heads.get(speaker) : null);
       boxes.push({ item: o, r });
     }
     ctx.restore();
@@ -53,6 +53,7 @@
   const isActor = (o) => o && o.cast !== undefined;
 
   function sync() {
+    $("pp-style").value = state.style;
     $("pp-shape").value = state.shape;
     $("pp-place").value = state.place;
     $("pp-details").checked = state.details;
@@ -60,7 +61,7 @@
     $("pp-effect").value = state.effect;
     $("pp-actor").hidden = !isActor(selected);
     $("pp-text").hidden = !selected || isActor(selected);
-    if (isActor(selected)) { $("pp-pose").value = selected.pose; $("pp-mood").value = selected.mood; $("pp-size").value = selected.s; }
+    if (isActor(selected)) { $("pp-view").value = selected.view || "side"; $("pp-pose").value = selected.pose; $("pp-mood").value = selected.mood; $("pp-size").value = selected.s; }
     else if (selected) {
       $("pp-words").value = selected.text;
       $("pp-textsize-row").hidden = selected.type !== "sfx";
@@ -88,7 +89,7 @@
 
   $("pp-add").addEventListener("click", () => {
     const [, W, H] = SHAPES[state.shape], n = state.actors.length;
-    selected = { id: "a" + Date.now(), cast: $("pp-who").value, pose: "stand", mood: "neutral", x: W * [0.3, 0.7, 0.5][n % 3], y: H * 0.96, s: H * 0.88 / 430, flip: n % 2 === 1 };
+    selected = { id: "a" + Date.now(), cast: $("pp-who").value, pose: "stand", mood: "neutral", view: "side", x: W * [0.3, 0.7, 0.5][n % 3], y: H * 0.96, s: H * 0.88 / 430, flip: n % 2 === 1 };
     state.actors.push(selected); sync();
   });
   function addText(o) { state.texts.push(o); selected = o; sync(); }
@@ -108,6 +109,8 @@
     for (const a of state.actors) { a.x *= w1 / w0; a.y *= h1 / h0; a.s *= h1 / h0; }
     for (const o of state.texts) { o.x *= w1 / w0; o.y *= h1 / h0; }
   });
+  on("pp-style", "change", (el) => { state.style = el.value; });
+  on("pp-view", "change", (el) => { selected.view = el.value; });
   on("pp-place", "change", (el) => { state.place = el.value; });
   on("pp-details", "change", (el) => { state.details = el.checked; });
   on("pp-regen", "click", () => { state.seed = C.newSeed(); });
@@ -156,6 +159,8 @@
   canvas.addEventListener("pointerup", drop);
   canvas.addEventListener("pointercancel", drop);
 
+  S.fill($("pp-style"), Object.entries(C.STYLES).map(([k, v]) => [k, v.name]));
+  S.fill($("pp-view"), Object.entries(C.VIEWS));
   S.fill($("pp-shape"), Object.entries(SHAPES).map(([k, v]) => [k, v[0]]));
   S.fill($("pp-place"), Object.entries(SC.PLACES).map(([k, v]) => [k, v.name]));
   S.fill($("pp-effect"), Object.entries(FX.EFFECTS));
