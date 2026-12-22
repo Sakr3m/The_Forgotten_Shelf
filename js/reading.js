@@ -65,8 +65,11 @@
        sideParts: [id, ...],                     // cosa svanisce e ricompare dall'altra parte scambiando i lati
        zones: [selettore, ...],                  // zone della pagina che spariscono in lettura tranquilla
        sideKeys: { toLeft: chiave, toRight: chiave },
-       zoomAliases: { "vecchio": "nuovo" }       // facoltativo: grandezze salvate in passato
-     } */
+       zoomAliases: { "vecchio": "nuovo" },      // facoltativo: grandezze salvate in passato
+       quietKey: chiave                          // facoltativo: nome dell'interruttore quando è acceso (di base rb.quiet)
+     }
+     Senza il ventaglio della grandezza (<page>-zoom) o l'interruttore dei lati (<page>-side) la pagina può fare a meno di quelle parti
+     (es. Libri: solo l'interruttore). */
   function setup(o) {
     var id = function (name) { return document.getElementById(o.page + "-" + name); };
     var key = function (name) { return "tfs." + o.page + "." + name; };
@@ -94,17 +97,20 @@
     function lookName() {
       // sotto Aspetto: sempre la grandezza del testo e dove andrà la lista premendo la freccia
       var name = id("look-name");
-      name.removeAttribute("data-i18n");
-      name.textContent = tr("rb.textSize") + " " + zoomText(zoom) + " - " +
-        tr(o.ui.classList.contains("is-flipped") ? o.sideKeys.toLeft : o.sideKeys.toRight);
-      // sotto Modalità lettura: lo stato dell'occhio
-      label(id("quiet-name"), quiet || quietBtn.matches(":hover, :focus-visible") ? "rb.quiet" : "rb.allVisible");
+      if (name) {
+        name.removeAttribute("data-i18n");
+        name.textContent = tr("rb.textSize") + " " + zoomText(zoom) + " - " +
+          tr(o.ui.classList.contains("is-flipped") ? o.sideKeys.toLeft : o.sideKeys.toRight);
+      }
+      // sotto la modalità di lettura: lo stato dell'interruttore
+      label(id("quiet-name"), quiet || quietBtn.matches(":hover, :focus-visible") ? (o.quietKey || "rb.quiet") : "rb.allVisible");
     }
 
     /* ----- lato ----- */
 
     // Lista a sinistra (opzioni a destra) o il contrario. Il pulsante dice dove la spingerà
     function setSide(right, save) {
+      if (!sideBtn) return;
       o.ui.classList.toggle("is-flipped", right);
       label(id("side-name"), right ? o.sideKeys.toLeft : o.sideKeys.toRight);
       lookName();
@@ -133,6 +139,7 @@
     /* ----- grandezza del testo ----- */
 
     function setZoom(value, save) {
+      if (!fan) return;
       if (o.zoomAliases && o.zoomAliases[value]) value = o.zoomAliases[value];
       zoom = ZOOMS.indexOf(value) < 0 ? "1" : value;
       o.reader.style.setProperty("--" + o.page + "-zoom", zoom);
@@ -211,12 +218,13 @@
       remember(key("quiet"), quiet ? "1" : "0");
       applyQuiet();
     });
-    fan.addEventListener("click", function (e) {
+    if (fan) fan.addEventListener("click", function (e) {
       var b = e.target.closest("." + o.page + "__size");
       if (b) setZoom(b.getAttribute("data-zoom"), true);
     });
-    sideBtn.addEventListener("click", swapSides);
+    if (sideBtn) sideBtn.addEventListener("click", swapSides);
     [quietBtn, fan, sideBtn].forEach(function (el) {
+      if (!el) return;
       ["pointerenter", "pointerleave", "focusin", "focusout"].forEach(function (type) {
         el.addEventListener(type, function () { window.setTimeout(lookName, 0); });
       });

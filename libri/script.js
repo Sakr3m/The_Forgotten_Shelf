@@ -106,4 +106,14 @@
     if (picker) { showMenu(); picker.button.focus(); }
     else if (book.classList.contains("is-open")) setOpen(false);
   });
+
+  /* ----- Modalità lettura: per ora nasconde quello che sta attorno al libro (../js/reading.js); lo zoom del libro verrà dopo ----- */
+  window.TFS_READING.setup({
+    page: "bk",
+    ui: page,
+    reader: book,
+    entered: function () { return entered; },
+    zones: [".bk__opts"],
+    quietKey: "bk.readOn"
+  }).applyQuiet();
 })();

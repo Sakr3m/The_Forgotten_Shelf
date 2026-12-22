@@ -102,6 +102,16 @@
         </div>
       </div>
     </div>
+
+    <!-- Modalità lettura, sotto il selettore della lingua (come in Racconti brevi): per ora nasconde quello che sta attorno al libro,
+         poi ingrandirà anche il libro -->
+    <div class="bk__opts" id="bk-opts">
+      <p class="bk__opt-title" data-i18n="bk.readMode">Reading mode</p>
+      <div class="bk__pals">
+        <button class="bk__pal bk__quiet" type="button" id="bk-quiet" aria-pressed="false" data-i18n-label="bk.readMode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C10 4.500 7 4 3 4.500v14c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500v-14C17 4 14 4.500 12 6zM12 6v14"/></svg></button>
+      </div>
+      <p class="bk__opt-value" id="bk-quiet-name"></p>
+    </div>
   </main>
 
   <script src="../js/fonts.js?v=20261223b"></script>
@@ -116,6 +126,7 @@
   <script src="../js/overlay.js?v=20261223b"></script>
   <script src="../js/timeline.js?v=20261223b"></script>
   <script src="../js/steam.js?v=20261223b"></script>
+  <script src="../js/reading.js?v=20261223b"></script>
   <script src="script.js?v=20261223b"></script>
 </body>
 </html>
