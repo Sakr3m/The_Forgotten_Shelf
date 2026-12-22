@@ -520,7 +520,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
   grid-template-columns: repeat(3, calc(100 * var(--v)));
   justify-items: center;
   gap: calc(50 * var(--v)) calc(10 * var(--v));
-  padding: calc(20 * var(--v)) calc(15 * var(--v)) calc(48 * var(--v));
+  padding: calc(20 * var(--v)) calc(15 * var(--v) - 2px) calc(46 * var(--v));
   background: #0d0c10;
   border: 2px solid var(--t-edge);
   box-shadow: 0 0 calc(40 * var(--v)) rgba(0, 0, 0, 0.8);

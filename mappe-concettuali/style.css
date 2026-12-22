@@ -29,7 +29,6 @@
 
 .cm__disc { stroke: var(--t-light); stroke-width: 3.5; }
 .cm__inner { fill: none; stroke: rgba(var(--t-main-rgb), 0.55); stroke-width: 1.5; }
-.cm__gem { fill: var(--t-light); }
 .cm__rule { fill: none; stroke: rgba(var(--t-main-rgb), 0.8); stroke-width: 1.5; }
 
 /* l'anello tratteggiato esterno gira piano */
@@ -68,7 +67,6 @@
 .cm__head { fill: var(--t-light); }
 
 .cm__branch { fill: none; stroke: rgba(var(--t-main-rgb), 0.55); stroke-width: 2; }
-.cm__branch--thin { stroke-width: 1.2; stroke: rgba(var(--t-main-rgb), 0.4); }
 .cm__dot { fill: #0e0c10; stroke: rgba(var(--t-main-rgb), 0.7); stroke-width: 2; }
 .cm__scribble { fill: none; stroke: rgba(var(--t-main-rgb), 0.45); stroke-width: 3; stroke-linecap: round; }
 

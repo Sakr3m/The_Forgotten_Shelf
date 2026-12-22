@@ -109,8 +109,15 @@
     var W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var H = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) ;
     var k = Math.min((W - 4) / world.W, (H - 4) / world.H);
-    frame.style.width = Math.floor(world.W * k) + "px";
-    frame.style.height = Math.floor(world.H * k) + "px";
+    // il riquadro, bordo compreso, è sempre un multiplo di 5 px (a 1920): così anche le distanze dalle colonne restano pari
+    var five = 5 * window.innerWidth / 1920;
+    function step(size, max) {
+      var n = Math.round((size + 4) / five);
+      if (n * five > max + 0.5) n--;
+      return n * five - 4;
+    }
+    frame.style.width = step(world.W * k, W) + "px";
+    frame.style.height = step(world.H * k, H) + "px";
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.floor(world.W * k * dpr);
     canvas.height = Math.floor(world.H * k * dpr);

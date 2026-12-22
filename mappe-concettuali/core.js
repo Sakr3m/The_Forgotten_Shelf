@@ -9,9 +9,7 @@
   var EXAMPLES = window.TFS_CM_EXAMPLES;
   var page = document.getElementById("page");
   var canvas = document.getElementById("cm-canvas");
-  var editBox = document.getElementById("cm-edit");
   var help = document.getElementById("cm-help");
-  var fileInput = document.getElementById("cm-file");
   var ask = document.getElementById("cm-ask");
   var LAYOUTS = EXAMPLES.mind.map(function (x) { return x.layout; });
   var KEY = "tfs.cm";
