@@ -194,6 +194,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     some("village", 7, function (x, y, d) { return d >= 3; }, 95);
     some("tower", 2, coast, 120);
     some("ruins", 2, inland, 120);
+    some("temple", 1, inland, 110);
+    some("stones", 1, function (x, y, d) { return d >= 5; }, 100);
 
     // catene montuose: dove un rumore "a creste" è alto, lontano dalla costa
     scatter("mountain", 5200, 30, function (x, y, d) {
@@ -256,8 +258,76 @@ window.TFS_MAP = window.TFS_MAP || {};
       }
     }
 
+    // porti: sulla riva, se possibile vicino a una città
+    function shore(x, y) { var d = cellDist(x, y); return d >= 1 && d <= 2; }
+    var cities = w.stamps.filter(function (s) { return s.t === "city"; });
+    var ports = 0;
+    for (var n = 0; n < 1500 && ports < 2; n++) {
+      var near1 = n < 1000 && cities.length ? cities[n % cities.length] : null;
+      var px = near1 ? near1.x + (r() - 0.5) * 240 : 40 + r() * (w.W - 80);
+      var py = near1 ? near1.y + (r() - 0.5) * 240 : 40 + r() * (w.H - 80);
+      if (px < 40 || py < 40 || px > w.W - 40 || py > w.H - 40) continue;
+      if (M.heightAt(w, px, py) < SEA || !shore(px, py) || !free(px, py, 55)) continue;
+      if (w.stamps.some(function (s) { return s.t === "port" && Math.hypot(s.x - px, s.y - py) < 250; })) continue;
+      put("port", px, py, 1);
+      ports++;
+    }
+
+    // una miniera tra le montagne e una grotta tra le alture: prendono il posto di un rilievo che non ha nulla davanti
+    function carve(t, from) {
+      var list = w.stamps.filter(function (s) {
+        return from.indexOf(s.t) >= 0 && cellDist(s.x, s.y) >= 6 &&
+          !w.stamps.some(function (o) { return o !== s && o.y > s.y && o.y - s.y < 34 && Math.abs(o.x - s.x) < 36; }) &&
+          !w.rivers.some(function (rv) { return Math.hypot(rv[0][0] - s.x, rv[0][1] - s.y) < 60; });
+      });
+      if (!list.length) return;
+      var s = list[Math.floor(r() * list.length)];
+      s.t = t;
+      s.s = 1;
+    }
+    carve("mine", ["mountain"]);
+    carve("cave", ["hill", "mountain"]);
+
+    // paludi: a macchie lungo il tratto basso di un paio di fiumi
+    w.rivers.slice(0, 2).forEach(function (rv) {
+      var mid = rv[Math.floor(rv.length * 0.7)], made = 0;
+      for (var i = 0; i < 120 && made < 4; i++) {
+        var x = mid[0] + (r() - 0.5) * 150, y = mid[1] + (r() - 0.5) * 110;
+        if (M.heightAt(w, x, y) < SEA + 0.015 || !free(x, y, 34)) continue;
+        put("swamp", x, y, 0.85 + r() * 0.3);
+        made++;
+      }
+    });
+
+    // dune: non in tutte le mappe, un piccolo deserto in una zona rimasta vuota
+    if (r() < 0.6) {
+      for (var tryD = 0; tryD < 900; tryD++) {
+        var cx = 60 + r() * (w.W - 120), cy = 60 + r() * (w.H - 120);
+        if (M.heightAt(w, cx, cy) < SEA || cellDist(cx, cy) < 5 || !free(cx, cy, 45)) continue;
+        for (var j2 = 0, made2 = 0; j2 < 90 && made2 < 9; j2++) {
+          var dx2 = cx + (r() - 0.5) * 230, dy2 = cy + (r() - 0.5) * 150;
+          if (M.heightAt(w, dx2, dy2) < SEA + 0.015 || !free(dx2, dy2, 34)) continue;
+          put("dunes", dx2, dy2, 0.85 + r() * 0.35);
+          made2++;
+        }
+        break;
+      }
+    }
+
+    // mostri marini: uno o due, in mare aperto, lontani dalle coste e dalla rosa dei venti
+    var beasts = 1 + (r() < 0.5 ? 1 : 0);
+    for (var m2 = 0, found = 0; m2 < 900 && found < beasts; m2++) {
+      var sx = 70 + r() * (w.W - 140), sy = 70 + r() * (w.H - 140);
+      if (sx > w.W - 190 && sy > w.H - 190) continue;
+      var open = free(sx, sy, 220);
+      for (var a2 = 0; a2 < 8 && open; a2++) open = M.heightAt(w, sx + Math.cos(a2 * Math.PI / 4) * 65, sy + Math.sin(a2 * Math.PI / 4) * 65) < SEA;
+      if (!open || M.heightAt(w, sx, sy) >= SEA) continue;
+      put("serpent", sx, sy, 1.1);
+      found++;
+    }
+
     // fiumi e strade restano in vista: si sgombera ciò che li coprirebbe (non gli insediamenti)
-    var room = { mountain: 30, hill: 20, forest: 17 };
+    var room = { mountain: 30, hill: 20, forest: 17, swamp: 18, dunes: 22 };
     var paths = w.rivers.concat(w.roads);
     w.stamps = w.stamps.filter(function (s) {
       return !room[s.t] || !paths.some(function (p) {
