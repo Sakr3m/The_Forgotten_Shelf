@@ -75,6 +75,7 @@
   };
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
+  function label(el, key) { el.setAttribute("data-i18n", key); el.textContent = tr(key); }
   function make(tag, className, key) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -95,7 +96,12 @@
   // Una scheda per libro: titolo, genere, durata media (data-minutes sul libro, se c'è) e un numero romano per capitolo
   function buildList() {
     plist.textContent = "";
-    Array.prototype.forEach.call(bookPicker.menu.querySelectorAll(".bk__option"), function (opt) {
+    // in ordine alfabetico (secondo la lingua del sito)
+    var lang = document.documentElement.lang || undefined;
+    var books = Array.prototype.slice.call(bookPicker.menu.querySelectorAll(".bk__option")).sort(function (a, b) {
+      return tr(a.getAttribute("data-key")).localeCompare(tr(b.getAttribute("data-key")), lang, { sensitivity: "base", numeric: true });
+    });
+    books.forEach(function (opt) {
       var genre = opt.getAttribute("data-genre") || "horror";
       var card = make("div", "bk__card");
       card.setAttribute("data-genre", genre);
@@ -161,6 +167,27 @@
   }
 
   buildList();
+  document.addEventListener("tfs:lang", buildList); // cambiando lingua i titoli cambiano, e con loro l'ordine
+
+  // Visualizzazione della lista: compatta (di base) o completa; si ricorda nel browser
+  var VIEW_KEY = "tfs.bk.view";
+  var viewsBox = document.getElementById("bk-views");
+  function setView(next, save) {
+    if (next !== "full") next = "compact";
+    uiBox.setAttribute("data-view", next);
+    Array.prototype.forEach.call(viewsBox.querySelectorAll(".bk__view"), function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-view") === next ? "true" : "false");
+    });
+    label(document.getElementById("bk-view-name"), next === "full" ? "bk.viewFull" : "bk.viewCompact");
+    if (save) { try { window.localStorage.setItem(VIEW_KEY, next); } catch (e) { /* ignora */ } }
+  }
+  viewsBox.addEventListener("click", function (e) {
+    var b = e.target.closest(".bk__view");
+    if (b) setView(b.getAttribute("data-view"), true);
+  });
+  var savedView = null;
+  try { savedView = window.localStorage.getItem(VIEW_KEY); } catch (e) { /* ignora */ }
+  setView(savedView, false);
 
   // "Libri": la frase torna al posto del libro (che intanto si chiude)
   document.getElementById("bk-home").addEventListener("click", function () {

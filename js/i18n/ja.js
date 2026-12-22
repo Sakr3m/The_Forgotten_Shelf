@@ -53,6 +53,8 @@ window.TFS_I18N.strings["ja"] = {
   "bk.ch3": "第3章",
   "bk.listToRight": "本の一覧を右へ",
   "bk.listToLeft": "本の一覧を左へ",
+  "bk.viewCompact": "コンパクト",
+  "bk.viewFull": "詳細",
   "bk.genrePsyHorror": "心理ホラー",
   "ag.todayCount": "今日やること：{n}件",
   "ag.todayNone": "今日やることはありません",

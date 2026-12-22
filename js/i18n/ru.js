@@ -53,6 +53,8 @@ window.TFS_I18N.strings["ru"] = {
   "bk.ch3": "Глава 3",
   "bk.listToRight": "Список книг вправо",
   "bk.listToLeft": "Список книг влево",
+  "bk.viewCompact": "Компактный",
+  "bk.viewFull": "Полный",
   "bk.genrePsyHorror": "Психологический хоррор",
   "ag.todayCount": "На сегодня дел: {n}",
   "ag.todayNone": "На сегодня дел нет",

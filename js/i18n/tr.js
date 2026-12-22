@@ -53,6 +53,8 @@ window.TFS_I18N.strings["tr"] = {
   "bk.ch3": "3. Bölüm",
   "bk.listToRight": "Kitap listesi sağa",
   "bk.listToLeft": "Kitap listesi sola",
+  "bk.viewCompact": "Kompakt",
+  "bk.viewFull": "Tam",
   "bk.genrePsyHorror": "Psikolojik korku",
   "ag.todayCount": "Bugün yapılacak: {n}",
   "ag.todayNone": "Bugün yapılacak bir şey yok",

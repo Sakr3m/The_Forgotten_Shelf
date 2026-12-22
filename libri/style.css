@@ -529,7 +529,11 @@
 .bk__pal:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; opacity: 1; }
 .bk__pal:active { transform: scale(0.95); }
 
-.bk__quiet[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
+.bk__quiet[aria-pressed="false"]:not(:hover):not(:focus-visible),
+.bk__view[aria-checked="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
+.bk__view[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+/* Compatta e Completa vanno sempre dal centro verso il bordo, da entrambi i lati */
+.bk__ui.is-flipped ~ .bk__opts .bk__views { flex-direction: row-reverse; }
 .bk__quiet[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 
 /* Quello che non è il libro sparisce (1 s) e torna al passaggio del mouse (mezzo secondo) */
@@ -806,3 +810,14 @@
 .bk__ui.is-flipped .bk__head { left: 88.28125vw; }
 .bk__ui.is-flipped .bk__panel { left: 79.16667vw; }
 
+
+
+/* ---------- Visualizzazione compatta: solo titolo e capitoli (genere = colore dell'aura), scheda alta circa 80 px ---------- */
+.bk__ui[data-view="compact"] .bk__card { padding: 0.52083vw 0.9375vw 0.46875vw; margin-bottom: 0.78125vw; }
+.bk__ui[data-view="compact"] .bk__card-meta,
+.bk__ui[data-view="compact"] .bk__dot-name { display: none; }
+.bk__ui[data-view="compact"] .bk__dots { margin-top: 0.26042vw; }
+
+/* Lista a destra: la striscia colorata sta a destra e l'aura sfuma verso l'interno, cioè verso sinistra */
+.bk__ui.is-flipped .bk__card { background: linear-gradient(to left, var(--genre-soft), rgba(0, 0, 0, 0) 92%); }
+.bk__ui.is-flipped .bk__card.is-on { background: linear-gradient(to left, var(--genre-soft), rgba(0, 0, 0, 0.15) 96%); box-shadow: inset -0.20833vw 0 0 var(--genre-text); }

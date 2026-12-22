@@ -53,6 +53,8 @@ window.TFS_I18N.strings["it"] = {
   "bk.ch3": "Capitolo 3",
   "bk.listToRight": "Lista libri a destra",
   "bk.listToLeft": "Lista libri a sinistra",
+  "bk.viewCompact": "Compatta",
+  "bk.viewFull": "Completa",
   "bk.genrePsyHorror": "Horror psicologico",
   "ag.todayCount": "Da fare oggi: {n}",
   "ag.todayNone": "Niente da fare oggi",

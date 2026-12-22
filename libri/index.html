@@ -111,6 +111,14 @@
     <!-- Modalità lettura, sotto il selettore della lingua (come in Racconti brevi): per ora nasconde quello che sta attorno al libro,
          poi ingrandirà anche il libro -->
     <div class="bk__opts" id="bk-opts">
+      <!-- Visualizzazione della lista dei libri: compatta (prima, la più vicina al libro) o completa. Si ricorda nel browser -->
+      <p class="bk__opt-title" id="bk-views-title" data-i18n="rb.views">View</p>
+      <div class="bk__pals bk__views" id="bk-views" role="radiogroup" aria-labelledby="bk-views-title">
+        <button class="bk__pal bk__view" type="button" role="radio" data-view="compact" data-i18n-label="bk.viewCompact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16M4 20h16"/></svg></button>
+        <button class="bk__pal bk__view" type="button" role="radio" data-view="full" data-i18n-label="bk.viewFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v8H4zM4 13h16v8H4zM7 6.500h6M7 16.500h6"/></svg></button>
+      </div>
+      <p class="bk__opt-value" id="bk-view-name"></p>
+      <div class="bk__rule"></div>
       <p class="bk__opt-title" data-i18n="rb.look">Look</p>
       <div class="bk__pals bk__look">
         <!-- grandezza del testo (2 livelli, come nell'Agenda): al passaggio del mouse si apre a ventaglio verso il centro della pagina -->
