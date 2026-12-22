@@ -402,7 +402,7 @@
   var NOT_EMPTY = "button, a, input, select, textarea, label, form, .ag__opts, .ag__note, .ag__ask, .lang, .music, .round-link, .wall, .site-footer, [role=radio], [role=slider]";
   // In fase di cattura (prima di tutti gli altri gestori), così un clic non fa due cose
   document.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest(".tl")) return; // finestra Timeline
+    if (e.target.closest && e.target.closest(".tl, .st")) return; // finestre Timeline e Steam
     var zoomed = page.classList.contains("is-zoomed");
     if (!prefs.zm) { // Z spenta: niente ingrandimento, mai
       if (zoomed) setZoomed(false);

@@ -1,0 +1,12 @@
+# Finestra Steam
+
+La logica sta in `js/steam.js` (apertura e chiusura in `js/overlay.js`), l'aspetto in `css/steam.css`,
+l'interruttore e l'indirizzo dei saldi in `js/config.js` (`steam`).
+Per vederla col pulsante ancora spento: aggiungere `?steam=anteprima` in fondo all'indirizzo di una pagina.
+
+- Saldi (a destra): rotta `/steam-specials` del Worker `the-forgotten-shelf`, lo stesso della vecchia versione.
+- Perle nascoste (a sinistra): `perle.json`, ne escono 8 a caso. Ogni voce: `{ "appid": 367520, "titolo": "Hollow Knight" }`
+  (la copertina si ricava dall'appid). Niente prezzi scritti a mano: invecchiano.
+
+Da rifare in seguito (Worker e database, solo per questa versione del sito): prezzi veri anche per le perle,
+generi nella lingua del sito, mi piace, segnalazione bug.

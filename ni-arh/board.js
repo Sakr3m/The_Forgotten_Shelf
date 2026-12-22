@@ -68,7 +68,7 @@ var dlg = null; // il dialogo in corso, se c'e'
 // i pulsanti, i link e le finestre della pagina: fuori dalla tavola di gioco
 function isPageUi(t) {
   if (!t || !t.closest) return false;
-  if (t.closest("#ng-options, #ng-menu, .tl")) return true;
+  if (t.closest("#ng-options, #ng-menu, .tl, .st")) return true;
   return !!t.closest("button, a, input, select, summary, label, [role='button'], [role='option'], [role='menuitem']") && !t.closest("#ng-board, #ngb");
 }
 function startDialog(name, delay, done, ui) { // ui: dove si scrive (di solito la nuvoletta della tavola; nel combattimento il riquadro in alto)

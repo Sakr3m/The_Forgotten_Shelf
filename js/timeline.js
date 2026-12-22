@@ -1,23 +1,17 @@
 /* Timeline: finestra a tutta pagina che si apre sopra qualunque pagina (saghe | filo del tempo | riassunto).
    Si costruisce alla prima apertura; i contenuti stanno in timeline/saghe.json (formato in timeline/README.md),
-   i testi dell'interfaccia in js/i18n/ (chiavi tl.*), l'aspetto in css/timeline.css.
+   i testi dell'interfaccia in js/i18n/ (chiavi tl.*), l'aspetto in css/timeline.css,
+   apertura e chiusura in js/overlay.js.
    Il pulsante resta spento finché config.js ha timeline.enabled = false. */
 
 (function () {
   var cfg = window.TFS_CONFIG.timeline;
-  var btn = document.getElementById("timeline");
-  if (!btn) return;
-  // anteprima: "?timeline=anteprima" in fondo all'indirizzo accende il pulsante solo per chi lo scrive
-  if (!cfg.enabled && !/[?&]timeline=anteprima(&|$)/.test(window.location.search)) return;
-
   var base = window.TFS_BASE || "";
-  var root = null;    // la finestra (nasce alla prima apertura)
   var els = {};
   var data = null;    // elenco delle saghe, null = non ancora caricato
   var loading = false;
   var saga = null;    // saga scelta
   var chapter = null; // capitolo scelto
-  var frozen = [];    // parti della pagina rese inattive mentre la finestra è aperta
 
   function t(key) { return window.TFS_T(key) || ""; }
   function lang() { return document.documentElement.lang || "en-US"; }
@@ -38,15 +32,12 @@
 
   function hasYear(c) { return typeof c.anno === "number"; }
 
-  function build() {
-    root = make("div", "tl");
-    root.hidden = true;
+  function build(root, close) {
     var box = make("div", "tl__box", undefined, root);
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-labelledby", "tl-title");
     box.tabIndex = -1;
-    els.box = box;
 
     var head = make("header", "tl__head", undefined, box);
     make("h2", "tl__title", "Timeline", head).id = "tl-title";
@@ -60,15 +51,7 @@
     els.read.tabIndex = 0;
 
     els.close.addEventListener("click", close);
-    root.addEventListener("click", function (e) {
-      if (e.target === root) close(); // clic sul margine attorno
-      e.stopPropagation();            // la pagina sotto non deve reagire
-    });
-    root.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") close();
-      e.stopPropagation();
-    });
-    document.body.appendChild(root);
+    return box;
   }
 
   function renderSagas() {
@@ -162,41 +145,12 @@
       });
   }
 
-  function open() {
-    if (!root) build();
-    if (!root.hidden) return;
-    frozen = Array.prototype.filter.call(document.body.children, function (el) {
-      return el !== root && !el.inert;
-    });
-    frozen.forEach(function (el) { el.inert = true; });
-    root.hidden = false;
-    render();
-    load();
-    els.box.focus();
-  }
-
-  function close() {
-    root.hidden = true;
-    frozen.forEach(function (el) { el.inert = false; });
-    btn.focus();
-  }
-
-  btn.classList.remove("is-disabled");
-  btn.removeAttribute("aria-disabled");
-  btn.setAttribute("aria-haspopup", "dialog");
-  btn.tabIndex = 0;
-  btn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    open();
-  });
-  btn.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      e.stopPropagation();
-      open();
-    }
-  });
-  document.addEventListener("tfs:lang", function () {
-    if (root && !root.hidden) render();
+  window.TFS_OVERLAY({
+    button: "timeline",
+    className: "tl",
+    enabled: cfg.enabled,
+    build: build,
+    render: render,
+    opened: load
   });
 })();
