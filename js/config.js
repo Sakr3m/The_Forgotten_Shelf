@@ -32,8 +32,12 @@ window.TFS_CONFIG = {
     discord: null,
     twitch: null,
     steam: null,
-    timeline: null,
     coffee: "https://ko-fi.com/the_forgotten_shelf"
+  },
+
+  // Finestra Timeline (js/timeline.js): false = pulsante spento e barrato. Contenuti in timeline/saghe.json.
+  timeline: {
+    enabled: false
   },
 
   // Lettore musicale. I brani stanno su Cloudflare R2: per aggiungerne uno basta una riga qui sotto

@@ -1,0 +1,220 @@
+/* Finestra Timeline: a tutta pagina meno un piccolo margine, sopra ogni altra cosa. Logica in js/timeline.js.
+   I colori sono quelli della pagina in cui si apre (variabili --t-* di base.css). Misure a 1920 in vw. */
+
+.tl {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  padding: 1.04167vw; /* 20 px di margine attorno */
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.tl__box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0b0e;
+  border: 2px solid var(--t-edge);
+  border-radius: 0.52083vw;
+  font-family: "Cormorant Garamond", var(--serif);
+  font-weight: 700;
+  color: var(--t-text);
+}
+
+.tl__box:focus {
+  outline: none;
+}
+
+.tl button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.tl button:hover,
+.tl button:focus-visible {
+  color: var(--t-bright);
+}
+
+.tl__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.64583vw; /* 70 px */
+  padding: 0 1.5625vw;
+  border-bottom: 1px solid rgba(var(--t-main-rgb), 0.35);
+}
+
+.tl__title {
+  margin: 0;
+  font-size: 1.5625vw; /* 30 px */
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tl .tl__close {
+  font-size: 2.08333vw;
+  line-height: 1;
+}
+
+.tl__cols {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 17.70833vw 21.875vw 1fr; /* 340 px | 420 px | il resto */
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+.tl__sagas,
+.tl__line,
+.tl__read {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent;
+}
+
+.tl__sagas,
+.tl__line {
+  border-right: 1px solid rgba(var(--t-main-rgb), 0.35);
+}
+
+.tl .tl__saga {
+  display: block;
+  width: 100%;
+  padding: 0.78125vw 1.5625vw;
+  font-size: 1.30208vw; /* 25 px */
+  text-align: left;
+}
+
+.tl .tl__saga.is-on {
+  color: var(--t-bright);
+  background: rgba(var(--t-main-rgb), 0.16);
+}
+
+/* ---------- Il filo del tempo: linea a sinistra, titoli tutti a destra ---------- */
+.tl__wire {
+  position: relative;
+  padding: 1.04167vw 0 2.08333vw;
+}
+
+.tl__wire::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.60417vw; /* 50 px */
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(transparent, var(--t-main) 3vw, var(--t-main) calc(100% - 3vw), transparent);
+}
+
+.tl .tl__chapter {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.52083vw 1.04167vw 0.52083vw 4.6875vw; /* testo a 90 px */
+  line-height: 1.15;
+  text-align: left;
+}
+
+/* il rombo sul filo */
+.tl__chapter::before {
+  content: "";
+  position: absolute;
+  top: 0.85vw;
+  left: 2.60417vw;
+  width: 0.9375vw; /* 18 px */
+  height: 0.9375vw;
+  background: #0b0b0e;
+  border: 2px solid var(--t-main);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.tl__chapter.is-on::before {
+  background: var(--t-light);
+  box-shadow: 0 0 1em rgba(var(--t-glow-rgb), 0.9);
+}
+
+.tl .tl__chapter.is-on {
+  color: var(--t-bright);
+}
+
+.tl__name {
+  display: block;
+  font-size: 1.25vw; /* 24 px */
+}
+
+.tl__year {
+  display: block;
+  font-size: 0.9375vw; /* 18 px */
+  opacity: 0.6;
+}
+
+.tl__gap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 4.6875vw;
+}
+
+.tl__jump {
+  padding: 0.1em 0.8em;
+  font-size: 0.83333vw; /* 16 px */
+  font-style: italic;
+  border: 1px solid rgba(var(--t-main-rgb), 0.35);
+  border-radius: 2em;
+}
+
+.tl__jump::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2.60417vw;
+  width: 2.08333vw;
+  height: 1px;
+  background: rgba(var(--t-main-rgb), 0.5);
+}
+
+/* ---------- Lettura ---------- */
+.tl__col {
+  max-width: 46.875vw; /* 900 px: righe non troppo lunghe */
+  margin: 0 auto;
+  padding: 2.08333vw 2.60417vw;
+}
+
+.tl__heading {
+  margin: 0;
+  font-size: 2.34375vw; /* 45 px */
+  color: var(--t-bright);
+}
+
+.tl__hint {
+  margin: 0.26042vw 0 1.5625vw;
+  font-size: 0.9375vw;
+  font-style: italic;
+  opacity: 0.65;
+}
+
+.tl__text {
+  margin: 0 0 1em;
+  font-family: "EB Garamond", var(--serif);
+  font-size: 1.25vw; /* 24 px */
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.tl__msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin: 0;
+  padding: 0 2.60417vw;
+  font-size: 1.30208vw;
+  text-align: center;
+  opacity: 0.7;
+}
