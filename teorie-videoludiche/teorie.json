@@ -1,9 +1,8 @@
 {
-  "_nota": "Qui stanno le teorie. generi: id (nome corto senza spazi), colore (es. #e0a050: pallino, linee e stelle) e nome tradotto { \"it\": \"...\", \"en-US\": \"...\" }. giochi: id, genere (id di un genere), nome tradotto e teorie. Ogni teoria: id, titolo e tema tradotti (il tema e' la piccola scritta sotto la stella, es. 'Chi e' il cattivo'), minuti (durata di lettura, facoltativo), testo (il file da aprire, es. testi/ff7-cattivo.json: { \"lingua\": \"it\", \"testi\": { \"it\": [\"...\"], \"en-US\": [...] } }; senza file compare un avviso) e gemella (facoltativo: una parola uguale in tutte le teorie che sono la stessa idea in giochi diversi; da li partono le linee chiare tra un gioco e l'altro). Un gioco senza teorie non compare. Le lingue mancanti ripiegano su en-US.",
+  "_nota": "Qui stanno le teorie. generi: id (nome corto senza spazi) e nome tradotto { \"it\": \"...\", \"en-US\": \"...\" }. giochi: id, genere (id di un genere), nome tradotto e teorie. Ogni teoria: id, titolo e tema tradotti (il tema e' la piccola scritta sotto la stella, es. 'Chi e' il cattivo'), minuti (durata di lettura, facoltativo), testo (il file da aprire, es. testi/ff7-cattivo.json: { \"lingua\": \"it\", \"testi\": { \"it\": [\"...\"], \"en-US\": [...] } }; senza file compare un avviso) e gemella (facoltativo: una parola uguale in tutte le teorie che sono la stessa idea in giochi diversi; da li partono le linee chiare tra un gioco e l'altro). Un gioco senza teorie non compare. Le lingue mancanti ripiegano su en-US.",
   "generi": [
     {
       "id": "jrpg",
-      "colore": "#6fb3e0",
       "nome": {
         "it": "JRPG",
         "en-US": "JRPG"

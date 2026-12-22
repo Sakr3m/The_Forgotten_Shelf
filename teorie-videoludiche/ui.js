@@ -1,5 +1,5 @@
 /* Parte "dopo il click" della pagina "Teorie videoludiche" (l'ingresso con le lucine sta in script.js).
-   Struttura: in alto i generi (pallini), a sinistra i giochi del genere, al centro la costellazione del gioco scelto
+   Struttura: in alto i generi (pulsanti a pillola), a sinistra i giochi del genere, al centro la costellazione del gioco scelto
    (il gioco in mezzo, intorno le sue teorie) oppure il testo di una teoria, a destra le opzioni (grandezza del testo, lato, lettura tranquilla).
    Se una teoria c'è anche in un altro gioco, dalla sua stella parte una linea chiara fino a quel gioco: cliccandolo la costellazione si rifà su di lui.
 
@@ -22,8 +22,7 @@
   var theoryIdx = -1;
 
   var els = {
-    dots: document.getElementById("tv-dots"),
-    genreName: document.getElementById("tv-genre-name"),
+    pills: document.getElementById("tv-pills"),
     plist: document.getElementById("tv-plist"),
     msg: document.getElementById("tv-msg"),
     sky: document.getElementById("tv-sky"),
@@ -64,37 +63,20 @@
 
   function setState(s) { ui.setAttribute("data-state", s); }
 
-  function genreStyle(el, id) {
-    var g = genreOf(id);
-    if (!g) return;
-    el.style.setProperty("--genre", g.colore);
-    el.style.setProperty("--genre-text", g.colore);
-    el.style.setProperty("--genre-soft", g.colore + "4d");
-  }
+  /* ---------- generi (pulsanti a pillola) ---------- */
 
-  /* ---------- generi (pallini) ---------- */
-
-  function renderDots() {
-    els.dots.textContent = "";
+  function renderGenres() {
+    els.pills.textContent = "";
     genres.forEach(function (g) {
       var b = document.createElement("button");
-      b.className = "tv__gdot" + (g.id === genreId ? " is-on" : "");
+      b.className = "tv__pill" + (g.id === genreId ? " is-on" : "");
       b.type = "button";
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", g.id === genreId ? "true" : "false");
       b.setAttribute("data-genre", g.id);
-      b.setAttribute("aria-label", L(g.nome));
-      genreStyle(b, g.id);
-      els.dots.appendChild(b);
+      b.textContent = L(g.nome);
+      els.pills.appendChild(b);
     });
-    showGenre(genreId);
-  }
-
-  // riga sotto i pallini: il genere scelto, o quello che si sta toccando
-  function showGenre(id) {
-    var g = genreOf(id);
-    els.genreName.textContent = g ? L(g.nome) : "";
-    if (g) genreStyle(els.genreName, id);
   }
 
   /* ---------- giochi del genere (colonna a sinistra) ---------- */
@@ -107,7 +89,6 @@
       row.className = "tv__row" + (g.id === gameId ? " is-on" : "");
       row.type = "button";
       row.setAttribute("data-id", g.id);
-      genreStyle(row, g.genere);
       var t = document.createElement("span");
       t.className = "tv__row-title";
       t.textContent = L(g.nome);
@@ -131,15 +112,12 @@
 
   // Disegno su un foglio virtuale di 620 x 600: le teorie in cerchio attorno al gioco (poche = ben distanziate), i giochi gemelli più fuori, nella stessa direzione
   var VW = 620, VH = 600, CX = 310, CY = 300;
-  function seeded(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
-  var FIXED = { 1: [-0.7], 2: [-2.45, -0.7], 3: [-1.57, 0.52, 2.62] };
+  var FIXED = { 1: [-0.7], 2: [-2.44, -0.7], 3: [-1.57, 0.52, 2.62] };
 
   function layout(game) {
     var n = game.teorie.length;
-    var rnd = seeded(game.id.length * 17 + n * 5 + 2);
     var stars = game.teorie.map(function (t, k) {
       var an = FIXED[n] ? FIXED[n][k] : -Math.PI / 2 + k * 2 * Math.PI / n + Math.PI / n;
-      an += (rnd() - 0.5) * 0.2;
       return { k: k, an: an, x: CX + Math.cos(an) * 150 * 1.15, y: CY + Math.sin(an) * 150 };
     });
     var ext = {};
@@ -182,7 +160,6 @@
     els.sky.textContent = "";
     var game = gameOf(gameId);
     if (!game || !(game.teorie || []).length) return;
-    genreStyle(els.sky, game.genere);
     var lay = layout(game);
     var NS = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(NS, "svg");
@@ -242,8 +219,7 @@
     });
     lay.ext.forEach(function (e) {
       var g = genreOf(e.game.genere);
-      var b = star("tv__star--ext", e.x, e.y, L(e.game.nome), L((g || {}).nome), { "data-game": e.game.id });
-      genreStyle(b, e.game.genere);
+      star("tv__star--ext", e.x, e.y, L(e.game.nome), L((g || {}).nome), { "data-game": e.game.id });
     });
   }
 
@@ -275,7 +251,6 @@
     var game = gameOf(gameId);
     var theory = game && game.teorie[theoryIdx];
     if (!theory) return;
-    genreStyle(els.reader, game.genere);
     els.rtitle.textContent = L(theory.titolo);
     els.rline.textContent = "";
     var tg = document.createElement("span");
@@ -318,12 +293,11 @@
     genreId = id;
     gameId = null;
     theoryIdx = -1;
-    Array.prototype.forEach.call(els.dots.children, function (d) {
+    Array.prototype.forEach.call(els.pills.children, function (d) {
       var on = d.getAttribute("data-genre") === id;
       d.classList.toggle("is-on", on);
       d.setAttribute("aria-checked", on ? "true" : "false");
     });
-    showGenre(id);
     renderList();
     refresh();
   }
@@ -331,7 +305,7 @@
   function pickGame(id) {
     var g = gameOf(id);
     if (!g) return;
-    if (g.genere !== genreId) { genreId = g.genere; renderDots(); }
+    if (g.genere !== genreId) { genreId = g.genere; renderGenres(); }
     gameId = id;
     theoryIdx = -1;
     renderList();
@@ -359,18 +333,9 @@
     }
   }
 
-  els.dots.addEventListener("click", function (e) {
-    var b = e.target.closest(".tv__gdot");
+  els.pills.addEventListener("click", function (e) {
+    var b = e.target.closest(".tv__pill");
     if (b) pickGenre(b.getAttribute("data-genre"));
-  });
-  ["pointerover", "focusin"].forEach(function (type) {
-    els.dots.addEventListener(type, function (e) {
-      var d = e.target.closest(".tv__gdot");
-      if (d) showGenre(d.getAttribute("data-genre"));
-    });
-  });
-  ["pointerleave", "focusout"].forEach(function (type) {
-    els.dots.addEventListener(type, function () { showGenre(genreId); });
   });
   els.plist.addEventListener("click", function (e) {
     var r = e.target.closest(".tv__row");
@@ -418,7 +383,7 @@
 
   // cambiando lingua cambiano i nomi (e l'ordine) e il testo aperto
   new MutationObserver(function () {
-    renderDots();
+    renderGenres();
     renderList();
     refresh();
     reading.refresh();
@@ -430,7 +395,7 @@
       genres = (data && data.generi) || [];
       games = ((data && data.giochi) || []).filter(function (g) { return g.teorie && g.teorie.length; });
       if (genres.length) genreId = genres[0].id;
-      renderDots();
+      renderGenres();
       renderList();
       refresh();
     })
