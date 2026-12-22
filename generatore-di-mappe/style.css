@@ -536,5 +536,9 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__fly--grid { grid-template-columns: repeat(4, calc(100 * var(--v))); left: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); }
 #mg-sizes { right: calc(215 * var(--v)); top: calc(53 * var(--v)); }
 
-.mg__rail .mg__pal[aria-expanded="true"],
+/* menu aperto: solo il bordo chiaro, così non sembra scelto insieme allo strumento in uso */
+.mg__rail .mg__pal[aria-expanded="true"] { opacity: 1; color: var(--t-bright); border-color: var(--t-light); }
 .mg__rail .mg__pal.is-on { opacity: 1; color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
+/* interruttore (la "i"): spento è un cerchio in ombra, acceso è un disco pieno, come nelle mappe concettuali */
+.mg__rail .mg__pal.mg__toggle[aria-pressed="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); }
+.mg__rail .mg__pal.mg__toggle[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
