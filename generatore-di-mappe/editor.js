@@ -370,6 +370,7 @@
   var lookOver = null;
   function lookText() {
     var b = lookOver || look.querySelector('[aria-checked="true"]');
+    if (b && b.id === "mg-fancolor") b = look.querySelector('[aria-checked="true"]'); // il pallino chiuso dice il colore scelto
     sideName.textContent = !b ? "" : b.id === "mg-side" ? b.getAttribute("aria-label") : t(b.getAttribute("data-i18n-label"));
   }
   function nameLook(e) {
@@ -377,12 +378,26 @@
     lookText();
   }
   ["mouseover", "mouseout", "focusin", "focusout"].forEach(function (type) { look.addEventListener(type, nameLook); });
+  // il ventaglio dei colori si apre e si chiude col pallino; si chiude scegliendo un colore, cliccando altrove o con Esc
+  var palette = document.getElementById("mg-palette");
+  var fan = document.getElementById("mg-fancolor");
+  function openFan(v) {
+    palette.classList.toggle("is-open", v);
+    fan.setAttribute("aria-expanded", v ? "true" : "false");
+    colors.forEach(function (b) { b.tabIndex = v ? 0 : -1; });
+  }
+  fan.addEventListener("click", function () { openFan(!palette.classList.contains("is-open")); });
+  document.addEventListener("click", function (e) { if (!palette.contains(e.target)) openFan(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && palette.classList.contains("is-open")) { openFan(false); fan.focus(); }
+  });
   // colore della pagina: bianco di base, oro (senza data-theme, come la home) o bronzo di Ni'Arh
   var THEME_KEY = "tfs.mg.theme";
   function setTheme(id) {
     if (id === "gold") document.body.removeAttribute("data-theme");
     else document.body.setAttribute("data-theme", id);
     colors.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-color") === id ? "true" : "false"); });
+    fan.setAttribute("data-color", id);
     lookText();
   }
   colors.forEach(function (b) {
@@ -390,6 +405,7 @@
       var id = b.getAttribute("data-color");
       try { localStorage.setItem(THEME_KEY, id); } catch (e) { /* niente */ }
       setTheme(id);
+      openFan(false);
     });
   });
   var savedTheme = null;

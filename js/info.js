@@ -141,6 +141,7 @@
     }
     var go = function () {
       if (!on || popBusy || langOpen() || cur !== hit.node) return;
+      if (hit.node.getAttribute("aria-expanded") === "true") return; // ventaglio aperto: il fumetto lo coprirebbe
       // si misura col fumetto invisibile, poi si mette sopra il mouse (o sotto, se sopra non c'è posto)
       var r = hit.node.getBoundingClientRect();
       // Fumetto "di lato" (es. grandezze del testo): sta accanto all'elemento, dalla parte del bordo della pagina, e non lo copre;
