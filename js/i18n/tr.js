@@ -334,7 +334,5 @@ window.TFS_I18N.strings["tr"] = {
   "music.next": "Sonraki parça",
   "music.persist": "Sayfa değişince müziği sürdür",
   "music.volume": "Ses",
-  "music.seek": "Parçadaki konum",
-  "error.title": "Desteklenmeyen cihaz",
-  "error.text": "The Forgotten Shelf şu anda yalnızca masaüstü bilgisayarlarda kullanılabilir. Lütfen siteyi bir bilgisayardan yeniden aç."
+  "music.seek": "Parçadaki konum"
 };

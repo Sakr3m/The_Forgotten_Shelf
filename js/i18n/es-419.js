@@ -26,6 +26,5 @@ window.TFS_I18N.strings["es-419"] = {
   "rb.listToRight": "Lista de cuentos a la derecha",
   "rb.listToLeft": "Lista de cuentos a la izquierda",
   "info.rbSize": "Haz clic para abrir el abanico de tamaños y elegir el que prefieras para el texto de los cuentos.",
-  "info.rbSide": "Haz clic para mover la lista de cuentos a la derecha o a la izquierda de la página.",
-  "error.text": "Por ahora, The Forgotten Shelf solo está disponible en computadora. Vuelve a abrir el sitio desde una computadora."
+  "info.rbSide": "Haz clic para mover la lista de cuentos a la derecha o a la izquierda de la página."
 };

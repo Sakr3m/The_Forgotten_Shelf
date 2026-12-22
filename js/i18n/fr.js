@@ -334,7 +334,5 @@ window.TFS_I18N.strings["fr"] = {
   "music.next": "Titre suivant",
   "music.persist": "Continuer la musique en changeant de page",
   "music.volume": "Volume",
-  "music.seek": "Position dans le morceau",
-  "error.title": "Appareil non pris en charge",
-  "error.text": "Pour le moment, The Forgotten Shelf n'est accessible que depuis un ordinateur. Rouvrez le site depuis un ordinateur."
+  "music.seek": "Position dans le morceau"
 };

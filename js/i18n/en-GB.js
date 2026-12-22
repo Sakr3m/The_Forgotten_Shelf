@@ -12,6 +12,5 @@ window.TFS_I18N.strings["en-GB"] = {
   "rb.intro": "I've always thought that the greatness of a story isn't measured in pages. None of these stories asked me for a whole book in order to be told: they arrived small, took up the space of a single breath, and put everything inside it.",
   "rb.story.favoritePlace": "The Favourite Place",
   "rb.story.newHireDiary": "Diary of a New Starter",
-  "music.persist": "Keep playing when you change page",
-  "error.text": "The Forgotten Shelf is currently only available on desktop computers. Please reopen the site on a computer."
+  "music.persist": "Keep playing when you change page"
 };

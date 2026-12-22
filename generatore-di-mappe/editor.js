@@ -102,7 +102,7 @@
     if (!world) return;
     var cs = window.getComputedStyle(stage);
     var W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var H = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (editing ? document.getElementById("mg-note").offsetHeight : 0);
+    var H = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) ;
     var k = Math.min((W - 4) / world.W, (H - 4) / world.H);
     frame.style.width = Math.floor(world.W * k) + "px";
     frame.style.height = Math.floor(world.H * k) + "px";
@@ -201,7 +201,6 @@
 
   // ---------- pulsanti ----------
   var groups = Array.prototype.slice.call(document.querySelectorAll("[data-opt]"));
-  var rail = document.getElementById("mg-rail");
   var note = document.getElementById("mg-note");
   var addBtn = document.getElementById("mg-add");
   var addIcon = addBtn.innerHTML;
@@ -215,10 +214,9 @@
     refresh();
   }
 
-  // nel banco di lavoro la riga sotto la mappa dice lo strumento in uso; fuori resta vuota
+  // la riga sotto la mappa serve solo per gli avvisi (file non valido)
   function caption() {
-    var b = rail.querySelector('[data-value="' + opts.tool + '"]');
-    note.textContent = editing && b ? t(b.getAttribute("data-i18n-label")) : "";
+    note.textContent = "";
   }
 
   function refresh() {
@@ -286,16 +284,29 @@
     box.addEventListener("mouseleave", refresh);
   });
 
-  rail.addEventListener("mouseover", function (e) {
-    var b = e.target.closest("button");
-    if (b) note.textContent = t(b.getAttribute("data-i18n-label"));
+  // nel banco di lavoro il nome di ogni pallino compare sopra di lui al passaggio (mouse o pennino) e sparisce al clic
+  var tip = document.getElementById("mg-tip");
+  function hideTip() { tip.hidden = true; }
+  function showTip(b) {
+    tip.textContent = t(b.getAttribute("data-i18n-label"));
+    tip.hidden = false;
+    var r = b.getBoundingClientRect(), w = tip.offsetWidth;
+    tip.style.left = Math.max(2, Math.min(window.innerWidth - w - 2, r.left + r.width / 2 - w / 2)) + "px";
+    tip.style.top = (r.top - tip.offsetHeight - 4) + "px";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__pal"), function (b) {
+    b.addEventListener("pointerenter", function () { showTip(b); });
+    b.addEventListener("pointerleave", hideTip);
+    b.addEventListener("click", hideTip);
+    b.addEventListener("focus", function () { if (b.matches(":focus-visible")) showTip(b); });
+    b.addEventListener("blur", hideTip);
   });
-  rail.addEventListener("mouseleave", caption);
 
   // ---------- banco di lavoro ----------
   function setEditing(on) {
     closeName(true);
     closeFlyouts();
+    hideTip();
     editing = on;
     drag = null;
     opts.tool = "move";
@@ -432,8 +443,13 @@
     return (at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b;
   }
 
-  function paint(p, dir) {
-    var R = RADIUS[opts.size], C = M.CELL;
+  // quanto preme il pennino (o la tavoletta): con il mouse resta 1
+  function force(e) {
+    return e.pointerType === "pen" && e.pressure > 0 ? 0.5 + e.pressure : 1; // cambia la larghezza del tratto
+  }
+
+  function paint(p, dir, f) {
+    var R = RADIUS[opts.size] * f, C = M.CELL;
     for (var y = Math.max(1, Math.floor((p.y - R) / C)); y <= Math.min(world.rows - 2, Math.ceil((p.y + R) / C)); y++) {
       for (var x = Math.max(1, Math.floor((p.x - R) / C)); x <= Math.min(world.cols - 2, Math.ceil((p.x + R) / C)); x++) {
         var d = Math.hypot(x * C - p.x, y * C - p.y) / R;
@@ -464,8 +480,8 @@
     world.stamps.push(s);
   }
 
-  function erase(p) {
-    var R = RADIUS[opts.size] * 0.7;
+  function erase(p, f) {
+    var R = RADIUS[opts.size] * 0.7 * f;
     function near(x, y) { return Math.hypot(x - p.x, y - p.y) < R; }
     world.stamps = world.stamps.filter(function (s) { return !near(s.x, s.y - 12 * s.s); });
     world.labels = world.labels.filter(function (l) { return !(Math.abs(l.y - p.y) < l.s && Math.abs(l.x - p.x) < l.s * l.text.length * 0.28); });
@@ -474,10 +490,15 @@
     world.roads = world.roads.filter(keep);
   }
 
-  function apply(p, first) {
-    var tool = opts.tool;
-    if (tool === "land" || tool === "sea") paint(p, tool === "land" ? 1 : -1);
-    else if (tool === "erase") erase(p);
+  function apply(p, first, f) {
+    var tool = drag.tool;
+    if (tool === "land" || tool === "sea") {
+      // una pennellata ogni tratto di strada, non a ogni segnale: il pennino ne manda molti di più del mouse, anche da fermo
+      if (!first && Math.hypot(p.x - drag.at.x, p.y - drag.at.y) < RADIUS[opts.size] * f * 0.12) return;
+      drag.at = p;
+      paint(p, tool === "land" ? 1 : -1, f);
+    }
+    else if (tool === "erase") erase(p, f);
     else if (tool === "river" || tool === "road") {
       var line = drag.line;
       var last = line[line.length - 1];
@@ -494,26 +515,36 @@
     redraw();
   }
 
+  var penSeen = 0; // ultimo segnale del pennino: intanto il palmo appoggiato sullo schermo non disegna
+
   canvas.addEventListener("pointerdown", function (e) {
     closeFlyouts();
-    if (!editing || e.button !== 0 || !world) return;
+    hideTip();
+    if (e.pointerType === "pen") penSeen = Date.now();
+    if (!editing || !world || drag) return;
+    if (e.pointerType === "touch" && Date.now() - penSeen < 1500) return;
+    var rubber = e.button === 5 || !!(e.buttons & 32); // il pennino girato dalla parte della gomma
+    var hand = e.button === 1 || e.button === 2;       // tasto del pennino, tasto destro o rotella premuta: si sposta la mappa
+    if (e.button !== 0 && !rubber && !hand) return;
+    e.preventDefault();
+    var tool = hand ? "move" : rubber ? "erase" : opts.tool;
     var p = point(e);
-    if (opts.tool === "name") {
-      e.preventDefault();
+    if (tool === "name") {
       openName(p, e);
       return;
     }
     canvas.setPointerCapture(e.pointerId);
-    if (opts.tool === "move") {
-      drag = { pan: true, x: e.clientX, y: e.clientY };
+    if (tool === "move") {
+      drag = { id: e.pointerId, pan: true, x: e.clientX, y: e.clientY };
       return;
     }
     snapshot();
-    drag = { line: [], at: p };
-    apply(p, true);
+    drag = { id: e.pointerId, tool: tool, line: [], at: p };
+    apply(p, true, force(e));
   });
   canvas.addEventListener("pointermove", function (e) {
-    if (!drag) return;
+    if (e.pointerType === "pen") penSeen = Date.now();
+    if (!drag || e.pointerId !== drag.id) return;
     if (drag.pan) {
       var k = world.W / view.z / canvas.getBoundingClientRect().width;
       view.x -= (e.clientX - drag.x) * k;
@@ -523,16 +554,17 @@
       clampView();
       redraw();
     } else {
-      apply(point(e), false);
+      apply(point(e), false, force(e));
     }
   });
-  function end() {
-    if (!drag) return;
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
     if (!drag.pan) save();
     drag = null;
   }
   canvas.addEventListener("pointerup", end);
   canvas.addEventListener("pointercancel", end);
+  canvas.addEventListener("contextmenu", function (e) { if (editing) e.preventDefault(); });
   canvas.addEventListener("wheel", function (e) { // rotella: ingrandisce dove sta il mouse
     if (!editing) return;
     e.preventDefault();

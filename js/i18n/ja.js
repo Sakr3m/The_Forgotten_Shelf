@@ -334,7 +334,5 @@ window.TFS_I18N.strings["ja"] = {
   "music.next": "次の曲",
   "music.persist": "ページを移動しても再生を続ける",
   "music.volume": "ボリューム",
-  "music.seek": "再生位置",
-  "error.title": "非対応のデバイス",
-  "error.text": "現在、The Forgotten Shelf はパソコンでのみご利用いただけます。パソコンからもう一度開いてください。"
+  "music.seek": "再生位置"
 };

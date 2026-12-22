@@ -107,9 +107,9 @@
   ].join("\n");
 
   var error = [
-    '<section class="device-error" id="device-error" hidden>',
-    '<h2 class="device-error__title" data-i18n="error.title">Unsupported device</h2>',
-    '<p class="device-error__text" data-i18n="error.text">The Forgotten Shelf is currently only available on desktop computers. Please reopen the site from a computer.</p>',
+    '<section class="device-error" id="device-error" lang="en" hidden>',
+    '<h2 class="device-error__title">Unsupported device</h2>',
+    '<p class="device-error__text">The Forgotten Shelf is currently only available on desktop computers. Please reopen the site from a computer.</p>',
     '</section>'
   ].join("\n");
 

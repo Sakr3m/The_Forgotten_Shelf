@@ -334,7 +334,5 @@ window.TFS_I18N.strings["zh-TW"] = {
   "music.next": "下一首",
   "music.persist": "切換頁面時繼續播放",
   "music.volume": "音量",
-  "music.seek": "播放進度",
-  "error.title": "不支援的裝置",
-  "error.text": "目前 The Forgotten Shelf 僅支援電腦瀏覽。請在電腦上重新開啟本網站。"
+  "music.seek": "播放進度"
 };
