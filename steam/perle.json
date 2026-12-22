@@ -1,7 +1,6 @@
 {
   "perle": [
     {"appid": 1119980, "titolo": "In Sound Mind"},
-    {"appid": 571310, "titolo": "SteamWorld Dig 2"},
     {"appid": 1497440, "titolo": "Cocoon"},
     {"appid": 283640, "titolo": "Salt and Sanctuary"},
     {"appid": 683320, "titolo": "Gris"},
@@ -11,11 +10,8 @@
     {"appid": 2407270, "titolo": "AI LIMIT"},
     {"appid": 1716310, "titolo": "AWAKEN - Astral Blade"},
     {"appid": 107100, "titolo": "Bastion"},
-    {"appid": 1196630, "titolo": "Nexomon: Extinction"},
-    {"appid": 1335790, "titolo": "Operation: Tango"},
     {"appid": 1671410, "titolo": "Somerville"},
     {"appid": 990630, "titolo": "The Last Campfire"},
-    {"appid": 237930, "titolo": "Transistor"},
-    {"appid": 1343240, "titolo": "Thymesia"}
+    {"appid": 237930, "titolo": "Transistor"}
   ]
 }

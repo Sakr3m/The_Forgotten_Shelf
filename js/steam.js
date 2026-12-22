@@ -6,7 +6,7 @@
 (function () {
   var cfg = window.TFS_CONFIG.steam;
   var base = window.TFS_BASE || "";
-  var SHOWN = 8;                  // saldi mostrati (le perle si vedono tutte)
+  var SHOWN = 10;                 // saldi mostrati (le perle si vedono tutte)
   var REFRESH_MS = 5 * 60 * 1000; // stesso ritmo della cache del Worker
 
   var els = {};
@@ -54,7 +54,7 @@
     img.src = /^https:\/\//.test(game.cover || "") ? game.cover : "https://cdn.cloudflare.steamstatic.com/steam/apps/" + appid + "/header.jpg";
 
     var info = make("span", "st__info", undefined, a);
-    make("span", "st__name", game.title || game.titolo, info);
+    make("span", "st__name", game.title || game.titolo, info).title = game.title || game.titolo;
     // i generi arrivano da Steam solo in italiano: nelle altre lingue non si mostrano
     if (game.genres && game.genres.length && lang() === "it") {
       make("span", "st__genres", game.genres.slice(0, 3).join(", "), info);
@@ -94,14 +94,15 @@
   }
 
   function loadSales() {
-    if (loading || Date.now() - loadedAt < REFRESH_MS) return;
+    if (loading || Date.now() - loadedAt < REFRESH_MS - 1000) return;
     loading = true;
+    var started = Date.now(); // contato dalla partenza, se no il giro dei 5 minuti salta una volta su due
     getJson(cfg.endpoint)
       .then(function (json) {
         if (!json.items || !json.items.length) throw new Error("vuoto");
         sales = pickRandom(json.items, SHOWN);
         failed = false;
-        loadedAt = Date.now();
+        loadedAt = started;
       })
       .catch(function () { failed = !sales; }) // se c'era già una lista, resta quella
       .then(function () {
