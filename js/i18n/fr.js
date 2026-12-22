@@ -347,6 +347,8 @@ window.TFS_I18N.strings["fr"] = {
   "mg.ivory": "Histoires sans cadre",
   "mg.pageColor": "Couleur de la page",
   "mg.white": "Blanc",
+  "cm.editToLeft": "Modifier à gauche",
+  "cm.editToRight": "Modifier à droite",
   "mg.genToRight": "Générer à droite",
   "mg.genToLeft": "Générer à gauche",
   "mg.open": "Charger depuis l’appareil",

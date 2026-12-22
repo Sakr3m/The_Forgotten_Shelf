@@ -348,6 +348,8 @@ window.TFS_I18N.strings["it"] = {
   "mg.ivory": "Storie senza cornice",
   "mg.pageColor": "Colore della pagina",
   "mg.white": "Bianco",
+  "cm.editToLeft": "Modifica a sinistra",
+  "cm.editToRight": "Modifica a destra",
   "mg.genToRight": "Genera a destra",
   "mg.genToLeft": "Genera a sinistra",
   "mg.open": "Carica dal dispositivo",

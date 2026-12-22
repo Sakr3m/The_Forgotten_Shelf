@@ -347,6 +347,8 @@ window.TFS_I18N.strings["pt"] = {
   "mg.ivory": "Histórias sem moldura",
   "mg.pageColor": "Cor da página",
   "mg.white": "Branco",
+  "cm.editToLeft": "Editar à esquerda",
+  "cm.editToRight": "Editar à direita",
   "mg.genToRight": "Gerar à direita",
   "mg.genToLeft": "Gerar à esquerda",
   "mg.open": "Carregar do dispositivo",

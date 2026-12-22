@@ -347,6 +347,8 @@ window.TFS_I18N.strings["de"] = {
   "mg.ivory": "Geschichten ohne Rahmen",
   "mg.pageColor": "Seitenfarbe",
   "mg.white": "Weiß",
+  "cm.editToLeft": "Bearbeiten links",
+  "cm.editToRight": "Bearbeiten rechts",
   "mg.genToRight": "Generieren rechts",
   "mg.genToLeft": "Generieren links",
   "mg.open": "Vom Gerät laden",

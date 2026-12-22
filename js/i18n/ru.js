@@ -347,6 +347,8 @@ window.TFS_I18N.strings["ru"] = {
   "mg.ivory": "Истории без рамки",
   "mg.pageColor": "Цвет страницы",
   "mg.white": "Белый",
+  "cm.editToLeft": "Правка слева",
+  "cm.editToRight": "Правка справа",
   "mg.genToRight": "Создание справа",
   "mg.genToLeft": "Создание слева",
   "mg.open": "Загрузить с устройства",

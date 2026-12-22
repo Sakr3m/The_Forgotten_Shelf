@@ -348,6 +348,8 @@ window.TFS_I18N.strings["en-US"] = {
   "mg.ivory": "Unframed stories",
   "mg.pageColor": "Page color",
   "mg.white": "White",
+  "cm.editToLeft": "Edit on the left",
+  "cm.editToRight": "Edit on the right",
   "mg.genToRight": "Generate on the right",
   "mg.genToLeft": "Generate on the left",
   "mg.open": "Load from device",

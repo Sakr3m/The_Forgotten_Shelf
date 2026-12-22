@@ -347,6 +347,8 @@ window.TFS_I18N.strings["zh-CN"] = {
   "mg.ivory": "无框故事",
   "mg.pageColor": "页面颜色",
   "mg.white": "白色",
+  "cm.editToLeft": "编辑移到左侧",
+  "cm.editToRight": "编辑移到右侧",
   "mg.genToRight": "生成移到右侧",
   "mg.genToLeft": "生成移到左侧",
   "mg.open": "从设备加载",

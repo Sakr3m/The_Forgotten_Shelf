@@ -347,6 +347,8 @@ window.TFS_I18N.strings["ja"] = {
   "mg.ivory": "枠のない物語",
   "mg.pageColor": "ページの色",
   "mg.white": "白",
+  "cm.editToLeft": "編集を左へ",
+  "cm.editToRight": "編集を右へ",
   "mg.genToRight": "生成を右へ",
   "mg.genToLeft": "生成を左へ",
   "mg.open": "端末から読み込む",

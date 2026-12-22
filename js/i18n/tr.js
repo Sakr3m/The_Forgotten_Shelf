@@ -347,6 +347,8 @@ window.TFS_I18N.strings["tr"] = {
   "mg.ivory": "Çerçevesiz hikâyeler",
   "mg.pageColor": "Sayfa rengi",
   "mg.white": "Beyaz",
+  "cm.editToLeft": "Düzenleme solda",
+  "cm.editToRight": "Düzenleme sağda",
   "mg.genToRight": "Oluşturma sağda",
   "mg.genToLeft": "Oluşturma solda",
   "mg.open": "Cihazdan yükle",

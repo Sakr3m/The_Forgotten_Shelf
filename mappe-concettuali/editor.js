@@ -697,7 +697,7 @@
   }, { passive: false });
 
   // ---------- comandi ----------
-  var buttons = Array.prototype.slice.call(page.querySelectorAll(".cm__pal"));
+  var buttons = Array.prototype.slice.call(page.querySelectorAll(".cm__pal[data-mode], .cm__pal[data-act]"));
 
   function setLinking(v) { linking = v; refresh(); }
 

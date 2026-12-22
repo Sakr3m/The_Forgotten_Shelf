@@ -347,6 +347,8 @@ window.TFS_I18N.strings["pl"] = {
   "mg.ivory": "Opowieści bez ram",
   "mg.pageColor": "Kolor strony",
   "mg.white": "Biały",
+  "cm.editToLeft": "Edycja po lewej",
+  "cm.editToRight": "Edycja po prawej",
   "mg.genToRight": "Generowanie po prawej",
   "mg.genToLeft": "Generowanie po lewej",
   "mg.open": "Wczytaj z urządzenia",

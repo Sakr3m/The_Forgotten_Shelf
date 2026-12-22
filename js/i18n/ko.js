@@ -347,6 +347,8 @@ window.TFS_I18N.strings["ko"] = {
   "mg.ivory": "틀 없는 이야기",
   "mg.pageColor": "페이지 색상",
   "mg.white": "흰색",
+  "cm.editToLeft": "편집을 왼쪽으로",
+  "cm.editToRight": "편집을 오른쪽으로",
   "mg.genToRight": "생성을 오른쪽으로",
   "mg.genToLeft": "생성을 왼쪽으로",
   "mg.open": "기기에서 불러오기",
