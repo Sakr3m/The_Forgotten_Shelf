@@ -719,23 +719,3 @@ body:lang(ko) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__co
 .tv__ui.is-flipped ~ .tv__opts { left: 2.60417vw; }
 .tv__ui.is-flipped ~ .tv__opts .tv__look { flex-direction: row-reverse; }
 .tv__ui.is-flipped .tv__row { text-align: right; }
-
-
-/* piccola nota in alto: la scelta dei giochi nasce dall'esperienza di chi scrive */
-.tv__note {
-  position: absolute;
-  left: 50%;
-  top: 4.94792vw; /* 95 px: sotto al titolo, in alto al centro */
-  width: 57.29167vw; /* 1100 px */
-  margin: 0 0 0 -28.64583vw;
-  text-align: center;
-  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-style: italic;
-  font-size: 0.78125vw; /* 15 px */
-  line-height: 1.4;
-  color: var(--t-dim);
-  pointer-events: none;
-}
-body:lang(ja) .tv__note,
-body:lang(zh) .tv__note,
-body:lang(ko) .tv__note { font-family: var(--btn-font), var(--serif); font-style: normal; }
