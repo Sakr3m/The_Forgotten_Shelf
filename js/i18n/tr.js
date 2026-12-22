@@ -204,7 +204,6 @@ window.TFS_I18N.strings["tr"] = {
   "cm.map": "Harita",
   "cm.mindMap": "Zihin",
   "cm.conceptMap": "Kavram",
-  "cm.nodes": "Kavramlar",
   "cm.add": "Kavram ekle",
   "cm.sibling": "Yanına ekle",
   "cm.link": "Bağla",

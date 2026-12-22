@@ -204,7 +204,6 @@ window.TFS_I18N.strings["fr"] = {
   "cm.map": "Carte",
   "cm.mindMap": "Mentale",
   "cm.conceptMap": "Conceptuelle",
-  "cm.nodes": "Idées",
   "cm.add": "Ajouter une idée",
   "cm.sibling": "Ajouter à côté",
   "cm.link": "Relier",

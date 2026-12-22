@@ -204,7 +204,6 @@ window.TFS_I18N.strings["zh-TW"] = {
   "cm.map": "類型",
   "cm.mindMap": "心智圖",
   "cm.conceptMap": "概念圖",
-  "cm.nodes": "節點",
   "cm.add": "新增節點",
   "cm.sibling": "新增同層",
   "cm.link": "連接",

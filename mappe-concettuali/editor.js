@@ -712,6 +712,7 @@
       if (act === "undo") b.disabled = !history[state.mode].length;
     });
     Array.prototype.forEach.call(exBox.children, function (b, i) { b.setAttribute("aria-checked", doc.ex === i); });
+    nameRow(exBox);
     help.textContent = !isFull() ? t("cm.helpView") : linking ? t("cm.helpLink") : t(mind ? "cm.helpMind" : doc.nodes.length ? "cm.helpConcept" : "cm.helpEmpty");
   }
 
@@ -746,23 +747,6 @@
     return d;
   }
 
-  // disegnino sul pulsante: le stesse posizioni dell'esempio, in piccolo
-  function thumb(mode, d) {
-    var at = {}, xs = [], ys = [];
-    d.nodes.forEach(function (n) { at[n.id] = n; xs.push(n.x); ys.push(n.y); });
-    var x1 = Math.min.apply(null, xs), y1 = Math.min.apply(null, ys), w = Math.max.apply(null, xs) - x1, h = Math.max.apply(null, ys) - y1;
-    function px(n) { return (w ? 3 + (n.x - x1) / w * 18 : 12).toFixed(1); }
-    function py(n) { return (h ? 3 + (n.y - y1) / h * 18 : 12).toFixed(1); }
-    var lines = (mode === "mind" ? d.nodes.filter(function (n) { return n.parent; }).map(function (n) { return [at[n.parent], n]; }) : d.edges.map(function (e) { return [at[e.a], at[e.b]]; }))
-      .map(function (p) { return "M" + px(p[0]) + " " + py(p[0]) + "L" + px(p[1]) + " " + py(p[1]); }).join("");
-    var dots = d.nodes.map(function (n) {
-      return mode === "mind"
-        ? '<circle cx="' + px(n) + '" cy="' + py(n) + '" r="' + (n.parent ? 1.3 : 2.6) + '" style="fill:currentColor;stroke:none"/>'
-        : '<rect x="' + (px(n) - 1.8) + '" y="' + (py(n) - 1.3) + '" width="3.6" height="2.6" style="fill:currentColor;stroke:none"/>';
-    }).join("");
-    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + lines + '" style="stroke-width:0.9"/>' + dots + "</svg>";
-  }
-
   function showExamples() {
     var mode = state.mode, names = t(mode === "mind" ? "cm.namesMind" : "cm.namesConcept").split("|");
     document.getElementById("cm-extitle").textContent = t(mode === "mind" ? "cm.exMind" : "cm.exConcept");
@@ -770,11 +754,11 @@
     EXAMPLES[mode].forEach(function (ex, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "cm__ex";
+      b.className = "cm__pal";
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", doc.ex === i);
-      b.innerHTML = '<span class="cm__exdot">' + thumb(mode, build(mode, i)) + '</span><span class="cm__exname"></span>';
-      b.lastChild.textContent = names[i] || "";
+      b.setAttribute("aria-label", names[i] || "");
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + EXAMPLES.icons[mode][i] + "</svg>";
       b.addEventListener("click", function () {
         confirmLoss(function () {
           remember();
@@ -827,9 +811,6 @@
     c.toBlob(function (blob) { download(blob, state.mode === "mind" ? "mind-map.png" : "concept-map.png"); });
   }
 
-  // i concetti si cambiano solo in Modifica: dalla vista piccola il pulsante prima ci entra
-  function inEdit(run) { if (isFull()) run(); else setFull(true, run); }
-
   var ACTIONS = {
     add: function () {
       if (state.mode === "mind") return addChild(selNode() || root());
@@ -862,9 +843,7 @@
       closeEdit(true);
       if (b.disabled) return;
       if (b.hasAttribute("data-mode")) return setMode(b.getAttribute("data-mode"));
-      var act = b.getAttribute("data-act");
-      if (act === "add" || act === "link") inEdit(ACTIONS[act]);
-      else ACTIONS[act]();
+      ACTIONS[b.getAttribute("data-act")]();
     });
   });
 
@@ -872,7 +851,7 @@
   var rows = Array.prototype.slice.call(page.querySelectorAll(".cm__opts .cm__pals"));
   function nameRow(row, over) {
     var b = over || row.querySelector('[aria-checked="true"]');
-    row.nextElementSibling.textContent = b ? t(b.getAttribute("data-i18n-label")) : "";
+    row.nextElementSibling.textContent = b ? t(b.getAttribute("data-i18n-label")) || b.getAttribute("aria-label") : "";
   }
   function nameRows() {
     rows.forEach(function (row) { nameRow(row); });
@@ -940,16 +919,16 @@
     refresh();
     center();
   }
-  function setFull(v, then) {
+  function setFull(v) {
     if (swapping || v === page.classList.contains("is-full")) return;
     closeEdit(true);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { applyFull(v); if (then) then(); return; }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return applyFull(v);
     swapping = true;
     page.classList.add("is-swapping", "is-out");
     window.setTimeout(function () {
       applyFull(v);
       page.classList.remove("is-out");
-      window.setTimeout(function () { page.classList.remove("is-swapping"); swapping = false; if (then) then(); }, 500);
+      window.setTimeout(function () { page.classList.remove("is-swapping"); swapping = false; }, 500);
     }, 500);
   }
   document.getElementById("cm-full").addEventListener("click", function () { setFull(true); });

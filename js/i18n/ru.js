@@ -204,7 +204,6 @@ window.TFS_I18N.strings["ru"] = {
   "cm.map": "Карта",
   "cm.mindMap": "Ума",
   "cm.conceptMap": "Понятий",
-  "cm.nodes": "Понятия",
   "cm.add": "Добавить",
   "cm.sibling": "Добавить рядом",
   "cm.link": "Связать",

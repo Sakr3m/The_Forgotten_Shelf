@@ -204,7 +204,6 @@ window.TFS_I18N.strings["ko"] = {
   "cm.map": "종류",
   "cm.mindMap": "마인드맵",
   "cm.conceptMap": "개념도",
-  "cm.nodes": "개념",
   "cm.add": "개념 추가",
   "cm.sibling": "옆에 추가",
   "cm.link": "연결",

@@ -204,7 +204,6 @@ window.TFS_I18N.strings["ja"] = {
   "cm.map": "種類",
   "cm.mindMap": "マインドマップ",
   "cm.conceptMap": "概念マップ",
-  "cm.nodes": "ノード",
   "cm.add": "追加",
   "cm.sibling": "同じ階層に追加",
   "cm.link": "つなぐ",

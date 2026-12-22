@@ -204,7 +204,6 @@ window.TFS_I18N.strings["pl"] = {
   "cm.map": "Mapa",
   "cm.mindMap": "Myśli",
   "cm.conceptMap": "Pojęć",
-  "cm.nodes": "Pojęcia",
   "cm.add": "Dodaj pojęcie",
   "cm.sibling": "Dodaj obok",
   "cm.link": "Połącz",
