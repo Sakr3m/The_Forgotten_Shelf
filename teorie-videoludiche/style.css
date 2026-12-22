@@ -288,7 +288,7 @@ body:lang(ko) .tv__phrase {
 .tv__reader {
   position: absolute;
   left: 50%;
-  top: 5.20833vw; /* 100 px: il titolo del racconto ha il centro alla stessa altezza di "Racconti brevi" */
+  top: 5.26042vw; /* 101 px: il titolo del racconto ha il centro alla stessa altezza di "Racconti brevi" */
   bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
   width: 42.1875vw; /* 810 px: la barra di scorrimento (5 px) sta a 30 px dalla prima barretta; il testo resta largo 760 px */
   margin-left: -21.09375vw;
@@ -368,7 +368,7 @@ body:lang(ko) .tv__phrase {
 .tv__opts {
   position: absolute;
   left: 79.16667vw;  /* da 1520 a 1870 px */
-  top: 9.01042vw; /* 173 px: le lettere partono esattamente 50 px sotto il lettore musicale */
+  top: 8.95833vw; /* 172 px: le lettere partono esattamente 50 px sotto il lettore musicale */
   width: 18.22917vw;
   text-align: center;
   opacity: 0;
@@ -767,3 +767,51 @@ body:lang(ko) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__co
 body:lang(ja) .tv__note,
 body:lang(zh) .tv__note,
 body:lang(ko) .tv__note { font-family: var(--btn-font), var(--serif); font-style: normal; }
+
+/* La colonna va da 50 px sotto il lettore musicale a 50 px sopra i pulsanti in basso: le righe tra le sezioni si dividono lo spazio
+   che resta. In fondo si allinea la base delle lettere dell'ultima scritta. */
+.tv__opts { display: flex; flex-direction: column; bottom: calc(6.77083vw - var(--sotto-base, 0.41667vw)); }
+.tv__opts > * { flex: none; }
+.tv__opts > .tv__rule { flex: 1 0 2.08333vw; height: auto; margin: 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent) center / 100% 2px no-repeat; }
+
+/* guida a destra della lista, con un rombo ai due capi come la barra di Racconti brevi: la colonna arriva a 50 px dai pulsanti */
+.tv__panel { padding-right: 1.30208vw; }
+.tv__panel::before,
+.tv__panel::after { content: ""; position: absolute; right: 0; width: 0.52083vw; pointer-events: none; }
+.tv__panel::before { top: 0.41667vw; bottom: 0.41667vw; background: linear-gradient(rgba(var(--t-main-rgb), 0.22), rgba(var(--t-main-rgb), 0.22)) center / 2px 100% no-repeat; }
+.tv__panel::after {
+  top: 0;
+  bottom: 0;
+  background:
+    linear-gradient(rgba(var(--t-main-rgb), 0.8), rgba(var(--t-main-rgb), 0.8)) top / 100% 0.52083vw no-repeat,
+    linear-gradient(rgba(var(--t-main-rgb), 0.8), rgba(var(--t-main-rgb), 0.8)) bottom / 100% 0.52083vw no-repeat;
+  clip-path: polygon(50% 0, 100% 0.26042vw, 50% 0.52083vw, 50% calc(100% - 0.52083vw), 100% calc(100% - 0.26042vw), 50% 100%, 0 calc(100% - 0.26042vw), 50% calc(100% - 0.52083vw), 50% 0.52083vw, 0 0.26042vw);
+}
+
+/* il cuore della pagina: la stessa "pagina" con i filetti di Racconti brevi, da 180 a 820 */
+.tv__page {
+  position: absolute;
+  left: 50%;
+  top: 9.375vw;
+  bottom: 6.77083vw;
+  width: 53.125vw;
+  margin-left: -26.5625vw;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(var(--t-main-rgb), 0.035) 12%, rgba(var(--t-main-rgb), 0.035) 88%, transparent);
+  opacity: 0;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+.tv__page::before,
+.tv__page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.67708vw;
+  background:
+    linear-gradient(rgba(var(--t-main-rgb), 0.6), rgba(var(--t-main-rgb), 0.6)) left / 2px 100% no-repeat,
+    linear-gradient(rgba(var(--t-main-rgb), 0.25), rgba(var(--t-main-rgb), 0.25)) right / 1px 100% no-repeat;
+}
+.tv__page::before { left: 0; }
+.tv__page::after { right: 0; transform: scaleX(-1); }
+.tv.is-entered .tv__page { opacity: 1; }

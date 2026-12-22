@@ -196,8 +196,7 @@ body:lang(ko) .sn__mag span {
 .sn__flag {
   position: absolute;
   top: 10.26042vw; /* 197 px */
-  height: 33.33333vw; /* 640 px */
-  height: min(33.33333vw, 100vh - 20.26042vw); /* sugli schermi bassi si accorcia: resta posto per sn__pick */
+  height: calc(100vh - 17.03125vw - 0.10417vw); /* finiscono a 50 px dai pulsanti in basso (2 px in meno: ondeggiando si abbassano di tanto) */
   transform-origin: 50% 0;
   cursor: pointer;
   visibility: hidden;
@@ -232,6 +231,15 @@ body:lang(ko) .sn__mag span {
   border: 0.05208vw solid hsla(var(--h, 40), 50%, 65%, 0.45);
   outline: 0.05208vw dashed hsla(var(--h, 40), 40%, 60%, 0.25);
   outline-offset: -0.3125vw;
+}
+.sn__cloth::after { /* orlo lungo il taglio in fondo: si vede bene dove finisce lo stendardo */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: hsla(var(--h, 40), 45%, 62%, 0.6);
+  clip-path: polygon(0 calc(100% - 2px), 50% calc(93% - 2px), 100% calc(100% - 2px), 100% 100%, 50% 93%, 0 100%);
 }
 .sn__flag:hover .sn__cloth,
 .sn__flag:focus-visible .sn__cloth { filter: brightness(1.35); }
@@ -293,7 +301,7 @@ body:lang(ko) .sn__mag span {
   pointer-events: none;
   transition: opacity 0.5s ease;
 }
-.sn__pick { top: calc(100vh - 8.4375vw); /* la scritta finisce 50 px sopra i pulsanti in basso */ opacity: 0; }
+.sn__pick { top: calc(100vh - 6.45833vw); /* non ha un posto suo: sta dentro i 50 px sotto gli stendardi */ opacity: 0; }
 .sn__ui[data-state="pick"] .sn__pick { opacity: 1; }
 .sn__msg { top: 50%; font-size: 1.30208vw; /* 25 px */ }
 .sn__msg:empty { display: none; }

@@ -198,6 +198,7 @@ window.TFS_I18N.strings["pl"] = {
   "menu.conceptMaps": "Mapy myśli",
   "cm.first": "Mapa",
   "cm.second": "Myśli",
+  "mg.note": "Mapa zostaje na twoim urządzeniu i nigdy nie trafia na stronę.",
   "mg.generate": "Generuj",
   "mg.shape": "Ramka",
   "mg.wide": "Pozioma",

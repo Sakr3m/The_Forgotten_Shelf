@@ -198,6 +198,7 @@ window.TFS_I18N.strings["ko"] = {
   "menu.conceptMaps": "개념도",
   "cm.first": "개념",
   "cm.second": "도",
+  "mg.note": "지도는 내 기기에만 남으며 사이트로 전송되지 않습니다.",
   "mg.generate": "생성",
   "mg.shape": "틀",
   "mg.wide": "가로",

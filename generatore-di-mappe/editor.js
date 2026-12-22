@@ -214,9 +214,9 @@
     refresh();
   }
 
-  // la riga sotto la mappa serve solo per gli avvisi (file non valido)
+  // la riga sotto la mappa dice che resta salvata sul dispositivo (e, se serve, avvisa di un file non valido)
   function caption() {
-    note.textContent = "";
+    note.textContent = t("mg.note");
   }
 
   function refresh() {
@@ -284,7 +284,7 @@
     box.addEventListener("mouseleave", refresh);
   });
 
-  // nel banco di lavoro il nome di ogni pallino compare sopra di lui al passaggio (mouse o pennino) e sparisce al clic
+  // nel banco di lavoro (e per i pulsanti File) il nome di ogni pallino compare sopra di lui al passaggio (mouse o pennino) e sparisce al clic
   var tip = document.getElementById("mg-tip");
   function hideTip() { tip.hidden = true; }
   function showTip(b) {
@@ -294,7 +294,7 @@
     tip.style.left = Math.max(2, Math.min(window.innerWidth - w - 2, r.left + r.width / 2 - w / 2)) + "px";
     tip.style.top = (r.top - tip.offsetHeight - 4) + "px";
   }
-  Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__pal"), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__pal, #mg-actions .mg__pal"), function (b) {
     b.addEventListener("pointerenter", function () { showTip(b); });
     b.addEventListener("pointerleave", hideTip);
     b.addEventListener("click", hideTip);
@@ -336,18 +336,6 @@
       save();
     });
   });
-
-  // anche i pulsanti di immagine e file dicono il loro nome al passaggio del mouse
-  var actions = document.getElementById("mg-actions");
-  var actionName = document.getElementById("mg-val-actions");
-  function nameAction(e) {
-    var b = e.target.closest("button");
-    actionName.textContent = b ? t(b.getAttribute("data-i18n-label")) : "";
-  }
-  actions.addEventListener("mouseover", nameAction);
-  actions.addEventListener("focusin", nameAction);
-  actions.addEventListener("mouseleave", function () { actionName.textContent = ""; });
-  actions.addEventListener("focusout", function () { actionName.textContent = ""; });
 
   document.getElementById("mg-generate").addEventListener("click", function () { generate(); });
   document.getElementById("mg-undo").addEventListener("click", undoLast);

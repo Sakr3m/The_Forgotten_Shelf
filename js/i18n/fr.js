@@ -198,6 +198,7 @@ window.TFS_I18N.strings["fr"] = {
   "menu.conceptMaps": "Cartes conceptuelles",
   "cm.first": "Carte",
   "cm.second": "Conceptuelle",
+  "mg.note": "La carte reste sur votre appareil et n'est jamais envoyée au site.",
   "mg.generate": "Générer",
   "mg.shape": "Cadre",
   "mg.wide": "Paysage",

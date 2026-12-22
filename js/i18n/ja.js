@@ -198,6 +198,7 @@ window.TFS_I18N.strings["ja"] = {
   "menu.conceptMaps": "コンセプトマップ",
   "cm.first": "コンセプト",
   "cm.second": "マップ",
+  "mg.note": "地図はあなたの端末に残り、サイトには送られません。",
   "mg.generate": "生成",
   "mg.shape": "枠",
   "mg.wide": "横長",

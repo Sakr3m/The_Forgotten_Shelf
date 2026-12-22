@@ -215,18 +215,18 @@ html:not(.fonts-loading) .mg__r .mg__l {
 /* nel banco di lavoro la riga sotto la mappa non c'è: i nomi compaiono sopra i pallini */
 .mg.is-editing .mg__note { display: none; }
 
-.mg__note {
+.mg__note { /* non ha un posto suo: sta dentro i 50 px tra la mappa e i pulsanti in basso, come nell'Agenda */
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
+  height: calc(50 * var(--v));
   margin: 0;
-  padding-top: calc(10 * var(--v));
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   font-size: calc(17 * var(--v));
+  line-height: calc(50 * var(--v));
   font-style: italic;
-  font-weight: 700;
-  color: rgba(var(--t-text-rgb), 0.7);
+  color: rgba(var(--t-text-rgb), 0.8);
   text-align: center;
 }
 
@@ -331,9 +331,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
 }
 
-/* sotto Genera e Modifica la riga sta alla stessa distanza che ha sotto le scritte dei pallini (17 px visibili) */
-.mg__gen + .mg__sep { margin-top: calc(17 * var(--v)); }
-
 /* domanda prima di buttare via i ritocchi */
 .mg__ask {
   position: fixed;
@@ -433,3 +430,11 @@ html:not(.fonts-loading) .mg__r .mg__l {
 
 .mg__rail .mg__pal[aria-expanded="true"],
 .mg__rail .mg__pal.is-on { opacity: 1; color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
+
+/* Le due colonne vanno da 180 a 820: le righe tra le sezioni si dividono lo spazio. A sinistra in fondo c'è una scritta
+   (si allinea la base delle lettere), a destra i pallini dei File. */
+.mg__opts { display: flex; flex-direction: column; bottom: calc(130 * var(--v)); }
+.mg__opts--left { bottom: calc(130 * var(--v) - var(--sotto-base, 0.3125vw)); }
+.mg__opts > * { flex: none; }
+.mg__opts > .mg__sep,
+.mg__opts > .mg__gen + .mg__sep { flex: 1 0 calc(20 * var(--v)); height: auto; margin: 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent) center / 100% 2px no-repeat; }

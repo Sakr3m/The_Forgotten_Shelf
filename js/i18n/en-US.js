@@ -199,6 +199,7 @@ window.TFS_I18N.strings["en-US"] = {
   "menu.conceptMaps": "Concept Maps",
   "cm.first": "Concept",
   "cm.second": "Map",
+  "mg.note": "Your map stays on your device and is never sent to the site.",
   "mg.generate": "Generate",
   "mg.shape": "Frame",
   "mg.wide": "Landscape",

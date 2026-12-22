@@ -198,6 +198,7 @@ window.TFS_I18N.strings["es"] = {
   "menu.conceptMaps": "Mapas conceptuales",
   "cm.first": "Mapa",
   "cm.second": "Conceptual",
+  "mg.note": "El mapa se queda en tu dispositivo y nunca se envía al sitio.",
   "mg.generate": "Generar",
   "mg.shape": "Marco",
   "mg.wide": "Horizontal",

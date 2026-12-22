@@ -198,6 +198,7 @@ window.TFS_I18N.strings["de"] = {
   "menu.conceptMaps": "Begriffskarten",
   "cm.first": "Begriffs",
   "cm.second": "Karte",
+  "mg.note": "Die Karte bleibt auf deinem Gerät und wird nie an die Seite gesendet.",
   "mg.generate": "Erzeugen",
   "mg.shape": "Rahmen",
   "mg.wide": "Querformat",

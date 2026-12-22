@@ -198,6 +198,7 @@ window.TFS_I18N.strings["ru"] = {
   "menu.conceptMaps": "Концепт-карты",
   "cm.first": "Концепт",
   "cm.second": "Карта",
+  "mg.note": "Карта остаётся на вашем устройстве и не отправляется на сайт.",
   "mg.generate": "Создать",
   "mg.shape": "Рамка",
   "mg.wide": "Альбомная",

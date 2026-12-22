@@ -72,8 +72,6 @@
   background:
     linear-gradient(rgba(var(--t-main-rgb), 0.6), rgba(var(--t-main-rgb), 0.6)) left / 2px 100% no-repeat,
     linear-gradient(rgba(var(--t-main-rgb), 0.25), rgba(var(--t-main-rgb), 0.25)) right / 1px 100% no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 0.5%, #000 99.5%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 0.5%, #000 99.5%, transparent);
 }
 
 .rb__page::before { left: 0; }
@@ -469,7 +467,7 @@
 .rb__reader {
   position: absolute;
   left: 50%;
-  top: 5.20833vw; /* 100 px: il titolo del racconto ha il centro alla stessa altezza di "Racconti brevi" */
+  top: 5.26042vw; /* 101 px: il titolo del racconto ha il centro alla stessa altezza di "Racconti brevi" */
   bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
   width: 47.13542vw; /* 905 px: testo largo 850 px (centrato nella pagina), 25 px di spazio e la barra di scorrimento da 5 px */
   margin-left: -23.4375vw; /* -450 px: il testo (25 px dentro il riquadro) resta centrato, la barra sporge a destra */
@@ -569,7 +567,7 @@
 .rb__opts {
   position: absolute;
   left: 79.16667vw;  /* da 1520 a 1870 px */
-  top: 9.01042vw; /* 173 px: le lettere partono esattamente 50 px sotto il lettore musicale */
+  top: 8.95833vw; /* 172 px: le lettere partono esattamente 50 px sotto il lettore musicale */
   width: 18.22917vw;
   text-align: center;
   opacity: 0;
@@ -809,3 +807,9 @@
   }
 }
 
+
+/* La colonna va da 50 px sotto il lettore musicale a 50 px sopra i pulsanti in basso: le righe tra le sezioni si dividono lo spazio
+   che resta. In fondo si allinea la base delle lettere dell'ultima scritta. */
+.rb__opts { display: flex; flex-direction: column; bottom: calc(6.77083vw - var(--sotto-base, 0.41667vw)); }
+.rb__opts > * { flex: none; }
+.rb__opts > .rb__rule { flex: 1 0 2.08333vw; height: auto; margin: 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent) center / 100% 2px no-repeat; }

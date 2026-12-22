@@ -366,12 +366,11 @@ body[data-theme="parchment"] {
   width: calc(1020 * var(--p));
   z-index: 0; /* valore esplicito: così nel ritorno piccolo si può far scattare z-index solo a fine animazione (vedi .is-zoomed) */
   transform: translateX(-50%) scale(1);
-  transform-origin: 50% calc((100% - 50 * var(--p)) / 2); /* sempre lo stesso punto (centro delle ante), altrimenti allo zoom out salterebbe */
+  transform-origin: 50% 50%; /* sempre lo stesso punto (centro delle ante), altrimenti allo zoom out salterebbe */
   display: grid;
   grid-template-columns: calc(310 * var(--p)) calc(370 * var(--p)) calc(310 * var(--p));
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
   column-gap: calc(15 * var(--p));
-  row-gap: calc(25 * var(--p));
   align-items: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-weight: 700;
@@ -393,7 +392,7 @@ body[data-theme="parchment"] {
    Pallini come quelli in basso: 50 px, bordo 2 px, icona 25 px, 50 px tra uno e l'altro; sotto il pallino scelto c'è il suo nome, in corsivo. */
 .ag__opts {
   position: absolute;
-  top: calc(173 * var(--v)); /* le lettere partono esattamente 50 px sotto il lettore musicale */
+  top: calc(172 * var(--v)); /* le lettere partono esattamente 50 px sotto il lettore musicale */
   width: calc(350 * var(--v));
   text-align: center;
   opacity: 0;
@@ -1032,8 +1031,11 @@ body[data-theme="parchment"] {
 
 /* ---------- Nota sotto le tre ante: i dati restano sul dispositivo ---------- */
 .ag__note {
-  grid-column: 1 / -1;
-  grid-row: 2;
+  position: absolute; /* non ha un posto suo: sta dentro i 50 px tra le ante e i pulsanti in basso */
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(50 * var(--v));
   display: flex;
   align-items: center;
   gap: calc(15 * var(--p));
@@ -1188,3 +1190,23 @@ body[data-theme="parchment"] {
 .ag__door--side .ag__rep::before { width: calc(6 * var(--p)); height: calc(6 * var(--p)); } /* anello da 10 px ai lati */
 .ag__rep:focus-visible { outline: none; }
 .ag__rep.is-on::before { background: rgba(var(--t-light-rgb), 0.95); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.6); }
+
+/* La colonna va da 50 px sotto il lettore musicale a 50 px sopra i pulsanti in basso: le righe tra le sezioni si dividono lo spazio
+   che resta. In fondo si allinea la base delle lettere dell'ultima scritta. */
+.ag__opts { display: flex; flex-direction: column; bottom: calc(6.77083vw - var(--sotto-base, 0.41667vw)); }
+.ag__opts > * { flex: none; }
+.ag__opts > .ag__orule { flex: 1 0 2.08333vw; height: auto; margin: 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent) center / 100% 2px no-repeat; }
+
+/* a sinistra c'è solo lo Stile: i quattro pallini, più grandi, occupano tutta la colonna */
+.ag__opts--left > .ag__pals--wrap { flex: 1; flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: space-evenly; gap: 0; margin: 0; max-width: none; width: auto; }
+.ag__opts--left > .ag__pals--wrap .ag__pal { flex: none; width: calc(110 * var(--v)); height: calc(110 * var(--v)); }
+.ag__opts--left > .ag__pals--wrap .ag__pal svg { width: calc(55 * var(--v)); height: calc(55 * var(--v)); }
+
+/* cornici, rombi e rotoli di questi stili sporgono dalle ante: si rientra di altrettanto, così ciò che si vede sta tra 180 e 820 */
+.ag__stage[data-aspect="tfs"] { top: calc(180 * var(--v) + 3.4 * var(--p)); bottom: calc(130 * var(--v) + 3.4 * var(--p)); }
+.ag__stage[data-aspect="niarh"],
+.ag__stage[data-aspect="parch"] { top: calc(180 * var(--v) + 8 * var(--p)); bottom: calc(130 * var(--v) + 8 * var(--p)); }
+/* la frase resta al centro dei 50 px anche con le ante rientrate */
+.ag__stage[data-aspect="tfs"] .ag__note { top: calc(100% + 3.4 * var(--p)); }
+.ag__stage[data-aspect="niarh"] .ag__note,
+.ag__stage[data-aspect="parch"] .ag__note { top: calc(100% + 8 * var(--p)); }

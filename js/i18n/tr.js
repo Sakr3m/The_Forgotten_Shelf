@@ -198,6 +198,7 @@ window.TFS_I18N.strings["tr"] = {
   "menu.conceptMaps": "Kavram Haritaları",
   "cm.first": "Kavram",
   "cm.second": "Haritası",
+  "mg.note": "Harita cihazınızda kalır ve siteye asla gönderilmez.",
   "mg.generate": "Üret",
   "mg.shape": "Çerçeve",
   "mg.wide": "Yatay",

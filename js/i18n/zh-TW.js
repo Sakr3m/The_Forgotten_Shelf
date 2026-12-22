@@ -198,6 +198,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "menu.conceptMaps": "概念圖",
   "cm.first": "概念",
   "cm.second": "圖",
+  "mg.note": "地圖只保存在你的裝置上，絕不會傳送到網站。",
   "mg.generate": "產生",
   "mg.shape": "畫框",
   "mg.wide": "橫向",
