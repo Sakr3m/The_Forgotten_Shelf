@@ -1,0 +1,16 @@
+/* La barra della grandezza del testo (js/size-bar.js). Il pallino è largo 20 e le tacche distano 50. */
+.sizebar { width: calc(270 * var(--v)); margin: 0 auto; }
+.sizebar__range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: calc(20 * var(--v)); margin: 0; background: transparent; cursor: pointer; }
+.sizebar__range::-webkit-slider-runnable-track { height: 2px; background: var(--t-edge); }
+.sizebar__range::-moz-range-track { height: 2px; background: var(--t-edge); }
+.sizebar__range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: calc(20 * var(--v)); height: calc(20 * var(--v)); margin-top: calc(1px - 10 * var(--v)); border: 2px solid var(--t-light); border-radius: 50%; background: #0d0c10; box-shadow: 0 0 calc(10 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
+.sizebar__range::-moz-range-thumb { box-sizing: border-box; width: calc(20 * var(--v)); height: calc(20 * var(--v)); border: 2px solid var(--t-light); border-radius: 50%; background: #0d0c10; box-shadow: 0 0 calc(10 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
+.sizebar__range:focus-visible { outline: 1px dashed var(--t-light); }
+.sizebar__ticks { position: relative; height: calc(20 * var(--v)); margin-top: calc(5 * var(--v)); }
+.sizebar__tick { position: absolute; top: 0; left: calc(10 * var(--v)); transform: translateX(-50%); padding: 0; border: 0; background: none; color: var(--t-text); font: italic calc(15 * var(--v)) / calc(20 * var(--v)) "Cormorant Garamond", var(--serif); cursor: pointer; }
+.sizebar__tick:nth-child(2) { left: calc(60 * var(--v)); }
+.sizebar__tick:nth-child(3) { left: calc(110 * var(--v)); }
+.sizebar__tick:nth-child(4) { left: calc(160 * var(--v)); }
+.sizebar__tick:nth-child(5) { left: calc(210 * var(--v)); }
+.sizebar__tick:nth-child(6) { left: calc(260 * var(--v)); }
+.sizebar__tick.is-on { color: var(--t-bright); font-weight: 700; }

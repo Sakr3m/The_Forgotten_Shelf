@@ -15,7 +15,9 @@ window.TFS_CM_DRAW = (function () {
   var TEXT = { circle: [0.78, 0.7, 0], pill: [0.82, 0.86, 0], square: [0.86, 0.86, 0], rect: [0.9, 0.86, 0], triangle: [0.55, 0.45, 0.17],
     diamond: [0.6, 0.55, 0], pentagon: [0.7, 0.66, 0.05], hexagon: [0.74, 0.76, 0], heptagon: [0.74, 0.72, 0.02], octagon: [0.8, 0.78, 0],
     decagon: [0.8, 0.76, 0], dodecagon: [0.8, 0.76, 0] };
-  var FS = { s: 16, m: 21, l: 28, xl: 40 };
+  var FS = { s: 16, m: 21, l: 28, xl: 40 }; // le misure di prima, per le mappe già salvate
+  // la grandezza del testo è in pixel
+  function textSize(v) { v = FS[v] || +v; return v >= 10 && v <= 400 ? Math.round(v) : FS.m; }
   var PORTS = 16;
   var DASHES = [[], [12, 9], [0.1, 8], [13, 8, 0.1, 8]]; // continua, tratteggiata, puntinata, tratto e punto
 
@@ -48,7 +50,7 @@ window.TFS_CM_DRAW = (function () {
     var key = [text, n.w, n.h, n.shape, n.b, n.i, n.s, n.auto, fontsVersion].join("\u0001");
     var hit = cache.get(n);
     if (hit && hit.key === key) return hit;
-    var fs = FS[n.s] || FS.m, f = TEXT[n.shape] || TEXT.rect, lh = fs * 1.2;
+    var fs = textSize(n.s), f = TEXT[n.shape] || TEXT.rect, lh = fs * 1.2;
     measure.font = font(n, fs);
     var base = DEFAULT[n.shape] || [130, 130], w = n.w || base[0], h = n.h || base[1];
     var lines, tw = 0;
@@ -332,7 +334,7 @@ window.TFS_CM_DRAW = (function () {
 
   return {
     setInk: function (color) { INK = color; this.INK = color; },
-    FONT: FONT, BG: BG, INK: INK, SHAPES: SHAPES, REGULAR: REGULAR, DEFAULT: DEFAULT, FS: FS, PORTS: PORTS,
+    FONT: FONT, BG: BG, INK: INK, SHAPES: SHAPES, REGULAR: REGULAR, DEFAULT: DEFAULT, textSize: textSize, PORTS: PORTS,
     box: box, font: font, fontsChanged: fontsChanged, outline: outline, inside: inside, portOf: portOf, ports: ports,
     scene: scene, edgeGeo: edgeGeo, stroke: stroke, trace: trace, at: at, length: length,
     shapePath: shapePath, node: node, namePlace: namePlace, toggleAt: toggleAt

@@ -15,7 +15,7 @@
   var nameBox = document.getElementById("mg-namebox");
   var ask = document.getElementById("mg-ask");
 
-  var opts = { shape: "wide", type: "continent", content: "full", style: "ink", styleSet: "", tool: "move", size: "m", textSize: "m" };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", styleSet: "", tool: "move", size: "m", textSize: "25" };
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
   var rev = 0;
@@ -75,7 +75,8 @@
     try {
       var o = JSON.parse(localStorage.getItem(KEY + "-opts"));
       Object.keys(opts).forEach(function (k) { if (o && typeof o[k] === "string") opts[k] = o[k]; });
-      if (!opts.styleSet) opts.style = "ink"; // chi non ha mai scelto la tipologia parte da quella di base
+      if (!opts.styleSet) opts.style = "parch"; // chi non ha mai scelto la tipologia parte da quella di base
+      if (window.TFS_SIZEBAR.STEPS.indexOf(+opts.textSize) < 0) opts.textSize = "25"; // prima erano tre lettere
     } catch (e) { /* niente */ }
     try {
       var d = JSON.parse(localStorage.getItem(KEY));
@@ -96,6 +97,7 @@
       g.clearRect(0, 0, canvas.width, canvas.height);
       g.setTransform(k * view.z, 0, 0, k * view.z, -view.x * k * view.z, -view.y * k * view.z);
       M.render(g, world, opts.style, rev);
+      if (window.TFS_MAP_SEL) window.TFS_MAP_SEL.draw(g, canvas.width / canvas.getBoundingClientRect().width / (k * view.z));
     });
   }
 
@@ -243,6 +245,8 @@
     addBtn.innerHTML = chosen ? chosen.querySelector("svg").outerHTML : addIcon;
     addBtn.classList.toggle("is-on", !!chosen);
     canvas.setAttribute("data-tool", opts.tool);
+    if (opts.tool !== "select" && window.TFS_MAP_SEL && window.TFS_MAP_SEL.count()) window.TFS_MAP_SEL.clear();
+    if (world) redraw();
     railNames();
     caption();
   }
@@ -498,14 +502,16 @@
   });
 
   // ---------- nomi (li scrive solo il visitatore) ----------
-  var naming = null;
-  function openName(p, e) {
+  var naming = null, edited_label = null, labelSize = 0;
+  function openName(p, e, label) {
     closeName(true);
     var box = frame.getBoundingClientRect();
     naming = p;
-    nameInput.value = "";
+    nameInput.value = label ? label.text : "";
     nameInput.placeholder = t("mg.namePrompt");
-    showTextSize();
+    edited_label = label || null; // si riscrive un nome che c'è già
+    sizeBar.set(label ? label.s : +opts.textSize);
+    labelSize = label ? label.s : 0;
     nameBox.hidden = false;
     // il campo di testo si apre sul punto cliccato, senza uscire dalla mappa
     var x = e.clientX - box.left - nameBox.offsetWidth / 2;
@@ -513,39 +519,39 @@
     nameBox.style.left = Math.max(0, Math.min(box.width - nameBox.offsetWidth, x)) + "px";
     nameBox.style.top = Math.max(0, Math.min(box.height - nameBox.offsetHeight, y)) + "px";
     nameInput.focus();
+    if (label) nameInput.select();
   }
   function closeName(keep) {
     if (!naming) return;
     var p = naming, text = nameInput.value.trim();
     naming = null;
     nameBox.hidden = true;
-    if (keep && text) {
-      snapshot();
-      world.labels.push({ x: Math.round(p.x), y: Math.round(p.y), s: { s: 22, m: 32, l: 52 }[opts.textSize], text: text });
-      redraw();
-      save();
-    }
+    var old = edited_label;
+    edited_label = null;
+    if (!keep || (!old && !text)) return;
+    var size = old ? labelSize : +opts.textSize;
+    if (old && (world.labels.indexOf(old) < 0 || (old.text === text && old.s === size))) return;
+    snapshot();
+    if (!old) world.labels.push({ x: Math.round(p.x), y: Math.round(p.y), s: size, text: text });
+    else if (text) { old.text = text; old.s = size; }
+    else world.labels.splice(world.labels.indexOf(old), 1); // svuotato: il nome si toglie
+    redraw();
+    save();
   }
-  function showTextSize() {
-    Array.prototype.forEach.call(nameBox.querySelectorAll(".mg__tsize"), function (b) {
-      b.setAttribute("aria-checked", b.getAttribute("data-size") === opts.textSize ? "true" : "false");
-    });
-  }
+  var sizeBar = window.TFS_SIZEBAR.make(document.getElementById("mg-textsize"), function (px) {
+    if (edited_label) labelSize = px; // vale per quel nome, non per i prossimi
+    else opts.textSize = String(px);
+    save();
+    nameInput.focus();
+  });
   nameBox.addEventListener("keydown", function (e) {
     e.stopPropagation();
-    if (e.key === "Enter" && e.target === nameInput) closeName(true);
+    if (e.key === "Enter" && (e.target === nameInput || e.target === sizeBar.range)) closeName(true);
     if (e.key === "Escape") closeName(false);
   });
   // cliccando dentro il riquadro si continua a scrivere
-  nameBox.addEventListener("mousedown", function (e) { if (e.target !== nameInput) e.preventDefault(); });
+  nameBox.addEventListener("mousedown", function (e) { if (e.target !== nameInput && e.target !== sizeBar.range) e.preventDefault(); });
   nameBox.addEventListener("click", function (e) {
-    var b = e.target.closest(".mg__tsize");
-    if (b) {
-      opts.textSize = b.getAttribute("data-size");
-      showTextSize();
-      save();
-      nameInput.focus();
-    }
     if (e.target.closest("#mg-name-ok")) closeName(true);
   });
   // uscendo dal riquadro il nome scritto resta
@@ -659,6 +665,7 @@
       openName(p, e);
       return;
     }
+    if (tool === "select") return window.TFS_MAP_SEL.down(e, p);
     canvas.setPointerCapture(e.pointerId);
     if (tool === "move") {
       drag = { id: e.pointerId, pan: true, x: e.clientX, y: e.clientY };
@@ -712,6 +719,14 @@
   });
 
   document.addEventListener("tfs:lang", function () { window.setTimeout(function () { refresh(); fit(); }, 0); });
+
+  // quello che serve allo strumento Seleziona (select.js)
+  window.TFS_MAP_ED = {
+    canvas: canvas, point: point, snapshot: snapshot, save: save, redraw: redraw,
+    world: function () { return world; },
+    selecting: function () { return editing && !!world && opts.tool === "select" && !naming; },
+    editLabel: function (label, e) { openName({ x: label.x, y: label.y }, e, label); }
+  };
 
   // ---------- avvio: la mappa si prepara al primo ingresso ----------
   var started = false;

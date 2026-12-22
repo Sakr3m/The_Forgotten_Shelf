@@ -224,13 +224,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
   border: 2px solid var(--t-light);
   outline: none;
 }
-.mg__namerow { display: flex; align-items: center; justify-content: space-between; }
-.mg__tsizes { display: flex; gap: calc(15 * var(--v)); }
-.mg__tsize[aria-checked="false"] { opacity: 0.55; }
-.mg__tsize[data-size="s"] span { font-size: calc(15 * var(--v)); }
-.mg__tsize[data-size="m"] span { font-size: calc(20 * var(--v)); }
-.mg__tsize[data-size="l"] span { font-size: calc(30 * var(--v)); }
-.mg__tsize[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
+.mg__namerow { display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--v)); }
 .mg__ok { color: var(--t-bright); border-color: var(--t-light); }
 
 /* nel banco di lavoro la riga sotto la mappa non c'è */

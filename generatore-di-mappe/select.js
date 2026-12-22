@@ -1,0 +1,179 @@
+/* Lo strumento Seleziona del banco di lavoro: si scelgono elementi, nomi, fiumi e strade (uno o a riquadro) e si spostano solo quelli.
+   La costa non si seleziona: è il terreno. editor.js passa il controllo qui quando lo strumento è "select". */
+
+(function () {
+  "use strict";
+  if (window.TFS_DEVICE.isMobile) return;
+
+  var M = window.TFS_MAP, E = window.TFS_MAP_ED;
+  var canvas = E.canvas;
+  var chosen = []; // le cose scelte: gli oggetti stessi della mappa (elementi, nomi, o i punti di un fiume o di una strada)
+  var drag = null;
+  var measure = document.createElement("canvas").getContext("2d");
+  var sizes = {};
+
+  function world() { return E.world(); }
+  function isLabel(o) { return typeof o.text === "string"; }
+  function isPath(o) { return Array.isArray(o); }
+  // dopo un annulla, una gomma o una mappa nuova quello che non c'è più esce dalla scelta
+  function prune() {
+    var w = world();
+    chosen = chosen.filter(function (o) { return (isPath(o) ? w.rivers.indexOf(o) >= 0 || w.roads.indexOf(o) >= 0 : isLabel(o) ? w.labels.indexOf(o) >= 0 : w.stamps.indexOf(o) >= 0); });
+  }
+
+  // quanto è grande davvero il disegno di un elemento: si disegna una volta da parte e si guardano i pixel
+  function shape(type) {
+    if (sizes[type]) return sizes[type];
+    var c = document.createElement("canvas");
+    c.width = c.height = 160;
+    var g = c.getContext("2d");
+    M.drawStamp(g, M.STYLES.ink, { t: type, x: 80, y: 100, s: 1, v: 0 });
+    var d = g.getImageData(0, 0, 160, 160).data, x1 = 160, y1 = 160, x2 = 0, y2 = 0;
+    for (var y = 0; y < 160; y++) for (var x = 0; x < 160; x++) {
+      if (d[(y * 160 + x) * 4 + 3] < 20) continue;
+      x1 = Math.min(x1, x); x2 = Math.max(x2, x + 1); y1 = Math.min(y1, y); y2 = Math.max(y2, y + 1);
+    }
+    return (sizes[type] = { x1: x1 - 80, y1: y1 - 100, x2: x2 - 80, y2: y2 - 100 });
+  }
+
+  function bounds(o) {
+    if (isPath(o)) {
+      var xs = o.map(function (p) { return p[0]; }), ys = o.map(function (p) { return p[1]; });
+      return { x1: Math.min.apply(null, xs), y1: Math.min.apply(null, ys), x2: Math.max.apply(null, xs), y2: Math.max.apply(null, ys) };
+    }
+    if (isLabel(o)) {
+      measure.font = "700 " + o.s + 'px "Cormorant Garamond", Georgia, serif';
+      var half = measure.measureText(o.text).width / 2;
+      return { x1: o.x - half, y1: o.y - o.s * 0.55, x2: o.x + half, y2: o.y + o.s * 0.55 };
+    }
+    var b = shape(o.t);
+    return { x1: o.x + b.x1 * o.s, y1: o.y + b.y1 * o.s, x2: o.x + b.x2 * o.s, y2: o.y + b.y2 * o.s };
+  }
+
+  function nearPath(path, p) {
+    return path.some(function (b, i) {
+      if (!i) return false;
+      var a = path[i - 1], dx = b[0] - a[0], dy = b[1] - a[1];
+      var t = Math.max(0, Math.min(1, ((p.x - a[0]) * dx + (p.y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+      return Math.hypot(a[0] + dx * t - p.x, a[1] + dy * t - p.y) < 10;
+    });
+  }
+  function inside(b, p) { return p.x >= b.x1 - 3 && p.x <= b.x2 + 3 && p.y >= b.y1 - 3 && p.y <= b.y2 + 3; }
+
+  // che cosa c'è sotto il puntatore: prima i nomi (stanno sopra), poi gli elementi dal più vicino a chi guarda, poi strade e fiumi
+  function at(p) {
+    var w = world(), i;
+    for (i = w.labels.length - 1; i >= 0; i--) if (inside(bounds(w.labels[i]), p)) return w.labels[i];
+    var stamps = w.stamps.slice().sort(function (a, b) { return a.y - b.y; });
+    for (i = stamps.length - 1; i >= 0; i--) if (inside(bounds(stamps[i]), p)) return stamps[i];
+    return w.roads.concat(w.rivers).filter(function (path) { return nearPath(path, p); })[0] || null;
+  }
+
+  function inBox(o, r) {
+    if (isPath(o)) return o.every(function (p) { return p[0] >= r.x1 && p[0] <= r.x2 && p[1] >= r.y1 && p[1] <= r.y2; });
+    var b = bounds(o), x = (b.x1 + b.x2) / 2, y = (b.y1 + b.y2) / 2;
+    return x >= r.x1 && x <= r.x2 && y >= r.y1 && y <= r.y2;
+  }
+  function rect(a, b) { return { x1: Math.min(a.x, b.x), y1: Math.min(a.y, b.y), x2: Math.max(a.x, b.x), y2: Math.max(a.y, b.y) }; }
+
+  function move(dx, dy) {
+    chosen.forEach(function (o) {
+      if (isPath(o)) o.forEach(function (p) { p[0] += dx; p[1] += dy; });
+      else { o.x += dx; o.y += dy; }
+    });
+  }
+
+  function down(e, p) {
+    if (drag) return;
+    prune();
+    var hit = at(p), add = e.shiftKey || e.ctrlKey || e.metaKey;
+    canvas.setPointerCapture(e.pointerId);
+    if (!hit) {
+      if (!add) chosen = [];
+      drag = { id: e.pointerId, box: true, from: p, to: p, before: chosen.slice() };
+    } else if (add && chosen.indexOf(hit) >= 0) {
+      chosen.splice(chosen.indexOf(hit), 1);
+    } else {
+      if (chosen.indexOf(hit) < 0) chosen = add ? chosen.concat([hit]) : [hit];
+      drag = { id: e.pointerId, at: p, x: e.clientX, y: e.clientY, moved: false };
+    }
+    E.redraw();
+  }
+
+  canvas.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var p = E.point(e);
+    if (drag.box) {
+      var w = world(), r = rect(drag.from, p);
+      drag.to = p;
+      chosen = drag.before.concat(w.stamps.concat(w.labels, w.rivers, w.roads).filter(function (o) { return drag.before.indexOf(o) < 0 && inBox(o, r); }));
+    } else {
+      if (!drag.moved) {
+        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return; // un clic non sposta niente
+        E.snapshot();
+        drag.moved = true;
+      }
+      var dx = Math.round(p.x - drag.at.x), dy = Math.round(p.y - drag.at.y);
+      move(dx, dy);
+      drag.at = { x: drag.at.x + dx, y: drag.at.y + dy };
+    }
+    E.redraw();
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved) E.save();
+    drag = null;
+    E.redraw();
+  }
+  canvas.addEventListener("pointerup", end);
+  canvas.addEventListener("pointercancel", end);
+
+  // doppio clic su un nome: lo si riscrive o gli si cambia grandezza
+  canvas.addEventListener("dblclick", function (e) {
+    if (!E.selecting()) return;
+    var hit = at(E.point(e));
+    if (hit && isLabel(hit)) E.editLabel(hit, e);
+  });
+
+  // Canc cancella la scelta, le frecce la spostano di 5 (di 25 con Maiusc)
+  document.addEventListener("keydown", function (e) {
+    if (!E.selecting() || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    prune();
+    if (!chosen.length) return;
+    var step = e.shiftKey ? 25 : 5;
+    var d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (!d && e.key !== "Delete" && e.key !== "Backspace") return;
+    e.preventDefault();
+    E.snapshot();
+    if (d) move(d[0], d[1]);
+    else {
+      var w = world(), keep = function (o) { return chosen.indexOf(o) < 0; };
+      w.stamps = w.stamps.filter(keep);
+      w.labels = w.labels.filter(keep);
+      w.rivers = w.rivers.filter(keep);
+      w.roads = w.roads.filter(keep);
+      chosen = [];
+    }
+    E.redraw();
+    E.save();
+  });
+
+  // i riquadri tratteggiati sopra la mappa (non finiscono nell'immagine scaricata); px = quanto vale un pixel dello schermo
+  function draw(g, px) {
+    if (!E.selecting()) return;
+    prune();
+    function frame(r, pad) {
+      [["#14100a", 3, []], ["#f2cf6b", 1.5, [6, 4]]].forEach(function (s) {
+        g.strokeStyle = s[0];
+        g.lineWidth = s[1] * px;
+        g.setLineDash(s[2].map(function (n) { return n * px; }));
+        g.strokeRect(r.x1 - pad * px, r.y1 - pad * px, r.x2 - r.x1 + 2 * pad * px, r.y2 - r.y1 + 2 * pad * px);
+      });
+      g.setLineDash([]);
+    }
+    chosen.forEach(function (o) { frame(bounds(o), 5); });
+    if (drag && drag.box) frame(rect(drag.from, drag.to), 0);
+  }
+
+  window.TFS_MAP_SEL = { down: down, draw: draw, clear: function () { chosen = []; drag = null; }, count: function () { return chosen.length; } };
+})();

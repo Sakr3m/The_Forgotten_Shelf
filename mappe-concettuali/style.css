@@ -281,6 +281,7 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 .cm__fly-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc(100 * var(--v)); justify-content: center; justify-items: center; row-gap: calc(10 * var(--v)); margin-bottom: calc(5 * var(--v)); }
 .cm__fly-row--4 { grid-auto-flow: row; grid-template-columns: repeat(4, calc(110 * var(--v))); row-gap: calc(12 * var(--v)); }
 .cm__fly-row--5 { grid-auto-columns: calc(90 * var(--v)); }
+.cm__fly .sizebar { margin-bottom: calc(10 * var(--v)); }
 .cm__fly .cm__pal { margin-bottom: calc(27 * var(--v)); }
 .cm__fly .cm__lbl { top: calc(100% + 7 * var(--v)); left: 50%; transform: translateX(-50%); width: calc(100 * var(--v)); max-width: none; text-align: center; font-size: calc(15 * var(--v)); line-height: calc(20 * var(--v)); }
 .cm__fly .cm__pal[aria-checked="false"] { opacity: 1; }
@@ -293,9 +294,6 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 .cm__pal svg .cm__letter { fill: currentColor; stroke: none; text-anchor: middle; font-family: "EB Garamond", var(--serif); font-size: 19px; }
 .cm__pal svg .cm__letter--b { font-weight: 700; }
 .cm__pal svg .cm__letter--i { font-style: italic; }
-.cm__pal svg .cm__letter--s { font-size: 11px; }
-.cm__pal svg .cm__letter--m { font-size: 15px; }
-.cm__pal svg .cm__letter--xl { font-size: 23px; }
 
 .cm__ask { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.75); }
 .cm__ask[hidden] { display: none; }

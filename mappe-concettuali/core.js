@@ -33,7 +33,7 @@
   E.sel = { nodes: {}, groups: {}, edge: 0 };
   E.tool = "select";            // select | move | shape | line
   E.style = {                   // quello che avrà la prossima cosa disegnata
-    shape: "pill", b: false, i: false, s: "m", n: 1, dash: 0, arrow: -1, route: -1
+    shape: "pill", b: false, i: false, s: 25, n: 1, dash: 0, arrow: -1, route: -1
   };
   E.grid = false;
   E.panning = false;            // pulsante Sposta della vetrina
@@ -49,7 +49,7 @@
     if (saved) {
       if (D.SHAPES.indexOf(saved.shape) >= 0) E.style.shape = saved.shape;
       E.style.b = !!saved.b; E.style.i = !!saved.i;
-      if (D.FS[saved.s]) E.style.s = saved.s;
+      if (saved.s) E.style.s = D.textSize(saved.s);
       if (saved.n >= 1 && saved.n <= 3) E.style.n = saved.n | 0;
       if (saved.dash >= 0 && saved.dash <= 3) E.style.dash = saved.dash | 0;
       if (saved.arrow >= -1 && saved.arrow <= 2) E.style.arrow = saved.arrow | 0;
@@ -70,7 +70,7 @@
   // ---------- documenti ----------
   function emptyDoc(mode) {
     var d = { v: 2, nodes: [], edges: [], groups: [], next: 1 };
-    if (mode === "mind") d.nodes.push(newNode(d, 0, 0, { shape: "pill", main: true, s: "l", b: true, w: 170, h: 70 }));
+    if (mode === "mind") d.nodes.push(newNode(d, 0, 0, { shape: "pill", main: true, s: 28, b: true, w: 170, h: 70 }));
     return d;
   }
   E.emptyDoc = emptyDoc;
@@ -107,7 +107,7 @@
       ids[n.id] = true;
       out.nodes.push({ id: id(n.id), x: +n.x, y: +n.y, w: num(n.w, 0, 4000, 0), h: num(n.h, 0, 4000, 0),
         shape: D.SHAPES.indexOf(n.shape) >= 0 ? n.shape : "pill", text: n.text.slice(0, 500), b: !!n.b, i: !!n.i,
-        s: D.FS[n.s] ? n.s : "m", auto: !!n.auto, main: !!n.main, g: gids[n.g] ? n.g | 0 : 0 });
+        s: D.textSize(n.s), auto: !!n.auto, main: !!n.main, g: gids[n.g] ? n.g | 0 : 0 });
     });
     (Array.isArray(d.edges) ? d.edges : []).forEach(function (e) {
       if (!e || !ids[e.a] || !ids[e.b] || e.a === e.b) return;
@@ -128,7 +128,7 @@
       if (!n) throw new Error("bad");
       var main = mind && !n.parent;
       byId[n.id] = n;
-      out.nodes.push({ id: n.id, x: n.x, y: n.y, text: n.text, shape: mind ? "pill" : "rect", auto: true, b: true, i: false, s: main ? "l" : "m", main: main, w: main ? 150 : 100, h: 0 });
+      out.nodes.push({ id: n.id, x: n.x, y: n.y, text: n.text, shape: mind ? "pill" : "rect", auto: true, b: true, i: false, s: main ? 28 : 21, main: main, w: main ? 150 : 100, h: 0 });
     });
     if (mind) d.nodes.forEach(function (n) {
       var p = byId[n.parent];

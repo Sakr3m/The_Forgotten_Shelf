@@ -70,7 +70,7 @@
     E.doc.nodes.forEach(function (n) {
       var key = sc.rep[n.id], v = sc.targets[n.id];
       if (!map[key]) {
-        map[key] = { id: key, x: v.x, y: v.y, x0: v.x, y0: v.y, w: v.w, h: v.h, shape: "rect", text: "-", s: "s", auto: false, main: false, members: [] };
+        map[key] = { id: key, x: v.x, y: v.y, x0: v.x, y0: v.y, w: v.w, h: v.h, shape: "rect", text: "-", s: 16, auto: false, main: false, members: [] };
         list.push(map[key]);
       }
       map[key].members.push(n);

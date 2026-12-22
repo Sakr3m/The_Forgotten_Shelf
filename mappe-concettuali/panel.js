@@ -44,7 +44,6 @@
     b.addEventListener("click", function () {
       var prop = b.getAttribute("data-set"), v = b.getAttribute("data-value");
       if (prop === "shape") { E.setShape(v); setTool("shape"); closeFlys(); }
-      else if (prop === "s") E.setText("s", v);
       else if (prop === "b" || prop === "i") E.setText(prop, b.getAttribute("aria-pressed") !== "true");
       else if (prop === "pos" || prop === "always") {
         var list = E.ids(E.sel.groups).map(E.group).filter(Boolean);
@@ -52,6 +51,11 @@
       } else E.setLine(prop, +v);
       refresh();
     });
+  });
+
+  var sizeBar = window.TFS_SIZEBAR.make(document.getElementById("cm-textsize"), function (px) {
+    E.setText("s", px);
+    refresh();
   });
 
   function setTool(v) {
@@ -125,6 +129,7 @@
       else b.setAttribute("aria-checked", prop === "always" ? now.always === (v === "1") : String(now[prop]) === v);
       if (prop === "pos" || prop === "always") b.disabled = !groups.length;
     });
+    sizeBar.set(now.s);
     var fold = document.getElementById("cm-fold-name");
     if (fold) fold.textContent = E.t(groups.length && groups.every(function (q) { return q.closed; }) ? "cm.open" : "cm.close");
     Array.prototype.forEach.call(E.exBox.children, function (b, i) { b.setAttribute("aria-checked", E.doc.ex === i); });

@@ -17,7 +17,9 @@
     if (!page.classList.contains("is-entered") || E.editing) return;
     if (!ask.hidden) { if (e.key === "Escape") ask.hidden = true; return; }
     if (!E.isFull()) return;
-    if (e.target.closest && e.target.closest(".lang, .music, .wall, input, textarea")) return;
+    if (e.target.closest && e.target.closest(".lang, .music, .wall, input:not([type=range]), textarea")) return;
+    // sulla barra della grandezza le frecce muovono il pallino; le altre scorciatoie valgono lo stesso
+    if (e.target.type === "range" && /^(Arrow|Home|End|Page)/.test(e.key)) return;
     var onButton = e.target.closest && e.target.closest("button, a");
     var mod = e.ctrlKey || e.metaKey, key = e.key.toLowerCase(), one = E.selectedNodes();
     var arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
