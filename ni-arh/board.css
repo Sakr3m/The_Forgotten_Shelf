@@ -1,0 +1,183 @@
+/* Ni'Arh: tavola, pedina e nuvolette. */
+/* ---------- Dopo la storia: il gioco dell'oca (per ora due pallini e una pedina) ----------
+   Le misure sono in vw come i pallini in basso (non in --u), così a 1920 px sono 50 px esatti con qualsiasi altezza di finestra. Il riquadro della storia sfuma via in 1,5 s (.is-ending); il fondo scuro resta, così la home non si rivede; poi compare la tavola in 1 s. */
+.ng__story.is-ending .ng__box { opacity: 0; visibility: visible; transition: opacity 1.5s ease; pointer-events: none; }
+.ng__story.is-board .ng__box { display: none; }
+
+.ng__board { opacity: 0; }
+.ng__board[hidden] { display: none; }
+.ng__board.is-in { opacity: 1; transition: opacity 1s ease, filter 0.5s ease; }
+
+/* 1000 px di larghezza: la zona dove si gioca. I pallini sono da 50 px, come quelli in basso a sinistra */
+.ng__track {
+  --node: 2.60417vw;      /* 50 px */
+  --run: 52.08333vw;      /* 1000 px */
+  --s: calc((var(--run) - var(--node)) / 3); /* passo tra un pallino e il successivo: A, B, C, D a distanza uguale */
+  position: relative;
+  width: var(--run);
+  height: var(--node);
+}
+
+.ng__node {
+  position: absolute;
+  top: calc(var(--y, 0) * var(--run) / 1000); /* quota del pallino (la imposta lo script): il primo sta sulla linea, gli altri un po' sopra o sotto */
+  left: 0;
+  box-sizing: border-box;
+  width: var(--node);
+  height: var(--node);
+  padding: 0;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid #b87333;
+  border-radius: 50%;
+  cursor: default;
+  pointer-events: none; /* si può cliccare solo il pallino successivo (.is-next), a tavola pronta */
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.8s ease;
+}
+/* B, C e D sono scontri: niente cerchio, solo l'immagine del mostro (A resta un pallino vuoto) */
+.ng__node--fight { display: block; background: none; border: 0; border-radius: 0; color: #b87333; }
+.ng__node--fight svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ng__mk { fill: none; stroke: currentColor; stroke-width: 1.92; stroke-linejoin: round; stroke-linecap: round; }
+.ng__mk--t { stroke-width: 1.5; }
+.ng__mk-d { fill: currentColor; }
+/* il falo' (secondo pallino della seconda mappa): fiamma arancio, dentro piu' chiara, legni marroni */
+.ng__node--fire { color: #e6a064; }
+.ng__mk--i { stroke: #d9b98a; }
+.ng__mk--l { stroke: #8a5a36; }
+.ng__node.is-gone, .ng__path.is-gone, .ng__label.is-gone { display: none; }
+.ng__node--fight svg { transition: filter 0.25s ease; }
+.ng__board.is-ready .ng__node--fight.is-next:hover svg, .ng__board.is-ready .ng__node--fight.is-next:focus-visible svg { filter: drop-shadow(0 0 0.6vw rgba(var(--t-glow-rgb), 0.7)); }
+.ng__board.is-ready .ng__node.ng__node--fight.is-next:hover, .ng__board.is-ready .ng__node.ng__node--fight.is-next:focus-visible { box-shadow: none; color: var(--t-bright); }
+.ng__node[style*="--n"] { left: calc(var(--s) * var(--n)); }
+.ng__board.is-ready .ng__node.is-next { pointer-events: auto; cursor: pointer; }
+.ng__board.is-ready .ng__node.is-next:hover, .ng__board.is-ready .ng__node.is-next:focus-visible { border-color: var(--t-bright); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
+
+/* C e D (e le strade per arrivarci) non sono ancora raggiungibili: semi invisibili, poi si rivelano */
+.ng__node.is-future, .ng__path.is-future, .ng__label.is-future { opacity: 0.22; }
+
+/* sentiero tratteggiato tra un pallino e il successivo: una curva (il disegno lo calcola lo script, in unita' 1000 x 50 come la corsa) */
+.ng__path {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+.ng__path path { fill: none; stroke: rgba(184, 115, 51, 0.7); stroke-width: 2; stroke-dasharray: 8 7; }
+
+.ng__label {
+  position: absolute;
+  top: calc(var(--node) + 0.5vw);
+  width: var(--node);
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--serif);
+  font-size: 1.04167vw; /* 20 px */
+  font-weight: 700;
+  color: var(--t-text);
+  left: calc(var(--s) * var(--n));
+  transition: opacity 0.8s ease;
+}
+
+/* la pedina sta sul pallino A (stessa larghezza del pallino, così per andare su B basta spostarla di tutta la corsa meno un pallino) */
+.ng__pawn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--node);
+  height: var(--node);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 1.4s ease-in-out;
+}
+.ng__pawn svg { display: block; width: 1.30208vw; height: 1.82292vw; /* 25 x 35 px */ overflow: visible; fill: #f3e2c8; stroke: #6e4c2c; stroke-width: 0.8; stroke-linejoin: round; }
+/* la posizione della pedina la imposta lo script (placePawn / walkPawn), lungo il sentiero */
+.ng__pawn.is-moving .ng__pawn-body { animation: ng-hop 0.4667s ease-in-out 3; }
+@keyframes ng-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ng__pawn { transition: none; }
+  .ng__pawn.is-moving .ng__pawn-body { animation: none; }
+  .ng__bubble.is-first.is-in { transition: none; }
+  .ngb__result { transition: none; }
+}
+
+
+/* ---------- Nuvoletta del personaggio ---------- */
+.ng__bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 1.5625vw); /* 30 px sopra il cerchietto (la codina occupa gli ultimi 15 px) */
+  box-sizing: border-box;
+  width: 20.8333vw; /* 400 px */
+  height: 5.20833vw; /* 100 px: il nome di chi parla sopra, il testo sotto */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.520833vw; /* 10 px */
+  padding: 0 0.78125vw; /* 15 px */
+  text-align: center;
+  font-family: "TFS Comic", "Cormorant Garamond", var(--serif); /* da fumetto; fuori dal latino ricade sui font del sito */
+  font-size: 1.041667vw; /* 20 px */
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--t-text);
+  background: rgba(11, 8, 6, 0.95);
+  border: 2px solid #6e4c2c;
+  box-shadow: 0 0 1.2vw rgba(var(--t-halo-rgb), 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(0.4vw);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+  pointer-events: none;
+  cursor: pointer;
+}
+.ng__bwho { font-size: 1.041667vw; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #d9a05f; }
+.ng__bwho:empty { display: none; }
+.ng__bw { animation: ng-bw 0.2s ease both; }
+@keyframes ng-bw { from { opacity: 0; } to { opacity: 1; } }
+.ng__bubble.is-in { opacity: 1; visibility: visible; transform: translateX(-50%); transition-delay: 0s; pointer-events: auto; }
+.ng__bubble.is-first.is-in { transition: opacity 1s ease, transform 1s ease; } /* la prima nuvoletta (monologo di Xeron) compare in 1 s */
+.ng__bubble::after { /* la codina verso il personaggio */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.38vw;
+  width: 0.78125vw; /* 15 px */
+  height: 0.78125vw;
+  background: #0b0806;
+  border-right: 2px solid #6e4c2c;
+  border-bottom: 2px solid #6e4c2c;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* voce che arriva da sinistra (fuori campo): la vignetta sta 100 px piu' a sinistra e la codina punta al bordo sinistro */
+.ng__bubble.is-left { left: calc(50% - 5.20833vw); } /* 100 px */
+.ng__bubble.is-left::after {
+  left: -0.38vw;
+  top: 50%;
+  bottom: auto;
+  border-right: 0;
+  border-bottom: 2px solid #6e4c2c;
+  border-left: 2px solid #6e4c2c;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* modi della vignetta: sussurrato (tratteggiata, testo piccolo e spento), pensato (angoli tondi, corsivo, due cerchietti al posto della codina), urlato (testo grande e chiaro, bordo acceso, tremolio) */
+.ng__bubble.is-whisper { border-style: dashed; font-size: 0.833333vw; color: #8c7355; } /* testo 16 px */
+.ng__bubble.is-whisper::after { border-right-style: dashed; border-bottom-style: dashed; }
+.ng__bubble.is-thought { border-radius: 1.30208vw; font-style: italic; color: #a98f6b; } /* angoli 25 px */
+.ng__bubble.is-thought::after,
+.ng__bubble.is-thought::before { content: ""; position: absolute; left: 50%; box-sizing: border-box; background: #0b0806; border: 2px solid #6e4c2c; border-radius: 50%; transform: translateX(-50%); }
+.ng__bubble.is-thought::after { bottom: -1.04167vw; width: 0.520833vw; height: 0.520833vw; } /* 20 px sotto il bordo, cerchio da 10 px */
+.ng__bubble.is-thought::before { bottom: -1.5625vw; width: 0.260417vw; height: 0.260417vw; } /* 30 px sotto il bordo, cerchio da 5 px */
+.ng__bubble.is-shout { font-size: 1.30208vw; color: #ecd3ae; border-color: #e6a064; } /* testo 25 px */
+.ng__bubble.is-shout::after { border-color: #e6a064; }
+@media (prefers-reduced-motion: no-preference) {
+  .ng__bubble.is-shout.is-in { animation: ng-shout 0.25s steps(2) infinite; }
+}
+@keyframes ng-shout { 0% { translate: 0 0; } 50% { translate: 1.5px -1px; } 100% { translate: -1px 1px; } }

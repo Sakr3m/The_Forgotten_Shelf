@@ -1,0 +1,249 @@
+/* Ni'Arh: logo (immagini da R2) con le luci su ago e oro. */
+
+/* ---------- 1) Logo ---------- */
+
+var LOGO = {
+  // i due file stanno nel bucket R2, già con la trasparenza (su R2 le maiuscole contano)
+  folders: ["Ni'arh/", "Ni'Arh/", "ni'arh/", ""],  // prova una cartella dopo l'altra finché il file c'è
+  title: "Ni'Arh Logo Titolo.png",                  // la scritta (davanti)
+  spike: "Ni'Arh Logo Ago.png",                     // ago, montagne e ornamenti (dietro)
+  w: 960, h: 540,                  // dimensioni dei livelli (metà delle immagini 1920x1080, stesse proporzioni 16:9)
+  tip: { x: 480, y: 39 }           // punta dell'ago, per la croce di luce
+};
+
+var art = document.getElementById("logo-art");
+var halo = document.getElementById("logo-halo");
+var spikeC = document.getElementById("logo-spike");
+var needleC = document.getElementById("logo-needle");
+var goldC = document.getElementById("logo-gold");
+var W = LOGO.w, H = LOGO.h;
+var needleMask = null, goldMask = null, glowNear = null, glowFar = null;
+var burstAt = -1e9;     // istante del lampo di luce (click)
+
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+function loadMask(src, done) {
+  var im = new Image();
+  im.onload = function () { done(im); };
+  im.onerror = function () { done(null); }; // senza maschera il logo si vede lo stesso, solo senza la luce che scorre
+  im.src = src;
+}
+
+var pending = 4;
+function maskArrived() { if (--pending === 0) startEffects(); }
+if (!window.TFS_DEVICE.isMobile) loadMask("needle.png", function (im) { needleMask = im; maskArrived(); });
+if (!window.TFS_DEVICE.isMobile) loadMask("gold.png", function (im) { goldMask = im; maskArrived(); });
+// bagliore attorno all'ago: la stessa sagoma già sfocata (stretto e largo), così il browser non deve sfocare a ogni fotogramma
+if (!window.TFS_DEVICE.isMobile) loadMask("needle-glow-near.png", function (im) { glowNear = im; maskArrived(); });
+if (!window.TFS_DEVICE.isMobile) loadMask("needle-glow-far.png", function (im) { glowFar = im; maskArrived(); });
+
+/* Carica un file dal bucket provando le cartelle una dopo l'altra. Le immagini vengono solo
+   disegnate sui livelli (mai lette pixel per pixel), quindi non serve il CORS. */
+function loadFromBucket(name, done) {
+  var i = 0;
+  (function next() {
+    if (i >= LOGO.folders.length) { done(null); return; }
+    var im = new Image();
+    im.onload = function () { done(im); };
+    im.onerror = next;
+    im.src = window.TFS_MEDIA(LOGO.folders[i++] + name);
+  })();
+}
+
+/* Il Titolo e l'Ago si scaricano insieme, ma la pagina parte solo quando c'è il Titolo.
+   Se l'Ago è già arrivato compare 1 s dopo il Titolo; se arriva più tardi compare appena arriva. */
+var halo2 = document.getElementById("logo-halo2");
+
+// Gli aloni sono la stessa immagine sfocata e più accesa. Dove il canvas lo permette la sfocatura si fa UNA volta qui,
+// invece di lasciarla al browser a ogni fotogramma (filtro CSS): stessa resa, molto meno lavoro.
+// Dove non è supportato (es. Safari) resta il filtro CSS di prima.
+var bakeHalo = typeof CanvasRenderingContext2D !== "undefined" && "filter" in CanvasRenderingContext2D.prototype;
+function paintHalo(c, img) {
+  var g = c.getContext("2d");
+  if (bakeHalo) {
+    g.filter = "blur(" + (32 * W / 995.56).toFixed(2) + "px) brightness(1.7) saturate(1.5)"; // 32 px sul canvas mostrato a 995,56 px
+    g.drawImage(img, 0, 0, W, H);
+    g.filter = "none";
+    page.classList.add("halo-baked");
+  } else {
+    g.drawImage(img, 0, 0, W, H);
+  }
+}
+var needleT0 = -1;  // istante in cui l'ago compare (la prima fascia di luce parte da lì)
+var titleShownAt = 0, spikeImg = null, spikeTried = false, spikeReady = false, spikeShown = false;
+
+// L'Ago si prepara appena arriva (decodificato e disegnato sui livelli, ancora invisibili), anche prima del Titolo:
+// così, quando parte la dissolvenza, non c'è nulla da calcolare e l'animazione è fluida.
+function prepareSpike(img) {
+  spikeImg = img; spikeTried = true;
+  if (!img) { if (window.console) console.warn("Ni'Arh: file dell'ago non trovato su R2:", LOGO.spike); return; }
+  var ready = function () {
+    spikeC.getContext("2d").drawImage(img, 0, 0, W, H);
+    paintHalo(halo2, img);
+    spikeReady = true;
+    showSpike();
+  };
+  if (img.decode) img.decode().then(ready, ready); else ready();
+}
+
+function showSpike() {
+  if (spikeShown || !titleShownAt || !spikeReady) return;
+  spikeShown = true;
+  var wait = Math.max(0, titleShownAt + 1000 - performance.now());
+  window.setTimeout(function () {
+    // due fotogrammi di attesa: il browser prepara i livelli (trasparenti) prima che parta la dissolvenza
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { needleT0 = performance.now(); page.classList.add("spike-on"); });
+    });
+  }, reduceMotion ? 0 : wait);
+}
+
+if (!window.TFS_DEVICE.isMobile) loadFromBucket(LOGO.title, function (img) {
+  if (!img) { if (window.console) console.warn("Ni'Arh: file del titolo non trovato su R2:", LOGO.title); return; } // la pagina non parte
+  art.getContext("2d").drawImage(img, 0, 0, W, H);
+  paintHalo(halo, img);
+  if (window.console && Math.abs(img.naturalWidth / img.naturalHeight - W / H) > 0.01) {
+    console.warn("Ni'Arh: il titolo non ha le proporzioni 16:9, gli effetti di luce non combaciano", img.naturalWidth, img.naturalHeight);
+  }
+  titleShownAt = performance.now();
+  t0 = titleShownAt;                      // da qui partono i tempi delle luci sulle lettere
+  page.classList.add("logo-ready");       // da qui compaiono logo e "Clicca per entrare", e il click funziona
+  showSpike();
+});
+if (!window.TFS_DEVICE.isMobile) loadFromBucket(LOGO.spike, prepareSpike);
+
+var tmp = document.createElement("canvas");
+tmp.width = W; tmp.height = H;
+var tg = tmp.getContext("2d");
+var nctx = needleC.getContext("2d"), gctx = goldC.getContext("2d");
+
+// Disegna sulla maschera una fascia di luce e la somma al livello
+function band(ctx, mask, drawBand, alpha) {
+  tg.globalCompositeOperation = "source-over";
+  tg.clearRect(0, 0, W, H);
+  tg.drawImage(mask, 0, 0, W, H);
+  tg.globalCompositeOperation = "source-in";
+  drawBand(tg);
+  ctx.globalAlpha = alpha;
+  ctx.globalCompositeOperation = "lighter";
+  ctx.drawImage(tmp, 0, 0);
+  ctx.globalAlpha = 1;
+}
+
+function sweepNeedle(p, a) {           // p 0..1: dalla base alla punta
+  var y = 430 - p * 400, h = 75;
+  band(nctx, needleMask, function (g) {
+    var gr = g.createLinearGradient(0, y - h, 0, y + h);
+    gr.addColorStop(0, "rgba(255,255,255,0)");
+    gr.addColorStop(0.5, "rgba(255,255,255,1)");
+    gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr;
+    g.fillRect(0, y - h, W, h * 2);
+  }, a);
+}
+
+function goldBand(p, a) {              // p 0..1: da sinistra a destra, inclinata
+  var x = -215 + p * (W + 430), w = 185;
+  band(gctx, goldMask, function (g) {
+    var gr = g.createLinearGradient(x - w, 0, x + w, 0);
+    gr.addColorStop(0, "rgba(255,244,205,0)");
+    gr.addColorStop(0.5, "rgba(255,246,214,1)");
+    gr.addColorStop(1, "rgba(255,244,205,0)");
+    g.save();
+    g.translate(W / 2, H / 2);
+    g.rotate(-0.38);
+    g.translate(-W / 2, -H / 2);
+    g.fillStyle = gr;
+    g.fillRect(x - w, -290, w * 2, H + 580);
+    g.restore();
+  }, a);
+}
+
+// Prova: aprendo la pagina con "?sagoma" in fondo all'indirizzo si vede in rosso la sagoma usata per la luce dell'ago
+var showShape = /[?&]sagoma\b/.test(window.location.search);
+
+var t0 = performance.now();
+var goldDrawn = false;
+
+function frame(now) {
+  var t = (now - t0) / 1000, sinceBurst = (now - burstAt) / 1000;
+  nctx.globalCompositeOperation = "source-over"; nctx.clearRect(0, 0, W, H);
+
+  if (needleMask) {
+    // corpo luminoso dell'ago, che pulsa; più forte nel lampo del click
+    var burst = clamp(1 - sinceBurst / 2.2, 0, 1);
+    var base = 0.22 + (reduceMotion ? 0 : 0.10 * Math.sin(t * 2.0)) + 0.55 * burst;
+    nctx.drawImage(needleMask, 0, 0, W, H);
+    nctx.globalCompositeOperation = "source-in";
+    var bodyA = clamp(base, 0, 1);
+    nctx.fillStyle = "rgba(175,232,255," + bodyA.toFixed(3) + ")";
+    nctx.fillRect(0, 0, W, H);
+
+    // bagliore che respira attorno all'ago, dietro al corpo (prima: filtro CSS animato; ora immagini già sfocate, cambia solo l'intensità)
+    var breath = reduceMotion ? 0 : (1 - Math.cos(t * 2 * Math.PI / 3.2)) / 2; // 0..1 ogni 3,2 s
+    nctx.globalCompositeOperation = "destination-over";
+    if (reduceMotion) { glowNear = glowFar = null; } // con "meno animazioni" il bagliore non c'era e non c'è
+    if (glowNear) { nctx.globalAlpha = clamp((0.65 + 0.40 * breath) * bodyA * 1.3, 0, 1); nctx.drawImage(glowNear, 0, 0, W, H); }
+    if (glowFar)  { nctx.globalAlpha = clamp((0.38 + 0.44 * breath) * bodyA * 1.6, 0, 1); nctx.drawImage(glowFar, 0, 0, W, H); }
+    nctx.globalAlpha = 1;
+
+    var ph = needleT0 >= 0 ? (((now - needleT0) / 1000) % 4.4) / 1.9 : 2; // ogni 4,4 s sale una fascia di luce (1,9 s per arrivare in cima); la prima parte quando l'ago è comparso
+    if (!reduceMotion) {
+      if (ph <= 1) sweepNeedle(ph, 0.85);
+      if (sinceBurst >= 0 && sinceBurst < 1.4) sweepNeedle(sinceBurst / 1.4, 1); // al click ne parte una più forte
+    }
+
+    // croce di luce sulla punta: pulsa e si accende quando la fascia arriva in cima
+    var near = reduceMotion ? 0 : Math.max(
+      ph <= 1 ? clamp((ph - 0.75) / 0.25, 0, 1) : 0,
+      sinceBurst < 1.9 ? clamp((sinceBurst / 1.4 - 0.7) / 0.3, 0, 1) : 0,
+      burst * 0.6);
+    var tipA = 0.35 + (reduceMotion ? 0 : 0.2 * Math.sin(t * 3.1)) + 0.6 * near;
+    var tx = LOGO.tip.x, ty = LOGO.tip.y;
+    nctx.globalCompositeOperation = "lighter";
+    var R = 25;   // misura fissa: la luce sulla punta lampeggia (cambia solo l'intensità), non si allarga
+    var gr = nctx.createRadialGradient(tx, ty, 0, tx, ty, R);
+    gr.addColorStop(0, "rgba(235,252,255," + clamp(tipA, 0, 1).toFixed(3) + ")");
+    gr.addColorStop(1, "rgba(120,200,255,0)");
+    nctx.fillStyle = gr;
+    nctx.fillRect(tx - R, ty - R, R * 2, R * 2);
+    nctx.strokeStyle = "rgba(235,252,255," + clamp(tipA * 0.9, 0, 1).toFixed(3) + ")";
+    nctx.lineWidth = 1.5;
+    nctx.lineCap = "round";
+    var L = 25;
+    nctx.beginPath();
+    nctx.moveTo(tx - L, ty); nctx.lineTo(tx + L, ty);
+    nctx.moveTo(tx, ty - L * 1.5); nctx.lineTo(tx, ty + L * 0.9);
+    nctx.stroke();
+  }
+
+  if (showShape && needleMask) {
+    var tg2 = tmp.getContext("2d");
+    tg2.globalCompositeOperation = "source-over"; tg2.clearRect(0, 0, W, H);
+    tg2.drawImage(needleMask, 0, 0, W, H);
+    tg2.globalCompositeOperation = "source-in";
+    tg2.fillStyle = "rgba(255,30,70,0.55)";
+    tg2.fillRect(0, 0, W, H);
+    nctx.globalCompositeOperation = "source-over";
+    nctx.drawImage(tmp, 0, 0);
+  }
+
+  if (goldMask && !reduceMotion) {
+    // fascia di luce diagonale che scorre sulle lettere (come nella vecchia home)
+    var gp = ((t + 4.5) % 7.0) / 2.6;   // t parte quando compare il Titolo: la prima fascia passa dopo 2,5 s
+    var goldOn = gp <= 1 || (sinceBurst >= 0.2 && sinceBurst < 2.2);
+    // il livello si ridisegna solo mentre una fascia passa (e un'ultima volta per svuotarlo): il resto del tempo resta fermo
+    if (goldOn || goldDrawn) {
+      gctx.globalCompositeOperation = "source-over"; gctx.clearRect(0, 0, W, H);
+      if (gp <= 1) goldBand(gp, 0.8);
+      if (sinceBurst >= 0.2 && sinceBurst < 2.2) goldBand((sinceBurst - 0.2) / 2.0, 0.9);
+      goldDrawn = goldOn;
+    }
+  }
+
+  if (!reduceMotion) requestAnimationFrame(frame);
+}
+
+function startEffects() {
+  requestAnimationFrame(frame);
+}

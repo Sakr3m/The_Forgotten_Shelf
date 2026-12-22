@@ -1,0 +1,197 @@
+/* Ni'Arh: riquadro storia. */
+/* ---------- Riquadro storia ----------
+   Sta sopra logo e menu ma sotto lettore, lingua e pallini. 16:9, 1200x675 px a 1920 */
+.ng__story {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box; /* il riempimento sopra e sotto (messo da script.js) decide dove sta il centro */
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1c140e 0%, #0b0705 55%, #000 80%);
+  opacity: 0;
+  transition: opacity 1.5s ease; /* la parte centrale della home sfuma sotto questo fondo, identico al suo */
+}
+
+.ng__story[hidden] { display: none; }
+.ng__story.is-open { opacity: 1; }
+
+.ng__frame {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(70.83333 * var(--u) + 5px);    /* 1365 px: immagine 1360, in proporzione 16:9 come le immagini (1344x756) */
+  height: calc(39.84375 * var(--u) + 5px);   /* 770 px: immagine 765; restano 50 px dal lettore e 50 px dai pulsanti in basso */
+  margin: 0;
+  overflow: hidden;
+  background: #0b0806;
+  border: solid #b87333; /* rame */
+  border-width: 3px 2px 2px 3px; /* 5 px in tutto per lato orizzontale e verticale, senza mezzi pixel */
+}
+
+/* il riquadro entra in 1,5 s; l'immagine parte insieme e ci mette 2 s */
+.ng__story .ng__box { opacity: 0; visibility: hidden; }
+.ng__story.is-ready .ng__box { opacity: 1; visibility: visible; transition: opacity 1.5s ease; }
+
+/* l'involucro porta riquadro e rombi insieme (il riquadro ha overflow nascosto, i rombi stanno a cavallo degli angoli) */
+.ng__box { position: relative; }
+
+/* rombi pieni di rame sugli angoli: 25 px di larghezza e altezza, centrati sull'angolo esterno */
+.ng__gem {
+  position: absolute;
+  width: calc(1.5625 * var(--u));   /* 30 px */
+  height: calc(1.5625 * var(--u));
+  background: #b87333;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  pointer-events: none;
+}
+.ng__gem--tl { left: calc(-0.651042 * var(--u)); top: calc(-0.651042 * var(--u)); }
+.ng__gem--tr { right: calc(-0.651042 * var(--u)); top: calc(-0.651042 * var(--u)); }
+.ng__gem--bl { left: calc(-0.651042 * var(--u)); bottom: calc(-0.651042 * var(--u)); }
+.ng__gem--br { right: calc(-0.651042 * var(--u)); bottom: calc(-0.651042 * var(--u)); }
+/* ghirigori della cornice, come lo stile Ni'Arh dell'Agenda: sul bordo in alto un rombo con 3 pallini per lato;
+   insieme ai rombi sugli angoli. Misure in px a 1920x1080 (1 px = 0,0520833 u) */
+.ng__box { --p1: calc(0.0520833 * var(--u)); }
+.ng__orn { position: absolute; z-index: 3; left: 50%; top: calc(1.5 * var(--p1)); transform: translate(-50%, -50%); display: flex; align-items: center; gap: calc(10 * var(--p1)); padding: 0 calc(15 * var(--p1)); background: #0b0806; pointer-events: none; }
+.ng__orn i { flex: none; width: calc(7.5 * var(--p1)); height: calc(7.5 * var(--p1)); border-radius: 50%; background: rgba(184,115,51,0.85); }
+.ng__orn b { flex: none; width: calc(25 * var(--p1)); height: calc(25 * var(--p1)); background: #d9a05f; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.ng__story .ng__picture { opacity: 0; }
+.ng__story .ng__picture.is-in { opacity: 1; transition: opacity 2s ease; }
+
+.ng__picture { display: block; width: 100%; height: 100%; object-fit: cover; } /* riempie il riquadro: un 16:9 perde circa 4 px per lato */
+.ng__picture[hidden] { display: none; }
+
+/* effetto malinconico: ogni immagine della storia ha il suo (data-look sul riquadro = numero dell'immagine).
+   Colori spenti e più scuri sull'immagine; sopra, solo un'ombra nera ai bordi (parte dal 55% verso l'esterno).
+   --shade = quanto nero arriva ai bordi; passa da un valore all'altro in 0,5 s */
+@property --shade { syntax: "<number>"; inherits: true; initial-value: 0.5; }
+.ng__frame { --shade: 0.5; --look: saturate(0.6) contrast(1.2) brightness(0.8); transition: --shade 0.5s ease; }
+.ng__frame[data-look="0"] { --shade: 0.5; --look: saturate(0.6) contrast(1.2) brightness(0.8); }   /* prima immagine: satur. 60, contrasto 120, luminosità 80, ombra 50 */
+.ng__frame[data-look="1"] { --shade: 0.8; --look: saturate(0.2) contrast(1.5) brightness(0.5); }   /* seconda immagine: satur. 20, contrasto 150, luminosità 50, ombra 80 */
+.ng__frame[data-look="2"] { --shade: 0.4; --look: saturate(0.7) contrast(1.1) brightness(0.85); }   /* rifugio (3 e 4): un po' più soft della prima: satur. 70, contrasto 110, luminosità 85, ombra 40 */
+.ng__picture { filter: var(--look); }
+.ng__frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, var(--shade)) 100%);
+  pointer-events: none;
+}
+
+/* la scritta sta in basso al centro; dietro e sotto ha una nebbia scura che sfuma allontanandosi.
+   La nebbia è grande quanto la scritta: frase corta, l'immagine resta quasi tutta nitida; frase lunga, banco denso */
+.ng__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1; /* tiene la nebbia sopra l'immagine e sotto le lettere */
+  padding: calc(1.30208 * var(--u)) calc(5.20833 * var(--u)) calc(1.82292 * var(--u)); /* 25, 100 e 35 px */
+  text-align: center;
+  pointer-events: none;
+  font-family: "Almendra", "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); /* font della storia scritta; le altre scritture ripiegano su Cormorant */
+  font-size: calc(1.30208 * var(--u)); /* 25 px */
+  font-weight: 400;
+  font-variant-ligatures: none; /* Almendra unisce "st" con un arco a pallino: lo togliamo, le lettere restano separate */
+  font-feature-settings: "liga" 0, "clig" 0, "dlig" 0, "hlig" 0, "calt" 0;
+  line-height: 1.4;
+  color: var(--t-bright);
+}
+
+.ng__words {
+  position: relative;
+  display: inline-block;
+  text-shadow: 0 0 calc(0.41667 * var(--u)) #050302, 0 0 calc(0.20833 * var(--u)) #050302;
+}
+
+.ng__words::before {
+  content: "";
+  position: absolute;
+  z-index: -1; /* uno strato sotto le lettere, centrato sulla scritta: sfuma uguale in ogni direzione */
+  top: calc(-0.65104 * var(--u));    /* 15 px oltre le parole, sopra e sotto */
+  bottom: calc(-0.65104 * var(--u));
+  left: calc(-2.60417 * var(--u));   /* 50 px ai lati */
+  right: calc(-2.60417 * var(--u));
+  border-radius: 50%  / 40%;
+  background: rgba(5, 3, 2, 0.95);
+  filter: blur(calc(1.5625 * var(--u))); /* 30 px: è la sfumatura */
+}
+
+.ng__caption[hidden] { display: none; }
+
+/* le parole entrano a scalare: dissolvenza con una leggera sfocatura che si schiarisce (nessun movimento) */
+.ng__w { opacity: 0; animation: ng-word 1s ease forwards; }
+@keyframes ng-word { from { opacity: 0; filter: blur(0.15em); } to { opacity: 1; filter: blur(0); } }
+.ng__words { transition: opacity 0.5s ease; }
+.ng__words.is-out { opacity: 0; }
+.ng__caption { opacity: 0; }
+.ng__caption.is-in { opacity: 1; transition: opacity 1s ease; }
+.ng__caption.is-in.is-out { opacity: 0; transition: opacity 0.5s ease; }
+
+/* dopo la scritta tutto il riquadro è cliccabile per andare avanti (Skip resta sopra) */
+.ng__next { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; z-index: 1; }
+.ng__next[hidden] { display: none; }
+.ng__next:focus-visible { outline: 2px solid var(--t-bright); outline-offset: -4px; }
+
+/* Skip: pallino in alto a destra del riquadro storia */
+.ng__skip {
+  position: absolute;
+  top: calc(1.04167 * var(--u));   /* 20 px */
+  right: calc(1.04167 * var(--u));
+  z-index: 2;
+  width: calc(3.64583 * var(--u)); /* 70 px */
+  height: calc(3.64583 * var(--u));
+  padding: 0;
+  border: 2px solid #b87333;
+  border-radius: 50%;
+  background: rgba(5, 3, 2, 0.75);
+  color: var(--t-text);
+  font-family: "TFS Stencil", "Cormorant Garamond", var(--serif);
+  font-size: calc(1.04167 * var(--u)); /* 20 px */
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ng__skip:hover, .ng__skip:focus-visible { background: #b87333; color: #0b0806; outline: none; }
+
+/* Il tocco: mano che batte e cerchi che si allargano, in basso al centro dell'immagine */
+.ng__tap {
+  position: absolute;
+  left: 50%;
+  bottom: calc(1.5625 * var(--u));  /* 30 px */
+  width: calc(5.20833 * var(--u));  /* 100 px */
+  height: calc(5.20833 * var(--u));
+  margin-left: calc(-2.60417 * var(--u));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(5, 3, 2, 0.7) 0%, rgba(5, 3, 2, 0.45) 45%, transparent 70%);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.ng__tap[hidden] { display: none; }
+.ng__tap.is-in { opacity: 1; transition: opacity 1s ease; }
+.ng__tap svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ng__tap:focus-visible { outline: 2px solid var(--t-bright); outline-offset: 2px; }
+
+.ng__hand { fill: #f3e2c8; stroke: #6e4c2c; stroke-width: 2.5; stroke-linejoin: round; transform-origin: 44px 30px; animation: ng-press 1.4s ease-in-out infinite; }
+.ng__wave { fill: none; stroke: #e6a064; stroke-width: 3; transform-origin: 44px 30px; animation: ng-wave 1.4s ease-out infinite; }
+.ng__wave--2 { animation-delay: 0.35s; opacity: 0; }
+
+@keyframes ng-press {
+  0%, 100% { transform: translate(0, 6px); }
+  35%      { transform: translate(0, 0) scale(0.92); }
+  60%      { transform: translate(0, 6px); }
+}
+
+@keyframes ng-wave {
+  0%, 30% { opacity: 0; transform: scale(0.4); }
+  35%     { opacity: 1; }
+  100%    { opacity: 0; transform: scale(1.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng__hand, .ng__wave { animation: none; }
+}
