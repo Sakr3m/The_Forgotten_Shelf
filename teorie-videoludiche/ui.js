@@ -1,5 +1,5 @@
 /* Parte "dopo il click" della pagina "Teorie videoludiche" (l'ingresso con le lucine sta in script.js).
-   Struttura: in alto i generi (pulsanti a pillola), a sinistra i giochi del genere, al centro la costellazione del gioco scelto
+   Struttura: a sinistra la pillola del genere (si apre a rosa) con sotto i suoi giochi, al centro la costellazione del gioco scelto
    (il gioco in mezzo, intorno le sue teorie) oppure il testo di una teoria, a destra le opzioni (grandezza del testo, lato, lettura tranquilla).
    Se una teoria c'è anche in un altro gioco, dalla sua stella parte una linea chiara fino a quel gioco: cliccandolo la costellazione si rifà su di lui.
 
@@ -17,12 +17,13 @@
 
   var genres = [];
   var games = [];
-  var genreId = null;
+  var genreId = "all"; // "all" = tutti i generi, con i giochi raggruppati
   var gameId = null;
   var theoryIdx = -1;
 
   var els = {
-    pills: document.getElementById("tv-pills"),
+    genreBtn: document.getElementById("tv-genre-btn"),
+    rose: document.getElementById("tv-rose"),
     plist: document.getElementById("tv-plist"),
     msg: document.getElementById("tv-msg"),
     sky: document.getElementById("tv-sky"),
@@ -70,35 +71,54 @@
     return genres.slice().sort(function (a, b) { return coll.compare(L(a.nome), L(b.nome)); });
   }
 
+  function genreName() { return genreId === "all" ? tr("tv.allGenres") : L((genreOf(genreId) || {}).nome); }
+
   function renderGenres() {
-    els.pills.textContent = "";
-    sortedGenres().forEach(function (g) {
+    els.genreBtn.textContent = genreName();
+    els.rose.textContent = "";
+    [{ id: "all" }].concat(sortedGenres()).forEach(function (g) {
+      var on = g.id === genreId;
       var b = document.createElement("button");
-      b.className = "tv__pill" + (g.id === genreId ? " is-on" : "");
+      b.className = "tv__pill tv__petal" + (on ? " is-on" : "");
       b.type = "button";
       b.setAttribute("role", "radio");
-      b.setAttribute("aria-checked", g.id === genreId ? "true" : "false");
+      b.setAttribute("aria-checked", on ? "true" : "false");
       b.setAttribute("data-genre", g.id);
-      b.textContent = L(g.nome);
-      els.pills.appendChild(b);
+      b.textContent = g.id === "all" ? tr("tv.all") : L(g.nome);
+      els.rose.appendChild(b);
     });
   }
 
-  /* ---------- giochi del genere (colonna a sinistra) ---------- */
+  function openRose(open) {
+    document.getElementById("tv-head").classList.toggle("is-open", open);
+    els.genreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  /* ---------- giochi (colonna a sinistra, sotto la pillola) ---------- */
+
+  function addRow(g) {
+    var row = document.createElement("button");
+    row.className = "tv__row" + (g.id === gameId ? " is-on" : "");
+    row.type = "button";
+    row.setAttribute("data-id", g.id);
+    var t = document.createElement("span");
+    t.className = "tv__row-title";
+    t.textContent = L(g.nome);
+    row.appendChild(t);
+    els.plist.appendChild(row);
+  }
 
   function renderList() {
     els.plist.textContent = "";
-    if (!genreId) return;
-    sortedGames(genreId).forEach(function (g) {
-      var row = document.createElement("button");
-      row.className = "tv__row" + (g.id === gameId ? " is-on" : "");
-      row.type = "button";
-      row.setAttribute("data-id", g.id);
-      var t = document.createElement("span");
-      t.className = "tv__row-title";
-      t.textContent = L(g.nome);
-      row.appendChild(t);
-      els.plist.appendChild(row);
+    if (genreId !== "all") { sortedGames(genreId).forEach(addRow); return; }
+    sortedGenres().forEach(function (genre) {
+      var list = sortedGames(genre.id);
+      if (!list.length) return;
+      var h = document.createElement("h3");
+      h.className = "tv__group";
+      h.textContent = L(genre.nome);
+      els.plist.appendChild(h);
+      list.forEach(addRow);
     });
   }
 
@@ -298,11 +318,8 @@
     genreId = id;
     gameId = null;
     theoryIdx = -1;
-    Array.prototype.forEach.call(els.pills.children, function (d) {
-      var on = d.getAttribute("data-genre") === id;
-      d.classList.toggle("is-on", on);
-      d.setAttribute("aria-checked", on ? "true" : "false");
-    });
+    openRose(false);
+    renderGenres();
     renderList();
     refresh();
   }
@@ -310,7 +327,7 @@
   function pickGame(id) {
     var g = gameOf(id);
     if (!g) return;
-    if (g.genere !== genreId) { genreId = g.genere; renderGenres(); }
+    if (genreId !== "all" && g.genere !== genreId) { genreId = g.genere; renderGenres(); }
     gameId = id;
     theoryIdx = -1;
     renderList();
@@ -338,10 +355,14 @@
     }
   }
 
-  els.pills.addEventListener("click", function (e) {
-    var b = e.target.closest(".tv__pill");
-    if (b) pickGenre(b.getAttribute("data-genre"));
+  els.genreBtn.addEventListener("click", function () { openRose(els.genreBtn.getAttribute("aria-expanded") !== "true"); });
+  els.rose.addEventListener("click", function (e) {
+    var b = e.target.closest(".tv__petal");
+    if (b) { pickGenre(b.getAttribute("data-genre")); els.genreBtn.focus(); }
   });
+  // la rosa si richiude cliccando fuori o con Esc
+  document.addEventListener("click", function (e) { if (!e.target.closest("#tv-head")) openRose(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") openRose(false); });
   els.plist.addEventListener("click", function (e) {
     var r = e.target.closest(".tv__row");
     if (r) pickGame(r.getAttribute("data-id"));
@@ -357,13 +378,6 @@
     if (b) pickGame(b.getAttribute("data-game"));
   });
   els.back.addEventListener("click", function () { theoryIdx = -1; refresh(); });
-  document.getElementById("tv-home").addEventListener("click", function () {
-    gameId = null;
-    theoryIdx = -1;
-    renderList();
-    refresh();
-  });
-
   /* ---------- aspetto: lato, grandezza del testo, lettura tranquilla (../js/reading.js, come in Racconti brevi) ---------- */
 
   var reading = window.TFS_READING.setup({
@@ -372,7 +386,7 @@
     reader: els.reader,
     entered: entered,
     sideParts: ["tv-head", "tv-panel", "tv-opts"],
-    zones: ["#tv-head, #tv-genres, #tv-panel", "#tv-opts"],
+    zones: ["#tv-head, #tv-panel", "#tv-opts"],
     sideKeys: { toLeft: "tv.listToLeft", toRight: "tv.listToRight" }
   });
   // la pagina si apre con la lettura tranquilla già accesa, se era scelta
@@ -399,7 +413,6 @@
     .then(function (data) {
       genres = (data && data.generi) || [];
       games = ((data && data.giochi) || []).filter(function (g) { return g.teorie && g.teorie.length; });
-      if (genres.length) genreId = sortedGenres()[0].id;
       renderGenres();
       renderList();
       refresh();

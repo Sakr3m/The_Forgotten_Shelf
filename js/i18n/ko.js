@@ -16,6 +16,8 @@ window.TFS_I18N.strings["ko"] = {
   "tv.p7": "메뉴는 우연이 아닙니다.",
   "tv.p8": "제작 중인 페이지들은 스스로 만들어지고 있습니다.",
   "tv.soon": "고찰이 곧 공개됩니다.",
+  "tv.all": "전체",
+  "tv.allGenres": "모든 장르",
   "tv.back": "별자리",
   "tv.twin": "다른 게임의 같은 고찰",
   "tv.pickGame": "게임을 고르세요",

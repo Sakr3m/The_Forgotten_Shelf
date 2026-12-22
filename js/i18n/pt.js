@@ -16,6 +16,8 @@ window.TFS_I18N.strings["pt"] = {
   "tv.p7": "O menu não é um acaso.",
   "tv.p8": "As páginas em construção estão a construir-se sozinhas.",
   "tv.soon": "As teorias chegam em breve.",
+  "tv.all": "Todos",
+  "tv.allGenres": "Todos os gêneros",
   "tv.back": "Constelação",
   "tv.twin": "A mesma teoria noutro jogo",
   "tv.pickGame": "Escolhe um jogo",

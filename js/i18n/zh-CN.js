@@ -16,6 +16,8 @@ window.TFS_I18N.strings["zh-CN"] = {
   "tv.p7": "菜单并非偶然。",
   "tv.p8": "建设中的页面正在自己建造自己。",
   "tv.soon": "理论即将上线。",
+  "tv.all": "全部",
+  "tv.allGenres": "全部类型",
   "tv.back": "星座",
   "tv.twin": "另一个游戏中的同一理论",
   "tv.pickGame": "选择一个游戏",

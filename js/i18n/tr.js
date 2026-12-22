@@ -16,6 +16,8 @@ window.TFS_I18N.strings["tr"] = {
   "tv.p7": "Menü tesadüf değil.",
   "tv.p8": "Yapım aşamasındaki sayfalar kendi kendilerini inşa ediyor.",
   "tv.soon": "Teoriler yakında geliyor.",
+  "tv.all": "Tümü",
+  "tv.allGenres": "Tüm türler",
   "tv.back": "Takımyıldız",
   "tv.twin": "Başka bir oyunda aynı teori",
   "tv.pickGame": "Bir oyun seç",

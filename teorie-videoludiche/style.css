@@ -151,47 +151,6 @@ body:lang(ko) .tv__phrase {
 }
 
 /* ----- copiato da Racconti brevi (titolo, colonna, lettore, opzioni, lettura tranquilla) ----- */
-/* Intestazione: il pulsante "Racconti brevi" */
-.tv__head {
-  position: absolute;
-  left: 11.71875vw;
-  top: 9.01042vw; /* 173 px: le lettere partono esattamente 50 px sotto il lettore musicale */
-  transform: translateX(-50%);
-  margin: 0;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.30208vw;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--t-soft);
-  text-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45);
-  z-index: 3;
-}
-
-.tv__home {
-  margin: 0;
-  padding: 0;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  color: inherit;
-  text-shadow: inherit;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 0.25s ease, text-shadow 0.25s ease;
-}
-
-.tv__home:hover,
-.tv__home:focus-visible {
-  color: var(--t-bright);
-  text-shadow: 0 0 1.04167vw rgba(var(--t-halo-rgb), 0.8);
-  outline: none;
-}
-
-
 /* ---------- Colonna della lista ---------- */
 .tv__panel {
   position: absolute;
@@ -204,13 +163,37 @@ body:lang(ko) .tv__phrase {
 }
 
 
-/* Generi: pulsanti "a pillola", senza colori propri */
-.tv__pills {
+/* Generi: pulsanti "a pillola", senza colori propri. Se ne vede uno solo (il genere aperto); cliccandolo sboccia la rosa */
+.tv__head {
+  position: absolute;
+  left: 2.60417vw; /* 50 px, largo come il lettore e la lista */
+  top: 9.375vw; /* 180 px: 50 px sotto il lettore musicale */
+  width: 18.22917vw;
+  z-index: 3;
+}
+.tv__genre-btn { display: block; width: 100%; }
+.tv__genre-btn::after { content: "\00a0\25BE"; }
+.tv__rose {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3.125vw; /* 60 px: 10 px sotto la pillola */
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.04167vw; /* 20 px */
+  gap: 0.52083vw; /* 10 px */
+  padding: 0 0 1.04167vw;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.52083vw);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
 }
+.tv__head.is-open .tv__rose { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s; }
+
+/* a rosa aperta la lista sotto si smorza */
+.tv__panel { transition: opacity 0.3s ease; }
+.tv__head.is-open ~ .tv__panel { opacity: 0.15; }
 
 .tv__pill {
   height: 2.60417vw; /* 50 px */
@@ -230,6 +213,20 @@ body:lang(ko) .tv__phrase {
 .tv__pill:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
 .tv__pill:active { transform: scale(0.95); }
 .tv__pill.is-on { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+
+.tv__petal { height: 2.34375vw; padding: 0 1.04167vw; font-size: 0.9375vw; } /* 45, 20 e 18 px */
+
+/* titoletto del genere quando si vedono tutti */
+.tv__group {
+  margin: 1.30208vw 0 0; /* 25 px */
+  padding: 0 0.52083vw;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 0.78125vw;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--t-soft);
+}
+.tv__group:first-child { margin-top: 0; }
 
 /* Lista dei giochi: nomi uno sotto l'altro, separati da un filetto */
 .tv__row {
@@ -514,20 +511,8 @@ body:lang(ko) .tv__phrase {
 }
 .tv__ui > * { pointer-events: auto; }
 
-/* Generi: le pillole stanno in alto al centro, 50 px sotto il livello del lettore musicale */
-.tv__genres {
-  position: absolute;
-  left: 50%;
-  top: 9.375vw; /* 180 px: 50 px sotto il lettore musicale */
-  width: 42.1875vw; /* 810 px, come il centro: quattro pillole stanno su una riga */
-  margin-left: -21.09375vw;
-}
-.tv__genres { transition: opacity 0.5s ease, visibility 0s; }
-/* in lettura le pillole lasciano spazio al testo */
-.tv__ui[data-state="read"] .tv__genres { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
-
 /* colonna dei giochi */
-.tv__panel { top: 13.02083vw; /* 250 px: sotto alle pillole dei generi, alla stessa altezza della costellazione */ display: flex; flex-direction: column; }
+.tv__panel { top: 13.02083vw; /* 250 px: 20 px sotto la pillola del genere */ display: flex; flex-direction: column; }
 .tv__plist { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 .tv__plist::-webkit-scrollbar { display: none; }
 
@@ -548,11 +533,11 @@ body:lang(ko) .tv__phrase {
 }
 .tv__msg:empty { display: none; }
 
-/* Costellazione: contenitore centrale largo 810 px come il lettore */
+/* Costellazione: contenitore centrale largo 810 px come il lettore, 50 px sotto il livello del lettore musicale */
 .tv__sky {
   position: absolute;
   left: 50%;
-  top: 13.02083vw; /* 250 px: sotto alle pillole dei generi */
+  top: 9.375vw; /* 180 px */
   bottom: 6.77083vw; /* 130 px */
   width: 42.1875vw; /* 810 px */
   margin-left: -21.09375vw;
@@ -714,8 +699,9 @@ body:lang(ko) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__co
 .tv__opt-value:lang(ja), .tv__opt-value:lang(zh), .tv__opt-value:lang(ko) { font-style: normal; letter-spacing: 0.1em; }
 
 /* Lati scambiati: giochi a destra, opzioni a sinistra */
-.tv__ui.is-flipped .tv__head { left: 88.28125vw; }
+.tv__ui.is-flipped .tv__head { left: 79.16667vw; }
 .tv__ui.is-flipped .tv__panel { left: 79.16667vw; }
 .tv__ui.is-flipped ~ .tv__opts { left: 2.60417vw; }
 .tv__ui.is-flipped ~ .tv__opts .tv__look { flex-direction: row-reverse; }
-.tv__ui.is-flipped .tv__row { text-align: right; }
+.tv__ui.is-flipped .tv__row,
+.tv__ui.is-flipped .tv__group { text-align: right; }
