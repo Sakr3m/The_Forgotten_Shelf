@@ -198,7 +198,7 @@
 /* Menu da videogioco: quattro voci una sotto l'altra, alte 60 px, distanza 11 px, tutte larghe come la più lunga (minimo 700 px) */
 .ng__menu {
   position: absolute;
-  top: calc(50% + calc(3.54167 * var(--u))); /* 68 px sotto il centro: il testo parte 70 px sotto la punta degli ornamenti */
+  top: calc(50% + calc(3.54167 * var(--u)) + round(nearest, calc(0.52083 * var(--u)), 5px)); /* 68 px sotto il centro, piu 10 */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
