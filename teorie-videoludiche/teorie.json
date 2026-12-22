@@ -7,6 +7,13 @@
         "it": "JRPG",
         "en-US": "JRPG"
       }
+    },
+    {
+      "id": "rpg",
+      "nome": {
+        "it": "RPG",
+        "en-US": "RPG"
+      }
     }
   ],
   "giochi": [
@@ -30,6 +37,48 @@
           "titolo": {
             "it": "La Vera Identità di Artemisia",
             "en-US": "Ultimecia's True Identity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff7",
+      "genere": "jrpg",
+      "nome": {
+        "it": "Final Fantasy VII",
+        "en-US": "Final Fantasy VII"
+      },
+      "teorie": [
+        {
+          "id": "lavos-jenova",
+          "titolo": {
+            "it": "L'Ombra di Lavos in Jenova",
+            "en-US": "Lavos's Shadow in Jenova"
+          },
+          "gemella": "lavos-jenova"
+        }
+      ]
+    },
+    {
+      "id": "expedition33",
+      "genere": "rpg",
+      "nome": {
+        "it": "Clair Obscur: Expedition 33",
+        "en-US": "Clair Obscur: Expedition 33"
+      },
+      "teorie": [
+        {
+          "id": "bambino",
+          "titolo": {
+            "it": "Chi è quel Bambino?",
+            "en-US": "Who is that Boy?"
+          }
+        },
+        {
+          "id": "regista-collasso",
+          "titolo": {
+            "it": "La Vera Regista del Collasso",
+            "en-US": "The True Director of the Collapse"
           }
         }
       ]
