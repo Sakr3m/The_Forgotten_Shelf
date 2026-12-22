@@ -488,5 +488,18 @@ window.TFS_I18N.strings["pt"] = {
   "music.next": "Faixa seguinte",
   "music.persist": "Continuar a música ao mudar de página",
   "music.volume": "Volume",
-  "music.seek": "Posição na faixa"
+  "music.seek": "Posição na faixa",
+  "ma.intro1": "Três jogos matemáticos, cada um com o seu desafio.",
+  "ma.intro2": "Modos tranquilos e modos mais difíceis, a escolha é tua.",
+  "ma.intro3": "O progresso é guardado automaticamente: continua de onde paraste.",
+  "ma.eraName": "Eratóstenes",
+  "ma.eraKind": "O jogo dos números primos",
+  "ma.eraDesc": "Encontra os números primos escondidos na grelha e soma-os. Cada nível testa quantos ainda consegues memorizar.",
+  "ma.pitName": "Pitágoras",
+  "ma.pitKind": "O jogo do triângulo retângulo",
+  "ma.pitDesc": "Arrasta os vértices para construir o triângulo retângulo pedido. Quanto mais avanças, menos medidas recebes.",
+  "ma.khwName": "Al-Khwarizmi",
+  "ma.khwKind": "O jogo da ordem das operações",
+  "ma.khwDesc": "Resolve a expressão respeitando a ordem das operações, do cálculo mais simples ao mais complicado.",
+  "ma.soon": "Em breve"
 };

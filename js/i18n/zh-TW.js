@@ -488,5 +488,18 @@ window.TFS_I18N.strings["zh-TW"] = {
   "music.next": "下一首",
   "music.persist": "切換頁面時繼續播放",
   "music.volume": "音量",
-  "music.seek": "播放進度"
+  "music.seek": "播放進度",
+  "ma.intro1": "三款數學遊戲，各有各的挑戰。",
+  "ma.intro2": "輕鬆模式和硬派模式，由你選擇。",
+  "ma.intro3": "進度自動儲存，隨時從上次的地方繼續。",
+  "ma.eraName": "埃拉托斯特尼",
+  "ma.eraKind": "質數遊戲",
+  "ma.eraDesc": "找出格子裡隱藏的質數並把它們相加。每一關都考驗你還能記住多少個。",
+  "ma.pitName": "畢達哥拉斯",
+  "ma.pitKind": "直角三角形遊戲",
+  "ma.pitDesc": "拖曳頂點，拼出題目要求的直角三角形。越往後，給出的數據越少。",
+  "ma.khwName": "花拉子米",
+  "ma.khwKind": "運算順序遊戲",
+  "ma.khwDesc": "依照運算順序解出算式，從最簡單的到真正棘手的。",
+  "ma.soon": "即將推出"
 };

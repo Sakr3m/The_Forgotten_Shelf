@@ -488,5 +488,18 @@ window.TFS_I18N.strings["tr"] = {
   "music.next": "Sonraki parça",
   "music.persist": "Sayfa değişince müziği sürdür",
   "music.volume": "Ses",
-  "music.seek": "Parçadaki konum"
+  "music.seek": "Parçadaki konum",
+  "ma.intro1": "Her biri ayrı bir meydan okuma sunan üç matematik oyunu.",
+  "ma.intro2": "Sakin modlar ve daha zorlu modlar, seçim senin.",
+  "ma.intro3": "İlerlemen kendiliğinden kaydedilir: kaldığın yerden devam et.",
+  "ma.eraName": "Eratosthenes",
+  "ma.eraKind": "Asal sayılar oyunu",
+  "ma.eraDesc": "Tabloda gizlenen asal sayıları bul ve topla. Her seviye kaç tanesini aklında tutabildiğini sınar.",
+  "ma.pitName": "Pisagor",
+  "ma.pitKind": "Dik üçgen oyunu",
+  "ma.pitDesc": "İstenen dik üçgeni kurmak için köşeleri sürükle. İlerledikçe daha az ölçü verilir.",
+  "ma.khwName": "Harezmi",
+  "ma.khwKind": "İşlem sırası oyunu",
+  "ma.khwDesc": "İşlem sırasına uyarak ifadeyi çöz; en basit hesaptan gerçekten zorlusuna kadar.",
+  "ma.soon": "Yakında"
 };

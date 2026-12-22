@@ -489,5 +489,18 @@ window.TFS_I18N.strings["en-US"] = {
   "music.next": "Next track",
   "music.persist": "Keep playing when changing page",
   "music.volume": "Volume",
-  "music.seek": "Track position"
+  "music.seek": "Track position",
+  "ma.intro1": "Three math games, each with its own challenge.",
+  "ma.intro2": "Relaxed modes and tougher ones: your choice.",
+  "ma.intro3": "Your progress is saved automatically, so you can pick up where you left off.",
+  "ma.eraName": "Eratosthenes",
+  "ma.eraKind": "The prime numbers game",
+  "ma.eraDesc": "Find the primes hidden in the grid and add them up. Every level tests how many you can still remember.",
+  "ma.pitName": "Pythagoras",
+  "ma.pitKind": "The right triangle game",
+  "ma.pitDesc": "Drag the vertices to build the right triangle asked for. The further you go, the fewer measurements you get.",
+  "ma.khwName": "Al-Khwarizmi",
+  "ma.khwKind": "The order of operations game",
+  "ma.khwDesc": "Solve the expression following the order of operations, from the simplest sum to the truly tricky ones.",
+  "ma.soon": "Coming soon"
 };

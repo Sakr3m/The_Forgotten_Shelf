@@ -488,5 +488,18 @@ window.TFS_I18N.strings["ko"] = {
   "music.next": "다음 곡",
   "music.persist": "페이지를 옮겨도 계속 재생",
   "music.volume": "볼륨",
-  "music.seek": "재생 위치"
+  "music.seek": "재생 위치",
+  "ma.intro1": "세 가지 수학 게임, 저마다 다른 도전.",
+  "ma.intro2": "느긋한 모드와 더 어려운 모드 중에서 고르세요.",
+  "ma.intro3": "진행 상황은 자동으로 저장되어 이어서 할 수 있습니다.",
+  "ma.eraName": "에라토스테네스",
+  "ma.eraKind": "소수 게임",
+  "ma.eraDesc": "격자에 숨은 소수를 찾아 모두 더하세요. 단계마다 몇 개까지 기억할 수 있는지 시험합니다.",
+  "ma.pitName": "피타고라스",
+  "ma.pitKind": "직각삼각형 게임",
+  "ma.pitDesc": "꼭짓점을 끌어 주어진 직각삼각형을 만드세요. 뒤로 갈수록 주어지는 치수가 줄어듭니다.",
+  "ma.khwName": "알콰리즈미",
+  "ma.khwKind": "연산 순서 게임",
+  "ma.khwDesc": "연산 순서에 맞춰 식을 푸세요. 아주 쉬운 것부터 정말 까다로운 것까지.",
+  "ma.soon": "출시 예정"
 };

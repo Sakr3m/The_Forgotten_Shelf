@@ -488,5 +488,18 @@ window.TFS_I18N.strings["pl"] = {
   "music.next": "Następny utwór",
   "music.persist": "Graj dalej po zmianie strony",
   "music.volume": "Głośność",
-  "music.seek": "Pozycja w utworze"
+  "music.seek": "Pozycja w utworze",
+  "ma.intro1": "Trzy gry matematyczne, każda z własnym wyzwaniem.",
+  "ma.intro2": "Tryby spokojne i trudniejsze, wybór należy do ciebie.",
+  "ma.intro3": "Postępy zapisują się same: wracasz tam, gdzie skończyłeś.",
+  "ma.eraName": "Eratostenes",
+  "ma.eraKind": "Gra o liczbach pierwszych",
+  "ma.eraDesc": "Znajdź liczby pierwsze ukryte w siatce i dodaj je. Każdy poziom sprawdza, ile z nich jeszcze zapamiętasz.",
+  "ma.pitName": "Pitagoras",
+  "ma.pitKind": "Gra o trójkącie prostokątnym",
+  "ma.pitDesc": "Przeciągaj wierzchołki, aby zbudować zadany trójkąt prostokątny. Im dalej, tym mniej podanych wymiarów.",
+  "ma.khwName": "Al-Chuwarizmi",
+  "ma.khwKind": "Gra o kolejności działań",
+  "ma.khwDesc": "Rozwiąż wyrażenie zgodnie z kolejnością działań, od najprostszych po naprawdę trudne.",
+  "ma.soon": "Wkrótce"
 };

@@ -488,5 +488,18 @@ window.TFS_I18N.strings["de"] = {
   "music.next": "Nächster Titel",
   "music.persist": "Musik beim Seitenwechsel weiterspielen",
   "music.volume": "Lautstärke",
-  "music.seek": "Position im Titel"
+  "music.seek": "Position im Titel",
+  "ma.intro1": "Drei Mathespiele, jedes mit seiner eigenen Herausforderung.",
+  "ma.intro2": "Entspannte und härtere Modi, du hast die Wahl.",
+  "ma.intro3": "Dein Fortschritt wird automatisch gespeichert: Mach dort weiter, wo du aufgehört hast.",
+  "ma.eraName": "Eratosthenes",
+  "ma.eraKind": "Das Primzahlenspiel",
+  "ma.eraDesc": "Finde die im Raster versteckten Primzahlen und addiere sie. Jedes Level prüft, wie viele du dir noch merken kannst.",
+  "ma.pitName": "Pythagoras",
+  "ma.pitKind": "Das Spiel vom rechtwinkligen Dreieck",
+  "ma.pitDesc": "Ziehe die Eckpunkte, um das verlangte rechtwinklige Dreieck zu bauen. Je weiter du kommst, desto weniger Maße erhältst du.",
+  "ma.khwName": "Al-Chwarizmi",
+  "ma.khwKind": "Das Spiel der Rechenreihenfolge",
+  "ma.khwDesc": "Löse den Ausdruck in der richtigen Rechenreihenfolge, von ganz einfach bis richtig knifflig.",
+  "ma.soon": "Demnächst"
 };

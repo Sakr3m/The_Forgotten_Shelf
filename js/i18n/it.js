@@ -489,5 +489,18 @@ window.TFS_I18N.strings["it"] = {
   "music.next": "Brano successivo",
   "music.persist": "Continua la musica cambiando pagina",
   "music.volume": "Volume",
-  "music.seek": "Posizione del brano"
+  "music.seek": "Posizione del brano",
+  "ma.intro1": "Tre giochi matematici, ognuno con la sua sfida.",
+  "ma.intro2": "Modalità tranquille e modalità più toste, a te la scelta.",
+  "ma.intro3": "I progressi si salvano da soli: riprendi da dove avevi lasciato.",
+  "ma.eraName": "Eratostene",
+  "ma.eraKind": "Il gioco dei numeri primi",
+  "ma.eraDesc": "Trova i numeri primi nascosti nella griglia e sommali. Ogni livello mette alla prova quanti ne riesci ancora a ricordare.",
+  "ma.pitName": "Pitagora",
+  "ma.pitKind": "Il gioco del triangolo rettangolo",
+  "ma.pitDesc": "Trascina i vertici per costruire il triangolo rettangolo richiesto. Più avanzi, meno misure ti vengono date.",
+  "ma.khwName": "Al-Khwarizmi",
+  "ma.khwKind": "Il gioco dell'ordine delle operazioni",
+  "ma.khwDesc": "Risolvi l'espressione rispettando l'ordine delle operazioni, dal calcolo più semplice a quello davvero ostico.",
+  "ma.soon": "In arrivo"
 };

@@ -488,5 +488,18 @@ window.TFS_I18N.strings["fr"] = {
   "music.next": "Titre suivant",
   "music.persist": "Continuer la musique en changeant de page",
   "music.volume": "Volume",
-  "music.seek": "Position dans le morceau"
+  "music.seek": "Position dans le morceau",
+  "ma.intro1": "Trois jeux mathématiques, chacun avec son défi.",
+  "ma.intro2": "Des modes tranquilles et d'autres plus corsés, à toi de choisir.",
+  "ma.intro3": "La progression est enregistrée automatiquement : reprends là où tu t'étais arrêté.",
+  "ma.eraName": "Ératosthène",
+  "ma.eraKind": "Le jeu des nombres premiers",
+  "ma.eraDesc": "Trouve les nombres premiers cachés dans la grille et additionne-les. Chaque niveau teste combien tu peux encore en retenir.",
+  "ma.pitName": "Pythagore",
+  "ma.pitKind": "Le jeu du triangle rectangle",
+  "ma.pitDesc": "Fais glisser les sommets pour construire le triangle rectangle demandé. Plus tu avances, moins tu reçois de mesures.",
+  "ma.khwName": "Al-Khwarizmi",
+  "ma.khwKind": "Le jeu de l'ordre des opérations",
+  "ma.khwDesc": "Résous l'expression en respectant l'ordre des opérations, du calcul le plus simple au plus coriace.",
+  "ma.soon": "Bientôt"
 };

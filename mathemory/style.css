@@ -1,0 +1,218 @@
+/* Mathemory: la lavagna. Misure a 1920 di larghezza, scritte in vw (px / 19,2).
+   La parte centrale sta a 50 px sotto il lettore (che finisce a 130) e usa solo multipli di 5. */
+
+.ma {
+  --p: min(0.0520833vw, 0.104167vh); /* 1 px a 1920x960: se lo schermo è più basso, si stringe invece di finire sotto i pulsanti */
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+main.scene.ma,
+body[data-theme="chalk"] {
+  background: #1e2c23;
+}
+
+.ma.is-entered { cursor: default; }
+
+.ma__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ma__symbols {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: rgba(243, 239, 228, 0.09);
+  font-family: Georgia, serif;
+  font-size: 40px;
+}
+
+/* ---------- Titolo ---------- */
+.ma__mark {
+  margin: 0;
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: calc(170 * var(--p));
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #f3efe4;
+}
+
+.ma__sym {
+  display: inline-block;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-style: normal;
+  font-size: 0.94em;
+  line-height: 1;
+}
+
+.ma__sym--cross { font-size: 1.25em; vertical-align: 0.14em; }
+
+/* ---------- Schermata iniziale ---------- */
+.ma__welcome {
+  position: relative;
+  text-align: center;
+  transition: opacity var(--fade-ms) ease, visibility 0s linear 0s;
+}
+
+.ma__hint-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 0;
+}
+
+/* 70 px tra le lettere del titolo e la scritta */
+.ma__hint-box .home__hint {
+  top: 0;
+  margin-top: calc(7 * var(--p)); /* il resto dei 70 px è già dentro la riga del titolo */
+}
+
+.ma.is-entered .ma__welcome {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms) ease, visibility 0s linear var(--fade-ms);
+}
+
+/* ---------- Home dei giochi: entra quando il titolo è uscito (1 s + 1 s) ---------- */
+.ma__hub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9.375vw; /* 180 px: 50 sotto il lettore */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ma.is-entered .ma__hub {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms) ease var(--fade-ms), visibility 0s linear var(--fade-ms);
+}
+
+.ma__mark--small {
+  font-size: calc(75 * var(--p));
+  line-height: calc(90 * var(--p));
+}
+
+.ma__intro {
+  margin: calc(10 * var(--p)) 0 calc(25 * var(--p));
+  font-size: calc(20 * var(--p));
+  line-height: calc(30 * var(--p));
+  text-align: center;
+  color: var(--t-dim);
+}
+
+.ma__cards {
+  display: flex;
+  align-items: stretch;
+  gap: calc(30 * var(--p));
+}
+
+.ma__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(430 * var(--p));
+  padding: calc(15 * var(--p)) calc(25 * var(--p)) calc(20 * var(--p));
+  background: #2e4636;
+  border: 2px solid rgba(243, 239, 228, 0.15);
+  border-radius: calc(10 * var(--p));
+  text-align: center;
+}
+
+.ma__name {
+  margin: 0;
+  font-family: "Kalam", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: calc(40 * var(--p));
+  line-height: calc(55 * var(--p));
+  color: #f3efe4;
+}
+
+.ma__kind {
+  margin: 0;
+  font-size: calc(15 * var(--p));
+  line-height: calc(20 * var(--p));
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #e8c468;
+}
+
+.ma__preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--p));
+  width: 100%;
+  height: calc(180 * var(--p));
+  margin: calc(15 * var(--p)) 0;
+  background: #263a2c;
+  border-radius: calc(10 * var(--p));
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  font-size: calc(20 * var(--p));
+  color: #f3efe4;
+}
+
+.ma__sieve {
+  display: grid;
+  grid-template-columns: repeat(5, calc(55 * var(--p)));
+  grid-auto-rows: calc(35 * var(--p));
+  place-items: center;
+}
+
+/* i primi si accendono uno dopo l'altro */
+.ma__sieve .is-prime { animation: ma-prime 10s ease-in-out infinite; }
+.ma__sieve .p1 { animation-delay: 2s; }
+.ma__sieve .p2 { animation-delay: 4s; }
+.ma__sieve .p3 { animation-delay: 6s; }
+.ma__sieve .p4 { animation-delay: 8s; }
+
+@keyframes ma-prime {
+  0%, 20%, 100% { color: #f3efe4; }
+  10% { color: #e8c468; }
+}
+
+.ma__triangle {
+  width: calc(150 * var(--p));
+  height: calc(130 * var(--p));
+}
+
+.ma__triangle polygon { fill: rgba(232, 196, 104, 0.14); stroke: #e8c468; stroke-width: 2; }
+.ma__triangle rect { fill: none; stroke: #9fb0a2; stroke-width: 1.5; }
+
+.ma__expr { line-height: calc(35 * var(--p)); }
+
+.ma__desc {
+  margin: 0;
+  font-size: calc(15 * var(--p));
+  line-height: calc(25 * var(--p));
+  color: var(--t-dim);
+}
+
+.ma__soon {
+  margin: auto 0 0;
+  padding-top: calc(15 * var(--p));
+  font-size: calc(15 * var(--p));
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(243, 239, 228, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma__sieve .is-prime { animation: none; }
+}
