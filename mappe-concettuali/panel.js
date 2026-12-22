@@ -61,6 +61,32 @@
   }
   E.setTool = setTool;
 
+  // ---------- le icone di Nuvolette e Linee mostrano la forma e la linea con cui si disegnerà ----------
+  var icoShape = document.getElementById("cm-ico-shape"), icoLine = document.getElementById("cm-ico-line");
+  // il tracciato di ogni andamento, con la parallela spostata di k; i e j accorciano l'inizio e la fine sotto le punte
+  var ROUTES = [
+    { d: function (k, i, j) { return "M" + (3 + i) + " " + (16 + k) + "C13 " + (16 + k) + " 11 " + (8 + k) + " " + (21 - j) + " " + (8 + k); }, a: [3, 16], b: [21, 8], dir: [1, 0] },
+    { d: function (k, i, j) { return "M" + (4 + k * 0.66 + i * 0.75) + " " + (19 + k * 0.75 - i * 0.66) + "L" + (20 + k * 0.66 - j * 0.75) + " " + (5 + k * 0.75 + j * 0.66); }, a: [4, 19], b: [20, 5], dir: [0.75, -0.66] },
+    { d: function (k, i, j) { return "M" + (4 + i) + " " + (19 + k) + "H" + (12 + k) + "V" + (5 + k) + "H" + (20 - j); }, a: [4, 19], b: [20, 5], dir: [1, 0] }
+  ];
+  var DASHES = ["", "4 3", "0.1 3.6", "6 3 0.1 3"], SHIFTS = [[0], [-2.5, 2.5], [-4, 0, 4]];
+  function head(p, dx, dy, size) { // due trattini che partono dalla punta e tornano indietro
+    function side(t) { return (p[0] - size * (dx * 0.82 - t * dy * 0.57)).toFixed(2) + " " + (p[1] - size * (dy * 0.82 + t * dx * 0.57)).toFixed(2); }
+    return '<path d="M' + side(1) + "L" + p[0] + " " + p[1] + "L" + side(-1) + '"/>';
+  }
+  function drawIcons() {
+    var chosen = page.querySelector('[data-set="shape"][data-value="' + E.style.shape + '"] svg');
+    if (chosen) icoShape.innerHTML = chosen.innerHTML;
+    var r = ROUTES[E.routeNow()], arrow = E.arrowNow(), dash = DASHES[E.style.dash], many = E.style.n > 1;
+    var size = many ? 7 : 5, cut = many ? 2.5 : 0; // con più linee le punte sono più grandi e le linee si fermano prima
+    var out = SHIFTS[E.style.n - 1].map(function (k) {
+      return '<path d="' + r.d(k, arrow === 2 ? cut : 0, arrow >= 1 ? cut : 0) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/>";
+    }).join("");
+    if (arrow >= 1) out += head(r.b, r.dir[0], r.dir[1], size);
+    if (arrow === 2) out += head(r.a, -r.dir[0], -r.dir[1], size);
+    icoLine.innerHTML = out;
+  }
+
   // il valore comune alle cose scelte, altrimenti quello che avrà la prossima
   function current(list, prop, fallback) {
     if (!list.length) return fallback;
@@ -87,6 +113,7 @@
       if (fly === "cm-fly-shape") b.classList.toggle("is-on", E.tool === "shape");
       if (fly === "cm-fly-line") b.classList.toggle("is-on", E.tool === "line");
     });
+    drawIcons();
     var now = {
       shape: current(nodes, "shape", E.style.shape), b: current(nodes, "b", E.style.b), i: current(nodes, "i", E.style.i), s: current(nodes, "s", E.style.s),
       n: current(edges, "n", E.style.n), dash: current(edges, "dash", E.style.dash), arrow: current(edges, "arrow", E.arrowNow()), route: current(edges, "route", E.routeNow()),
