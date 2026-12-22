@@ -12,9 +12,10 @@
   var canvas = document.getElementById("mg-canvas");
   var g = canvas.getContext("2d");
   var nameInput = document.getElementById("mg-name");
+  var nameBox = document.getElementById("mg-namebox");
   var ask = document.getElementById("mg-ask");
 
-  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", tool: "move", size: "m" };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", tool: "move", size: "m", textSize: "m" };
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
   var rev = 0;
@@ -453,31 +454,53 @@
     closeName(true);
     var box = frame.getBoundingClientRect();
     naming = p;
-    nameInput.hidden = false;
     nameInput.value = "";
     nameInput.placeholder = t("mg.namePrompt");
-    nameInput.style.left = (e.clientX - box.left) + "px";
-    nameInput.style.top = (e.clientY - box.top) + "px";
+    showTextSize();
+    nameBox.hidden = false;
+    // il campo di testo si apre sul punto cliccato, senza uscire dalla mappa
+    var x = e.clientX - box.left - nameBox.offsetWidth / 2;
+    var y = e.clientY - box.top - nameInput.offsetTop - nameInput.offsetHeight / 2;
+    nameBox.style.left = Math.max(0, Math.min(box.width - nameBox.offsetWidth, x)) + "px";
+    nameBox.style.top = Math.max(0, Math.min(box.height - nameBox.offsetHeight, y)) + "px";
     nameInput.focus();
   }
   function closeName(keep) {
     if (!naming) return;
     var p = naming, text = nameInput.value.trim();
     naming = null;
-    nameInput.hidden = true;
+    nameBox.hidden = true;
     if (keep && text) {
       snapshot();
-      world.labels.push({ x: Math.round(p.x), y: Math.round(p.y), s: { s: 22, m: 32, l: 52 }[opts.size], text: text });
+      world.labels.push({ x: Math.round(p.x), y: Math.round(p.y), s: { s: 22, m: 32, l: 52 }[opts.textSize], text: text });
       redraw();
       save();
     }
   }
-  nameInput.addEventListener("keydown", function (e) {
+  function showTextSize() {
+    Array.prototype.forEach.call(nameBox.querySelectorAll(".mg__tsize"), function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-size") === opts.textSize ? "true" : "false");
+    });
+  }
+  nameBox.addEventListener("keydown", function (e) {
     e.stopPropagation();
-    if (e.key === "Enter") closeName(true);
+    if (e.key === "Enter" && e.target === nameInput) closeName(true);
     if (e.key === "Escape") closeName(false);
   });
-  nameInput.addEventListener("blur", function () { closeName(true); });
+  // cliccando dentro il riquadro si continua a scrivere
+  nameBox.addEventListener("mousedown", function (e) { if (e.target !== nameInput) e.preventDefault(); });
+  nameBox.addEventListener("click", function (e) {
+    var b = e.target.closest(".mg__tsize");
+    if (b) {
+      opts.textSize = b.getAttribute("data-size");
+      showTextSize();
+      save();
+      nameInput.focus();
+    }
+    if (e.target.closest("#mg-name-ok")) closeName(true);
+  });
+  // uscendo dal riquadro il nome scritto resta
+  nameBox.addEventListener("focusout", function (e) { if (!nameBox.contains(e.relatedTarget)) closeName(true); });
 
   // ---------- strumenti sul canvas ----------
   var RADIUS = { s: 22, m: 45, l: 85 };
