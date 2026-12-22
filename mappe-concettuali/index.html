@@ -12,48 +12,105 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261223j">
-  <link rel="stylesheet" href="../css/base.css?v=20261223j">
-  <link rel="stylesheet" href="../css/home.css?v=20261223j">
-  <link rel="stylesheet" href="../css/lang.css?v=20261223j">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261223j">
-  <link rel="stylesheet" href="../css/info.css?v=20261223j">
-  <link rel="stylesheet" href="../css/footer.css?v=20261223j">
-  <link rel="stylesheet" href="../css/music.css?v=20261223j">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261223j">
-  <link rel="stylesheet" href="../css/steam.css?v=20261223j">
-  <link rel="stylesheet" href="../css/page.css?v=20261223j">
-  <link rel="stylesheet" href="style.css?v=20261223j">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261223k">
+  <link rel="stylesheet" href="../css/base.css?v=20261223k">
+  <link rel="stylesheet" href="../css/home.css?v=20261223k">
+  <link rel="stylesheet" href="../css/lang.css?v=20261223k">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261223k">
+  <link rel="stylesheet" href="../css/info.css?v=20261223k">
+  <link rel="stylesheet" href="../css/footer.css?v=20261223k">
+  <link rel="stylesheet" href="../css/music.css?v=20261223k">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261223k">
+  <link rel="stylesheet" href="../css/steam.css?v=20261223k">
+  <link rel="stylesheet" href="../css/page.css?v=20261223k">
+  <link rel="stylesheet" href="style.css?v=20261223k">
 </head>
 <body data-shell="game">
-  <script src="../js/shell.js?v=20261223j"></script>
+  <script src="../js/shell.js?v=20261223k"></script>
 
   <main class="scene page cm" id="page">
     <h1 class="cm__title" id="page-title" data-i18n="menu.conceptMaps">Concept Maps</h1>
-    <!-- Benvenuto: una piccola mappa concettuale (due nodi e una freccia) e il solito "Clicca per entrare". Il riquadro di lavoro arriverà dopo -->
+    <!-- Benvenuto: una mappa concettuale (due medaglioni uniti da una freccia, con i rami attorno) e il solito "Clicca per entrare". Il riquadro di lavoro arriverà dopo -->
     <div class="cm__welcome">
-      <div class="cm__map" aria-hidden="true" data-font-extra="Philosopher|700|normal">
-        <span class="cm__node cm__node--a" data-i18n="cm.first">Concept</span>
-        <svg class="cm__arrow" viewBox="0 0 200 60"><path class="cm__line" pathLength="1" d="M6 34 C60 2 130 62 188 30"/><path class="cm__head" d="M172 28 L190 29 L181 45"/></svg>
-        <span class="cm__node cm__node--b" data-i18n="cm.second">Map</span>
-      </div>
+      <svg class="cm__map" viewBox="0 0 1600 600" aria-hidden="true" data-font-extra="Philosopher|700|normal">
+        <defs>
+          <radialGradient id="cm-disc" cx="50%" cy="42%" r="60%">
+            <stop offset="0" class="cm__stop-a"/><stop offset="1" class="cm__stop-b"/>
+          </radialGradient>
+          <radialGradient id="cm-halo">
+            <stop offset="0.7" class="cm__stop-h1"/><stop offset="1" class="cm__stop-h0"/>
+          </radialGradient>
+        </defs>
+        <path class="cm__branch" style="--d:2.00s" pathLength="1" d="M334 188 Q288 128 213 129"/>
+        <g class="cm__leaf" style="--d:2.45s"><circle class="cm__dot" cx="175" cy="110" r="42"/><path class="cm__scribble" d="M154 103h42M162 119h27"/></g>
+        <path class="cm__branch" style="--d:2.09s" pathLength="1" d="M318 305 Q231 352 133 340"/>
+        <g class="cm__leaf" style="--d:2.54s"><circle class="cm__dot" cx="105" cy="345" r="28"/><path class="cm__scribble" d="M91 340h28M96 351h18"/></g>
+        <path class="cm__branch" style="--d:2.18s" pathLength="1" d="M378 409 Q322 430 309 488"/>
+        <g class="cm__leaf" style="--d:2.63s"><circle class="cm__dot" cx="285" cy="515" r="36"/><path class="cm__scribble" d="M267 509h36M273 523h23"/></g>
+        <path class="cm__branch" style="--d:2.27s" pathLength="1" d="M601 115 Q596 82 628 73"/>
+        <g class="cm__leaf" style="--d:2.72s"><circle class="cm__dot" cx="640" cy="55" r="22"/><path class="cm__scribble" d="M629 51h22M633 60h14"/></g>
+        <path class="cm__branch" style="--d:2.36s" pathLength="1" d="M1279 182 Q1313 121 1383 114"/>
+        <g class="cm__leaf" style="--d:2.81s"><circle class="cm__dot" cx="1420" cy="90" r="44"/><path class="cm__scribble" d="M1398 83h44M1406 100h28"/></g>
+        <path class="cm__branch" style="--d:2.45s" pathLength="1" d="M1313 337 Q1389 378 1473 360"/>
+        <g class="cm__leaf" style="--d:2.90s"><circle class="cm__dot" cx="1505" cy="365" r="32"/><path class="cm__scribble" d="M1489 360h32M1495 372h20"/></g>
+        <path class="cm__branch" style="--d:2.54s" pathLength="1" d="M1263 449 Q1320 466 1347 520"/>
+        <g class="cm__leaf" style="--d:2.99s"><circle class="cm__dot" cx="1365" cy="535" r="24"/><path class="cm__scribble" d="M1353 531h24M1357 540h15"/></g>
+        <path class="cm__branch" style="--d:2.63s" pathLength="1" d="M913 444 Q860 452 839 502"/>
+        <g class="cm__leaf" style="--d:3.08s"><circle class="cm__dot" cx="815" cy="520" r="30"/><path class="cm__scribble" d="M800 515h30M805 527h19"/></g>
+        <path class="cm__branch cm__branch--thin" style="--d:2.80s" pathLength="1" d="M136 94 Q91 90 56 60"/>
+        <g class="cm__leaf" style="--d:3.20s"><circle class="cm__dot" cx="45" cy="55" r="12"/></g>
+        <path class="cm__branch cm__branch--thin" style="--d:2.87s" pathLength="1" d="M141 135 Q91 153 57 195"/>
+        <g class="cm__leaf" style="--d:3.27s"><circle class="cm__dot" cx="50" cy="200" r="9"/></g>
+        <path class="cm__branch cm__branch--thin" style="--d:2.94s" pathLength="1" d="M88 367 Q71 413 32 441"/>
+        <g class="cm__leaf" style="--d:3.34s"><circle class="cm__dot" cx="25" cy="450" r="11"/></g>
+        <path class="cm__branch cm__branch--thin" style="--d:3.01s" pathLength="1" d="M249 512 Q190 492 129 501"/>
+        <g class="cm__leaf" style="--d:3.41s"><circle class="cm__dot" cx="120" cy="500" r="9"/></g>
+        <path class="cm__branch cm__branch--thin" style="--d:3.08s" pathLength="1" d="M1462 77 Q1501 49 1550 48"/>
+        <g class="cm__leaf" style="--d:3.48s"><circle class="cm__dot" cx="1560" cy="45" r="11"/></g>
+        <path class="cm__branch cm__branch--thin" style="--d:3.15s" pathLength="1" d="M1457 114 Q1498 158 1554 178"/>
+        <g class="cm__leaf" style="--d:3.55s"><circle class="cm__dot" cx="1565" cy="185" r="13"/></g>
+        <path class="cm__branch cm__branch--thin" style="--d:3.22s" pathLength="1" d="M1523 391 Q1560 421 1574 467"/>
+        <g class="cm__leaf" style="--d:3.62s"><circle class="cm__dot" cx="1580" cy="475" r="10"/></g>
+        <path class="cm__branch cm__branch--thin" style="--d:3.29s" pathLength="1" d="M785 522 Q729 512 674 529"/>
+        <g class="cm__leaf" style="--d:3.69s"><circle class="cm__dot" cx="665" cy="530" r="9"/></g>
+        <g class="cm__medal cm__medal--a">
+          <circle class="cm__halo" cx="500" cy="270" r="195" fill="url(#cm-halo)"/>
+          <circle class="cm__orbit" cx="500" cy="270" r="185"/>
+          <circle class="cm__disc" cx="500" cy="270" r="165" fill="url(#cm-disc)"/>
+          <circle class="cm__inner" cx="500" cy="270" r="152"/>
+          <path class="cm__gem" d="M500 92L509 105L500 118L491 105Z"/><path class="cm__gem" d="M665 257L674 270L665 283L656 270Z"/><path class="cm__gem" d="M500 422L509 435L500 448L491 435Z"/><path class="cm__gem" d="M335 257L344 270L335 283L326 270Z"/>
+          <path class="cm__rule" d="M430 314h56M514 314h56M500 307l7 7l-7 7l-7 -7Z"/>
+          <text class="cm__word" x="500" y="278" data-i18n="cm.first">Concept</text>
+        </g>
+        <g class="cm__medal cm__medal--b">
+          <circle class="cm__halo" cx="1090" cy="305" r="235" fill="url(#cm-halo)"/>
+          <circle class="cm__orbit" cx="1090" cy="305" r="225"/>
+          <circle class="cm__disc" cx="1090" cy="305" r="205" fill="url(#cm-disc)"/>
+          <circle class="cm__inner" cx="1090" cy="305" r="192"/>
+          <path class="cm__gem" d="M1090 87L1099 100L1090 113L1081 100Z"/><path class="cm__gem" d="M1295 292L1304 305L1295 318L1286 305Z"/><path class="cm__gem" d="M1090 497L1099 510L1090 523L1081 510Z"/><path class="cm__gem" d="M885 292L894 305L885 318L876 305Z"/>
+          <path class="cm__rule" d="M1020 349h56M1104 349h56M1090 342l7 7l-7 7l-7 -7Z"/>
+          <text class="cm__word" x="1090" y="313" data-i18n="cm.second">Map</text>
+        </g>
+        <path class="cm__arrow" pathLength="1" d="M672 222 C735 162 822 172 871 226"/>
+        <path class="cm__head" d="M884 244 L852 229 L866 225 L874 207 Z"/>
+      </svg>
       <div class="cm__hint-box"><p class="home__hint" data-i18n="home.hint">Click to enter</p></div>
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261223j"></script>
-  <script src="../js/transition.js?v=20261223j"></script>
-  <script src="../js/i18n.js?v=20261223j"></script>
-  <script src="../js/lang.js?v=20261223j"></script>
-  <script src="../js/config.js?v=20261223j"></script>
-  <script src="../js/device.js?v=20261223j"></script>
-  <script src="../js/page.js?v=20261223j"></script>
-  <script src="../js/round-links.js?v=20261223j"></script>
-  <script src="../js/music.js?v=20261223j"></script>
-  <script src="../js/overlay.js?v=20261223j"></script>
-  <script src="../js/timeline.js?v=20261223j"></script>
-  <script src="../js/steam.js?v=20261223j"></script>
-  <script src="script.js?v=20261223j"></script>
-  <script src="../js/info.js?v=20261223j"></script>
+  <script src="../js/fonts.js?v=20261223k"></script>
+  <script src="../js/transition.js?v=20261223k"></script>
+  <script src="../js/i18n.js?v=20261223k"></script>
+  <script src="../js/lang.js?v=20261223k"></script>
+  <script src="../js/config.js?v=20261223k"></script>
+  <script src="../js/device.js?v=20261223k"></script>
+  <script src="../js/page.js?v=20261223k"></script>
+  <script src="../js/round-links.js?v=20261223k"></script>
+  <script src="../js/music.js?v=20261223k"></script>
+  <script src="../js/overlay.js?v=20261223k"></script>
+  <script src="../js/timeline.js?v=20261223k"></script>
+  <script src="../js/steam.js?v=20261223k"></script>
+  <script src="script.js?v=20261223k"></script>
+  <script src="../js/info.js?v=20261223k"></script>
 </body>
 </html>
