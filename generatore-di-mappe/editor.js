@@ -359,7 +359,7 @@
   var sideName = document.getElementById("mg-side-name");
   var flipping = false;
   function sideText() {
-    var label = t(page.classList.contains("is-flipped") ? "mg.editToRight" : "mg.editToLeft");
+    var label = t(page.classList.contains("is-flipped") ? "mg.genToLeft" : "mg.genToRight");
     sideName.textContent = label;
     document.getElementById("mg-side").setAttribute("aria-label", label);
   }

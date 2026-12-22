@@ -255,8 +255,9 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-flipped .mg__opts--left { left: calc(1520 * var(--v)); }
 .mg.is-flipped .mg__opts--right { left: calc(50 * var(--v)); }
 .mg__opts .mg__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
-.mg__to-right, .mg.is-flipped .mg__to-left { display: none; }
-.mg.is-flipped .mg__to-right { display: block; }
+/* freccia sempre verso l'esterno: a destra quando Genera sta a sinistra, e viceversa */
+.mg__to-left, .mg.is-flipped .mg__to-right { display: none; }
+.mg.is-flipped .mg__to-left { display: block; }
 
 .mg__opt-title,
 .mg__value {
