@@ -17,7 +17,7 @@ window.TFS_CM_DRAW = (function () {
     decagon: [0.8, 0.76, 0], dodecagon: [0.8, 0.76, 0] };
   var FS = { s: 16, m: 21, l: 28, xl: 40 }; // le misure di prima, per le mappe già salvate
   // la grandezza del testo è in pixel
-  function textSize(v) { v = FS[v] || +v; return v >= 10 && v <= 400 ? Math.round(v) : FS.m; }
+  function textSize(v) { v = FS[v] || +v; return v >= 10 ? Math.min(250, Math.round(v)) : FS.m; }
   var PORTS = 16;
   var DASHES = [[], [12, 9], [0.1, 8], [13, 8, 0.1, 8]]; // continua, tratteggiata, puntinata, tratto e punto
 

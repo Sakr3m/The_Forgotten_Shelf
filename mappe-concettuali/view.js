@@ -227,11 +227,15 @@
       var k = scale() * dpr;
       E.g.setTransform(k, 0, 0, k, W / 2 - E.view.x * k, H / 2 - E.view.y * k);
       var a = toWorld(0, 0), b = toWorld(s.w, s.h);
-      if (E.grid && E.isFull() && scale() * E.GRID > 7) {
-        E.g.fillStyle = D.INK; E.g.globalAlpha = 0.22;
-        var d = 1.6 / scale();
-        for (var x = Math.ceil(a.x / E.GRID) * E.GRID; x < b.x; x += E.GRID)
-          for (var y = Math.ceil(a.y / E.GRID) * E.GRID; y < b.y; y += E.GRID) E.g.fillRect(x - d / 2, y - d / 2, d, d);
+      if (E.grid && E.isFull()) {
+        // righe sottili al 50%; se si rimpicciolisce molto le maglie si allargano, così la griglia non sparisce mai
+        var step = E.GRID, x, y;
+        while (step * scale() < 15) step *= 2;
+        E.g.strokeStyle = D.INK; E.g.globalAlpha = 0.5; E.g.lineWidth = 1 / scale();
+        E.g.beginPath();
+        for (x = Math.ceil(a.x / step) * step; x < b.x; x += step) { E.g.moveTo(x, a.y); E.g.lineTo(x, b.y); }
+        for (y = Math.ceil(a.y / step) * step; y < b.y; y += step) { E.g.moveTo(a.x, y); E.g.lineTo(b.x, y); }
+        E.g.stroke();
         E.g.globalAlpha = 1;
       }
       paint(E.g, true, { x1: a.x, y1: a.y, x2: b.x, y2: b.y });

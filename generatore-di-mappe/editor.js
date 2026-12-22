@@ -76,6 +76,7 @@
       var o = JSON.parse(localStorage.getItem(KEY + "-opts"));
       Object.keys(opts).forEach(function (k) { if (o && typeof o[k] === "string") opts[k] = o[k]; });
       if (!opts.styleSet) opts.style = "parch"; // chi non ha mai scelto la tipologia parte da quella di base
+      if (+opts.textSize >= 200) opts.textSize = "250"; // le vecchie tacche 200 e 400
       if (window.TFS_SIZEBAR.STEPS.indexOf(+opts.textSize) < 0) opts.textSize = "25"; // prima erano tre lettere
     } catch (e) { /* niente */ }
     try {

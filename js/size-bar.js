@@ -1,7 +1,7 @@
-/* La barra della grandezza del testo (generatore di mappe e mappe concettuali): sei tacche, da 10 a 400 pixel. Stile in css/size-bar.css. */
+/* La barra della grandezza del testo (generatore di mappe e mappe concettuali): cinque tacche, da 10 a 250 pixel. Stile in css/size-bar.css. */
 (function () {
   "use strict";
-  var STEPS = [10, 25, 50, 100, 200, 400];
+  var STEPS = [10, 25, 50, 100, 250];
 
   // la tacca più vicina a una misura qualsiasi (le mappe di prima hanno misure intermedie)
   function index(px) {
