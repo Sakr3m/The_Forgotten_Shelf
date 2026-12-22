@@ -159,11 +159,120 @@ window.TFS_MAP = window.TFS_MAP || {};
       poly(g, [2, -34, 17, -12, 2, -12], c.fill, c.ink);
       poly(g, [-2, -30, -14, -12, -2, -12], c.fill, c.ink);
       lines(g, [[0, -36, 8, -34, 0, -32], [-22, 8, -16, 6, -10, 8], [6, 8, 12, 6, 18, 8]]);
+    },
+    swamp: function (g, c, v) {
+      // pozze, pelo dell'acqua e ciuffi di canne
+      var d = (v % 5) - 2;
+      lines(g, [[-22, 2, -7, 2], [4, 2, 21, 2], [-12, 8, 9, 8]]);
+      [[-13 + d, 1], [11 - d, 1], [d, 7]].forEach(function (p, i) {
+        var x = p[0], y = p[1];
+        lines(g, [[x, y, x, y - 13], [x, y, x - 5, y - 9], [x, y, x + 5, y - 9]]);
+        if ((v + i) % 2) {
+          g.beginPath();
+          g.ellipse(x, y - 14, 1.8, 3.5, 0, 0, Math.PI * 2);
+          g.fillStyle = c.ink;
+          g.fill();
+        }
+      });
+    },
+    dunes: function (g, c, v) {
+      function dune(x, y, w, h) {
+        g.beginPath();
+        g.moveTo(x - w, y);
+        g.quadraticCurveTo(x - w * 0.2, y - h * 0.4, x + w * 0.15, y - h);
+        g.quadraticCurveTo(x + w * 0.35, y - h * 0.3, x + w, y);
+        g.fillStyle = c.fill;
+        g.fill();
+        g.stroke();
+        g.beginPath();
+        g.moveTo(x + w * 0.15, y - h);
+        g.quadraticCurveTo(x - w * 0.1, y - h * 0.45, x + w * 0.2, y);
+        g.lineTo(x + w, y);
+        g.quadraticCurveTo(x + w * 0.35, y - h * 0.3, x + w * 0.15, y - h);
+        g.fillStyle = c.shade;
+        g.fill();
+      }
+      dune(-8 + (v % 4), -5, 17, 11);
+      dune(8 - (v % 3), 4, 19, 12 + (v % 3));
+    },
+    cave: function (g, c) {
+      poly(g, [-25, 2, -20, -13, -11, -23, 2, -26, 14, -19, 24, 2], c.fill, c.ink);
+      g.beginPath();
+      g.moveTo(-9, 2);
+      g.quadraticCurveTo(-9, -14, 0, -14);
+      g.quadraticCurveTo(9, -14, 9, 2);
+      g.closePath();
+      g.fillStyle = c.ink;
+      g.fill();
+      lines(g, [[-16, -10, -11, -14], [10, -16, 15, -9], [15, -4, 19, -3]]);
+    },
+    mine: function (g, c) {
+      poly(g, [-24, 2, -14, -20, 0, -28, 14, -18, 24, 2], c.fill, c.ink);
+      poly(g, [-8, 2, -8, -11, 8, -11, 8, 2], c.ink, c.ink);
+      lines(g, [[-11, 3, -11, -12], [11, 3, 11, -12], [-14, -13, 14, -13], [-5, 2, -10, 10], [5, 2, 10, 10], [-7, 5, 7, 5], [-9, 8, 9, 8]]);
+    },
+    port: function (g, c) {
+      house(g, c, -12, -4, 14, 10);
+      // il molo sui pali e una barca ormeggiata
+      poly(g, [-22, -3, 22, -3, 22, 1, -22, 1], c.roof, c.ink);
+      lines(g, [[-18, 1, -18, 8], [-6, 1, -6, 8], [6, 1, 6, 8], [18, 1, 18, 8]]);
+      poly(g, [6, -10, 22, -10, 19, -5, 9, -5], c.fill, c.ink);
+      lines(g, [[13, -10, 13, -24], [13, -24, 20, -15, 13, -14]]);
+    },
+    temple: function (g, c) {
+      poly(g, [-21, 4, -21, 0, 21, 0, 21, 4], c.fill, c.ink);
+      [-15, -5, 5, 15].forEach(function (x) { poly(g, [x - 2.5, 0, x - 2.5, -17, x + 2.5, -17, x + 2.5, 0], c.fill, c.ink); });
+      poly(g, [-20, -17, 20, -17, 20, -21, -20, -21], c.fill, c.ink);
+      poly(g, [-21, -21, 0, -33, 21, -21], c.roof, c.ink);
+    },
+    stones: function (g, c) {
+      function stone(x, y, h) {
+        poly(g, [x - 3.5, y, x - 3, y - h, x - 0.5, y - h - 3, x + 3, y - h + 1, x + 3.5, y], c.fill, c.ink);
+        poly(g, [x + 0.5, y - h - 2, x + 3, y - h + 1, x + 3.5, y, x + 0.5, y], c.shade, null);
+      }
+      // cerchio visto di sbieco: prima le pietre dietro
+      stone(-10, -9, 12);
+      stone(1, -12, 12);
+      stone(12, -9, 12);
+      stone(-19, -2, 14);
+      stone(20, -2, 14);
+      stone(-11, 6, 14);
+      stone(12, 6, 14);
+      lines(g, [[-3, -1, 3, -1]]);
+    },
+    serpent: function (g, c) {
+      // mostro marino: testa e due spire che escono dall'acqua
+      g.beginPath();
+      g.moveTo(-20, 2);
+      g.quadraticCurveTo(-24, -20, -15, -28);
+      g.quadraticCurveTo(-8, -33, -3, -27);
+      g.lineTo(-9, -24);
+      g.quadraticCurveTo(-15, -20, -12, 2);
+      g.closePath();
+      g.fillStyle = c.fill;
+      g.fill();
+      g.stroke();
+      [[1, 9], [17, 7]].forEach(function (a) {
+        var x = a[0], r = a[1];
+        g.beginPath();
+        g.arc(x, 2, r, Math.PI, 0);
+        g.arc(x, 2, r - 5, 0, Math.PI, true);
+        g.closePath();
+        g.fill();
+        g.stroke();
+      });
+      lines(g, [[25, 2, 29, -5], [-13, -30, -16, -35], [-24, 5, -18, 3, -12, 5], [-8, 5, -2, 3, 4, 5], [10, 5, 16, 3, 22, 5]]);
+      g.beginPath();
+      g.arc(-11, -27, 1.3, 0, Math.PI * 2);
+      g.fillStyle = c.ink;
+      g.fill();
     }
   };
 
   M.STAMPS = Object.keys(draw);
-  M.AFLOAT = { ship: true, bridge: true }; // possono stare sull'acqua
+  M.AFLOAT = { ship: true, bridge: true, port: true, serpent: true }; // possono stare sull'acqua
+  M.SEA_ONLY = { ship: true, serpent: true };   // stanno solo in mare: se sotto arriva la terra spariscono
+  M.COASTAL = { bridge: true, port: true };     // restano dove sono anche se la costa cambia
 
   M.drawStamp = function (g, c, s) {
     g.save();

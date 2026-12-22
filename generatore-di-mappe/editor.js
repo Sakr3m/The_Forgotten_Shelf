@@ -589,18 +589,18 @@
     }
     // quello che finisce sott'acqua sparisce
     world.stamps = world.stamps.filter(function (s) {
-      // le navi spariscono se sotto arriva la terra, i ponti restano dove sono
-      if (s.t === "bridge") return true;
-      return (M.heightAt(world, s.x, s.y) >= M.SEA) !== (s.t === "ship");
+      // navi e mostri marini spariscono se sotto arriva la terra, ponti e porti restano dove sono
+      if (M.COASTAL[s.t]) return true;
+      return (M.heightAt(world, s.x, s.y) >= M.SEA) !== !!M.SEA_ONLY[s.t];
     });
     rev++;
   }
 
   function stampAt(p) {
     var wet = M.heightAt(world, p.x, p.y) < M.SEA;
-    if (opts.tool === "ship" ? !wet : wet && !M.AFLOAT[opts.tool]) return;
+    if (M.SEA_ONLY[opts.tool] ? !wet : wet && !M.AFLOAT[opts.tool]) return;
     var s = { t: opts.tool, x: Math.round(p.x), y: Math.round(p.y), s: SCALE[opts.size], v: Math.floor(Math.random() * 1000) };
-    if (opts.tool === "mountain" || opts.tool === "forest" || opts.tool === "hill" || opts.tool === "tree") {
+    if (["mountain", "forest", "hill", "tree", "swamp", "dunes"].indexOf(opts.tool) >= 0) {
       s.x += Math.round((Math.random() - 0.5) * 10);
       s.s *= 0.85 + Math.random() * 0.3;
     }
@@ -632,8 +632,8 @@
       if (first || Math.hypot(p.x - last[0], p.y - last[1]) > 16) line.push([Math.round(p.x), Math.round(p.y)]);
       if (line.length === 2) (tool === "river" ? world.rivers : world.roads).push(line);
     } else {
-      var gap = { mountain: 28, hill: 28, forest: 24, tree: 16 }[tool];
-      // montagne, colline e foreste si "seminano" trascinando; gli edifici uno per clic
+      var gap = { mountain: 28, hill: 28, forest: 24, tree: 16, swamp: 42, dunes: 40 }[tool];
+      // montagne, colline, foreste, paludi e dune si "seminano" trascinando; gli edifici uno per clic
       if (first || (gap && Math.hypot(p.x - drag.at.x, p.y - drag.at.y) > gap * SCALE[opts.size])) {
         stampAt(p);
         drag.at = p;
