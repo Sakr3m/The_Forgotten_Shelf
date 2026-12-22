@@ -393,6 +393,14 @@ html:not(.fonts-loading) .mg__r .mg__l {
   transition: none;
 }
 
+/* dissolvenza tra le due viste (le classi le mette editor.js): 0,25 s per uscire e 0,25 s per entrare */
+.mg.is-entered.is-swapping .mg__stage,
+.mg.is-entered.is-swapping .mg__opts,
+.mg.is-entered.is-swapping .mg__rail { transition: opacity 0.25s ease; pointer-events: none; }
+.mg.is-entered.is-swapping.is-out .mg__stage,
+.mg.is-entered.is-swapping.is-out .mg__opts,
+.mg.is-entered.is-swapping.is-out .mg__rail { opacity: 0; }
+
 .mg__rail {
   display: none;
   position: fixed;
