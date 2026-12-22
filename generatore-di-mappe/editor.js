@@ -177,13 +177,16 @@
   // ---------- pulsanti ----------
   var groups = Array.prototype.slice.call(document.querySelectorAll("[data-opt]"));
 
+  // sotto ogni fila di pallini c'è la riga con il nome di quello scelto
   function refresh() {
     groups.forEach(function (box) {
-      var key = box.getAttribute("data-opt"), label = document.getElementById("mg-val-" + key);
+      var key = box.getAttribute("data-opt"), label = box.nextElementSibling;
+      label.textContent = "";
       Array.prototype.forEach.call(box.children, function (b) {
+        if (!b.hasAttribute("data-value")) return; // "Annulla" non è una scelta
         var on = b.getAttribute("data-value") === opts[key];
-        b.setAttribute("aria-checked", on ? "true" : "false");
-        if (on && label) label.textContent = t(b.getAttribute("data-i18n-label"));
+        b.setAttribute(box.getAttribute("role") === "group" ? "aria-pressed" : "aria-checked", on ? "true" : "false");
+        if (on) label.textContent = t(b.getAttribute("data-i18n-label"));
       });
     });
     canvas.setAttribute("data-tool", opts.tool);
@@ -193,7 +196,7 @@
     var key = box.getAttribute("data-opt");
     box.addEventListener("click", function (e) {
       var b = e.target.closest("button");
-      if (!b) return;
+      if (!b || !b.hasAttribute("data-value")) return;
       var value = b.getAttribute("data-value");
       if (key === "shape" || key === "type") {
         var change = {};
@@ -209,13 +212,13 @@
     });
     // passando sopra un pallino si legge il suo nome
     box.addEventListener("mouseover", function (e) {
-      var b = e.target.closest("button"), label = document.getElementById("mg-val-" + key);
+      var b = e.target.closest("button"), label = box.nextElementSibling;
       if (b && label) label.textContent = t(b.getAttribute("data-i18n-label"));
     });
     box.addEventListener("mouseleave", refresh);
   });
 
-  // anche i pulsanti di annulla, immagine e file dicono il loro nome al passaggio del mouse
+  // anche i pulsanti di immagine e file dicono il loro nome al passaggio del mouse
   var actions = document.getElementById("mg-actions");
   var actionName = document.getElementById("mg-val-actions");
   function nameAction(e) {

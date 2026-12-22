@@ -12,21 +12,21 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261223n">
-  <link rel="stylesheet" href="../css/base.css?v=20261223n">
-  <link rel="stylesheet" href="../css/home.css?v=20261223n">
-  <link rel="stylesheet" href="../css/lang.css?v=20261223n">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261223n">
-  <link rel="stylesheet" href="../css/info.css?v=20261223n">
-  <link rel="stylesheet" href="../css/footer.css?v=20261223n">
-  <link rel="stylesheet" href="../css/music.css?v=20261223n">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261223n">
-  <link rel="stylesheet" href="../css/steam.css?v=20261223n">
-  <link rel="stylesheet" href="../css/page.css?v=20261223n">
-  <link rel="stylesheet" href="style.css?v=20261223n">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261223o">
+  <link rel="stylesheet" href="../css/base.css?v=20261223o">
+  <link rel="stylesheet" href="../css/home.css?v=20261223o">
+  <link rel="stylesheet" href="../css/lang.css?v=20261223o">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261223o">
+  <link rel="stylesheet" href="../css/info.css?v=20261223o">
+  <link rel="stylesheet" href="../css/footer.css?v=20261223o">
+  <link rel="stylesheet" href="../css/music.css?v=20261223o">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261223o">
+  <link rel="stylesheet" href="../css/steam.css?v=20261223o">
+  <link rel="stylesheet" href="../css/page.css?v=20261223o">
+  <link rel="stylesheet" href="style.css?v=20261223o">
 </head>
 <body data-shell="game">
-  <script src="../js/shell.js?v=20261223n"></script>
+  <script src="../js/shell.js?v=20261223o"></script>
 
   <main class="scene page mg" id="page">
     <!-- Benvenuto: il titolo della pagina (anche titolo della scheda del browser, js/page.js; sulla pagina si vede scritto dalle rune) e il solito "Clicca per entrare" -->
@@ -40,66 +40,83 @@
     <div class="mg__opts mg__opts--left">
       <button class="mg__gen" type="button" id="mg-generate" data-i18n="mg.generate">Generate</button>
       <div class="mg__sep"></div>
-      <p class="mg__title" id="mg-t-shape" data-i18n="mg.shape"></p>
+      <p class="mg__opt-title" id="mg-t-shape" data-i18n="mg.shape"></p>
       <div class="mg__pals" data-opt="shape" role="radiogroup" aria-labelledby="mg-t-shape">
         <button class="mg__pal" type="button" role="radio" data-value="wide" data-i18n-label="mg.wide"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12"/></svg></button>
         <button class="mg__pal" type="button" role="radio" data-value="square" data-i18n-label="mg.square"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/></svg></button>
         <button class="mg__pal" type="button" role="radio" data-value="tall" data-i18n-label="mg.tall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18"/></svg></button>
       </div>
-      <p class="mg__value" id="mg-val-shape"></p>
+      <p class="mg__value"></p>
       <div class="mg__sep"></div>
-      <p class="mg__title" id="mg-t-type" data-i18n="mg.lands"></p>
+      <p class="mg__opt-title" id="mg-t-type" data-i18n="mg.lands"></p>
       <div class="mg__pals" data-opt="type" role="radiogroup" aria-labelledby="mg-t-type">
         <button class="mg__pal" type="button" role="radio" data-value="continent" data-i18n-label="mg.continent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l5-4 7 2 4 5-3 7-7 2-5-5z"/></svg></button>
         <button class="mg__pal" type="button" role="radio" data-value="island" data-i18n-label="mg.island"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l5-2 4 4-2 6-6 0-2-4z"/><path d="M3 20h4M17 4h4"/></svg></button>
         <button class="mg__pal" type="button" role="radio" data-value="archipelago" data-i18n-label="mg.archipelago"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l4-2 2 4-4 2zM14 5l6 1-1 5-4-1zM7 15l5-1 1 5-4 2zM17 15l3 1-2 3z"/></svg></button>
       </div>
-      <p class="mg__value" id="mg-val-type"></p>
+      <p class="mg__value"></p>
       <div class="mg__sep"></div>
-      <p class="mg__title" id="mg-t-style" data-i18n="mg.style"></p>
+      <p class="mg__opt-title" id="mg-t-style" data-i18n="mg.style"></p>
       <div class="mg__pals" data-opt="style" role="radiogroup" aria-labelledby="mg-t-style">
         <button class="mg__pal" type="button" role="radio" data-value="parch" data-i18n-label="mg.parch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#e4d1a8" stroke="none"/></svg></button>
         <button class="mg__pal" type="button" role="radio" data-value="night" data-i18n-label="mg.night"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#2a2618" stroke="none"/></svg></button>
         <button class="mg__pal" type="button" role="radio" data-value="color" data-i18n-label="mg.color"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#8fb06a" stroke="none"/></svg></button>
       </div>
-      <p class="mg__value" id="mg-val-style"></p>
-    </div>
-    <div class="mg__opts mg__opts--right">
-      <p class="mg__title" id="mg-t-tool" data-i18n="mg.tools"></p>
-      <div class="mg__pals mg__pals--tools" data-opt="tool" role="radiogroup" aria-labelledby="mg-t-tool">
-        <button class="mg__pal" type="button" role="radio" data-value="move" data-i18n-label="mg.move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="land" data-i18n-label="mg.land"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l5-5 8 2 3 7-6 7-8-2zM12 9v6M9 12h6"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="sea" data-i18n-label="mg.sea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10c3-3 4-3 6 0s3 3 6 0 3-3 6 0M3 16c3-3 4-3 6 0s3 3 6 0 3-3 6 0"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="mountain" data-i18n-label="mg.mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19L9 6l4 7 3-4 6 10z"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="hill" data-i18n-label="mg.hill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2-6 7-8 10-3 2-4 8-4 10 3z"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="forest" data-i18n-label="mg.forest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="village" data-i18n-label="mg.village"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-7l5-5 5 5v7zM13 14l4-3 4 3v6h-8"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="city" data-i18n-label="mg.city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-8h4V7l5-4 5 4v5h4v8zM10 20v-5h4v5"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="castle" data-i18n-label="mg.castle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h3v3h3V5h4v3h3V5h3v15zM10 20v-5a2 2 0 0 1 4 0v5"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="tower" data-i18n-label="mg.tower"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V9h8v11M6 9l6-6 6 6zM4 20h16"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="ruins" data-i18n-label="mg.ruins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V7l2 2 2-3v14M15 20V5h4v15M13 5h8M3 20h18"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="river" data-i18n-label="mg.river"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c6 4-3 7 3 10s-2 6 3 8M13 3c6 4-2 7 4 10s-2 6 2 8"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="road" data-i18n-label="mg.road"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21C5 12 19 13 19 3" stroke-dasharray="3 3"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="name" data-i18n-label="mg.name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="erase" data-i18n-label="mg.erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l9-10 7 6-8 9H8zM9 10l7 6M12 20h9"/></svg></button>
-      </div>
-      <p class="mg__value" id="mg-val-tool"></p>
+      <p class="mg__value"></p>
       <div class="mg__sep"></div>
-      <p class="mg__title" id="mg-t-size" data-i18n="mg.size"></p>
-      <div class="mg__pals" data-opt="size" role="radiogroup" aria-labelledby="mg-t-size">
-        <button class="mg__pal" type="button" role="radio" data-value="s" data-i18n-label="mg.size.s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="m" data-i18n-label="mg.size.m"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="currentColor" stroke="none"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="l" data-i18n-label="mg.size.l"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/></svg></button>
-      </div>
-      <div class="mg__sep"></div>
-      <div class="mg__pals mg__pals--tools" id="mg-actions">
-        <button class="mg__pal" type="button" id="mg-undo" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button>
+      <p class="mg__opt-title" id="mg-t-file" data-i18n="mg.file"></p>
+      <div class="mg__pals" id="mg-actions">
         <button class="mg__pal" type="button" id="mg-png" data-i18n-label="mg.export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01"/></svg></button>
         <button class="mg__pal" type="button" id="mg-save" data-i18n-label="mg.save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button>
         <button class="mg__pal" type="button" id="mg-open" data-i18n-label="mg.open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button>
       </div>
       <p class="mg__value" id="mg-val-actions"></p>
       <input type="file" id="mg-file" accept=".json,application/json" hidden>
+    </div>
+    <div class="mg__opts mg__opts--right">
+      <p class="mg__opt-title" id="mg-t-tools" data-i18n="mg.tools"></p>
+      <div class="mg__pals" data-opt="tool" role="group" aria-labelledby="mg-t-tools">
+        <button class="mg__pal" type="button" role="radio" data-value="move" data-i18n-label="mg.move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="name" data-i18n-label="mg.name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="erase" data-i18n-label="mg.erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l9-10 7 6-8 9H8zM9 10l7 6M12 20h9"/></svg></button>
+        <button class="mg__pal" type="button" id="mg-undo" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button>
+      </div>
+      <p class="mg__value"></p>
+      <div class="mg__sep"></div>
+      <p class="mg__opt-title" id="mg-t-draw" data-i18n="mg.draw"></p>
+      <div class="mg__pals" data-opt="tool" role="group" aria-labelledby="mg-t-draw">
+        <button class="mg__pal" type="button" role="radio" data-value="land" data-i18n-label="mg.land"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l5-5 8 2 3 7-6 7-8-2zM12 9v6M9 12h6"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="sea" data-i18n-label="mg.sea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10c3-3 4-3 6 0s3 3 6 0 3-3 6 0M3 16c3-3 4-3 6 0s3 3 6 0 3-3 6 0"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="river" data-i18n-label="mg.river"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c6 4-3 7 3 10s-2 6 3 8M13 3c6 4-2 7 4 10s-2 6 2 8"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="road" data-i18n-label="mg.road"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21C5 12 19 13 19 3" stroke-dasharray="3 3"/></svg></button>
+      </div>
+      <p class="mg__value"></p>
+      <div class="mg__sep"></div>
+      <p class="mg__opt-title" id="mg-t-nature" data-i18n="mg.nature"></p>
+      <div class="mg__pals" data-opt="tool" role="group" aria-labelledby="mg-t-nature">
+        <button class="mg__pal" type="button" role="radio" data-value="mountain" data-i18n-label="mg.mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19L9 6l4 7 3-4 6 10z"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="hill" data-i18n-label="mg.hill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2-6 7-8 10-3 2-4 8-4 10 3z"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="forest" data-i18n-label="mg.forest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="ruins" data-i18n-label="mg.ruins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V7l2 2 2-3v14M15 20V5h4v15M13 5h8M3 20h18"/></svg></button>
+      </div>
+      <p class="mg__value"></p>
+      <div class="mg__sep"></div>
+      <p class="mg__opt-title" id="mg-t-places" data-i18n="mg.places"></p>
+      <div class="mg__pals" data-opt="tool" role="group" aria-labelledby="mg-t-places">
+        <button class="mg__pal" type="button" role="radio" data-value="village" data-i18n-label="mg.village"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-7l5-5 5 5v7zM13 14l4-3 4 3v6h-8"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="city" data-i18n-label="mg.city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-8h4V7l5-4 5 4v5h4v8zM10 20v-5h4v5"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="castle" data-i18n-label="mg.castle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h3v3h3V5h4v3h3V5h3v15zM10 20v-5a2 2 0 0 1 4 0v5"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="tower" data-i18n-label="mg.tower"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V9h8v11M6 9l6-6 6 6zM4 20h16"/></svg></button>
+      </div>
+      <p class="mg__value"></p>
+      <div class="mg__sep"></div>
+      <p class="mg__opt-title" id="mg-t-size" data-i18n="mg.size"></p>
+      <div class="mg__pals" data-opt="size" role="radiogroup" aria-labelledby="mg-t-size">
+        <button class="mg__pal" type="button" role="radio" data-value="s" data-i18n-label="mg.size.s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="m" data-i18n-label="mg.size.m"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="currentColor" stroke="none"/></svg></button>
+        <button class="mg__pal" type="button" role="radio" data-value="l" data-i18n-label="mg.size.l"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/></svg></button>
+      </div>
+      <p class="mg__value"></p>
     </div>
     <div class="mg__stage" id="mg-stage">
       <div class="mg__frame" id="mg-frame">
@@ -119,24 +136,24 @@
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261223n"></script>
-  <script src="../js/transition.js?v=20261223n"></script>
-  <script src="../js/i18n.js?v=20261223n"></script>
-  <script src="../js/lang.js?v=20261223n"></script>
-  <script src="../js/config.js?v=20261223n"></script>
-  <script src="../js/device.js?v=20261223n"></script>
-  <script src="../js/page.js?v=20261223n"></script>
-  <script src="../js/round-links.js?v=20261223n"></script>
-  <script src="../js/music.js?v=20261223n"></script>
-  <script src="../js/overlay.js?v=20261223n"></script>
-  <script src="../js/timeline.js?v=20261223n"></script>
-  <script src="../js/steam.js?v=20261223n"></script>
-  <script src="terrain.js?v=20261223n"></script>
-  <script src="stamps.js?v=20261223n"></script>
-  <script src="render.js?v=20261223n"></script>
-  <script src="editor.js?v=20261223n"></script>
-  <script src="intro.js?v=20261223n"></script>
-  <script src="info-tips.js?v=20261223n"></script>
-  <script src="../js/info.js?v=20261223n"></script>
+  <script src="../js/fonts.js?v=20261223o"></script>
+  <script src="../js/transition.js?v=20261223o"></script>
+  <script src="../js/i18n.js?v=20261223o"></script>
+  <script src="../js/lang.js?v=20261223o"></script>
+  <script src="../js/config.js?v=20261223o"></script>
+  <script src="../js/device.js?v=20261223o"></script>
+  <script src="../js/page.js?v=20261223o"></script>
+  <script src="../js/round-links.js?v=20261223o"></script>
+  <script src="../js/music.js?v=20261223o"></script>
+  <script src="../js/overlay.js?v=20261223o"></script>
+  <script src="../js/timeline.js?v=20261223o"></script>
+  <script src="../js/steam.js?v=20261223o"></script>
+  <script src="terrain.js?v=20261223o"></script>
+  <script src="stamps.js?v=20261223o"></script>
+  <script src="render.js?v=20261223o"></script>
+  <script src="editor.js?v=20261223o"></script>
+  <script src="intro.js?v=20261223o"></script>
+  <script src="info-tips.js?v=20261223o"></script>
+  <script src="../js/info.js?v=20261223o"></script>
 </body>
 </html>

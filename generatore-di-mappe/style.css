@@ -221,7 +221,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 }
 
 .mg__opts {
-  top: calc(165 * var(--v));
+  top: calc(155 * var(--v));
   width: calc(350 * var(--v));
   text-align: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
@@ -231,31 +231,25 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__opts--left { left: calc(50 * var(--v)); }
 .mg__opts--right { left: calc(1520 * var(--v)); }
 
-.mg__title,
+.mg__opt-title,
 .mg__value {
   margin: 0;
   font-size: calc(20 * var(--v));
-  line-height: calc(30 * var(--v));
+  line-height: calc(25 * var(--v));
   color: var(--t-bright);
   white-space: nowrap;
 }
 
-.mg__title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
-.mg__value { font-style: italic; color: var(--t-text); min-height: calc(30 * var(--v)); margin-top: calc(5 * var(--v)); }
+.mg__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
+.mg__value { font-style: italic; color: var(--t-text); height: calc(25 * var(--v)); margin-top: calc(5 * var(--v)); }
 
+/* 4 pallini per fila, con le distanze di Racconti brevi (50 px) */
 .mg__pals {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: calc(30 * var(--v));
+  gap: calc(50 * var(--v));
   margin-top: calc(10 * var(--v));
-}
-
-.mg__pals--tools {
-  gap: calc(14 * var(--v)) calc(22 * var(--v));
-  max-width: calc(266 * var(--v));
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .mg__pal,
@@ -316,12 +310,14 @@ html:not(.fonts-loading) .mg__r .mg__l {
   opacity: 1;
 }
 
-.mg__pal[aria-checked="false"] { opacity: 0.55; }
-.mg__pal[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
+.mg__pal[aria-checked="false"],
+.mg__pal[aria-pressed="false"] { opacity: 0.55; }
+.mg__pal[aria-checked="true"],
+.mg__pal[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
 
 .mg__sep {
   height: 2px;
-  margin: calc(16 * var(--v)) 0;
+  margin: calc(10 * var(--v)) 0;
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
 }
 
