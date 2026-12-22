@@ -215,7 +215,6 @@
   --ag-chk-inset: 12%;
   --ag-btn-clip: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   --ag-btn-radius: 0px;
-  --ag-note-rgb: var(--t-text-rgb);     /* la nota sta sul fondo scuro della pagina, non sulle ante */
   --ag-cs: dark;
 }
 
@@ -284,9 +283,9 @@
   --ag-btn-radius: 50%;
   --ag-ts: none;
   --ag-ts-s: none;
-  --ag-note-rgb: 205, 184, 146;
   --ag-cs: light;
 }
+.ag__stage[data-aspect="parch"] ~ .ag__note { --ag-note-rgb: 205, 184, 146; }
 
 /* Default: bianco, bordi sottili e angoli morbidi, niente ornamenti (è il vecchio "minimale") */
 .ag__stage[data-aspect="base"] {
@@ -1032,10 +1031,14 @@ body[data-theme="parchment"] {
 
 /* ---------- Nota sotto le tre ante: i dati restano sul dispositivo ---------- */
 .ag__note {
-  position: absolute; /* non ha un posto suo: sta dentro i 50 px tra le ante e i pulsanti in basso */
-  top: 100%;
-  left: 0;
-  right: 0;
+  position: absolute; /* sta nei 50 px tra le ante e i pulsanti in basso; fuori dal palco, così lo zoom non la tocca */
+  bottom: calc(80 * var(--v));
+  left: calc(50% - 510 * var(--p));
+  width: calc(1020 * var(--p));
+  --ag-note-rgb: var(--t-text-rgb); /* sta sul fondo scuro della pagina, non sulle ante */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease;
   height: calc(50 * var(--v));
   display: flex;
   align-items: center;
@@ -1051,7 +1054,8 @@ body[data-theme="parchment"] {
 .ag__note .ag__ln { flex: 1; min-width: calc(30 * var(--p)); height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--ag-note-rgb), 0.55)); }
 .ag__note .ag__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--ag-note-rgb), 0.55)); }
 .ag__note .ag__dm { flex: none; width: calc(10 * var(--p)); height: calc(10 * var(--p)); background: rgba(var(--ag-note-rgb), 0.9); transform: rotate(45deg); }
-.ag__stage[data-aspect="base"] .ag__note .ag__dm { border-radius: 50%; transform: none; }
+.ag.is-entered .ag__note { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease 1s; }
+.ag__stage[data-aspect="base"] ~ .ag__note .ag__dm { border-radius: 50%; transform: none; }
 .ag__note .ag__tx { flex: none; max-width: 90%; text-align: center; }
 
 /* ---------- Quando si sposta un'anta laterale di un giorno ---------- */
@@ -1102,8 +1106,9 @@ body[data-theme="parchment"] {
   transition: opacity var(--fade-ms, 1000ms) ease 1s, transform var(--ag-zoom-ms) var(--ag-zoom-ease), z-index 0s; /* passando davanti al velo: subito */
   transform: translateX(-50%) translateY(var(--ag-dy, 0px)) scale(var(--ag-s, 1));
 }
-.ag__note { transition: opacity var(--ag-zoom-ms) var(--ag-zoom-ease); }
-.ag.is-zoomed .ag__note { opacity: 0; }
+
+/* ingrandite, le ante coprono del tutto la nota che resta ferma sotto */
+.ag.is-zoomed .ag__stage .ag__door { background-color: var(--ag-cut); }
 
 /* ---------- Conferma di eliminazione ---------- */
 .ag__ask {
@@ -1196,7 +1201,3 @@ body[data-theme="parchment"] {
 .ag__stage[data-aspect="tfs"] { top: calc(180 * var(--v) + 3.4 * var(--p)); bottom: calc(130 * var(--v) + 3.4 * var(--p)); }
 .ag__stage[data-aspect="niarh"],
 .ag__stage[data-aspect="parch"] { top: calc(180 * var(--v) + 8 * var(--p)); bottom: calc(130 * var(--v) + 8 * var(--p)); }
-/* la frase resta al centro dei 50 px anche con le ante rientrate */
-.ag__stage[data-aspect="tfs"] .ag__note { top: calc(100% + 3.4 * var(--p)); }
-.ag__stage[data-aspect="niarh"] .ag__note,
-.ag__stage[data-aspect="parch"] .ag__note { top: calc(100% + 8 * var(--p)); }
