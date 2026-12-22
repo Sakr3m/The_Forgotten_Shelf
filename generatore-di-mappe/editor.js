@@ -14,7 +14,8 @@
   var nameInput = document.getElementById("mg-name");
   var ask = document.getElementById("mg-ask");
 
-  var opts = { shape: "wide", type: "continent", style: "parch", tool: "move", size: "m" };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", tool: "move", size: "m" };
+  var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
   var rev = 0;
   var edited = false; // ci sono ritocchi a mano che una nuova generazione butterebbe via
@@ -32,7 +33,7 @@
       bytes[i] = world.h[i] >= M.SEA ? Math.max(128, v) : Math.min(127, v);
     }
     for (i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
-    return { app: "tfs-map", v: 1, seed: world.seed, shape: world.shape, type: world.type, style: opts.style, edited: edited,
+    return { app: "tfs-map", v: 1, seed: world.seed, shape: world.shape, type: world.type, content: world.content, style: opts.style, edited: edited,
       h: btoa(s), stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels };
   }
 
@@ -48,7 +49,7 @@
     function paths(a) {
       return a.filter(function (p) { return Array.isArray(p) && p.every(function (q) { return num(q[0]) && num(q[1]); }) && p.length > 1; });
     }
-    return { seed: d.seed | 0, shape: d.shape, type: d.type, W: W, H: H, cols: cols, rows: rows, h: h,
+    return { seed: d.seed | 0, shape: d.shape, type: d.type, content: d.content === "bare" ? "bare" : "full", W: W, H: H, cols: cols, rows: rows, h: h,
       stamps: d.stamps.filter(function (x) { return M.STAMPS.indexOf(x.t) >= 0 && num(x.x) && num(x.y) && num(x.s) && num(x.v); }),
       rivers: paths(d.rivers), roads: paths(d.roads),
       labels: d.labels.filter(function (l) { return typeof l.text === "string" && num(l.x) && num(l.y) && num(l.s); }) };
@@ -99,8 +100,10 @@
   // il riquadro della mappa prende tutto lo spazio possibile mantenendo la sua forma
   function fit() {
     if (!world) return;
-    var W = stage.clientWidth, H = stage.clientHeight - document.getElementById("mg-note").offsetHeight;
-    var k = Math.min(W / world.W, H / world.H);
+    var cs = window.getComputedStyle(stage);
+    var W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var H = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - document.getElementById("mg-note").offsetHeight;
+    var k = Math.min((W - 4) / world.W, (H - 4) / world.H);
     frame.style.width = Math.floor(world.W * k) + "px";
     frame.style.height = Math.floor(world.H * k) + "px";
     var dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -127,7 +130,7 @@
   // ---------- annulla ----------
   function snapshot() {
     undo.push({ h: world.h.slice(), edited: edited,
-      data: JSON.stringify({ stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels }) });
+      data: JSON.stringify({ content: world.content, stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels }) });
     if (undo.length > 30) undo.shift();
     edited = true;
   }
@@ -139,17 +142,19 @@
       opts.shape = s.world.shape;
       opts.type = s.world.type;
       setWorld(s.world);
-      refresh();
+      sync();
       return;
     }
     world.h.set(s.h);
     var d = JSON.parse(s.data);
+    world.content = d.content;
     world.stamps = d.stamps;
     world.rivers = d.rivers;
     world.roads = d.roads;
     world.labels = d.labels;
     edited = s.edited;
     rev++;
+    sync();
     redraw();
     save();
   }
@@ -169,34 +174,93 @@
       // la mappa di prima si può sempre recuperare con "Annulla"
       if (world) undo.push({ world: world, edited: edited });
       edited = false;
-      setWorld(M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type));
-      refresh();
+      setWorld(M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content === "full"));
+      sync();
+    });
+  }
+
+  // Stesso terreno, con o senza elementi
+  function setContent(value) {
+    if (value === world.content) return;
+    confirmLoss(function () {
+      var was = edited;
+      snapshot();
+      edited = was;
+      if (value === "full") M.populate(world);
+      else {
+        world.content = "bare";
+        world.stamps = [];
+        world.rivers = [];
+        world.roads = [];
+      }
+      sync();
+      redraw();
+      save();
     });
   }
 
   // ---------- pulsanti ----------
   var groups = Array.prototype.slice.call(document.querySelectorAll("[data-opt]"));
+  var rail = document.getElementById("mg-rail");
+  var note = document.getElementById("mg-note");
+  var addBtn = document.getElementById("mg-add");
+  var addIcon = addBtn.innerHTML;
+  var flyouts = [[addBtn, document.getElementById("mg-fly")], [document.getElementById("mg-sizebtn"), document.getElementById("mg-sizes")]];
 
-  // sotto ogni fila di pallini c'è la riga con il nome di quello scelto
+  // le scelte che descrivono la mappa seguono la mappa che si sta guardando
+  function sync() {
+    opts.shape = world.shape;
+    opts.type = world.type;
+    opts.content = world.content;
+    refresh();
+  }
+
+  // nel banco di lavoro la riga sotto la mappa dice lo strumento in uso; fuori resta vuota
+  function caption() {
+    var b = rail.querySelector('[data-value="' + opts.tool + '"]');
+    note.textContent = editing && b ? t(b.getAttribute("data-i18n-label")) : "";
+  }
+
   function refresh() {
     groups.forEach(function (box) {
       var key = box.getAttribute("data-opt"), label = box.nextElementSibling;
-      label.textContent = "";
+      var named = label && label.classList.contains("mg__value");
+      if (named) label.textContent = "";
       Array.prototype.forEach.call(box.children, function (b) {
-        if (!b.hasAttribute("data-value")) return; // "Annulla" non è una scelta
         var on = b.getAttribute("data-value") === opts[key];
         b.setAttribute(box.getAttribute("role") === "group" ? "aria-pressed" : "aria-checked", on ? "true" : "false");
-        if (on) label.textContent = t(b.getAttribute("data-i18n-label"));
+        if (on && named) label.textContent = t(b.getAttribute("data-i18n-label"));
       });
     });
+    // il pallino degli elementi mostra quello scelto
+    var chosen = document.querySelector('#mg-fly [data-value="' + opts.tool + '"]');
+    addBtn.innerHTML = chosen ? chosen.innerHTML : addIcon;
+    addBtn.classList.toggle("is-on", !!chosen);
     canvas.setAttribute("data-tool", opts.tool);
+    caption();
   }
+
+  function closeFlyouts(but) {
+    flyouts.forEach(function (f) {
+      if (f[1] === but) return;
+      f[1].hidden = true;
+      f[0].setAttribute("aria-expanded", "false");
+    });
+  }
+  flyouts.forEach(function (f) {
+    f[0].addEventListener("click", function () {
+      var open = f[1].hidden;
+      closeFlyouts(f[1]);
+      f[1].hidden = !open;
+      f[0].setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
 
   groups.forEach(function (box) {
     var key = box.getAttribute("data-opt");
     box.addEventListener("click", function (e) {
       var b = e.target.closest("button");
-      if (!b || !b.hasAttribute("data-value")) return;
+      if (!b) return;
       var value = b.getAttribute("data-value");
       if (key === "shape" || key === "type") {
         var change = {};
@@ -204,18 +268,62 @@
         if (value !== opts[key]) generate(change);
         return;
       }
+      if (key === "content") return setContent(value);
       opts[key] = value;
       closeName(true);
+      closeFlyouts();
       refresh();
       redraw();
       save();
     });
     // passando sopra un pallino si legge il suo nome
+    var label = box.nextElementSibling;
+    if (!label || !label.classList.contains("mg__value")) return;
     box.addEventListener("mouseover", function (e) {
-      var b = e.target.closest("button"), label = box.nextElementSibling;
-      if (b && label) label.textContent = t(b.getAttribute("data-i18n-label"));
+      var b = e.target.closest("button");
+      if (b) label.textContent = t(b.getAttribute("data-i18n-label"));
     });
     box.addEventListener("mouseleave", refresh);
+  });
+
+  rail.addEventListener("mouseover", function (e) {
+    var b = e.target.closest("button");
+    if (b) note.textContent = t(b.getAttribute("data-i18n-label"));
+  });
+  rail.addEventListener("mouseleave", caption);
+
+  // ---------- banco di lavoro ----------
+  function setEditing(on) {
+    closeName(true);
+    closeFlyouts();
+    editing = on;
+    drag = null;
+    opts.tool = "move";
+    view = { z: 1, x: 0, y: 0 };
+    page.classList.toggle("is-editing", on);
+    refresh();
+    fit();
+    document.getElementById(on ? "mg-done" : "mg-edit").focus({ preventScroll: true });
+  }
+  document.getElementById("mg-edit").addEventListener("click", function () { setEditing(true); });
+  document.getElementById("mg-done").addEventListener("click", function () { setEditing(false); });
+  document.getElementById("mg-back").addEventListener("click", undoLast);
+  // foglio bianco: tutto mare, per disegnare il proprio mondo da zero
+  document.getElementById("mg-blank").addEventListener("click", function () {
+    closeFlyouts();
+    confirmLoss(function () {
+      snapshot();
+      world.h.fill(0.3);
+      world.content = "bare";
+      world.stamps = [];
+      world.rivers = [];
+      world.roads = [];
+      world.labels = [];
+      rev++;
+      sync();
+      redraw();
+      save();
+    });
   });
 
   // anche i pulsanti di immagine e file dicono il loro nome al passaggio del mouse
@@ -264,15 +372,12 @@
       var d = JSON.parse(text), w = unpack(d);
       undo.push({ world: world, edited: edited });
       edited = true;
-      opts.shape = w.shape;
-      opts.type = w.type;
       if (M.STYLES[d.style]) opts.style = d.style;
       setWorld(w);
-      refresh();
+      sync();
     }).catch(function () {
-      var note = document.getElementById("mg-note");
       note.textContent = t("mg.badFile");
-      window.setTimeout(function () { note.textContent = t("mg.note"); }, 4000);
+      window.setTimeout(caption, 4000);
     });
   });
 
@@ -319,6 +424,14 @@
              y: view.y + (e.clientY - box.top) / box.height * world.H / view.z };
   }
 
+  function ripple(x, y) { // rumore morbido tra -0.5 e 0.5
+    function at(i, j) { return M.rng(Math.imul(i, 73856093) ^ Math.imul(j, 19349663))() - 0.5; }
+    var i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j;
+    a = a * a * (3 - 2 * a);
+    b = b * b * (3 - 2 * b);
+    return (at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b;
+  }
+
   function paint(p, dir) {
     var R = RADIUS[opts.size], C = M.CELL;
     for (var y = Math.max(1, Math.floor((p.y - R) / C)); y <= Math.min(world.rows - 2, Math.ceil((p.y + R) / C)); y++) {
@@ -326,20 +439,25 @@
         var d = Math.hypot(x * C - p.x, y * C - p.y) / R;
         if (d >= 1) continue;
         var i = y * world.cols + x;
-        // il rumore fisso per cella rende la nuova costa frastagliata come le altre
-        var rough = (((x * 73856093) ^ (y * 19349663)) >>> 3 & 255) / 255 - 0.5;
-        world.h[i] = Math.max(0, Math.min(1, world.h[i] + dir * (1 - d * d) * (0.09 + rough * 0.05)));
+        // un rumore fisso e "largo" muove la nuova costa come le altre, senza denti di sega
+        var rough = ripple(x / 6, y / 6) * 0.65 + ripple(x / 2.5, y / 2.5) * 0.35;
+        world.h[i] = Math.max(0, Math.min(1, world.h[i] + dir * (1 - d * d) * (0.09 + rough * 0.07)));
       }
     }
     // quello che finisce sott'acqua sparisce
-    if (dir < 0) world.stamps = world.stamps.filter(function (s) { return M.heightAt(world, s.x, s.y) >= M.SEA; });
+    world.stamps = world.stamps.filter(function (s) {
+      // le navi spariscono se sotto arriva la terra, i ponti restano dove sono
+      if (s.t === "bridge") return true;
+      return (M.heightAt(world, s.x, s.y) >= M.SEA) !== (s.t === "ship");
+    });
     rev++;
   }
 
   function stampAt(p) {
-    if (M.heightAt(world, p.x, p.y) < M.SEA) return;
+    var wet = M.heightAt(world, p.x, p.y) < M.SEA;
+    if (opts.tool === "ship" ? !wet : wet && !M.AFLOAT[opts.tool]) return;
     var s = { t: opts.tool, x: Math.round(p.x), y: Math.round(p.y), s: SCALE[opts.size], v: Math.floor(Math.random() * 1000) };
-    if (opts.tool === "mountain" || opts.tool === "forest" || opts.tool === "hill") {
+    if (opts.tool === "mountain" || opts.tool === "forest" || opts.tool === "hill" || opts.tool === "tree") {
       s.x += Math.round((Math.random() - 0.5) * 10);
       s.s *= 0.85 + Math.random() * 0.3;
     }
@@ -366,7 +484,7 @@
       if (first || Math.hypot(p.x - last[0], p.y - last[1]) > 16) line.push([Math.round(p.x), Math.round(p.y)]);
       if (line.length === 2) (tool === "river" ? world.rivers : world.roads).push(line);
     } else {
-      var gap = { mountain: 28, hill: 28, forest: 24 }[tool];
+      var gap = { mountain: 28, hill: 28, forest: 24, tree: 16 }[tool];
       // montagne, colline e foreste si "seminano" trascinando; gli edifici uno per clic
       if (first || (gap && Math.hypot(p.x - drag.at.x, p.y - drag.at.y) > gap * SCALE[opts.size])) {
         stampAt(p);
@@ -377,7 +495,8 @@
   }
 
   canvas.addEventListener("pointerdown", function (e) {
-    if (e.button !== 0 || !world) return;
+    closeFlyouts();
+    if (!editing || e.button !== 0 || !world) return;
     var p = point(e);
     if (opts.tool === "name") {
       e.preventDefault();
@@ -415,6 +534,7 @@
   canvas.addEventListener("pointerup", end);
   canvas.addEventListener("pointercancel", end);
   canvas.addEventListener("wheel", function (e) { // rotella: ingrandisce dove sta il mouse
+    if (!editing) return;
     e.preventDefault();
     var p = point(e), z = Math.max(1, Math.min(5, view.z * (e.deltaY < 0 ? 1.2 : 1 / 1.2)));
     view.x = p.x - (p.x - view.x) * view.z / z;
@@ -427,7 +547,10 @@
   document.addEventListener("keydown", function (e) {
     if (!page.classList.contains("is-entered")) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undoLast(); }
-    if (e.key === "Escape") ask.hidden = true;
+    if (e.key !== "Escape") return;
+    if (!ask.hidden) ask.hidden = true;
+    else if (flyouts.some(function (f) { return !f[1].hidden; })) closeFlyouts();
+    else if (editing) setEditing(false);
   });
 
   document.addEventListener("tfs:lang", function () { window.setTimeout(function () { refresh(); fit(); }, 0); });
@@ -438,10 +561,9 @@
     if (started) return;
     started = true;
     load();
-    if (!world) world = M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type);
-    opts.shape = world.shape;
-    opts.type = world.type;
-    refresh();
+    if (!world) world = M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content === "full");
+    opts.tool = "move";
     setWorld(world);
+    sync();
   });
 })();

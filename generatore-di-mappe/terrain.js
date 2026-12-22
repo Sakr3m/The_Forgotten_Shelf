@@ -64,7 +64,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     return out;
   }
 
-  M.generate = function (seed, shape, type) {
+  M.generate = function (seed, shape, type, full) {
     var W = M.SHAPES[shape][0], H = M.SHAPES[shape][1];
     var cols = W / CELL + 1, rows = H / CELL + 1;
     var h = new Float32Array(cols * rows);
@@ -94,9 +94,18 @@ window.TFS_MAP = window.TFS_MAP || {};
       }
     }
     var world = { seed: seed, shape: shape, type: type, W: W, H: H, cols: cols, rows: rows, h: h,
-      stamps: [], rivers: [], roads: [], labels: [] };
-    decorate(world, fbm, rng(seed + 17));
+      content: "bare", stamps: [], rivers: [], roads: [], labels: [] };
+    if (full) M.populate(world);
     return world;
+  };
+
+  // Riempie di elementi il terreno così com'è (anche se ritoccato a mano); i nomi scritti restano
+  M.populate = function (w) {
+    w.content = "full";
+    w.stamps = [];
+    w.rivers = [];
+    w.roads = [];
+    decorate(w, noiseMaker(w.seed), rng(w.seed + 17));
   };
 
   M.heightAt = function (w, px, py) {
