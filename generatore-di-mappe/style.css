@@ -167,8 +167,9 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__stage {
   left: calc(450 * var(--v));
   width: calc(1020 * var(--v));
-  top: calc(165 * var(--v));
-  bottom: calc(115 * var(--v));
+  /* 50 px sotto il lettore musicale e 50 px sopra i pulsanti in basso, come Racconti brevi e Libri */
+  top: calc(180 * var(--v));
+  bottom: calc(130 * var(--v));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -211,9 +212,14 @@ html:not(.fonts-loading) .mg__r .mg__l {
   outline: none;
 }
 
-.mg.is-editing .mg__note { min-height: calc(30 * var(--v)); }
+/* fuori dal banco di lavoro la riga (di solito vuota) non toglie spazio alla mappa */
+.mg.is-editing .mg__note { position: static; min-height: calc(30 * var(--v)); }
 
 .mg__note {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   margin: 0;
   padding-top: calc(10 * var(--v));
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
@@ -225,7 +231,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 }
 
 .mg__opts {
-  top: calc(155 * var(--v));
+  top: calc(180 * var(--v));
   width: calc(350 * var(--v));
   text-align: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);

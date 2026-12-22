@@ -102,7 +102,7 @@
     if (!world) return;
     var cs = window.getComputedStyle(stage);
     var W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    var H = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - document.getElementById("mg-note").offsetHeight;
+    var H = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (editing ? document.getElementById("mg-note").offsetHeight : 0);
     var k = Math.min((W - 4) / world.W, (H - 4) / world.H);
     frame.style.width = Math.floor(world.W * k) + "px";
     frame.style.height = Math.floor(world.H * k) + "px";
