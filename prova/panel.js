@@ -67,6 +67,7 @@
       $("pp-textsize-row").hidden = selected.type !== "sfx";
       if (selected.type === "sfx") { $("pp-textsize").value = selected.size; $("pp-rot").value = selected.rot; }
     }
+    C.limit(state.style, $("pp-pose"), $("pp-view"));
     paint(true);
     S.save("panel", state);
   }

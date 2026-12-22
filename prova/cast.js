@@ -31,6 +31,17 @@
   function sheet() {
     const t = C.traits(current.seeds), pose = $("pc-pose").value, mood = $("pc-mood").value, style = $("pc-style").value;
     ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    C.limit(style, $("pc-pose"));
+    if (style === "peeps") { // disegni pronti: solo di fronte, quindi figura grande e primo piano
+      ctx.save(); ctx.translate(220, 670); ctx.scale(1.4, 1.4); C.draw(ctx, t, { pose, mood, style }); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.rect(470, 25, 305, 330); ctx.clip();
+      ctx.fillStyle = "#fff"; ctx.fillRect(470, 25, 305, 330);
+      const { head } = C.draw(document.createElement("canvas").getContext("2d"), t, { pose: "stand", mood, style });
+      ctx.translate(622 - head[0] * 3, 195 - head[1] * 3); ctx.scale(3, 3); C.draw(ctx, t, { pose: "stand", mood, style });
+      ctx.restore();
+      ctx.lineWidth = 3; ctx.strokeStyle = "#111"; ctx.strokeRect(470, 25, 305, 330);
+      return;
+    }
     ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.font = '700 18px "Cormorant Garamond", serif';
     Object.entries(C.VIEWS).forEach(([view, label], i) => {
       const x = 135 + i * 265;
