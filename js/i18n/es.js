@@ -213,7 +213,6 @@ window.TFS_I18N.strings["es"] = {
   "tl.pickChapter": "Elige un capítulo en la línea para leer su resumen.",
   "tl.spoiler": "Contiene spoilers, final incluido.",
   "tl.year": "Año {n}",
-  "steam.close": "Cerrar",
   "steam.sale": "Los más vendidos en oferta",
   "steam.gems": "Joyas indie ocultas",
   "steam.soon": "Las joyas ocultas están por llegar.",

@@ -213,7 +213,6 @@ window.TFS_I18N.strings["pt"] = {
   "tl.pickChapter": "Escolhe um capítulo na linha para ler o resumo.",
   "tl.spoiler": "Contém spoilers, incluindo o final.",
   "tl.year": "Ano {n}",
-  "steam.close": "Fechar",
   "steam.sale": "Os mais vendidos em promoção",
   "steam.gems": "Pérolas indie escondidas",
   "steam.soon": "As pérolas escondidas estão a chegar.",

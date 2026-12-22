@@ -15,51 +15,35 @@
   display: flex;
   justify-content: space-between;
   height: 100%;
-  padding: 8.33333vw 2.60417vw 6.25vw; /* sotto lettore e lingua (160 px), sopra i pallini (120 px), 50 px ai lati */
+  padding: 2.60417vw 2.60417vw 6.77083vw; /* 50 px sopra e ai lati; sotto si ferma 50 px sopra il pallino Steam (130 px) */
 }
 
 .st__box:focus {
   outline: none;
 }
 
-.st .st__close {
-  position: absolute;
-  top: 1.5625vw;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 0;
-  font: inherit;
-  font-size: 2.08333vw;
-  line-height: 1;
-  color: var(--t-text);
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-
-.st .st__close:hover,
-.st .st__close:focus-visible {
-  color: var(--t-bright);
-}
-
 .st__col {
   display: flex;
   flex-direction: column;
-  width: 25.52083vw; /* 490 px */
+  width: 31.25vw; /* 600 px */
   min-height: 0;
 }
 
 .st__title {
   margin: 0 0 0.72917vw;
-  font-size: 1.04167vw; /* 20 px */
+  font-size: 1.25vw; /* 24 px */
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .st__list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35417vw; /* 6,8 px */
+  --gap: 0.52083vw; /* 10 px */
+  display: grid;
+  flex: 1;
+  /* ogni scheda prende un decimo dell'altezza: 10 ci stanno su qualunque schermo, e con meno giochi restano uguali */
+  grid-auto-rows: minmax(3vw, calc((100% - 9 * var(--gap)) / 10));
+  align-content: start;
+  gap: var(--gap);
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -68,12 +52,11 @@
 
 .st__item {
   display: grid;
-  flex: none;
-  grid-template-columns: 4.79167vw 1fr auto; /* copertina 92 px */
+  grid-template-columns: 5vw 1fr auto; /* copertina 96 px */
   align-items: center;
   gap: 0.72917vw;
-  padding: 0.26042vw 0.72917vw 0.26042vw 0.26042vw; /* schede basse: ne stanno 10 per colonna */
-  line-height: 1.15;
+  padding: 0.26042vw 0.72917vw 0.26042vw 0.26042vw;
+  line-height: 1.1;
   color: inherit;
   text-decoration: none;
   background: #0b0b0e;
@@ -103,13 +86,13 @@
 
 .st__name {
   overflow: hidden;
-  font-size: 0.9375vw; /* 18 px */
+  font-size: 1.14583vw; /* 22 px */
   white-space: nowrap;
   text-overflow: ellipsis; /* i titoli lunghi non allungano la scheda */
 }
 
 .st__genres {
-  font-size: 0.78125vw; /* 15 px */
+  font-size: 0.9375vw; /* 18 px */
   opacity: 0.7;
 }
 
@@ -123,7 +106,7 @@
 .st__was {
   display: flex;
   gap: 0.3125vw;
-  font-size: 0.78125vw;
+  font-size: 0.9375vw;
 }
 
 .st__was s {
@@ -135,7 +118,7 @@
 }
 
 .st__now {
-  font-size: 0.9375vw;
+  font-size: 1.14583vw;
   color: #66c0f4; /* azzurro di Steam */
 }
 

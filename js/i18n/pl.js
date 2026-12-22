@@ -213,7 +213,6 @@ window.TFS_I18N.strings["pl"] = {
   "tl.pickChapter": "Wybierz rozdział na osi, aby przeczytać streszczenie.",
   "tl.spoiler": "Zawiera spoilery, także zakończenie.",
   "tl.year": "Rok {n}",
-  "steam.close": "Zamknij",
   "steam.sale": "Bestsellery w promocji",
   "steam.gems": "Ukryte perełki indie",
   "steam.soon": "Ukryte perełki wkrótce się pojawią.",

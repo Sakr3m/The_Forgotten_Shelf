@@ -70,7 +70,6 @@
 
   function render() {
     els.box.setAttribute("aria-label", "Steam");
-    els.close.setAttribute("aria-label", t("steam.close"));
     els.gemsTitle.textContent = t("steam.gems");
     els.salesTitle.textContent = t("steam.sale");
     column(els.gems, gems, t(gems ? "steam.soon" : "steam.loading"));
@@ -116,10 +115,6 @@
     box.setAttribute("aria-modal", "true");
     box.tabIndex = -1;
     els.box = box;
-
-    els.close = make("button", "st__close", "\u00d7", box);
-    els.close.type = "button";
-    els.close.addEventListener("click", close);
 
     ["gems", "sales"].forEach(function (name) {
       var section = make("section", "st__col st__col--" + name, undefined, box);

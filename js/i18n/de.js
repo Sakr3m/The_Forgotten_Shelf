@@ -213,7 +213,6 @@ window.TFS_I18N.strings["de"] = {
   "tl.pickChapter": "Wähle ein Kapitel auf der Linie, um die Zusammenfassung zu lesen.",
   "tl.spoiler": "Enthält Spoiler, auch zum Ende.",
   "tl.year": "Jahr {n}",
-  "steam.close": "Schließen",
   "steam.sale": "Bestseller im Angebot",
   "steam.gems": "Versteckte Indie-Perlen",
   "steam.soon": "Die versteckten Perlen kommen bald.",

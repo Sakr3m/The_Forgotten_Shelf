@@ -213,7 +213,6 @@ window.TFS_I18N.strings["ko"] = {
   "tl.pickChapter": "타임라인에서 챕터를 선택하면 줄거리를 읽을 수 있습니다.",
   "tl.spoiler": "결말을 포함한 스포일러가 있습니다.",
   "tl.year": "{n}년",
-  "steam.close": "닫기",
   "steam.sale": "할인 중인 인기 판매작",
   "steam.gems": "숨은 인디 명작",
   "steam.soon": "숨은 명작이 곧 찾아옵니다.",

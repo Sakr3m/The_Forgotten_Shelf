@@ -214,7 +214,6 @@ window.TFS_I18N.strings["it"] = {
   "tl.pickChapter": "Scegli un capitolo sul filo per leggerne il riassunto.",
   "tl.spoiler": "Contiene spoiler, finale compreso.",
   "tl.year": "Anno {n}",
-  "steam.close": "Chiudi",
   "steam.sale": "I più venduti in saldo",
   "steam.gems": "Perle nascoste indie",
   "steam.soon": "Le perle nascoste stanno per arrivare.",

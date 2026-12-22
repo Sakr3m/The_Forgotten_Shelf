@@ -213,7 +213,6 @@ window.TFS_I18N.strings["fr"] = {
   "tl.pickChapter": "Choisissez un chapitre sur la ligne pour lire son résumé.",
   "tl.spoiler": "Contient des spoilers, fin comprise.",
   "tl.year": "An {n}",
-  "steam.close": "Fermer",
   "steam.sale": "Meilleures ventes en promo",
   "steam.gems": "Pépites indé méconnues",
   "steam.soon": "Les pépites arrivent bientôt.",

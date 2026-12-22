@@ -213,7 +213,6 @@ window.TFS_I18N.strings["zh-TW"] = {
   "tl.pickChapter": "在時間線上選擇章節，閱讀劇情概要。",
   "tl.spoiler": "含劇透（包括結局）。",
   "tl.year": "第{n}年",
-  "steam.close": "關閉",
   "steam.sale": "特價熱銷遊戲",
   "steam.gems": "獨立遊戲遺珠",
   "steam.soon": "遺珠即將上架。",

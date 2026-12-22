@@ -214,7 +214,6 @@ window.TFS_I18N.strings["en-US"] = {
   "tl.pickChapter": "Choose a chapter on the line to read its summary.",
   "tl.spoiler": "Contains spoilers, ending included.",
   "tl.year": "Year {n}",
-  "steam.close": "Close",
   "steam.sale": "Best sellers on sale",
   "steam.gems": "Hidden indie gems",
   "steam.soon": "The hidden gems are on their way.",
