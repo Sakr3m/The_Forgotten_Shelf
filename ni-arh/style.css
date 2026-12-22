@@ -203,7 +203,8 @@
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  gap: round(nearest, calc(0.52083 * var(--u)), 5px); /* 10 px */
+  /* tra una scritta e l'altra si vedono 45 px: 45 piu' l'altezza delle maiuscole, meno l'altezza della voce */
+  gap: calc(45px + 1.3 * var(--u) - round(nearest, calc(3.125 * var(--u)), 5px));
   opacity: 0;
   transition: opacity var(--fade-ms) ease;
 }
