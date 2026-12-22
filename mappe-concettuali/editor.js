@@ -14,19 +14,14 @@
   var fileInput = document.getElementById("cm-file");
   var ask = document.getElementById("cm-ask");
 
-  var STYLES = {
-    ink: { bg: "#ffffff", fill: "#ffffff", ink: "#161616", text: "#111111", line: "#444444" },
-    parch: { bg: "#e9dab0", fill: "#f6ebca", ink: "#4a3117", text: "#2e1c0a", line: "#6d4d2a" },
-    night: { bg: "#0d0c10", fill: "#1d1b18", ink: "#d9c58a", text: "#f4e7bd", line: "#a8905a" }
-  };
+  var ST = { bg: "#000000", line: "#ffffff" }; // la lavagna è sempre nera; riquadri, linee e scritte bianchi
   var COLORS = [null, "#b4553a", "#4f7a45", "#3d6f9e"];
-  var BRANCH = ["#b4553a", "#3d6f9e", "#4f7a45", "#8a5a9c", "#b07f25", "#2f8079"]; // rami della mappa mentale, a giro
   var FONT = '"Cormorant Garamond", Georgia, serif';
 
   function t(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
 
   // ---------- dati ----------
-  var state = { mode: "mind", style: "ink", docs: {} };
+  var state = { mode: "mind", docs: {} };
   var doc;                       // mappa in uso: { nodes: [{id,x,y,text,color,parent,side}], edges: [{id,a,b,label}], next, manual }
   var sel = null;                // { type: "node" | "edge", id }
   var view = { x: 0, y: 0, z: 1 };
@@ -69,7 +64,6 @@
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY));
-      if (s && STYLES[s.style]) state.style = s.style;
       if (s && s.mode === "concept") state.mode = "concept";
       ["mind", "concept"].forEach(function (m) {
         try { state.docs[m] = clean(s.docs[m], m); } catch (e) { /* si riparte vuota */ }
@@ -138,14 +132,8 @@
     return { w: Math.max(isRoot(n) ? 150 : 100, w + 36), h: lines.length * fs * 1.2 + 22, lines: lines, fs: fs };
   }
 
-  // colore di un concetto: quello scelto, altrimenti (mappa mentale) quello del suo ramo
-  function colorOf(n) {
-    if (COLORS[n.color]) return COLORS[n.color];
-    if (state.mode !== "mind" || !n.parent) return null;
-    var p = n;
-    while (node(p.parent) && node(p.parent).parent) p = node(p.parent);
-    return BRANCH[kids(p.parent).indexOf(p) % BRANCH.length];
-  }
+  // colore di un concetto: quello scelto, altrimenti quello della tipologia
+  function colorOf(n) { return COLORS[n.color] || null; }
 
   // ---------- disposizione ----------
   function layoutMind() {
@@ -310,19 +298,24 @@
   }
   function placeEdit() {
     if (!editing) return;
-    var x, y, w, h, fs;
+    var x, y, w, h, fs, radius;
     if (editing.node) {
       var n = node(editing.node), b = box(n);
-      x = n.x; y = n.y; w = Math.max(b.w, 180); h = b.h; fs = b.fs;
+      x = n.x; y = n.y; w = b.w; h = b.h; fs = b.fs; radius = state.mode === "mind" ? Math.min(b.h / 2, 24) : 8;
     } else {
       var m = middle(edge(editing.edge));
-      x = m.x; y = m.y; w = 180; h = 40; fs = 19;
+      x = m.x; y = m.y; w = 180; h = 36; fs = 19; radius = 8;
     }
     var k = scale(), p = toScreen(x, y);
     editBox.style.fontSize = Math.max(13, fs * k) + "px";
     editBox.style.width = Math.max(120, w * k) + "px";
-    editBox.style.height = "auto";
-    editBox.style.height = Math.max(h * k, editBox.scrollHeight + 4) + "px";
+    editBox.style.borderRadius = radius * k + "px";
+    // alto come il riquadro sotto, con il testo al centro
+    editBox.style.padding = "0 6px";
+    editBox.style.height = "0px";
+    var text = editBox.scrollHeight, height = Math.max(h * k, text + 4);
+    editBox.style.height = height + "px";
+    editBox.style.paddingTop = Math.max(0, (height - 4 - text) / 2) + "px";
     editBox.style.left = (p.x - editBox.offsetWidth / 2) + "px";
     editBox.style.top = (p.y - editBox.offsetHeight / 2) + "px";
   }
@@ -414,7 +407,6 @@
 
   // disegna la mappa (usata sia a video sia per l'immagine da scaricare); ui = selezione e maniglie
   function paint(c, ui) {
-    var st = STYLES[state.style];
     c.lineCap = "round";
     c.lineJoin = "round";
     c.textAlign = "center";
@@ -425,7 +417,7 @@
         if (!p) return;
         var side = n.x < p.x ? -1 : 1;
         var x1 = p.x + side * (p.parent ? box(p).w / 2 : 0), x2 = n.x - side * box(n).w / 2, mx = (x1 + x2) / 2;
-        c.strokeStyle = colorOf(n) || st.line;
+        c.strokeStyle = colorOf(n) || ST.line;
         c.lineWidth = p.parent ? 3 : 5;
         c.beginPath();
         c.moveTo(x1, p.y);
@@ -436,7 +428,7 @@
     doc.edges.forEach(function (e) {
       var p = ends(e), on = ui && sel && sel.type === "edge" && sel.id === e.id;
       var a = Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x);
-      c.strokeStyle = c.fillStyle = st.line;
+      c.strokeStyle = c.fillStyle = ST.line;
       c.lineWidth = on ? 4 : 2;
       c.beginPath();
       c.moveTo(p[0].x, p[0].y);
@@ -452,9 +444,9 @@
         var m = middle(e), text = e.label || "…";
         c.font = "italic 700 19px " + FONT;
         var w = c.measureText(text).width + 14;
-        c.fillStyle = st.bg;
+        c.fillStyle = ST.bg;
         c.fillRect(m.x - w / 2, m.y - 13, w, 26);
-        c.fillStyle = st.text;
+        c.fillStyle = ST.line;
         c.fillText(text, m.x, m.y);
       }
     });
@@ -462,9 +454,9 @@
       var b = box(n), color = colorOf(n), on = ui && sel && sel.type === "node" && sel.id === n.id;
       var x = n.x - b.w / 2, y = n.y - b.h / 2;
       roundRect(c, x, y, b.w, b.h, state.mode === "mind" ? Math.min(b.h / 2, 24) : 8);
-      c.fillStyle = st.fill;
+      c.fillStyle = ST.bg;
       c.fill();
-      c.strokeStyle = color || st.ink;
+      c.strokeStyle = color || ST.line;
       c.lineWidth = isRoot(n) ? 4 : 2.5;
       c.stroke();
       if (on) {
@@ -474,7 +466,7 @@
         c.stroke();
         c.setLineDash([]);
       }
-      c.fillStyle = st.text;
+      c.fillStyle = ST.line;
       c.globalAlpha = n.text ? 1 : 0.45;
       c.font = "700 " + b.fs + "px " + FONT;
       b.lines.forEach(function (line, i) { c.fillText(line, n.x, n.y + (i - (b.lines.length - 1) / 2) * b.fs * 1.2); });
@@ -486,9 +478,9 @@
       var h = handlePos(s);
       c.beginPath();
       c.arc(h.x, h.y, 12, 0, Math.PI * 2);
-      c.fillStyle = st.ink;
+      c.fillStyle = ST.line;
       c.fill();
-      c.strokeStyle = st.bg;
+      c.strokeStyle = ST.bg;
       c.lineWidth = 2.5;
       c.beginPath();
       if (state.mode === "mind") { c.moveTo(h.x - 6, h.y); c.lineTo(h.x + 6, h.y); c.moveTo(h.x, h.y - 6); c.lineTo(h.x, h.y + 6); }
@@ -497,7 +489,7 @@
     }
     if (ui && drag && drag.kind === "link" && drag.moved) {
       var from = node(drag.id), start = border(from, drag.to.x, drag.to.y);
-      c.strokeStyle = st.line;
+      c.strokeStyle = ST.line;
       c.lineWidth = 2;
       c.setLineDash([8, 6]);
       c.beginPath();
@@ -518,7 +510,7 @@
       if (!W || !H) return;
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
       g.setTransform(1, 0, 0, 1, 0, 0);
-      g.fillStyle = STYLES[state.style].bg;
+      g.fillStyle = ST.bg;
       g.fillRect(0, 0, W, H);
       var k = scale() * dpr;
       g.setTransform(k, 0, 0, k, W / 2 - view.x * k, H / 2 - view.y * k);
@@ -659,7 +651,6 @@
     buttons.forEach(function (b) {
       var act = b.getAttribute("data-act");
       if (b.hasAttribute("data-mode")) b.setAttribute("aria-checked", b.getAttribute("data-mode") === state.mode);
-      if (b.hasAttribute("data-style")) b.setAttribute("aria-checked", b.getAttribute("data-style") === state.style);
       if (b.hasAttribute("data-color")) {
         b.disabled = !n;
         if (n) b.setAttribute("aria-checked", +b.getAttribute("data-color") === n.color);
@@ -700,7 +691,7 @@
     c.width = Math.round(w * k);
     c.height = Math.round(h * k);
     var cg = c.getContext("2d");
-    cg.fillStyle = STYLES[state.style].bg;
+    cg.fillStyle = ST.bg;
     cg.fillRect(0, 0, c.width, c.height);
     cg.setTransform(k, 0, 0, k, (pad - r.x1) * k, (pad - r.y1) * k);
     paint(cg, false);
@@ -739,7 +730,6 @@
       closeEdit(true);
       if (b.disabled) return;
       if (b.hasAttribute("data-mode")) return setMode(b.getAttribute("data-mode"));
-      if (b.hasAttribute("data-style")) { state.style = b.getAttribute("data-style"); return changed(); }
       if (b.hasAttribute("data-color")) {
         var n = selNode();
         if (n) { remember(); n.color = +b.getAttribute("data-color"); changed(); }
