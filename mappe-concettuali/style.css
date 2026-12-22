@@ -16,8 +16,8 @@
 
 .cm__map {
   display: block;
-  width: 83.33333vw; /* 1600 px: le misure qui sotto sono in unità del disegno */
-  height: 31.25vw;
+  width: 70.83333vw; /* 1360 px (il disegno è 1600 x 600: scala 0,85) */
+  height: 26.5625vw; /* 510 px */
   overflow: visible;
 }
 
@@ -97,7 +97,7 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
   top: 100%;
   left: 0;
   right: 0;
-  margin-top: 1.04167vw;
+  margin-top: -4.01042vw; /* il disegno ha vuoto in fondo e il suggerimento ha il suo spazio: la scritta sta a circa 45 px dai medaglioni */
   display: flex;
   justify-content: center;
   transition: opacity var(--fade-ms, 1000ms) ease;
