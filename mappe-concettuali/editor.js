@@ -140,7 +140,7 @@
   }
 
   // ---------- disposizione ----------
-  // albero che cresce di lato (horiz) o in su/giù; dir = 1 destra o basso, -1 sinistra o alto
+  // albero che cresce di lato (horiz; dir = 1 destra, -1 sinistra) o verso il basso
   function grow(parent, children, dir, horiz) {
     var gap = horiz ? 18 : 30;
     function span(n) {
@@ -163,13 +163,11 @@
   function layoutMind() {
     var r = root(), kind = doc.layout || "sides", branches = kids(r.id);
     r.x = 0; r.y = 0;
-    if (kind === "sides" || kind === "right" || kind === "left") {
-      if (kind !== "sides") branches.forEach(function (k) { k.side = kind === "right" ? 1 : -1; });
+    if (kind === "sides" || kind === "right") {
+      if (kind === "right") branches.forEach(function (k) { k.side = 1; });
       [1, -1].forEach(function (side) { grow(r, branches.filter(function (k) { return k.side === side; }), side, true); });
-    } else if (kind === "down" || kind === "up") {
-      grow(r, branches, kind === "down" ? 1 : -1, false);
-    } else if (kind === "cross") {
-      for (var d = 0; d < 4; d++) grow(r, branches.filter(function (k, i) { return i % 4 === d; }), d % 2 ? -1 : 1, d < 2);
+    } else if (kind === "down") {
+      grow(r, branches, 1, false);
     } else if (kind === "radial") {
       var leaves = function (n) { return kids(n.id).reduce(function (sum, k) { return sum + leaves(k); }, 0) || 1; };
       (function spread(n, from, to, depth) {
@@ -183,15 +181,6 @@
           at += part;
         });
       })(r, -Math.PI / 2, Math.PI * 1.5, 1);
-    } else if (kind === "timeline") {
-      var x = box(r).w / 2 + 40;
-      branches.forEach(function (c, i) {
-        var dir = i % 2 ? 1 : -1, sub = kids(c.id), w = box(c).w;
-        sub.forEach(function (k) { w = Math.max(w, box(k).w); });
-        c.side = 1; c.x = x + w / 2; c.y = dir * 90;
-        sub.forEach(function (k, j) { k.side = 1; k.x = c.x; k.y = c.y + dir * 70 * (j + 1); });
-        x += w * 0.6 + 60;
-      });
     } else { // elenco rientrato
       var y = box(r).h / 2 + 35, left = -box(r).w / 2;
       (function list(n, depth) {
@@ -448,13 +437,7 @@
   }
 
   function branch(c, p, n) {
-    var kind = doc.layout || "sides", pb = box(p), nb = box(n), horiz = true;
-    if (kind === "down" || kind === "up" || kind === "timeline") horiz = false;
-    if (kind === "cross") {
-      var top = n;
-      while (node(top.parent) && node(top.parent).parent) top = node(top.parent);
-      horiz = kids(top.parent).indexOf(top) % 4 < 2;
-    }
+    var kind = doc.layout || "sides", pb = box(p), nb = box(n), horiz = kind !== "down";
     c.strokeStyle = ST.line;
     c.lineWidth = p.parent ? 3 : 4;
     c.beginPath();
@@ -473,12 +456,9 @@
       c.moveTo(x1, p.y);
       c.bezierCurveTo(mx, p.y, mx, n.y, x2, n.y);
     } else {
-      var up = n.y < p.y ? -1 : 1;
-      var x3 = kind === "timeline" && !p.parent ? p.x + pb.w / 2 : p.x;
-      var y1 = kind === "timeline" && !p.parent ? p.y : p.y + up * pb.h / 2, y2 = n.y - up * nb.h / 2, my = (y1 + y2) / 2;
-      c.moveTo(x3, y1);
-      if (kind === "timeline" && !p.parent) c.quadraticCurveTo(n.x, y1, n.x, y2);
-      else c.bezierCurveTo(x3, my, n.x, my, n.x, y2);
+      var y1 = p.y + pb.h / 2, y2 = n.y - nb.h / 2, my = (y1 + y2) / 2;
+      c.moveTo(p.x, y1);
+      c.bezierCurveTo(p.x, my, n.x, my, n.x, y2);
     }
     c.stroke();
   }
