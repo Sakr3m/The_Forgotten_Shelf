@@ -1,4 +1,4 @@
-/* Prova del generatore di fumetti: per ora solo il bivio fra Vignetta e Personaggi. Misure in vw, riferimento 1920 px. */
+/* Prova del generatore di fumetti: bivio fra Vignetta e Personaggi. Misure in vw, riferimento 1920 px. */
 .pv__h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .pv__choice,
@@ -43,5 +43,65 @@
 }
 .pv__tab { width: 13.02083vw; height: 2.60417vw; font-size: 0.9375vw; }
 .pv__tab[aria-current="true"] { color: #000; background: var(--t-main); }
+
+/* colonne e tela: da 250 a 950 px */
+.pv__col {
+  position: fixed;
+  top: 13.02083vw; /* 250 */
+  width: 18.22917vw; /* 350 */
+  max-height: 36.45833vw; /* 700 */
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52083vw; /* 10 */
+}
+.pv__col--left { left: 2.60417vw; }
+.pv__col--right { right: 2.60417vw; }
+.pv__stage {
+  position: fixed;
+  top: 13.02083vw;
+  left: 20.83333vw; /* 400 */
+  right: 20.83333vw;
+  height: 36.45833vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pv__canvas { display: block; width: 57.29167vw; height: auto; touch-action: none; }
+.pv__canvas--cast { width: 41.66667vw; }
+
+.pv__group { display: flex; flex-direction: column; gap: 0.52083vw; }
+.pv__row { display: flex; align-items: center; gap: 0.52083vw; }
+.pv__title {
+  margin: 0.52083vw 0 0;
+  font-family: "Cormorant Garamond", var(--serif);
+  font-size: 1.04167vw;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-text);
+}
+.pv__label, .pv__note { margin: 0; font-size: 0.83333vw; color: var(--t-text); }
+.pv__label { flex: 0 0 6.25vw; }
+.pv__field, .pv__btn {
+  box-sizing: border-box;
+  min-height: 1.82292vw; /* 35 */
+  font: inherit;
+  font-size: 0.83333vw;
+  color: var(--t-text);
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(var(--t-main-rgb), 0.55);
+  padding: 0 0.52083vw;
+}
+.pv__field { flex: 1 1 auto; min-width: 0; }
+.pv__field--seed { text-align: center; }
+textarea.pv__field { padding: 0.52083vw; resize: none; }
+.pv__btn { flex: 1 0 auto; cursor: pointer; }
+.pv__btn--small { flex: 0 0 2.60417vw; }
+.pv__btn:hover, .pv__btn:focus-visible { border-color: var(--t-light); }
+.pv__btn:disabled { opacity: 0.4; cursor: default; }
+.pv__btn[aria-pressed="true"] { color: #000; background: var(--t-main); }
+.pv__list { display: flex; flex-wrap: wrap; gap: 0.26042vw; max-height: 7.8125vw; overflow-y: auto; font-size: 0.83333vw; color: var(--t-text); }
+.pv__range { flex: 1 1 auto; min-width: 0; accent-color: var(--t-main); }
+.pv__check { width: 1.04167vw; height: 1.04167vw; accent-color: var(--t-main); }
 
 .is-mobile .pv__choice, .is-mobile .pv__part { display: none; }
