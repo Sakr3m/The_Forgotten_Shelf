@@ -17,7 +17,7 @@
 
   var genres = [];
   var games = [];
-  var genreId = "all"; // "all" = tutti i generi, con i giochi raggruppati
+  var genreId = "all"; // "all" = tutti i generi, in un unico elenco
   var gameId = null;
   var theoryIdx = -1;
 
@@ -57,7 +57,7 @@
   function gameOf(id) { return games.filter(function (g) { return g.id === id; })[0]; }
   function sortedGames(genre) {
     var coll = new Intl.Collator(document.documentElement.lang || "en");
-    return games.filter(function (g) { return g.genere === genre; }).sort(function (a, b) { return coll.compare(L(a.nome), L(b.nome)); });
+    return games.filter(function (g) { return genre === "all" || g.genere === genre; }).sort(function (a, b) { return coll.compare(L(a.nome), L(b.nome)); });
   }
 
   /* ---------- stato: empty | pick (scegli un gioco) | sky (costellazione) | read (testo) ---------- */
@@ -110,16 +110,7 @@
 
   function renderList() {
     els.plist.textContent = "";
-    if (genreId !== "all") { sortedGames(genreId).forEach(addRow); return; }
-    sortedGenres().forEach(function (genre) {
-      var list = sortedGames(genre.id);
-      if (!list.length) return;
-      var h = document.createElement("h3");
-      h.className = "tv__group";
-      h.textContent = L(genre.nome);
-      els.plist.appendChild(h);
-      list.forEach(addRow);
-    });
+    sortedGames(genreId).forEach(addRow);
   }
 
   /* ---------- costellazione ---------- */

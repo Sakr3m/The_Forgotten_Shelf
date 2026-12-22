@@ -216,18 +216,6 @@ body:lang(ko) .tv__phrase {
 
 .tv__petal { height: 2.34375vw; padding: 0 1.04167vw; font-size: 0.9375vw; } /* 45, 20 e 18 px */
 
-/* titoletto del genere quando si vedono tutti */
-.tv__group {
-  margin: 1.30208vw 0 0; /* 25 px */
-  padding: 0 0.52083vw;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 0.78125vw;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--t-soft);
-}
-.tv__group:first-child { margin-top: 0; }
-
 /* Lista dei giochi: nomi uno sotto l'altro, separati da un filetto */
 .tv__row {
   display: block;
@@ -703,5 +691,4 @@ body:lang(ko) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__co
 .tv__ui.is-flipped .tv__panel { left: 79.16667vw; }
 .tv__ui.is-flipped ~ .tv__opts { left: 2.60417vw; }
 .tv__ui.is-flipped ~ .tv__opts .tv__look { flex-direction: row-reverse; }
-.tv__ui.is-flipped .tv__row,
-.tv__ui.is-flipped .tv__group { text-align: right; }
+.tv__ui.is-flipped .tv__row { text-align: right; }
