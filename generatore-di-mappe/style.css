@@ -342,8 +342,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
 }
 
-/* sotto Genera e Modifica la riga sta alla stessa distanza che ha sotto le scritte dei pallini (30 px visibili) */
-.mg__gen + .mg__sep { margin-top: calc(30 * var(--v)); }
+/* sotto Genera e Modifica il primo titolo, senza riga: 30 px visibili */
+.mg__gen + .mg__opt-title { margin-top: calc(22 * var(--v)); }
 
 /* domanda prima di buttare via i ritocchi */
 .mg__ask {
