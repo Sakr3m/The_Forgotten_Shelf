@@ -109,7 +109,7 @@
       .then(render);
   }
 
-  function build(root, close) {
+  function build(root) {
     var box = make("div", "st__box", undefined, root);
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
@@ -122,14 +122,12 @@
       els[name] = make("div", "st__list", undefined, section);
     });
     // anche il vuoto tra le due colonne è sfondo: un clic lì chiude
-    box.addEventListener("click", function (e) {
-      if (e.target === box) close();
-    });
     return box;
   }
 
   window.TFS_OVERLAY({
     button: "steam",
+    onlyButton: true, // niente chiusura con clic sul nero o Esc
     className: "st",
     enabled: cfg.enabled,
     build: build,

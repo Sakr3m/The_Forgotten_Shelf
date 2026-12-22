@@ -1,6 +1,6 @@
 /* Comportamento in comune delle finestre che si aprono sopra la pagina (Timeline, Steam).
    TFS_OVERLAY(o) accende il pulsante, costruisce la finestra alla prima apertura, rende inattivo il resto della pagina,
-   chiude con Esc, con un clic sullo sfondo scurito o ripremendo il pulsante. Entra ed esce in dissolvenza.
+   chiude con Esc, con un clic sullo sfondo scurito o ripremendo il pulsante (con onlyButton solo così). Entra ed esce in dissolvenza.
    Le finestre stanno sopra a tutto: finché una è aperta si vede solo il suo pulsante (gli altri, lingua, lettore
    e barra in basso sono nascosti, vedi css/base.css), quindi non se ne possono aprire due insieme.
 
@@ -11,7 +11,8 @@
      render: function (),            // ridisegna i testi (all'apertura e al cambio di lingua)
      opened: function (),            // facoltativo, a ogni apertura
      closed: function (),            // facoltativo
-     className: classe della finestra
+     className: classe della finestra,
+     onlyButton: true = si chiude solo ripremendo il pulsante (facoltativo)
    }
    Con il pulsante spento, "?<button>=anteprima" in fondo all'indirizzo lo accende solo per chi lo scrive. */
 
@@ -50,11 +51,11 @@ window.TFS_OVERLAY = function (o) {
     root.hidden = true;
     focusEl = o.build(root, close);
     root.addEventListener("click", function (e) {
-      if (e.target === root) close(); // clic sullo sfondo
+      if (e.target === root && !o.onlyButton) close(); // clic sullo sfondo
       e.stopPropagation();            // la pagina sotto non deve reagire
     });
     root.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") close();
+      if (e.key === "Escape" && !o.onlyButton) close();
       e.stopPropagation();
     });
     document.body.appendChild(root);
@@ -95,7 +96,7 @@ window.TFS_OVERLAY = function (o) {
     toggle();
   });
   btn.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && isOpen) {
+    if (e.key === "Escape" && isOpen && !o.onlyButton) {
       e.stopPropagation();
       close();
     }
