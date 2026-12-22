@@ -214,8 +214,9 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 }
 .cm__opt-title:has(+ .cm__look) { transition: opacity 0.25s ease; }
 .cm__opt-title:has(+ .cm__look .cm__palette.is-open) { opacity: 0.15; }
-/* lati scambiati: la fila si rovescia e la freccia resta dalla parte del bordo */
-.cm.is-flipped .cm__look { flex-direction: row-reverse; }
+/* lati scambiati: tutte le file si rovesciano, così chi stava all'esterno resta all'esterno */
+.cm.is-flipped .cm__look,
+.cm.is-flipped .cm__pals { flex-direction: row-reverse; }
 .cm__opts .cm__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
 /* freccia sempre verso l'esterno: a destra quando Genera sta a sinistra, e viceversa */
 .cm__to-left, .cm.is-flipped .cm__to-right { display: none; }

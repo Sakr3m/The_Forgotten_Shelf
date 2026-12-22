@@ -15,6 +15,7 @@
   var ask = document.getElementById("cm-ask");
 
   var ST = { bg: "#000000", line: "#ffffff" }; // la lavagna è sempre nera; riquadri, linee e scritte bianchi
+  var panning = false; // pulsante Sposta (vetrina): si trascina e si ingrandisce la mappa senza modificarla
   var FONT = '"Cormorant Garamond", Georgia, serif';
 
   var EXAMPLES = window.TFS_CM_EXAMPLES;
@@ -598,8 +599,14 @@
   }
 
   canvas.addEventListener("pointerdown", function (ev) {
-    if (!isFull()) return;
     if (ev.button > 1) return;
+    if (!isFull()) { // nella vetrina si trascina soltanto, e solo col pulsante Sposta acceso
+      if (!panning) return;
+      ev.preventDefault();
+      canvas.setPointerCapture(ev.pointerId);
+      drag = { kind: "pan", x: ev.clientX, y: ev.clientY, moved: false, vx: view.x, vy: view.y };
+      return;
+    }
     // il mouse sulla lavagna non deve spostare il fuoco: il riquadro di testo appena aperto resta aperto
     ev.preventDefault();
     if (editing) closeEdit(true);
@@ -634,7 +641,7 @@
   });
 
   canvas.addEventListener("pointermove", function (ev) {
-    if (!isFull()) { canvas.style.cursor = "default"; return; }
+    if (!isFull() && !drag) { canvas.style.cursor = panning ? "grab" : "default"; return; }
     var p = point(ev);
     if (!drag) {
       var s = selNode();
@@ -685,7 +692,7 @@
   });
 
   canvas.addEventListener("wheel", function (ev) {
-    if (!isFull()) return;
+    if (!isFull() && !panning) return;
     ev.preventDefault();
     var before = point(ev);
     view.z = Math.max(0.2, Math.min(3, view.z * Math.exp(-ev.deltaY * 0.0012)));
@@ -709,6 +716,7 @@
       if (act === "sibling") { b.hidden = !mind; b.disabled = !n || !n.parent; }
       if (act === "link") { b.hidden = mind; b.disabled = doc.nodes.length < 1; b.setAttribute("aria-pressed", linking); }
       if (act === "delete") b.disabled = !sel || !!(n && isRoot(n));
+      if (act === "move") b.setAttribute("aria-pressed", panning);
       if (act === "undo") b.disabled = !history[state.mode].length;
     });
     Array.prototype.forEach.call(exBox.children, function (b, i) { b.setAttribute("aria-checked", doc.ex === i); });
@@ -828,6 +836,7 @@
       center();
     },
     center: center,
+    move: function () { panning = !panning; canvas.style.cursor = "default"; refresh(); },
     undo: function () { travel(history, future); },
     save: function () {
       download(new Blob([JSON.stringify({ app: "tfs-cm", v: 1, mode: state.mode, doc: doc })], { type: "application/json" }), state.mode === "mind" ? "mind-map.json" : "concept-map.json");

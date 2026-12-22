@@ -310,8 +310,9 @@ html:not(.fonts-loading) .mg__r .mg__l {
 }
 .mg__opt-title:has(+ .mg__look) { transition: opacity 0.25s ease; }
 .mg__opt-title:has(+ .mg__look .mg__palette.is-open) { opacity: 0.15; }
-/* lati scambiati: la fila si rovescia e la freccia resta dalla parte del bordo */
-.mg.is-flipped .mg__look { flex-direction: row-reverse; }
+/* lati scambiati: tutte le file si rovesciano, così chi stava all'esterno resta all'esterno */
+.mg.is-flipped .mg__look,
+.mg.is-flipped .mg__pals { flex-direction: row-reverse; }
 .mg__opts .mg__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
 /* freccia sempre verso l'esterno: a destra quando Genera sta a sinistra, e viceversa */
 .mg__to-left, .mg.is-flipped .mg__to-right { display: none; }
