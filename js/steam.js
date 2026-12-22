@@ -121,7 +121,6 @@
       els[name + "Title"] = make("h2", "st__title", undefined, section);
       els[name] = make("div", "st__list", undefined, section);
     });
-    // anche il vuoto tra le due colonne è sfondo: un clic lì chiude
     return box;
   }
 
