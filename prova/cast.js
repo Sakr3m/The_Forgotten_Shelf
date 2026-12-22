@@ -1,27 +1,65 @@
-// Parte "Personaggi": si compone con un seme per parte e si salva nell'archivio.
+// Parte "Personaggi": si sceglie la libreria, si compone parte per parte e si salva nell'archivio.
 (function () {
-  const C = window.PV_CHARACTER, S = window.PV_STORE;
+  const C = window.PV_CHARACTER, S = window.PV_STORE, L = window.PV_LIBS, PL = window.PV_PEEPS_LIB;
   const $ = (id) => document.getElementById(id);
   const canvas = $("pc-canvas"), ctx = canvas.getContext("2d");
   const freshSeeds = () => Object.fromEntries(C.PARTS.map(([k]) => [k, C.newSeed()]));
-  let current = S.load("draft", { id: null, name: "", seeds: freshSeeds() });
+  const freshPicks = () => Object.fromEntries(PL.PARTS.map(([key]) => [key, PL.random(key)]));
+  const fresh = (lib) => ({ id: null, name: "", lib, seeds: freshSeeds(), picks: freshPicks() });
+  const complete = (c) => Object.assign(fresh(L.libOf(c)), c); // completa i salvataggi fatti prima delle librerie
+  let current = complete(S.load("draft", {}));
 
-  const code = (seeds) => C.PARTS.map(([k]) => seeds[k]).join("-");
-
-  const inputs = {};
-  for (const [k, label] of C.PARTS) {
-    const row = document.createElement("div");
-    row.className = "pv__row";
-    row.innerHTML = `<span class="pv__label">${label}</span><input class="pv__field pv__field--seed" type="number" min="0" aria-label="Seme ${label}"><button class="pv__btn pv__btn--small" type="button" aria-label="Nuovo seme ${label}">⟳</button>`;
-    inputs[k] = row.querySelector("input");
-    inputs[k].addEventListener("change", () => { current.seeds[k] = Math.abs(parseInt(inputs[k].value, 10) || 0); render(); });
-    row.querySelector("button").addEventListener("click", () => { current.seeds[k] = C.newSeed(); render(); });
-    $("pc-parts").append(row);
+  // codice: sei semi per il disegno a codice, "P" e gli indici dei pezzi per Open Peeps
+  const code = () => current.lib === "peeps"
+    ? "P-" + PL.PARTS.map(([key]) => current.picks[key]).join("-")
+    : C.PARTS.map(([key]) => current.seeds[key]).join("-");
+  function readCode(text) {
+    const peeps = /^p-/i.test(text.trim());
+    const n = text.trim().replace(/^p-/i, "").split("-").map((v) => parseInt(v, 10));
+    const parts = peeps ? PL.PARTS : C.PARTS;
+    if (n.length !== parts.length || !n.every((v) => v >= 0)) return;
+    current.lib = peeps ? "peeps" : "code";
+    parts.forEach(([key, , list], i) => { if (peeps) current.picks[key] = n[i] % list.length; else current.seeds[key] = n[i]; });
   }
 
+  // le righe delle parti cambiano con la libreria
+  const controls = {};
+  function rows() {
+    const box = $("pc-parts");
+    box.textContent = "";
+    for (const key in controls) delete controls[key];
+    const peeps = current.lib === "peeps";
+    for (const [key, label, list] of peeps ? PL.PARTS : C.PARTS) {
+      const row = document.createElement("div");
+      row.className = "pv__row";
+      row.innerHTML = `<span class="pv__label">${label}</span>` + (peeps
+        ? `<select class="pv__field" aria-label="${label}"></select>`
+        : `<input class="pv__field pv__field--seed" type="number" min="0" aria-label="Seme ${label}">`) +
+        `<button class="pv__btn pv__btn--small" type="button" aria-label="Cambia ${label}">⟳</button>`;
+      const control = row.querySelector("select, input");
+      if (peeps) S.fill(control, list.map((name, i) => [i, name || "Nessuno"]));
+      control.addEventListener("change", () => {
+        if (peeps) current.picks[key] = +control.value; else current.seeds[key] = Math.abs(parseInt(control.value, 10) || 0);
+        render();
+      });
+      row.querySelector("button").addEventListener("click", () => {
+        if (peeps) current.picks[key] = (current.picks[key] + 1) % list.length; else current.seeds[key] = C.newSeed();
+        render();
+      });
+      controls[key] = control;
+      box.append(row);
+    }
+    for (const b of $("pc-libs").children) b.setAttribute("aria-pressed", b.dataset.lib === current.lib);
+    $("pc-note").textContent = L.LIBS[current.lib].note;
+    $("pc-style-row").hidden = peeps;
+  }
+  let shown = null; // libreria di cui sono in pagina le righe
+
   function render() {
-    for (const [k] of C.PARTS) inputs[k].value = current.seeds[k];
-    $("pc-code").value = code(current.seeds);
+    if (shown !== current.lib) { rows(); shown = current.lib; }
+    const values = current.lib === "peeps" ? current.picks : current.seeds;
+    for (const key in controls) controls[key].value = values[key];
+    $("pc-code").value = code();
     $("pc-name").value = current.name;
     sheet();
     S.save("draft", current);
@@ -29,10 +67,10 @@
 
   // scheda del personaggio: primo piano in alto, sotto fronte, tre quarti e retro
   function sheet() {
-    const t = C.traits(current.seeds), pose = $("pc-pose").value, mood = $("pc-mood").value, style = $("pc-style").value;
+    L.limit(current.lib, $("pc-pose"));
+    const t = L.traits(current), pose = $("pc-pose").value, mood = $("pc-mood").value, style = $("pc-style").value;
     ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    C.limit(style, $("pc-pose"));
-    if (style === "peeps") { // disegni pronti: solo di fronte, quindi figura grande e primo piano
+    if (current.lib === "peeps") { // una sola vista: figura grande e primo piano
       ctx.save(); ctx.translate(220, 670); ctx.scale(1.4, 1.4); C.draw(ctx, t, { pose, mood, style }); ctx.restore();
       ctx.save(); ctx.beginPath(); ctx.rect(470, 25, 305, 330); ctx.clip();
       ctx.fillStyle = "#fff"; ctx.fillRect(470, 25, 305, 330);
@@ -65,9 +103,9 @@
     if (!S.cast.length) box.textContent = "Ancora nessuno.";
     for (const c of S.cast) {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "pv__btn"; b.textContent = c.name;
+      b.type = "button"; b.className = "pv__btn"; b.textContent = c.name; b.title = L.LIBS[L.libOf(c)].name;
       b.setAttribute("aria-pressed", c.id === current.id);
-      b.addEventListener("click", () => { current = JSON.parse(JSON.stringify(c)); render(); list(); });
+      b.addEventListener("click", () => { current = complete(JSON.parse(JSON.stringify(c))); render(); list(); });
       box.append(b);
     }
   }
@@ -84,12 +122,19 @@
   }
 
   $("pc-name").addEventListener("input", () => { current.name = $("pc-name").value; });
-  $("pc-code").addEventListener("change", () => {
-    const n = $("pc-code").value.split("-").map((v) => parseInt(v, 10));
-    if (n.length === C.PARTS.length && n.every(Number.isFinite)) C.PARTS.forEach(([k], i) => { current.seeds[k] = n[i]; });
-    render();
-  });
-  $("pc-all").addEventListener("click", () => { current = { id: null, name: "", seeds: freshSeeds() }; render(); list(); });
+  $("pc-code").addEventListener("change", () => { readCode($("pc-code").value); render(); });
+  $("pc-all").addEventListener("click", () => { current = fresh(current.lib); render(); list(); });
+  for (const [key, lib] of Object.entries(L.LIBS)) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "pv__btn"; b.textContent = lib.name; b.dataset.lib = key; b.disabled = !lib.ready;
+    if (!lib.ready) b.textContent += " · in arrivo";
+    b.addEventListener("click", () => {
+      if (current.lib === key) return;
+      current.lib = key; current.id = null; current.name = ""; // cambiando libreria è un altro personaggio
+      render(); list();
+    });
+    $("pc-libs").append(b);
+  }
   $("pc-save").addEventListener("click", () => save(false));
   $("pc-copy").addEventListener("click", () => save(true));
   $("pc-delete").addEventListener("click", () => {

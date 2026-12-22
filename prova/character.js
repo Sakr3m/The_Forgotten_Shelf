@@ -71,8 +71,7 @@
   const STYLES = {
     manga:  { name: "Manga",  color: false, line: 2.6, head: 1,    width: 1,    legs: 1,    eyeW: 1,    eyeH: 1,    jaw: 0,    chin: 0 },
     comic:  { name: "Comic",  color: true,  line: 3.8, head: 0.84, width: 1.2,  legs: 1.08, eyeW: 0.78, eyeH: 0.62, jaw: 0.4,  chin: 5, shade: "rgba(20,10,40,0.34)", blur: 0 },
-    manhwa: { name: "Manhwa", color: true,  line: 1.7, head: 0.86, width: 0.9,  legs: 1.2,  eyeW: 0.98, eyeH: 0.8,  jaw: -0.2, chin: 7, shade: "rgba(120,60,110,0.22)", blur: 4 },
-    peeps:  { name: "Open Peeps (disegnato)", color: false, drawn: true }
+    manhwa: { name: "Manhwa", color: true,  line: 1.7, head: 0.86, width: 0.9,  legs: 1.2,  eyeW: 0.98, eyeH: 0.8,  jaw: -0.2, chin: 7, shade: "rgba(120,60,110,0.22)", blur: 4 }
   };
   const VIEWS = { front: "Fronte", side: "Tre quarti", back: "Retro" };
   const SKIN = ["#ffe3c9", "#f6cba3", "#dca577", "#ab744c", "#74492f"];
@@ -85,7 +84,7 @@
 
   // t = traits(semi); o = { pose, mood, view, style, px }. px = pixel per unità (serve allo spessore delle linee)
   function draw(ctx, t, o) {
-    if (o.style === "peeps") return window.PV_PEEPS_STYLE.draw(ctx, t, o); // pezzi disegnati: vedi peeps.js
+    if (t.lib === "peeps") return window.PV_PEEPS_LIB.draw(ctx, t, o); // personaggio di un'altra libreria: vedi peeps.js
     const P = POSES[o.pose] || POSES.stand, mood = o.mood || "neutral";
     const st = STYLES[o.style] || STYLES.manga;
     const view = VIEWS[o.view] ? o.view : "side", back = view === "back", front = view === "front";
@@ -301,11 +300,5 @@
     return { head: [hx * t.body.h * (back ? -1 : 1), hy * t.body.h] };
   }
 
-  function limit(style, poseSelect, viewSelect) {
-    const drawn = style === "peeps", have = drawn ? window.PV_PEEPS_STYLE.poses : null;
-    for (const opt of poseSelect.options) opt.disabled = drawn && !have.includes(opt.value);
-    if (viewSelect) viewSelect.disabled = drawn;
-  }
-
-  window.PV_CHARACTER = { limit, PARTS, POSES, MOODS, STYLES, VIEWS, rng, newSeed, traits, draw, tone };
+  window.PV_CHARACTER = { PARTS, POSES, MOODS, STYLES, VIEWS, rng, newSeed, traits, draw, tone };
 })();

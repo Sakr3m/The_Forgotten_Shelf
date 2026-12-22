@@ -1,17 +1,18 @@
 // Parte "Vignetta": scena, personaggi presi dall'archivio, effetti e testi.
 (function () {
-  const C = window.PV_CHARACTER, S = window.PV_STORE, SC = window.PV_SCENE, FX = window.PV_EFFECTS;
+  const C = window.PV_CHARACTER, S = window.PV_STORE, SC = window.PV_SCENE, FX = window.PV_EFFECTS, L = window.PV_LIBS;
   const $ = (id) => document.getElementById(id);
   const canvas = $("pp-canvas"), ctx = canvas.getContext("2d");
   const SHAPES = { wide: ["Orizzontale", 1100, 620], square: ["Quadrata", 700, 700], tall: ["Verticale", 500, 700], slant: ["Diagonale", 1100, 620] };
   const empty = () => ({ style: "manga", shape: "wide", place: "wall", details: false, seed: 1, effect: "none", actors: [], texts: [] });
   const state = Object.assign(empty(), S.load("panel", {}));
+  if (!C.STYLES[state.style]) state.style = "manga";
   let selected = null, boxes = [], drag = null;
 
   const who = (a) => S.cast.find((c) => c.id === a.cast);
   const headOf = (a) => {
     const probe = document.createElement("canvas").getContext("2d");
-    const { head } = C.draw(probe, C.traits(who(a).seeds), { pose: a.pose, mood: a.mood, view: a.view, style: state.style });
+    const { head } = C.draw(probe, L.traits(who(a)), { pose: a.pose, mood: a.mood, view: a.view, style: state.style });
     return [a.x + head[0] * a.s * (a.flip ? -1 : 1), a.y + head[1] * a.s];
   };
 
@@ -34,7 +35,7 @@
     FX.draw(ctx, W, H, state.effect, state.seed, "back", focus);
     for (const a of state.actors) {
       ctx.save(); ctx.translate(a.x, a.y); ctx.scale(a.s * (a.flip ? -1 : 1), a.s);
-      C.draw(ctx, C.traits(who(a).seeds), { pose: a.pose, mood: a.mood, view: a.view, style: state.style, px: a.s });
+      C.draw(ctx, L.traits(who(a)), { pose: a.pose, mood: a.mood, view: a.view, style: state.style, px: a.s });
       ctx.restore();
       boxes.push({ item: a, r: [a.x - 80 * a.s, a.y - 430 * a.s, 160 * a.s, 430 * a.s] });
     }
@@ -67,20 +68,20 @@
       $("pp-textsize-row").hidden = selected.type !== "sfx";
       if (selected.type === "sfx") { $("pp-textsize").value = selected.size; $("pp-rot").value = selected.rot; }
     }
-    C.limit(state.style, $("pp-pose"), $("pp-view"));
+    if (isActor(selected) && who(selected)) L.limit(L.libOf(who(selected)), $("pp-pose"), $("pp-view"));
     paint(true);
     S.save("panel", state);
   }
 
   function archive() {
-    S.fill($("pp-who"), S.cast.length ? S.cast.map((c) => [c.id, c.name]) : [["", "Archivio vuoto"]]);
+    S.fill($("pp-who"), S.cast.length ? S.cast.map((c) => [c.id, `${c.name} · ${L.LIBS[L.libOf(c)].name}`]) : [["", "Archivio vuoto"]]);
     $("pp-add").disabled = !S.cast.length;
     $("pp-hint").hidden = S.cast.length > 0;
   }
 
   // inquadrature: spostano e ridimensionano il personaggio scelto
   function shot(a, kind) {
-    const W = canvas.width, H = canvas.height, t = C.traits(who(a).seeds);
+    const W = canvas.width, H = canvas.height, t = L.traits(who(a));
     a.s = (kind === "full" ? 0.88 : kind === "half" ? 1.5 : 2.3) * H / (430 * t.body.h);
     a.y = 0; a.x = 0;
     const head = headOf(a);

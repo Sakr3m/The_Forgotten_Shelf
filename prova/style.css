@@ -96,6 +96,7 @@
 .pv__field--seed { text-align: center; }
 textarea.pv__field { padding: 0.52083vw; resize: none; }
 .pv__btn { flex: 1 0 auto; cursor: pointer; }
+.pv__group > .pv__btn { flex: 0 0 auto; }
 .pv__btn--small { flex: 0 0 2.60417vw; }
 .pv__btn:hover, .pv__btn:focus-visible { border-color: var(--t-light); }
 .pv__btn:disabled { opacity: 0.4; cursor: default; }

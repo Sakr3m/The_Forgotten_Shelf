@@ -1,5 +1,5 @@
-// Stile "Open Peeps": pezzi disegnati a mano (cartella peeps/), scelti dagli stessi semi del personaggio.
-// Stessa origine degli altri stili: fra i piedi, altezza circa 430 unità.
+// Libreria "Open Peeps": pezzi disegnati a mano (cartella peeps/). Ogni parte del personaggio è un pezzo scelto dalla lista.
+// Stessa origine dei personaggi a codice: fra i piedi, altezza circa 430 unità.
 (function () {
   const C = window.PV_CHARACTER;
   // pose disegnate disponibili; le altre ricadono su "In piedi"
@@ -34,15 +34,29 @@
     }
   }
 
+  // parti componibili: [chiave, etichetta, scelte]. "" = nessuno
+  const PARTS = [
+    ["hair", "Capelli", HAIR],
+    ["face", "Tipo di faccia", ["1", "2", "3", "4"]],
+    ["beard", "Barba", ["", ...BEARDS]],
+    ["glasses", "Occhiali", ["", ...GLASSES]],
+    ["outfit", "Abito", ["1", "2", "3", "4", "5", "6", "7", "8", "9"]]
+  ];
+  // un pezzo a caso; barba e occhiali più spesso assenti
+  function random(key) {
+    const list = PARTS.find(([k]) => k === key)[2];
+    if ((key === "beard" || key === "glasses") && Math.random() < 0.7) return 0;
+    return Math.floor(Math.random() * list.length);
+  }
+
   function draw(ctx, t, o) {
-    const P = window.PV_PEEPS, seeds = t.seeds;
-    const pick = (list, seed, salt) => list[Math.floor(C.rng(seed * 131 + salt)() * list.length)];
-    const body = pick(BODIES[o.pose] || BODIES.stand, seeds.outfit, 1);
-    const hair = pick(HAIR, seeds.hair, 2);
-    const face = pick(FACES[o.mood] || FACES.neutral, seeds.eyes, 3);
-    const chance = C.rng(seeds.face * 131 + 4)();
-    const beard = chance < 0.2 ? pick(BEARDS, seeds.face, 5) : null;
-    const glasses = C.rng(seeds.extra * 131 + 6)() < 0.35 ? pick(GLASSES, seeds.extra, 7) : null;
+    const P = window.PV_PEEPS, picks = t.picks;
+    const at = (list, i) => list[i % list.length];
+    const body = at(BODIES[o.pose] || BODIES.stand, picks.outfit);
+    const hair = at(HAIR, picks.hair);
+    const face = at(FACES[o.mood] || FACES.neutral, picks.face);
+    const beard = ["", ...BEARDS][picks.beard];
+    const glasses = ["", ...GLASSES][picks.glasses];
     const k = SCALE * t.body.h;
     ctx.save();
     ctx.scale(k, k);
@@ -60,5 +74,5 @@
     return { head: [(HEAD[0] - FEET[0]) * k, (HEAD[1] - FEET[1]) * k] };
   }
 
-  window.PV_PEEPS_STYLE = { draw, poses: Object.keys(BODIES) };
+  window.PV_PEEPS_LIB = { PARTS, random, draw, poses: Object.keys(BODIES) };
 })();
