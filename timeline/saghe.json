@@ -1,3 +1,7 @@
 {
-  "saghe": []
+  "saghe": [
+    { "id": "ace-combat", "nome": "Ace Combat", "capitoli": [] },
+    { "id": "castlevania", "nome": "Castlevania", "capitoli": [] },
+    { "id": "bioshock", "nome": "BioShock", "capitoli": [] }
+  ]
 }

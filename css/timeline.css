@@ -101,6 +101,12 @@
   padding: 1.04167vw 0 2.08333vw;
 }
 
+/* saga senza capitoli: il filo resta, vuoto, per tutta la colonna */
+.tl__wire:empty {
+  box-sizing: border-box;
+  height: 100%;
+}
+
 .tl__wire::before {
   content: "";
   position: absolute;

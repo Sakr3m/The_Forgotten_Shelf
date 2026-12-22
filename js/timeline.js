@@ -132,7 +132,8 @@
     var item = chapter || saga;
     var col = make("div", "tl__col", undefined, els.read);
     make("h3", "tl__heading", pick(chapter ? chapter.titolo : saga.nome), col);
-    make("p", "tl__hint", t(chapter ? "tl.spoiler" : "tl.pickChapter"), col);
+    // una saga ancora senza capitoli mostra solo il nome: niente inviti a scegliere qualcosa che non c'è
+    if (chapter || (saga.capitoli || []).length) make("p", "tl__hint", t(chapter ? "tl.spoiler" : "tl.pickChapter"), col);
     [].concat(pick(item.testo) || []).forEach(function (paragraph) {
       make("p", "tl__text", paragraph, col);
     });
