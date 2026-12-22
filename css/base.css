@@ -157,6 +157,20 @@ body.has-window > .site-footer {
   visibility: hidden;
 }
 
-body.has-window > .round-link.is-over {
+/* mentre si chiude has-window non c'è più: il pulsante della finestra resta comunque davanti */
+body > .round-link.is-over {
   z-index: 90;
+}
+
+.tfs-window {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.tfs-window.is-shown {
+  opacity: 1;
+}
+
+.tfs-window:not(.is-shown) {
+  pointer-events: none;
 }

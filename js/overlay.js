@@ -1,6 +1,6 @@
 /* Comportamento in comune delle finestre che si aprono sopra la pagina (Timeline, Steam).
    TFS_OVERLAY(o) accende il pulsante, costruisce la finestra alla prima apertura, rende inattivo il resto della pagina,
-   chiude con Esc, con un clic sullo sfondo scurito o ripremendo il pulsante.
+   chiude con Esc, con un clic sullo sfondo scurito o ripremendo il pulsante. Entra ed esce in dissolvenza.
    Le finestre stanno sopra a tutto: finché una è aperta si vede solo il suo pulsante (gli altri, lingua, lettore
    e barra in basso sono nascosti, vedi css/base.css), quindi non se ne possono aprire due insieme.
 
@@ -21,14 +21,24 @@ window.TFS_OVERLAY = function (o) {
   var preview = new RegExp("[?&]" + o.button + "=anteprima(&|$)");
   if (!o.enabled && !preview.test(window.location.search)) return;
 
+  var FADE = 500;     // ms, come la transizione di .tfs-window in css/base.css
   var root = null;    // la finestra (nasce alla prima apertura)
+  var isOpen = false; // false già mentre si sta chiudendo
+  var timer = 0;      // fine della dissolvenza in corso
   var focusEl = null;
   var frozen = [];    // parti della pagina rese inattive mentre la finestra è aperta
 
   function close() {
-    root.hidden = true;
+    if (!isOpen) return;
+    isOpen = false;
+    window.clearTimeout(timer);
+    root.classList.remove("is-shown");
+    // il resto torna subito, sotto la finestra che svanisce; il pulsante resta davanti fino alla fine
     document.body.classList.remove("has-window");
-    btn.classList.remove("is-over");
+    timer = window.setTimeout(function () {
+      root.hidden = true;
+      btn.classList.remove("is-over");
+    }, FADE);
     frozen.forEach(function (el) { el.inert = false; });
     if (o.closed) o.closed();
     btn.focus();
@@ -36,7 +46,7 @@ window.TFS_OVERLAY = function (o) {
 
   function build() {
     root = document.createElement("div");
-    root.className = o.className;
+    root.className = o.className + " tfs-window";
     root.hidden = true;
     focusEl = o.build(root, close);
     root.addEventListener("click", function (e) {
@@ -52,21 +62,26 @@ window.TFS_OVERLAY = function (o) {
 
   function open() {
     if (!root) build();
-    if (!root.hidden) return;
+    if (isOpen) return;
+    isOpen = true;
+    window.clearTimeout(timer);
     frozen = Array.prototype.filter.call(document.body.children, function (el) {
       return el !== root && el !== btn && !el.inert;
     });
     frozen.forEach(function (el) { el.inert = true; });
     root.hidden = false;
-    document.body.classList.add("has-window");
     btn.classList.add("is-over");
     o.render();
     if (o.opened) o.opened();
     focusEl.focus();
+    void root.offsetWidth; // fa partire la transizione da trasparente
+    root.classList.add("is-shown");
+    // il resto sparisce solo quando la finestra lo ha già coperto
+    timer = window.setTimeout(function () { document.body.classList.add("has-window"); }, FADE);
   }
 
   function toggle() {
-    if (root && !root.hidden) close();
+    if (isOpen) close();
     else open();
   }
 
@@ -80,7 +95,7 @@ window.TFS_OVERLAY = function (o) {
     toggle();
   });
   btn.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && root && !root.hidden) {
+    if (e.key === "Escape" && isOpen) {
       e.stopPropagation();
       close();
     }
@@ -91,6 +106,6 @@ window.TFS_OVERLAY = function (o) {
     }
   });
   document.addEventListener("tfs:lang", function () {
-    if (root && !root.hidden) o.render();
+    if (isOpen) o.render();
   });
 };

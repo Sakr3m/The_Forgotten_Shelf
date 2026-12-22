@@ -92,6 +92,9 @@
 }
 
 .st__genres {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis; /* una riga sola: le schede restano uguali nelle due colonne */
   font-size: 0.9375vw; /* 18 px */
   opacity: 0.7;
 }
