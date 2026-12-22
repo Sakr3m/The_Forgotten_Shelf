@@ -10,6 +10,8 @@
   var canvas = document.getElementById("cm-canvas");
   var ask = document.getElementById("cm-ask");
 
+  document.addEventListener("cm:ink", function () { E.redraw(); });
+
   // ---------- tastiera ----------
   document.addEventListener("keydown", function (e) {
     if (!page.classList.contains("is-entered") || E.editing) return;

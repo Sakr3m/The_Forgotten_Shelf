@@ -5,7 +5,7 @@
 window.TFS_CM_DRAW = (function () {
   "use strict";
   var FONT = '"EB Garamond", Georgia, serif';
-  var BG = "#000000", INK = "#ffffff"; // la lavagna è sempre nera; il disegno bianco
+  var BG = "#000000", INK = "#ffffff"; // la lavagna è sempre nera; il disegno ha il colore di Personalizzazione
   var SHAPES = ["circle", "pill", "square", "rect", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "decagon", "dodecagon"];
   var SIDES = { pentagon: 5, hexagon: 6, heptagon: 7, octagon: 8, decagon: 10, dodecagon: 12 };
   var REGULAR = { circle: 1, square: 1, pentagon: 1, hexagon: 1, heptagon: 1, octagon: 1, decagon: 1, dodecagon: 1 };
@@ -331,6 +331,7 @@ window.TFS_CM_DRAW = (function () {
   function toggleAt(f) { return { x: f.x2, y: f.y1 }; } // il bottoncino chiudi/apri nell'angolo
 
   return {
+    setInk: function (color) { INK = color; this.INK = color; },
     FONT: FONT, BG: BG, INK: INK, SHAPES: SHAPES, REGULAR: REGULAR, DEFAULT: DEFAULT, FS: FS, PORTS: PORTS,
     box: box, font: font, fontsChanged: fontsChanged, outline: outline, inside: inside, portOf: portOf, ports: ports,
     scene: scene, edgeGeo: edgeGeo, stroke: stroke, trace: trace, at: at, length: length,

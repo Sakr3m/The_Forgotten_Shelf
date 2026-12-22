@@ -39,11 +39,16 @@
 
   // bianco di base, avorio (data-theme="white"), oro (senza data-theme) o bronzo
   var THEME_KEY = "tfs.cm.theme";
+  // lo stesso colore va a nuvolette, scritte, linee e insiemi sulla lavagna
+  var INKS = { pure: "#ffffff", ivory: "#eae2ce", gold: "#d9c58a", bronze: "#bf9f7a" };
   function setTheme(id) {
     if (id === "gold") document.body.removeAttribute("data-theme");
     else document.body.setAttribute("data-theme", id === "ivory" ? "white" : id);
     colors.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-color") === id ? "true" : "false"); });
     fan.setAttribute("data-color", id);
+    window.TFS_CM_DRAW.setInk(INKS[id]);
+    page.style.setProperty("--cm-ink", INKS[id]);
+    document.dispatchEvent(new CustomEvent("cm:ink"));
     lookText();
   }
   colors.forEach(function (b) {

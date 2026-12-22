@@ -202,11 +202,11 @@
     E.mini = { x: x, y: y, w: w, h: h, k: k, ox: ox, oy: oy };
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.fillStyle = "rgba(10,9,13,0.92)"; c.fillRect(x, y, w, h);
-    c.strokeStyle = "rgba(255,255,255,0.6)"; c.lineWidth = 1; c.strokeRect(x, y, w, h);
-    c.fillStyle = "rgba(255,255,255,0.75)";
+    c.strokeStyle = D.INK; c.lineWidth = 1; c.globalAlpha = 0.6; c.strokeRect(x, y, w, h);
+    c.fillStyle = D.INK; c.globalAlpha = 0.75;
     var sc = E.scene();
     sc.nodes.concat(sc.closed).forEach(function (n) { c.fillRect(ox + (n.x - n.w / 2) * k, oy + (n.y - n.h / 2) * k, Math.max(2, n.w * k), Math.max(2, n.h * k)); });
-    c.strokeStyle = "#ffffff"; c.lineWidth = 2;
+    c.globalAlpha = 1; c.strokeStyle = D.INK; c.lineWidth = 2;
     c.strokeRect(ox + a.x * k, oy + a.y * k, (b.x - a.x) * k, (b.y - a.y) * k);
   }
   function inMini(px, py) { return E.mini && px >= E.mini.x && px <= E.mini.x + E.mini.w && py >= E.mini.y && py <= E.mini.y + E.mini.h; }
@@ -228,10 +228,11 @@
       E.g.setTransform(k, 0, 0, k, W / 2 - E.view.x * k, H / 2 - E.view.y * k);
       var a = toWorld(0, 0), b = toWorld(s.w, s.h);
       if (E.grid && E.isFull() && scale() * E.GRID > 7) {
-        E.g.fillStyle = "rgba(255,255,255,0.22)";
+        E.g.fillStyle = D.INK; E.g.globalAlpha = 0.22;
         var d = 1.6 / scale();
         for (var x = Math.ceil(a.x / E.GRID) * E.GRID; x < b.x; x += E.GRID)
           for (var y = Math.ceil(a.y / E.GRID) * E.GRID; y < b.y; y += E.GRID) E.g.fillRect(x - d / 2, y - d / 2, d, d);
+        E.g.globalAlpha = 1;
       }
       paint(E.g, true, { x1: a.x, y1: a.y, x2: b.x, y2: b.y });
       paintMini(E.g, dpr);
