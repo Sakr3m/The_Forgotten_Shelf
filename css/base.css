@@ -93,7 +93,7 @@ body[data-theme="pure"] {
   --t-edge-a: 1;
 }
 
-/* Lavagna (Mathemory): gesso color avorio su verde scuro, come nel sito originale */
+/* Mathemory: testi color gesso e accento giallo sul solito fondo scuro del sito */
 body[data-theme="chalk"] {
   --t-main-rgb: 243, 239, 228;
   --t-text-rgb: 243, 239, 228;

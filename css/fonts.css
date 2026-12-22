@@ -615,3 +615,12 @@
   font-display: swap;
   src: url("../assets/fonts/kalam-latin-700-normal.woff2") format("woff2");
 }
+
+/* Space Mono Bold (licenza SIL OFL): numeri ed espressioni delle anteprime di Mathemory */
+@font-face {
+  font-family: "Space Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/space-mono-latin-700-normal.woff2") format("woff2");
+}
