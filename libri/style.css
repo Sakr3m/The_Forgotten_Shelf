@@ -49,7 +49,7 @@
 .bk.is-entered .bk__hint-box {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
 /* Bagliore passeggero (lo stesso di Racconti brevi): il testo si accende piano per qualche secondo e poi torna com'era (3,6 s di luce, 5,4 s di pausa) */
@@ -436,17 +436,15 @@
 .bk__book.is-open .bk__pages { left: 0; transition: none; } /* aperto, il piatto posteriore arriva fino alla costola */
 .bk__book.is-open .bk__flip { transform: rotateY(-180deg); }
 .bk__book.is-open .bk__leaf { visibility: visible; transition: visibility 0s; }
-/* Compare in 0,5 s, dopo che la scritta è svanita in 0,5 s */
+/* Compare in 1 s, dopo che la scritta è svanita in 1 s */
 .bk.is-entered .bk__book {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.5s ease 0.5s, transform 1s ease-in-out, visibility 0s linear 0.5s;
+  transition: opacity var(--fade-ms, 1000ms) ease var(--fade-ms, 1000ms), transform 1s ease-in-out, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* le dissolvenze restano (non sono movimenti): si tolgono solo ingrandimento e pagine che girano */
-  .bk.is-entered .bk__book { transition: opacity 0.5s ease 0.5s, visibility 0s linear 0.5s; }
-  .bk.is-entered.is-intro .bk__book { transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+  .bk.is-entered .bk__book,
   .bk__book,
   .bk__flip,
   .bk__pages,
@@ -722,18 +720,18 @@
 
 [data-genre="psyhorror"] { --genre: #8f0f1a; --genre-text: #d0353c; --genre-soft: rgba(143, 15, 26, 0.40); } /* horror psicologico: stesso rosso dell'horror di Racconti brevi */
 
-/* La frase torna al posto del libro (pulsante "Libri"): prima il libro svanisce (0,5 s), poi compare la frase (0,5 s) */
+/* La frase torna al posto del libro (pulsante "Libri"): prima il libro svanisce (1 s), poi compare la frase (1 s) */
 .bk.is-entered.is-intro .bk__intro {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.5s ease 0.5s, visibility 0s linear 0.5s;
+  transition: opacity var(--fade-ms, 1000ms) ease var(--fade-ms, 1000ms), visibility 0s linear var(--fade-ms, 1000ms);
 }
 
 .bk.is-entered.is-intro .bk__book {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.5s ease, transform 1s ease-in-out, visibility 0s linear 0.5s;
+  transition: opacity var(--fade-ms, 1000ms) ease, transform 1s ease-in-out, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
 /* ---------- Personalizzazione: grandezza del testo (2 livelli, come nell'Agenda) e scambio dei lati (come in Racconti brevi) ---------- */

@@ -80,7 +80,7 @@
   pointer-events: auto;
   cursor: default;
   opacity: 0;
-  animation: tv-in 1.5s ease forwards;
+  animation: tv-in 1s ease forwards;
 }
 
 .tv__spot.is-out { /* sfiorata col mouse: sparisce subito, coperta dalla frase */

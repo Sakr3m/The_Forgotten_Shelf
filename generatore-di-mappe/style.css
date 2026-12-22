@@ -142,7 +142,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-entered .mg__welcome {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
 /* ---------- Mappa e comandi (stesse posizioni dell'Agenda) ---------- */
@@ -162,7 +162,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-entered .mg__opts {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.5s ease 0.5s;
+  transition: opacity var(--fade-ms, 1000ms) ease var(--fade-ms, 1000ms);
 }
 
 .mg__stage {
