@@ -298,6 +298,7 @@ window.TFS_I18N.strings["ko"] = {
   "mg.undo": "실행 취소",
   "mg.export": "이미지 내려받기",
   "mg.save": "기기에 저장",
+  "mg.white": "흰색",
   "mg.genToRight": "생성을 오른쪽으로",
   "mg.genToLeft": "생성을 왼쪽으로",
   "mg.open": "기기에서 불러오기",

@@ -361,9 +361,39 @@
   var flipping = false;
   function sideText() {
     var label = t(page.classList.contains("is-flipped") ? "mg.genToLeft" : "mg.genToRight");
-    sideName.textContent = label;
     document.getElementById("mg-side").setAttribute("aria-label", label);
+    lookText();
   }
+  // sotto la riga: il nome del pulsante sotto il mouse, altrimenti quello del colore scelto
+  var colors = Array.prototype.slice.call(document.querySelectorAll(".mg__color"));
+  var look = document.querySelector(".mg__look");
+  var lookOver = null;
+  function lookText() {
+    var b = lookOver || look.querySelector('[aria-checked="true"]');
+    sideName.textContent = !b ? "" : b.id === "mg-side" ? b.getAttribute("aria-label") : t(b.getAttribute("data-i18n-label"));
+  }
+  function nameLook(e) {
+    lookOver = e.type === "mouseout" || e.type === "focusout" ? null : e.target.closest("button");
+    lookText();
+  }
+  ["mouseover", "mouseout", "focusin", "focusout"].forEach(function (type) { look.addEventListener(type, nameLook); });
+  // colore della pagina: bianco di base, oro (senza data-theme, come la home) o bronzo di Ni'Arh
+  var THEME_KEY = "tfs.mg.theme";
+  function setTheme(id) {
+    if (id === "gold") document.body.removeAttribute("data-theme");
+    else document.body.setAttribute("data-theme", id);
+    colors.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-color") === id ? "true" : "false"); });
+    lookText();
+  }
+  colors.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = b.getAttribute("data-color");
+      try { localStorage.setItem(THEME_KEY, id); } catch (e) { /* niente */ }
+      setTheme(id);
+    });
+  });
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) { /* niente */ }
   function setSide(flipped) {
     page.classList.toggle("is-flipped", flipped);
     sideText();
@@ -390,6 +420,7 @@
   var savedSide = false;
   try { savedSide = localStorage.getItem(SIDE_KEY) === "1"; } catch (e) { /* niente */ }
   setSide(savedSide);
+  setTheme(savedTheme === "gold" || savedTheme === "bronze" ? savedTheme : "pure");
 
   // anche i pulsanti di immagine e file dicono il loro nome al passaggio del mouse
   var actions = document.getElementById("mg-actions");

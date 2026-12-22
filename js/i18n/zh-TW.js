@@ -298,6 +298,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "mg.undo": "復原",
   "mg.export": "下載圖片",
   "mg.save": "儲存到裝置",
+  "mg.white": "白色",
   "mg.genToRight": "產生移到右側",
   "mg.genToLeft": "產生移到左側",
   "mg.open": "從裝置載入",

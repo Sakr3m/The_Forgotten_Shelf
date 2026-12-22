@@ -299,6 +299,7 @@ window.TFS_I18N.strings["en-US"] = {
   "mg.undo": "Undo",
   "mg.export": "Download image",
   "mg.save": "Save to device",
+  "mg.white": "White",
   "mg.genToRight": "Generate on the right",
   "mg.genToLeft": "Generate on the left",
   "mg.open": "Load from device",

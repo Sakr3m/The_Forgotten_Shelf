@@ -298,6 +298,7 @@ window.TFS_I18N.strings["pl"] = {
   "mg.undo": "Cofnij",
   "mg.export": "Pobierz obraz",
   "mg.save": "Zapisz na urządzeniu",
+  "mg.white": "Biały",
   "mg.genToRight": "Generowanie po prawej",
   "mg.genToLeft": "Generowanie po lewej",
   "mg.open": "Wczytaj z urządzenia",

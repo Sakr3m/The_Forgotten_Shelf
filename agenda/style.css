@@ -326,20 +326,6 @@
 .ag__stage[data-aspect="parch"] .ag__door::after { bottom: calc(-10 * var(--p)); }
 .ag__stage[data-aspect="parch"] .ag__door { border-color: rgba(112, 78, 42, 0.3); opacity: 1; }
 
-/* Bianco puro, quello di base dell'Agenda (non l'avorio di Racconti brevi) */
-body[data-theme="pure"] {
-  --t-main-rgb: 255, 255, 255;
-  --t-text-rgb: 255, 255, 255;
-  --t-light-rgb: 255, 255, 255;
-  --t-bright-rgb: 255, 255, 255;
-  --t-glow-rgb: 255, 255, 255;
-  --t-halo-rgb: 255, 255, 255;
-  --t-soft: #ffffff;
-  --t-dim: #c8c8c8;
-  --t-menu: #ffffff;
-  --t-edge-a: 1;
-}
-
 body[data-theme="parchment"] {
   --t-main-rgb: 214, 190, 140;
   --t-text-rgb: 214, 190, 140;

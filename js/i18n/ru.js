@@ -298,6 +298,7 @@ window.TFS_I18N.strings["ru"] = {
   "mg.undo": "Отменить",
   "mg.export": "Скачать изображение",
   "mg.save": "Сохранить на устройство",
+  "mg.white": "Белый",
   "mg.genToRight": "Создание справа",
   "mg.genToLeft": "Создание слева",
   "mg.open": "Загрузить с устройства",

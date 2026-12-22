@@ -298,6 +298,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "mg.undo": "撤销",
   "mg.export": "下载图片",
   "mg.save": "保存到设备",
+  "mg.white": "白色",
   "mg.genToRight": "生成移到右侧",
   "mg.genToLeft": "生成移到左侧",
   "mg.open": "从设备加载",

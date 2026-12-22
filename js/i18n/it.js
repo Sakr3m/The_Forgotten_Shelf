@@ -299,6 +299,7 @@ window.TFS_I18N.strings["it"] = {
   "mg.undo": "Annulla",
   "mg.export": "Scarica immagine",
   "mg.save": "Salva sul dispositivo",
+  "mg.white": "Bianco",
   "mg.genToRight": "Genera a destra",
   "mg.genToLeft": "Genera a sinistra",
   "mg.open": "Carica dal dispositivo",

@@ -79,6 +79,20 @@ body[data-theme="white"] {
   --t-edge-a: 1;     /* trasparenza del bordo a riposo: 1 = pieno, stesso colore del testo */
 }
 
+/* Bianco puro, quello di base di Agenda e Generatore di mappe (non l'avorio di Racconti brevi) */
+body[data-theme="pure"] {
+  --t-main-rgb: 255, 255, 255;
+  --t-text-rgb: 255, 255, 255;
+  --t-light-rgb: 255, 255, 255;
+  --t-bright-rgb: 255, 255, 255;
+  --t-glow-rgb: 255, 255, 255;
+  --t-halo-rgb: 255, 255, 255;
+  --t-soft: #ffffff;
+  --t-dim: #c8c8c8;
+  --t-menu: #ffffff;
+  --t-edge-a: 1;
+}
+
 /* si calcolano anche su body, altrimenti il tema scelto lì non cambierebbe i colori già composti */
 :root,
 body {

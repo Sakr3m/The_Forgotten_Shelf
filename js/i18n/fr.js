@@ -298,6 +298,7 @@ window.TFS_I18N.strings["fr"] = {
   "mg.undo": "Annuler",
   "mg.export": "Télécharger l'image",
   "mg.save": "Enregistrer sur l’appareil",
+  "mg.white": "Blanc",
   "mg.genToRight": "Générer à droite",
   "mg.genToLeft": "Générer à gauche",
   "mg.open": "Charger depuis l’appareil",

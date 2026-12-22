@@ -298,6 +298,7 @@ window.TFS_I18N.strings["pt"] = {
   "mg.undo": "Desfazer",
   "mg.export": "Baixar imagem",
   "mg.save": "Salvar no dispositivo",
+  "mg.white": "Branco",
   "mg.genToRight": "Gerar à direita",
   "mg.genToLeft": "Gerar à esquerda",
   "mg.open": "Carregar do dispositivo",

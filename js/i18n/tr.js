@@ -298,6 +298,7 @@ window.TFS_I18N.strings["tr"] = {
   "mg.undo": "Geri al",
   "mg.export": "Görseli indir",
   "mg.save": "Cihaza kaydet",
+  "mg.white": "Beyaz",
   "mg.genToRight": "Oluşturma sağda",
   "mg.genToLeft": "Oluşturma solda",
   "mg.open": "Cihazdan yükle",
