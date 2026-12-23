@@ -1,5 +1,5 @@
 /* Stili solo della pagina "Impaginazione manga". Misure riferite a 1920 px (--v = 1 px a 1920). */
-.im { --v: 0.0520833vw; user-select: none; }
+.im { --v: 0.0520833vw; user-select: none; -webkit-tap-highlight-color: transparent; }
 .im__welcome { cursor: pointer; }
 
 /* ---------- Benvenuto ---------- */

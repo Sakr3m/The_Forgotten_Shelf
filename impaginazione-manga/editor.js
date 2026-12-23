@@ -21,6 +21,7 @@
   var images = {};  // id -> Image pronta da disegnare
   // strumenti: select (vignette e balloon), pan (solo immagini), shape, cut, draw, image (carica nelle vignette vuote)
   var tool = "select", sel = null, drag = null, undo = [], redo = [], penSeen = 0;
+  var fingers = {}, pinch = null, reach = 28; // dita appoggiate, ingrandimento a due dita, quanto vicino bisogna toccare una maniglia
   var brush = "pencil", ink = "#000000";
   var F = window.TFS_MANGA_FONTS, lastFont = { comic: "comic", story: "story", action: "action" }, fontAsked = null;
   var SIZE = { pencil: 1, pen: 0.8, ink: 1.2, brush: 2.5, marker: 4, tone: 8, white: 2.5 };
@@ -241,7 +242,7 @@
     return [Math.round((e.clientX - r.left) * M.W / r.width), Math.round((e.clientY - r.top) * M.H / r.height)];
   }
   function force(e) { return e.pointerType === "pen" && e.pressure ? Math.round((0.3 + e.pressure * 1.2) * 100) / 100 : 1; }
-  function near(p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1]) < 28; }
+  function near(p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1]) < reach; }
   function inside(b, p) { return Math.abs(p[0] - b.x) <= b.w / 2 && Math.abs(p[1] - b.y) <= b.h / 2; }
   function panelAt(p) {
     g.save();
@@ -269,22 +270,61 @@
     return q ? { kind: "panel", panel: q } : null;
   }
 
+  // via il gesto appena cominciato da un dito: stava arrivando il pennino, oppure un secondo dito
+  function drop() {
+    if (drag && drag.stroke) {
+      var list = cur().strokes, i = list.indexOf(drag.stroke);
+      if (i >= 0) list.splice(i, 1);
+      undo.pop();
+      sync();
+    }
+    drag = null;
+  }
+  function span() { // distanza e punto di mezzo fra le due dita
+    var k = Object.keys(fingers), a = fingers[k[0]], b = fingers[k[1]];
+    return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 };
+  }
+
   canvas.addEventListener("pointerdown", function (e) {
-    if (e.pointerType === "pen") penSeen = Date.now();
-    if (drag || !project || !editing()) return;
-    if (e.pointerType === "touch" && Date.now() - penSeen < 1500) return; // il palmo appoggiato non disegna
+    if (e.pointerType === "pen") {
+      penSeen = Date.now();
+      if (drag && drag.touch) drop(); // il palmo si era appoggiato prima della punta
+      fingers = {};
+      pinch = null;
+    }
+    if (!project || !editing()) return;
+    if (e.pointerType === "touch") {
+      if (Date.now() - penSeen < 1500) return; // il palmo appoggiato non disegna
+      fingers[e.pointerId] = point(e);
+      // con "Sposta immagine", due dita ingrandiscono e spostano l'immagine nella vignetta
+      if (tool === "pan" && Object.keys(fingers).length === 2) {
+        var m = span(), under = panelAt([m.x, m.y]);
+        if (under && under.img) {
+          e.preventDefault();
+          drop();
+          canvas.setPointerCapture(e.pointerId);
+          sel = { panel: under };
+          pinch = { q: under, at: m, moved: false };
+          redraw();
+          return;
+        }
+      }
+    }
+    if (drag || pinch) return;
+    reach = e.pointerType === "mouse" ? 28 : 40;
     var rubber = e.button === 5 || !!(e.buttons & 32); // pennino girato dalla parte della gomma
-    if (e.button !== 0 && !rubber) return;
+    var hand = e.button === 1 || e.button === 2;       // tasto del pennino, tasto destro o rotella: si sposta l'immagine
+    if (e.button !== 0 && !rubber && !hand) return;
     e.preventDefault();
     closeFlys();
-    var p = point(e), now = rubber ? "draw" : tool;
+    var p = point(e), now = hand ? "pan" : rubber ? "draw" : tool;
     canvas.setPointerCapture(e.pointerId);
     closeText();
     if (now === "select" || now === "pan" || now === "image") {
       var hit = pick(p);
       if (!hit) { sel = null; redraw(); return; }
       sel = hit.b ? { balloon: hit.b } : { panel: hit.panel };
-      drag = { id: e.pointerId, kind: hit.kind, hit: hit, at: p, start: p, moved: false };
+      drag = { id: e.pointerId, kind: hit.kind, hit: hit, at: p, start: p, moved: false, hand: hand };
     } else if (now === "shape") {
       sel = null;
       drag = { id: e.pointerId, trace: [p] };
@@ -301,14 +341,36 @@
       cur().strokes.push(stroke);
       drag = { id: e.pointerId, stroke: stroke };
     }
+    if (drag) drag.touch = e.pointerType === "touch";
     redraw();
   });
 
   canvas.addEventListener("pointermove", function (e) {
     if (e.pointerType === "pen") penSeen = Date.now();
+    if (e.pointerType === "touch" && fingers[e.pointerId]) fingers[e.pointerId] = point(e);
+    if (pinch) {
+      if (e.pointerType !== "touch" || Object.keys(fingers).length < 2) return;
+      var m = span(), img = pinch.q.img;
+      if (!pinch.moved) { snapshot(); pinch.moved = true; }
+      img.x += m.x - pinch.at.x;
+      img.y += m.y - pinch.at.y;
+      pinch.at.x = m.x;
+      pinch.at.y = m.y;
+      var k = m.d / pinch.at.d;
+      pinch.at.d = m.d;
+      zoom(pinch.q, k);
+      return;
+    }
     if (!drag || e.pointerId !== drag.id) return;
     var p = point(e);
-    if (drag.stroke) drag.stroke.p.push([p[0], p[1], force(e)]);
+    if (drag.stroke) {
+      // il pennino manda molti più segnali di quanti ne arrivino qui: si recuperano tutti, così le curve restano tonde
+      var all = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+      (all.length ? all : [e]).forEach(function (ev) {
+        var q = point(ev), list = drag.stroke.p, last = list[list.length - 1];
+        if (Math.hypot(q[0] - last[0], q[1] - last[1]) >= 2) list.push([q[0], q[1], force(ev)]);
+      });
+    }
     else if (drag.trace) drag.trace.push(p);
     else if (drag.cut) {
       var a = drag.from;
@@ -318,8 +380,9 @@
       drag.to = p;
     } else {
       var q = drag.hit.panel;
-      if (tool === "image") return; // qui si caricano soltanto le immagini
-      if (tool === "pan" && !q.img) return; // si sposta solo un'immagine
+      var moving = drag.hand ? "pan" : tool;
+      if (moving === "image") return; // qui si caricano soltanto le immagini
+      if (moving === "pan" && (!q || !q.img)) return; // si sposta solo un'immagine
       if (!drag.moved) {
         if (Math.hypot(p[0] - drag.start[0], p[1] - drag.start[1]) < 6) return;
         drag.moved = true;
@@ -337,7 +400,7 @@
       } else if (drag.kind === "corner") {
         q.pts[drag.hit.i] = [Math.max(0, Math.min(M.W, p[0])), Math.max(0, Math.min(M.H, p[1]))];
         cur().custom = true;
-      } else if (tool === "pan") {
+      } else if (moving === "pan") {
         q.img.x += dx;
         q.img.y += dy;
       } else { // sposta la vignetta, con la sua immagine
@@ -378,6 +441,11 @@
   }
 
   function end(e) {
+    delete fingers[e.pointerId];
+    if (pinch) {
+      if (Object.keys(fingers).length < 2) { if (pinch.moved) save(); pinch = null; }
+      return;
+    }
     if (!drag || e.pointerId !== drag.id) return;
     var d = drag;
     drag = null;
@@ -385,12 +453,14 @@
     else if (d.trace) draw(d.trace);
     else if (d.stroke || d.moved) save();
     // un tocco su un balloon senza trascinarlo apre il testo; su una vignetta vuota, con le immagini, carica
-    if (d.kind === "balloon" && !d.moved) openText(d.hit.b);
-    if (d.kind === "panel" && tool === "image" && !d.hit.panel.img && e.type === "pointerup") pickImage();
+    if (d.kind === "balloon" && !d.moved && !d.hand) openText(d.hit.b);
+    if (d.kind === "panel" && !d.hand && tool === "image" && !d.hit.panel.img && e.type === "pointerup") pickImage();
     redraw();
   }
   canvas.addEventListener("pointerup", end);
   canvas.addEventListener("pointercancel", end);
+  // la pressione lunga della penna o il suo tasto non devono aprire il menu del browser
+  canvas.addEventListener("contextmenu", function (e) { if (editing()) e.preventDefault(); });
 
   // ingrandimento dell'immagine dentro la sua vignetta (rotella o pulsanti)
   function zoom(q, k) {
