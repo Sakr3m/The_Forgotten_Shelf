@@ -293,11 +293,13 @@ window.TFS_BOOK = function (o) {
     window.clearTimeout(dropTimer);
     var wait = openUntil - window.performance.now();
     var drop = here && !moving;
-    ribbon.classList.toggle("is-in", drop && wait <= 0);
-    if (drop && wait > 0) dropTimer = window.setTimeout(function () { ribbon.classList.add("is-in"); }, wait);
+    function down(on) { ribbon.classList.toggle("is-in", on); tab.classList.toggle("is-in", on); }
+    down(drop && wait <= 0);
+    if (drop && wait > 0) dropTimer = window.setTimeout(function () { down(true); }, wait);
     ribbon.classList.toggle("is-here", here);
     tab.hidden = !mark;
     tab.classList.toggle("is-left", left);
+    tab.classList.toggle("is-here", here);
     var key = here ? "bk.markRemove" : "bk.markGo";
     [ribbon, tab].forEach(function (b) {
       b.setAttribute("data-i18n-label", key);
@@ -341,8 +343,11 @@ window.TFS_BOOK = function (o) {
   });
 
   function useMark(e) {
-    // sul foglio il nastro è lungo: lì un clic volta pagina come ovunque; si toglie solo dalla parte che sporge
-    if (e.currentTarget === ribbon && e.detail && ribbon.classList.contains("is-here") && e.clientY > book.getBoundingClientRect().top) return;
+    // sul foglio il segnalibro è lungo: lì un clic volta pagina come ovunque; si toglie solo dalla parte che sporge
+    if (e.detail && ribbon.classList.contains("is-here")) {
+      var r = book.getBoundingClientRect(); // il riquadro della pagina di destra: la costola è il suo lato sinistro
+      if (e.currentTarget === ribbon ? e.clientY > r.top : Math.abs(e.clientX - r.left) < r.width) return;
+    }
     e.stopPropagation();
     if (busy || !o.active()) return;
     var keys = o.current();
