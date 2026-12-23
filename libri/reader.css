@@ -31,15 +31,16 @@
   text-align: justify;
   -webkit-hyphens: auto;
   hyphens: auto;
+  hyphenate-limit-chars: 6 3 3; /* niente sillabe di una o due lettere da sole */
 }
 
 /* il riquadro che misura sta nel libro, non nella pagina: 10 px in più sopra e sotto */
 .bk__text--measure { visibility: hidden; top: 2.60417vw; bottom: 3.90625vw; }
 
-.bk__text p { margin: 0; text-indent: 1.2em; }
-.bk__text p:first-child,
+.bk__text p { margin: 0; text-indent: 1.2em; text-wrap: pretty; } /* evita le parole sole nell'ultima riga */
+.bk__text p.is-first,
 .bk__text p.is-rest { text-indent: 0; }
-.bk__text p.is-cut { text-align-last: justify; } /* il paragrafo continua nella pagina dopo: anche l'ultima riga è piena */
+.bk__text p.is-cut { text-align-last: justify; text-wrap: wrap; } /* il paragrafo continua nella pagina dopo: anche l'ultima riga è piena */
 
 /* fregio a rombo dove la scena si stacca, come nel frontespizio */
 .bk__end {

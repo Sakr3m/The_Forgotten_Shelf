@@ -26,7 +26,7 @@ window.TFS_BOOK = function (o) {
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var pos = 0;
-  var pages = []; // ogni pagina: elenco di pezzi { i: paragrafo, text, rest: continua dalla pagina prima, hr }
+  var pages = []; // ogni pagina: elenco di pezzi { text, first: apre una scena, rest: continua dalla pagina prima, cut: continua dopo } o { end: fregio }
   var data = null;
   var loaded = null; // file del capitolo aperto
   var busy = false;
@@ -66,9 +66,14 @@ window.TFS_BOOK = function (o) {
     return text.match(/\S+\s*/g) || [];
   }
 
+  // virgolette e apostrofi tipografici al posto di quelli dritti della tastiera
+  function typeset(text) {
+    return text.replace(/(^|[\s(\[\u2014-])"/g, "$1\u201c").replace(/"/g, "\u201d").replace(/'/g, "\u2019");
+  }
+
   function piece(part, lang) {
     if (part.end) return el("span", "bk__end"); // fregio dello stacco
-    var p = el("p", ((part.rest ? "is-rest" : "") + (part.cut ? " is-cut" : "")).trim(), part.text);
+    var p = el("p", [part.first && "is-first", part.rest && "is-rest", part.cut && "is-cut"].filter(Boolean).join(" "), part.text);
     p.lang = lang;
     return p;
   }
@@ -105,17 +110,21 @@ window.TFS_BOOK = function (o) {
       page = [];
     }
 
+    var opening = true; // il primo paragrafo del capitolo e di ogni scena non ha il rientro
     data.testi[lang].forEach(function (testo) {
       if (testo === "---") {
+        opening = true;
         var mark = { end: true };
         if (page.length && fits(mark)) page.push(mark);
         turn();
         return;
       }
-      var list = words(testo, lang);
+      var list = words(typeset(testo), lang);
       var rest = false;
-      function head(k) { return { rest: rest, cut: true, text: list.slice(0, k).join("").trim() }; }
-      function tail(k) { return { rest: k ? true : rest, text: list.slice(k).join("").trim() }; }
+      var first = opening;
+      opening = false;
+      function head(k) { return { first: first && !rest, rest: rest, cut: true, text: list.slice(0, k).join("").trim() }; }
+      function tail(k) { return { first: !k && first && !rest, rest: k ? true : rest, text: list.slice(k).join("").trim() }; }
 
       while (list.length) {
         if (fits(tail(0))) { page.push(tail(0)); return; }
@@ -126,6 +135,8 @@ window.TFS_BOOK = function (o) {
           if (fits(head(mid))) low = mid; else high = mid - 1;
         }
         while (low && lines(tail(low)) < 2) low--; // in cima alla pagina dopo almeno due righe
+        // se si sono tolte parole, anche l'ultima riga rimasta qui deve essere piena (se no si allarga a buchi)
+        while (low && lines(head(low + 1)) === lines(head(low))) low--;
         if (low && lines(head(low)) < 2) low = 0;  // e in fondo a questa anche
         if (low) {
           page.push(head(low));
