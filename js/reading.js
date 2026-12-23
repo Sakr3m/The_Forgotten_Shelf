@@ -5,8 +5,8 @@
    <page>-side-name, <page>-look-name, <page>-quiet-name, .<page>__size, .<page>__fan, .<page>-calm, --<page>-zoom, tfs.<page>.* */
 
 (function () {
-  var ZOOMS = ["1", "1.25"];
-  var OLD_ZOOMS = { "0.75": "1", "1.5": "1.25" }; // scelte salvate quando le grandezze erano altre
+  var ZOOMS = ["1", "1.33"]; // 15 o 20 px
+  var OLD_ZOOMS = { "0.75": "1", "1.25": "1.33", "1.5": "1.33" }; // scelte salvate quando le grandezze erano altre
 
   // Parti del guscio del sito che in lettura tranquilla spariscono (la pagina aggiunge le sue)
   var SHELL_ZONES = [
@@ -144,7 +144,7 @@
       if (!fan) return;
       if (OLD_ZOOMS[value]) value = OLD_ZOOMS[value];
       zoom = ZOOMS.indexOf(value) < 0 ? "1" : value;
-      o.reader.style.setProperty("--" + o.page + "-zoom", zoom);
+      o.reader.style.setProperty("--" + o.page + "-zoom", zoom === "1.33" ? "calc(4 / 3)" : zoom); // 4/3 esatto: 20 px
       Array.prototype.forEach.call(fan.querySelectorAll("." + o.page + "__size"), function (b) {
         var z = b.getAttribute("data-zoom");
         b.setAttribute("aria-label", zoomText(z));

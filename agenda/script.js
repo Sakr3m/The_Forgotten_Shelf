@@ -111,14 +111,14 @@
 
   var PREFS_KEY = "tfs.agenda.prefs";
   var prefs = { aspect: "base", view: "orari", zoom: "1", flip: false, zm: false };
-  var ZOOMS = ["1", "1.25"];
+  var ZOOMS = ["1", "1.33"];
   try {
     var saved = JSON.parse(window.localStorage.getItem(PREFS_KEY) || "null");
     if (saved) {
       if (saved.aspect === "min") saved.aspect = "base"; // il vecchio "minimale" è diventato Default
       if (ASPECTS.some(function (a) { return a.id === saved.aspect; })) prefs.aspect = saved.aspect;
       if (VIEWS.some(function (v) { return v.id === saved.view; })) prefs.view = saved.view;
-      if (saved.zoom === "1.5") saved.zoom = "1.25"; // chi aveva scelto il grande di prima
+      if (saved.zoom === "1.25" || saved.zoom === "1.5") saved.zoom = "1.33"; // chi aveva scelto il grande di prima
       if (ZOOMS.indexOf(saved.zoom) >= 0) prefs.zoom = saved.zoom;
       prefs.flip = saved.flip === true;
       prefs.zm = saved.zm === true;
@@ -345,7 +345,7 @@
     aspectPals.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-aspect") === asp.id ? "true" : "false"); });
     viewPals.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-view") === vw.id ? "true" : "false"); });
     // personalizzazione: grandezza del testo e lati
-    stage.style.setProperty("--ag-zoom", prefs.zoom);
+    stage.style.setProperty("--ag-zoom", prefs.zoom === "1.33" ? "calc(4 / 3)" : prefs.zoom); // 4/3 esatto: 20 px
     page.classList.toggle("is-flipped", prefs.flip);
     Array.prototype.forEach.call(zoomBox.querySelectorAll(".ag__size"), function (b) {
       var z = b.getAttribute("data-zoom");
