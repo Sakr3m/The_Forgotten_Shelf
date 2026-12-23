@@ -21,7 +21,7 @@
     c.height = M.H * 2;
     var g = c.getContext("2d");
     g.scale(2, 2);
-    M.page(g, p.pages[p.page], { mode: p.mode, images: ED.images, under: false });
+    M.page(g, p.pages[p.page], { images: ED.images });
     c.toBlob(function (blob) { download(blob, "manga-" + (p.page + 1) + ".png"); });
   });
 
@@ -44,8 +44,8 @@
       if (/^[a-z0-9]+$/.test(id) && typeof v === "string" && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)) assets[id] = v;
     });
     var pages = src.pages.map(function (pg) {
-      return {
-        panels: pg.panels.map(function (p) {
+      var out = {
+        panels: pg.panels.filter(function (p) { return p.pts.length >= 3; }).map(function (p) {
           var out = { pts: p.pts.map(pt) };
           if (p.img && assets[p.img.id]) out.img = { id: p.img.id, x: num(p.img.x), y: num(p.img.y), s: num(p.img.s), flip: !!p.img.flip };
           return out;
@@ -59,9 +59,12 @@
           return out;
         })
       };
+      if (pg.custom) out.custom = true;
+      if (M.NAMES.indexOf(pg.ex) >= 0) out.ex = pg.ex;
+      return out;
     });
     var page = Math.max(0, Math.min(pages.length - 1, src.page | 0));
-    return { project: { app: "tfs-manga", v: 1, rtl: !!src.rtl, mode: src.mode === "storyboard" ? "storyboard" : "manga", page: page, pages: pages }, assets: assets };
+    return { project: { app: "tfs-manga", v: 1, rtl: !!src.rtl, mode: src.mode === "draw" || src.mode === "storyboard" ? "draw" : "image", page: page, pages: pages }, assets: assets };
   }
 
   document.getElementById("im-open").addEventListener("click", function () { file.value = ""; file.click(); });

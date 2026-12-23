@@ -5,37 +5,85 @@
 
   function rect(x, y, w, h) { return { pts: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] }; }
 
-  // Modelli: righe con altezza relativa e numero di vignette (nell'ordine di lettura occidentale)
-  var ROWS = {
-    one: [[1, 1]], two: [[1, 1], [1, 1]], three: [[1, 1], [1, 1], [1, 1]], four: [[1, 2], [1, 2]],
-    five: [[1, 1], [1, 2], [1.2, 2]], six: [[1, 2], [1, 2], [1, 2]]
-  };
+  // Impaginazioni già pronte (quelle della schermata di base). Con il verso giapponese si specchiano.
+  var NAMES = ["one", "two", "three", "four", "five", "six", "koma4", "strip", "opening", "climax", "action", "slant"];
+
+  // righe: [altezza relativa, numero di vignette]
+  function rows(list, x, w) {
+    var total = list.reduce(function (s, r) { return s + r[0]; }, 0);
+    var free = H - M * 2 - GAP * (list.length - 1), y = M, out = [];
+    list.forEach(function (r) {
+      var rh = Math.round(free * r[0] / total), cw = Math.round((w - GAP * (r[1] - 1)) / r[1]);
+      for (var i = 0; i < r[1]; i++) out.push(rect(x + i * (cw + GAP), y, cw, rh));
+      y += rh + GAP;
+    });
+    return out;
+  }
 
   function template(name, rtl) {
-    var w = W - M * 2, h = H - M * 2, out = [];
-    if (name === "strip") {
-      var c = (w - GAP * 2) / 3;
-      for (var i = 0; i < 3; i++) out.push(rect(M + i * (c + GAP), M, c, h));
-    } else if (name === "action") {
-      var all = rect(M, M, w, h).pts;
+    var w = W - M * 2, out;
+    var all = rect(M, M, w, H - M * 2).pts;
+    function polys(list) { return list.map(function (p) { return { pts: p }; }); }
+    if (name === "koma4") out = rows([[1, 1], [1, 1], [1, 1], [1, 1]], 220, 560); // le quattro strisce classiche giapponesi
+    else if (name === "strip") out = rows([[1, 3]], M, w);
+    else if (name === "opening") out = rows([[1.7, 1], [1, 2]], M, w);
+    else if (name === "climax") out = rows([[1, 3], [2.2, 1]], M, w);
+    else if (name === "action") {
       var a = split(all, [0, 560], [W, 360]);
       var b = split(a[1], [0, 900], [W, 1010]);
       var d = split(b[1], [560, 0], [500, H]);
-      out = [a[0], b[0], d[1], d[0]].map(function (p) { return { pts: p }; });
-      if (rtl) out.forEach(function (p) { p.pts = p.pts.map(function (q) { return [W - q[0], q[1]]; }); });
-      return out;
+      out = polys([a[0], b[0], d[0], d[1]]);
+    } else if (name === "slant") {
+      var s1 = split(all, [0, 380], [W, 520]);
+      var s2 = split(s1[1], [0, 980], [W, 840]);
+      var s3 = split(s2[0], [430, 0], [580, H]);
+      out = polys([s1[0], s3[0], s3[1], s2[1]]);
     } else {
-      var rows = ROWS[name], total = rows.reduce(function (s, r) { return s + r[0]; }, 0);
-      var free = h - GAP * (rows.length - 1), y = M;
-      rows.forEach(function (r) {
-        var rh = free * r[0] / total, cw = (w - GAP * (r[1] - 1)) / r[1];
-        for (var i = 0; i < r[1]; i++) out.push(rect(M + i * (cw + GAP), y, cw, rh));
-        y += rh + GAP;
-      });
-      return out;
+      var R = { one: [[1, 1]], two: [[1, 1], [1, 1]], three: [[1, 1], [1, 1], [1, 1]], four: [[1, 2], [1, 2]],
+        five: [[1, 1], [1, 2], [1.2, 2]], six: [[1, 2], [1, 2], [1, 2]] };
+      out = rows(R[name] || R.four, M, w);
     }
-    if (rtl) out.reverse();
+    if (rtl) out.forEach(function (p) { p.pts = p.pts.map(function (q) { return [W - q[0], q[1]]; }).reverse(); });
     return out;
+  }
+
+  // ---------- la vignetta disegnata a mano diventa un riquadro dai lati dritti ----------
+  function away(p, a, b) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    return len ? Math.abs(dy * (p[0] - a[0]) - dx * (p[1] - a[1])) / len : Math.hypot(p[0] - a[0], p[1] - a[1]);
+  }
+  function simplify(list) { // tiene solo i punti in cui il tratto cambia davvero direzione
+    var far = 0, at = 0, a = list[0], b = list[list.length - 1];
+    for (var i = 1; i < list.length - 1; i++) {
+      var d = away(list[i], a, b);
+      if (d > far) { far = d; at = i; }
+    }
+    if (far <= 24) return [a, b];
+    return simplify(list.slice(0, at + 1)).slice(0, -1).concat(simplify(list.slice(at)));
+  }
+  function shape(trace) {
+    if (trace.length < 3) return null;
+    var turn = 0, best = 0;
+    trace.forEach(function (p, i) {
+      var d = Math.hypot(p[0] - trace[0][0], p[1] - trace[0][1]);
+      if (d > best) { best = d; turn = i; }
+    });
+    var pts = simplify(trace.slice(0, turn + 1)).concat(simplify(trace.slice(turn).concat([trace[0]])).slice(1, -1));
+    // via i punti quasi allineati o troppo vicini (per esempio dove il tratto si richiude)
+    for (var i = 0; pts.length > 3 && i < pts.length; i++) {
+      var p = pts[(i + pts.length - 1) % pts.length], q = pts[i], n = pts[(i + 1) % pts.length];
+      if (away(q, p, n) < 30 || Math.hypot(q[0] - n[0], q[1] - n[1]) < 45) { pts.splice(i, 1); i = -1; }
+    }
+    pts = pts.map(function (p) { return [Math.max(0, Math.min(W, p[0])), Math.max(0, Math.min(H, p[1]))]; });
+    // i lati quasi orizzontali o verticali si raddrizzano, quelli inclinati restano inclinati
+    pts.forEach(function (p, i) {
+      var q = pts[(i + 1) % pts.length], dx = Math.abs(q[0] - p[0]), dy = Math.abs(q[1] - p[1]);
+      if (dy < dx * 0.09) p[1] = q[1] = Math.round((p[1] + q[1]) / 2);
+      else if (dx < dy * 0.09) p[0] = q[0] = Math.round((p[0] + q[0]) / 2);
+    });
+    var area = 0, r = bounds(pts);
+    pts.forEach(function (p, i) { var q = pts[(i + 1) % pts.length]; area += p[0] * q[1] - q[0] * p[1]; });
+    return pts.length >= 3 && r.w >= 60 && r.h >= 60 && Math.abs(area) / 2 >= 4000 ? pts : null;
   }
 
   // Taglia un poligono convesso con la retta a-b: restituisce le due parti, separate dal margine bianco
@@ -185,36 +233,32 @@
     });
   }
 
-  // o: { mode: "storyboard"|"manga", images: {id: Image}, under: bool }
+  // o: { images: {id: Image} }. Ogni vignetta copre quelle sotto; i disegni stanno sopra, i balloon sopra a tutto.
   function page(g, pg, o) {
-    var sketch = o.mode === "storyboard";
     g.fillStyle = "#fff";
     g.fillRect(0, 0, W, H);
-    pg.panels.forEach(function (p) {
-      var im = p.img && o.images[p.img.id];
-      if (!im || !im.complete || !im.naturalWidth) return;
-      g.save();
-      path(g, p.pts);
-      g.clip();
-      if (sketch) g.globalAlpha = 0.25; // nello storyboard le immagini restano in trasparenza, come riferimento
-      g.translate(p.img.x, p.img.y);
-      g.scale(p.img.flip ? -p.img.s : p.img.s, p.img.s);
-      g.drawImage(im, -im.naturalWidth / 2, -im.naturalHeight / 2);
-      g.restore();
-    });
-    strokes(g, pg.strokes, function (c) { return sketch || c === "ink"; });
     g.lineWidth = 5;
     g.lineJoin = "miter";
     g.strokeStyle = "#000";
-    pg.panels.forEach(function (p) { path(g, p.pts); g.stroke(); });
-    if (!sketch && o.under) {
-      g.save();
-      g.globalAlpha = 0.4;
-      strokes(g, pg.strokes, function (c) { return c !== "ink"; });
-      g.restore();
-    }
+    pg.panels.forEach(function (p) {
+      var im = p.img && o.images[p.img.id];
+      path(g, p.pts);
+      g.fillStyle = "#fff";
+      g.fill();
+      if (im && im.complete && im.naturalWidth) {
+        g.save();
+        g.clip();
+        g.translate(p.img.x, p.img.y);
+        g.scale(p.img.flip ? -p.img.s : p.img.s, p.img.s);
+        g.drawImage(im, -im.naturalWidth / 2, -im.naturalHeight / 2);
+        g.restore();
+        path(g, p.pts);
+      }
+      g.stroke();
+    });
+    strokes(g, pg.strokes, function () { return true; });
     pg.balloons.forEach(function (b) { balloon(g, b); });
   }
 
-  window.TFS_MANGA = { W: W, H: H, template: template, split: split, path: path, bounds: bounds, page: page, COLORS: COLORS };
+  window.TFS_MANGA = { W: W, H: H, NAMES: NAMES, template: template, shape: shape, split: split, path: path, bounds: bounds, page: page, COLORS: COLORS };
 })();

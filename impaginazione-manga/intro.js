@@ -1,4 +1,4 @@
-/* Ingresso della pagina "Impaginazione manga": i due pallini (Storyboard, Manga) fanno svanire il benvenuto. */
+/* Ingresso della pagina "Impaginazione manga": un clic fa svanire il benvenuto ed entrare la schermata di base. */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
 
@@ -8,13 +8,17 @@
   var page = document.getElementById("page");
   var entered = false;
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-enter]"), function (b) {
-    b.addEventListener("click", function () {
-      if (entered) return;
-      entered = true;
-      page.classList.add("is-entered");
-      document.body.classList.add("is-entered");
-      window.TFS_MANGA_ED.enter(b.getAttribute("data-enter"));
-    });
+  function enter() {
+    if (entered) return;
+    entered = true;
+    page.classList.add("is-entered");
+    document.body.classList.add("is-entered");
+    window.TFS_MANGA_ED.enter();
+  }
+  page.addEventListener("click", function (e) {
+    if (!e.target.closest(".lang, .music, .round-link, .wall, button, a, input")) enter();
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && !e.target.closest("button, a, input, textarea")) enter();
   });
 })();

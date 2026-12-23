@@ -28,6 +28,4 @@ window.TFS_I18N.strings["es-419"] = {
   "info.rbSize": "Haz clic para abrir el abanico de tamaños y elegir el que prefieras para el texto de los cuentos.",
   "info.rbSide": "Haz clic para mover la lista de cuentos a la derecha o a la izquierda de la página.",
   "mm.balloons": "Globos",
-  "mm.hint": "Haz clic en un botón para ingresar",
-  "mm.big": "Página ampliada",
 };

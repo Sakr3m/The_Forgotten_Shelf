@@ -14,15 +14,20 @@
   var textSize = document.getElementById("im-textsize");
   var widthInput = document.getElementById("im-width");
   var note = document.getElementById("im-note");
+  var help = document.getElementById("im-help");
 
   var project = null;
   var assets = {};  // id -> dati dell'immagine (data:...)
   var images = {};  // id -> Image pronta da disegnare
-  var tool = "select", under = false, sel = null, drag = null, undo = [], penSeen = 0;
+  var tool = "pan", sel = null, drag = null, undo = [], redo = [], penSeen = 0;
+  var DRAW = ["pencil", "blue", "ink", "erase"];
+  var lastDraw = "pencil";
 
   function t(key) { return (window.TFS_T && window.TFS_T(key)) || key; }
-  function blankPage(rtl) { return { panels: M.template("four", rtl), strokes: [], balloons: [] }; }
-  function blank() { return { app: "tfs-manga", v: 1, rtl: false, mode: "manga", page: 0, pages: [blankPage(false)] }; }
+  function emptyPage() { return { panels: [], strokes: [], balloons: [] }; }
+  function firstPage(rtl) { return { panels: M.template("four", rtl), strokes: [], balloons: [], ex: "four" }; }
+  function blank() { return { app: "tfs-manga", v: 1, rtl: false, mode: "image", page: 0, pages: [firstPage(false)] }; }
+  function editing() { return page.classList.contains("is-full"); }
   function cur() { return project.pages[project.page]; }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 
@@ -60,8 +65,8 @@
       pending = false;
       var k = canvas.width / M.W;
       g.setTransform(k, 0, 0, k, 0, 0);
-      M.page(g, cur(), { mode: project.mode, images: images, under: under });
-      overlay();
+      M.page(g, cur(), { images: images });
+      if (editing()) overlay();
     });
   }
 
@@ -75,21 +80,43 @@
     g.stroke();
   }
 
-  // segni che servono solo mentre si lavora: numeri di lettura, selezione, linea di taglio
+  // le vignette in ordine di lettura: dall'alto in basso, poi da sinistra (o da destra)
+  function reading() {
+    return cur().panels.slice().sort(function (a, b) {
+      var p = M.bounds(a.pts), q = M.bounds(b.pts);
+      if (Math.abs(p.y - q.y) > 90) return p.y - q.y;
+      return project.rtl ? (q.x + q.w) - (p.x + p.w) : p.x - q.x;
+    });
+  }
+
+  // segni che servono solo mentre si lavora: numeri di lettura, "+" nelle vignette vuote, selezione, tratti in corso
   function overlay() {
-    if (project.mode === "storyboard") {
-      g.font = "700 26px sans-serif";
-      g.fillStyle = "rgba(224,165,46,0.9)";
-      g.textAlign = "left";
-      g.textBaseline = "top";
-      cur().panels.forEach(function (p, i) {
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    if (tool === "select") {
+      g.font = "700 30px sans-serif";
+      g.fillStyle = "#e0a52e";
+      reading().forEach(function (p, i) {
         var b = M.bounds(p.pts);
-        g.fillText(String(i + 1), project.rtl ? b.x + b.w - 36 : b.x + 12, b.y + 10);
+        g.fillText(String(i + 1), project.rtl ? b.x + b.w - 30 : b.x + 30, b.y + 30);
+      });
+    }
+    if (tool === "pan") {
+      g.font = "400 90px sans-serif";
+      g.fillStyle = "rgba(0,0,0,0.25)";
+      cur().panels.forEach(function (p) {
+        var b = M.bounds(p.pts);
+        if (!p.img) g.fillText("+", b.x + b.w / 2, b.y + b.h / 2);
       });
     }
     g.lineWidth = 4;
+    g.lineJoin = "round";
     g.strokeStyle = "#e0a52e";
-    if (sel && sel.panel) { M.path(g, sel.panel.pts); g.stroke(); }
+    if (sel && sel.panel) {
+      M.path(g, sel.panel.pts);
+      g.stroke();
+      if (tool === "select") sel.panel.pts.forEach(handle);
+    }
     if (sel && sel.balloon) {
       var b = sel.balloon;
       g.setLineDash([12, 8]);
@@ -98,20 +125,21 @@
       handle([b.x + b.w / 2, b.y + b.h / 2]);
       if (b.tail) handle(b.tail);
     }
-    if (drag && drag.cut) {
+    if (drag && (drag.cut || drag.trace)) {
+      var line = drag.trace || [drag.from, drag.to];
       g.setLineDash([16, 10]);
       g.beginPath();
-      g.moveTo(drag.from[0], drag.from[1]);
-      g.lineTo(drag.to[0], drag.to[1]);
+      line.forEach(function (q, i) { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); });
       g.stroke();
       g.setLineDash([]);
     }
   }
 
   function fit() {
-    var w = stage.clientWidth, h = stage.clientHeight;
+    var holder = document.getElementById("im-frame").parentNode;
+    var w = holder.clientWidth, h = holder.clientHeight;
     var k = Math.min(w / M.W, h / M.H);
-    if (!k) return;
+    if (!(k > 0)) return;
     canvas.style.width = Math.floor(M.W * k) + "px";
     canvas.style.height = Math.floor(M.H * k) + "px";
     var dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -122,60 +150,46 @@
   window.addEventListener("resize", fit);
 
   // ---------- stato dei comandi ----------
+  var listeners = [];
   function sync() {
     if (!project) return;
     page.setAttribute("data-mode", project.mode);
-    canvas.setAttribute("data-tool", tool);
-    each("[data-mode]", function (b) { if (b !== page) b.setAttribute("aria-checked", b.getAttribute("data-mode") === project.mode); });
-    each("[data-tool]", function (b) { if (b !== canvas) b.setAttribute("aria-checked", b.getAttribute("data-tool") === tool); });
-    document.getElementById("im-under").setAttribute("aria-pressed", under);
+    canvas.setAttribute("data-tool", editing() ? tool : "view");
+    each("button[data-mode]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-mode") === project.mode); });
+    each("button[data-tool]", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === tool); });
     document.getElementById("im-page").textContent = (project.page + 1) + " / " + project.pages.length +
       " · " + t(project.rtl ? "mm.rtl" : "mm.ltr");
+    help.textContent = t("mm.help." + (DRAW.indexOf(tool) >= 0 ? "draw" : tool === "pan" ? "image" : tool));
+    listeners.forEach(function (fn) { fn(); });
   }
   function each(q, fn) { Array.prototype.forEach.call(page.querySelectorAll(q), fn); }
 
-  // il nome del pulsante compare sotto il suo gruppo al passaggio del mouse (come nel generatore di mappe)
-  each(".im__sec", function (s) {
-    var value = s.querySelector(".im__value");
-    Array.prototype.forEach.call(s.querySelectorAll(".im__pal"), function (b) {
-      function show() { value.textContent = b.getAttribute("aria-label") || ""; }
-      function hide() { value.textContent = ""; }
-      b.addEventListener("pointerenter", show);
-      b.addEventListener("focus", show);
-      b.addEventListener("pointerleave", hide);
-      b.addEventListener("blur", hide);
-    });
-  });
+  function setTool(next) {
+    reset();
+    tool = next;
+    // gli attrezzi da disegno accendono il disegno, quelli delle immagini le immagini
+    if (DRAW.indexOf(next) >= 0) { project.mode = "draw"; lastDraw = next; save(); }
+    if (next === "pan") { project.mode = "image"; save(); }
+    sync(); redraw();
+  }
 
-  // ---------- lati delle due colonne (si ricorda nel browser) ----------
-  var SIDE_KEY = "tfs.mm.side";
-  var side = document.getElementById("im-side"), sideName = document.getElementById("im-side-name");
-  try { page.classList.toggle("is-flipped", localStorage.getItem(SIDE_KEY) === "1"); } catch (e) { /* niente */ }
-  side.addEventListener("click", function () {
-    var flipped = page.classList.toggle("is-flipped");
-    try { localStorage.setItem(SIDE_KEY, flipped ? "1" : "0"); } catch (e) { /* niente */ }
-  });
-  function sideShow() { sideName.textContent = side.getAttribute("aria-label") || ""; }
-  function sideHide() { sideName.textContent = ""; }
-  side.addEventListener("pointerenter", sideShow);
-  side.addEventListener("focus", sideShow);
-  side.addEventListener("pointerleave", sideHide);
-  side.addEventListener("blur", sideHide);
-
-  // ---------- annulla ----------
+  // ---------- annulla e ripristina ----------
+  function record() { return { page: project.page, data: JSON.stringify(cur()) }; }
   function snapshot() {
-    undo.push({ page: project.page, data: JSON.stringify(cur()) });
+    undo.push(record());
+    redo = [];
     if (undo.length > 40) undo.shift();
   }
-  function undoLast() {
-    var u = undo.pop();
+  function travel(from, to) {
+    var u = from.pop();
     if (!u || u.page >= project.pages.length) return;
-    closeText();
+    reset();
     project.page = u.page;
+    to.push(record());
     project.pages[u.page] = JSON.parse(u.data);
-    sel = null;
     save(); sync(); redraw();
   }
+  function forget() { undo = []; redo = []; }
 
   // ---------- testo di un balloon ----------
   function openText(b) {
@@ -214,10 +228,13 @@
   }
 
   function pick(p) {
-    var b = sel && sel.balloon;
+    var b = sel && sel.balloon, i;
     if (b && b.tail && near(p, b.tail)) return { kind: "tail", b: b };
     if (b && near(p, [b.x + b.w / 2, b.y + b.h / 2])) return { kind: "size", b: b };
-    for (var i = cur().balloons.length - 1; i >= 0; i--) {
+    if (tool === "select" && sel && sel.panel) {
+      for (i = 0; i < sel.panel.pts.length; i++) if (near(p, sel.panel.pts[i])) return { kind: "corner", panel: sel.panel, i: i };
+    }
+    for (i = cur().balloons.length - 1; i >= 0; i--) {
       if (inside(cur().balloons[i], p)) return { kind: "balloon", b: cur().balloons[i] };
     }
     var q = panelAt(p);
@@ -226,26 +243,27 @@
 
   canvas.addEventListener("pointerdown", function (e) {
     if (e.pointerType === "pen") penSeen = Date.now();
-    if (drag || !project) return;
+    if (drag || !project || !editing()) return;
     if (e.pointerType === "touch" && Date.now() - penSeen < 1500) return; // il palmo appoggiato non disegna
     var rubber = e.button === 5 || !!(e.buttons & 32); // pennino girato dalla parte della gomma
     if (e.button !== 0 && !rubber) return;
     e.preventDefault();
+    closeFlys();
     var p = point(e), now = rubber ? "erase" : tool;
     canvas.setPointerCapture(e.pointerId);
-    if (now === "select") {
+    closeText();
+    if (now === "select" || now === "pan") {
       var hit = pick(p);
-      var wasText = !box.hidden;
-      closeText();
       if (!hit) { sel = null; redraw(); return; }
       sel = hit.b ? { balloon: hit.b } : { panel: hit.panel };
-      drag = { id: e.pointerId, kind: hit.kind, hit: hit, at: p, start: p, moved: false, wasText: wasText };
+      drag = { id: e.pointerId, kind: hit.kind, hit: hit, at: p, start: p, moved: false };
+    } else if (now === "shape") {
+      sel = null;
+      drag = { id: e.pointerId, trace: [p] };
     } else if (now === "cut") {
-      closeText();
       sel = null;
       drag = { id: e.pointerId, cut: true, from: p, to: p };
     } else {
-      closeText();
       sel = null;
       snapshot();
       var w = now === "erase" ? Math.max(20, widthInput.value * 5) : +widthInput.value * (now === "ink" ? 1.2 : 1);
@@ -261,6 +279,7 @@
     if (!drag || e.pointerId !== drag.id) return;
     var p = point(e);
     if (drag.stroke) drag.stroke.p.push([p[0], p[1], force(e)]);
+    else if (drag.trace) drag.trace.push(p);
     else if (drag.cut) {
       var a = drag.from;
       // quasi orizzontale o quasi verticale: si raddrizza
@@ -268,11 +287,13 @@
       else if (Math.abs(p[0] - a[0]) < Math.abs(p[1] - a[1]) * 0.09) p = [a[0], p[1]];
       drag.to = p;
     } else {
+      var q = drag.hit.panel;
+      // con "sposta immagine" la vignetta resta ferma; senza immagine non si muove niente
+      if (drag.kind === "panel" && tool === "pan" && !q.img) return;
       if (!drag.moved) {
         if (Math.hypot(p[0] - drag.start[0], p[1] - drag.start[1]) < 6) return;
         drag.moved = true;
-        // una vignetta senza immagine non si sposta: niente passo da annullare
-        if (drag.kind !== "panel" || (drag.hit.panel.img && project.mode === "manga")) snapshot();
+        snapshot();
       }
       var dx = p[0] - drag.at[0], dy = p[1] - drag.at[1], b = drag.hit.b;
       drag.at = p;
@@ -283,9 +304,16 @@
       } else if (drag.kind === "balloon") {
         b.x += dx; b.y += dy;
         if (b.tail) b.tail = [b.tail[0] + dx, b.tail[1] + dy];
-      } else if (drag.hit.panel.img && project.mode === "manga") {
-        drag.hit.panel.img.x += dx;
-        drag.hit.panel.img.y += dy;
+      } else if (drag.kind === "corner") {
+        q.pts[drag.hit.i] = [Math.max(0, Math.min(M.W, p[0])), Math.max(0, Math.min(M.H, p[1]))];
+        cur().custom = true;
+      } else if (tool === "pan") {
+        q.img.x += dx;
+        q.img.y += dy;
+      } else { // sposta la vignetta, con la sua immagine
+        q.pts = q.pts.map(function (c) { return [c[0] + dx, c[1] + dy]; });
+        if (q.img) { q.img.x += dx; q.img.y += dy; }
+        cur().custom = true;
       }
     }
     redraw();
@@ -303,10 +331,19 @@
       return r.w < 60 || r.h < 60;
     });
     if (small) return;
-    if (project.rtl && Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0])) parts.reverse();
     snapshot();
     var list = cur().panels;
     list.splice(list.indexOf(q), 1, { pts: parts[0], img: q.img }, { pts: parts[1] });
+    cur().custom = true;
+    save();
+  }
+
+  function draw(trace) {
+    var pts = M.shape(trace);
+    if (!pts || cur().panels.length >= 60) return;
+    snapshot();
+    cur().panels.push({ pts: pts });
+    cur().custom = true;
     save();
   }
 
@@ -315,21 +352,29 @@
     var d = drag;
     drag = null;
     if (d.cut) cut(d.from, d.to);
+    else if (d.trace) draw(d.trace);
     else if (d.stroke || d.moved) save();
-    // un tocco su un balloon senza trascinarlo apre il testo
+    // un tocco su un balloon senza trascinarlo apre il testo; su una vignetta vuota, con le immagini, carica
     if (d.kind === "balloon" && !d.moved) openText(d.hit.b);
+    if (d.kind === "panel" && !d.moved && tool === "pan" && !d.hit.panel.img && e.type === "pointerup") pickImage();
     redraw();
   }
   canvas.addEventListener("pointerup", end);
   canvas.addEventListener("pointercancel", end);
 
-  // rotella: ingrandisce l'immagine della vignetta sotto il mouse
-  canvas.addEventListener("wheel", function (e) {
-    var q = panelAt(point(e));
-    if (project.mode !== "manga" || !q || !q.img) return;
-    e.preventDefault();
-    q.img.s = Math.max(0.05, Math.min(10, q.img.s * (e.deltaY < 0 ? 1.06 : 1 / 1.06)));
+  // ingrandimento dell'immagine dentro la sua vignetta (rotella o pulsanti)
+  function zoom(q, k) {
+    if (!q || !q.img) return;
+    q.img.s = Math.max(0.05, Math.min(10, q.img.s * k));
     save(); redraw();
+  }
+  canvas.addEventListener("wheel", function (e) {
+    if (!project || !editing() || tool !== "pan") return;
+    var q = panelAt(point(e));
+    if (!q || !q.img) return;
+    e.preventDefault();
+    sel = { panel: q };
+    zoom(q, e.deltaY < 0 ? 1.06 : 1 / 1.06);
   }, { passive: false });
 
   // ---------- comandi ----------
@@ -339,57 +384,62 @@
   document.getElementById("im-yes").addEventListener("click", function () { ask.hidden = true; if (answer) answer(); });
 
   function on(id, fn) {
-    document.getElementById(id).addEventListener("click", function () { if (project) { fn(); sync(); redraw(); } });
+    document.getElementById(id).addEventListener("click", function () { if (project) { closeFlys(); fn(); sync(); redraw(); } });
   }
   function reset() { closeText(); sel = null; }
 
-  each("button[data-mode]", function (b) {
-    b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); });
-  });
-  function setMode(mode) {
-    if (!project) return;
-    reset();
-    project.mode = mode;
-    tool = mode === "storyboard" ? "pencil" : "select";
-    save(); sync(); redraw();
+  // ---------- menu a comparsa del banco (balloon e spessore) ----------
+  function closeFlys() {
+    each(".im__fly", function (f) { f.hidden = true; });
+    each("[data-fly]", function (b) { b.setAttribute("aria-expanded", "false"); });
   }
-  each("button[data-tool]", function (b) {
-    b.addEventListener("click", function () { reset(); tool = b.getAttribute("data-tool"); sync(); redraw(); });
-  });
-  each("[data-template]", function (b) {
+  each("[data-fly]", function (b) {
     b.addEventListener("click", function () {
-      function apply() {
-        snapshot();
-        var old = cur().panels.filter(function (p) { return p.img; }).map(function (p) { return p.img.id; });
-        cur().panels = M.template(b.getAttribute("data-template"), project.rtl);
-        // le immagini già messe passano nelle nuove vignette, nell'ordine di lettura
-        old.slice(0, cur().panels.length).forEach(function (id, i) { place(cur().panels[i], id); });
-        reset(); save(); redraw();
-      }
-      var lost = cur().panels.filter(function (p) { return p.img; }).length >
-        M.template(b.getAttribute("data-template"), false).length;
-      if (lost) confirm(apply); else apply();
+      var fly = document.getElementById(b.getAttribute("data-fly")), open = fly.hidden;
+      closeFlys();
+      if (!open) return;
+      fly.hidden = false;
+      b.setAttribute("aria-expanded", "true");
+      var r = b.getBoundingClientRect(), left = r.left < window.innerWidth / 2;
+      var gap = window.innerWidth * 25 / 1920;
+      fly.style.left = (left ? r.right + gap : r.left - gap - fly.offsetWidth) + "px";
+      fly.style.top = Math.max(0, Math.min(window.innerHeight - fly.offsetHeight, r.top + r.height / 2 - fly.offsetHeight / 2)) + "px";
     });
+  });
+
+  each("button[data-mode]", function (b) {
+    b.addEventListener("click", function () {
+      if (!project) return;
+      closeFlys();
+      setTool(b.getAttribute("data-mode") === "draw" ? lastDraw : "pan");
+    });
+  });
+  each("button[data-tool]", function (b) {
+    b.addEventListener("click", function () { if (project) { closeFlys(); setTool(b.getAttribute("data-tool")); } });
   });
   each("[data-add]", function (b) {
     b.addEventListener("click", function () {
-      snapshot();
+      if (!project) return;
+      closeFlys();
       var type = b.getAttribute("data-add");
       var r = sel && sel.panel ? M.bounds(sel.panel.pts) : { x: 0, y: 0, w: M.W, h: M.H };
       var bw = type === "sfx" ? 360 : type === "box" ? 320 : 280, bh = type === "box" ? 100 : type === "sfx" ? 150 : 180;
       var x = Math.round(r.x + r.w / 2), y = Math.round(r.y + Math.min(r.h / 2, 160));
       var item = { type: type, x: x, y: y, w: bw, h: bh, size: type === "sfx" ? 90 : 30, text: type === "sfx" ? "BOOM!" : "..." };
       if (type === "speech" || type === "thought" || type === "shout") item.tail = [x - 60, y + bh / 2 + 70];
+      // i balloon si spostano con le due frecce: se si stava disegnando si passa a "sposta vignetta"
+      if (tool !== "select" && tool !== "pan") setTool("select");
+      snapshot();
       cur().balloons.push(item);
-      tool = "select";
-      sync(); save();
+      save();
       openText(item);
       text.select();
       text.focus();
     });
   });
 
-  on("im-undo", undoLast);
+  on("im-undo", function () { travel(undo, redo); });
+  on("im-redo", function () { travel(redo, undo); });
   on("im-clear", function () {
     if (!cur().strokes.length) return;
     snapshot();
@@ -398,54 +448,20 @@
   });
   on("im-delete", function () {
     if (!sel) return;
-    var list = cur().panels;
     if (sel.balloon) {
       snapshot();
       cur().balloons.splice(cur().balloons.indexOf(sel.balloon), 1);
-    } else if (sel.panel.img) {
+    } else if (tool === "pan") { // con le immagini si toglie solo l'immagine
+      if (!sel.panel.img) return;
       snapshot();
       delete sel.panel.img;
-    } else if (list.length > 1) {
+    } else {
       snapshot();
-      list.splice(list.indexOf(sel.panel), 1);
+      cur().panels.splice(cur().panels.indexOf(sel.panel), 1);
+      cur().custom = true;
     }
     reset(); save();
   });
-  on("im-dir", function () {
-    reset();
-    project.rtl = !project.rtl;
-    // si specchiano le vignette di tutte le tavole: l'ordine di lettura segue il nuovo verso
-    project.pages.forEach(function (pg) {
-      pg.panels.forEach(function (p) {
-        p.pts = p.pts.map(function (q) { return [M.W - q[0], q[1]]; }).reverse();
-        if (p.img) p.img.x = M.W - p.img.x;
-      });
-      pg.balloons.forEach(function (b) { b.x = M.W - b.x; if (b.tail) b.tail = [M.W - b.tail[0], b.tail[1]]; });
-      pg.strokes.forEach(function (s) { s.p.forEach(function (q) { q[0] = M.W - q[0]; }); });
-    });
-    undo = [];
-    save();
-  });
-  on("im-prev", function () { if (project.page > 0) { reset(); project.page--; save(); } });
-  on("im-next", function () { if (project.page < project.pages.length - 1) { reset(); project.page++; save(); } });
-  on("im-addpage", function () {
-    if (project.pages.length >= 100) return;
-    reset();
-    project.pages.splice(++project.page, 0, blankPage(project.rtl));
-    undo = [];
-    save();
-  });
-  on("im-delpage", function () {
-    if (project.pages.length < 2) return;
-    confirm(function () {
-      reset();
-      project.pages.splice(project.page, 1);
-      project.page = Math.min(project.page, project.pages.length - 1);
-      undo = [];
-      save(); sync(); redraw();
-    });
-  });
-  on("im-under", function () { under = !under; });
   on("im-flip", function () {
     var q = sel && sel.panel;
     if (!q || !q.img) return;
@@ -453,14 +469,34 @@
     q.img.flip = !q.img.flip;
     save();
   });
-  var big = document.getElementById("im-big");
-  big.addEventListener("click", function () {
-    var onNow = page.classList.toggle("is-big");
-    big.setAttribute("aria-pressed", onNow);
-    // con la tavola grande le colonne restano ai lati, i comandi continuano a funzionare
-    closeText();
+  on("im-zoomin", function () { zoom(sel && sel.panel, 1.1); });
+  on("im-zoomout", function () { zoom(sel && sel.panel, 1 / 1.1); });
+
+  // ---------- Modifica: mezzo secondo di dissolvenza in uscita e mezzo in entrata ----------
+  var swapping = false;
+  function applyFull(v) {
+    page.classList.toggle("is-full", v);
+    reset();
+    closeFlys();
+    if (v && project.mode === "draw") tool = lastDraw;
+    else tool = "pan";
+    sync();
     fit();
-  });
+  }
+  function setFull(v) {
+    if (!project || swapping || v === editing()) return;
+    reset();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return applyFull(v);
+    swapping = true;
+    page.classList.add("is-swapping", "is-out");
+    window.setTimeout(function () {
+      applyFull(v);
+      page.classList.remove("is-out");
+      window.setTimeout(function () { page.classList.remove("is-swapping"); swapping = false; }, 500);
+    }, 500);
+  }
+  document.getElementById("im-edit").addEventListener("click", function () { setFull(true); });
+  document.getElementById("im-done").addEventListener("click", function () { setFull(false); });
 
   // ---------- immagini ----------
   function place(panel, id) {
@@ -468,18 +504,23 @@
     if (!im || !im.naturalWidth) return;
     panel.img = { id: id, x: Math.round(r.x + r.w / 2), y: Math.round(r.y + r.h / 2), s: Math.max(r.w / im.naturalWidth, r.h / im.naturalHeight) };
   }
-  var imgFile = document.getElementById("im-imgfile");
-  on("im-addimg", function () {
+  var imgFile = document.getElementById("im-imgfile"), target = null;
+  function pickImage() {
     if (!sel || !sel.panel) {
-      sel = { panel: cur().panels.filter(function (p) { return !p.img; })[0] || cur().panels[0] };
+      var q = cur().panels.filter(function (p) { return !p.img; })[0] || cur().panels[0];
+      if (!q) return;
+      sel = { panel: q };
     }
+    target = sel.panel;
     imgFile.value = "";
     imgFile.click();
-  });
+  }
+  on("im-addimg", pickImage);
   imgFile.addEventListener("change", function () {
     var f = imgFile.files[0];
     if (!f || !/^image\/(png|jpeg|webp)$/.test(f.type)) return;
-    var panel = sel && sel.panel || cur().panels[0];
+    var panel = target;
+    if (!panel) return;
     var url = URL.createObjectURL(f), im = new Image();
     im.onload = function () {
       // le immagini troppo grandi si rimpiccioliscono: 2000 px sul lato lungo
@@ -495,7 +536,6 @@
       images[id].onload = function () {
         snapshot();
         place(panel, id);
-        tool = "select";
         save(); sync(); redraw();
       };
     };
@@ -508,11 +548,16 @@
     if (e.key === "Escape") {
       if (!ask.hidden) ask.hidden = true;
       else if (!box.hidden) { closeText(); redraw(); }
-      else if (page.classList.contains("is-big")) big.click();
+      else if (page.querySelector(".im__fly:not([hidden])")) closeFlys();
+      else setFull(false);
       return;
     }
-    if (e.target === text) return;
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undoLast(); }
+    if (e.target === text || !editing()) return;
+    var k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === "z" || k === "y")) {
+      e.preventDefault();
+      document.getElementById(k === "y" || e.shiftKey ? "im-redo" : "im-undo").click();
+    }
     if (e.key === "Delete") document.getElementById("im-delete").click();
   });
   document.addEventListener("tfs:lang", function () { window.setTimeout(sync, 0); });
@@ -521,6 +566,8 @@
   function load() {
     return store.get(KEY).then(function (d) {
       project = d && d.app === "tfs-manga" ? d : blank();
+      // progetti salvati con la prima versione della pagina
+      project.mode = project.mode === "draw" || project.mode === "storyboard" ? "draw" : "image";
       return store.keys();
     }).then(function (keys) {
       var used = JSON.stringify(project);
@@ -537,23 +584,29 @@
 
   var ready = null;
   window.TFS_MANGA_ED = {
-    enter: function (mode) {
+    enter: function () {
       ready = ready || load();
-      ready.then(function () { setMode(mode); fit(); });
+      ready.then(function () { sync(); fit(); });
     },
     project: function () { return project; },
     images: images,
     assets: assets,
     confirm: confirm,
-    under: function () { return under; },
+    emptyPage: emptyPage,
+    place: place,
+    blank: blank,
+    forget: forget,
+    snapshot: snapshot,
+    onSync: function (fn) { listeners.push(fn); },
+    // dopo un cambio fatto dalla schermata di base
+    changed: function () { reset(); save(); sync(); redraw(); },
     // sostituisce il progetto con uno caricato da file (già controllato da files.js)
     replace: function (next, data) {
       reset();
       Object.keys(data).forEach(function (id) { addAsset(id, data[id]); store.set(ASSET + id, data[id]).catch(fail); });
       project = next;
-      undo = [];
+      forget();
       save(); sync(); redraw();
-    },
-    blank: blank
+    }
   };
 })();
