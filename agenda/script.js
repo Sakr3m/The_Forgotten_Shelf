@@ -232,7 +232,7 @@
       txt.textContent = it.text;
       txt.setAttribute("data-id", it.id);
       li.appendChild(txt);
-      // pallino della ripetizione: acceso = si ripete ogni giorno da questo in poi
+      // frecce della ripetizione: accese = si ripete ogni giorno da questo in poi
       var on = repOn(it, dk);
       var rep = document.createElement("button");
       rep.type = "button";

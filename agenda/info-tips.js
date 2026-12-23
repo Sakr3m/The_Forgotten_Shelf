@@ -13,7 +13,7 @@ window.TFS_INFO_TIPS = [
   ["#ag-side", "agSide", true],                            // freccia che sposta la colonna dello Stile
   ["#ag-z", "agZ", true],                                  // modalità zoom
   [".ag__del", "agDel", true],                             // X di un promemoria
-  [".ag__rep", "agRep", true],                             // pallino della ripetizione
+  [".ag__rep", "agRep", true],                             // frecce della ripetizione
   [".ag__chk", "agChk", true],                             // casella "fatto"
   [".ag__txt", "agTxt", true],                             // testo del promemoria (si modifica sul posto)
   [".ag__fw", "agField", true],                            // campo dove si scrive il promemoria
