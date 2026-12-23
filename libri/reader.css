@@ -200,7 +200,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__add {
   position: absolute;
   top: 0.26042vw;   /* 5 px */
-  left: 10.67708vw; /* 205 px: a metà pagina */
+  left: 0.52083vw;  /* 10 px dalla costola: al centro del libro aperto */
   width: 1.5625vw;  /* 30 px */
   height: 1.5625vw;
   box-sizing: border-box;
@@ -212,7 +212,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   background: none;
   border: 2px solid currentColor;
   border-radius: 50%;
-  opacity: 0.35;
+  opacity: 0.45;
   cursor: pointer;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
@@ -226,7 +226,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__mark {
   position: absolute;
   top: calc(-1 * var(--bm-out, 5.20833vw));
-  left: 10.67708vw;                                /* come il "+" */
+  left: 0.52083vw;                                 /* come il "+" */
   width: 1.5625vw;                                 /* 30 px */
   height: calc(var(--bm-out, 5.20833vw) + 0.52083vw); /* fino al bordo dei fogli */
   padding: 0;
@@ -236,7 +236,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   filter: drop-shadow(0 0 0.41667vw rgba(var(--t-glow-rgb), 0.3));
   transition: left 0.95s cubic-bezier(0.42, 0.05, 0.25, 1), height 0.35s ease, filter 0.25s ease, visibility 0s;
 }
-.bk__mark.is-left { left: -12.23958vw; }           /* -235 px: a metà della pagina di sinistra */
+.bk__mark.is-left { left: -2.08333vw; }            /* -40 px: stessa distanza dalla costola, sulla pagina di sinistra */
 .bk__mark.is-in { z-index: 1; height: calc(var(--bm-out, 5.20833vw) + 2.34375vw); } /* scende sul foglio di 35 px, sopra il testo */
 .bk__mark:hover,
 .bk__mark:focus-visible { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
@@ -258,6 +258,49 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
     var(--cover);
   background-blend-mode: normal, multiply, normal;
 }
+
+/* la domanda prima di spostare il segnalibro: 400 x 210, pulsanti 150 x 50 */
+.bk__ask {
+  width: 20.83333vw;
+  height: 10.9375vw;
+  box-sizing: border-box;
+  padding: 1.45833vw; /* con il bordo: 30 px dal filo esterno */
+  color: var(--t-text);
+  background: #0f0f13;
+  border: 2px solid var(--t-edge);
+  border-radius: 0.52083vw;
+  overflow: hidden;
+  cursor: default;
+}
+.bk__ask::backdrop { background: rgba(0, 0, 0, 0.6); }
+.bk__ask-box { height: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+.bk__ask-text {
+  margin: 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: 1.04167vw;   /* 20 px */
+  line-height: 1.5625vw;  /* 30 px */
+  text-align: center;
+  text-wrap: balance;
+}
+.bk__ask-buttons { display: flex; gap: 1.04167vw; }
+.bk__ask-button {
+  width: 7.8125vw;
+  height: 2.60417vw;
+  box-sizing: border-box;
+  padding: 0;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: 1.04167vw;
+  color: var(--t-text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-edge);
+  border-radius: 0.26042vw;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.bk__ask-button:hover,
+.bk__ask-button:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 
 @media (prefers-reduced-motion: reduce) {
   .bk__mark,

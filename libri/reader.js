@@ -9,6 +9,7 @@ window.TFS_BOOK = function (o) {
   // un file per capitolo; chi manca qui non è ancora scritto (si vede solo il frontespizio)
   var FILES = { "menu.keeper": { "bk.ch1": "testi/custode-del-vuoto-1.json", "bk.ch2": "testi/custode-del-vuoto-2.json", "bk.ch3": "testi/custode-del-vuoto-3.json" } };
   var TURN_MS = 950;
+  var COVER_MS = 1000; // apertura della copertina (vedi style.css)
   var MARK_KEY = "tfs.bk.mark"; // segnalibri, uno per libro: { "menu.keeper": { chapter, at } }
 
   var book = o.book;
@@ -37,6 +38,10 @@ window.TFS_BOOK = function (o) {
   var jump = false;   // si sta andando al segnalibro di un altro capitolo
   var ribbon = document.getElementById("bk-mark");
   var add = document.getElementById("bk-add");
+  var ask = document.getElementById("bk-ask"); // "sposto il segnalibro?"
+  var openUntil = 0;  // fino a quando la copertina si sta ancora aprendo
+  var dropTimer = 0;
+  var pending = null; // segnalibro in attesa di conferma
   var marks = {};
   try { marks = JSON.parse(window.localStorage.getItem(MARK_KEY)) || {}; } catch (e) { marks = {}; }
 
@@ -264,8 +269,9 @@ window.TFS_BOOK = function (o) {
     return pages.length ? 1 : 0;
   }
 
-  // dove sta il nastro visto dall'apertura `s`: a destra (pagine ancora da sfogliare) o a sinistra, e se scende sul foglio
-  function placeMark(s) {
+  // dove sta il nastro visto dall'apertura `s`: a destra (pagine ancora da sfogliare) o a sinistra, e se scende sul foglio.
+  // Sul foglio scende solo a libro fermo: con `moving` (foglio in volo) resta su, e a copertina che si apre aspetta
+  function placeMark(s, moving) {
     var keys = o.current();
     var mark = marks[keys[0]];
     var here = false, left = false;
@@ -281,7 +287,12 @@ window.TFS_BOOK = function (o) {
     }
     ribbon.hidden = !mark;
     ribbon.classList.toggle("is-left", left);
-    ribbon.classList.toggle("is-in", here);
+    window.clearTimeout(dropTimer);
+    var wait = openUntil - window.performance.now();
+    var drop = here && !moving;
+    ribbon.classList.toggle("is-in", drop && wait <= 0);
+    if (drop && wait > 0) dropTimer = window.setTimeout(function () { ribbon.classList.add("is-in"); }, wait);
+    ribbon.classList.toggle("is-here", here);
     var key = here ? "bk.markRemove" : "bk.markGo";
     ribbon.setAttribute("data-i18n-label", key);
     ribbon.setAttribute("aria-label", tr(key));
@@ -304,10 +315,22 @@ window.TFS_BOOK = function (o) {
     var part = pages[2 * pos - 3];
     if (busy || !part) return;
     var keys = o.current();
-    marks[keys[0]] = { chapter: keys[1], at: part[0].at };
+    pending = { book: keys[0], mark: { chapter: keys[1], at: part[0].at } };
+    if (marks[keys[0]] && ask.showModal) { ask.returnValue = ""; ask.showModal(); } // c'è già altrove: si chiede
+    else putMark(e.detail === 0);
+  });
+
+  function putMark(focus) {
+    marks[pending.book] = pending.mark;
     saveMarks();
     placeMark(pos);
-    if (e.detail === 0) ribbon.focus();
+    if (focus) ribbon.focus();
+  }
+
+  ask.addEventListener("close", function () { if (ask.returnValue === "yes") putMark(false); });
+  ask.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (e.target === ask) ask.close(); // clic fuori dal riquadro: si annulla
   });
 
   ribbon.addEventListener("click", function (e) {
@@ -316,7 +339,7 @@ window.TFS_BOOK = function (o) {
     var keys = o.current();
     var mark = marks[keys[0]];
     if (!mark) return;
-    if (ribbon.classList.contains("is-in")) { // si è già lì: si toglie
+    if (ribbon.classList.contains("is-here")) { // si è già lì: si toglie
       delete marks[keys[0]];
       saveMarks();
       placeMark(pos);
@@ -329,6 +352,9 @@ window.TFS_BOOK = function (o) {
   /* ---------- sfogliare ---------- */
 
   function show(next) {
+    // dalla copertina (davanti o dietro) a una pagina: c'è il movimento del libro da aspettare
+    if (next > 0 && next <= last() && (!pos || pos > last()) && !reduceMotion) openUntil = window.performance.now() + COVER_MS;
+    else if (!next || next > last()) openUntil = 0;
     pos = next;
     var back = pos > last();
     var open = pos > 0;
@@ -420,7 +446,7 @@ window.TFS_BOOK = function (o) {
       // l'ultima pagina gira insieme al piatto posteriore
       if (!forward) show(next);
       book.classList.add("is-turning-back");
-      placeMark(next);
+      placeMark(next, true);
       sheet(front, behind, true, forward, function () {
         book.classList.remove("is-turning-back");
         if (forward) show(next); else placeMark(pos);
@@ -428,7 +454,7 @@ window.TFS_BOOK = function (o) {
     } else {
       if (forward) fill(rightSlot, rightOf(next)); // sotto il foglio c'è già la pagina nuova
       else fill(leftSlot, leftOf(next));
-      placeMark(next);
+      placeMark(next, true);
       sheet(front, behind, false, forward, function () { show(next); });
     }
   }
@@ -447,7 +473,7 @@ window.TFS_BOOK = function (o) {
   });
 
   document.addEventListener("keydown", function (e) {
-    if (!o.active() || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!o.active() || ask.open || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.closest && e.target.closest("input, select, textarea, [role=slider], [role=radiogroup], .lang")) return;
     if (e.key === "ArrowRight") go(aim() + 1);
     else if (e.key === "ArrowLeft") go(aim() - 1);

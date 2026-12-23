@@ -268,7 +268,7 @@
         else if (!e.target.closest(NOT_EMPTY)) setRelaxed(false);
       }, true);
       document.addEventListener("keydown", function (e) {
-        if (e.key !== "Escape" || !quiet || relaxed || !o.entered()) return;
+        if (e.key !== "Escape" || !quiet || relaxed || !o.entered() || document.querySelector("dialog[open]")) return;
         e.stopPropagation(); // il primo Esc rimpicciolisce soltanto: non chiude anche il libro
         setRelaxed(true);
       }, true);
