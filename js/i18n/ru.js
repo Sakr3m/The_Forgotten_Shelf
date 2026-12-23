@@ -54,6 +54,7 @@ window.TFS_I18N.strings["ru"] = {
   "bk.readOn": "Чтение включено",
   "bk.ch2": "Глава 2",
   "bk.ch3": "Глава 3",
+  "bk.quotes": "Кавычки",
   "bk.paper": "Цвет страниц",
   "bk.paperWhite": "Белые страницы",
   "bk.paperOld": "Старые страницы",

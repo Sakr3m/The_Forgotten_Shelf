@@ -63,12 +63,20 @@ window.TFS_BOOK = function (o) {
       });
       return out;
     }
-    return text.match(/\S+\s*/g) || [];
+    return text.match(/[^ \t\n]+[ \t\n]*/g) || []; // gli spazi che non vanno a capo restano nella parola
   }
 
-  // virgolette e apostrofi tipografici al posto di quelli dritti della tastiera
-  function typeset(text) {
-    return text.replace(/(^|[\s(\[\u2014-])"/g, "$1\u201c").replace(/"/g, "\u201d").replace(/'/g, "\u2019");
+  // virgolette e apostrofi tipografici al posto di quelli dritti della tastiera; le virgolette sono quelle scelte:
+  // doppie linguette o caporali (in francese con il loro spazio stretto, che non va a capo)
+  function typeset(text, lang) {
+    var angle = o.quotes && o.quotes() === "angle";
+    var gap = angle && /^fr/.test(lang) ? "\u202f" : "";
+    var open = angle ? "\u00ab" + gap : "\u201c";
+    var close = angle ? gap + "\u00bb" : "\u201d";
+    return text
+      .replace(/(^|[\s(\[\u2014-])["\u201c\u00ab]\s?/g, "$1" + open)
+      .replace(/\s?["\u201d\u00bb]/g, close)
+      .replace(/'/g, "\u2019");
   }
 
   function piece(part, lang) {
@@ -119,7 +127,7 @@ window.TFS_BOOK = function (o) {
         turn();
         return;
       }
-      var list = words(typeset(testo), lang);
+      var list = words(typeset(testo, lang), lang);
       var rest = false;
       var first = opening;
       opening = false;

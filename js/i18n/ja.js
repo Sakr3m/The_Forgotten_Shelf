@@ -54,6 +54,7 @@ window.TFS_I18N.strings["ja"] = {
   "bk.readOn": "読書中",
   "bk.ch2": "第2章",
   "bk.ch3": "第3章",
+  "bk.quotes": "引用符",
   "bk.paper": "ページの色",
   "bk.paperWhite": "白いページ",
   "bk.paperOld": "古いページ",

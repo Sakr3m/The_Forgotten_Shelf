@@ -780,10 +780,13 @@
 .bk__sheet:hover, .bk__sheet:focus-visible { border-color: var(--t-light); outline: none; }
 
 /* l'interruttore dei lati è sempre acceso; l'ordine dei pallini va sempre dal centro verso il bordo */
+.bk__quotes,
 .bk__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 .bk__ui.is-flipped ~ .bk__opts .bk__look { flex-direction: row-reverse; }
 
 /* freccia: a destra quando la lista sta a sinistra, e viceversa */
+.bk__quotes[aria-pressed="false"] .bk__angle,
+.bk__quotes[aria-pressed="true"] .bk__curly { display: none; }
 .bk__to-left, .bk__ui.is-flipped ~ .bk__opts .bk__to-right { display: none; }
 .bk__ui.is-flipped ~ .bk__opts .bk__to-left { display: block; }
 

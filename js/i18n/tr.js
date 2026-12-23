@@ -54,6 +54,7 @@ window.TFS_I18N.strings["tr"] = {
   "bk.readOn": "Okuma açık",
   "bk.ch2": "2. Bölüm",
   "bk.ch3": "3. Bölüm",
+  "bk.quotes": "Tırnak işaretleri",
   "bk.paper": "Sayfa rengi",
   "bk.paperWhite": "Beyaz sayfalar",
   "bk.paperOld": "Eski sayfalar",

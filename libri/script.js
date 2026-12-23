@@ -185,8 +185,23 @@
     page.classList.add("is-intro");
   });
 
+  /* ----- Virgolette dei dialoghi: doppie linguette (di base) o caporali; si ricorda nel browser ----- */
+  var QUOTES_KEY = "tfs.bk.quotes";
+  var quotesBtn = document.getElementById("bk-quotes");
+  var quotes = "curly";
+  try { if (window.localStorage.getItem(QUOTES_KEY) === "angle") quotes = "angle"; } catch (e) { /* ignora */ }
+  quotesBtn.setAttribute("aria-pressed", quotes === "angle" ? "true" : "false");
+  quotesBtn.addEventListener("click", function () {
+    quotes = quotes === "angle" ? "curly" : "angle";
+    quotesBtn.setAttribute("aria-pressed", quotes === "angle" ? "true" : "false");
+    reader.refresh(); // le pagine si ridividono
+    if (reading) reading.refresh();
+    try { window.localStorage.setItem(QUOTES_KEY, quotes); } catch (e) { /* ignora */ }
+  });
+
   reader = window.TFS_BOOK({
     book: book,
+    quotes: function () { return quotes; },
     // chiavi di traduzione del libro e del capitolo scelti
     current: function () {
       return pickers.map(function (p) { return p.menu.querySelector('[aria-current="true"]').getAttribute("data-key"); });
@@ -242,7 +257,7 @@
     sideParts: ["bk-head", "bk-panel", "bk-opts"],
     zones: ["#bk-head, #bk-panel", "#bk-opts"],
     sideKeys: { toLeft: "bk.listToLeft", toRight: "bk.listToRight" },
-    look: function () { return tr(PAPERS[paper]); },
+    look: function () { return tr(PAPERS[paper]) + " - " + (quotes === "angle" ? "\u00ab \u00bb" : "\u201c \u201d"); },
     quietKey: "bk.readOn",
     onQuiet: function (on) { readOn = on; zoomBook(); }
   });

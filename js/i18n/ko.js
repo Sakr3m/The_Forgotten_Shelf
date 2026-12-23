@@ -54,6 +54,7 @@ window.TFS_I18N.strings["ko"] = {
   "bk.readOn": "읽는 중",
   "bk.ch2": "2장",
   "bk.ch3": "3장",
+  "bk.quotes": "따옴표",
   "bk.paper": "페이지 색",
   "bk.paperWhite": "흰 페이지",
   "bk.paperOld": "낡은 페이지",

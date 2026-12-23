@@ -54,6 +54,7 @@ window.TFS_I18N.strings["pl"] = {
   "bk.readOn": "Czytanie włączone",
   "bk.ch2": "Rozdział 2",
   "bk.ch3": "Rozdział 3",
+  "bk.quotes": "Cudzysłów",
   "bk.paper": "Kolor stron",
   "bk.paperWhite": "Białe strony",
   "bk.paperOld": "Stare strony",

@@ -54,6 +54,7 @@ window.TFS_I18N.strings["en-US"] = {
   "bk.readOn": "Reading on",
   "bk.ch2": "Chapter 2",
   "bk.ch3": "Chapter 3",
+  "bk.quotes": "Quotation marks",
   "bk.paper": "Page color",
   "bk.paperWhite": "White pages",
   "bk.paperOld": "Aged pages",

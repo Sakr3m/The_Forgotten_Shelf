@@ -54,6 +54,7 @@ window.TFS_I18N.strings["it"] = {
   "bk.readOn": "Lettura attiva",
   "bk.ch2": "Capitolo 2",
   "bk.ch3": "Capitolo 3",
+  "bk.quotes": "Virgolette",
   "bk.paper": "Colore delle pagine",
   "bk.paperWhite": "Pagine bianche",
   "bk.paperOld": "Pagine antiche",

@@ -54,6 +54,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "bk.readOn": "阅读中",
   "bk.ch2": "第2章",
   "bk.ch3": "第3章",
+  "bk.quotes": "引号",
   "bk.paper": "页面颜色",
   "bk.paperWhite": "白色页面",
   "bk.paperOld": "复古页面",
