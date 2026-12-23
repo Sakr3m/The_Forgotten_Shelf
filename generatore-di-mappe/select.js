@@ -42,7 +42,7 @@
       return { x1: Math.min.apply(null, xs), y1: Math.min.apply(null, ys), x2: Math.max.apply(null, xs), y2: Math.max.apply(null, ys) };
     }
     if (isLabel(o)) {
-      measure.font = "700 " + o.s + 'px "Cormorant Garamond", Georgia, serif';
+      measure.font = "400 " + o.s + 'px "Almendra", "Cormorant Garamond", Georgia, serif';
       var half = measure.measureText(o.text).width / 2;
       return { x1: o.x - half, y1: o.y - o.s * 0.55, x2: o.x + half, y2: o.y + o.s * 0.55 };
     }

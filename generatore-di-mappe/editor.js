@@ -114,6 +114,11 @@
     });
   }
 
+  // le etichette della mappa sono in Almendra: appena il font arriva si ridisegna (prima compare col ripiego)
+  if (document.fonts && document.fonts.load) {
+    Promise.all(["A", "\u0142"].map(function (sample) { return document.fonts.load('400 25px "Almendra"', sample); })).then(function () { if (world) redraw(); }, function () {});
+  }
+
   // il riquadro della mappa prende tutto lo spazio possibile mantenendo la sua forma
   function fit() {
     if (!world) return;
