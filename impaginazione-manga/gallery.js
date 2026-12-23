@@ -123,7 +123,8 @@
     var value = row.nextElementSibling;
     function name(e) {
       var b = e && e.target.closest("button");
-      value.textContent = b ? b.getAttribute("aria-label") || "" : "";
+      // per l'immagine si dice anche la sua grandezza in pixel: il doppio della tavola (vedi im-png in files.js)
+      value.textContent = !b ? "" : (b.getAttribute("aria-label") || "") + (b.id === "im-png" ? " (" + M.W * 2 + " \u00d7 " + M.H * 2 + ")" : "");
     }
     row.addEventListener("mouseover", name);
     row.addEventListener("focusin", name);
