@@ -3,7 +3,7 @@
 .im__welcome { cursor: pointer; }
 
 /* ---------- Benvenuto ---------- */
-.im__welcome { position: relative; display: flex; justify-content: center; transition: opacity var(--fade-ms) ease; }
+.im__welcome { position: relative; top: -1.56250vw; /* alzata di 30 px, come nelle altre pagine: il blocco (titolo + "Clicca per entrare") sta al centro */ display: flex; justify-content: center; transition: opacity var(--fade-ms) ease; }
 /* "Clicca per entrare" sta 50 px sotto la parte più bassa del riquadro (l'angolo in basso a sinistra, inclinato), come nelle altre pagine */
 .im__welcome .home__hint { margin-top: calc(65 * var(--v)); }
 .im__heading {
