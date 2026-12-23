@@ -25,28 +25,31 @@
   margin-left: -9.375vw;
   overflow: hidden;
   font-family: "Newsreader", "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-size: calc(0.83333vw * var(--bk-zoom, 1)); /* 16 o 20 px */
+  font-size: 0.9375vw; /* 18 px */
   line-height: 1.45;
   font-variant-numeric: lining-nums;
-  text-align: left;
+  text-align: justify;
   -webkit-hyphens: auto;
   hyphens: auto;
 }
 
-/* chi misura le pagine usa sempre la grandezza massima */
-.bk__text--measure { --bk-zoom: 1.25; visibility: hidden; top: 2.60417vw; bottom: 3.90625vw; } /* il riquadro sta nel libro, non nella pagina: 10 px in più sopra e sotto */
+/* il riquadro che misura sta nel libro, non nella pagina: 10 px in più sopra e sotto */
+.bk__text--measure { visibility: hidden; top: 2.60417vw; bottom: 3.90625vw; }
 
 .bk__text p { margin: 0; text-indent: 1.2em; }
 .bk__text p:first-child,
-.bk__text p.is-rest,
-.bk__text hr + p { text-indent: 0; }
+.bk__text p.is-rest { text-indent: 0; }
+.bk__text p.is-cut { text-align-last: justify; } /* il paragrafo continua nella pagina dopo: anche l'ultima riga è piena */
 
-.bk__text hr {
-  width: 30%;
-  height: 0;
-  margin: 0.7em auto;
-  border: 0;
-  border-top: 2px solid rgba(43, 37, 28, 0.35);
+/* fregio a rombo dove la scena si stacca, come nel frontespizio */
+.bk__end {
+  display: block;
+  width: 0.52083vw; /* 10 px */
+  height: 0.52083vw;
+  margin: 1.04167vw auto 0.26042vw;
+  background: currentColor;
+  transform: rotate(45deg);
+  opacity: 0.7;
 }
 
 .bk__folio {
@@ -60,7 +63,7 @@
   font-weight: 700;
   font-variant-numeric: lining-nums;
   font-size: 0.78125vw; /* 15 px */
-  color: rgba(43, 37, 28, 0.6);
+  color: rgba(var(--ink-rgb), 0.6);
 }
 
 /* ---------- frontespizio e risguardo ---------- */
@@ -122,7 +125,7 @@
   font-size: 0.78125vw; /* 15 px */
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: rgba(43, 37, 28, 0.55);
+  color: rgba(var(--ink-rgb), 0.55);
 }
 
 /* ---------- foglio che gira ---------- */
@@ -144,9 +147,9 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  color: #2b251c;
-  background: var(--leather), #e9e0ca;
-  background-blend-mode: soft-light, normal;
+  color: var(--ink);
+  background: var(--stain), var(--grain), var(--paper);
+  background-blend-mode: multiply, soft-light, normal;
   box-shadow: inset 2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;

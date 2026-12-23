@@ -66,7 +66,7 @@
        zones: [selettore, ...],                  // zone della pagina che spariscono in lettura tranquilla
        sideKeys: { toLeft: chiave, toRight: chiave },
        zoomAliases: { "vecchio": "nuovo" },      // facoltativo: grandezze salvate in passato
-       zooms: ["1", "1.5"],                      // facoltativo: le grandezze del testo (di base 0,75 / 1 / 1,25)
+       look: function,                           // facoltativo: cosa dire sotto i pallini al posto della grandezza del testo
        quietKey: chiave,                         // facoltativo: nome dell'interruttore quando è acceso (di base rb.quiet)
        onQuiet: function (acceso)                // facoltativo: chiamata a ogni cambio dell'interruttore (e quando si chiama applyQuiet)
      }
@@ -97,11 +97,11 @@
 
     // riga sotto i due pallini: dice cosa si sta toccando, a riposo lo stato
     function lookName() {
-      // sotto Aspetto: sempre la grandezza del testo e dove andrà la lista premendo la freccia
+      // sotto Aspetto: sempre la grandezza del testo (o quello che dice la pagina) e dove andrà la lista premendo la freccia
       var name = id("look-name");
       if (name) {
         name.removeAttribute("data-i18n");
-        name.textContent = tr("rb.textSize") + " " + zoomText(zoom) + " - " +
+        name.textContent = (o.look ? o.look() : tr("rb.textSize") + " " + zoomText(zoom)) + " - " +
           tr(o.ui.classList.contains("is-flipped") ? o.sideKeys.toLeft : o.sideKeys.toRight);
       }
       // sotto la modalità di lettura: lo stato dell'interruttore
@@ -143,7 +143,7 @@
     function setZoom(value, save) {
       if (!fan) return;
       if (o.zoomAliases && o.zoomAliases[value]) value = o.zoomAliases[value];
-      zoom = (o.zooms || ZOOMS).indexOf(value) < 0 ? "1" : value;
+      zoom = ZOOMS.indexOf(value) < 0 ? "1" : value;
       o.reader.style.setProperty("--" + o.page + "-zoom", zoom);
       Array.prototype.forEach.call(fan.querySelectorAll("." + o.page + "__size"), function (b) {
         var z = b.getAttribute("data-zoom");
@@ -241,7 +241,7 @@
 
     return {
       applyQuiet: applyQuiet, // da chiamare quando si entra nella pagina
-      refresh: function () { setZoom(zoom, false); } // al cambio di lingua (virgola o punto, nomi)
+      refresh: function () { if (fan) setZoom(zoom, false); else lookName(); } // al cambio di lingua (virgola o punto, nomi)
     };
   }
 

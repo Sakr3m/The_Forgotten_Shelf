@@ -115,15 +115,46 @@
   --tool-rgb: var(--t-text-rgb);
   position: fixed;
   top: 9.375vw;       /* 180 px */
-  bottom: 6.77083vw;  /* 130 px */
+  height: 40.10417vw; /* 770 px: proporzione fissa, così le pagine sono uguali su ogni schermo (script.js lo scala) */
   left: calc(50% - 11.71875vw);
   width: 23.4375vw;   /* 450 px */
   perspective: 130vw;
   opacity: 0;
   visibility: hidden;
   cursor: pointer;
-  /* Modalità lettura: il libro si ingrandisce (--bk-z, deciso da script.js) restando al centro dello schermo (--bk-dy) */
+  /* script.js scala il libro (--bk-z) e lo sposta (--bk-dy): tra i pulsanti sopra e sotto, o quasi a tutto schermo in Modalità lettura */
   transform: translateY(var(--bk-dy, 0px)) scale(var(--bk-z, 1)) translateX(0);
+}
+
+/* Colore delle pagine (scelto in Personalizzazione, data-paper sul libro): carta, inchiostro, macchie e taglio */
+.bk__book {
+  --paper: #e9e0ca;
+  --grain: var(--leather);
+  --ink: #2b251c;
+  --ink-rgb: 43, 37, 28;
+  --stain: linear-gradient(transparent, transparent);
+  --edge-light: #cfc8b6;
+  --edge-dark: #9a9485;
+}
+.bk__book[data-paper="old"] {
+  --paper: #d3ba85;
+  --ink: #35260f;
+  --ink-rgb: 53, 38, 15;
+  --stain:
+    radial-gradient(ellipse at 18% 22%, rgba(150, 105, 45, 0.22), transparent 22%),
+    radial-gradient(ellipse at 82% 76%, rgba(140, 95, 40, 0.2), transparent 26%),
+    radial-gradient(ellipse at 70% 12%, rgba(150, 105, 45, 0.14), transparent 14%),
+    radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(120, 80, 30, 0.34));
+  --edge-light: #c2a975;
+  --edge-dark: #8a7248;
+}
+.bk__book[data-paper="dark"] {
+  --paper: #0f0f13;
+  --grain: linear-gradient(transparent, transparent);
+  --ink: #c9c4b6;
+  --ink-rgb: 201, 196, 182;
+  --edge-light: #45454e;
+  --edge-dark: #25252c;
 }
 
 /* Estetica di ogni libro: basta ridefinire i colori (e, se serve, fregio e angoli) con il suo data-cover.
@@ -205,7 +236,7 @@
   right: 0.15625vw; /* 3 px: l'orlo del piatto posteriore */
   background:
     linear-gradient(90deg, transparent calc(100% - 0.72917vw), rgba(0, 0, 0, 0.45) calc(100% - 0.52083vw), transparent),
-    repeating-linear-gradient(90deg, #cfc8b6 0, #cfc8b6 1px, #9a9485 2px);
+    repeating-linear-gradient(90deg, var(--edge-light) 0, var(--edge-light) 1px, var(--edge-dark) 2px);
   border-radius: 0 0.41667vw 0.41667vw 0;
 }
 
@@ -351,11 +382,9 @@
 /* ----- Interno del libro ----- */
 .bk__inside,
 .bk__leaf {
-  color: #2b251c;
-  background:
-    var(--leather),
-    #e9e0ca;
-  background-blend-mode: soft-light, normal;
+  color: var(--ink);
+  background: var(--stain), var(--grain), var(--paper);
+  background-blend-mode: multiply, soft-light, normal;
 }
 
 .bk__inside {
@@ -683,38 +712,42 @@
   transition: opacity var(--fade-ms, 1000ms) ease, transform 1s ease-in-out, visibility 0s linear var(--fade-ms, 1000ms);
 }
 
-/* ---------- Personalizzazione: grandezza del testo (2 livelli, come nell'Agenda) e scambio dei lati (come in Racconti brevi) ---------- */
+/* ---------- Personalizzazione: colore delle pagine (ventaglio) e scambio dei lati (come in Racconti brevi) ---------- */
 .bk__rule {
   height: 2px;
   margin: 1.14583vw 0; /* 30 px visibili sopra e sotto */
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
 }
 
-.bk__zoom { position: relative; width: 2.60417vw; height: 2.60417vw; --fan: 0; --dir: -1; }
-.bk__zoom:hover, .bk__zoom:has(:focus-visible) { --fan: 1; }
-.bk__ui.is-flipped ~ .bk__opts .bk__zoom { --dir: 1; }
+.bk__paper { position: relative; width: 2.60417vw; height: 2.60417vw; --fan: 0; --dir: -1; }
+.bk__paper:hover, .bk__paper:has(:focus-visible) { --fan: 1; }
+.bk__ui.is-flipped ~ .bk__opts .bk__paper { --dir: 1; }
+.bk__fan { position: relative; z-index: 2; }
 
-.bk__fan {
-  position: relative;
-  z-index: 2;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.04167vw; /* 20 px */
-  font-weight: 700;
+/* il campioncino di carta */
+.bk__swatch {
+  display: block;
+  width: 1.04167vw;  /* 20 x 25 */
+  height: 1.30208vw;
+  border: 2px solid var(--t-text);
+  border-radius: 2px;
+  background: #f0e9da;
 }
-.bk__fan[data-zoom="1.25"] { font-size: 1.5625vw; } /* 30 px */
+.bk__swatch[data-paper="old"] { background: #cfb47c; }
+.bk__swatch[data-paper="dark"] { background: #0f0f13; }
 
 /* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
-.bk__zoom:hover::before {
+.bk__paper:hover::before {
   content: "";
   position: absolute;
-  top: -1.82292vw;
-  bottom: -1.82292vw;
+  top: 0;
+  bottom: 0;
   right: 100%;
-  width: 3.125vw;
+  width: 7.8125vw;
 }
-.bk__ui.is-flipped ~ .bk__opts .bk__zoom:hover::before { right: auto; left: 100%; }
+.bk__ui.is-flipped ~ .bk__opts .bk__paper:hover::before { right: auto; left: 100%; }
 
-.bk__size {
+.bk__sheet {
   position: absolute;
   top: 0.26042vw;
   left: 0.26042vw;
@@ -724,10 +757,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--t-text);
   background: #000;
   border: 2px solid var(--t-edge);
   border-radius: 50%;
@@ -736,18 +765,19 @@
   visibility: hidden;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.bk__size[data-zoom="1"]   { font-size: 1.04167vw; transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), calc(var(--fan) * 1.5625vw)); }
-.bk__size[data-zoom="1.25"] { font-size: 1.5625vw; transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), calc(var(--fan) * -1.5625vw)); }
+.bk__sheet[data-paper="white"] { transform: translateX(calc(var(--fan) * var(--dir) * 3.38542vw)); }
+.bk__sheet[data-paper="old"]   { transform: translateX(calc(var(--fan) * var(--dir) * 5.72917vw)); }
+.bk__sheet[data-paper="dark"]  { transform: translateX(calc(var(--fan) * var(--dir) * 8.07292vw)); }
 
-.bk__zoom:hover .bk__size,
-.bk__zoom:has(:focus-visible) .bk__size {
+.bk__paper:hover .bk__sheet,
+.bk__paper:has(:focus-visible) .bk__sheet {
   opacity: 1;
   visibility: visible;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.bk__size[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
-.bk__size:hover, .bk__size:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
+.bk__sheet[aria-checked="true"] { border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+.bk__sheet:hover, .bk__sheet:focus-visible { border-color: var(--t-light); outline: none; }
 
 /* l'interruttore dei lati è sempre acceso; l'ordine dei pallini va sempre dal centro verso il bordo */
 .bk__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }

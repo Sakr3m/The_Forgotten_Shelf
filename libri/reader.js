@@ -2,7 +2,7 @@
    Posizioni: 0 = copertina chiusa; 1 = prima apertura (a destra il frontespizio); 2, 3... = il racconto, due pagine per volta
    (1-2, 3-4...); l'ultima + 1 = libro finito, si vede il retro. Clic a destra: avanti. Clic a sinistra: indietro.
 
-   Le pagine si dividono (a fine frase, e sempre agli stacchi) con il testo alla grandezza MASSIMA, così cambiando grandezza ogni pagina tiene le stesse parole.
+   La grandezza del testo è una sola e il libro ha proporzione fissa: le pagine sono uguali su ogni schermo.
    Testi in testi/<file>.json: { "lingua": "it", "testi": { "it": [...], ... } }, "---" = stacco. Senza traduzione resta l'originale. */
 
 window.TFS_BOOK = function (o) {
@@ -66,37 +66,15 @@ window.TFS_BOOK = function (o) {
     return text.match(/\S+\s*/g) || [];
   }
 
-  // frasi, ognuna con il suo spazio
-  function sentences(text, lang) {
-    if (window.Intl && Intl.Segmenter) {
-      return Array.from(new Intl.Segmenter(lang, { granularity: "sentence" }).segment(text)).map(function (s) { return s.segment; });
-    }
-    return text.match(/[\s\S]+?(?:[.!?\u2026\u3002\uff01\uff1f]+["\u00bb\u201d\u300d]*[.]?\s*|$)/g) || [];
-  }
-
   function piece(part, lang) {
-    if (part.hr) return el("hr");
-    var p = el("p", part.rest ? "is-rest" : "", part.text);
+    if (part.end) return el("span", "bk__end"); // fregio dello stacco
+    var p = el("p", ((part.rest ? "is-rest" : "") + (part.cut ? " is-cut" : "")).trim(), part.text);
     p.lang = lang;
     return p;
   }
 
-  // i pezzi di pagina formati dalle frasi da `from` a `to` (escluso): le frasi dello stesso paragrafo tornano insieme
-  function join(atoms, from, to) {
-    var parts = [];
-    for (var k = from; k < to; k++) {
-      var a = atoms[k];
-      var tail = parts[parts.length - 1];
-      if (tail && tail.i === a.i) tail.text += a.text;
-      else parts.push({ i: a.i, rest: !a.first, text: a.text });
-    }
-    parts.forEach(function (part) { part.text = part.text.trim(); });
-    return parts;
-  }
-
-  /* La "rilegatura". Il testo è diviso in sezioni dagli stacchi "---": a ogni stacco la pagina finisce.
-     Dentro una sezione si va a capo pagina solo tra una frase e l'altra, e tra tutte le divisioni possibili si sceglie
-     la migliore nel suo insieme: pagine piene, meglio a fine paragrafo, niente code di poche righe. */
+  /* La "rilegatura": pagine piene, come in un libro. Un paragrafo può continuare nella pagina dopo, ma non si lascia mai
+     una riga da sola in fondo o in cima. A ogni stacco "---" la pagina finisce, con un fregio. */
   function paginate() {
     pages = [];
     if (!data) return;
@@ -107,55 +85,60 @@ window.TFS_BOOK = function (o) {
     box.appendChild(inner);
     book.appendChild(box);
     var room = box.clientHeight;
+    var line = parseFloat(getComputedStyle(box).lineHeight);
+    var page = [];
 
-    function height(parts) {
+    // righe di un paragrafo preso da solo
+    function lines(part) {
+      var node = piece(part, lang);
       inner.textContent = "";
-      parts.forEach(function (part) { inner.appendChild(piece(part, lang)); });
-      return inner.offsetHeight;
+      inner.appendChild(node);
+      return Math.round(node.offsetHeight / line);
+    }
+    function fits(part) {
+      inner.textContent = "";
+      page.concat(part).forEach(function (x) { inner.appendChild(piece(x, lang)); });
+      return inner.offsetHeight <= room;
+    }
+    function turn() {
+      if (page.length) pages.push(page);
+      page = [];
     }
 
-    var sections = [[]];
-    data.testi[lang].forEach(function (testo, i) {
-      if (testo === "---") { sections.push([]); return; }
-      var atoms = [];
-      sentences(testo, lang).forEach(function (frase) {
-        // una frase più lunga di una pagina intera (non capita quasi mai) si divide per parole
-        if (height([{ i: i, text: frase }]) <= room) atoms.push({ i: i, text: frase });
-        else words(frase, lang).forEach(function (w) { atoms.push({ i: i, text: w }); });
-      });
-      if (!atoms.length) return;
-      atoms[0].first = true;
-      atoms[atoms.length - 1].end = true;
-      Array.prototype.push.apply(sections[sections.length - 1], atoms);
-    });
-
-    sections.forEach(function (atoms, n) {
-      var count = atoms.length;
-      if (!count) return;
-      var cost = [], next = [];
-      cost[count] = 0;
-      for (var from = count - 1; from >= 0; from--) {
-        cost[from] = Infinity;
-        for (var to = from + 1; to <= count; to++) {
-          var used = height(join(atoms, from, to));
-          if (used > room && to > from + 1) break;
-          var fill = Math.min(1, used / room);
-          var c = 0.04; // ogni pagina in più costa qualcosa
-          if (to < count) {
-            c += (1 - fill) * (1 - fill);
-            if (!atoms[to - 1].end) c += 0.03; // paragrafo spezzato tra due pagine
-          } else if (fill < 0.35) {
-            c += (0.35 - fill) * 2; // ultima pagina della sezione con due righe sole
-          }
-          if (c + cost[to] < cost[from]) { cost[from] = c + cost[to]; next[from] = to; }
-        }
+    data.testi[lang].forEach(function (testo) {
+      if (testo === "---") {
+        var mark = { end: true };
+        if (page.length && fits(mark)) page.push(mark);
+        turn();
+        return;
       }
-      for (var k = 0; k < count; k = next[k]) pages.push(join(atoms, k, next[k]));
-      // il segno dello stacco chiude la pagina, se ci sta
-      var page = pages[pages.length - 1];
-      var mark = { i: page[page.length - 1].i, hr: true };
-      if (n < sections.length - 1 && height(page.concat(mark)) <= room) page.push(mark);
+      var list = words(testo, lang);
+      var rest = false;
+      function head(k) { return { rest: rest, cut: true, text: list.slice(0, k).join("").trim() }; }
+      function tail(k) { return { rest: k ? true : rest, text: list.slice(k).join("").trim() }; }
+
+      while (list.length) {
+        if (fits(tail(0))) { page.push(tail(0)); return; }
+        // quante parole entrano ancora in questa pagina
+        var low = 0, high = list.length - 1;
+        while (low < high) {
+          var mid = Math.ceil((low + high) / 2);
+          if (fits(head(mid))) low = mid; else high = mid - 1;
+        }
+        while (low && lines(tail(low)) < 2) low--; // in cima alla pagina dopo almeno due righe
+        if (low && lines(head(low)) < 2) low = 0;  // e in fondo a questa anche
+        if (low) {
+          page.push(head(low));
+          list = list.slice(low);
+          rest = true;
+        } else if (!page.length) { // riquadro troppo basso: si mette comunque
+          page.push(tail(0));
+          list = [];
+        }
+        turn();
+      }
     });
+    turn();
     book.removeChild(box);
   }
 
@@ -291,17 +274,24 @@ window.TFS_BOOK = function (o) {
 
   /* ---------- capitolo, lingua, finestra ---------- */
 
+  // lettere di testo nelle prime n pagine
+  function letters(n) {
+    return pages.slice(0, n).reduce(function (sum, page) {
+      return page.reduce(function (t, part) { return t + (part.text || "").length; }, sum);
+    }, 0);
+  }
+
   // ridivide le pagine restando (circa) dove si era
   function rebuild() {
     if (busy) { window.setTimeout(rebuild, TURN_MS); return; }
     var back = pos > last();
-    var first = pos > 1 && !back ? pages[2 * pos - 4] : null;
-    var mark = first ? first[0].i : -1;
+    var seen = pos > 1 && !back ? letters(2 * pos - 4) / (letters(pages.length) || 1) : -1;
     paginate();
     var next = back ? last() + 1 : Math.min(pos, last());
-    if (mark >= 0) {
+    if (seen >= 0) {
+      var mark = seen * letters(pages.length);
       for (var n = 0; n < pages.length; n++) {
-        if (pages[n][pages[n].length - 1].i >= mark) { next = 2 + Math.floor(n / 2); break; }
+        if (letters(n + 1) > mark) { next = 2 + Math.floor(n / 2); break; }
       }
     }
     show(next);

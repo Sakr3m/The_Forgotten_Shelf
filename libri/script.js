@@ -195,34 +195,66 @@
     active: function () { return entered && !page.classList.contains("is-intro"); }
   });
 
-  /* ----- Modalità lettura: sparisce tutto quello che sta attorno al libro (../js/reading.js) e il libro si ingrandisce
-     fino a stare a 25 px esatti dal bordo di sopra e da quello di sotto, al centro dello schermo, in 1 s ----- */
+  /* ----- Misura del libro: ha proporzione fissa e si scala per stare tra i pulsanti (50 px sopra e sotto).
+     In Modalità lettura sparisce tutto quello che gli sta attorno (../js/reading.js) e il libro si ingrandisce fino a stare
+     a 25 px esatti dal bordo di sopra e da quello di sotto, al centro dello schermo, in 1 s ----- */
   var readOn = false;
   function zoomBook() {
-    var f = 1, dy = 0;
+    var h = book.offsetHeight, top = book.offsetTop;
+    if (!h) return;
+    var f, center;
     if (readOn && entered) {
-      var h = book.offsetHeight;
       f = (window.innerHeight - 50) / h;
-      dy = window.innerHeight / 2 - (book.offsetTop + h / 2);
+      center = window.innerHeight / 2;
+    } else {
+      f = Math.min(1.2, (window.innerHeight - top - window.innerWidth * 130 / 1920) / h);
+      center = top + h * f / 2;
     }
     book.style.setProperty("--bk-z", f);
-    book.style.setProperty("--bk-dy", dy + "px");
+    book.style.setProperty("--bk-dy", center - (top + h / 2) + "px");
   }
   window.addEventListener("resize", zoomBook);
+  zoomBook();
 
-  // lato della lista, grandezza del testo (la lista) e modalità lettura: ../js/reading.js
+  /* ----- Colore delle pagine: bianche (di base), antiche, nere; si ricorda nel browser ----- */
+  var PAPER_KEY = "tfs.bk.paper";
+  var PAPERS = { white: "bk.paperWhite", old: "bk.paperOld", dark: "bk.paperDark" };
+  var paperBox = document.getElementById("bk-paper");
+  var paper = "white";
+  function setPaper(next, save) {
+    paper = PAPERS[next] ? next : "white";
+    book.setAttribute("data-paper", paper);
+    paperBox.querySelector(".bk__fan .bk__swatch").setAttribute("data-paper", paper);
+    Array.prototype.forEach.call(paperBox.querySelectorAll(".bk__sheet"), function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-paper") === paper ? "true" : "false");
+    });
+    if (reading) reading.refresh();
+    if (save) { try { window.localStorage.setItem(PAPER_KEY, paper); } catch (e) { /* ignora */ } }
+  }
+  paperBox.addEventListener("click", function (e) {
+    var b = e.target.closest(".bk__sheet");
+    if (b) setPaper(b.getAttribute("data-paper"), true);
+  });
+  var savedPaper = null;
+  try { savedPaper = window.localStorage.getItem(PAPER_KEY); } catch (e) { /* ignora */ }
+  setPaper(savedPaper, false);
+
+  // lato della lista, colore delle pagine (la riga sotto i pallini) e modalità lettura: ../js/reading.js
   reading = window.TFS_READING.setup({
     page: "bk",
     ui: uiBox,
-    reader: book, // la grandezza del testo (--bk-zoom) vale solo per il testo scritto dentro il libro
+    reader: book,
     entered: function () { return entered; },
     sideParts: ["bk-head", "bk-panel", "bk-opts"],
     zones: ["#bk-head, #bk-panel", "#bk-opts"],
     sideKeys: { toLeft: "bk.listToLeft", toRight: "bk.listToRight" },
-    zooms: ["1", "1.25"],
-    zoomAliases: { "1.5": "1.25" }, // chi aveva scelto il grande di prima
+    look: function () { return tr(PAPERS[paper]); },
     quietKey: "bk.readOn",
     onQuiet: function (on) { readOn = on; zoomBook(); }
   });
+  ["pointerenter", "pointerleave", "focusin", "focusout"].forEach(function (type) {
+    paperBox.addEventListener(type, function () { window.setTimeout(reading.refresh, 0); });
+  });
+  document.addEventListener("tfs:lang", reading.refresh);
   reading.applyQuiet();
 })();
