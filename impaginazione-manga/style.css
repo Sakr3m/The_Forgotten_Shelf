@@ -181,10 +181,10 @@
 .im__text { width: 100%; box-sizing: border-box; resize: none; font: 700 calc(20 * var(--v)) "Balsamiq Sans", sans-serif; text-align: center; color: var(--t-bright); background: #000; border: 2px solid var(--t-light); user-select: text; }
 
 /* la stessa riga di Agenda, Mappe concettuali e Generatore di mappe: righette, rombi, font e misure */
-/* i cinque caratteri dei balloon: "Aa" scritto in ciascuno, in file da quattro */
-.im__fonts { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(15 * var(--v)) calc(25 * var(--v)); width: calc(275 * var(--v)); }
-.im__fontbtn[aria-checked="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); }
-.im__aa { font-size: calc(22 * var(--v)); line-height: 1; }
+/* i cinque caratteri dei balloon: "Aa" scritto in ciascuno, tutti in fila come nel Generatore di mappe */
+.im__fonts { display: flex; justify-content: center; gap: calc(15 * var(--v)); }
+.im__fontbtn[aria-checked="false"] { opacity: 0.55; }
+.im__aa { font-size: calc(25 * var(--v)); line-height: 1; }
 [data-bfont="comic"] .im__aa { font-family: "Balsamiq Sans", sans-serif; font-weight: 700; }
 [data-bfont="hand"] .im__aa { font-family: "Patrick Hand", sans-serif; font-weight: 400; }
 [data-bfont="action"] .im__aa { font-family: "Bangers", sans-serif; font-weight: 400; }
