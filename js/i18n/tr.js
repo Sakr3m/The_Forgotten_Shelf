@@ -270,8 +270,6 @@ window.TFS_I18N.strings["tr"] = {
   "mm.tpl.inset": "İç kare",
   "mm.note": "Her şey cihazında kalır. Kullandığın görsellerden sen sorumlusun.",
   "mm.confirm": "Mevcut çalışmanın bir kısmı veya tamamı kaybolacak. Devam edilsin mi?",
-  "mm.ltr": "Soldan sağa okunur",
-  "mm.rtl": "Sağdan sola okunur",
   "mm.full": "Kaydedilemedi: projeni bir dosyaya aktar",
   "mm.badFile": "Geçersiz dosya",
   "mm.tpl.one": "Tam sayfa",

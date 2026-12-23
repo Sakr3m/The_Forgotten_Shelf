@@ -81,6 +81,10 @@
 #im-side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
 .im.is-flipped #im-side svg { transform: scaleX(-1); } /* la freccia guarda sempre verso l'esterno */
 
+/* freccia del verso di lettura */
+.im__to-left, #im-dir.is-rtl .im__to-right { display: none; }
+#im-dir.is-rtl .im__to-left { display: inline; }
+
 /* ---------- colore della pagina a ventaglio (come nelle mappe concettuali) ---------- */
 .im__palette { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); --fan: 0; --dir: -1; }
 .im__palette.is-open { --fan: 1; }

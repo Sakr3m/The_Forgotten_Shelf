@@ -270,8 +270,6 @@ window.TFS_I18N.strings["zh-CN"] = {
   "mm.tpl.inset": "嵌入分格",
   "mm.note": "所有内容都保存在你的设备上。所用图片由你自行负责。",
   "mm.confirm": "当前作品将部分或全部丢失。要继续吗？",
-  "mm.ltr": "从左向右阅读",
-  "mm.rtl": "从右向左阅读",
   "mm.full": "保存失败：请将项目导出为文件",
   "mm.badFile": "文件无效",
   "mm.tpl.one": "整页",

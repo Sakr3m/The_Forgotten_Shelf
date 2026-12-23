@@ -270,8 +270,6 @@ window.TFS_I18N.strings["pt"] = {
   "mm.tpl.inset": "Quadro inserido",
   "mm.note": "Tudo fica no seu dispositivo. Você é responsável pelas imagens que usar.",
   "mm.confirm": "Parte ou todo o trabalho atual será perdido. Continuar?",
-  "mm.ltr": "Lê-se da esquerda para a direita",
-  "mm.rtl": "Lê-se da direita para a esquerda",
   "mm.full": "Não foi possível salvar: exporte o projeto para um arquivo",
   "mm.badFile": "Arquivo inválido",
   "mm.tpl.one": "Página inteira",

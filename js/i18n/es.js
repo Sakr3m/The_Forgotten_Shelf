@@ -270,8 +270,6 @@ window.TFS_I18N.strings["es"] = {
   "mm.tpl.inset": "Viñeta insertada",
   "mm.note": "Todo se queda en tu dispositivo. Eres responsable de las imágenes que uses.",
   "mm.confirm": "Se perderá parte o todo el trabajo actual. ¿Continuar?",
-  "mm.ltr": "Se lee de izquierda a derecha",
-  "mm.rtl": "Se lee de derecha a izquierda",
   "mm.full": "No se pudo guardar: exporta el proyecto a un archivo",
   "mm.badFile": "Archivo no válido",
   "mm.tpl.one": "Página entera",

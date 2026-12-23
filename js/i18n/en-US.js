@@ -271,8 +271,6 @@ window.TFS_I18N.strings["en-US"] = {
   "mm.tpl.inset": "Inset panel",
   "mm.note": "Everything stays on your device. You are responsible for the images you use.",
   "mm.confirm": "Some or all of your current work will be lost. Continue?",
-  "mm.ltr": "Reads left to right",
-  "mm.rtl": "Reads right to left",
   "mm.full": "Could not save: export your project to a file",
   "mm.badFile": "Invalid file",
   "mm.tpl.one": "Full page",

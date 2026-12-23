@@ -157,8 +157,9 @@
     canvas.setAttribute("data-tool", editing() ? tool : "view");
     each("button[data-mode]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-mode") === project.mode); });
     each("button[data-tool]", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === tool); });
-    document.getElementById("im-page").textContent = (project.page + 1) + " / " + project.pages.length +
-      " · " + t(project.rtl ? "mm.rtl" : "mm.ltr");
+    document.getElementById("im-page").textContent = (project.page + 1) + " / " + project.pages.length;
+    // il verso di lettura si legge nell'icona: freccia a destra (di base) o a sinistra
+    document.getElementById("im-dir").classList.toggle("is-rtl", project.rtl);
     help.textContent = t("mm.help." + (DRAW.indexOf(tool) >= 0 ? "draw" : tool === "pan" ? "image" : tool));
     listeners.forEach(function (fn) { fn(); });
   }

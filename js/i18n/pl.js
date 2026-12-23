@@ -270,8 +270,6 @@ window.TFS_I18N.strings["pl"] = {
   "mm.tpl.inset": "Kadr wstawiony",
   "mm.note": "Wszystko zostaje na twoim urządzeniu. Za używane obrazy odpowiadasz ty.",
   "mm.confirm": "Obecna praca zostanie częściowo lub całkowicie utracona. Kontynuować?",
-  "mm.ltr": "Czytanie od lewej",
-  "mm.rtl": "Czytanie od prawej",
   "mm.full": "Nie udało się zapisać: wyeksportuj projekt do pliku",
   "mm.badFile": "Nieprawidłowy plik",
   "mm.tpl.one": "Cała strona",

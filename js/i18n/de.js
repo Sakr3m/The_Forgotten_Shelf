@@ -270,8 +270,6 @@ window.TFS_I18N.strings["de"] = {
   "mm.tpl.inset": "Einschub",
   "mm.note": "Alles bleibt auf deinem Gerät. Für die verwendeten Bilder bist du selbst verantwortlich.",
   "mm.confirm": "Deine aktuelle Arbeit geht ganz oder teilweise verloren. Fortfahren?",
-  "mm.ltr": "Leserichtung nach rechts",
-  "mm.rtl": "Leserichtung nach links",
   "mm.full": "Speichern fehlgeschlagen: Exportiere das Projekt in eine Datei",
   "mm.badFile": "Ungültige Datei",
   "mm.tpl.one": "Ganze Seite",

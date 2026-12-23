@@ -270,8 +270,6 @@ window.TFS_I18N.strings["fr"] = {
   "mm.tpl.inset": "Case en médaillon",
   "mm.note": "Tout reste sur votre appareil. Vous êtes responsable des images utilisées.",
   "mm.confirm": "Une partie ou la totalité du travail actuel sera perdue. Continuer ?",
-  "mm.ltr": "Se lit de gauche à droite",
-  "mm.rtl": "Se lit de droite à gauche",
   "mm.full": "Échec de l’enregistrement : exportez le projet dans un fichier",
   "mm.badFile": "Fichier non valide",
   "mm.tpl.one": "Pleine page",

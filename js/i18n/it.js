@@ -271,8 +271,6 @@ window.TFS_I18N.strings["it"] = {
   "mm.tpl.inset": "Riquadro inserito",
   "mm.note": "Resta tutto sul tuo dispositivo. Le immagini che usi sono responsabilità tua.",
   "mm.confirm": "Il lavoro attuale andrà perso in parte o del tutto. Continuare?",
-  "mm.ltr": "Si legge da sinistra",
-  "mm.rtl": "Si legge da destra",
   "mm.full": "Salvataggio non riuscito: salva il progetto in un file",
   "mm.badFile": "File non valido",
   "mm.tpl.one": "Pagina intera",
