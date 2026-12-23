@@ -52,7 +52,7 @@
       return a.filter(function (p) { return Array.isArray(p) && p.every(function (q) { return num(q[0]) && num(q[1]); }) && p.length > 1; });
     }
     return { seed: d.seed | 0, shape: d.shape, type: d.type, content: d.content === "bare" ? "bare" : "full", W: W, H: H, cols: cols, rows: rows, h: h,
-      stamps: d.stamps.filter(function (x) { return M.STAMPS.indexOf(x.t) >= 0 && num(x.x) && num(x.y) && num(x.s) && num(x.v); }),
+      stamps: d.stamps.filter(function (x) { return M.STAMPS.indexOf(x.t) >= 0 && num(x.x) && num(x.y) && num(x.s) && num(x.v) && (x.dx === undefined || (num(x.dx) && num(x.dy))); }),
       rivers: paths(d.rivers), roads: paths(d.roads),
       labels: d.labels.filter(function (l) { return typeof l.text === "string" && num(l.x) && num(l.y) && num(l.s); }) };
   }
@@ -628,18 +628,39 @@
     return e.pointerType === "pen" && e.pressure > 0 ? 0.5 + e.pressure : 1; // cambia la larghezza del tratto
   }
 
-  function paint(p, dir, f) {
-    var R = RADIUS[opts.size] * f, C = M.CELL;
+  // il rumore della costa è fisso per ogni cella: si calcola una volta sola (prima a ogni pennellata, e il tratto arrancava)
+  var roughness = null;
+  function roughAt(x, y, i) {
+    if (!roughness || roughness.length !== world.h.length) roughness = new Float32Array(world.h.length).fill(NaN);
+    // un rumore fisso e "largo" muove la nuova costa come le altre, senza denti di sega
+    if (isNaN(roughness[i])) roughness[i] = ripple(x / 6, y / 6) * 0.65 + ripple(x / 2.5, y / 2.5) * 0.35;
+    return roughness[i];
+  }
+
+  function dab(p, dir, R) {
+    var C = M.CELL;
     for (var y = Math.max(1, Math.floor((p.y - R) / C)); y <= Math.min(world.rows - 2, Math.ceil((p.y + R) / C)); y++) {
       for (var x = Math.max(1, Math.floor((p.x - R) / C)); x <= Math.min(world.cols - 2, Math.ceil((p.x + R) / C)); x++) {
         var d = Math.hypot(x * C - p.x, y * C - p.y) / R;
         if (d >= 1) continue;
         var i = y * world.cols + x;
-        // un rumore fisso e "largo" muove la nuova costa come le altre, senza denti di sega
-        var rough = ripple(x / 6, y / 6) * 0.65 + ripple(x / 2.5, y / 2.5) * 0.35;
-        world.h[i] = Math.max(0, Math.min(1, world.h[i] + dir * (1 - d * d) * (0.09 + rough * 0.07)));
+        world.h[i] = Math.max(0, Math.min(1, world.h[i] + dir * (1 - d * d) * (0.09 + roughAt(x, y, i) * 0.07)));
       }
     }
+  }
+
+  // le pennellate si mettono a passo regolare lungo tutto il percorso: anche muovendosi in fretta il tratto resta continuo,
+  // e il pennino (che manda molti più segnali del mouse, anche da fermo) non calca di più
+  function paint(p, first, dir, f) {
+    var R = RADIUS[opts.size] * f, step = R * 0.12;
+    if (first) dab(p, dir, R);
+    else {
+      var from = drag.at, d = Math.hypot(p.x - from.x, p.y - from.y), n = Math.floor(d / step);
+      if (!n) return;
+      for (var k = 1; k <= n; k++) dab({ x: from.x + (p.x - from.x) * k * step / d, y: from.y + (p.y - from.y) * k * step / d }, dir, R);
+      p = { x: from.x + (p.x - from.x) * n * step / d, y: from.y + (p.y - from.y) * n * step / d };
+    }
+    drag.at = p;
     // quello che finisce sott'acqua sparisce
     world.stamps = world.stamps.filter(function (s) {
       // navi e mostri marini spariscono se sotto arriva la terra, ponti e porti restano dove sono
@@ -647,6 +668,25 @@
       return (M.heightAt(world, s.x, s.y) >= M.SEA) !== !!M.SEA_ONLY[s.t];
     });
     rev++;
+  }
+
+  // il ponte si tira: parte dove si preme e arriva dove si lascia, nella direzione del trascinamento. Un clic mette quello ad arco
+  function bridge(p, first) {
+    if (first) {
+      drag.stamp = { t: "bridge", x: Math.round(p.x), y: Math.round(p.y), s: SCALE[opts.size], v: 0 };
+      world.stamps.push(drag.stamp);
+      return;
+    }
+    var s = drag.stamp, a = drag.at, long = Math.hypot(p.x - a.x, p.y - a.y) > 20;
+    s.x = Math.round(long ? (a.x + p.x) / 2 : a.x);
+    s.y = Math.round(long ? (a.y + p.y) / 2 : a.y);
+    if (long) {
+      s.dx = Math.round((p.x - a.x) / 2);
+      s.dy = Math.round((p.y - a.y) / 2);
+    } else {
+      delete s.dx;
+      delete s.dy;
+    }
   }
 
   function stampAt(p) {
@@ -663,27 +703,30 @@
   function erase(p, f) {
     var R = RADIUS[opts.size] * 0.7 * f;
     function near(x, y) { return Math.hypot(x - p.x, y - p.y) < R; }
-    world.stamps = world.stamps.filter(function (s) { return !near(s.x, s.y - 12 * s.s); });
+    var center = { x: p.x, y: p.y };
+    world.stamps = world.stamps.filter(function (s) { return s.dx === undefined ? !near(s.x, s.y - 12 * s.s) : M.bridgeDist(s, center) >= R; });
     world.labels = world.labels.filter(function (l) { return !(Math.abs(l.y - p.y) < l.s && Math.abs(l.x - p.x) < l.s * l.text.length * 0.28); });
-    var keep = function (path) { return !path.some(function (q) { return near(q[0], q[1]); }); };
+    var keep = function (path) { // conta tutto il tratto, non solo i suoi punti
+      return !path.some(function (b, i) { return i && M.segDist(p.x, p.y, path[i - 1], b) < R; });
+    };
     world.rivers = world.rivers.filter(keep);
     world.roads = world.roads.filter(keep);
   }
 
   function apply(p, first, f) {
     var tool = drag.tool;
-    if (tool === "land" || tool === "sea") {
-      // una pennellata ogni tratto di strada, non a ogni segnale: il pennino ne manda molti di più del mouse, anche da fermo
-      if (!first && Math.hypot(p.x - drag.at.x, p.y - drag.at.y) < RADIUS[opts.size] * f * 0.12) return;
-      drag.at = p;
-      paint(p, tool === "land" ? 1 : -1, f);
-    }
+    if (tool === "land" || tool === "sea") paint(p, first, tool === "land" ? 1 : -1, f);
     else if (tool === "erase") erase(p, f);
+    else if (tool === "bridge") bridge(p, first);
     else if (tool === "river" || tool === "road") {
-      var line = drag.line;
-      var last = line[line.length - 1];
-      if (first || Math.hypot(p.x - last[0], p.y - last[1]) > 16) line.push([Math.round(p.x), Math.round(p.y)]);
-      if (line.length === 2) (tool === "river" ? world.rivers : world.roads).push(line);
+      var raw = drag.raw || (drag.raw = []), last = raw[raw.length - 1];
+      if (last && Math.hypot(p.x - last[0], p.y - last[1]) < 4) return;
+      raw.push([p.x, p.y]);
+      var line = drag.line, soft = M.livePath(raw);
+      line.length = 0;
+      Array.prototype.push.apply(line, soft);
+      var list = tool === "river" ? world.rivers : world.roads;
+      if (line.length > 1 && list.indexOf(line) < 0) list.push(line);
     } else {
       var gap = { mountain: 28, hill: 28, forest: 24, tree: 16, swamp: 42, dunes: 40 }[tool];
       // montagne, colline, foreste, paludi e dune si "seminano" trascinando; gli edifici uno per clic
@@ -739,8 +782,19 @@
   });
   function end(e) {
     if (!drag || e.pointerId !== drag.id) return;
+    if (drag.tool === "river" || drag.tool === "road") finishLine();
     if (!drag.pan) save();
     drag = null;
+  }
+  // il tratto provvisorio diventa quello definitivo
+  function finishLine() {
+    var list = drag.tool === "river" ? world.rivers : world.roads, i = list.indexOf(drag.line);
+    var done = M.finishPath(world, drag.raw || [], drag.tool, drag.line);
+    if (done.length > 1) {
+      if (i < 0) list.push(done);
+      else list[i] = done;
+    } else if (i >= 0) list.splice(i, 1);
+    redraw();
   }
   canvas.addEventListener("pointerup", end);
   canvas.addEventListener("pointercancel", end);

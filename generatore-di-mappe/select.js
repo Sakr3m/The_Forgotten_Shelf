@@ -46,6 +46,10 @@
       var half = measure.measureText(o.text).width / 2;
       return { x1: o.x - half, y1: o.y - o.s * 0.55, x2: o.x + half, y2: o.y + o.s * 0.55 };
     }
+    if (o.dx !== undefined) { // ponte tirato
+      var m = 10 * o.s, ax = Math.abs(o.dx) + m, ay = Math.abs(o.dy) + m;
+      return { x1: o.x - ax, y1: o.y - ay, x2: o.x + ax, y2: o.y + ay };
+    }
     var b = shape(o.t);
     return { x1: o.x + b.x1 * o.s, y1: o.y + b.y1 * o.s, x2: o.x + b.x2 * o.s, y2: o.y + b.y2 * o.s };
   }
@@ -65,7 +69,10 @@
     var w = world(), i;
     for (i = w.labels.length - 1; i >= 0; i--) if (inside(bounds(w.labels[i]), p)) return w.labels[i];
     var stamps = w.stamps.slice().sort(function (a, b) { return a.y - b.y; });
-    for (i = stamps.length - 1; i >= 0; i--) if (inside(bounds(stamps[i]), p)) return stamps[i];
+    for (i = stamps.length - 1; i >= 0; i--) {
+      var s = stamps[i]; // un ponte lungo in diagonale si prende toccandolo, non in tutto il suo riquadro
+      if (s.dx === undefined ? inside(bounds(s), p) : M.bridgeDist(s, p) < 10 * s.s) return s;
+    }
     return w.roads.concat(w.rivers).filter(function (path) { return nearPath(path, p); })[0] || null;
   }
 

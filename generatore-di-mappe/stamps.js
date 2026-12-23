@@ -274,15 +274,45 @@ window.TFS_MAP = window.TFS_MAP || {};
   M.SEA_ONLY = { ship: true, serpent: true };   // stanno solo in mare: se sotto arriva la terra spariscono
   M.COASTAL = { bridge: true, port: true };     // restano dove sono anche se la costa cambia
 
+  // Ponte tirato a mano: (x, y) è il centro, (dx, dy) mezzo percorso. Un impalcato con le assi, i parapetti e i quattro pilastrini
+  function longBridge(g, c, s) {
+    var half = Math.hypot(s.dx, s.dy), w = 7;
+    g.rotate(Math.atan2(s.dy, s.dx));
+    g.scale(s.s, s.s);
+    half /= s.s;
+    g.fillStyle = c.fill;
+    g.fillRect(-half, -w, half * 2, w * 2);
+    var n = Math.max(2, Math.round(half * 2 / 8)), planks = [];
+    for (var i = 1; i < n; i++) {
+      var x = -half + half * 2 * i / n;
+      planks.push([x, -w, x, w]);
+    }
+    g.lineWidth = 0.8;
+    lines(g, planks);
+    g.lineWidth = 2;
+    lines(g, [[-half, -w, half, -w], [-half, w, half, w]]);
+    g.lineWidth = 1.5;
+    [[-half, -w], [-half, w], [half, -w], [half, w]].forEach(function (q) {
+      poly(g, [q[0] - 3, q[1] - 3, q[0] + 3, q[1] - 3, q[0] + 3, q[1] + 3, q[0] - 3, q[1] + 3], c.shade, c.ink);
+    });
+  }
+
+  // quanto dista un punto da un ponte tirato
+  M.bridgeDist = function (s, p) {
+    return M.segDist(p.x, p.y, [s.x - s.dx, s.y - s.dy], [s.x + s.dx, s.y + s.dy]);
+  };
+
   M.drawStamp = function (g, c, s) {
     g.save();
     g.translate(s.x, s.y);
-    g.scale(s.s, s.s);
+    var long = s.t === "bridge" && s.dx !== undefined;
+    if (!long) g.scale(s.s, s.s);
     g.lineWidth = 1.5;
     g.lineJoin = "round";
     g.lineCap = "round";
     g.strokeStyle = c.ink;
-    draw[s.t](g, c, s.v);
+    if (long) longBridge(g, c, s);
+    else draw[s.t](g, c, s.v);
     g.restore();
   };
 })(window.TFS_MAP);

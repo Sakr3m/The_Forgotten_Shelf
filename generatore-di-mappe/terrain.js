@@ -339,6 +339,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     });
   }
 
+  M.segDist = segDist;
   function segDist(x, y, a, b) {
     var dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy;
     var k = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0;
