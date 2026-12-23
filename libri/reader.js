@@ -37,6 +37,7 @@ window.TFS_BOOK = function (o) {
   var heading = 0;    // apertura verso cui sta andando il foglio
   var jump = false;   // si sta andando al segnalibro di un altro capitolo
   var ribbon = document.getElementById("bk-mark");
+  var tab = document.getElementById("bk-tab"); // la linguetta di lato, in Modalità lettura
   var add = document.getElementById("bk-add");
   var ask = document.getElementById("bk-ask"); // "sposto il segnalibro?"
   var openUntil = 0;  // fino a quando la copertina si sta ancora aprendo
@@ -295,9 +296,13 @@ window.TFS_BOOK = function (o) {
     ribbon.classList.toggle("is-in", drop && wait <= 0);
     if (drop && wait > 0) dropTimer = window.setTimeout(function () { ribbon.classList.add("is-in"); }, wait);
     ribbon.classList.toggle("is-here", here);
+    tab.hidden = !mark;
+    tab.classList.toggle("is-left", left);
     var key = here ? "bk.markRemove" : "bk.markGo";
-    ribbon.setAttribute("data-i18n-label", key);
-    ribbon.setAttribute("aria-label", tr(key));
+    [ribbon, tab].forEach(function (b) {
+      b.setAttribute("data-i18n-label", key);
+      b.setAttribute("aria-label", tr(key));
+    });
     // il "+" sta su ogni pagina di destra col testo, tranne quella che ha già il segnalibro
     add.hidden = !(s > 1 && s <= last() && pages[2 * s - 3] && !(here && !left));
   }
@@ -335,9 +340,9 @@ window.TFS_BOOK = function (o) {
     if (e.target === ask) ask.close(); // clic fuori dal riquadro: si annulla
   });
 
-  ribbon.addEventListener("click", function (e) {
+  function useMark(e) {
     // sul foglio il nastro è lungo: lì un clic volta pagina come ovunque; si toglie solo dalla parte che sporge
-    if (e.detail && ribbon.classList.contains("is-here") && e.clientY > book.getBoundingClientRect().top) return;
+    if (e.currentTarget === ribbon && e.detail && ribbon.classList.contains("is-here") && e.clientY > book.getBoundingClientRect().top) return;
     e.stopPropagation();
     if (busy || !o.active()) return;
     var keys = o.current();
@@ -351,7 +356,9 @@ window.TFS_BOOK = function (o) {
       jump = true;
       o.chapter(mark.chapter);
     } else goToMark();
-  });
+  }
+  ribbon.addEventListener("click", useMark);
+  tab.addEventListener("click", useMark);
 
   /* ---------- sfogliare ---------- */
 

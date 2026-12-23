@@ -222,7 +222,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__add svg { width: 0.78125vw; height: 0.78125vw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 
 /* il nastro: del colore della copertina, con il filetto dei fregi e la coda di rondine in cima; sporge di 50 px.
-   Sulla sua pagina scende fino all'ultima riga (--bm-in, misurata da reader.js). --bm-out lo cambia script.js in Modalità lettura */
+   Sulla sua pagina scende fino all'ultima riga (--bm-in, misurata da reader.js). */
 .bk__mark {
   position: absolute;
   top: calc(-1 * var(--bm-out, 2.60417vw));
@@ -305,6 +305,44 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 }
 .bk__ask-button:hover,
 .bk__ask-button:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+
+/* Modalità lettura: sopra il libro non c'è posto, quindi niente parte che sporge in cima (il nastro parte dal bordo del foglio)
+   e una linguetta esce di lato per 50 px, sopra la prima riga */
+.bk__book.is-zoom { --bm-out: -0.52083vw; }
+.bk__tab {
+  display: none;
+  position: absolute;
+  top: 1.04167vw;    /* 20 px: finisce 10 px sopra il testo */
+  left: 22.91667vw;  /* 440 px: dal bordo del foglio */
+  width: 3.125vw;    /* 60 px: 50 fuori dal libro */
+  height: 1.04167vw;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 0 0.41667vw rgba(var(--t-glow-rgb), 0.3));
+}
+.bk__book.is-zoom .bk__tab { display: block; }
+.bk__book.is-zoom .bk__tab[hidden][hidden] { display: none; }
+.bk__tab.is-left { left: -25.52083vw; } /* -490 px: oltre il bordo di sinistra */
+.bk__tab:hover,
+.bk__tab:focus-visible { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
+.bk__tab:focus-visible { outline: 2px solid var(--t-bright); }
+.bk__tab::before,
+.bk__tab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.52083vw) 50%, 100% 100%, 0 100%);
+}
+.bk__tab.is-left::before,
+.bk__tab.is-left::after { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0.52083vw 50%); }
+.bk__tab::before { background: var(--tool); }
+.bk__tab::after {
+  inset: 2px;
+  background: var(--leather), var(--cover);
+  background-blend-mode: multiply, normal;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .bk__mark,
