@@ -112,7 +112,7 @@
   flex: none;
   width: 72.9167vw;
   height: 3.64583vw; /* due righe: stesso spazio in ogni lingua */
-  margin: 0.52083vw auto 0;
+  margin: 1.5625vw auto 0; /* 30 px dal titolo, come sotto verso i riquadri */
   font-size: 1.30208vw;
   font-style: italic;
   line-height: 1.82292vw;
@@ -121,8 +121,10 @@
 .nt__rule {
   flex: none;
   width: 20.8333vw;
-  height: 1px;
-  margin: 1.04167vw auto 0.98958vw; /* con la linea da 1 px fa 40 */
+  height: 0.10417vw; /* 2 px, come i bordi */
+  margin: 0.78125vw auto 0.67708vw; /* 15 + 2 + 13 = 30 px dalla frase ai riquadri; la linea sta al centro (top -1 px) */
+  position: relative;
+  top: -0.05208vw;
   background: linear-gradient(to right, transparent, var(--t-light), transparent);
 }
 
@@ -137,8 +139,8 @@
 }
 
 .nt__group {
-  padding: 0.72917vw 0.98958vw; /* con il bordo da 1 px: 15 e 20 */
-  border: 1px solid rgba(var(--t-main-rgb), 0.35);
+  padding: 0.67708vw 0.9375vw; /* con il bordo da 2 px: 15 e 20 */
+  border: 2px solid rgba(var(--t-main-rgb), 0.35);
   background: rgba(var(--t-glow-rgb), 0.04);
 }
 
