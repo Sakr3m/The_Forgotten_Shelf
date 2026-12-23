@@ -66,6 +66,11 @@ window.TFS_BOOK = function (o) {
     return text.match(/[^ \t\n]+[ \t\n]*/g) || []; // gli spazi che non vanno a capo restano nella parola
   }
 
+  // l'ultima parola, se è corta, resta attaccata alla penultima: niente "più." da solo su una riga
+  function noRunt(text) {
+    return /(\S+ ){3}/.test(text) ? text.replace(/ (\S{1,5})$/, "\u00a0$1") : text;
+  }
+
   function piece(part, lang) {
     if (part.end) return el("span", "bk__end"); // fregio dello stacco
     var p = el("p", [part.first && "is-first", part.rest && "is-rest", part.cut && "is-cut"].filter(Boolean).join(" "), part.text);
@@ -114,7 +119,7 @@ window.TFS_BOOK = function (o) {
         turn();
         return;
       }
-      var list = words(window.TFS_READING.quotes(testo, lang, o.quotes()), lang);
+      var list = words(noRunt(window.TFS_READING.quotes(testo, lang, o.quotes())), lang);
       var rest = false;
       var first = opening;
       opening = false;
