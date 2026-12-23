@@ -593,7 +593,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.wall": "Type here what you're looking for and the site will find it for you.",
   "info.rbHome": "Back to the introduction.",
   "info.rbDots": "Shows only one genre of stories. The ivory dot shows them all.",
-  "info.rbRow": "A story: press it to read it. The coloured line on the left is its genre.",
+  "info.rbRow": "A story. The colored line on the left shows its genre.",
   "info.rbVer": "This story has two versions: V1 and V2.",
   "info.rbList": "The list of stories you can choose from, sorted by genre.",
   "info.rbReader": "The chosen story is read here. Scroll with the mouse wheel.",

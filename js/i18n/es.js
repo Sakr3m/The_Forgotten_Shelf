@@ -592,7 +592,7 @@ window.TFS_I18N.strings["es"] = {
   "info.wall": "Escribe aquí lo que buscas y el sitio te lo encuentra.",
   "info.rbHome": "Vuelve al texto de introducción.",
   "info.rbDots": "Muestra solo los cuentos de un género. El punto marfil los muestra todos.",
-  "info.rbRow": "Un relato: púlsalo para leerlo. La línea de color de la izquierda indica su género.",
+  "info.rbRow": "Un cuento. La línea de color de la izquierda indica su género.",
   "info.rbVer": "Este cuento tiene dos versiones: V1 y V2.",
   "info.rbList": "La lista de relatos que puedes elegir, divididos por género.",
   "info.rbReader": "Aquí se lee el relato elegido. Desplázate con la rueda del ratón.",

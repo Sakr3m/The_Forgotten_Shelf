@@ -592,7 +592,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.wall": "Aradığını buraya yaz, site senin için bulsun.",
   "info.rbHome": "Giriş metnine dönüş.",
   "info.rbDots": "Yalnızca tek türdeki öyküleri gösterir. Fildişi nokta hepsini gösterir.",
-  "info.rbRow": "Bir öykü: okumak için bas. Soldaki renkli çizgi türünü gösterir.",
+  "info.rbRow": "Bir öykü. Soldaki renkli çizgi türünü gösterir.",
   "info.rbVer": "Bu öykünün iki sürümü var: V1 ve V2.",
   "info.rbList": "Seçebileceğin öykülerin türlere göre listesi.",
   "info.rbReader": "Seçilen öykü burada okunur. Fare tekerleğiyle kaydır.",

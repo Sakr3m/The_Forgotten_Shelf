@@ -592,7 +592,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.wall": "Wpisz tutaj, czego szukasz, a strona ci to znajdzie.",
   "info.rbHome": "Powrót do wstępu.",
   "info.rbDots": "Pokazuje tylko opowiadania z jednego gatunku. Kropka w kolorze kości słoniowej pokazuje wszystkie.",
-  "info.rbRow": "Opowiadanie: naciśnij, aby je przeczytać. Kolorowa linia po lewej oznacza gatunek.",
+  "info.rbRow": "Opowiadanie. Kolorowa kreska po lewej oznacza gatunek.",
   "info.rbVer": "To opowiadanie ma dwie wersje: V1 i V2.",
   "info.rbList": "Lista opowiadań do wyboru, podzielonych według gatunków.",
   "info.rbReader": "Tu czyta się wybrane opowiadanie. Przewijaj kółkiem myszy.",

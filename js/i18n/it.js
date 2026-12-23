@@ -593,7 +593,7 @@ window.TFS_I18N.strings["it"] = {
   "info.wall": "Scrivi qui quello che cerchi e il sito te lo trova.",
   "info.rbHome": "Torna al testo introduttivo.",
   "info.rbDots": "Mostra solo i racconti di un genere. Il pallino avorio li mostra tutti.",
-  "info.rbRow": "Un racconto: premilo per leggerlo. La riga colorata a sinistra ne indica il genere.",
+  "info.rbRow": "Un racconto. La riga colorata a sinistra ne indica il genere.",
   "info.rbVer": "Questo racconto ha due versioni: V1 e V2.",
   "info.rbList": "L'elenco dei racconti che puoi scegliere, divisi per genere.",
   "info.rbReader": "Qui si legge il racconto scelto. Scorri con la rotella del mouse.",

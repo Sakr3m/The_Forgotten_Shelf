@@ -592,7 +592,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.wall": "在這裡輸入你想找的內容，網站會幫你找到。",
   "info.rbHome": "返回引言。",
   "info.rbDots": "只顯示某一類型的故事。象牙色圓點顯示全部。",
-  "info.rbRow": "一篇故事：點選即可閱讀。左側的彩色線條表示它的型別。",
+  "info.rbRow": "一篇故事。左側的彩色線條表示類型。",
   "info.rbVer": "這篇故事有兩個版本：V1 和 V2。",
   "info.rbList": "可供選擇的故事列表，按型別分類。",
   "info.rbReader": "所選的故事在這裡閱讀。用滑鼠滾輪滾動。",

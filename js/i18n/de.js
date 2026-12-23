@@ -592,7 +592,7 @@ window.TFS_I18N.strings["de"] = {
   "info.wall": "Schreib hier, was du suchst, und die Seite findet es für dich.",
   "info.rbHome": "Zurück zum Einleitungstext.",
   "info.rbDots": "Zeigt nur die Geschichten eines Genres. Der elfenbeinfarbene Punkt zeigt alle.",
-  "info.rbRow": "Eine Geschichte: Drück darauf, um sie zu lesen. Die farbige Linie links zeigt das Genre.",
+  "info.rbRow": "Eine Geschichte. Der farbige Streifen links zeigt ihr Genre.",
   "info.rbVer": "Diese Geschichte hat zwei Fassungen: V1 und V2.",
   "info.rbList": "Die Liste der Geschichten zur Auswahl, nach Genre geordnet.",
   "info.rbReader": "Hier wird die gewählte Geschichte gelesen. Scrolle mit dem Mausrad.",

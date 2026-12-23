@@ -592,7 +592,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.wall": "Écris ici ce que tu cherches et le site te le trouve.",
   "info.rbHome": "Retour au texte d'introduction.",
   "info.rbDots": "N'affiche que les nouvelles d'un genre. La pastille ivoire les affiche toutes.",
-  "info.rbRow": "Une nouvelle : appuie dessus pour la lire. La ligne colorée à gauche indique son genre.",
+  "info.rbRow": "Une nouvelle. Le trait coloré à gauche indique son genre.",
   "info.rbVer": "Cette nouvelle a deux versions : V1 et V2.",
   "info.rbList": "La liste des nouvelles que tu peux choisir, classées par genre.",
   "info.rbReader": "La nouvelle choisie se lit ici. Fais défiler avec la molette de la souris.",
