@@ -44,6 +44,9 @@
       box.setAttribute("aria-labelledby", "nt-title");
       box.tabIndex = -1;
       var page = make("div", "nt__scroll", box);
+      ["coffee", "notice"].forEach(function (id) { // stacco nella cornice sotto i pallini
+        make("span", "nt__gap nt__gap--" + id, root).setAttribute("aria-hidden", "true");
+      });
 
       rise(make("h2", "nt__title", page, "notice.label")).id = "nt-title";
       rise(make("p", "nt__lead", page, "notice.lead"));

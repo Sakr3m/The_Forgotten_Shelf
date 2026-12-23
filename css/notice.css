@@ -7,10 +7,10 @@
   inset: 0;
   z-index: 80;
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: center;
-  /* 100 px dall'alto (50 px sopra i pallini); se la finestra del browser è più bassa sale, fino a 10 px */
-  padding-top: clamp(0.52083vw, calc(100vh - 51.04167vw), 5.20833vw);
+  /* il bordo basso del riquadro passa per il centro dei pallini Coffee e Avviso (55 px dal fondo), a ogni altezza della finestra */
+  padding-bottom: 2.86458vw;
   background: rgba(0, 0, 0, 0.94);
 }
 
@@ -20,7 +20,7 @@
   flex-direction: column;
   width: 88.54167vw; /* 1700 px, misurato sulla lingua più lunga */
   height: 44.27083vw; /* 850 px */
-  max-height: calc(100vh - 1.04167vw); /* solo su finestre molto basse: allora il testo scorre */
+  max-height: calc(100vh - 3.38542vw); /* 65 px: solo su finestre molto basse: allora il testo scorre */
   background: radial-gradient(ellipse at 50% 0%, rgba(var(--t-glow-rgb), 0.16), transparent 65%), #0b0b0e;
   border: 2px solid var(--t-edge);
   box-shadow: 0 0 3.125vw rgba(var(--t-glow-rgb), 0.22), inset 0 0 3.125vw rgba(var(--t-glow-rgb), 0.08);
@@ -51,6 +51,25 @@
   mask-size: 3.125vw 3.125vw;
   -webkit-mask-position: left 0.9375vw top 0.9375vw, right 0.9375vw top 0.9375vw, left 0.9375vw bottom 0.9375vw, right 0.9375vw bottom 0.9375vw;
   mask-position: left 0.9375vw top 0.9375vw, right 0.9375vw top 0.9375vw, left 0.9375vw bottom 0.9375vw, right 0.9375vw bottom 0.9375vw;
+}
+
+/* Stacco tondo nella cornice attorno ai due pallini accesi (70 px: 10 px di respiro). Sta sotto i pallini ed è pieno, così la
+   cornice non traspare nemmeno quando la tazza si spegne. */
+.nt__gap {
+  position: absolute;
+  bottom: 1.04167vw; /* 20 px */
+  width: 3.64583vw; /* 70 px */
+  height: 3.64583vw;
+  border-radius: 50%;
+  background: #000;
+}
+
+.nt__gap--coffee {
+  left: 12.5vw; /* 240 px */
+}
+
+.nt__gap--notice {
+  left: 17.70833vw; /* 340 px */
 }
 
 .nt__box:focus {
