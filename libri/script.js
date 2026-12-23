@@ -33,36 +33,26 @@
     enter();
   });
 
-  /* ----- Il libro: si apre e si chiude. Titolo e capitolo sulla copertina non si cambiano da lì: li sceglie la lista a sinistra ----- */
+  /* ----- Il libro: si sfoglia in reader.js. Titolo e capitolo sulla copertina non si cambiano da lì: li sceglie la lista a sinistra ----- */
   var book = document.getElementById("bk-book");
-  var openBtn = document.getElementById("bk-open");
-  var closeBtn = document.getElementById("bk-close");
+  var reader = null; // creato più sotto, dopo i menu che gli dicono libro e capitolo
   // gli elenchi nascosti dentro la copertina sono la fonte unica di libri e capitoli (la lista a sinistra li legge da qui)
   var pickers = Array.prototype.map.call(book.querySelectorAll(".bk__picker"), function (box) {
     return { box: box, label: box.querySelector(".bk__name span"), menu: box.querySelector(".bk__menu") };
   });
 
-  function setOpen(open) {
-    book.classList.toggle("is-open", open);
-    openBtn.tabIndex = open ? -1 : 0;
-    closeBtn.tabIndex = open ? 0 : -1;
-  }
-
-  // La voce scelta va sul titolo/capitolo della copertina e sul frontespizio; la chiave di traduzione lo segue al cambio lingua
+  // La voce scelta va sul titolo/capitolo della copertina; la chiave di traduzione lo segue al cambio lingua
   function choose(picker, option) {
     var isBook = option.hasAttribute("data-cover");
     if (isBook) book.setAttribute("data-cover", option.getAttribute("data-cover"));
-    [picker.label, book.querySelector(isBook ? ".bk__leaf-title" : ".bk__leaf-chapter")].forEach(function (el) {
-      el.setAttribute("data-i18n", option.getAttribute("data-key"));
-      el.textContent = option.textContent;
-    });
+    picker.label.setAttribute("data-i18n", option.getAttribute("data-key"));
+    picker.label.textContent = option.textContent;
     Array.prototype.forEach.call(picker.menu.querySelectorAll(".bk__option"), function (o) {
       o.setAttribute("aria-current", o === option ? "true" : "false");
     });
     markList();
+    if (reader) reader.refresh();
   }
-
-  setOpen(false);
 
   /* ----- La lista a sinistra: gli stessi libri e capitoli dei due menu della copertina (una sola fonte) ----- */
   var uiBox = document.getElementById("bk-ui");
@@ -191,19 +181,18 @@
 
   // "Libri": la frase torna al posto del libro (che intanto si chiude)
   document.getElementById("bk-home").addEventListener("click", function () {
-    setOpen(false);
+    reader.close();
     page.classList.add("is-intro");
   });
 
-  // Si apre cliccando ovunque sul libro (pagine comprese) e si richiude allo stesso modo
-  book.addEventListener("click", function (e) {
-    var open = !book.classList.contains("is-open");
-    setOpen(open);
-    if (e.detail === 0) (open ? closeBtn : openBtn).focus(); // da tastiera il fuoco segue il libro
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && book.classList.contains("is-open")) setOpen(false);
+  reader = window.TFS_BOOK({
+    book: book,
+    // chiavi di traduzione del libro e del capitolo scelti
+    current: function () {
+      return pickers.map(function (p) { return p.menu.querySelector('[aria-current="true"]').getAttribute("data-key"); });
+    },
+    // tasti e clic valgono solo col libro in vista
+    active: function () { return entered && !page.classList.contains("is-intro"); }
   });
 
   /* ----- Modalità lettura: sparisce tutto quello che sta attorno al libro (../js/reading.js) e il libro si ingrandisce

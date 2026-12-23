@@ -360,68 +360,16 @@
 
 .bk__inside {
   transform: rotateY(180deg);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  border: 0.625vw solid var(--cover); /* il bordo di pelle attorno al risguardo */
+  border: 0.52083vw solid var(--cover); /* il bordo di pelle attorno al risguardo, alto come la pagina di destra */
+  border-right-width: 0;              /* verso la costola niente bordo */
   border-radius: 0.625vw 0.3125vw 0.3125vw 0.625vw;
   box-shadow: inset -2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45);
 }
 
-.bk__exlibris {
-  margin: 0 0 2.08333vw;
-  font-family: "Cormorant Garamond", var(--serif);
-  font-weight: 700;
-  font-size: 0.78125vw; /* 15 px */
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(43, 37, 28, 0.55);
-  pointer-events: none;
-}
-
 .bk__leaf {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 3.125vw;
   border-radius: 0 0.41667vw 0.41667vw 0;
   box-shadow: inset 2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45);
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-weight: 700;
-  text-align: center;
   visibility: hidden; /* da chiuso non si vede (e non si legge) */
-}
-
-.bk__leaf-title {
-  margin: 0;
-  font-size: 2.34375vw; /* 45 px */
-  line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  text-wrap: balance;
-}
-
-.bk__leaf-mark {
-  width: 0.78125vw;
-  height: 0.78125vw;
-  margin: 1.5625vw 0;
-  background: currentColor;
-  transform: rotate(45deg);
-}
-
-.bk__leaf-chapter {
-  margin: 0;
-  font-variant-numeric: lining-nums;
-  font-size: 1.5625vw; /* 30 px */
-  letter-spacing: 0.08em;
-}
-
-.bk__leaf-author {
-  margin: 0;
-  font-size: 1.30208vw; /* 25 px */
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
 }
 
 /* ----- Apertura: il piatto gira di 180° e il libro si sposta per centrare la costola ----- */

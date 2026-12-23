@@ -1,0 +1,231 @@
+/* Le pagine dentro il libro e il foglio che gira (vedi reader.js). Misure a 1920 px in vw (px / 19,2) */
+
+.bk__slot,
+.bk__page { position: absolute; inset: 0; }
+
+.bk__next,
+.bk__rear-open {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.bk__next:focus-visible,
+.bk__rear-open:focus-visible { outline: 2px solid var(--t-bright); outline-offset: -0.41667vw; }
+
+/* ---------- testo del racconto ---------- */
+.bk__text {
+  position: absolute;
+  top: 2.08333vw;    /* 40 px */
+  bottom: 3.38542vw; /* 65 px: sotto c'è il numero */
+  left: 50%;
+  width: 18.75vw;    /* 360 px: uguale nelle due pagine, così le righe vanno a capo allo stesso modo */
+  margin-left: -9.375vw;
+  overflow: hidden;
+  font-family: "Newsreader", "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-size: calc(0.83333vw * var(--bk-zoom, 1)); /* 16 o 24 px */
+  line-height: 1.45;
+  font-variant-numeric: lining-nums;
+  text-align: left;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* chi misura le pagine usa sempre la grandezza massima */
+.bk__text--measure { --bk-zoom: 1.5; visibility: hidden; top: 2.60417vw; bottom: 3.90625vw; } /* il riquadro sta nel libro, non nella pagina: 10 px in più sopra e sotto */
+
+.bk__text p { margin: 0; text-indent: 1.2em; }
+.bk__text p:first-child,
+.bk__text p.is-rest,
+.bk__text hr + p { text-indent: 0; }
+
+.bk__text hr {
+  width: 30%;
+  height: 0;
+  margin: 0.7em auto;
+  border: 0;
+  border-top: 2px solid rgba(43, 37, 28, 0.35);
+}
+
+.bk__folio {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.30208vw; /* 25 px */
+  margin: 0;
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--serif);
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  font-size: 0.78125vw; /* 15 px */
+  color: rgba(43, 37, 28, 0.6);
+}
+
+/* ---------- frontespizio e risguardo ---------- */
+.bk__front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 3.125vw;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  text-align: center;
+}
+
+.bk__leaf-title {
+  margin: 0;
+  font-size: 2.34375vw; /* 45 px */
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-wrap: balance;
+}
+
+.bk__leaf-mark {
+  width: 0.78125vw;
+  height: 0.78125vw;
+  margin: 1.5625vw 0;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.bk__leaf-chapter {
+  margin: 0;
+  font-variant-numeric: lining-nums;
+  font-size: 1.5625vw; /* 30 px */
+  letter-spacing: 0.08em;
+}
+
+.bk__rights {
+  margin: 0;
+  font-family: "Source Sans 3", var(--btn-font, "Source Sans 3"), sans-serif; /* come in Racconti brevi */
+  font-size: 0.78125vw; /* 15 px */
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  opacity: 0.6;
+}
+
+.bk__exlibris {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.08333vw;
+  margin: 0;
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--serif);
+  font-weight: 700;
+  font-size: 0.78125vw; /* 15 px */
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(43, 37, 28, 0.55);
+}
+
+/* ---------- foglio che gira ---------- */
+.bk__turn {
+  position: absolute;
+  top: 0.52083vw;
+  bottom: 0.52083vw;
+  left: 0;
+  right: 1.04167vw;
+  z-index: 4;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.bk__turn--board { top: 0; bottom: 0; right: 0.52083vw; }
+
+.bk__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #2b251c;
+  background: var(--leather), #e9e0ca;
+  background-blend-mode: soft-light, normal;
+  box-shadow: inset 2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.bk__face--back {
+  transform: rotateY(180deg);
+  box-shadow: inset -2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- retro del libro ---------- */
+.bk__rear {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 100%;
+  display: none;
+}
+
+.bk__book .bk__rear .bk__pages { left: 1.04167vw; transform: scaleX(-1); }
+
+.bk__rear-board,
+.bk__turn .bk__rear-board {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.52083vw;
+  right: 0;
+  background:
+    radial-gradient(ellipse at 55% 35%, var(--cover-light), transparent 65%),
+    var(--leather),
+    var(--cover);
+  background-blend-mode: normal, multiply, normal;
+  border: 1px solid rgba(var(--tool-rgb), 0.55);
+  border-radius: 0.625vw 0.3125vw 0.3125vw 0.625vw;
+  box-shadow: inset 0 0 3.125vw rgba(0, 0, 0, 0.8);
+}
+.bk__turn .bk__rear-board { left: 0; }
+
+/* filetto inciso e, a destra, la curva del dorso */
+.bk__rear-board::before {
+  content: "";
+  position: absolute;
+  inset: 1.25vw 2.70833vw 1.25vw 1.25vw;
+  border: 2px solid rgba(var(--tool-rgb), 0.7);
+}
+
+.bk__rear-board::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1.5625vw;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.7), rgba(255, 255, 255, 0.1) 35%, rgba(0, 0, 0, 0.1) 62%, rgba(0, 0, 0, 0.7) 82%, rgba(255, 255, 255, 0.1));
+}
+
+.bk__rear-name {
+  position: absolute;
+  left: 0;
+  right: 1.5625vw;
+  bottom: 3.125vw;
+  margin: 0;
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--serif);
+  font-weight: 700;
+  font-size: 0.78125vw;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--tool);
+}
+
+.bk__rear-open { z-index: 1; }
+
+/* libro finito: si vede solo il retro, che si porta al centro dello schermo */
+.bk__book.is-open.is-back { transform: translateY(var(--bk-dy, 0px)) scale(var(--bk-z, 1)) translateX(100%); }
+.bk__book.is-back .bk__rear { display: block; }
+.bk__book.is-open.is-back > .bk__flip,
+.bk__book.is-open.is-back > .bk__leaf,
+.bk__book.is-open.is-back > .bk__pages,
+.bk__book.is-open.is-turning-back > .bk__leaf { visibility: hidden; transition: none; }
