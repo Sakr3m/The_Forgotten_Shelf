@@ -120,8 +120,10 @@
   });
 
   // ---------- nomi sotto le file ----------
-  each(".im__opts .im__pals", function (row) {
-    var value = row.nextElementSibling;
+  // le freccette attorno a "Pagina X / X" scrivono il nome nella stessa riga dei pallini sotto
+  var head = page.querySelector(".im__pagehead"), tools = document.getElementById("im-pagetools");
+  each(".im__opts .im__pals, .im__pagehead", function (row) {
+    var value = (row === head ? tools : row).nextElementSibling;
     function name(e) {
       var b = e && e.target.closest("button");
       // per l'immagine si dice anche la sua grandezza in pixel: il doppio della tavola (vedi im-png in files.js)

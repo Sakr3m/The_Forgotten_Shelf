@@ -57,8 +57,13 @@
 .im__value { display: flex; justify-content: center; font-style: italic; color: var(--t-text); height: 1.51042vw; margin-top: 0.625vw; }
 .im__big + .im__title { margin-top: 1.14583vw; }
 .im__pals { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.60417vw; margin-top: 1.35417vw; }
-.im__pals--four { display: grid; grid-template-columns: repeat(4, calc(50 * var(--v))); row-gap: calc(20 * var(--v)); }
-.im.is-flipped .im__pals--four { direction: rtl; } /* lati scambiati: chi stava all'esterno resta all'esterno */
+/* "Pagina X / X" con le freccette ai lati: ‹ › cambiano tavola, « » (più esterne) la spostano.
+   La fila non si specchia con lo scambio dei lati: "indietro" resta sempre a sinistra */
+.im__pagehead { display: grid; grid-template-columns: repeat(2, calc(25 * var(--v))) 1fr repeat(2, calc(25 * var(--v))); align-items: center; }
+.im__big + .im__pagehead { margin-top: 1.14583vw; }
+.im__arrow { display: flex; align-items: center; justify-content: center; width: calc(25 * var(--v)); height: calc(30 * var(--v)); padding: 0; color: var(--t-text); background: none; border: 0; cursor: pointer; }
+.im__arrow svg { width: calc(25 * var(--v)); height: calc(25 * var(--v)); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.im__arrow:hover, .im__arrow:focus-visible { color: var(--t-bright); filter: drop-shadow(0 0 calc(5 * var(--v)) rgba(var(--t-glow-rgb), 0.8)); outline: none; }
 .im__sep { height: 2px; margin: 1.14583vw 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
 
 .im__pal, .im__big, .im__wide {

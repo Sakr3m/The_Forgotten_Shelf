@@ -13,5 +13,5 @@ window.TFS_I18N.strings["en-GB"] = {
   "rb.story.favoritePlace": "The Favourite Place",
   "rb.story.newHireDiary": "Diary of a New Starter",
   "music.persist": "Keep playing when you change page",
-  "menu.mangaLayout": "Manga Page Layout",
+  "menu.mangaLayout": "Manga Page Layout Maker",
 };
