@@ -1,0 +1,58 @@
+/* Agenda: oggi al centro e largo, ieri e domani stretti (circa due terzi della misura piena). Un'anta laterale torna larga quando ci passa il mouse
+   (o mentre ci si scrive, ci si muove con la tastiera, o dopo un tocco del dito: touch.js); lo spazio lo restituisce l'anta di oggi, così l'insieme non cambia.
+   Misure in --p come in style.css: 200 + 590 + 200 + i due spazi da 15 = 1020. Vale anche ingrandita (la Z scala tutto il palco). */
+.ag__stage:has(.ag__door--prev:hover),
+.ag__stage:has(.ag__door--prev.is-open),
+.ag__stage:has(.ag__door--prev :focus-visible) { grid-template-columns: calc(310 * var(--p)) calc(480 * var(--p)) calc(200 * var(--p)); }
+.ag__stage:has(.ag__door--next:hover),
+.ag__stage:has(.ag__door--next.is-open),
+.ag__stage:has(.ag__door--next :focus-visible) { grid-template-columns: calc(200 * var(--p)) calc(480 * var(--p)) calc(310 * var(--p)); }
+/* tutte e due aperte (si scrive in una e si passa sull'altra): misure piene */
+.ag__stage:has(.ag__door--prev:hover):has(.ag__door--next :focus-visible),
+.ag__stage:has(.ag__door--next:hover):has(.ag__door--prev :focus-visible) { grid-template-columns: calc(310 * var(--p)) calc(370 * var(--p)) calc(310 * var(--p)); }
+
+.ag__door--side {
+  container: ag-side / inline-size;
+  padding-left: calc(15 * var(--p));
+  padding-right: calc(15 * var(--p));
+  overflow: visible;
+}
+
+/* l'intestazione è alta uguale da stretta e da larga: l'elenco sotto non salta */
+.ag__door--side .ag__hdrow { flex: none; height: calc(110 * var(--p)); }
+
+/* ---------- Anta stretta ---------- */
+@container ag-side (max-width: min(10.4167vw, 18.5185vh)) {
+  /* etichetta; freccia, numero e ritorno; giorno; mese */
+  .ag__door--side .ag__hdrow {
+    display: grid;
+    grid-template-columns: calc(30 * var(--p)) minmax(0, 1fr) calc(30 * var(--p));
+    grid-template-areas: "lab lab lab" "arr num rst" "wd wd wd" "my my my";
+    align-content: center;
+    align-items: center;
+    justify-items: center;
+  }
+  .ag__door--side .ag__nav,
+  .ag__door--side .ag__hdcol,
+  .ag__door--side .ag__hd,
+  .ag__door--side .ag__hdtxt { display: contents; }
+  .ag__door--side .ag__lab { grid-area: lab; }
+  .ag__door--side .ag__arr { grid-area: arr; width: calc(30 * var(--p)); }
+  .ag__door--side .ag__rst { grid-area: rst; }
+  .ag__door--next .ag__hdrow { grid-template-areas: "lab lab lab" "rst num arr" "wd wd wd" "my my my"; }
+  .ag__door--side .ag__num { grid-area: num; }
+  .ag__door--side .ag__wd { grid-area: wd; letter-spacing: 0; }
+  .ag__door--side .ag__my { grid-area: my; white-space: nowrap; }
+
+  /* promemoria: l'orario sopra il testo, il testo al massimo su due righe; i tasti compaiono quando l'anta si allarga */
+  .ag__door--side .ag__it { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: calc(10 * var(--p)); row-gap: 0; }
+  .ag__door--side .ag__chk { grid-column: 1; grid-row: 1 / span 2; }
+  .ag__door--side .ag__tm { grid-column: 2; margin-top: 0; }
+  .ag__door--side .ag__txt { grid-column: 2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .ag__door--side .ag__mv,
+  .ag__door--side .ag__rep,
+  .ag__door--side .ag__del { display: none; }
+  .ag__door--side .ag__grp { letter-spacing: 0; }
+  /* la scritta "Aggiungi un promemoria" non ci sta: resta la riga con il più */
+  .ag__door--side .ag__ph { visibility: hidden; }
+}

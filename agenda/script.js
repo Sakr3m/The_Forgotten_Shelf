@@ -515,6 +515,7 @@
     });
   }
   window.addEventListener("resize", measurePh);
+  stage.addEventListener("transitionend", function (e) { if (e.propertyName === "grid-template-columns") measurePh(); }); // le ante cambiano larghezza
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measurePh);
 
   // il + resta spento finché non c'è tutto quello che serve: il testo e, secondo la visualizzazione, l'orario o la fascia
