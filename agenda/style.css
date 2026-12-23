@@ -1207,6 +1207,8 @@ body[data-theme="parchment"] {
 .ag__door--side .ag__mv svg { width: calc(15 * var(--p)); height: calc(15 * var(--p)); }
 .ag__it:hover .ag__mv, .ag__mv:focus-visible { opacity: 1; }
 .ag__mv:hover { color: var(--t-bright); }
+/* con il dito (touch.js) i tasti del promemoria si vedono sempre */
+.ag.is-finger .ag__it .ag__mv, .ag.is-finger .ag__it .ag__rep, .ag.is-finger .ag__it .ag__del { opacity: 1; }
 /* accesa: piena e con l'alone (sul pulsante, perché la maschera taglierebbe quello messo sulle frecce) */
 .ag__rep.is-on::before { background: var(--t-bright); }
 .ag__rep.is-on { filter: drop-shadow(0 0 calc(5 * var(--p)) rgba(var(--t-halo-rgb), 0.9)); }
