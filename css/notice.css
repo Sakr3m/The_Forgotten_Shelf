@@ -122,7 +122,7 @@
   flex: none;
   width: 20.8333vw;
   height: 0.10417vw; /* 2 px, come i bordi */
-  margin: 1.30208vw auto; /* 25 px dalla frase alla linea e 25 px dalla linea ai riquadri */
+  margin: 1.5625vw auto; /* 30 px dalla frase alla linea e 30 px dalla linea ai riquadri */
   background: linear-gradient(to right, transparent, var(--t-light), transparent);
 }
 
