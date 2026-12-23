@@ -247,12 +247,12 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   top: -3.125vw;   /* sporge di 50 px sopra il libro (60 sopra la pagina) */
   left: 0.52083vw; /* 10 px dalla costola */
   width: 1.04167vw;
-  height: calc(100% - 1.30208vw); /* 725 px (col libro alto 770): 25 meno del foglio */
+  height: calc(100% - 1.04167vw); /* 730 px (col libro alto 770): 20 meno del foglio */
 }
 .bk__ribbon--left { left: auto; right: 1.04167vw; }
 /* il foglio di sinistra è alto 2 px in più e comincia 1 px prima: stessa punta e stessa lunghezza di quello di destra */
 .bk__inside .bk__ribbon,
-.bk__face--back .bk__ribbon { top: -3.07292vw; height: calc(100% - 1.40625vw); }
+.bk__face--back .bk__ribbon { top: -3.07292vw; height: calc(100% - 1.14583vw); }
 
 .bk__mark {
   top: -2.60417vw; /* 50 px */
@@ -274,14 +274,14 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__book.is-zoom .bk__tab { display: block; }
 .bk__book.is-zoom .bk__tab[hidden][hidden] { display: none; }
 
-/* sdraiato nella pagina: lungo 500 px, dalla costola fino a 50 px fuori dal libro */
+/* sdraiato nella pagina: lungo 450 px, da 50 px dalla costola fino a 50 px fuori dal libro */
 .bk__book.is-zoom .bk__ribbon {
   top: 0.78125vw;  /* 15 px */
-  left: 0;
-  width: 26.04167vw; /* 500 px */
+  left: 2.60417vw;   /* 50 px */
+  width: 23.4375vw;  /* 450 px */
   height: 1.04167vw;
 }
-.bk__book.is-zoom .bk__ribbon--left { left: -3.59375vw; right: auto; } /* -69 px: finisce sulla costola */
+.bk__book.is-zoom .bk__ribbon--left { left: -3.59375vw; right: auto; } /* -69 px: la punta sporge di 50 come a destra */
 
 .bk__ribbon::before,
 .bk__ribbon::after,
