@@ -178,20 +178,30 @@
 }
 .im__text { width: 100%; box-sizing: border-box; resize: none; font: 700 calc(20 * var(--v)) var(--serif); text-align: center; color: var(--t-bright); background: #000; border: 2px solid var(--t-light); user-select: text; }
 
+/* la stessa riga di Agenda, Mappe concettuali e Generatore di mappe: righette, rombi, font e misure */
 .im__note {
+  --p: min(0.0520833vw, 0.0925926vh);
   position: absolute;
   top: 100%;
-  left: 0;
-  right: 0;
-  margin: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: calc(30 * var(--v));
+  left: 50%;
+  width: calc(1020 * var(--p));
+  transform: translateX(-50%);
   height: calc(50 * var(--v));
-  font: italic 400 calc(20 * var(--v)) "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  display: flex;
+  align-items: center;
+  gap: calc(15 * var(--p));
+  margin: 0;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: calc(20 * var(--p));
+  line-height: calc(25 * var(--p));
   color: rgba(var(--t-text-rgb), 0.8);
 }
+.im__ln { flex: 1; min-width: calc(30 * var(--p)); height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
+.im__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
+.im__dm { flex: none; width: calc(10 * var(--p)); height: calc(10 * var(--p)); background: rgba(var(--t-text-rgb), 0.9); transform: rotate(45deg); }
+.im__tx { flex: none; max-width: 90%; text-align: center; }
 
 .im__ask { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.75); }
 .im__askbox { max-width: calc(640 * var(--v)); padding: calc(35 * var(--v)) calc(45 * var(--v)); text-align: center; background: #0b0a0d; border: 2px solid var(--t-edge); font: 700 calc(20 * var(--v)) "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); color: var(--t-bright); }
