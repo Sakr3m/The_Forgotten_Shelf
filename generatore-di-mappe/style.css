@@ -128,7 +128,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
   top: 100%;
   left: 0;
   right: 0;
-  margin-top: 1.04167vw; /* 20 px dal filetto */
+  margin-top: 0.3125vw; /* 6 px dal filetto: "Clicca per entrare" sta 50 px sotto la parte più bassa del logo, in tutte le pagine */
   display: flex;
   justify-content: center;
   transition: opacity var(--fade-ms, 1000ms) ease;

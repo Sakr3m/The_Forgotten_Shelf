@@ -121,6 +121,9 @@ html:not(.fonts-loading) .home__hint {
              hint-in calc(var(--fade-ms) * 0.75) var(--hint-ease) var(--fade-ms) backwards;
 }
 
+/* Nella home il suggerimento sta 50 px sotto la parte più bassa del titolo, come nelle altre pagine (il riquadro del titolo ha spazio sotto le lettere) */
+.home__content .home__hint { margin-top: 1.61458vw; /* 31 px */ }
+
 /* Messaggio mostrato a chi apre il sito da telefono/tablet */
 .device-error {
   position: fixed;

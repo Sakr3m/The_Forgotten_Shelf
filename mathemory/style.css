@@ -79,7 +79,7 @@
 /* 70 px tra le lettere del titolo e la scritta */
 .ma__hint-box .home__hint {
   top: 0;
-  margin-top: calc(7 * var(--p)); /* il resto dei 70 px è già dentro la riga del titolo */
+  margin-top: calc(-9 * var(--p)); /* "Clicca per entrare" sta 50 px sotto la parte più bassa del logo, in tutte le pagine */
 }
 
 .ma.is-entered .ma__welcome {

@@ -34,7 +34,7 @@
   top: 100%;
   left: 0;
   right: 0;
-  margin-top: 1.04167vw; /* 20 px dal riquadro della scritta */
+  margin-top: -0.10417vw; /* -2 px dal riquadro: "Clicca per entrare" sta 50 px sotto la parte più bassa del logo, in tutte le pagine */
   display: flex;
   justify-content: center;
   transition: opacity var(--fade-ms, 1000ms) ease;
