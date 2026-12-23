@@ -73,5 +73,6 @@ window.TFS_INFO_TIPS = [
   ['#im-textsize', "mmTextSize", true],
   ['#im-textok', "mmTextOk", true],
   ['#im-width', "mmWidth", true],
-  ['#im-clear', "mmClear", true]
+  ['#im-clear', "mmClear", true],
+  ['#im-reset', "mmReset", true]
 ];

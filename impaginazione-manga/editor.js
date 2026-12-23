@@ -563,6 +563,17 @@
     cur().strokes = [];
     save();
   });
+  // la tavola torna com'era appena scelta: le vignette della sua impaginazione (nessuna, se era una pagina vuota). Si può annullare
+  on("im-reset", function () {
+    var fresh = emptyPage(), ex = cur().ex;
+    if (ex) { fresh.panels = M.template(ex, project.rtl); fresh.ex = ex; }
+    if (JSON.stringify(fresh) === JSON.stringify(cur())) return;
+    confirm(function () {
+      snapshot();
+      project.pages[project.page] = fresh;
+      reset(); save(); sync(); redraw();
+    });
+  });
   on("im-delete", function () {
     if (!sel) return;
     if (sel.balloon) {
