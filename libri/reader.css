@@ -25,7 +25,7 @@
   margin-left: -9.375vw;
   overflow: hidden;
   font-family: "Newsreader", "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-size: calc(0.83333vw * var(--bk-zoom, 1)); /* 16 o 24 px */
+  font-size: calc(0.83333vw * var(--bk-zoom, 1)); /* 16 o 20 px */
   line-height: 1.45;
   font-variant-numeric: lining-nums;
   text-align: left;
@@ -34,7 +34,7 @@
 }
 
 /* chi misura le pagine usa sempre la grandezza massima */
-.bk__text--measure { --bk-zoom: 1.5; visibility: hidden; top: 2.60417vw; bottom: 3.90625vw; } /* il riquadro sta nel libro, non nella pagina: 10 px in più sopra e sotto */
+.bk__text--measure { --bk-zoom: 1.25; visibility: hidden; top: 2.60417vw; bottom: 3.90625vw; } /* il riquadro sta nel libro, non nella pagina: 10 px in più sopra e sotto */
 
 .bk__text p { margin: 0; text-indent: 1.2em; }
 .bk__text p:first-child,
@@ -228,4 +228,6 @@
 .bk__book.is-open.is-back > .bk__flip,
 .bk__book.is-open.is-back > .bk__leaf,
 .bk__book.is-open.is-back > .bk__pages,
-.bk__book.is-open.is-turning-back > .bk__leaf { visibility: hidden; transition: none; }
+/* mentre gira l'ultimo foglio a destra non resta niente: il piatto posteriore se ne va con lui e si vede già lo sfondo */
+.bk__book.is-open.is-turning-back > .bk__leaf,
+.bk__book.is-open.is-turning-back > .bk__pages { visibility: hidden; transition: none; }

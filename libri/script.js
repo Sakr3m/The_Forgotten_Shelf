@@ -219,7 +219,8 @@
     sideParts: ["bk-head", "bk-panel", "bk-opts"],
     zones: ["#bk-head, #bk-panel", "#bk-opts"],
     sideKeys: { toLeft: "bk.listToLeft", toRight: "bk.listToRight" },
-    zooms: ["1", "1.5"],
+    zooms: ["1", "1.25"],
+    zoomAliases: { "1.5": "1.25" }, // chi aveva scelto il grande di prima
     quietKey: "bk.readOn",
     onQuiet: function (on) { readOn = on; zoomBook(); }
   });

@@ -701,7 +701,7 @@
   font-size: 1.04167vw; /* 20 px */
   font-weight: 700;
 }
-.bk__fan[data-zoom="1.5"] { font-size: 1.5625vw; } /* 30 px */
+.bk__fan[data-zoom="1.25"] { font-size: 1.5625vw; } /* 30 px */
 
 /* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
 .bk__zoom:hover::before {
@@ -737,7 +737,7 @@
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .bk__size[data-zoom="1"]   { font-size: 1.04167vw; transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), calc(var(--fan) * 1.5625vw)); }
-.bk__size[data-zoom="1.5"] { font-size: 1.5625vw; transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), calc(var(--fan) * -1.5625vw)); }
+.bk__size[data-zoom="1.25"] { font-size: 1.5625vw; transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), calc(var(--fan) * -1.5625vw)); }
 
 .bk__zoom:hover .bk__size,
 .bk__zoom:has(:focus-visible) .bk__size {
