@@ -42,7 +42,7 @@ window.TFS_BOOK = function (o) {
   var pending = null; // segnalibro in attesa di conferma
   var marks = {};
   try { marks = JSON.parse(window.localStorage.getItem(MARK_KEY)) || {}; } catch (e) { marks = {}; }
-  var ribbons = window.TFS_RIBBONS(book); // forme, colori e i due pallini (ribbons.js)
+  var ribbons = window.TFS_RIBBONS(book); // forme, colori, opacità e i pallini (ribbons.js)
   ribbons.onChange(function () { show(pos); });
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
@@ -236,6 +236,7 @@ window.TFS_BOOK = function (o) {
       node.appendChild(pageRibbon(number));
       node.appendChild(ribbons.dot("shape", left));
       node.appendChild(ribbons.dot("colour", left));
+      node.appendChild(ribbons.dot("opacity", left));
       node.appendChild(ribbons.dot("remove", left)); // la X alla base
     }
     return node;

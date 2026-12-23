@@ -1,15 +1,17 @@
-/* Il segnalibro: le forme, i colori e il riquadro per sceglierli (i due pallini a metà del nastro).
+/* Il segnalibro: forme, colori, opacità e il ventaglio per sceglierli (i tre pallini a metà del nastro).
    I disegni sono in px di progetto (schermo di 1920): largo 20, con la punta che sporge in alto (y = 0). */
 
 window.TFS_RIBBONS = function (book) {
   var KEY = "tfs.bk.markStyle";
   var SHAPES = ["tail", "point", "lines", "cord", "stitch", "clasp", "twin"];
   var COLOURS = { cover: "var(--cover)", red: "#7a1420", green: "#1f4d34", blue: "#1d3266", purple: "#46245f", gold: "#8a6a1f" };
-  var choice = { shape: "tail", colour: "cover" };
+  var OPACITIES = ["100", "80", "60", "40"];
+  var choice = { shape: "tail", colour: "cover", opacity: "100" };
   try {
     var saved = JSON.parse(window.localStorage.getItem(KEY)) || {};
     if (SHAPES.indexOf(saved.shape) >= 0) choice.shape = saved.shape;
     if (COLOURS[saved.colour]) choice.colour = saved.colour;
+    if (OPACITIES.indexOf(saved.opacity) >= 0) choice.opacity = saved.opacity;
   } catch (e) { /* restano quelli di partenza */ }
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
@@ -60,13 +62,13 @@ window.TFS_RIBBONS = function (book) {
     tab.innerHTML = svg(60, left ? "left" : "right", true);
   }
 
-  /* ---------- i due pallini, la X e il riquadro ---------- */
+  /* ---------- i tre pallini, la X e il ventaglio ---------- */
 
-  function dot(kind, left) { // kind: "shape", "colour" o "remove" (la X)
+  function dot(kind, left) { // kind: "shape", "colour", "opacity" o "remove" (la X)
     var b = document.createElement("button");
     b.type = "button";
     b.className = "bk__dot bk__dot--" + kind + (left ? " bk__dot--left" : "");
-    var key = { shape: "bk.markShape", colour: "bk.markColour", remove: "bk.markRemove" }[kind];
+    var key = { shape: "bk.markShape", colour: "bk.markColour", opacity: "bk.markOpacity", remove: "bk.markRemove" }[kind];
     b.setAttribute("data-i18n-label", key);
     b.setAttribute("aria-label", tr(key));
     b.setAttribute("data-kind", kind);
@@ -81,21 +83,26 @@ window.TFS_RIBBONS = function (book) {
   var redraw = function () {};
 
   function items(kind) {
-    var list = kind === "shape" ? SHAPES : Object.keys(COLOURS);
+    var list = { shape: SHAPES, colour: Object.keys(COLOURS), opacity: OPACITIES }[kind];
     pick.textContent = "";
     list.forEach(function (name) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "bk__choice";
       var key = "bk." + kind + "." + name;
-      b.setAttribute("data-i18n-label", key);
-      b.setAttribute("aria-label", tr(key));
-      b.title = tr(key);
+      if (kind === "opacity") {
+        b.setAttribute("aria-label", name + "%");
+        b.textContent = name + "%";
+      } else {
+        b.setAttribute("data-i18n-label", key);
+        b.setAttribute("aria-label", tr(key));
+        b.title = tr(key);
+      }
       b.setAttribute("aria-pressed", String(choice[kind] === name));
       if (kind === "colour") {
         b.innerHTML = '<span class="bk__chip"></span>';
         b.firstChild.style.background = ink(name);
-      } else {
+      } else if (kind === "shape") {
         // la punta del modello, nel colore scelto
         var keep = choice.shape;
         choice.shape = name;
@@ -116,7 +123,17 @@ window.TFS_RIBBONS = function (book) {
 
   function close() { if (pick.open) pick.close(); }
 
-  // accanto al pallino: di lato verso il centro della pagina se il nastro è in piedi, sotto se è sdraiato
+  // il ventaglio: le scelte su un arco di 140 px attorno al pallino, una ogni 25 gradi (così non coprono il nastro), verso la pagina
+  // (di lato se il nastro è in piedi, in basso se è sdraiato)
+  function spread(facing) {
+    var count = pick.children.length;
+    Array.prototype.forEach.call(pick.children, function (b, i) {
+      var angle = (facing + 25 * (i - (count - 1) / 2) * (facing === 180 || facing === 90 ? -1 : 1)) * Math.PI / 180;
+      b.style.setProperty("--x", (Math.cos(angle) * 140 / 19.2).toFixed(4) + "vw");
+      b.style.setProperty("--y", (Math.sin(angle) * 140 / 19.2).toFixed(4) + "vw");
+    });
+  }
+
   function open(from) {
     var kind = from.getAttribute("data-kind");
     var same = pick.open && pick.getAttribute("data-kind") === kind;
@@ -125,13 +142,11 @@ window.TFS_RIBBONS = function (book) {
     pick.setAttribute("data-kind", kind);
     apply();
     items(kind);
+    var r = from.getBoundingClientRect();
+    pick.style.left = r.left + r.width / 2 + "px"; // il perno del ventaglio è il centro del pallino
+    pick.style.top = r.top + r.height / 2 + "px";
+    spread(book.classList.contains("is-zoom") ? 90 : from.classList.contains("bk__dot--left") ? 180 : 0);
     pick.show();
-    var r = from.getBoundingClientRect(), w = pick.offsetWidth, h = pick.offsetHeight, gap = window.innerWidth / 192; // 10 px
-    var flat = book.classList.contains("is-zoom");
-    var x = flat ? r.left + r.width / 2 - w / 2 : from.classList.contains("bk__dot--left") ? r.left - w - gap : r.right + gap;
-    var y = flat ? r.bottom + gap : r.top + r.height / 2 - h / 2;
-    pick.style.left = Math.max(gap, Math.min(x, window.innerWidth - w - gap)) + "px";
-    pick.style.top = Math.max(gap, Math.min(y, window.innerHeight - h - gap)) + "px";
   }
 
   // un clic fuori chiude soltanto: non volta pagina e non esce dalla Modalità lettura
@@ -151,6 +166,7 @@ window.TFS_RIBBONS = function (book) {
   function ink(name) { return name === "cover" ? getComputedStyle(book).getPropertyValue("--cover").trim() : COLOURS[name]; }
   function apply() {
     book.style.setProperty("--bm", COLOURS[choice.colour]);
+    book.style.setProperty("--bm-op", choice.opacity / 100);
     pick.style.setProperty("--bm", ink(choice.colour));
     ["--cover", "--tool"].forEach(function (v) { pick.style.setProperty(v, getComputedStyle(book).getPropertyValue(v)); });
   }
