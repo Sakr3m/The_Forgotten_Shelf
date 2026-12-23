@@ -154,6 +154,8 @@
 .im__rail .im__pal[aria-expanded="true"] .im__lbl { opacity: 0; }
 .im__rail .im__pal:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
 .im__rail .im__pal:disabled .im__lbl { display: none; }
+.im__pal.im__toggle[aria-pressed="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); }
+.im__pal.im__toggle[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
 #im-colorbtn circle { stroke: currentColor; stroke-width: 1; }
 /* menu a comparsa: file da quattro, con la stessa spaziatura delle colonne */
 .im__fly { position: fixed; z-index: 55; padding: 1.30208vw; background: #0d0c10; border: 2px solid var(--t-edge); text-align: center; font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); font-weight: 700; }
