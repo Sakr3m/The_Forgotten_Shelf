@@ -710,5 +710,17 @@ window.TFS_I18N.strings["fr"] = {
   "info.mmBrWhite": "Couvre de blanc.",
   "info.mmBrErase": "Efface seulement les dessins, pas les images.",
   "info.mmWidth": "Faites glisser pour choisir l'épaisseur du trait.",
-  "info.mmClear": "Retire tous les dessins de cette planche."
+  "info.mmClear": "Retire tous les dessins de cette planche.",
+  "mm.fontComic": "BD",
+  "mm.fontHand": "Manuscrit",
+  "mm.fontAction": "Action",
+  "mm.fontNote": "Notes",
+  "mm.fontStory": "Narrateur",
+  "info.mmFontComic": "Le lettrage classique de BD, pour les dialogues.",
+  "info.mmFontHand": "Écriture à la main, nette et lisible.",
+  "info.mmFontAction": "Des capitales percutantes, pour cris et onomatopées.",
+  "info.mmFontNote": "Un style de prise de notes, pour notes et pensées.",
+  "info.mmFontStory": "Une police de livre, pour les récitatifs.",
+  "info.mmTextSize": "La taille du texte dans la bulle.",
+  "info.mmTextOk": "Ferme le cadre de texte."
 };

@@ -317,8 +317,7 @@
     g.lineJoin = "round";
     balloonShape(g, b);
     var sfx = b.type === "sfx" || b.type === "impact", box = b.type === "box" || b.type === "dark";
-    g.font = (sfx ? "900 italic " : b.type === "whisper" ? "italic 400 " : "700 ") + b.size + "px " +
-      (sfx ? "Impact, \"Arial Black\", sans-serif" : "\"Comic Sans MS\", \"Trebuchet MS\", sans-serif");
+    g.font = window.TFS_MANGA_FONTS.font(b);
     g.textAlign = "center";
     g.textBaseline = "middle";
     var lines = wrap(g, b.text, b.w * (box || sfx ? 0.92 : 0.78));

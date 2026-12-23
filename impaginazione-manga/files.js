@@ -16,13 +16,16 @@
   document.getElementById("im-png").addEventListener("click", function () {
     var p = ED.project();
     if (!p) return;
-    var c = document.createElement("canvas");
-    c.width = M.W * 2;
-    c.height = M.H * 2;
-    var g = c.getContext("2d");
-    g.scale(2, 2);
-    M.page(g, p.pages[p.page], { images: ED.images });
-    c.toBlob(function (blob) { download(blob, "manga-" + (p.page + 1) + ".png"); });
+    // prima si aspetta che i caratteri dei balloon ci siano tutti
+    Promise.resolve(window.TFS_MANGA_FONTS.load(p.pages[p.page].balloons)).then(function () {
+      var c = document.createElement("canvas");
+      c.width = M.W * 2;
+      c.height = M.H * 2;
+      var g = c.getContext("2d");
+      g.scale(2, 2);
+      M.page(g, p.pages[p.page], { images: ED.images });
+      c.toBlob(function (blob) { download(blob, "manga-" + (p.page + 1) + ".png"); });
+    });
   });
 
   document.getElementById("im-save").addEventListener("click", function () {
@@ -57,6 +60,7 @@
         }),
         balloons: pg.balloons.filter(function (b) { return M.BALLOONS.indexOf(b.type) >= 0; }).map(function (b) {
           var out = { type: b.type, x: num(b.x), y: num(b.y), w: num(b.w), h: num(b.h), size: num(b.size), text: String(b.text).slice(0, 400) };
+          if (window.TFS_MANGA_FONTS.valid(b.f)) out.f = b.f;
           if (M.TAILED.indexOf(b.type) >= 0) out.tail = pt(b.tail);
           return out;
         })

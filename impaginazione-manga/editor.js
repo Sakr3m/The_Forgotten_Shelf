@@ -22,6 +22,7 @@
   // strumenti: select (vignette e balloon), pan (solo immagini), shape, cut, draw, image (carica nelle vignette vuote)
   var tool = "select", sel = null, drag = null, undo = [], redo = [], penSeen = 0;
   var brush = "pencil", ink = "#000000";
+  var F = window.TFS_MANGA_FONTS, lastFont = { comic: "comic", story: "story", action: "action" }, fontAsked = null;
   var SIZE = { pencil: 1, pen: 0.8, ink: 1.2, brush: 2.5, marker: 4, tone: 8, white: 2.5 };
 
   function t(key) { return (window.TFS_T && window.TFS_T(key)) || key; }
@@ -67,6 +68,9 @@
       var k = canvas.width / M.W;
       g.setTransform(k, 0, 0, k, 0, 0);
       M.page(g, cur(), { images: images });
+      // se un carattere sta ancora arrivando, appena c'è si ridisegna (una volta sola per ogni testo)
+      var key = JSON.stringify(cur().balloons), wait = key !== fontAsked && F.load(cur().balloons);
+      if (wait) { fontAsked = key; wait.then(redraw); }
       if (editing()) overlay();
     });
   }
@@ -95,7 +99,7 @@
     g.textAlign = "center";
     g.textBaseline = "middle";
     if (tool === "select") {
-      g.font = "700 30px sans-serif";
+      g.font = '700 34px "Cormorant Garamond", serif';
       g.fillStyle = "#e0a52e";
       reading().forEach(function (p, i) {
         var b = M.bounds(p.pts);
@@ -103,7 +107,7 @@
       });
     }
     if (tool === "image") {
-      g.font = "400 90px sans-serif";
+      g.font = '700 100px "Cormorant Garamond", serif';
       g.fillStyle = "rgba(0,0,0,0.25)";
       cur().panels.forEach(function (p) {
         var b = M.bounds(p.pts);
@@ -201,6 +205,7 @@
     box.hidden = false;
     text.value = b.text;
     textSize.value = b.size;
+    showFont(b);
     var k = canvas.clientWidth / M.W;
     var x = Math.max(0, Math.min(canvas.clientWidth - box.offsetWidth, b.x * k - box.offsetWidth / 2));
     var y = (b.y + b.h / 2) * k + 20;
@@ -210,6 +215,22 @@
     redraw();
   }
   function closeText() { box.hidden = true; }
+  // il riquadro scrive con lo stesso carattere del balloon
+  function showFont(b) {
+    var d = F.find(b);
+    each("[data-bfont]", function (x) { x.setAttribute("aria-checked", x.getAttribute("data-bfont") === d.k); });
+    text.style.fontFamily = d.css + ", sans-serif";
+    text.style.fontWeight = d.w;
+  }
+  each("[data-bfont]", function (x) {
+    x.addEventListener("click", function () {
+      if (!sel || !sel.balloon) return;
+      var b = sel.balloon;
+      b.f = x.getAttribute("data-bfont");
+      lastFont[F.group(b.type)] = b.f;
+      showFont(b); save(); redraw();
+    });
+  });
   text.addEventListener("input", function () { if (sel && sel.balloon) { sel.balloon.text = text.value; save(); redraw(); } });
   textSize.addEventListener("input", function () { if (sel && sel.balloon) { sel.balloon.size = +textSize.value; save(); redraw(); } });
   document.getElementById("im-textok").addEventListener("click", function () { closeText(); sel = null; redraw(); });
@@ -451,7 +472,7 @@
       var wide = type === "sfx" || type === "impact", flat = type === "box" || type === "dark";
       var bw = wide ? 360 : flat ? 320 : 280, bh = flat ? 100 : wide ? 150 : 180;
       var x = Math.round(r.x + r.w / 2), y = Math.round(r.y + Math.min(r.h / 2, 160));
-      var item = { type: type, x: x, y: y, w: bw, h: bh, size: wide ? 80 : 30, text: wide ? "BOOM!" : "..." };
+      var item = { type: type, x: x, y: y, w: bw, h: bh, size: wide ? 80 : 30, text: wide ? "BOOM!" : "...", f: lastFont[F.group(type)] };
       if (M.TAILED.indexOf(type) >= 0) item.tail = [x - 60, y + bh / 2 + 70];
       // i balloon si spostano e si scrivono con "sposta vignetta"
       setTool("select");

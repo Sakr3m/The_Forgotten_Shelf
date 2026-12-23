@@ -710,5 +710,17 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.mmBrWhite": "用白色覆盖。",
   "info.mmBrErase": "只擦除手绘，不影响图片。",
   "info.mmWidth": "拖动选择线条粗细。",
-  "info.mmClear": "删除本页所有手绘。"
+  "info.mmClear": "删除本页所有手绘。",
+  "mm.fontComic": "漫画",
+  "mm.fontHand": "手写",
+  "mm.fontAction": "动作",
+  "mm.fontNote": "笔记",
+  "mm.fontStory": "旁白",
+  "info.mmFontComic": "经典漫画字体，用于对白。",
+  "info.mmFontHand": "工整易读的手写体。",
+  "info.mmFontAction": "有冲击力的大字，用于喊叫和拟声。",
+  "info.mmFontNote": "随手记的风格，用于备注和心声。",
+  "info.mmFontStory": "书籍字体，用于旁白。",
+  "info.mmTextSize": "对话框中文字的大小。",
+  "info.mmTextOk": "关闭文字框。"
 };

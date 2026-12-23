@@ -710,5 +710,17 @@ window.TFS_I18N.strings["ja"] = {
   "info.mmBrWhite": "白で塗り隠します。",
   "info.mmBrErase": "描いた線だけを消し、画像は残します。",
   "info.mmWidth": "ドラッグして線の太さを選びます。",
-  "info.mmClear": "このページの描画をすべて消します。"
+  "info.mmClear": "このページの描画をすべて消します。",
+  "mm.fontComic": "コミック",
+  "mm.fontHand": "手書き",
+  "mm.fontAction": "アクション",
+  "mm.fontNote": "メモ",
+  "mm.fontStory": "ナレーター",
+  "info.mmFontComic": "セリフ向きの定番コミック書体。",
+  "info.mmFontHand": "読みやすい整った手書き文字。",
+  "info.mmFontAction": "叫びや擬音向きの力強い文字。",
+  "info.mmFontNote": "メモや心の声向きの走り書き風。",
+  "info.mmFontStory": "ナレーション向きの書籍書体。",
+  "info.mmTextSize": "吹き出しの文字の大きさ。",
+  "info.mmTextOk": "入力欄を閉じます。"
 };

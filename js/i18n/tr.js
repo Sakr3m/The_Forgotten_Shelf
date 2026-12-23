@@ -710,5 +710,17 @@ window.TFS_I18N.strings["tr"] = {
   "info.mmBrWhite": "Beyazla kapatır.",
   "info.mmBrErase": "Yalnızca çizimleri siler, görselleri değil.",
   "info.mmWidth": "Çizgi kalınlığını seçmek için sürükle.",
-  "info.mmClear": "Bu sayfadaki tüm çizimleri kaldırır."
+  "info.mmClear": "Bu sayfadaki tüm çizimleri kaldırır.",
+  "mm.fontComic": "Çizgi roman",
+  "mm.fontHand": "El yazısı",
+  "mm.fontAction": "Aksiyon",
+  "mm.fontNote": "Notlar",
+  "mm.fontStory": "Anlatıcı",
+  "info.mmFontComic": "Diyaloglar için klasik çizgi roman yazısı.",
+  "info.mmFontHand": "Temiz ve okunaklı el yazısı.",
+  "info.mmFontAction": "Bağırışlar ve ses efektleri için güçlü büyük harfler.",
+  "info.mmFontNote": "Not ve düşünceler için karalama tarzı.",
+  "info.mmFontStory": "Anlatım kutuları için kitap yazı tipi.",
+  "info.mmTextSize": "Balondaki metnin boyutu.",
+  "info.mmTextOk": "Metin kutusunu kapatır."
 };

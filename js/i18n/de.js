@@ -710,5 +710,17 @@ window.TFS_I18N.strings["de"] = {
   "info.mmBrWhite": "Deckt mit Weiß ab.",
   "info.mmBrErase": "Löscht nur Zeichnungen, keine Bilder.",
   "info.mmWidth": "Ziehe, um die Strichstärke zu wählen.",
-  "info.mmClear": "Entfernt alle Zeichnungen dieser Seite."
+  "info.mmClear": "Entfernt alle Zeichnungen dieser Seite.",
+  "mm.fontComic": "Comic",
+  "mm.fontHand": "Handschrift",
+  "mm.fontAction": "Action",
+  "mm.fontNote": "Notizen",
+  "mm.fontStory": "Erzähler",
+  "info.mmFontComic": "Die klassische Comicschrift für Dialoge.",
+  "info.mmFontHand": "Handgeschrieben, klar und lesbar.",
+  "info.mmFontAction": "Wuchtige Großbuchstaben für Schreie und Geräusche.",
+  "info.mmFontNote": "Wie eine Notiz, für Anmerkungen und Gedanken.",
+  "info.mmFontStory": "Eine Buchschrift für Erzähltexte.",
+  "info.mmTextSize": "Die Schriftgröße in der Sprechblase.",
+  "info.mmTextOk": "Schließt das Textfeld."
 };

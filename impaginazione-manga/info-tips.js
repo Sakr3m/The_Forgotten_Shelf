@@ -65,6 +65,13 @@ window.TFS_INFO_TIPS = [
   ['[data-brush="tone"]', "mmBrTone", true],
   ['[data-brush="white"]', "mmBrWhite", true],
   ['[data-brush="erase"]', "mmBrErase", true],
+  ['[data-bfont="comic"]', "mmFontComic", true],
+  ['[data-bfont="hand"]', "mmFontHand", true],
+  ['[data-bfont="action"]', "mmFontAction", true],
+  ['[data-bfont="note"]', "mmFontNote", true],
+  ['[data-bfont="story"]', "mmFontStory", true],
+  ['#im-textsize', "mmTextSize", true],
+  ['#im-textok', "mmTextOk", true],
   ['#im-width', "mmWidth", true],
   ['#im-clear', "mmClear", true]
 ];

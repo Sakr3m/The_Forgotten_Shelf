@@ -710,5 +710,17 @@ window.TFS_I18N.strings["pl"] = {
   "info.mmBrWhite": "Zakrywa na biało.",
   "info.mmBrErase": "Ściera tylko rysunki, nie obrazy.",
   "info.mmWidth": "Przeciągnij, aby wybrać grubość kreski.",
-  "info.mmClear": "Usuwa wszystkie rysunki z tej planszy."
+  "info.mmClear": "Usuwa wszystkie rysunki z tej planszy.",
+  "mm.fontComic": "Komiks",
+  "mm.fontHand": "Odręczna",
+  "mm.fontAction": "Akcja",
+  "mm.fontNote": "Notatki",
+  "mm.fontStory": "Narrator",
+  "info.mmFontComic": "Klasyczne liternictwo komiksowe do dialogów.",
+  "info.mmFontHand": "Pismo odręczne, czyste i czytelne.",
+  "info.mmFontAction": "Mocne wersaliki do okrzyków i dźwięków.",
+  "info.mmFontNote": "Styl notatek, do uwag i myśli.",
+  "info.mmFontStory": "Czcionka książkowa do narracji.",
+  "info.mmTextSize": "Wielkość tekstu w dymku.",
+  "info.mmTextOk": "Zamyka pole tekstowe."
 };

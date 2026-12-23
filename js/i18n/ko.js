@@ -710,5 +710,17 @@ window.TFS_I18N.strings["ko"] = {
   "info.mmBrWhite": "흰색으로 덮습니다.",
   "info.mmBrErase": "그림만 지우고 이미지는 그대로 둡니다.",
   "info.mmWidth": "끌어서 선 굵기를 고르세요.",
-  "info.mmClear": "이 페이지의 그림을 모두 지웁니다."
+  "info.mmClear": "이 페이지의 그림을 모두 지웁니다.",
+  "mm.fontComic": "만화",
+  "mm.fontHand": "손글씨",
+  "mm.fontAction": "액션",
+  "mm.fontNote": "메모",
+  "mm.fontStory": "해설",
+  "info.mmFontComic": "대사에 쓰는 정통 만화 글꼴.",
+  "info.mmFontHand": "깔끔하고 읽기 쉬운 손글씨.",
+  "info.mmFontAction": "외침과 효과음용 강렬한 글자.",
+  "info.mmFontNote": "메모와 속마음용 끄적인 느낌.",
+  "info.mmFontStory": "해설용 책 글꼴.",
+  "info.mmTextSize": "말풍선 글자 크기.",
+  "info.mmTextOk": "글상자를 닫습니다."
 };

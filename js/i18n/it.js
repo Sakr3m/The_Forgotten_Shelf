@@ -711,5 +711,17 @@ window.TFS_I18N.strings["it"] = {
   "info.mmBrWhite": "Copre di bianco.",
   "info.mmBrErase": "Cancella solo i disegni, non le immagini.",
   "info.mmWidth": "Trascina per scegliere la grossezza del tratto.",
-  "info.mmClear": "Toglie tutti i disegni di questa tavola."
+  "info.mmClear": "Toglie tutti i disegni di questa tavola.",
+  "mm.fontComic": "Fumetto",
+  "mm.fontHand": "A mano",
+  "mm.fontAction": "Azione",
+  "mm.fontNote": "Appunti",
+  "mm.fontStory": "Narratore",
+  "info.mmFontComic": "Il carattere classico da fumetto, per i dialoghi.",
+  "info.mmFontHand": "Scritto a mano, pulito e leggibile.",
+  "info.mmFontAction": "Maiuscole d'impatto, per urla e onomatopee.",
+  "info.mmFontNote": "Un tratto da appunti, per note e pensieri.",
+  "info.mmFontStory": "Un carattere da libro, per le didascalie.",
+  "info.mmTextSize": "La grandezza del testo nel balloon.",
+  "info.mmTextOk": "Chiude il riquadro del testo."
 };

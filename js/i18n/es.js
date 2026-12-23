@@ -710,5 +710,17 @@ window.TFS_I18N.strings["es"] = {
   "info.mmBrWhite": "Cubre de blanco.",
   "info.mmBrErase": "Borra solo los dibujos, no las imágenes.",
   "info.mmWidth": "Arrastra para elegir el grosor del trazo.",
-  "info.mmClear": "Quita todos los dibujos de esta página."
+  "info.mmClear": "Quita todos los dibujos de esta página.",
+  "mm.fontComic": "Cómic",
+  "mm.fontHand": "A mano",
+  "mm.fontAction": "Acción",
+  "mm.fontNote": "Apuntes",
+  "mm.fontStory": "Narrador",
+  "info.mmFontComic": "La letra clásica de cómic, para los diálogos.",
+  "info.mmFontHand": "Escrita a mano, limpia y legible.",
+  "info.mmFontAction": "Mayúsculas con fuerza, para gritos y onomatopeyas.",
+  "info.mmFontNote": "Un trazo de apuntes, para notas y pensamientos.",
+  "info.mmFontStory": "Una letra de libro, para las cartelas.",
+  "info.mmTextSize": "El tamaño del texto del bocadillo.",
+  "info.mmTextOk": "Cierra el cuadro de texto."
 };

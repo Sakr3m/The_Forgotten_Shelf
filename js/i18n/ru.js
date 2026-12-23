@@ -710,5 +710,17 @@ window.TFS_I18N.strings["ru"] = {
   "info.mmBrWhite": "Закрашивает белым.",
   "info.mmBrErase": "Стирает только рисунки, не картинки.",
   "info.mmWidth": "Тяните, чтобы выбрать толщину линии.",
-  "info.mmClear": "Убирает все рисунки на этой странице."
+  "info.mmClear": "Убирает все рисунки на этой странице.",
+  "mm.fontComic": "Комикс",
+  "mm.fontHand": "От руки",
+  "mm.fontAction": "Экшен",
+  "mm.fontNote": "Заметки",
+  "mm.fontStory": "Рассказчик",
+  "info.mmFontComic": "Классический шрифт комиксов для диалогов.",
+  "info.mmFontHand": "Рукописный, чистый и читаемый.",
+  "info.mmFontAction": "Ударные прописные для криков и звуков.",
+  "info.mmFontNote": "Почерк заметок для пометок и мыслей.",
+  "info.mmFontStory": "Книжный шрифт для подписей.",
+  "info.mmTextSize": "Размер текста в баллоне.",
+  "info.mmTextOk": "Закрывает поле текста."
 };

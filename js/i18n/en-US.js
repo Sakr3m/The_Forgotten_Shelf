@@ -711,5 +711,17 @@ window.TFS_I18N.strings["en-US"] = {
   "info.mmBrWhite": "Covers with white.",
   "info.mmBrErase": "Erases drawings only, not images.",
   "info.mmWidth": "Drag to choose the stroke thickness.",
-  "info.mmClear": "Removes all drawings on this page."
+  "info.mmClear": "Removes all drawings on this page.",
+  "mm.fontComic": "Comic",
+  "mm.fontHand": "Handwritten",
+  "mm.fontAction": "Action",
+  "mm.fontNote": "Notes",
+  "mm.fontStory": "Narrator",
+  "info.mmFontComic": "The classic comic lettering, for dialogue.",
+  "info.mmFontHand": "Handwritten, clean and readable.",
+  "info.mmFontAction": "Punchy capitals, for shouts and sound effects.",
+  "info.mmFontNote": "A jotted style, for notes and thoughts.",
+  "info.mmFontStory": "A book typeface, for captions.",
+  "info.mmTextSize": "The size of the text in the balloon.",
+  "info.mmTextOk": "Closes the text box."
 };
