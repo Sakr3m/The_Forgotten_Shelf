@@ -19,14 +19,15 @@
   var project = null;
   var assets = {};  // id -> dati dell'immagine (data:...)
   var images = {};  // id -> Image pronta da disegnare
-  var tool = "pan", sel = null, drag = null, undo = [], redo = [], penSeen = 0;
-  var DRAW = ["pencil", "blue", "ink", "erase"];
-  var lastDraw = "pencil";
+  // strumenti: select (vignette e balloon), pan (solo immagini), shape, cut, draw, image (carica nelle vignette vuote)
+  var tool = "select", sel = null, drag = null, undo = [], redo = [], penSeen = 0;
+  var brush = "pencil", ink = "#000000";
+  var SIZE = { pencil: 1, pen: 0.8, ink: 1.2, brush: 2.5, marker: 4, tone: 8, white: 2.5 };
 
   function t(key) { return (window.TFS_T && window.TFS_T(key)) || key; }
   function emptyPage() { return { panels: [], strokes: [], balloons: [] }; }
   function firstPage(rtl) { return { panels: M.template("four", rtl), strokes: [], balloons: [], ex: "four" }; }
-  function blank() { return { app: "tfs-manga", v: 1, rtl: false, mode: "image", page: 0, pages: [firstPage(false)] }; }
+  function blank() { return { app: "tfs-manga", v: 1, rtl: false, page: 0, pages: [firstPage(false)] }; }
   function editing() { return page.classList.contains("is-full"); }
   function cur() { return project.pages[project.page]; }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
@@ -101,7 +102,7 @@
         g.fillText(String(i + 1), project.rtl ? b.x + b.w - 30 : b.x + 30, b.y + 30);
       });
     }
-    if (tool === "pan") {
+    if (tool === "image") {
       g.font = "400 90px sans-serif";
       g.fillStyle = "rgba(0,0,0,0.25)";
       cur().panels.forEach(function (p) {
@@ -153,14 +154,19 @@
   var listeners = [];
   function sync() {
     if (!project) return;
-    page.setAttribute("data-mode", project.mode);
     canvas.setAttribute("data-tool", editing() ? tool : "view");
-    each("button[data-mode]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-mode") === project.mode); });
     each("button[data-tool]", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === tool); });
+    each("[data-brush]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-brush") === brush); });
+    each("[data-ink]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-ink") === ink); });
+    // tratto e colore si accendono solo con il disegno
+    var brushButton = document.getElementById("im-brushbtn"), colorButton = document.getElementById("im-colorbtn");
+    brushButton.disabled = colorButton.disabled = tool !== "draw";
+    brushButton.querySelector("svg").innerHTML = page.querySelector('[data-brush="' + brush + '"] svg').innerHTML;
+    colorButton.querySelector("circle").style.fill = ink;
     document.getElementById("im-page").textContent = (project.page + 1) + " / " + project.pages.length;
     // il verso di lettura si legge nell'icona: freccia a destra (di base) o a sinistra
     document.getElementById("im-dir").classList.toggle("is-rtl", project.rtl);
-    help.textContent = t("mm.help." + (DRAW.indexOf(tool) >= 0 ? "draw" : tool === "pan" ? "image" : tool));
+    help.textContent = t("mm.help." + tool);
     listeners.forEach(function (fn) { fn(); });
   }
   function each(q, fn) { Array.prototype.forEach.call(page.querySelectorAll(q), fn); }
@@ -168,9 +174,6 @@
   function setTool(next) {
     reset();
     tool = next;
-    // gli attrezzi da disegno accendono il disegno, quelli delle immagini le immagini
-    if (DRAW.indexOf(next) >= 0) { project.mode = "draw"; lastDraw = next; save(); }
-    if (next === "pan") { project.mode = "image"; save(); }
     sync(); redraw();
   }
 
@@ -229,16 +232,19 @@
   }
 
   function pick(p) {
-    var b = sel && sel.balloon, i;
-    if (b && b.tail && near(p, b.tail)) return { kind: "tail", b: b };
-    if (b && near(p, [b.x + b.w / 2, b.y + b.h / 2])) return { kind: "size", b: b };
-    if (tool === "select" && sel && sel.panel) {
-      for (i = 0; i < sel.panel.pts.length; i++) if (near(p, sel.panel.pts[i])) return { kind: "corner", panel: sel.panel, i: i };
+    var i, q;
+    if (tool === "select") { // vignette e balloon
+      var b = sel && sel.balloon;
+      if (b && b.tail && near(p, b.tail)) return { kind: "tail", b: b };
+      if (b && near(p, [b.x + b.w / 2, b.y + b.h / 2])) return { kind: "size", b: b };
+      if (sel && sel.panel) {
+        for (i = 0; i < sel.panel.pts.length; i++) if (near(p, sel.panel.pts[i])) return { kind: "corner", panel: sel.panel, i: i };
+      }
+      for (i = cur().balloons.length - 1; i >= 0; i--) {
+        if (inside(cur().balloons[i], p)) return { kind: "balloon", b: cur().balloons[i] };
+      }
     }
-    for (i = cur().balloons.length - 1; i >= 0; i--) {
-      if (inside(cur().balloons[i], p)) return { kind: "balloon", b: cur().balloons[i] };
-    }
-    var q = panelAt(p);
+    q = panelAt(p);
     return q ? { kind: "panel", panel: q } : null;
   }
 
@@ -250,10 +256,10 @@
     if (e.button !== 0 && !rubber) return;
     e.preventDefault();
     closeFlys();
-    var p = point(e), now = rubber ? "erase" : tool;
+    var p = point(e), now = rubber ? "draw" : tool;
     canvas.setPointerCapture(e.pointerId);
     closeText();
-    if (now === "select" || now === "pan") {
+    if (now === "select" || now === "pan" || now === "image") {
       var hit = pick(p);
       if (!hit) { sel = null; redraw(); return; }
       sel = hit.b ? { balloon: hit.b } : { panel: hit.panel };
@@ -267,8 +273,10 @@
     } else {
       sel = null;
       snapshot();
-      var w = now === "erase" ? Math.max(20, widthInput.value * 5) : +widthInput.value * (now === "ink" ? 1.2 : 1);
-      var stroke = { c: now, w: w, p: [[p[0], p[1], force(e)]] };
+      var c = rubber ? "erase" : brush;
+      var w = c === "erase" ? Math.max(20, widthInput.value * 5) : Math.round(widthInput.value * SIZE[c] * 10) / 10;
+      var stroke = { c: c, w: w, p: [[p[0], p[1], force(e)]] };
+      if (c !== "erase" && c !== "white") stroke.k = ink;
       cur().strokes.push(stroke);
       drag = { id: e.pointerId, stroke: stroke };
     }
@@ -289,8 +297,8 @@
       drag.to = p;
     } else {
       var q = drag.hit.panel;
-      // con "sposta immagine" la vignetta resta ferma; senza immagine non si muove niente
-      if (drag.kind === "panel" && tool === "pan" && !q.img) return;
+      if (tool === "image") return; // qui si caricano soltanto le immagini
+      if (tool === "pan" && !q.img) return; // si sposta solo un'immagine
       if (!drag.moved) {
         if (Math.hypot(p[0] - drag.start[0], p[1] - drag.start[1]) < 6) return;
         drag.moved = true;
@@ -357,7 +365,7 @@
     else if (d.stroke || d.moved) save();
     // un tocco su un balloon senza trascinarlo apre il testo; su una vignetta vuota, con le immagini, carica
     if (d.kind === "balloon" && !d.moved) openText(d.hit.b);
-    if (d.kind === "panel" && !d.moved && tool === "pan" && !d.hit.panel.img && e.type === "pointerup") pickImage();
+    if (d.kind === "panel" && tool === "image" && !d.hit.panel.img && e.type === "pointerup") pickImage();
     redraw();
   }
   canvas.addEventListener("pointerup", end);
@@ -389,7 +397,7 @@
   }
   function reset() { closeText(); sel = null; }
 
-  // ---------- menu a comparsa del banco (balloon e spessore) ----------
+  // ---------- menu a comparsa del banco (balloon, tratto e colore) ----------
   function closeFlys() {
     each(".im__fly", function (f) { f.hidden = true; });
     each("[data-fly]", function (b) { b.setAttribute("aria-expanded", "false"); });
@@ -403,20 +411,36 @@
       b.setAttribute("aria-expanded", "true");
       var r = b.getBoundingClientRect(), left = r.left < window.innerWidth / 2;
       var gap = window.innerWidth * 25 / 1920;
+      fly.style.left = fly.style.top = "0px";
       fly.style.left = (left ? r.right + gap : r.left - gap - fly.offsetWidth) + "px";
-      fly.style.top = Math.max(0, Math.min(window.innerHeight - fly.offsetHeight, r.top + r.height / 2 - fly.offsetHeight / 2)) + "px";
+      fly.style.top = Math.max(gap, Math.min(window.innerHeight - fly.offsetHeight - gap, r.top + r.height / 2 - fly.offsetHeight / 2)) + "px";
     });
   });
 
-  each("button[data-mode]", function (b) {
-    b.addEventListener("click", function () {
-      if (!project) return;
-      closeFlys();
-      setTool(b.getAttribute("data-mode") === "draw" ? lastDraw : "pan");
-    });
-  });
   each("button[data-tool]", function (b) {
     b.addEventListener("click", function () { if (project) { closeFlys(); setTool(b.getAttribute("data-tool")); } });
+  });
+  // sotto ogni menu si legge il nome del pulsante sotto il mouse
+  each(".im__fly", function (fly) {
+    var value = fly.querySelector(".im__value");
+    if (!value) return;
+    function name(ev) {
+      var b = ev && ev.target.closest("button");
+      value.textContent = b ? b.getAttribute("aria-label") || "" : "";
+    }
+    fly.addEventListener("mouseover", name);
+    fly.addEventListener("focusin", name);
+    fly.addEventListener("mouseleave", function () { name(); });
+  });
+  each("[data-brush]", function (b) {
+    b.addEventListener("click", function () { brush = b.getAttribute("data-brush"); closeFlys(); sync(); });
+  });
+  each("[data-ink]", function (b) {
+    b.addEventListener("click", function () {
+      ink = b.getAttribute("data-ink");
+      if (brush === "erase" || brush === "white") brush = "pencil"; // scegliendo un colore si torna a disegnare
+      closeFlys(); sync();
+    });
   });
   each("[data-add]", function (b) {
     b.addEventListener("click", function () {
@@ -424,12 +448,13 @@
       closeFlys();
       var type = b.getAttribute("data-add");
       var r = sel && sel.panel ? M.bounds(sel.panel.pts) : { x: 0, y: 0, w: M.W, h: M.H };
-      var bw = type === "sfx" ? 360 : type === "box" ? 320 : 280, bh = type === "box" ? 100 : type === "sfx" ? 150 : 180;
+      var wide = type === "sfx" || type === "impact", flat = type === "box" || type === "dark";
+      var bw = wide ? 360 : flat ? 320 : 280, bh = flat ? 100 : wide ? 150 : 180;
       var x = Math.round(r.x + r.w / 2), y = Math.round(r.y + Math.min(r.h / 2, 160));
-      var item = { type: type, x: x, y: y, w: bw, h: bh, size: type === "sfx" ? 90 : 30, text: type === "sfx" ? "BOOM!" : "..." };
-      if (type === "speech" || type === "thought" || type === "shout") item.tail = [x - 60, y + bh / 2 + 70];
-      // i balloon si spostano con le due frecce: se si stava disegnando si passa a "sposta vignetta"
-      if (tool !== "select" && tool !== "pan") setTool("select");
+      var item = { type: type, x: x, y: y, w: bw, h: bh, size: wide ? 80 : 30, text: wide ? "BOOM!" : "..." };
+      if (M.TAILED.indexOf(type) >= 0) item.tail = [x - 60, y + bh / 2 + 70];
+      // i balloon si spostano e si scrivono con "sposta vignetta"
+      setTool("select");
       snapshot();
       cur().balloons.push(item);
       save();
@@ -463,24 +488,13 @@
     }
     reset(); save();
   });
-  on("im-flip", function () {
-    var q = sel && sel.panel;
-    if (!q || !q.img) return;
-    snapshot();
-    q.img.flip = !q.img.flip;
-    save();
-  });
-  on("im-zoomin", function () { zoom(sel && sel.panel, 1.1); });
-  on("im-zoomout", function () { zoom(sel && sel.panel, 1 / 1.1); });
-
   // ---------- Modifica: mezzo secondo di dissolvenza in uscita e mezzo in entrata ----------
   var swapping = false;
   function applyFull(v) {
     page.classList.toggle("is-full", v);
     reset();
     closeFlys();
-    if (v && project.mode === "draw") tool = lastDraw;
-    else tool = "pan";
+    tool = "select";
     sync();
     fit();
   }
@@ -507,16 +521,11 @@
   }
   var imgFile = document.getElementById("im-imgfile"), target = null;
   function pickImage() {
-    if (!sel || !sel.panel) {
-      var q = cur().panels.filter(function (p) { return !p.img; })[0] || cur().panels[0];
-      if (!q) return;
-      sel = { panel: q };
-    }
+    if (!sel || !sel.panel) return;
     target = sel.panel;
     imgFile.value = "";
     imgFile.click();
   }
-  on("im-addimg", pickImage);
   imgFile.addEventListener("change", function () {
     var f = imgFile.files[0];
     if (!f || !/^image\/(png|jpeg|webp)$/.test(f.type)) return;
@@ -567,8 +576,6 @@
   function load() {
     return store.get(KEY).then(function (d) {
       project = d && d.app === "tfs-manga" ? d : blank();
-      // progetti salvati con la prima versione della pagina
-      project.mode = project.mode === "draw" || project.mode === "storyboard" ? "draw" : "image";
       return store.keys();
     }).then(function (keys) {
       var used = JSON.stringify(project);

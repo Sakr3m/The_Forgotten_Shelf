@@ -50,12 +50,14 @@
           if (p.img && assets[p.img.id]) out.img = { id: p.img.id, x: num(p.img.x), y: num(p.img.y), s: num(p.img.s), flip: !!p.img.flip };
           return out;
         }),
-        strokes: pg.strokes.filter(function (s) { return s.c === "erase" || M.COLORS[s.c]; }).map(function (s) {
-          return { c: s.c, w: num(s.w), p: s.p.map(function (q) { return [num(q[0]), num(q[1]), num(q[2])]; }) };
+        strokes: pg.strokes.filter(function (s) { return M.BRUSHES.indexOf(s.c) >= 0; }).map(function (s) {
+          var st = { c: s.c, w: num(s.w), p: s.p.map(function (q) { return [num(q[0]), num(q[1]), num(q[2])]; }) };
+          if (/^#[0-9a-f]{6}$/.test(s.k)) st.k = s.k;
+          return st;
         }),
-        balloons: pg.balloons.filter(function (b) { return ["speech", "thought", "shout", "box", "sfx"].indexOf(b.type) >= 0; }).map(function (b) {
+        balloons: pg.balloons.filter(function (b) { return M.BALLOONS.indexOf(b.type) >= 0; }).map(function (b) {
           var out = { type: b.type, x: num(b.x), y: num(b.y), w: num(b.w), h: num(b.h), size: num(b.size), text: String(b.text).slice(0, 400) };
-          if (b.type !== "box" && b.type !== "sfx") out.tail = pt(b.tail);
+          if (M.TAILED.indexOf(b.type) >= 0) out.tail = pt(b.tail);
           return out;
         })
       };
@@ -64,7 +66,7 @@
       return out;
     });
     var page = Math.max(0, Math.min(pages.length - 1, src.page | 0));
-    return { project: { app: "tfs-manga", v: 1, rtl: !!src.rtl, mode: src.mode === "draw" || src.mode === "storyboard" ? "draw" : "image", page: page, pages: pages }, assets: assets };
+    return { project: { app: "tfs-manga", v: 1, rtl: !!src.rtl, page: page, pages: pages }, assets: assets };
   }
 
   document.getElementById("im-open").addEventListener("click", function () { file.value = ""; file.click(); });

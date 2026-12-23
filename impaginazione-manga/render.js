@@ -131,32 +131,51 @@
   }
 
   // ---------- disegni a mano (su un foglio a parte, così la gomma cancella solo i disegni) ----------
-  var COLORS = { pencil: "#55555c", blue: "#4a86d8", ink: "#000" };
+  // "blue" è la matita blu dei progetti salvati con la prima versione
+  var BRUSHES = ["pencil", "pen", "ink", "brush", "marker", "tone", "white", "erase", "blue"];
   var layer = document.createElement("canvas");
 
-  function strokes(g, list, keep) {
-    var cw = g.canvas.width, ch = g.canvas.height;
-    layer.width = cw;
-    layer.height = ch;
+  function tonePattern(l, color) { // il retino: puntini regolari del colore scelto
+    var c = document.createElement("canvas");
+    c.width = c.height = 12;
+    var x = c.getContext("2d");
+    x.fillStyle = color;
+    [[3, 3], [9, 9]].forEach(function (d) { x.beginPath(); x.arc(d[0], d[1], 2.2, 0, 7); x.fill(); });
+    return l.createPattern(c, "repeat");
+  }
+
+  function strokes(g, list) {
+    layer.width = g.canvas.width;
+    layer.height = g.canvas.height;
     var l = layer.getContext("2d");
     l.setTransform(g.getTransform());
     l.lineCap = l.lineJoin = "round";
     list.forEach(function (s) {
-      if (s.c !== "erase" && !keep(s.c)) return;
+      var color = s.k || (s.c === "blue" ? "#4a86d8" : s.c === "pencil" ? "#55555c" : "#000000");
+      if (s.c === "white") color = "#ffffff";
       l.globalCompositeOperation = s.c === "erase" ? "destination-out" : "source-over";
-      l.strokeStyle = l.fillStyle = COLORS[s.c] || "#000";
-      var p = s.p;
+      l.globalAlpha = s.c === "marker" ? 0.45 : 1;
+      l.strokeStyle = l.fillStyle = s.c === "erase" ? "#000000" : s.c === "tone" ? tonePattern(l, color) : color;
+      var p = s.p, i;
       if (p.length === 1) {
         l.beginPath();
         l.arc(p[0][0], p[0][1], s.w * p[0][2] / 2, 0, 7);
         l.fill();
-      }
-      for (var i = 1; i < p.length; i++) { // lo spessore segue la pressione del pennino
-        l.lineWidth = s.w * p[i][2];
+      } else if (s.c === "marker" || s.c === "tone" || s.c === "pen" || s.c === "white") {
+        // spessore fisso: un tratto solo, così la trasparenza non si somma nei punti di giunzione
+        l.lineWidth = s.w;
         l.beginPath();
-        l.moveTo(p[i - 1][0], p[i - 1][1]);
-        l.lineTo(p[i][0], p[i][1]);
+        p.forEach(function (q, n) { if (n) l.lineTo(q[0], q[1]); else l.moveTo(q[0], q[1]); });
         l.stroke();
+      } else {
+        for (i = 1; i < p.length; i++) { // lo spessore segue la pressione del pennino; il pennello si assottiglia alle estremità
+          var k = s.c === "brush" ? p[i][2] * p[i][2] * Math.min(1, Math.min(i, p.length - i) / 8 + 0.15) : p[i][2];
+          l.lineWidth = Math.max(0.5, s.w * k);
+          l.beginPath();
+          l.moveTo(p[i - 1][0], p[i - 1][1]);
+          l.lineTo(p[i][0], p[i][1]);
+          l.stroke();
+        }
       }
     });
     g.save();
@@ -182,65 +201,139 @@
     return lines;
   }
 
+  var BALLOONS = ["speech", "whisper", "shout", "wave", "thought", "radio", "square", "double", "box", "dark", "sfx", "impact"];
+  var TAILED = ["speech", "whisper", "shout", "wave", "thought", "radio", "square", "double"];
+
+  function ellipse(cx, cy, rx, ry) { var s = new Path2D(); s.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); return s; }
+  function poly(pts) {
+    var s = new Path2D();
+    pts.forEach(function (p, i) { if (i) s.lineTo(p[0], p[1]); else s.moveTo(p[0], p[1]); });
+    s.closePath();
+    return s;
+  }
+  function star(cx, cy, rx, ry, spikes, inner, outer) {
+    var pts = [];
+    for (var i = 0; i < spikes * 2; i++) {
+      var a = i / (spikes * 2) * Math.PI * 2, k = i % 2 ? inner : outer;
+      pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]);
+    }
+    return poly(pts);
+  }
+  // unisce più forme con un solo contorno: prima tutti i bordi spessi il doppio, poi tutti i riempimenti
+  function union(g, parts) {
+    g.lineWidth = 8;
+    parts.forEach(function (s) { g.stroke(s); });
+    parts.forEach(function (s) { g.fill(s); });
+  }
+
+  function balloonShape(g, b) {
+    var cx = b.x, cy = b.y, rx = b.w / 2, ry = b.h / 2, type = b.type, i, a, k;
+    if (type === "box" || type === "dark") {
+      if (type === "dark") g.fillStyle = "#000";
+      g.fillRect(cx - rx, cy - ry, b.w, b.h);
+      g.strokeRect(cx - rx, cy - ry, b.w, b.h);
+      return;
+    }
+    if (type === "impact") {
+      var burst = star(cx, cy, rx, ry, 16, 0.95, 1.4);
+      g.fill(burst);
+      g.stroke(burst);
+      return;
+    }
+    if (TAILED.indexOf(type) < 0) return; // l'onomatopea è solo testo
+    var tx = b.tail[0], ty = b.tail[1], ang = Math.atan2((ty - cy) / ry, (tx - cx) / rx);
+    var shape = new Path2D();
+    if (type === "speech" || type === "whisper") {
+      shape.ellipse(cx, cy, rx, ry, 0, ang + 0.22, ang - 0.22 + Math.PI * 2);
+      shape.lineTo(tx, ty);
+      shape.closePath();
+      if (type === "whisper") g.setLineDash([14, 10]);
+    } else if (type === "wave") { // contorno tremolante: paura, voce rotta
+      var pts = [];
+      for (i = 0; i <= 160; i++) {
+        a = ang + 0.22 + i / 160 * (Math.PI * 2 - 0.44);
+        k = 1 + 0.05 * Math.sin(i / 160 * Math.PI * 2 * 18);
+        pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]);
+      }
+      pts.push([tx, ty]);
+      shape = poly(pts);
+    } else if (type === "square" || type === "double" || type === "radio") {
+      var len = Math.hypot(tx - cx, ty - cy) || 1, nx = -(ty - cy) / len * 28, ny = (tx - cx) / len * 28;
+      var tail = poly([[cx + nx, cy + ny], [tx, ty], [cx - nx, cy - ny]]);
+      if (type === "double") {
+        union(g, [tail, ellipse(cx - rx * 0.18, cy - ry * 0.25, rx * 0.82, ry * 0.75), ellipse(cx + rx * 0.18, cy + ry * 0.25, rx * 0.82, ry * 0.75)]);
+        return;
+      }
+      if (type === "square") {
+        var round = new Path2D(), x0 = cx - rx, y0 = cy - ry, x1 = cx + rx, y1 = cy + ry, c = Math.min(30, rx / 2, ry / 2);
+        round.moveTo(x0 + c, y0);
+        round.arcTo(x1, y0, x1, y1, c);
+        round.arcTo(x1, y1, x0, y1, c);
+        round.arcTo(x0, y1, x0, y0, c);
+        round.arcTo(x0, y0, x1, y0, c);
+        round.closePath();
+        union(g, [tail, round]);
+        return;
+      }
+      // voce da telefono o radio: riquadro smussato e coda a fulmine
+      var mx = (cx + tx) / 2, my = (cy + ty) / 2;
+      var bolt = poly([[cx + nx, cy + ny], [mx + nx * 0.9, my + ny * 0.9], [mx + nx * 0.2, my + ny * 0.2], [tx, ty], [mx - nx * 0.9, my - ny * 0.9], [mx - nx * 0.2, my - ny * 0.2], [cx - nx, cy - ny]]);
+      var cut = Math.min(rx, ry) * 0.45;
+      union(g, [bolt, poly([[cx - rx + cut, cy - ry], [cx + rx - cut, cy - ry], [cx + rx, cy - ry + cut], [cx + rx, cy + ry - cut], [cx + rx - cut, cy + ry], [cx - rx + cut, cy + ry], [cx - rx, cy + ry - cut], [cx - rx, cy - ry + cut]])]);
+      return;
+    } else if (type === "shout") {
+      var d = Math.hypot(tx - cx, ty - cy) || 1, sx = -(ty - cy) / d * 30, sy = (tx - cx) / d * 30;
+      union(g, [poly([[cx + sx, cy + sy], [tx, ty], [cx - sx, cy - sy]]), star(cx, cy, rx, ry, 14, 0.94, 1.25)]);
+      return;
+    } else { // pensiero: nuvola
+      var n = 14;
+      for (i = 0; i <= n; i++) {
+        a = i / n * Math.PI * 2;
+        var x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry, m = a - Math.PI / n;
+        if (!i) shape.moveTo(x, y);
+        else shape.quadraticCurveTo(cx + Math.cos(m) * rx * 1.28, cy + Math.sin(m) * ry * 1.28, x, y);
+      }
+      shape.closePath();
+    }
+    g.fill(shape);
+    g.stroke(shape);
+    g.setLineDash([]);
+    if (type === "thought") {
+      [[0.3, 14], [0.65, 10], [0.95, 6]].forEach(function (d) {
+        var ex = cx + Math.cos(ang) * rx * 1.15, ey = cy + Math.sin(ang) * ry * 1.15;
+        g.beginPath();
+        g.arc(ex + (tx - ex) * d[0], ey + (ty - ey) * d[0], d[1], 0, 7);
+        g.fill();
+        g.stroke();
+      });
+    }
+  }
+
   function balloon(g, b) {
-    var cx = b.x, cy = b.y, rx = b.w / 2, ry = b.h / 2, i, a;
+    g.save();
     g.lineWidth = 4;
     g.strokeStyle = "#000";
     g.fillStyle = "#fff";
     g.lineJoin = "round";
-    if (b.type === "speech" || b.type === "thought" || b.type === "shout") {
-      var tx = b.tail[0], ty = b.tail[1], ang = Math.atan2((ty - cy) / ry, (tx - cx) / rx);
-      var shape = new Path2D();
-      if (b.type === "speech") {
-        shape.ellipse(cx, cy, rx, ry, 0, ang + 0.22, ang - 0.22 + Math.PI * 2);
-        shape.lineTo(tx, ty);
-        shape.closePath();
-      } else {
-        var n = b.type === "shout" ? 28 : 14;
-        for (i = 0; i <= n; i++) {
-          a = i / n * Math.PI * 2;
-          var k = b.type === "shout" ? (i % 2 ? 0.94 : 1.25) : 1;
-          var x = cx + Math.cos(a) * rx * k, y = cy + Math.sin(a) * ry * k;
-          if (!i) shape.moveTo(x, y);
-          else if (b.type === "shout") shape.lineTo(x, y);
-          else {
-            var m = a - Math.PI / n;
-            shape.quadraticCurveTo(cx + Math.cos(m) * rx * 1.28, cy + Math.sin(m) * ry * 1.28, x, y);
-          }
-        }
-        shape.closePath();
-      }
-      g.fill(shape);
-      g.stroke(shape);
-      if (b.type === "thought") {
-        [[0.3, 14], [0.65, 10], [0.95, 6]].forEach(function (d) {
-          var ex = cx + Math.cos(ang) * rx * 1.15, ey = cy + Math.sin(ang) * ry * 1.15;
-          g.beginPath();
-          g.arc(ex + (tx - ex) * d[0], ey + (ty - ey) * d[0], d[1], 0, 7);
-          g.fill();
-          g.stroke();
-        });
-      }
-    } else if (b.type === "box") {
-      g.fillRect(cx - rx, cy - ry, b.w, b.h);
-      g.strokeRect(cx - rx, cy - ry, b.w, b.h);
-    }
-    var sfx = b.type === "sfx";
-    g.font = (sfx ? "900 italic " : "700 ") + b.size + "px " + (sfx ? "Impact, \"Arial Black\", sans-serif" : "\"Comic Sans MS\", \"Trebuchet MS\", sans-serif");
+    balloonShape(g, b);
+    var sfx = b.type === "sfx" || b.type === "impact", box = b.type === "box" || b.type === "dark";
+    g.font = (sfx ? "900 italic " : b.type === "whisper" ? "italic 400 " : "700 ") + b.size + "px " +
+      (sfx ? "Impact, \"Arial Black\", sans-serif" : "\"Comic Sans MS\", \"Trebuchet MS\", sans-serif");
     g.textAlign = "center";
     g.textBaseline = "middle";
-    var lines = wrap(g, b.text, b.w * (b.type === "box" || sfx ? 0.92 : 0.78));
+    var lines = wrap(g, b.text, b.w * (box || sfx ? 0.92 : 0.78));
     var lh = b.size * 1.15;
     lines.forEach(function (line, n) {
-      var y = cy + (n - (lines.length - 1) / 2) * lh;
-      if (sfx) {
+      var y = b.y + (n - (lines.length - 1) / 2) * lh;
+      if (b.type === "sfx") {
         g.lineWidth = b.size / 7;
         g.strokeStyle = "#fff";
-        g.strokeText(line, cx, y);
+        g.strokeText(line, b.x, y);
       }
-      g.fillStyle = "#000";
-      g.fillText(line, cx, y);
+      g.fillStyle = b.type === "dark" ? "#fff" : "#000";
+      g.fillText(line, b.x, y);
     });
+    g.restore();
   }
 
   // o: { images: {id: Image} }. Ogni vignetta copre quelle sotto; i disegni stanno sopra, i balloon sopra a tutto.
@@ -266,9 +359,9 @@
       }
       g.stroke();
     });
-    strokes(g, pg.strokes, function () { return true; });
+    strokes(g, pg.strokes);
     pg.balloons.forEach(function (b) { balloon(g, b); });
   }
 
-  window.TFS_MANGA = { W: W, H: H, NAMES: NAMES, template: template, shape: shape, split: split, path: path, bounds: bounds, page: page, COLORS: COLORS };
+  window.TFS_MANGA = { W: W, H: H, NAMES: NAMES, template: template, shape: shape, split: split, path: path, bounds: bounds, page: page, BRUSHES: BRUSHES, BALLOONS: BALLOONS, TAILED: TAILED };
 })();
