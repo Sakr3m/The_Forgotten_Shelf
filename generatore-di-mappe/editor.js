@@ -1,5 +1,5 @@
 /* Generatore di mappe: comandi, strumenti, salvataggio ed esportazione.
-   Tutto resta nel browser del visitatore (localStorage) o in file che scarica lui: al sito non va niente. */
+   Tutto resta nel browser del visitatore (mappa in IndexedDB, scelte in localStorage) o in file che scarica lui: al sito non va niente. */
 
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
@@ -59,17 +59,22 @@
   var saveTimer = 0;
   function save() {
     window.clearTimeout(saveTimer);
-    saveTimer = window.setTimeout(flush, 500);
+    saveTimer = window.setTimeout(flush, 200);
   }
   function flush() {
     window.clearTimeout(saveTimer);
     if (!world) return;
-    try {
-      localStorage.setItem(KEY, JSON.stringify(pack()));
-      localStorage.setItem(KEY + "-opts", JSON.stringify(opts));
-    } catch (e) { /* memoria piena o non disponibile: la mappa resta finché la pagina è aperta */ }
+    var data = pack();
+    try { localStorage.setItem(KEY + "-opts", JSON.stringify(opts)); } catch (e) { /* niente */ }
+    window.TFS_STORE.set(KEY, data).then(function () {
+      localStorage.removeItem(KEY); // la vecchia copia non serve più
+    }).catch(function () {
+      // IndexedDB non disponibile: si ripiega sulla memoria piccola
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* la mappa resta finché la pagina è aperta */ }
+    });
   }
   window.addEventListener("pagehide", flush);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) flush(); });
 
   function load() {
     try {
@@ -79,11 +84,18 @@
       if (+opts.textSize >= 200) opts.textSize = "250"; // le vecchie tacche 200 e 400
       if (window.TFS_SIZEBAR.STEPS.indexOf(+opts.textSize) < 0) opts.textSize = "25"; // prima erano tre lettere
     } catch (e) { /* niente */ }
-    try {
-      var d = JSON.parse(localStorage.getItem(KEY));
-      world = unpack(d);
-      edited = !!d.edited;
-    } catch (e) { world = null; }
+    function use(d) {
+      try {
+        world = unpack(d);
+        edited = !!d.edited;
+      } catch (e) { world = null; }
+    }
+    // chi aveva già una mappa salvata la ritrova: se in IndexedDB non c'è, si legge la vecchia copia
+    function old() {
+      try { use(JSON.parse(localStorage.getItem(KEY))); } catch (e) { world = null; }
+      if (world) save();
+    }
+    return window.TFS_STORE.get(KEY).then(function (d) { if (d) use(d); else old(); }, old);
   }
 
   // ---------- disegno ----------
@@ -742,10 +754,11 @@
   document.addEventListener("mg:enter", function () {
     if (started) return;
     started = true;
-    load();
-    if (!world) world = M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content === "full");
-    opts.tool = "move";
-    setWorld(world);
-    sync();
+    load().then(function () {
+      if (!world) world = M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content === "full");
+      opts.tool = "move";
+      setWorld(world);
+      sync();
+    });
   });
 })();
