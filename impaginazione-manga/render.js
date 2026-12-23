@@ -6,7 +6,8 @@
   function rect(x, y, w, h) { return { pts: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] }; }
 
   // Impaginazioni già pronte (quelle della schermata di base). Con il verso giapponese si specchiano.
-  var NAMES = ["one", "two", "three", "four", "five", "six", "koma4", "strip", "opening", "climax", "action", "slant"];
+  var NAMES = ["one", "two", "three", "four", "five", "six", "koma4", "strip", "opening", "climax", "action", "slant",
+    "center", "side", "stagger", "inset"];
 
   // righe: [altezza relativa, numero di vignette]
   function rows(list, x, w) {
@@ -38,6 +39,15 @@
       var s2 = split(s1[1], [0, 980], [W, 840]);
       var s3 = split(s2[0], [430, 0], [580, H]);
       out = polys([s1[0], s3[0], s3[1], s2[1]]);
+    } else if (name === "center") out = rows([[1, 1], [2.2, 1], [1, 1]], M, w);
+    else if (name === "side") { // una vignetta alta di fianco a tre
+      var lw = 405;
+      out = [rect(M, M, lw, H - M * 2)].concat(rows([[1, 1], [1, 1], [1, 1]], M + lw + GAP, w - lw - GAP));
+    } else if (name === "stagger") { // due colonne con le altezze sfalsate
+      var cw = (w - GAP) / 2, tall = 804, low = H - M * 2 - GAP - tall, x2 = M + cw + GAP;
+      out = [rect(M, M, cw, tall), rect(x2, M, cw, low), rect(M, M + tall + GAP, cw, low), rect(x2, M + low + GAP, cw, tall)];
+    } else if (name === "inset") { // tavola intera con un riquadro inserito sopra
+      out = [rect(M, M, w, H - M * 2), rect(W - M - 430, H - M - 490, 400, 460)];
     } else {
       var R = { one: [[1, 1]], two: [[1, 1], [1, 1]], three: [[1, 1], [1, 1], [1, 1]], four: [[1, 2], [1, 2]],
         five: [[1, 1], [1, 2], [1.2, 2]], six: [[1, 2], [1, 2], [1, 2]] };

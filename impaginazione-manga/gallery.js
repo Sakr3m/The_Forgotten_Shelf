@@ -21,7 +21,8 @@
     one: "", two: "M4 12h16", three: "M4 9h16M4 15h16", four: "M4 12h16M12 3v18", five: "M4 9h16M4 15h16M12 9v12",
     six: "M4 9h16M4 15h16M12 3v18", koma4: "M4 7.500h16M4 12h16M4 16.500h16", strip: "M9.300 3v18M14.700 3v18",
     opening: "M4 14h16M12 14v7", climax: "M4 9h16M9.300 3v6M14.700 3v6", action: "M4 11l16-4M4 15l16 2M11 16v5",
-    slant: "M4 7l16 3M4 17l16-3M11 8.500l2 7"
+    slant: "M4 7l16 3M4 17l16-3M11 8.500l2 7",
+    center: "M4 7h16M4 17h16", side: "M11 3v18M11 9h9M11 15h9", stagger: "M12 3v18M4 14h8M12 10h8", inset: "M12 12h6v7h-6z"
   };
   var examples = document.getElementById("im-examples");
   M.NAMES.forEach(function (name) {
