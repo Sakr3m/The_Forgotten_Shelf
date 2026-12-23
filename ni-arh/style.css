@@ -36,13 +36,13 @@
   margin-left: calc(-25.92593 * var(--u)); /* metà larghezza */
   width: calc(51.85185 * var(--u)); /* 995,56 px: l'altezza viene 560 px */
   aspect-ratio: 1920 / 1080;
-  top: calc(50% - calc(14.58333 * var(--u))); /* all'inizio la scatola (alta 560) ha il centro esatto sul centro della pagina: parte da y 260 (a 1080) */
+  top: calc(50% - calc(14.58333 * var(--u)) - calc(1.04167 * var(--u))); /* parte da y 240 (a 1080): il blocco logo + "Clicca per entrare" sta al centro della pagina */
   transition: transform 1.2s cubic-bezier(0.45, 0.05, 0.2, 1); /* sale con transform (lo fa la scheda grafica), non con top (che farebbe ricalcolare tutto a ogni fotogramma) */
   pointer-events: none;
 }
 
 .ng.is-entered .logo {
-  transform: translateY(calc(-11.97917 * var(--u))); /* dopo il click la scatola sta a y 30: sale di 230 px (a 1920x1080) */
+  transform: translateY(calc(-10.9375 * var(--u))); /* dopo il click la scatola sta a y 30, come prima: sale di 210 px (a 1920x1080) */
 }
 
 .logo > * {
@@ -152,7 +152,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(50% + calc(12.98462 * var(--u)) + 2.61406vw); /* punta degli ornamenti (scala col logo) + 50 px visibili fino alle lettere (in vw, come le altre pagine) */
+  top: calc(50% + calc(11.94295 * var(--u)) + 2.61406vw); /* punta degli ornamenti (scala col logo) + 50 px visibili fino alle lettere (in vw, come le altre pagine) */
   margin: 0;
   text-align: center;
   transition: opacity var(--fade-ms) ease;

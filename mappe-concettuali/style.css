@@ -12,7 +12,7 @@
 }
 
 .cm { --v: 0.0520833vw; /* 1 px a 1920 */ user-select: none; -webkit-tap-highlight-color: transparent; }
-.cm__welcome { position: relative; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s; }
+.cm__welcome { top: -2.08333vw; /* alzata di 40 px: il blocco (disegno + "Clicca") sta al centro della pagina */ position: relative; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s; }
 .cm.is-entered .cm__welcome { opacity: 0; visibility: hidden; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms); }
 
 .cm__map {

@@ -26,6 +26,7 @@
 }
 
 .ag__welcome {
+  top: -1.82292vw; /* alzata di 35 px: il blocco (titolo + "Clicca per entrare") sta al centro della pagina */
   position: relative; /* la scritta sta al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
 }
 
