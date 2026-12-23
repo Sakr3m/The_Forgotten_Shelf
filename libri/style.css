@@ -115,14 +115,14 @@
   --tool-rgb: var(--t-text-rgb);
   position: fixed;
   top: 9.375vw;       /* 180 px */
-  height: 40.10417vw; /* 770 px: proporzione fissa, così le pagine sono uguali su ogni schermo (script.js lo scala) */
+  bottom: 6.77083vw;  /* 130 px */
   left: calc(50% - 11.71875vw);
   width: 23.4375vw;   /* 450 px */
   perspective: 130vw;
   opacity: 0;
   visibility: hidden;
   cursor: pointer;
-  /* script.js scala il libro (--bk-z) e lo sposta (--bk-dy): tra i pulsanti sopra e sotto, o quasi a tutto schermo in Modalità lettura */
+  /* Modalità lettura: il libro si ingrandisce (--bk-z, deciso da script.js) restando al centro dello schermo (--bk-dy) */
   transform: translateY(var(--bk-dy, 0px)) scale(var(--bk-z, 1)) translateX(0);
 }
 

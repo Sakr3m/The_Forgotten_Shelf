@@ -2,7 +2,7 @@
    Posizioni: 0 = copertina chiusa; 1 = prima apertura (a destra il frontespizio); 2, 3... = il racconto, due pagine per volta
    (1-2, 3-4...); l'ultima + 1 = libro finito, si vede il retro. Clic a destra: avanti. Clic a sinistra: indietro.
 
-   La grandezza del testo è una sola e il libro ha proporzione fissa: le pagine sono uguali su ogni schermo.
+   La grandezza del testo è una sola. L'altezza del libro segue la finestra: se cambia, le pagine si ridividono.
    Testi in testi/<file>.json: { "lingua": "it", "testi": { "it": [...], ... } }, "---" = stacco. Senza traduzione resta l'originale. */
 
 window.TFS_BOOK = function (o) {

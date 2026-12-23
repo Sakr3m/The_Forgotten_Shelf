@@ -195,26 +195,20 @@
     active: function () { return entered && !page.classList.contains("is-intro"); }
   });
 
-  /* ----- Misura del libro: ha proporzione fissa e si scala per stare tra i pulsanti (50 px sopra e sotto).
-     In Modalità lettura sparisce tutto quello che gli sta attorno (../js/reading.js) e il libro si ingrandisce fino a stare
-     a 25 px esatti dal bordo di sopra e da quello di sotto, al centro dello schermo, in 1 s ----- */
+  /* ----- Modalità lettura: sparisce tutto quello che sta attorno al libro (../js/reading.js) e il libro si ingrandisce
+     fino a stare a 25 px esatti dal bordo di sopra e da quello di sotto, al centro dello schermo, in 1 s ----- */
   var readOn = false;
   function zoomBook() {
-    var h = book.offsetHeight, top = book.offsetTop;
-    if (!h) return;
-    var f, center;
+    var f = 1, dy = 0;
     if (readOn && entered) {
+      var h = book.offsetHeight;
       f = (window.innerHeight - 50) / h;
-      center = window.innerHeight / 2;
-    } else {
-      f = Math.min(1.2, (window.innerHeight - top - window.innerWidth * 130 / 1920) / h);
-      center = top + h * f / 2;
+      dy = window.innerHeight / 2 - (book.offsetTop + h / 2);
     }
     book.style.setProperty("--bk-z", f);
-    book.style.setProperty("--bk-dy", center - (top + h / 2) + "px");
+    book.style.setProperty("--bk-dy", dy + "px");
   }
   window.addEventListener("resize", zoomBook);
-  zoomBook();
 
   /* ----- Colore delle pagine: bianche (di base), antiche, nere; si ricorda nel browser ----- */
   var PAPER_KEY = "tfs.bk.paper";
