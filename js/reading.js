@@ -42,13 +42,15 @@
   }
 
   /* Virgolette dei dialoghi (Racconti brevi e Libri). choice: "curly" (doppie linguette), "angle" (caporali) o null se
-     il visitatore non ha scelto: allora ogni lingua tiene le sue, e quelle dritte della tastiera diventano linguette. */
+     il visitatore non ha scelto: allora in italiano caporali, nelle altre lingue ognuna tiene le sue (quelle dritte della
+     tastiera diventano linguette). */
   function quoteStyle(lang, choice) {
     if (choice) return choice;
-    return /^(fr|ru|es(?!-419))/.test(lang || "") ? "angle" : "curly";
+    return /^(it|fr|ru|es(?!-419))/.test(lang || "") ? "angle" : "curly";
   }
 
   function quotes(text, lang, choice) {
+    if (!choice && /^it/.test(lang)) choice = "angle";
     var angle = choice === "angle";
     var gap = angle && /^fr/.test(lang) ? "\u202f" : "";
     var open = angle ? "\u00ab" + gap : "\u201c";

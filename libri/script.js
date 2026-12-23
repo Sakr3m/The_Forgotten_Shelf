@@ -188,7 +188,7 @@
   /* ----- Virgolette dei dialoghi: doppie linguette o caporali; si ricorda nel browser ----- */
   var QUOTES_KEY = "tfs.bk.quotes";
   var quotesBtn = document.getElementById("bk-quotes");
-  var quotes = null; // null = non scelte: quelle della lingua del testo (in italiano le linguette)
+  var quotes = null; // null = non scelte: quelle della lingua del testo (in italiano i caporali)
   try { var q = window.localStorage.getItem(QUOTES_KEY); if (q === "angle" || q === "curly") quotes = q; } catch (e) { /* ignora */ }
   function quotesNow() { return window.TFS_READING.quoteStyle(reader ? reader.lang() : document.documentElement.lang, quotes); }
   function paintQuotes() {
