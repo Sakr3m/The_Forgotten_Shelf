@@ -5,7 +5,8 @@
    <page>-side-name, <page>-look-name, <page>-quiet-name, .<page>__size, .<page>__fan, .<page>-calm, --<page>-zoom, tfs.<page>.* */
 
 (function () {
-  var ZOOMS = ["0.75", "1", "1.25"];
+  var ZOOMS = ["1", "1.25"];
+  var OLD_ZOOMS = { "0.75": "1", "1.5": "1.25" }; // scelte salvate quando le grandezze erano altre
 
   // Parti del guscio del sito che in lettura tranquilla spariscono (la pagina aggiunge le sue)
   var SHELL_ZONES = [
@@ -65,7 +66,6 @@
        sideParts: [id, ...],                     // cosa svanisce e ricompare dall'altra parte scambiando i lati
        zones: [selettore, ...],                  // zone della pagina che spariscono in lettura tranquilla
        sideKeys: { toLeft: chiave, toRight: chiave },
-       zoomAliases: { "vecchio": "nuovo" },      // facoltativo: grandezze salvate in passato
        look: function,                           // facoltativo: cosa dire sotto i pallini al posto della grandezza del testo
        quietKey: chiave,                         // facoltativo: nome dell'interruttore quando è acceso (di base rb.quiet)
        onQuiet: function (acceso)                // facoltativo: chiamata a ogni cambio dell'interruttore (e quando si chiama applyQuiet)
@@ -142,7 +142,7 @@
 
     function setZoom(value, save) {
       if (!fan) return;
-      if (o.zoomAliases && o.zoomAliases[value]) value = o.zoomAliases[value];
+      if (OLD_ZOOMS[value]) value = OLD_ZOOMS[value];
       zoom = ZOOMS.indexOf(value) < 0 ? "1" : value;
       o.reader.style.setProperty("--" + o.page + "-zoom", zoom);
       Array.prototype.forEach.call(fan.querySelectorAll("." + o.page + "__size"), function (b) {

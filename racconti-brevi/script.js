@@ -460,8 +460,7 @@
     entered: function () { return entered; },
     sideParts: ["rb-genres-title", "rb-panel", "rb-opts"],
     zones: ["#rb-genres-title, #rb-panel", "#rb-opts"],
-    sideKeys: { toLeft: "rb.listToLeft", toRight: "rb.listToRight" },
-    zoomAliases: { "1.5": "1.25" } // vecchia scelta salvata (30 px), ora 25 px
+    sideKeys: { toLeft: "rb.listToLeft", toRight: "rb.listToRight" }
   });
 
   fetch("racconti.json", { cache: "no-cache" })

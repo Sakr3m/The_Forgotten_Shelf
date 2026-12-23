@@ -111,14 +111,14 @@
 
   var PREFS_KEY = "tfs.agenda.prefs";
   var prefs = { aspect: "base", view: "orari", zoom: "1", flip: false, zm: false };
-  var ZOOMS = ["1", "1.5"];
+  var ZOOMS = ["1", "1.25"];
   try {
     var saved = JSON.parse(window.localStorage.getItem(PREFS_KEY) || "null");
     if (saved) {
       if (saved.aspect === "min") saved.aspect = "base"; // il vecchio "minimale" è diventato Default
       if (ASPECTS.some(function (a) { return a.id === saved.aspect; })) prefs.aspect = saved.aspect;
       if (VIEWS.some(function (v) { return v.id === saved.view; })) prefs.view = saved.view;
-      if (saved.zoom === "1.25") saved.zoom = "1.5"; // le vecchie misure (0,75 e 1,25) ora sono solo 1 e 1,5
+      if (saved.zoom === "1.5") saved.zoom = "1.25"; // chi aveva scelto il grande di prima
       if (ZOOMS.indexOf(saved.zoom) >= 0) prefs.zoom = saved.zoom;
       prefs.flip = saved.flip === true;
       prefs.zm = saved.zm === true;
