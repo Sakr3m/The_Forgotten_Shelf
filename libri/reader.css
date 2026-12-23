@@ -209,7 +209,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__add {
   position: absolute;
   top: 0.26042vw;   /* 5 px */
-  left: 20.83333vw; /* 400 px: a 10 px dal bordo esterno */
+  left: 0.52083vw;  /* 10 px a destra della costola */
   width: 1.5625vw;  /* 30 px */
   height: 1.5625vw;
   box-sizing: border-box;
@@ -226,6 +226,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 .bk__add[hidden][hidden] { display: none; }
+.bk__book.is-zoom .bk__add { left: 20.83333vw; } /* Modalità lettura: nell'angolo, 10 px dal bordo esterno */
 .bk__add:hover,
 .bk__add:focus-visible { opacity: 1; transform: scale(1.08); }
 .bk__add svg { width: 0.78125vw; height: 0.78125vw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
