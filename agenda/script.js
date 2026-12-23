@@ -232,6 +232,16 @@
       txt.textContent = it.text;
       txt.setAttribute("data-id", it.id);
       li.appendChild(txt);
+      // "Sposta a domani": solo per quelli non fatti e che non si ripetono
+      if (!done && (!it.rep || it.until === it.date)) {
+        var mv = document.createElement("button");
+        mv.type = "button";
+        mv.className = "ag__mv";
+        mv.setAttribute("data-move", it.id);
+        mv.setAttribute("aria-label", t("ag.move"));
+        mv.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h11M10 7l5 5-5 5M20 5v14"/></svg>';
+        li.appendChild(mv);
+      }
       // frecce della ripetizione: accese = si ripete ogni giorno da questo in poi
       var on = repOn(it, dk);
       var rep = document.createElement("button");
@@ -585,38 +595,47 @@
   // ---------- Modifiche ai promemoria (in tutte e tre le ante) ----------
   function find(id) { return data.items.filter(function (it) { return it.id === id; })[0]; }
 
-  // Conferma prima di eliminare: un piccolo riquadro con il testo del promemoria, "Annulla" e "Elimina"
+  // Conferma (eliminare un promemoria, caricare un file): domanda, di che cosa si tratta, e due pulsanti
   var ask = document.getElementById("ag-ask");
   var askItem = document.getElementById("ag-ask-item");
   var askNo = document.getElementById("ag-ask-no");
   var askYes = document.getElementById("ag-ask-yes");
-  var askId = null, askFrom = null;
-  function askDelete(id, from) {
-    var it = find(id);
-    if (!it) return;
-    askId = id;
+  var askDo = null, askFrom = null;
+  function askConfirm(o, from) {
+    askDo = o.yes;
     askFrom = from;
-    document.getElementById("ag-ask-q").textContent = t("ag.delAsk");
-    askItem.textContent = it.text;
-    document.getElementById("ag-ask-note").textContent = it.rep ? t("ag.delRepNote") : "";
+    document.getElementById("ag-ask-q").textContent = o.question;
+    askItem.textContent = o.item || "";
+    askItem.hidden = !o.item;
+    document.getElementById("ag-ask-note").textContent = o.note || "";
     askNo.textContent = t("ag.delNo");
-    askYes.textContent = t("ag.delYes");
+    askYes.textContent = o.yesText;
     ask.hidden = false;
     askNo.focus(); // il tasto sicuro è quello selezionato
   }
+  function askDelete(id, from) {
+    var it = find(id);
+    if (!it) return;
+    askConfirm({
+      question: t("ag.delAsk"), item: it.text, note: it.rep ? t("ag.delRepNote") : "", yesText: t("ag.delYes"),
+      yes: function () {
+        data.items = data.items.filter(function (x) { return x.id !== id; });
+        save(data);
+        render();
+      }
+    }, from);
+  }
   function closeAsk() {
     ask.hidden = true;
-    askId = null;
+    askDo = null;
     if (askFrom && document.body.contains(askFrom)) askFrom.focus();
     askFrom = null;
   }
   askNo.addEventListener("click", closeAsk);
   askYes.addEventListener("click", function () {
-    var id = askId;
+    var go = askDo;
     closeAsk();
-    data.items = data.items.filter(function (it) { return it.id !== id; });
-    save(data);
-    render();
+    if (go) go();
   });
   ask.addEventListener("click", function (e) { if (e.target === ask) closeAsk(); });
   document.addEventListener("keydown", function (e) { if (!ask.hidden && e.key === "Escape") closeAsk(); });
@@ -674,6 +693,19 @@
         return;
       }
       var k = keyOf(days[role]);
+      var mv = e.target.closest("[data-move]");
+      if (mv) { // al giorno dopo quello in cui sta
+        var m = find(mv.getAttribute("data-move"));
+        if (!m) return;
+        m.date = keyOf(addDays(days[role], 1));
+        m.done = false;
+        delete m.rep;
+        delete m.until;
+        delete m.dd;
+        save(data);
+        render();
+        return;
+      }
       var rp = e.target.closest("[data-rep]");
       if (rp) {
         // acceso: da questo giorno in poi si ripete. Spento: l'ultimo giorno è questo, dal giorno dopo non compare più
@@ -736,6 +768,17 @@
       ul.scrollTop = ul.scrollHeight;
     });
   });
+
+  // quello che serve a file.js (salva e ricarica)
+  window.TFS_AGENDA = {
+    items: function () { return data.items; },
+    confirm: askConfirm,
+    replace: function (items) {
+      data = { v: 1, items: items };
+      save(data);
+      renderAll();
+    }
+  };
 
   // ---------- Ingresso ----------
   var entered = false;

@@ -169,6 +169,11 @@
     brushButton.querySelector("svg").innerHTML = page.querySelector('[data-brush="' + brush + '"] svg').innerHTML;
     colorButton.querySelector("circle").style.fill = ink;
     document.getElementById("im-page").textContent = (project.page + 1) + " / " + project.pages.length;
+    var many = project.pages.length > 1, pager = document.getElementById("im-pager");
+    pager.classList.toggle("is-single", !many);
+    document.getElementById("im-pager-n").textContent = (project.page + 1) + " / " + project.pages.length;
+    document.getElementById("im-page-prev").disabled = project.page === 0;
+    document.getElementById("im-page-next").disabled = project.page === project.pages.length - 1;
     // il verso di lettura si legge nell'icona: freccia a destra (di base) o a sinistra
     document.getElementById("im-dir").classList.toggle("is-rtl", project.rtl);
     help.textContent = t("mm.help." + tool);
@@ -662,6 +667,16 @@
     });
   });
 
+  function turn(step) {
+    var n = project.page + step;
+    if (n < 0 || n >= project.pages.length) return;
+    reset();
+    V.reset();
+    project.page = n;
+    save(); sync(); fit();
+  }
+  on("im-page-prev", function () { turn(-1); });
+  on("im-page-next", function () { turn(1); });
   on("im-undo", function () { travel(undo, redo); });
   on("im-redo", function () { travel(redo, undo); });
   on("im-clear", function () {
@@ -785,6 +800,10 @@
     if (e.key === " " && over && V.zoom() > 1) {
       e.preventDefault();
       if (!space) { space = true; sync(); }
+    }
+    if (e.key === "PageUp" || e.key === "PageDown") {
+      e.preventDefault();
+      document.getElementById(e.key === "PageUp" ? "im-page-prev" : "im-page-next").click();
     }
     if (e.key === "Delete") document.getElementById("im-delete").click();
   });

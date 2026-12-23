@@ -1,4 +1,4 @@
-/* Gruppi di pulsanti agli angoli alti dei banchi di lavoro (Impaginazione manga, Mappe concettuali, Generatore di mappe).
+/* Gruppi di pulsanti agli angoli dei banchi di lavoro (Impaginazione manga, Mappe concettuali, Generatore di mappe).
    Annulla e Ripeti stanno in alto a destra, alle stesse coordinate in tutte e tre le pagine, qualunque sia la lunghezza delle colonne.
    Misure riferite a 1920 px: pallini da 50 in colonne da 100, col nome sotto. */
 .tfs-corner {
@@ -39,3 +39,9 @@
   color: var(--t-text);
   pointer-events: none;
 }
+
+/* il gruppo in basso (cambio tavola nel Manga) */
+.tfs-corner--bottom { top: auto; bottom: calc(80 * var(--v)); align-items: center; }
+.im.is-full .tfs-corner.is-single { display: none; }
+.tfs-corner__count { width: calc(100 * var(--v)); margin: 0; font-size: calc(25 * var(--v)); line-height: calc(50 * var(--v)); font-weight: 700; color: var(--t-bright); white-space: nowrap; }
+.tfs-corner button:disabled { opacity: 0.25; cursor: default; box-shadow: none; }

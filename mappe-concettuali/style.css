@@ -314,3 +314,10 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 @media (prefers-reduced-motion: reduce) {
   .cm__welcome, .cm__opts, .cm__stage { transition: none; }
 }
+
+/* ---------- cerca un concetto: campo, conto e frecce, accanto al pallino in alto a sinistra ---------- */
+.cm__search { position: fixed; top: calc(75 * var(--v)); left: calc(175 * var(--v)); z-index: 51; display: flex; align-items: center; gap: calc(10 * var(--v)); }
+.cm__search[hidden] { display: none; }
+.cm__query { width: calc(300 * var(--v)); height: calc(50 * var(--v)); box-sizing: border-box; padding: 0 calc(15 * var(--v)); font: 700 calc(20 * var(--v)) "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); color: var(--t-bright); background: #000; border: 2px solid var(--t-edge); outline: none; user-select: text; }
+.cm__query:focus { border-color: var(--t-light); }
+.cm__hits { width: calc(100 * var(--v)); margin: 0; text-align: center; white-space: nowrap; font: 700 calc(20 * var(--v)) "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); color: var(--t-text); }

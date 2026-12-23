@@ -28,6 +28,8 @@ window.TFS_INFO_TIPS = [
   ['#im-moveprev', "mmMovePrev", true],
   ['#im-movenext', "mmMoveNext", true],
   ['#im-duppage', "mmDupPage", true],
+  ['#im-page-prev', "mmPrev", true],
+  ['#im-page-next', "mmNext", true],
   ['#im-zoomout', "mmZoomOut", true],
   ['#im-zoomin', "mmZoomIn", true],
   ['#im-hand', "mmHand", true],

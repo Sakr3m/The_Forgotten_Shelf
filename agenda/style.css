@@ -525,6 +525,7 @@ body[data-theme="parchment"] {
 .ag.is-flipped .ag__opts--right { left: calc(50 * var(--v)); }
 .ag.is-flipped .ag__look,
 .ag.is-flipped #ag-views,
+.ag.is-flipped #ag-files,
 .ag.is-flipped #ag-aspects { flex-direction: row-reverse; } /* i pulsanti piu' vicini al centro restano i piu' vicini al centro anche dopo lo scambio */
 
 /* grandezza del testo dei promemoria */
@@ -1185,6 +1186,27 @@ body[data-theme="parchment"] {
 .ag__rep:hover::before, .ag__rep:focus-visible::before { background: var(--t-bright); }
 .ag__door--side .ag__rep::before { width: calc(15 * var(--p)); height: calc(15 * var(--p)); }
 .ag__rep:focus-visible { outline: none; }
+
+/* ---------- "Sposta a domani" (freccia contro un muretto): compare al passaggio del mouse, solo sui promemoria non fatti ---------- */
+.ag__mv {
+  flex: none;
+  position: relative;
+  width: calc(20 * var(--p));
+  height: calc(26 * var(--p));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(var(--t-text-rgb), 0.78);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+.ag__mv svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(20 * var(--p)); height: calc(20 * var(--p)); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ag__door--side .ag__mv { width: calc(15 * var(--p)); height: calc(19.5 * var(--p)); }
+.ag__door--side .ag__mv svg { width: calc(15 * var(--p)); height: calc(15 * var(--p)); }
+.ag__it:hover .ag__mv, .ag__mv:focus-visible { opacity: 1; }
+.ag__mv:hover { color: var(--t-bright); }
 /* accesa: piena e con l'alone (sul pulsante, perché la maschera taglierebbe quello messo sulle frecce) */
 .ag__rep.is-on::before { background: var(--t-bright); }
 .ag__rep.is-on { filter: drop-shadow(0 0 calc(5 * var(--p)) rgba(var(--t-halo-rgb), 0.9)); }

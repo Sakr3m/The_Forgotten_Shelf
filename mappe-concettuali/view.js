@@ -127,6 +127,14 @@
       }
       if (ui && E.isFull()) toggle(c, D.toggleAt(f), "−");
     });
+    // quello trovato con "Cerca": un doppio contorno
+    var found = ui && E.found && E.foundBox(sc);
+    if (found) {
+      c.strokeStyle = D.INK;
+      c.lineWidth = 3; c.strokeRect(found.x - found.w / 2 - 14, found.y - found.h / 2 - 14, found.w + 28, found.h + 28);
+      c.globalAlpha = 0.4; c.lineWidth = 6; c.strokeRect(found.x - found.w / 2 - 22, found.y - found.h / 2 - 22, found.w + 44, found.h + 44);
+      c.globalAlpha = 1;
+    }
     if (ui && E.isFull()) paintTools(c, sc);
   }
   E.paint = paint;

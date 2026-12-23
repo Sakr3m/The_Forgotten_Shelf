@@ -12,22 +12,22 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261229s">
-  <link rel="stylesheet" href="../css/base.css?v=20261229s">
-  <link rel="stylesheet" href="../css/home.css?v=20261229s">
-  <link rel="stylesheet" href="../css/lang.css?v=20261229s">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261229s">
-  <link rel="stylesheet" href="../css/info.css?v=20261229s">
-  <link rel="stylesheet" href="../css/footer.css?v=20261229s">
-  <link rel="stylesheet" href="../css/music.css?v=20261229s">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261229s">
-  <link rel="stylesheet" href="../css/steam.css?v=20261229s">
-  <link rel="stylesheet" href="../css/page.css?v=20261229s">
-  <link rel="stylesheet" href="../css/bench.css?v=20261229s">
-  <link rel="stylesheet" href="style.css?v=20261229s">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261229t">
+  <link rel="stylesheet" href="../css/base.css?v=20261229t">
+  <link rel="stylesheet" href="../css/home.css?v=20261229t">
+  <link rel="stylesheet" href="../css/lang.css?v=20261229t">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261229t">
+  <link rel="stylesheet" href="../css/info.css?v=20261229t">
+  <link rel="stylesheet" href="../css/footer.css?v=20261229t">
+  <link rel="stylesheet" href="../css/music.css?v=20261229t">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261229t">
+  <link rel="stylesheet" href="../css/steam.css?v=20261229t">
+  <link rel="stylesheet" href="../css/page.css?v=20261229t">
+  <link rel="stylesheet" href="../css/bench.css?v=20261229t">
+  <link rel="stylesheet" href="style.css?v=20261229t">
 </head>
 <body data-shell="game" data-theme="pure">
-  <script src="../js/shell.js?v=20261229s"></script>
+  <script src="../js/shell.js?v=20261229t"></script>
 
   <main class="scene page im" id="page">
     <!-- Benvenuto: titolo dentro una vignetta, si entra con un clic -->
@@ -154,6 +154,12 @@
       <button class="im__pal" type="button" id="im-hand" aria-pressed="false" data-i18n-label="mm.hand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6a1.500 1.500 0 0 1 3 0v5V4.500a1.500 1.500 0 0 1 3 0V11V6a1.500 1.500 0 0 1 3 0v6V9a1.500 1.500 0 0 1 3 0v6a6 6 0 0 1-6 6h-2c-2 0-3.500-1-4.500-2.500L4 14a1.500 1.500 0 0 1 2.500-1.500z"/></svg><span class="im__lbl" data-i18n="mm.hand"></span></button>
       <button class="im__pal" type="button" id="im-zoomfit" data-i18n-label="mm.zoomFit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M9 8h6v8H9z"/></svg><span class="im__lbl" data-i18n="mm.zoomFit"></span></button>
     </div>
+    <!-- da una tavola all'altra senza uscire da Modifica -->
+    <div class="tfs-corner tfs-corner--right tfs-corner--bottom" id="im-pager">
+      <button class="im__pal" type="button" id="im-page-prev" data-i18n-label="mm.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="im__lbl" data-i18n="mm.prev"></span></button>
+      <p class="tfs-corner__count" id="im-pager-n"></p>
+      <button class="im__pal" type="button" id="im-page-next" data-i18n-label="mm.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="im__lbl" data-i18n="mm.next"></span></button>
+    </div>
     <div class="im__fly" id="im-fly-balloon" hidden>
       <div class="im__grid im__grid--named">
         <button class="im__pal" type="button" data-add="speech" data-i18n-label="mm.speech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2 0-3-.4L5 21l1-5c-2-1-3-3-3-5 0-4 4-7 9-7z"/></svg><span class="im__lbl" data-i18n="mm.speech"></span></button>
@@ -231,29 +237,29 @@
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261229s"></script>
-  <script src="../js/transition.js?v=20261229s"></script>
-  <script src="../js/i18n.js?v=20261229s"></script>
-  <script src="../js/lang.js?v=20261229s"></script>
-  <script src="../js/config.js?v=20261229s"></script>
-  <script src="../js/device.js?v=20261229s"></script>
-  <script src="../js/page.js?v=20261229s"></script>
-  <script src="../js/round-links.js?v=20261229s"></script>
-  <script src="../js/music.js?v=20261229s"></script>
-  <script src="../js/overlay.js?v=20261229s"></script>
-  <script src="../js/timeline.js?v=20261229s"></script>
-  <script src="../js/steam.js?v=20261229s"></script>
-  <script src="../js/store.js?v=20261229s"></script>
-  <script src="fonts.js?v=20261229s"></script>
-  <script src="render.js?v=20261229s"></script>
-  <script src="view.js?v=20261229s"></script>
-  <script src="editor.js?v=20261229s"></script>
-  <script src="gallery.js?v=20261229s"></script>
-  <script src="files.js?v=20261229s"></script>
-  <script src="zip.js?v=20261229s"></script>
-  <script src="download.js?v=20261229s"></script>
-  <script src="intro.js?v=20261229s"></script>
-  <script src="info-tips.js?v=20261229s"></script>
-  <script src="../js/info.js?v=20261229s"></script>
+  <script src="../js/fonts.js?v=20261229t"></script>
+  <script src="../js/transition.js?v=20261229t"></script>
+  <script src="../js/i18n.js?v=20261229t"></script>
+  <script src="../js/lang.js?v=20261229t"></script>
+  <script src="../js/config.js?v=20261229t"></script>
+  <script src="../js/device.js?v=20261229t"></script>
+  <script src="../js/page.js?v=20261229t"></script>
+  <script src="../js/round-links.js?v=20261229t"></script>
+  <script src="../js/music.js?v=20261229t"></script>
+  <script src="../js/overlay.js?v=20261229t"></script>
+  <script src="../js/timeline.js?v=20261229t"></script>
+  <script src="../js/steam.js?v=20261229t"></script>
+  <script src="../js/store.js?v=20261229t"></script>
+  <script src="fonts.js?v=20261229t"></script>
+  <script src="render.js?v=20261229t"></script>
+  <script src="view.js?v=20261229t"></script>
+  <script src="editor.js?v=20261229t"></script>
+  <script src="gallery.js?v=20261229t"></script>
+  <script src="files.js?v=20261229t"></script>
+  <script src="zip.js?v=20261229t"></script>
+  <script src="download.js?v=20261229t"></script>
+  <script src="intro.js?v=20261229t"></script>
+  <script src="info-tips.js?v=20261229t"></script>
+  <script src="../js/info.js?v=20261229t"></script>
 </body>
 </html>
