@@ -104,7 +104,7 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
   top: 100%;
   left: 0;
   right: 0;
-  margin-top: -3.25521vw; /* "Clicca" a 65 px dal bordo più basso dei medaglioni (anello a puntini); la scritta ha 45 px di margine suo */
+  margin-top: -0.11198vw; /* "Clicca" a 65 px dal punto più basso di tutto il disegno (ultimo pallino dei rami); la scritta ha 45 px di margine suo */
   display: flex;
   justify-content: center;
 }
