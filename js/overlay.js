@@ -12,7 +12,8 @@
      opened: function (),            // facoltativo, a ogni apertura
      closed: function (),            // facoltativo
      className: classe della finestra,
-     onlyButton: true = si chiude solo ripremendo il pulsante (facoltativo)
+     onlyButton: true = si chiude solo ripremendo il pulsante (facoltativo),
+     keep: id di altri pulsanti del guscio che restano accesi e usabili a finestra aperta (facoltativo)
    }
    Con il pulsante spento, "?<button>=anteprima" in fondo all'indirizzo lo accende solo per chi lo scrive. */
 
@@ -28,6 +29,8 @@ window.TFS_OVERLAY = function (o) {
   var timer = 0;      // fine della dissolvenza in corso
   var focusEl = null;
   var frozen = [];    // parti della pagina rese inattive mentre la finestra è aperta
+  var lit = [btn].concat((o.keep || []).map(function (id) { return document.getElementById(id); }));
+  function setOver(v) { lit.forEach(function (el) { el.classList.toggle("is-over", v); }); }
 
   function close() {
     if (!isOpen) return;
@@ -38,7 +41,7 @@ window.TFS_OVERLAY = function (o) {
     document.body.classList.remove("has-window");
     timer = window.setTimeout(function () {
       root.hidden = true;
-      btn.classList.remove("is-over");
+      setOver(false);
     }, FADE);
     frozen.forEach(function (el) { el.inert = false; });
     if (o.closed) o.closed();
@@ -67,11 +70,11 @@ window.TFS_OVERLAY = function (o) {
     isOpen = true;
     window.clearTimeout(timer);
     frozen = Array.prototype.filter.call(document.body.children, function (el) {
-      return el !== root && el !== btn && !el.inert;
+      return el !== root && lit.indexOf(el) < 0 && !el.inert;
     });
     frozen.forEach(function (el) { el.inert = true; });
     root.hidden = false;
-    btn.classList.add("is-over");
+    setOver(true);
     o.render();
     if (o.opened) o.opened();
     focusEl.focus();

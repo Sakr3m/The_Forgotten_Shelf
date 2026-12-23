@@ -52,23 +52,3 @@
   font-size: 1.04167vw; /* 20 px */
   line-height: 1.5;
 }
-
-.nt__coffee {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 2.60417vw; /* 50 px */
-  height: 2.60417vw;
-  color: var(--t-bright);
-  border: 2px solid var(--t-light);
-  border-radius: 50%;
-  box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35);
-  transition: transform 0.25s ease;
-}
-
-.nt__coffee:hover,
-.nt__coffee:focus-visible {
-  transform: scale(1.05);
-  outline: none;
-}

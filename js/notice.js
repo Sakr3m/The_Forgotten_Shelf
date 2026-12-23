@@ -3,7 +3,6 @@
    Testi in js/i18n/ (chiavi notice.*), aspetto in css/notice.css. */
 
 (function () {
-  var link = window.TFS_CONFIG.links.coffee;
   var els = {};
 
   function t(key) { return window.TFS_T(key) || ""; }
@@ -20,6 +19,7 @@
     enabled: true,
     className: "nt",
     onlyButton: true,
+    keep: ["coffee"], // il pallino Coffee resta acceso: è da lì che si sostiene il progetto
     build: function (root) {
       var box = make("div", "nt__box", root);
       box.setAttribute("role", "dialog");
@@ -32,18 +32,11 @@
       els.body = make("div", "nt__body", box); // qui andranno le novità in arrivo
       els.text = make("p", "nt__text", box);
 
-      // la tazza è la stessa del pallino Coffee, che a finestra aperta è nascosto
-      els.coffee = make("a", "nt__coffee", box);
-      els.coffee.href = link;
-      els.coffee.target = "_blank";
-      els.coffee.rel = "noopener noreferrer";
-      els.coffee.appendChild(document.querySelector("#coffee svg").cloneNode(true));
       return box;
     },
     render: function () {
       els.title.textContent = t("notice.label");
       els.text.textContent = t("notice.text");
-      els.coffee.setAttribute("aria-label", t("coffee.label"));
     }
   });
 })();
