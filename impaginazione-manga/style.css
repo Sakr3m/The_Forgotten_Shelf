@@ -64,6 +64,9 @@
 .im__arrow { display: flex; align-items: center; justify-content: center; width: calc(25 * var(--v)); height: calc(30 * var(--v)); padding: 0; color: var(--t-text); background: none; border: 0; cursor: pointer; }
 .im__arrow svg { width: calc(25 * var(--v)); height: calc(25 * var(--v)); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .im__arrow:hover, .im__arrow:focus-visible { color: var(--t-bright); filter: drop-shadow(0 0 calc(5 * var(--v)) rgba(var(--t-glow-rgb), 0.8)); outline: none; }
+/* un po' d'aria tra freccetta singola e doppia: 5 px verso il titolo l'una, 5 px verso l'esterno l'altra */
+#im-moveprev, #im-next { transform: translateX(calc(-5 * var(--v))); }
+#im-prev, #im-movenext { transform: translateX(calc(5 * var(--v))); }
 .im__sep { height: 2px; margin: 1.14583vw 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
 
 .im__pal, .im__big, .im__wide {
