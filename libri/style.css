@@ -198,12 +198,12 @@
 .bk__cover,
 .bk__inside {
   inset: 0;
-  overflow: hidden;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
 
 .bk__cover {
+  overflow: hidden;
   background:
     radial-gradient(ellipse at 45% 35%, var(--cover-light), transparent 65%),
     var(--leather),

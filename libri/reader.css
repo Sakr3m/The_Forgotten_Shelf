@@ -15,6 +15,9 @@
 .bk__next:focus-visible,
 .bk__rear-open:focus-visible { outline: 2px solid var(--t-bright); outline-offset: -0.41667vw; }
 
+/* quello che sta nella prima pagina (anche il segnalibro) resta sotto la copertina mentre si apre o si chiude */
+.bk__book > .bk__leaf { z-index: 0; }
+
 /* ---------- testo del racconto ---------- */
 .bk__text {
   position: absolute;
@@ -158,49 +161,55 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__face {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.bk__face--back { transform: rotateY(180deg); }
+
+.bk__wrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
   color: var(--ink);
   background: var(--stain), var(--grain), var(--paper);
   background-blend-mode: multiply, soft-light, normal;
   box-shadow: inset 2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
 }
+.bk__face--back .bk__wrap { box-shadow: inset -2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45); }
 
-.bk__face--back {
-  transform: rotateY(180deg);
-  box-shadow: inset -2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45);
+/* la carta che si piega: ogni striscia è attaccata a quella prima e ne mostra il suo pezzo di pagina */
+.bk__turn--curl { right: 0.52083vw; }
+.bk__strip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
+.bk__strip .bk__face { right: -1px; clip-path: inset(-6.25vw 0 0 0); } /* 1 px sopra la striscia dopo: niente righine */
+.bk__strip--edge .bk__face { right: 0; clip-path: inset(-6.25vw -4.16667vw 0 0); }
+.bk__strip--edge .bk__face--back { clip-path: inset(-6.25vw 0 0 -4.16667vw); }
 
-/* ombra sul foglio che gira e quella che lascia sulle pagine sotto */
-.bk__turn { will-change: transform; }
+/* ombra sul foglio che gira (cresce quando è di taglio).
+   Due sfumature per striscia, una per bordo: così tra una striscia e l'altra non si vedono scalini */
 .bk__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.08) 55%, rgba(0, 0, 0, 0.22));
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.22), transparent);
   opacity: 0;
   pointer-events: none;
 }
-.bk__cast {
-  position: absolute;
-  top: 0.52083vw;
-  bottom: 0.52083vw;
-  left: 76%;
-  width: 22%;
-  z-index: 3;
-  transform-origin: center;
-  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.28), transparent);
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
+.bk__shade--right { background: linear-gradient(270deg, rgba(0, 0, 0, 0.22), transparent); }
 
 /* ---------- segnalibro ---------- */
 /* il "+" nel margine alto della pagina di destra (il testo comincia 40 px sotto il bordo) */
 .bk__add {
   position: absolute;
   top: 0.26042vw;   /* 5 px */
-  left: 0.52083vw;  /* 10 px dalla costola: al centro del libro aperto */
+  left: 20.83333vw; /* 400 px: a 10 px dal bordo esterno */
   width: 1.5625vw;  /* 30 px */
   height: 1.5625vw;
   box-sizing: border-box;
@@ -221,46 +230,97 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__add:focus-visible { opacity: 1; transform: scale(1.08); }
 .bk__add svg { width: 0.78125vw; height: 0.78125vw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 
-/* il nastro: del colore della copertina, con il filetto dei fregi e la coda di rondine in cima; sporge di 50 px.
-   Sulla sua pagina scende fino all'ultima riga (--bm-in, misurata da reader.js). */
-.bk__mark {
+/* Il nastro: del colore della copertina, con il filetto dei fregi e la coda di rondine in punta.
+   .bk__ribbon sta dentro la pagina segnata (come le scritte, gira con lei); .bk__mark è la sola punta che sporge quando
+   quella pagina è altrove. In Modalità lettura sopra il libro non c'è posto: il nastro è sdraiato sopra la prima riga (.bk__tab) */
+.bk__ribbon,
+.bk__mark,
+.bk__tab {
   position: absolute;
-  top: calc(-1 * var(--bm-out, 2.60417vw));
-  left: 0.52083vw;                                 /* 10 px dalla costola */
-  width: 1.04167vw;                                /* 20 px */
-  height: calc(var(--bm-out, 2.60417vw) + 0.52083vw); /* fino al bordo dei fogli */
   padding: 0;
   background: none;
   border: 0;
   cursor: pointer;
   filter: drop-shadow(0 0 0.41667vw rgba(var(--t-glow-rgb), 0.3));
-  transition: left 0.75s cubic-bezier(0.42, 0.05, 0.25, 1) 0.2s, height 0.2s ease, filter 0.25s ease, visibility 0s;
 }
-.bk__mark.is-left { left: -2.08333vw; }            /* -40 px: sulla pagina di sinistra */
-.bk__mark.is-in { /* scende sul foglio, accanto al testo */
-  z-index: 1;
-  height: calc(var(--bm-out, 2.60417vw) + var(--bm-in, 2.60417vw));
-  transition: left 0.75s cubic-bezier(0.42, 0.05, 0.25, 1), height 0.6s ease, filter 0.25s ease, visibility 0s;
+.bk__ribbon { /* senza z-index: dentro il foglio sta sotto il pulsante che volta pagina, si preme solo la punta che sporge */
+  top: -3.125vw;   /* sporge di 50 px sopra il libro (60 sopra la pagina) */
+  left: 0.52083vw; /* 10 px dalla costola */
+  width: 1.04167vw;
+  height: calc(var(--bm-in, 2.60417vw) + 2.60417vw); /* fino all'ultima riga (--bm-in, misurata da reader.js) */
 }
-.bk__mark:hover,
-.bk__mark:focus-visible { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
-.bk__mark:focus-visible { outline: 2px solid var(--t-bright); }
+.bk__ribbon--left { left: auto; right: 1.04167vw; }
 
+.bk__mark {
+  top: -2.60417vw; /* 50 px */
+  left: 0.52083vw;
+  width: 1.04167vw;
+  height: 3.125vw; /* fino al bordo dei fogli */
+}
+.bk__mark.is-left { left: -2.08333vw; }
+
+.bk__tab {
+  display: none;
+  top: 1.04167vw;    /* 20 px: finisce 10 px sopra il testo */
+  left: 22.91667vw;  /* 440 px: dal bordo del foglio */
+  width: 3.125vw;    /* 60 px: 50 fuori dal libro */
+  height: 1.04167vw;
+}
+.bk__tab.is-left { left: -25.52083vw; } /* -490 px: oltre il bordo di sinistra */
+.bk__book.is-zoom .bk__mark { display: none; }
+.bk__book.is-zoom .bk__tab { display: block; }
+.bk__book.is-zoom .bk__tab[hidden][hidden] { display: none; }
+
+/* sdraiato nella pagina: dal bordo esterno (50 px fuori) fino a 10 px dal centro della pagina */
+.bk__book.is-zoom .bk__ribbon {
+  top: 0.52083vw;
+  left: 11.97917vw;
+  width: 14.0625vw;
+  height: 1.04167vw;
+}
+.bk__book.is-zoom .bk__ribbon--left { left: -3.125vw; right: auto; }
+
+.bk__ribbon::before,
+.bk__ribbon::after,
 .bk__mark::before,
-.bk__mark::after {
+.bk__mark::after,
+.bk__tab::before,
+.bk__tab::after {
   content: "";
   position: absolute;
   inset: 0;
   clip-path: polygon(0 0, 50% 0.52083vw, 100% 0, 100% 100%, 0 100%);
 }
-.bk__mark::before { background: var(--tool); }
-.bk__mark::after {
+.bk__tab::before,
+.bk__tab::after,
+.bk__book.is-zoom .bk__ribbon::before,
+.bk__book.is-zoom .bk__ribbon::after { clip-path: polygon(0 0, 100% 0, calc(100% - 0.52083vw) 50%, 100% 100%, 0 100%); }
+.bk__tab.is-left::before,
+.bk__tab.is-left::after,
+.bk__book.is-zoom .bk__ribbon--left::before,
+.bk__book.is-zoom .bk__ribbon--left::after { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0.52083vw 50%); }
+.bk__ribbon::before,
+.bk__mark::before,
+.bk__tab::before { background: var(--tool); }
+.bk__ribbon::after,
+.bk__mark::after,
+.bk__tab::after {
   inset: 2px;
   background:
     linear-gradient(90deg, transparent 30%, var(--cover-light), transparent 70%),
     var(--leather),
     var(--cover);
   background-blend-mode: normal, multiply, normal;
+}
+.bk__ribbon:hover,
+.bk__mark:hover,
+.bk__tab:hover { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
+.bk__ribbon:focus-visible,
+.bk__mark:focus-visible,
+.bk__tab:focus-visible { outline: 2px solid var(--t-bright); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bk__add { transition: none; }
 }
 
 /* la domanda prima di spostare il segnalibro: 400 x 210, pulsanti 150 x 50 */
@@ -305,56 +365,6 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 }
 .bk__ask-button:hover,
 .bk__ask-button:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
-
-/* Modalità lettura: sopra il libro non c'è posto, quindi niente nastro in piedi: una linguetta sdraiata sopra la prima riga, che esce
-   di lato per 50 px; sulla pagina segnata entra fino quasi a metà pagina */
-.bk__book.is-zoom .bk__mark { display: none; }
-.bk__tab {
-  display: none;
-  position: absolute;
-  top: 1.04167vw;    /* 20 px: finisce 10 px sopra il testo */
-  left: 22.91667vw;  /* 440 px: dal bordo del foglio */
-  width: 3.125vw;    /* 60 px: 50 fuori dal libro */
-  height: 1.04167vw;
-  padding: 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  filter: drop-shadow(0 0 0.41667vw rgba(var(--t-glow-rgb), 0.3));
-}
-.bk__book.is-zoom .bk__tab { display: block; }
-.bk__book.is-zoom .bk__tab[hidden][hidden] { display: none; }
-.bk__tab.is-left { left: -25.52083vw; } /* -490 px: oltre il bordo di sinistra */
-.bk__tab.is-in { /* a 10 px dal centro della pagina */
-  left: 11.97917vw; /* 230 px */
-  width: 14.0625vw; /* 270 px */
-  transition: left 0.6s ease, width 0.6s ease, filter 0.25s ease;
-}
-.bk__tab.is-in.is-left { left: -25.52083vw; }
-.bk__tab:hover,
-.bk__tab:focus-visible { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
-.bk__tab:focus-visible { outline: 2px solid var(--t-bright); }
-.bk__tab::before,
-.bk__tab::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 0.52083vw) 50%, 100% 100%, 0 100%);
-}
-.bk__tab.is-left::before,
-.bk__tab.is-left::after { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0.52083vw 50%); }
-.bk__tab::before { background: var(--tool); }
-.bk__tab::after {
-  inset: 2px;
-  background: var(--leather), var(--cover);
-  background-blend-mode: multiply, normal;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bk__mark,
-  .bk__tab.is-in,
-  .bk__add { transition: none; }
-}
 
 /* ---------- retro del libro ---------- */
 .bk__rear {
