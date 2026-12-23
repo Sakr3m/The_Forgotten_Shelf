@@ -226,7 +226,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 .bk__add[hidden][hidden] { display: none; }
-.bk__book.is-zoom .bk__add { left: 20.83333vw; } /* Modalità lettura: nell'angolo, 10 px dal bordo esterno */
+.bk__book.is-zoom .bk__add { top: 0.52083vw; left: 20.83333vw; } /* Modalità lettura: nell'angolo, a 10 px dal bordo alto e da quello esterno del foglio */
 .bk__add:hover,
 .bk__add:focus-visible { opacity: 1; transform: scale(1.08); }
 .bk__add svg { width: 0.78125vw; height: 0.78125vw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
