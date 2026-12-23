@@ -22,20 +22,30 @@
   height: 44.27083vw; /* 850 px */
   max-height: calc(100vh - 3.38542vw); /* 65 px: solo su finestre molto basse: allora il testo scorre */
   background: radial-gradient(ellipse at 50% 0%, rgba(var(--t-glow-rgb), 0.16), transparent 65%), #0b0b0e;
-  border: 2px solid var(--t-edge);
-  box-shadow: 0 0 3.125vw rgba(var(--t-glow-rgb), 0.22), inset 0 0 3.125vw rgba(var(--t-glow-rgb), 0.08);
+  border: 2px solid rgba(var(--t-main-rgb), 0.85); /* come l'anta di oggi nell'Agenda */
+  box-shadow: inset 0 0 3.125vw rgba(var(--t-glow-rgb), 0.07), 0 0 2.60417vw rgba(var(--t-glow-rgb), 0.12);
   font-family: "Cormorant Garamond", var(--serif);
   font-weight: 700;
   color: var(--t-text);
   text-align: center;
 }
 
+/* Filetto interno e arabeschi agli angoli: stesse misure dello stile "The Forgotten Shelf" dell'Agenda (agenda/style.css).
+   Grandezza e posizione della maschera vanno insieme: così il disegno cade esattamente sulla linea del bordo. */
+.nt__box::before {
+  content: "";
+  position: absolute;
+  inset: 0.52083vw; /* 10 px */
+  border: 1px solid rgba(var(--t-main-rgb), 0.2);
+  pointer-events: none;
+}
+
 .nt__box::after {
   content: "";
   position: absolute;
   inset: calc(-1.14583vw - 1px);
-  background: var(--t-light);
-  filter: drop-shadow(0 0 0.3em rgba(var(--t-glow-rgb), 0.5));
+  background: rgba(var(--t-main-rgb), 0.95);
+  filter: drop-shadow(0 0 0.26042vw rgba(var(--t-glow-rgb), 0.5));
   pointer-events: none;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 0) scale(-1 1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"),
@@ -47,10 +57,10 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 36) scale(-1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  -webkit-mask-size: 3.125vw 3.125vw;
-  mask-size: 3.125vw 3.125vw;
-  -webkit-mask-position: left 0.9375vw top 0.9375vw, right 0.9375vw top 0.9375vw, left 0.9375vw bottom 0.9375vw, right 0.9375vw bottom 0.9375vw;
-  mask-position: left 0.9375vw top 0.9375vw, right 0.9375vw top 0.9375vw, left 0.9375vw bottom 0.9375vw, right 0.9375vw bottom 0.9375vw;
+  -webkit-mask-size: 2.17014vw 2.17014vw;
+  mask-size: 2.17014vw 2.17014vw;
+  -webkit-mask-position: left 0.90469vw top 0.90469vw, right 0.90469vw top 0.90469vw, left 0.90469vw bottom 0.90469vw, right 0.90469vw bottom 0.90469vw;
+  mask-position: left 0.90469vw top 0.90469vw, right 0.90469vw top 0.90469vw, left 0.90469vw bottom 0.90469vw, right 0.90469vw bottom 0.90469vw;
 }
 
 /* Stacco tondo nella cornice attorno ai due pallini accesi (70 px: 10 px di respiro). Sta sotto i pallini ed è pieno, così la
