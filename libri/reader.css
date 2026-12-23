@@ -221,23 +221,27 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__add:focus-visible { opacity: 1; transform: scale(1.08); }
 .bk__add svg { width: 0.78125vw; height: 0.78125vw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 
-/* il nastro: del colore della copertina, con il filetto dei fregi e la coda di rondine in cima; sporge di 100 px.
-   --bm-out lo cambia script.js in Modalità lettura */
+/* il nastro: del colore della copertina, con il filetto dei fregi e la coda di rondine in cima; sporge di 50 px.
+   Sulla sua pagina scende fino all'ultima riga (--bm-in, misurata da reader.js). --bm-out lo cambia script.js in Modalità lettura */
 .bk__mark {
   position: absolute;
-  top: calc(-1 * var(--bm-out, 5.20833vw));
-  left: 0.52083vw;                                 /* come il "+" */
-  width: 1.5625vw;                                 /* 30 px */
-  height: calc(var(--bm-out, 5.20833vw) + 0.52083vw); /* fino al bordo dei fogli */
+  top: calc(-1 * var(--bm-out, 2.60417vw));
+  left: 0.78125vw;                                 /* 15 px: centrato sotto il "+" */
+  width: 1.04167vw;                                /* 20 px */
+  height: calc(var(--bm-out, 2.60417vw) + 0.52083vw); /* fino al bordo dei fogli */
   padding: 0;
   background: none;
   border: 0;
   cursor: pointer;
   filter: drop-shadow(0 0 0.41667vw rgba(var(--t-glow-rgb), 0.3));
-  transition: left 0.95s cubic-bezier(0.42, 0.05, 0.25, 1), height 0.35s ease, filter 0.25s ease, visibility 0s;
+  transition: left 0.75s cubic-bezier(0.42, 0.05, 0.25, 1) 0.2s, height 0.2s ease, filter 0.25s ease, visibility 0s;
 }
-.bk__mark.is-left { left: -2.08333vw; }            /* -40 px: stessa distanza dalla costola, sulla pagina di sinistra */
-.bk__mark.is-in { z-index: 1; height: calc(var(--bm-out, 5.20833vw) + 2.34375vw); } /* scende sul foglio di 35 px, sopra il testo */
+.bk__mark.is-left { left: -1.82292vw; }            /* -35 px: stessa distanza dalla costola, sulla pagina di sinistra */
+.bk__mark.is-in { /* scende sul foglio, accanto al testo */
+  z-index: 1;
+  height: calc(var(--bm-out, 2.60417vw) + var(--bm-in, 2.60417vw));
+  transition: left 0.75s cubic-bezier(0.42, 0.05, 0.25, 1), height 0.6s ease, filter 0.25s ease, visibility 0s;
+}
 .bk__mark:hover,
 .bk__mark:focus-visible { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
 .bk__mark:focus-visible { outline: 2px solid var(--t-bright); }
@@ -247,7 +251,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   content: "";
   position: absolute;
   inset: 0;
-  clip-path: polygon(0 0, 50% 0.625vw, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 50% 0.52083vw, 100% 0, 100% 100%, 0 100%);
 }
 .bk__mark::before { background: var(--tool); }
 .bk__mark::after {

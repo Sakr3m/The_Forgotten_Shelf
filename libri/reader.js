@@ -107,6 +107,8 @@ window.TFS_BOOK = function (o) {
     var line = parseFloat(getComputedStyle(box).lineHeight);
     var page = [];
     var limit = room; // altezza concessa alla pagina che si sta riempiendo
+    // il segnalibro, sulla sua pagina, arriva dove finisce l'ultima riga di una pagina piena
+    book.style.setProperty("--bm-in", parseFloat(getComputedStyle(box).top) + Math.floor(room / line + 0.05) * line + "px");
 
     // righe di un paragrafo preso da solo
     function lines(part) {
@@ -334,6 +336,8 @@ window.TFS_BOOK = function (o) {
   });
 
   ribbon.addEventListener("click", function (e) {
+    // sul foglio il nastro è lungo: lì un clic volta pagina come ovunque; si toglie solo dalla parte che sporge
+    if (e.detail && ribbon.classList.contains("is-here") && e.clientY > book.getBoundingClientRect().top) return;
     e.stopPropagation();
     if (busy || !o.active()) return;
     var keys = o.current();
