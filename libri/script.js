@@ -214,8 +214,8 @@
     active: function () { return entered && !page.classList.contains("is-intro"); }
   });
 
-  /* ----- Modalità lettura: sparisce tutto quello che sta attorno al libro (../js/reading.js) e il libro si ingrandisce
-     fino a stare a 25 px esatti dal bordo di sopra e da quello di sotto, al centro dello schermo, in 1 s ----- */
+  /* ----- Modalità lettura: sparisce tutto quello che sta attorno al libro (../js/reading.js; un clic sul vuoto
+     torna alla vista normale) e il libro si ingrandisce fino a stare a 25 px esatti dal bordo di sopra e da quello di sotto, al centro dello schermo, in 1 s ----- */
   var readOn = false;
   function zoomBook() {
     var f = 1, dy = 0;
@@ -263,6 +263,14 @@
     sideKeys: { toLeft: "bk.listToLeft", toRight: "bk.listToRight" },
     look: function () { return tr(PAPERS[paper]) + " - " + (quotesNow() === "angle" ? "\u00ab \u00bb" : "\u201c \u201d"); },
     quietKey: "bk.readOn",
+    // il libro a schermo: da aperto il piatto girato sporge a sinistra del riquadro di .bk__book
+    inReader: function (x, y) {
+      return [book, book.querySelector(".bk__flip"), book.querySelector(".bk__rear")].some(function (n) {
+        if (getComputedStyle(n).visibility === "hidden") return false;
+        var r = n.getBoundingClientRect();
+        return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      });
+    },
     onQuiet: function (on) { readOn = on; zoomBook(); }
   });
   ["pointerenter", "pointerleave", "focusin", "focusout"].forEach(function (type) {

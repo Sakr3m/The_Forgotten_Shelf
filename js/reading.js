@@ -97,6 +97,9 @@
        look: function,                           // facoltativo: cosa dire sotto i pallini al posto della grandezza del testo
        quietKey: chiave,                         // facoltativo: nome dell'interruttore quando è acceso (di base rb.quiet)
        onQuiet: function (acceso)                // facoltativo: chiamata a ogni cambio dell'interruttore (e quando si chiama applyQuiet)
+       inReader: function (x, y)                 // facoltativo: il punto è sul testo? Se c'è, le zone non ricompaiono al passaggio del
+                                                 // mouse: un clic sul vuoto torna alla vista normale (l'interruttore resta acceso)
+                                                 // e un altro clic sul vuoto torna in lettura, come lo zoom dell'Agenda
      }
      Senza il ventaglio della grandezza (<page>-zoom) o l'interruttore dei lati (<page>-side) la pagina può fare a meno di quelle parti
      (es. Libri: solo l'interruttore). */
@@ -112,6 +115,7 @@
     var sideBtn = id("side");
     var zoom = "1";
     var quiet = false;
+    var relaxed = false; // solo con inReader: interruttore acceso ma vista normale, dopo un clic sul vuoto
     var mouse = null; // ultima posizione del mouse
     var pressed = false; // si sta trascinando qualcosa: non far sparire niente
 
@@ -206,10 +210,10 @@
     }
 
     function updateZones() {
-      if (!quiet || !o.entered() || pressed) return;
+      if (!quiet || relaxed || !o.entered() || pressed) return;
       zones.forEach(function (selector) {
         var nodes = Array.prototype.slice.call(document.querySelectorAll(selector));
-        var keep = over(nodes) || nodes.some(function (n) {
+        var keep = (!o.inReader && over(nodes)) || nodes.some(function (n) {
           return n.matches(":focus-visible") || n.querySelector(":focus-visible") || n.querySelector("[aria-expanded=true]");
         });
         nodes.forEach(function (n) {
@@ -221,13 +225,14 @@
 
     function applyQuiet() {
       quietBtn.setAttribute("aria-pressed", quiet ? "true" : "false");
-      if (o.onQuiet) o.onQuiet(quiet);
+      var on = quiet && !relaxed;
+      if (o.onQuiet) o.onQuiet(on);
       lookName();
-      if (quiet) { updateZones(); return; }
+      if (on) { updateZones(); return; }
       var calm = Array.prototype.slice.call(document.querySelectorAll("." + calmClass));
       calm.forEach(function (n) { n.classList.remove("is-away"); });
       window.setTimeout(function () {
-        if (!quiet) calm.forEach(function (n) { n.classList.remove(calmClass); });
+        if (!quiet || relaxed) calm.forEach(function (n) { n.classList.remove(calmClass); });
       }, 600);
     }
 
@@ -246,9 +251,28 @@
 
     quietBtn.addEventListener("click", function () {
       quiet = !quiet;
+      relaxed = false;
       remember(key("quiet"), quiet ? "1" : "0");
       applyQuiet();
     });
+    if (o.inReader) {
+      // tutto ciò che non è "vuoto": pulsanti, campi, colonne della pagina, guscio del sito
+      var NOT_EMPTY = ["button, a, input, select, textarea, label, form, [role=radio], [role=slider], .wall"].concat(zones).join(", ");
+      var setRelaxed = function (value) { relaxed = value; applyQuiet(); };
+      // in cattura (prima degli altri gestori), così un clic non fa due cose. detail 0 = tasto Invio/Spazio, non è un clic
+      document.addEventListener("click", function (e) {
+        if (!quiet || !o.entered() || !e.detail) return;
+        if (e.target.closest(".tl, .st")) return; // finestre Timeline e Steam
+        if (o.inReader(e.clientX, e.clientY)) return;
+        if (!relaxed) { e.stopPropagation(); e.preventDefault(); setRelaxed(true); }
+        else if (!e.target.closest(NOT_EMPTY)) setRelaxed(false);
+      }, true);
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape" || !quiet || relaxed || !o.entered()) return;
+        e.stopPropagation(); // il primo Esc rimpicciolisce soltanto: non chiude anche il libro
+        setRelaxed(true);
+      }, true);
+    }
     if (fan) fan.addEventListener("click", function (e) {
       var b = e.target.closest("." + o.page + "__size");
       if (b) setZoom(b.getAttribute("data-zoom"), true);
