@@ -564,6 +564,7 @@ window.TFS_I18N.strings["de"] = {
   "wall.label": "Wunschwand",
   "home.label": "Startseite",
   "notice.label": "Hinweis",
+  "notice.text": "The Forgotten Shelf wächst Stück für Stück. Unterstütze das Projekt mit einem Kaffee und hilf mit, das Kommende entstehen zu lassen.",
   "info.label": "Informationen",
   "info.hint": "Halte die Maus 1,5 Sekunden auf einem Element, um zu erfahren, wozu es dient.",
   "info.music": "Musikplayer: Er zeigt den aktuellen Titel an. Springe mit der Leiste im Titel, wechsle zum vorherigen oder nächsten, schalte zwischen der gesungenen und der instrumentalen Version um, starte oder pausiere die Musik und stelle die Lautstärke ein. Die Nadel oben links hält die Musik, wenn sie aktiv ist, auch beim Wechsel der Seite oder des Browser-Tabs am Laufen.",

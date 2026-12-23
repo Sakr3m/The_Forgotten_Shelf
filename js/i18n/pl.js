@@ -564,6 +564,7 @@ window.TFS_I18N.strings["pl"] = {
   "wall.label": "Ściana Życzeń",
   "home.label": "Strona główna",
   "notice.label": "Ogłoszenie",
+  "notice.text": "The Forgotten Shelf rośnie krok po kroku. Wesprzyj projekt kawą i pomóż powołać do życia to, co dopiero nadejdzie.",
   "info.label": "Informacje",
   "info.hint": "Przytrzymaj mysz na elemencie przez 1,5 sekundy, aby dowiedzieć się, do czego służy.",
   "info.music": "Odtwarzacz muzyki: pokazuje bieżący utwór. Przewijaj utwór paskiem, przechodź do poprzedniego lub następnego, przełączaj między wersją śpiewaną a instrumentalną, włączaj i zatrzymuj muzykę oraz reguluj głośność. Pinezka w lewym górnym rogu, gdy jest włączona, podtrzymuje muzykę po zmianie strony lub karty przeglądarki.",

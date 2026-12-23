@@ -564,6 +564,7 @@ window.TFS_I18N.strings["es"] = {
   "wall.label": "Muro de Deseos",
   "home.label": "Inicio",
   "notice.label": "Aviso",
+  "notice.text": "The Forgotten Shelf crece pieza a pieza. Apoya el proyecto con un café y ayuda a dar vida a lo que vendrá.",
   "info.label": "Información",
   "info.hint": "Mantén el ratón 1,5 segundos sobre un elemento para saber para qué sirve.",
   "info.music": "Reproductor de música: muestra la pista en curso. Muévete por la pista con la barra, pasa a la anterior o a la siguiente, alterna entre la versión cantada y la instrumental, pon en marcha o pausa la música y ajusta el volumen. La chincheta de arriba a la izquierda, si está activa, mantiene la música al cambiar de página o de pestaña del navegador.",

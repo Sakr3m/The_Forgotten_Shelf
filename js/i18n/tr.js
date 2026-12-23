@@ -564,6 +564,7 @@ window.TFS_I18N.strings["tr"] = {
   "wall.label": "Dilek Duvarı",
   "home.label": "Ana sayfa",
   "notice.label": "Duyuru",
+  "notice.text": "The Forgotten Shelf parça parça büyüyor. Projeyi bir kahveyle destekle ve sırada olanların hayat bulmasına yardım et.",
   "info.label": "Bilgi",
   "info.hint": "Ne işe yaradığını öğrenmek için fareyi bir öğenin üzerinde 1,5 saniye tut.",
   "info.music": "Müzik çalar: çalan parçayı gösterir. Çubukla parçada ilerle, önceki ya da sonraki parçaya geç, sözlü ve enstrümantal sürüm arasında geçiş yap, müziği başlat veya durdur ve sesi ayarla. Sol üstteki iğne açıksa, sayfa ya da tarayıcı sekmesi değiştirsen de müzik çalmaya devam eder.",

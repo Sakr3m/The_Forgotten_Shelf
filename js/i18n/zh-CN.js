@@ -564,6 +564,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "wall.label": "心愿墙",
   "home.label": "主页",
   "notice.label": "公告",
+  "notice.text": "The Forgotten Shelf 正在一点一点成长。请用一杯咖啡支持这个项目，帮助接下来的内容诞生。",
   "info.label": "信息",
   "info.hint": "把鼠标在元素上停留1.5秒，就能了解它的作用。",
   "info.music": "音乐播放器：显示当前曲目。可用进度条在曲目中跳转，切换上一首或下一首，在演唱版与纯音乐版之间切换，播放或暂停，并调节音量。左上角的图钉开启后，切换页面或浏览器标签页时音乐会继续播放。",

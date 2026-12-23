@@ -564,6 +564,7 @@ window.TFS_I18N.strings["pt"] = {
   "wall.label": "Mural dos Desejos",
   "home.label": "Início",
   "notice.label": "Aviso",
+  "notice.text": "The Forgotten Shelf cresce uma peça de cada vez. Apoie o projeto com um café e ajude a dar vida ao que está por vir.",
   "info.label": "Informações",
   "info.hint": "Mantém o rato 1,5 segundos sobre um elemento para descobrires para que serve.",
   "info.music": "Leitor de música: mostra a faixa atual. Move-te pela faixa com a barra, passa à anterior ou à seguinte, alterna entre a versão cantada e a instrumental, inicia ou pausa a música e ajusta o volume. O alfinete no canto superior esquerdo, se estiver ativo, mantém a música a tocar ao mudares de página ou de separador do navegador.",

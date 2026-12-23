@@ -79,7 +79,7 @@
 
   // A destra di Ko-fi: nelle pagine interne il pallino Home, che porta alla schermata iniziale (index.html).
   // Nella schermata iniziale, al suo posto, il pallino Avviso: la campanella sfuma di continuo in una fiamma (css/round-links.css).
-  // Il riquadro che dovrà aprire è ancora da scrivere: per ora il click non fa nulla.
+  // Il click apre la finestra Avviso (js/notice.js).
   var homeLink = isPage
     ? '<a class="round-link round-link--home" id="home-link" href="' + base + 'index.html" data-i18n-label="home.label"><svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg></a>'
     : [

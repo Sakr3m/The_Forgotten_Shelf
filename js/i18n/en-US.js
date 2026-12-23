@@ -565,6 +565,7 @@ window.TFS_I18N.strings["en-US"] = {
   "wall.label": "Wall of Wishes",
   "home.label": "Home",
   "notice.label": "Notice",
+  "notice.text": "The Forgotten Shelf grows one piece at a time. Support the project with a coffee and help bring what comes next to life.",
   "info.label": "Information",
   "info.hint": "Keep the mouse on an element for 1.5 seconds to find out what it does.",
   "info.music": "Music player: it shows the current track. Move around the track with the bar, skip to the previous or next one, switch between the sung and instrumental versions, play or pause, and adjust the volume. The pin at the top left, when on, keeps the music going when you change page or browser tab.",

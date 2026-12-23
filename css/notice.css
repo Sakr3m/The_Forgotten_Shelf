@@ -1,0 +1,74 @@
+/* Finestra Avviso: riquadro grande ma non a tutta pagina, sopra la pagina scurita (velo scuro senza sfocatura, come in Agenda).
+   Logica in js/notice.js. Misure a 1920 in vw. */
+
+.nt {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.94);
+}
+
+.nt__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 52.08333vw;  /* 1000 px */
+  height: 33.85417vw; /* 650 px */
+  max-height: calc(100vh - 10.41667vw); /* 100 px sopra e sotto */
+  padding: 2.08333vw 3.125vw; /* 40 px 60 px */
+  background: #0b0b0e;
+  border: 2px solid var(--t-edge);
+  border-radius: 0.52083vw;
+  font-family: "Cormorant Garamond", var(--serif);
+  font-weight: 700;
+  color: var(--t-text);
+  text-align: center;
+}
+
+.nt__box:focus {
+  outline: none;
+}
+
+.nt__title {
+  margin: 0;
+  font-size: 1.5625vw; /* 30 px */
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nt__body {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.nt__text {
+  max-width: 36.45833vw; /* 700 px */
+  margin: 0 0 1.04167vw;
+  font-size: 1.04167vw; /* 20 px */
+  line-height: 1.5;
+}
+
+.nt__coffee {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.60417vw; /* 50 px */
+  height: 2.60417vw;
+  color: var(--t-bright);
+  border: 2px solid var(--t-light);
+  border-radius: 50%;
+  box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35);
+  transition: transform 0.25s ease;
+}
+
+.nt__coffee:hover,
+.nt__coffee:focus-visible {
+  transform: scale(1.05);
+  outline: none;
+}
