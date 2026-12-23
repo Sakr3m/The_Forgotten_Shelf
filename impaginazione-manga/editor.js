@@ -3,7 +3,7 @@
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
 
-  var M = window.TFS_MANGA, store = window.TFS_STORE;
+  var M = window.TFS_MANGA, store = window.TFS_STORE, V = window.TFS_MANGA_VIEW;
   var KEY = "manga:project", ASSET = "manga:asset:";
   var page = document.getElementById("page");
   var stage = document.getElementById("im-stage");
@@ -22,6 +22,7 @@
   // strumenti: select (vignette e balloon), pan (solo immagini), shape, cut, draw, image (carica nelle vignette vuote)
   var tool = "select", sel = null, drag = null, undo = [], redo = [], penSeen = 0;
   var fingers = {}, pinch = null, reach = 28; // dita appoggiate, ingrandimento a due dita, quanto vicino bisogna toccare una maniglia
+  var hand = false, space = false, over = false; // "Sposta foglio" acceso, barra spaziatrice giù, mouse sulla tela
   var brush = "pencil", ink = "#000000";
   var F = window.TFS_MANGA_FONTS, lastFont = { comic: "comic", story: "story", action: "action" }, fontAsked = null;
   var SIZE = { pencil: 1, pen: 0.8, ink: 1.2, brush: 2.5, marker: 4, tone: 8, white: 2.5 };
@@ -66,8 +67,7 @@
     pending = true;
     requestAnimationFrame(function () {
       pending = false;
-      var k = canvas.width / M.W;
-      g.setTransform(k, 0, 0, k, 0, 0);
+      V.apply(g, canvas);
       M.page(g, cur(), { images: images });
       // se un carattere sta ancora arrivando, appena c'è si ridisegna (una volta sola per ogni testo)
       var key = JSON.stringify(cur().balloons), wait = key !== fontAsked && F.load(cur().balloons);
@@ -79,9 +79,9 @@
   function handle(p) {
     g.fillStyle = "#e0a52e";
     g.strokeStyle = "#000";
-    g.lineWidth = 2;
+    g.lineWidth = 2 / V.zoom();
     g.beginPath();
-    g.arc(p[0], p[1], 12, 0, 7);
+    g.arc(p[0], p[1], 12 / V.zoom(), 0, 7); // le maniglie restano della stessa grandezza anche a foglio ingrandito
     g.fill();
     g.stroke();
   }
@@ -141,16 +141,9 @@
     }
   }
 
+  function holder() { return document.getElementById("im-frame").parentNode; }
   function fit() {
-    var holder = document.getElementById("im-frame").parentNode;
-    var w = holder.clientWidth, h = holder.clientHeight;
-    var k = Math.min(w / M.W, h / M.H);
-    if (!(k > 0)) return;
-    canvas.style.width = Math.floor(M.W * k) + "px";
-    canvas.style.height = Math.floor(M.H * k) + "px";
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.floor(M.W * k * dpr);
-    canvas.height = Math.floor(M.H * k * dpr);
+    V.fit(canvas, holder());
     redraw();
   }
   window.addEventListener("resize", fit);
@@ -159,7 +152,14 @@
   var listeners = [];
   function sync() {
     if (!project) return;
-    canvas.setAttribute("data-tool", editing() ? tool : "view");
+    canvas.setAttribute("data-tool", editing() ? (hand || space ? "pan" : tool) : "view");
+    document.getElementById("im-zoomout").disabled = V.zoom() <= 1;
+    document.getElementById("im-zoomfit").disabled = V.zoom() <= 1;
+    document.getElementById("im-zoomin").disabled = V.atMax();
+    if (V.zoom() <= 1) hand = false;
+    var handButton = document.getElementById("im-hand");
+    handButton.disabled = V.zoom() <= 1;
+    handButton.setAttribute("aria-pressed", hand);
     each("button[data-tool]", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === tool); });
     each("[data-brush]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-brush") === brush); });
     each("[data-ink]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-ink") === ink); });
@@ -178,25 +178,73 @@
 
   function setTool(next) {
     reset();
+    hand = false;
     tool = next;
     sync(); redraw();
   }
 
   // ---------- annulla e ripristina ----------
-  function record() { return { page: project.page, data: JSON.stringify(cur()) }; }
-  function snapshot() {
-    undo.push(record());
+  // Ogni voce dice cosa fare: rimettere una tavola com'era, rimetterne o toglierne una, spostarla, specchiare tutto.
+  // Eseguendola si ottiene la voce contraria, che va nell'altra pila.
+  function record() { return { op: "set", page: project.page, data: JSON.stringify(cur()) }; }
+  function push(entry) {
+    undo.push(entry);
     redo = [];
     if (undo.length > 40) undo.shift();
   }
+  function snapshot() { push(record()); }
+  function mirror() { // verso di lettura: si specchiano tutte le tavole
+    project.rtl = !project.rtl;
+    function flip(q) { return [M.W - q[0], q[1]]; }
+    project.pages.forEach(function (pg) {
+      pg.panels.forEach(function (p) {
+        p.pts = p.pts.map(flip).reverse();
+        if (p.img) p.img.x = M.W - p.img.x;
+      });
+      pg.balloons.forEach(function (b) { b.x = M.W - b.x; if (b.tail) b.tail = flip(b.tail); });
+      pg.strokes.forEach(function (st) { st.p.forEach(function (q) { q[0] = M.W - q[0]; }); });
+    });
+  }
+  function apply(u) {
+    var list = project.pages, was = project.page;
+    if (u.op === "set") {
+      var before = { op: "set", page: u.page, data: JSON.stringify(list[u.page]) };
+      list[u.page] = JSON.parse(u.data);
+      project.page = u.page;
+      return before;
+    }
+    if (u.op === "insert") {
+      list.splice(u.page, 0, JSON.parse(u.data));
+      project.page = u.page;
+      return { op: "remove", page: u.page, back: was };
+    }
+    if (u.op === "remove") {
+      var data = JSON.stringify(list.splice(u.page, 1)[0]);
+      project.page = Math.max(0, Math.min(list.length - 1, u.back === undefined ? u.page : u.back));
+      return { op: "insert", page: u.page, data: data };
+    }
+    if (u.op === "move") {
+      list.splice(u.to, 0, list.splice(u.from, 1)[0]);
+      project.page = u.to;
+      return { op: "move", from: u.to, to: u.from };
+    }
+    mirror();
+    return { op: "dir" };
+  }
+  // un'operazione sulle pagine fatta dalla schermata di base: si esegue e si ricorda
+  function run(u) {
+    reset();
+    V.reset();
+    push(apply(u));
+  }
   function travel(from, to) {
     var u = from.pop();
-    if (!u || u.page >= project.pages.length) return;
+    if (!u) return;
+    var was = cur();
     reset();
-    project.page = u.page;
-    to.push(record());
-    project.pages[u.page] = JSON.parse(u.data);
-    save(); sync(); redraw();
+    to.push(apply(u));
+    if (cur() !== was && u.op !== "set") V.reset();
+    save(); sync(); fit();
   }
   function forget() { undo = []; redo = []; }
 
@@ -207,12 +255,12 @@
     text.value = b.text;
     textSize.value = b.size;
     showFont(b);
-    var k = canvas.clientWidth / M.W;
-    var x = Math.max(0, Math.min(canvas.clientWidth - box.offsetWidth, b.x * k - box.offsetWidth / 2));
-    var y = (b.y + b.h / 2) * k + 20;
-    if (y + box.offsetHeight > canvas.clientHeight) y = (b.y - b.h / 2) * k - box.offsetHeight - 20;
+    var under = V.place(b.x, b.y + b.h / 2), above = V.place(b.x, b.y - b.h / 2);
+    var x = Math.max(0, Math.min(canvas.clientWidth - box.offsetWidth, under[0] - box.offsetWidth / 2));
+    var y = under[1] + 20;
+    if (y + box.offsetHeight > canvas.clientHeight) y = above[1] - box.offsetHeight - 20;
     box.style.left = x + "px";
-    box.style.top = Math.max(0, y) + "px";
+    box.style.top = Math.max(0, Math.min(canvas.clientHeight - box.offsetHeight, y)) + "px";
     redraw();
   }
   function closeText() { box.hidden = true; }
@@ -237,9 +285,9 @@
   document.getElementById("im-textok").addEventListener("click", function () { closeText(); sel = null; redraw(); });
 
   // ---------- puntatore ----------
-  function point(e) {
-    var r = canvas.getBoundingClientRect();
-    return [Math.round((e.clientX - r.left) * M.W / r.width), Math.round((e.clientY - r.top) * M.H / r.height)];
+  function point(e) { // con un decimale: a foglio ingrandito i tratti restano morbidi
+    var p = V.point(canvas, e.clientX, e.clientY);
+    return [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10];
   }
   function force(e) { return e.pointerType === "pen" && e.pressure ? Math.round((0.3 + e.pressure * 1.2) * 100) / 100 : 1; }
   function near(p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1]) < reach; }
@@ -280,8 +328,8 @@
     }
     drag = null;
   }
-  function span() { // distanza e punto di mezzo fra le due dita
-    var k = Object.keys(fingers), a = fingers[k[0]], b = fingers[k[1]];
+  function span(at) { // distanza e punto di mezzo fra le due dita: sulla tavola (at = "p") o sullo schermo ("c")
+    var k = Object.keys(fingers), a = fingers[k[0]][at], b = fingers[k[1]][at];
     return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 };
   }
 
@@ -295,11 +343,11 @@
     if (!project || !editing()) return;
     if (e.pointerType === "touch") {
       if (Date.now() - penSeen < 1500) return; // il palmo appoggiato non disegna
-      fingers[e.pointerId] = point(e);
-      // con "Sposta immagine", due dita ingrandiscono e spostano l'immagine nella vignetta
-      if (tool === "pan" && Object.keys(fingers).length === 2) {
-        var m = span(), under = panelAt([m.x, m.y]);
-        if (under && under.img) {
+      fingers[e.pointerId] = { p: point(e), c: [e.clientX, e.clientY] };
+      // con "Sposta immagine", due dita ingrandiscono e spostano l'immagine nella vignetta; se no, il foglio
+      if (Object.keys(fingers).length === 2) {
+        var m = span("p"), under = panelAt([m.x, m.y]);
+        if (tool === "pan" && !hand && under && under.img) {
           e.preventDefault();
           drop();
           canvas.setPointerCapture(e.pointerId);
@@ -308,23 +356,36 @@
           redraw();
           return;
         }
+        e.preventDefault();
+        drop();
+        canvas.setPointerCapture(e.pointerId);
+        pinch = { sheet: true, at: span("c"), moved: false };
+        return;
       }
     }
     if (drag || pinch) return;
-    reach = e.pointerType === "mouse" ? 28 : 40;
+    if ((hand || space) && e.button < 2) { // si sposta il foglio
+      e.preventDefault();
+      closeFlys();
+      closeText();
+      canvas.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, view: [e.clientX, e.clientY] };
+      return;
+    }
+    reach = (e.pointerType === "mouse" ? 28 : 40) / V.zoom();
     var rubber = e.button === 5 || !!(e.buttons & 32); // pennino girato dalla parte della gomma
-    var hand = e.button === 1 || e.button === 2;       // tasto del pennino, tasto destro o rotella: si sposta l'immagine
-    if (e.button !== 0 && !rubber && !hand) return;
+    var side = e.button === 1 || e.button === 2;       // tasto del pennino, tasto destro o rotella: si sposta l'immagine
+    if (e.button !== 0 && !rubber && !side) return;
     e.preventDefault();
     closeFlys();
-    var p = point(e), now = hand ? "pan" : rubber ? "draw" : tool;
+    var p = point(e), now = side ? "pan" : rubber ? "draw" : tool;
     canvas.setPointerCapture(e.pointerId);
     closeText();
     if (now === "select" || now === "pan" || now === "image") {
       var hit = pick(p);
       if (!hit) { sel = null; redraw(); return; }
       sel = hit.b ? { balloon: hit.b } : { panel: hit.panel };
-      drag = { id: e.pointerId, kind: hit.kind, hit: hit, at: p, start: p, moved: false, hand: hand };
+      drag = { id: e.pointerId, kind: hit.kind, hit: hit, at: p, start: p, moved: false, hand: side };
     } else if (now === "shape") {
       sel = null;
       drag = { id: e.pointerId, trace: [p] };
@@ -347,10 +408,18 @@
 
   canvas.addEventListener("pointermove", function (e) {
     if (e.pointerType === "pen") penSeen = Date.now();
-    if (e.pointerType === "touch" && fingers[e.pointerId]) fingers[e.pointerId] = point(e);
+    if (e.pointerType === "touch" && fingers[e.pointerId]) fingers[e.pointerId] = { p: point(e), c: [e.clientX, e.clientY] };
     if (pinch) {
       if (e.pointerType !== "touch" || Object.keys(fingers).length < 2) return;
-      var m = span(), img = pinch.q.img;
+      if (pinch.sheet) {
+        var n = span("c");
+        V.pan(canvas, n.x - pinch.at.x, n.y - pinch.at.y);
+        V.zoomAt(canvas, holder(), n.d / pinch.at.d, n.x, n.y);
+        pinch.at = n;
+        sync(); redraw();
+        return;
+      }
+      var m = span("p"), img = pinch.q.img;
       if (!pinch.moved) { snapshot(); pinch.moved = true; }
       img.x += m.x - pinch.at.x;
       img.y += m.y - pinch.at.y;
@@ -362,13 +431,19 @@
       return;
     }
     if (!drag || e.pointerId !== drag.id) return;
+    if (drag.view) {
+      V.pan(canvas, e.clientX - drag.view[0], e.clientY - drag.view[1]);
+      drag.view = [e.clientX, e.clientY];
+      redraw();
+      return;
+    }
     var p = point(e);
     if (drag.stroke) {
       // il pennino manda molti più segnali di quanti ne arrivino qui: si recuperano tutti, così le curve restano tonde
       var all = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
       (all.length ? all : [e]).forEach(function (ev) {
         var q = point(ev), list = drag.stroke.p, last = list[list.length - 1];
-        if (Math.hypot(q[0] - last[0], q[1] - last[1]) >= 2) list.push([q[0], q[1], force(ev)]);
+        if (Math.hypot(q[0] - last[0], q[1] - last[1]) >= 2 / V.zoom()) list.push([q[0], q[1], force(ev)]);
       });
     }
     else if (drag.trace) drag.trace.push(p);
@@ -384,7 +459,7 @@
       if (moving === "image") return; // qui si caricano soltanto le immagini
       if (moving === "pan" && (!q || !q.img)) return; // si sposta solo un'immagine
       if (!drag.moved) {
-        if (Math.hypot(p[0] - drag.start[0], p[1] - drag.start[1]) < 6) return;
+        if (Math.hypot(p[0] - drag.start[0], p[1] - drag.start[1]) < 6 / V.zoom()) return;
         drag.moved = true;
         snapshot();
       }
@@ -468,14 +543,47 @@
     q.img.s = Math.max(0.05, Math.min(10, q.img.s * k));
     save(); redraw();
   }
-  canvas.addEventListener("wheel", function (e) {
-    if (!project || !editing() || tool !== "pan") return;
-    var q = panelAt(point(e));
-    if (!q || !q.img) return;
+  canvas.addEventListener("wheel", function (e) { // rotella: l'immagine (con "Sposta immagine", sopra un'immagine) o il foglio
+    if (!project || !editing()) return;
     e.preventDefault();
-    sel = { panel: q };
-    zoom(q, e.deltaY < 0 ? 1.06 : 1 / 1.06);
+    var q = tool === "pan" && !hand && !e.ctrlKey && panelAt(point(e));
+    if (q && q.img) {
+      sel = { panel: q };
+      zoom(q, e.deltaY < 0 ? 1.06 : 1 / 1.06);
+    } else zoomSheet(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX, e.clientY);
   }, { passive: false });
+
+  // ---------- ingrandimento del foglio ----------
+  function zoomSheet(factor, cx, cy) {
+    if (drag || pinch) return;
+    closeText();
+    V.zoomAt(canvas, holder(), factor, cx, cy);
+    sync(); redraw();
+  }
+  document.getElementById("im-zoomin").addEventListener("click", function () { if (project) zoomSheet(1.4); });
+  document.getElementById("im-zoomout").addEventListener("click", function () { if (project) zoomSheet(1 / 1.4); });
+  document.getElementById("im-zoomfit").addEventListener("click", function () {
+    if (!project) return;
+    closeText();
+    V.reset();
+    sync(); fit();
+  });
+  document.getElementById("im-hand").addEventListener("click", function () {
+    if (!project) return;
+    closeText();
+    hand = !hand;
+    sync();
+  });
+  canvas.addEventListener("pointerenter", function () { over = true; });
+  canvas.addEventListener("pointerleave", function () { over = false; });
+  // tenendo la barra spaziatrice, con il mouse sul foglio ingrandito, si trascina il foglio
+  document.addEventListener("keyup", function (e) {
+    if (e.key !== " " || !space) return;
+    e.preventDefault();
+    space = false;
+    sync();
+  });
+  window.addEventListener("blur", function () { if (space) { space = false; sync(); } });
 
   // ---------- comandi ----------
   var ask = document.getElementById("im-ask"), answer = null;
@@ -537,6 +645,11 @@
       var bw = wide ? 360 : flat ? 320 : 280, bh = flat ? 100 : wide ? 150 : 180;
       var x = Math.round(r.x + r.w / 2), y = Math.round(r.y + Math.min(r.h / 2, 160));
       var item = { type: type, x: x, y: y, w: bw, h: bh, size: wide ? 80 : 30, text: wide ? "BOOM!" : "...", f: lastFont[F.group(type)] };
+      if (V.zoom() > 1) { // a foglio ingrandito il balloon nasce in mezzo a quello che si sta guardando
+        var mid = canvas.getBoundingClientRect(), seen = point({ clientX: mid.left + mid.width / 2, clientY: mid.top + mid.height / 2 });
+        item.x = x = Math.round(seen[0]);
+        item.y = y = Math.round(seen[1]);
+      }
       if (M.TAILED.indexOf(type) >= 0) item.tail = [x - 60, y + bh / 2 + 70];
       // i balloon si spostano e si scrivono con "sposta vignetta"
       setTool("select");
@@ -590,6 +703,8 @@
     page.classList.toggle("is-full", v);
     reset();
     closeFlys();
+    V.reset();
+    hand = space = false;
     tool = "select";
     sync();
     fit();
@@ -658,11 +773,18 @@
       else setFull(false);
       return;
     }
-    if (e.target === text || !editing()) return;
+    if (e.target === text) return;
+    // Annulla e Ripeti valgono anche dalla schermata di base (una pagina tolta per sbaglio torna)
     var k = e.key.toLowerCase();
     if ((e.ctrlKey || e.metaKey) && (k === "z" || k === "y")) {
+      if (!ask.hidden || !document.getElementById("im-dl").hidden) return;
       e.preventDefault();
       document.getElementById(k === "y" || e.shiftKey ? "im-redo" : "im-undo").click();
+    }
+    if (!editing()) return;
+    if (e.key === " " && over && V.zoom() > 1) {
+      e.preventDefault();
+      if (!space) { space = true; sync(); }
     }
     if (e.key === "Delete") document.getElementById("im-delete").click();
   });
@@ -699,18 +821,19 @@
     emptyPage: emptyPage,
     place: place,
     blank: blank,
-    forget: forget,
+    run: run,
     snapshot: snapshot,
     onSync: function (fn) { listeners.push(fn); },
     // dopo un cambio fatto dalla schermata di base
-    changed: function () { reset(); save(); sync(); redraw(); },
+    changed: function () { reset(); save(); sync(); fit(); },
     // sostituisce il progetto con uno caricato da file (già controllato da files.js)
     replace: function (next, data) {
       reset();
       Object.keys(data).forEach(function (id) { addAsset(id, data[id]); store.set(ASSET + id, data[id]).catch(fail); });
       project = next;
       forget();
-      save(); sync(); redraw();
+      V.reset();
+      save(); sync(); fit();
     }
   };
 })();

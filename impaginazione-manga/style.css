@@ -49,6 +49,7 @@
 .im__canvas[data-tool="cut"], .im__canvas[data-tool="shape"], .im__canvas[data-tool="draw"] { cursor: crosshair; }
 .im__canvas[data-tool="image"] { cursor: pointer; }
 .im__canvas[data-tool="pan"] { cursor: grab; }
+.im__canvas[data-tool="pan"]:active { cursor: grabbing; }
 
 /* spaziature delle opzioni: le stesse di Racconti brevi */
 .im__title, .im__value { margin: 0; font-size: 1.04167vw; line-height: 1.5625vw; white-space: nowrap; color: var(--t-bright); }
@@ -56,6 +57,8 @@
 .im__value { display: flex; justify-content: center; font-style: italic; color: var(--t-text); height: 1.51042vw; margin-top: 0.625vw; }
 .im__big + .im__title { margin-top: 1.14583vw; }
 .im__pals { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.60417vw; margin-top: 1.35417vw; }
+.im__pals--four { display: grid; grid-template-columns: repeat(4, calc(50 * var(--v))); row-gap: calc(20 * var(--v)); }
+.im.is-flipped .im__pals--four { direction: rtl; } /* lati scambiati: chi stava all'esterno resta all'esterno */
 .im__sep { height: 2px; margin: 1.14583vw 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
 
 .im__pal, .im__big, .im__wide {
@@ -134,7 +137,8 @@
 .im.is-full .im__note { display: none; }
 .im__help { display: none; position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; pointer-events: none; font: italic 400 calc(20 * var(--v)) "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); color: rgba(var(--t-text-rgb), 0.8); }
 .im.is-full .im__help { display: block; }
-.im.is-full .im__board { height: calc(100% - 40 * var(--v)); }
+/* il foglio ingrandito si allarga fino a qui, senza finire sotto le colonne e i pulsanti d'angolo */
+.im.is-full .im__board { height: calc(100% - 40 * var(--v)); width: calc(100% - 950 * var(--v)); margin: 0 auto; }
 .im.is-entered.is-swapping .im__stage, .im.is-entered.is-swapping .im__opts { transition: opacity 0.5s ease; pointer-events: none; }
 .im.is-entered.is-swapping.is-out .im__stage, .im.is-entered.is-swapping.is-out .im__opts { opacity: 0; }
 .im__rail { display: none; position: fixed; top: 50%; transform: translateY(-50%); z-index: 51; flex-direction: column; transition: opacity 0.5s ease; font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); }
@@ -232,3 +236,18 @@
 .im__ask { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.75); }
 .im__askbox { max-width: calc(640 * var(--v)); padding: calc(35 * var(--v)) calc(45 * var(--v)); text-align: center; background: #0b0a0d; border: 2px solid var(--t-edge); font: 700 calc(20 * var(--v)) "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); color: var(--t-bright); }
 .im__askbtns { display: flex; justify-content: center; gap: calc(30 * var(--v)); }
+
+/* ---------- scaricare le immagini ---------- */
+.im__ask[hidden] { display: none; }
+.im__askbox.im__dlbox { width: calc(640 * var(--v)); box-sizing: border-box; }
+.im__dlbox p { margin: 0 0 calc(20 * var(--v)); }
+.im__dlbox p.im__dlsize { font-style: italic; color: var(--t-text); }
+.im__dlchoices { display: flex; flex-direction: column; align-items: center; gap: calc(15 * var(--v)); margin-bottom: calc(30 * var(--v)); }
+.im__dlchoices .im__wide { width: calc(400 * var(--v)); }
+.im__dlchoices .im__wide[aria-expanded="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
+.im__dlpages { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; box-sizing: border-box; width: calc(290 * var(--v)); max-height: calc(260 * var(--v)); overflow-y: auto; gap: calc(20 * var(--v)); padding: calc(10 * var(--v)); margin: 0 auto calc(30 * var(--v)); } /* in file da quattro */
+.im__dlpages[hidden] { display: none; }
+.im__dlpages .im__pal { font-size: calc(20 * var(--v)); }
+.im__dlpages .im__pal[aria-pressed="false"] { opacity: 0.55; }
+.im__askbtns .im__wide:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
+.im__askbtns .im__wide[hidden] { display: none; }

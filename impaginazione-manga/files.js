@@ -1,10 +1,11 @@
-/* Impaginazione manga: scarica la tavola, salva e riapre il progetto, ricomincia da capo. */
+/* Impaginazione manga: salva e riapre il progetto, ricomincia da capo (le immagini si scaricano con download.js). */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
 
   var M = window.TFS_MANGA, ED = window.TFS_MANGA_ED;
   var file = document.getElementById("im-file");
 
+  window.TFS_MANGA_SAVEAS = download; // serve anche a download.js
   function download(blob, name) {
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -12,21 +13,6 @@
     a.click();
     window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
-
-  document.getElementById("im-png").addEventListener("click", function () {
-    var p = ED.project();
-    if (!p) return;
-    // prima si aspetta che i caratteri dei balloon ci siano tutti
-    Promise.resolve(window.TFS_MANGA_FONTS.load(p.pages[p.page].balloons)).then(function () {
-      var c = document.createElement("canvas");
-      c.width = M.W * 2;
-      c.height = M.H * 2;
-      var g = c.getContext("2d");
-      g.scale(2, 2);
-      M.page(g, p.pages[p.page], { images: ED.images });
-      c.toBlob(function (blob) { download(blob, "manga-" + (p.page + 1) + ".png"); });
-    });
-  });
 
   document.getElementById("im-save").addEventListener("click", function () {
     var p = ED.project();

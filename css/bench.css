@@ -1,0 +1,41 @@
+/* Gruppi di pulsanti agli angoli alti dei banchi di lavoro (Impaginazione manga, Mappe concettuali, Generatore di mappe).
+   Annulla e Ripeti stanno in alto a destra, alle stesse coordinate in tutte e tre le pagine, qualunque sia la lunghezza delle colonne.
+   Misure riferite a 1920 px: pallini da 50 in colonne da 100, col nome sotto. */
+.tfs-corner {
+  --v: 0.0520833vw;
+  display: none;
+  position: fixed;
+  top: calc(75 * var(--v));
+  z-index: 51;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(100 * var(--v));
+  column-gap: calc(10 * var(--v));
+  justify-items: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  text-align: center;
+  transition: opacity 0.5s ease;
+}
+/* la colonna è larga 100 e il pallino 50: con 50 di margine il pallino si allinea alle colonne del banco, che stanno a 75 */
+.tfs-corner--right { right: calc(50 * var(--v)); }
+.tfs-corner--left { left: calc(50 * var(--v)); }
+.im.is-full .tfs-corner,
+.cm.is-full .tfs-corner,
+.mg.is-editing .tfs-corner { display: grid; }
+.im.is-swapping.is-out .tfs-corner,
+.cm.is-swapping.is-out .tfs-corner,
+.mg.is-swapping.is-out .tfs-corner { opacity: 0; }
+.tfs-corner button { position: relative; }
+.tfs-corner button span {
+  position: absolute;
+  top: calc(100% + 5 * var(--v));
+  left: 50%;
+  width: calc(100 * var(--v));
+  max-width: none;
+  transform: translateX(-50%);
+  font-size: calc(15 * var(--v));
+  line-height: calc(20 * var(--v));
+  font-style: italic;
+  font-weight: 700;
+  color: var(--t-text);
+  pointer-events: none;
+}

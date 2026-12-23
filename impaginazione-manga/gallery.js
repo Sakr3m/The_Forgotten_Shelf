@@ -76,45 +76,46 @@
 
   // ---------- pagine ----------
   function go(n) {
+    window.TFS_MANGA_VIEW.reset();
     ED.project().page = n;
     ED.changed();
   }
   on("im-prev", function () { if (ED.project().page > 0) go(ED.project().page - 1); });
   on("im-next", function () { var p = ED.project(); if (p.page < p.pages.length - 1) go(p.page + 1); });
-  on("im-addpage", function () {
+  // aggiunta, copia, spostamento e rimozione passano dalla cronologia: con "Annulla" si torna indietro
+  function insert(pg) {
     var p = ED.project();
     if (p.pages.length >= 100) return;
+    ED.run({ op: "insert", page: p.page + 1, data: JSON.stringify(pg) });
+    ED.changed();
+  }
+  on("im-addpage", function () {
     var fresh = ED.emptyPage();
-    fresh.panels = M.template("four", p.rtl);
+    fresh.panels = M.template("four", ED.project().rtl);
     fresh.ex = "four";
-    p.pages.splice(p.page + 1, 0, fresh);
-    ED.forget();
-    go(p.page + 1);
+    insert(fresh);
   });
+  on("im-duppage", function () { insert(cur()); });
+  function move(step) {
+    var p = ED.project(), to = p.page + step;
+    if (to < 0 || to >= p.pages.length) return;
+    ED.run({ op: "move", from: p.page, to: to });
+    ED.changed();
+  }
+  on("im-moveprev", function () { move(-1); });
+  on("im-movenext", function () { move(1); });
   on("im-delpage", function () {
     var p = ED.project();
     if (p.pages.length < 2) return;
     ED.confirm(function () {
-      p.pages.splice(p.page, 1);
-      ED.forget();
-      go(Math.min(p.page, p.pages.length - 1));
+      ED.run({ op: "remove", page: p.page });
+      ED.changed();
     });
   });
 
   // ---------- verso di lettura: si specchiano tutte le tavole ----------
   on("im-dir", function () {
-    var project = ED.project();
-    project.rtl = !project.rtl;
-    function flip(q) { return [M.W - q[0], q[1]]; }
-    project.pages.forEach(function (pg) {
-      pg.panels.forEach(function (p) {
-        p.pts = p.pts.map(flip).reverse();
-        if (p.img) p.img.x = M.W - p.img.x;
-      });
-      pg.balloons.forEach(function (b) { b.x = M.W - b.x; if (b.tail) b.tail = flip(b.tail); });
-      pg.strokes.forEach(function (s) { s.p.forEach(function (q) { q[0] = M.W - q[0]; }); });
-    });
-    ED.forget();
+    ED.run({ op: "dir" });
     ED.changed();
   });
 

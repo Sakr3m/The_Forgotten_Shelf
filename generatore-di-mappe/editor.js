@@ -21,7 +21,7 @@
   var world = null;
   var rev = 0;
   var edited = false; // ci sono ritocchi a mano che una nuova generazione butterebbe via
-  var undo = [];
+  var undo = [], redo = [];
   var view = { z: 1, x: 0, y: 0 };
 
   function t(key) { return (window.TFS_T && window.TFS_T(key)) || key; }
@@ -154,17 +154,27 @@
     save();
   }
 
-  // ---------- annulla ----------
-  function snapshot() {
-    undo.push({ h: world.h.slice(), edited: edited,
-      data: JSON.stringify({ content: world.content, stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels }) });
+  // ---------- annulla e ripeti ----------
+  // com'è adesso il terreno (e quello che ci sta sopra)
+  function capture() {
+    return { h: world.h.slice(), edited: edited,
+      data: JSON.stringify({ content: world.content, stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels }) };
+  }
+  // un passo nuovo: quello che si era annullato non si può più rifare
+  function remember(entry) {
+    undo.push(entry);
     if (undo.length > 30) undo.shift();
+    redo = [];
+  }
+  function snapshot() {
+    remember(capture());
     edited = true;
   }
-  function undoLast() {
-    var s = undo.pop();
+  function travel(from, to) {
+    var s = from.pop();
     if (!s) return;
     if (s.world) { // si era generata o aperta un'altra mappa: si torna a quella di prima
+      to.push({ world: world, edited: edited });
       edited = s.edited;
       opts.shape = s.world.shape;
       opts.type = s.world.type;
@@ -172,6 +182,7 @@
       sync();
       return;
     }
+    to.push(capture());
     world.h.set(s.h);
     var d = JSON.parse(s.data);
     world.content = d.content;
@@ -185,6 +196,8 @@
     redraw();
     save();
   }
+  function undoLast() { travel(undo, redo); }
+  function redoLast() { travel(redo, undo); }
 
   // ---------- generare ----------
   function confirmLoss(then) {
@@ -199,7 +212,7 @@
     confirmLoss(function () {
       Object.keys(change || {}).forEach(function (k) { opts[k] = change[k]; });
       // la mappa di prima si può sempre recuperare con "Annulla"
-      if (world) undo.push({ world: world, edited: edited });
+      if (world) remember({ world: world, edited: edited });
       edited = false;
       setWorld(M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content === "full"));
       sync();
@@ -323,7 +336,7 @@
 
   // nel banco di lavoro ogni pallino ha il suo nome scritto sotto, sempre visibile
   function railNames() {
-    Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__pal"), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__pal, .tfs-corner .mg__pal"), function (b) {
       var name = b.querySelector(".mg__lbl");
       if (!name) {
         name = b.appendChild(document.createElement("span"));
@@ -366,6 +379,7 @@
   document.getElementById("mg-edit").addEventListener("click", function () { setEditing(true); });
   document.getElementById("mg-done").addEventListener("click", function () { setEditing(false); });
   document.getElementById("mg-back").addEventListener("click", undoLast);
+  document.getElementById("mg-redo").addEventListener("click", redoLast);
   // foglio bianco: tutto mare, per disegnare il proprio mondo da zero
   document.getElementById("mg-blank").addEventListener("click", function () {
     closeFlyouts();
@@ -513,7 +527,7 @@
       var d = JSON.parse(text), w = unpack(d);
       // se ci sono ritocchi a mano si chiede prima: il file sostituisce la mappa
       confirmLoss(function () {
-        undo.push({ world: world, edited: edited });
+        remember({ world: world, edited: edited });
         edited = true;
         if (M.STYLES[d.style]) { opts.style = d.style; opts.styleSet = "1"; }
         setWorld(w);
@@ -838,7 +852,11 @@
 
   document.addEventListener("keydown", function (e) {
     if (!page.classList.contains("is-entered")) return;
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undoLast(); }
+    var k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === "z" || k === "y")) { // Ctrl+Z annulla, Ctrl+Y (o Ctrl+Maiusc+Z) ripete
+      e.preventDefault();
+      if (k === "y" || e.shiftKey) redoLast(); else undoLast();
+    }
     if (e.key !== "Escape") return;
     if (!ask.hidden) ask.hidden = true;
     else if (flyouts.some(function (f) { return !f[1].hidden; })) closeFlyouts();
