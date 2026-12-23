@@ -564,7 +564,7 @@ window.TFS_I18N.strings["de"] = {
   "wall.label": "Wunschwand",
   "home.label": "Startseite",
   "notice.label": "Hinweis",
-  "notice.lead": "In diesem Regal ist noch viel Platz. Mit eurer Unterstützung kann ich mehr Zeit hineinstecken und euch viel früher bringen, was ihr gleich lest.",
+  "notice.lead": "Dieses Regal hat noch viel Platz zu füllen. Mit eurer Unterstützung kann ich ihm mehr Zeit widmen: Manches von dem, was ihr gleich lest, kommt dann viel früher, und anderes kann es nur dank euch geben.",
   "notice.g1": "Im Mittelpunkt",
   "notice.homeT": "Die neue Startseite",
   "notice.homeD": "Das endgültige Gesicht der Seite: lebendig, interaktiv, zum Erkunden.",

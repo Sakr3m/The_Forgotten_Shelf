@@ -108,7 +108,7 @@
 }
 
 .nt__lead {
-  max-width: 57.2917vw;
+  max-width: 72.91667vw; /* 1400 px */
   margin: 0.52083vw auto 0;
   font-size: 1.30208vw;
   font-style: italic;

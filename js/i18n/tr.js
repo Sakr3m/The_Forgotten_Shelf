@@ -564,7 +564,7 @@ window.TFS_I18N.strings["tr"] = {
   "wall.label": "Dilek Duvarı",
   "home.label": "Ana sayfa",
   "notice.label": "Duyuru",
-  "notice.lead": "Bu rafta doldurulacak daha çok yer var. Desteğinizle ona daha fazla zaman ayırabilir ve birazdan okuyacaklarınızı çok daha erken getirebilirim.",
+  "notice.lead": "Bu rafta doldurulacak daha çok yer var. Desteğinizle ona daha fazla zaman ayırabilirim: birazdan okuyacaklarınızın bazıları çok daha erken gelecek, bazıları ise yalnızca sizin sayenizde mümkün olacak.",
   "notice.g1": "Öne çıkanlar",
   "notice.homeT": "Yeni ana sayfa",
   "notice.homeD": "Sitenin asıl yüzü: canlı, etkileşimli, keşfedilmeyi bekliyor.",

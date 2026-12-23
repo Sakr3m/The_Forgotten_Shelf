@@ -565,7 +565,7 @@ window.TFS_I18N.strings["en-US"] = {
   "wall.label": "Wall of Wishes",
   "home.label": "Home",
   "notice.label": "Notice",
-  "notice.lead": "This shelf still has plenty of room to fill. With your support I can give it more time and bring you what you are about to read much sooner.",
+  "notice.lead": "This shelf still has plenty of room to fill. With your support I can give it more time: some of the things you are about to read will arrive much sooner, and others can only arrive thanks to you.",
   "notice.g1": "Front and center",
   "notice.homeT": "The new Home",
   "notice.homeD": "The site's true face: alive, interactive, made to be explored.",

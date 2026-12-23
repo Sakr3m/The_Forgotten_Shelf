@@ -564,7 +564,7 @@ window.TFS_I18N.strings["pl"] = {
   "wall.label": "Ściana Życzeń",
   "home.label": "Strona główna",
   "notice.label": "Ogłoszenie",
-  "notice.lead": "Na tej półce wciąż jest dużo miejsca. Dzięki waszemu wsparciu mogę poświęcić jej więcej czasu i dużo szybciej dać wam to, o czym zaraz przeczytacie.",
+  "notice.lead": "Na tej półce wciąż jest dużo miejsca do zapełnienia. Dzięki waszemu wsparciu mogę poświęcić jej więcej czasu: część tego, o czym zaraz przeczytacie, pojawi się znacznie szybciej, a część może powstać tylko dzięki wam.",
   "notice.g1": "Na pierwszym planie",
   "notice.homeT": "Nowa strona główna",
   "notice.homeD": "Ostateczne oblicze strony: żywe, interaktywne, do odkrywania.",

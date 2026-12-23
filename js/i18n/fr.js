@@ -564,7 +564,7 @@ window.TFS_I18N.strings["fr"] = {
   "wall.label": "Mur des Souhaits",
   "home.label": "Accueil",
   "notice.label": "Annonce",
-  "notice.lead": "Cette étagère a encore beaucoup de place à remplir. Avec votre soutien, je peux lui consacrer plus de temps et vous offrir bien plus tôt ce que vous allez lire.",
+  "notice.lead": "Cette étagère a encore beaucoup de place à remplir. Grâce à votre soutien, je peux lui consacrer plus de temps : certaines des choses que vous allez lire arriveront bien plus tôt, et d'autres ne pourront voir le jour que grâce à vous.",
   "notice.g1": "À la une",
   "notice.homeT": "La nouvelle Home",
   "notice.homeD": "Le visage définitif du site : vivant, interactif, à explorer.",

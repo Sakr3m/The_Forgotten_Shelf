@@ -564,7 +564,7 @@ window.TFS_I18N.strings["es"] = {
   "wall.label": "Muro de Deseos",
   "home.label": "Inicio",
   "notice.label": "Aviso",
-  "notice.lead": "Esta estantería aún tiene mucho por llenar. Con vuestro apoyo puedo dedicarle más tiempo y traer mucho antes lo que estáis a punto de leer.",
+  "notice.lead": "A esta estantería todavía le queda mucho por llenar. Con vuestro apoyo puedo dedicarle más tiempo: algunas de las cosas que estáis a punto de leer llegarán mucho antes, y otras solo podrán llegar gracias a vosotros.",
   "notice.g1": "En primer plano",
   "notice.homeT": "La nueva Home",
   "notice.homeD": "La cara definitiva del sitio: viva, interactiva, para explorar.",

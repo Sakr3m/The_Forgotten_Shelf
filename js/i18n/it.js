@@ -565,7 +565,7 @@ window.TFS_I18N.strings["it"] = {
   "wall.label": "Muro dei Desideri",
   "home.label": "Home",
   "notice.label": "Avviso",
-  "notice.lead": "Questo scaffale ha ancora molto da riempire. Con il vostro sostegno posso dedicargli più tempo e portare molto prima ciò che state per leggere.",
+  "notice.lead": "Questo scaffale ha ancora molto da riempire. Con il vostro sostegno posso dedicargli più tempo: alcune delle cose che state per leggere arriveranno molto prima, e altre potranno arrivare solo grazie a voi.",
   "notice.g1": "In primo piano",
   "notice.homeT": "La nuova Home",
   "notice.homeD": "Il volto definitivo del sito: viva, interattiva, tutta da esplorare.",
