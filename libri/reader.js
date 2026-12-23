@@ -8,7 +8,8 @@
 window.TFS_BOOK = function (o) {
   // un file per capitolo; chi manca qui non è ancora scritto (si vede solo il frontespizio)
   var FILES = { "menu.keeper": { "bk.ch1": "testi/custode-del-vuoto-1.json", "bk.ch2": "testi/custode-del-vuoto-2.json", "bk.ch3": "testi/custode-del-vuoto-3.json" } };
-  var TURN_MS = 800;
+  var TURN_MS = 950;
+  var MARK_KEY = "tfs.bk.mark"; // segnalibri, uno per libro: { "menu.keeper": { chapter, at } }
 
   var book = o.book;
   var leftSlot = document.getElementById("bk-left");
@@ -30,6 +31,14 @@ window.TFS_BOOK = function (o) {
   var data = null;
   var loaded = null; // file del capitolo aperto
   var busy = false;
+  var turning = null; // le animazioni del foglio in movimento
+  var queued = null;  // clic arrivato mentre il foglio gira: si sfoglia subito dopo
+  var heading = 0;    // apertura verso cui sta andando il foglio
+  var jump = false;   // si sta andando al segnalibro di un altro capitolo
+  var ribbon = document.getElementById("bk-mark");
+  var add = document.getElementById("bk-add");
+  var marks = {};
+  try { marks = JSON.parse(window.localStorage.getItem(MARK_KEY)) || {}; } catch (e) { marks = {}; }
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
   function el(tag, className, text) {
@@ -140,10 +149,12 @@ window.TFS_BOOK = function (o) {
       room4();
       scene.forEach(function (testo, index) {
         var list = words(noRunt(window.TFS_READING.quotes(testo, lang, o.quotes())), lang);
+        var total = list.length || 1;
+        function at() { return scene.base + index + (total - list.length) / total; } // punto del testo da cui parte il pezzo
         var rest = false;
         var first = index === 0; // il primo paragrafo del capitolo e di ogni scena non ha il rientro
-        function head(k) { return { first: first && !rest, rest: rest, cut: true, text: list.slice(0, k).join("").trim() }; }
-        function tail(k) { return { first: !k && first && !rest, rest: k ? true : rest, text: list.slice(k).join("").trim() }; }
+        function head(k) { return { at: at(), first: first && !rest, rest: rest, cut: true, text: list.slice(0, k).join("").trim() }; }
+        function tail(k) { return { at: at() + k / total, first: !k && first && !rest, rest: k ? true : rest, text: list.slice(k).join("").trim() }; }
 
         while (list.length) {
           if (fits(tail(0))) { page.push(tail(0)); return; }
@@ -192,8 +203,8 @@ window.TFS_BOOK = function (o) {
     }
 
     var scene = [];
-    data.testi[lang].forEach(function (testo) {
-      if (testo !== "---") { scene.push(testo); return; }
+    data.testi[lang].forEach(function (testo, n) {
+      if (testo !== "---") { if (!scene.length) scene.base = n; scene.push(testo); return; }
       set(scene, true);
       scene = [];
     });
@@ -242,6 +253,79 @@ window.TFS_BOOK = function (o) {
 
   function fill(slot, node) { slot.textContent = ""; slot.appendChild(node); }
 
+  /* ---------- segnalibro ---------- */
+
+  function spreadOf(number) { return Math.floor((number + 1) / 2) + 1; } // apertura in cui sta la pagina
+  // la pagina che contiene il punto segnato (con la lingua e la finestra di adesso)
+  function pageOf(at) {
+    for (var n = pages.length - 1; n >= 0; n--) {
+      if (pages[n][0] && pages[n][0].at <= at + 1e-6) return n + 1;
+    }
+    return pages.length ? 1 : 0;
+  }
+
+  // dove sta il nastro visto dall'apertura `s`: a destra (pagine ancora da sfogliare) o a sinistra, e se scende sul foglio
+  function placeMark(s) {
+    var keys = o.current();
+    var mark = marks[keys[0]];
+    var here = false, left = false;
+    if (mark && mark.chapter !== keys[1]) {
+      var order = Object.keys(FILES[keys[0]] || {});
+      left = s > 0 && order.indexOf(mark.chapter) < order.indexOf(keys[1]);
+    } else if (mark && s > 0) {
+      var number = pageOf(mark.at);
+      if (number) {
+        here = s === spreadOf(number);
+        left = here ? number % 2 === 1 : s > spreadOf(number);
+      }
+    }
+    ribbon.hidden = !mark;
+    ribbon.classList.toggle("is-left", left);
+    ribbon.classList.toggle("is-in", here);
+    var key = here ? "bk.markRemove" : "bk.markGo";
+    ribbon.setAttribute("data-i18n-label", key);
+    ribbon.setAttribute("aria-label", tr(key));
+    // il "+" sta su ogni pagina di destra col testo, tranne quella che ha già il segnalibro
+    add.hidden = !(s > 1 && s <= last() && pages[2 * s - 3] && !(here && !left));
+  }
+
+  function saveMarks() {
+    try { window.localStorage.setItem(MARK_KEY, JSON.stringify(marks)); } catch (e) { /* ignora */ }
+  }
+
+  function goToMark() {
+    var mark = marks[o.current()[0]];
+    var number = mark ? pageOf(mark.at) : 0;
+    if (number) go(spreadOf(number));
+  }
+
+  add.addEventListener("click", function (e) {
+    e.stopPropagation(); // non deve voltare pagina
+    var part = pages[2 * pos - 3];
+    if (busy || !part) return;
+    var keys = o.current();
+    marks[keys[0]] = { chapter: keys[1], at: part[0].at };
+    saveMarks();
+    placeMark(pos);
+    if (e.detail === 0) ribbon.focus();
+  });
+
+  ribbon.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (busy || !o.active()) return;
+    var keys = o.current();
+    var mark = marks[keys[0]];
+    if (!mark) return;
+    if (ribbon.classList.contains("is-in")) { // si è già lì: si toglie
+      delete marks[keys[0]];
+      saveMarks();
+      placeMark(pos);
+    } else if (mark.chapter !== keys[1]) {
+      jump = true;
+      o.chapter(mark.chapter);
+    } else goToMark();
+  });
+
   /* ---------- sfogliare ---------- */
 
   function show(next) {
@@ -255,56 +339,97 @@ window.TFS_BOOK = function (o) {
     }
     book.classList.toggle("is-open", open);
     book.classList.toggle("is-back", back);
+    placeMark(pos);
     buttons.open.tabIndex = open ? -1 : 0;
     buttons.prev.tabIndex = open && !back ? 0 : -1;
     buttons.next.tabIndex = open && !back ? 0 : -1;
     buttons.rear.tabIndex = back ? 0 : -1;
   }
 
-  // un foglio che gira attorno alla costola: davanti `front`, dietro `behind`
+  // un foglio che gira attorno alla costola: davanti `front`, dietro `behind`. Mentre gira si scurisce e torna chiaro,
+  // e sotto passa la sua ombra: si muovono solo rotazione e trasparenze, che non fanno ridisegnare le pagine
   function sheet(front, behind, board, forward, done) {
     var node = el("div", "bk__turn" + (board ? " bk__turn--board" : ""));
     var a = el("div", "bk__face");
     var b = el("div", "bk__face bk__face--back");
     a.appendChild(front);
     b.appendChild(behind);
+    var shades = [el("div", "bk__shade"), el("div", "bk__shade")];
+    a.appendChild(shades[0]);
+    b.appendChild(shades[1]);
     node.appendChild(a);
     node.appendChild(b);
+    var cast = el("div", "bk__cast");
+    book.appendChild(cast);
     book.appendChild(node);
-    var frames = [{ transform: "rotateY(0deg)" }, { transform: "rotateY(-180deg)" }];
     busy = true;
-    node.animate(forward ? frames : frames.reverse(), { duration: TURN_MS, easing: "ease-in-out", fill: "forwards" }).onfinish = function () {
-      done();
-      book.removeChild(node);
+    add.hidden = true;
+    var chapter = loaded;
+    var timing = { duration: TURN_MS, easing: "cubic-bezier(0.42, 0.05, 0.25, 1)", fill: "both" };
+    var dim = [{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }];
+    var frames = [{ transform: "rotateY(0deg)" }, { transform: "rotateY(-180deg)" }];
+    var cross = [{ transform: "translateX(0) scaleX(1)", opacity: 0 }, { opacity: 1, offset: 0.3 },
+      { transform: "translateX(-50%) scaleX(0.15)", opacity: 0.6, offset: 0.5 }, { opacity: 1, offset: 0.7 },
+      { transform: "translateX(-100%) scaleX(1)", opacity: 0 }];
+    var turn = node.animate(forward ? frames : frames.slice().reverse(), timing);
+    turning = [turn, shades[0].animate(dim, timing), shades[1].animate(dim, timing),
+      cast.animate(cross, { duration: TURN_MS, easing: timing.easing, fill: "both", direction: forward ? "normal" : "reverse" })];
+    // si parte quando il foglio è già disegnato, se no i primi istanti saltano
+    turning.forEach(function (x) { x.pause(); });
+    var mine = turning;
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () { mine.forEach(function (x) { if (x.playState === "paused") x.play(); }); });
+    });
+    turn.onfinish = function () {
       busy = false;
+      turning = null;
+      if (loaded === chapter) done(); // cambiato capitolo a metà giro: non c'è più niente da mostrare
+      else book.classList.remove("is-turning-back");
+      book.removeChild(node);
+      book.removeChild(cast);
+      var next = queued;
+      queued = null;
+      if (next !== null) go(next);
     };
   }
 
+  // l'apertura da cui contare il prossimo passo (anche mentre il foglio gira)
+  function aim() { return queued !== null ? queued : busy ? heading : pos; }
+
   function go(next) {
-    if (busy || next === pos || next < 0 || next > last() + 1) return;
-    // aprire e chiudere la copertina ha la sua animazione in style.css
-    if (!pos || !next || reduceMotion || !book.animate) { show(next); return; }
+    if (next < 0 || next > last() + 1) return;
+    if (busy) { // clic ravvicinati: il foglio in volo si affretta e il prossimo parte subito dopo
+      queued = next;
+      (turning || []).forEach(function (x) { x.playbackRate = 2.5; });
+      return;
+    }
+    if (next === pos) return;
+    // aprire e chiudere la copertina ha la sua animazione in style.css; dal retro a una pagina lontana si va diretti
+    if (!pos || !next || reduceMotion || !book.animate || (pos > last() && next < last())) { show(next); return; }
     var forward = next > pos;
+    heading = next;
     var low = Math.min(pos, next); // apertura da cui parte (o a cui torna) il foglio
-    var board = low === last();
+    var high = Math.max(pos, next);
+    var board = high > last() && low === last();
+    if (high > last() && !board) { show(next); return; }
     var front = rightOf(low);
-    var behind = board ? rearBoard.cloneNode(true) : leftOf(low + 1);
+    var behind = board ? rearBoard.cloneNode(true) : leftOf(high);
     if (behind.querySelector) Array.prototype.forEach.call(behind.querySelectorAll("button, [id]"), function (n) { n.remove(); });
 
     if (board) {
       // l'ultima pagina gira insieme al piatto posteriore
       if (!forward) show(next);
       book.classList.add("is-turning-back");
+      placeMark(next);
       sheet(front, behind, true, forward, function () {
         book.classList.remove("is-turning-back");
-        if (forward) show(next);
+        if (forward) show(next); else placeMark(pos);
       });
-    } else if (forward) {
-      fill(rightSlot, rightOf(next)); // sotto il foglio c'è già la pagina nuova
-      sheet(front, behind, false, true, function () { show(next); });
     } else {
-      fill(leftSlot, leftOf(next));
-      sheet(front, behind, false, false, function () { show(next); });
+      if (forward) fill(rightSlot, rightOf(next)); // sotto il foglio c'è già la pagina nuova
+      else fill(leftSlot, leftOf(next));
+      placeMark(next);
+      sheet(front, behind, false, forward, function () { show(next); });
     }
   }
 
@@ -315,7 +440,7 @@ window.TFS_BOOK = function (o) {
     else if (pos > last()) forward = false;
     else if (e.detail === 0) forward = e.target === buttons.next; // da tastiera: dice il pulsante
     else forward = e.clientX >= window.innerWidth / 2;           // la costola sta al centro dello schermo
-    go(pos + (forward ? 1 : -1));
+    go(aim() + (forward ? 1 : -1));
     if (e.detail === 0) { // il fuoco segue il libro
       (pos > last() ? buttons.rear : !pos ? buttons.open : forward ? buttons.next : buttons.prev).focus();
     }
@@ -324,8 +449,8 @@ window.TFS_BOOK = function (o) {
   document.addEventListener("keydown", function (e) {
     if (!o.active() || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.closest && e.target.closest("input, select, textarea, [role=slider], [role=radiogroup], .lang")) return;
-    if (e.key === "ArrowRight") go(pos + 1);
-    else if (e.key === "ArrowLeft") go(pos - 1);
+    if (e.key === "ArrowRight") go(aim() + 1);
+    else if (e.key === "ArrowLeft") go(aim() - 1);
     else if (e.key === "Escape" && pos && !busy) show(0);
     else return;
     e.preventDefault();
@@ -355,6 +480,7 @@ window.TFS_BOOK = function (o) {
     }
     show(next);
     o.painted();
+    if (jump) { jump = false; goToMark(); }
   }
 
   // il carattere arrivato davvero, anche per gli alfabeti che Newsreader non ha (il cirillico lo dà EB Garamond):
@@ -371,6 +497,7 @@ window.TFS_BOOK = function (o) {
     var file = (FILES[keys[0]] || {})[keys[1]] || "";
     if (file === loaded) { rebuild(); return; }
     loaded = file; // capitolo nuovo: si riparte dalla copertina
+    queued = null;
     data = null;
     pages = [];
     show(0);
@@ -396,6 +523,23 @@ window.TFS_BOOK = function (o) {
     // i caratteri di un'altra lingua arrivano dopo: si rimisura
     if (data) fontsReady().then(rebuild, rebuild);
   });
+
+  // la grana della pelle e della carta è un disegno che il browser ricalcola ogni volta (e il foglio scatta):
+  // si fa una volta sola un'immagine pronta
+  (function () {
+    var source = getComputedStyle(book).getPropertyValue("--leather").trim().replace(/^url\("/, "").replace(/"\)$/, "");
+    if (source.indexOf("data:image/svg") !== 0) return;
+    var img = new Image();
+    img.onload = function () {
+      var canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 240;
+      try {
+        canvas.getContext("2d").drawImage(img, 0, 0, 240, 240);
+        book.style.setProperty("--leather", 'url("' + canvas.toDataURL("image/png") + '")');
+      } catch (e) { /* resta il disegno */ }
+    };
+    img.src = source;
+  })();
 
   refresh();
 

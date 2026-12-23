@@ -205,6 +205,11 @@
   reader = window.TFS_BOOK({
     book: book,
     quotes: function () { return quotes; },
+    // il segnalibro porta a un altro capitolo
+    chapter: function (key) {
+      var option = chapterPicker.menu.querySelector('[data-key="' + key + '"]');
+      if (option) choose(chapterPicker, option);
+    },
     painted: function () { paintQuotes(); },
     // chiavi di traduzione del libro e del capitolo scelti
     current: function () {
@@ -225,6 +230,9 @@
       dy = window.innerHeight / 2 - (book.offsetTop + h / 2);
     }
     book.style.setProperty("--bk-z", f);
+    // ingrandito, il segnalibro si accorcia per restare dentro i 25 px sopra il libro
+    if (readOn && entered) book.style.setProperty("--bm-out", 20 / f + "px");
+    else book.style.removeProperty("--bm-out");
     book.style.setProperty("--bk-dy", dy + "px");
   }
   window.addEventListener("resize", zoomBook);
@@ -265,7 +273,7 @@
     quietKey: "bk.readOn",
     // il libro a schermo: da aperto il piatto girato sporge a sinistra del riquadro di .bk__book
     inReader: function (x, y) {
-      return [book, book.querySelector(".bk__flip"), book.querySelector(".bk__rear")].some(function (n) {
+      return [book, book.querySelector(".bk__flip"), book.querySelector(".bk__rear"), book.querySelector(".bk__mark")].some(function (n) {
         if (getComputedStyle(n).visibility === "hidden") return false;
         var r = n.getBoundingClientRect();
         return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;

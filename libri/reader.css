@@ -172,6 +172,98 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   box-shadow: inset -2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45);
 }
 
+/* ombra sul foglio che gira e quella che lascia sulle pagine sotto */
+.bk__turn { will-change: transform; }
+.bk__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.08) 55%, rgba(0, 0, 0, 0.22));
+  opacity: 0;
+  pointer-events: none;
+}
+.bk__cast {
+  position: absolute;
+  top: 0.52083vw;
+  bottom: 0.52083vw;
+  left: 76%;
+  width: 22%;
+  z-index: 3;
+  transform-origin: center;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.28), transparent);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ---------- segnalibro ---------- */
+/* il "+" nel margine alto della pagina di destra (il testo comincia 40 px sotto il bordo) */
+.bk__add {
+  position: absolute;
+  top: 0.26042vw;   /* 5 px */
+  left: 10.67708vw; /* 205 px: a metà pagina */
+  width: 1.5625vw;  /* 30 px */
+  height: 1.5625vw;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.35;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.bk__add[hidden][hidden] { display: none; }
+.bk__add:hover,
+.bk__add:focus-visible { opacity: 1; transform: scale(1.08); }
+.bk__add svg { width: 0.78125vw; height: 0.78125vw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+
+/* il nastro: del colore della copertina, con il filetto dei fregi e la coda di rondine in cima; sporge di 100 px.
+   --bm-out lo cambia script.js in Modalità lettura */
+.bk__mark {
+  position: absolute;
+  top: calc(-1 * var(--bm-out, 5.20833vw));
+  left: 10.67708vw;                                /* come il "+" */
+  width: 1.5625vw;                                 /* 30 px */
+  height: calc(var(--bm-out, 5.20833vw) + 0.52083vw); /* fino al bordo dei fogli */
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 0 0.41667vw rgba(var(--t-glow-rgb), 0.3));
+  transition: left 0.95s cubic-bezier(0.42, 0.05, 0.25, 1), height 0.35s ease, filter 0.25s ease, visibility 0s;
+}
+.bk__mark.is-left { left: -12.23958vw; }           /* -235 px: a metà della pagina di sinistra */
+.bk__mark.is-in { z-index: 1; height: calc(var(--bm-out, 5.20833vw) + 2.34375vw); } /* scende sul foglio di 35 px, sopra il testo */
+.bk__mark:hover,
+.bk__mark:focus-visible { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
+.bk__mark:focus-visible { outline: 2px solid var(--t-bright); }
+
+.bk__mark::before,
+.bk__mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 50% 0.625vw, 100% 0, 100% 100%, 0 100%);
+}
+.bk__mark::before { background: var(--tool); }
+.bk__mark::after {
+  inset: 2px;
+  background:
+    linear-gradient(90deg, transparent 30%, var(--cover-light), transparent 70%),
+    var(--leather),
+    var(--cover);
+  background-blend-mode: normal, multiply, normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk__mark,
+  .bk__add { transition: none; }
+}
+
 /* ---------- retro del libro ---------- */
 .bk__rear {
   position: absolute;
