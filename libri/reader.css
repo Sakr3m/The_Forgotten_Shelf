@@ -37,10 +37,21 @@
 /* il riquadro che misura sta nel libro, non nella pagina: 10 px in più sopra e sotto */
 .bk__text--measure { visibility: hidden; top: 2.60417vw; bottom: 3.90625vw; }
 
+/* cinese, giapponese, coreano: il carattere dei pulsanti ha solo i loro pochi segni, per il racconto si usa quello di lettura */
+body:lang(ja) .bk__text,
+body:lang(zh) .bk__text,
+body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
+
 .bk__text p { margin: 0; text-indent: 1.2em; }
 .bk__text p.is-first,
 .bk__text p.is-rest { text-indent: 0; }
 .bk__text p.is-cut { text-align-last: justify; } /* il paragrafo continua nella pagina dopo: anche l'ultima riga è piena */
+
+/* polacco e turco: il browser non sempre sa andare a capo in sillaba e giustificando si aprono buchi: allineati a sinistra */
+.bk__text:lang(pl),
+.bk__text:lang(tr) { text-align: left; }
+.bk__text:lang(pl) p.is-cut,
+.bk__text:lang(tr) p.is-cut { text-align-last: left; }
 
 /* fregio a rombo dove la scena si stacca, come nel frontespizio */
 .bk__end {
