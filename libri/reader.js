@@ -7,7 +7,7 @@
 
 window.TFS_BOOK = function (o) {
   // un file per capitolo; chi manca qui non è ancora scritto (si vede solo il frontespizio)
-  var FILES = { "menu.keeper": { "bk.ch1": "testi/custode-del-vuoto-1.json" } };
+  var FILES = { "menu.keeper": { "bk.ch1": "testi/custode-del-vuoto-1.json", "bk.ch2": "testi/custode-del-vuoto-2.json" } };
   var TURN_MS = 800;
 
   var book = o.book;
