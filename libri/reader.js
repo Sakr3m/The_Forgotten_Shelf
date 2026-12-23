@@ -42,6 +42,8 @@ window.TFS_BOOK = function (o) {
   var pending = null; // segnalibro in attesa di conferma
   var marks = {};
   try { marks = JSON.parse(window.localStorage.getItem(MARK_KEY)) || {}; } catch (e) { marks = {}; }
+  var ribbons = window.TFS_RIBBONS(book); // forme, colori e i due pallini (ribbons.js)
+  ribbons.onChange(function () { show(pos); });
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
   function el(tag, className, text) {
@@ -229,7 +231,13 @@ window.TFS_BOOK = function (o) {
     part.forEach(function (p) { text.appendChild(piece(p, lang)); });
     node.appendChild(text);
     node.appendChild(el("p", "bk__folio", String(number)));
-    if (marked() === number) node.appendChild(pageRibbon(number));
+    if (marked() === number) {
+      var left = number % 2 === 1;
+      node.appendChild(pageRibbon(number));
+      node.appendChild(ribbons.dot("shape", left));
+      node.appendChild(ribbons.dot("colour", left));
+      node.appendChild(ribbons.dot("remove", left)); // la X alla base
+    }
     return node;
   }
 
@@ -280,6 +288,7 @@ window.TFS_BOOK = function (o) {
     b.type = "button";
     b.setAttribute("data-i18n-label", "bk.markRemove");
     b.setAttribute("aria-label", tr("bk.markRemove"));
+    ribbons.paint(b, number % 2 === 1);
     return b;
   }
 
@@ -304,6 +313,7 @@ window.TFS_BOOK = function (o) {
       b.hidden = !mark || seen;
       b.classList.toggle("is-left", left);
     });
+    ribbons.stubs(ribbon, tab, left);
     // il "+" sta su ogni pagina di destra col testo, tranne quella che ha già il segnalibro
     add.hidden = !(s > 1 && s <= last() && pages[2 * s - 3] && marked() !== 2 * s - 2);
   }
@@ -324,9 +334,34 @@ window.TFS_BOOK = function (o) {
     if (busy || !part) return;
     var keys = o.current();
     pending = { book: keys[0], mark: { chapter: keys[1], at: part[0].at } };
-    if (marks[keys[0]] && ask.showModal) { ask.returnValue = ""; ask.showModal(); } // c'è già altrove: si chiede
+    if (marks[keys[0]] && ask.showModal) confirm("bk.markAsk", "bk.markYes"); // c'è già altrove: si chiede
     else putMark(e.detail === 0);
   });
+
+  // la stessa domanda per spostare il segnalibro e per toglierlo: cambiano le parole
+  function confirm(question, yes) {
+    [[document.getElementById("bk-ask-text"), question], [document.getElementById("bk-ask-yes"), yes]].forEach(function (x) {
+      x[0].setAttribute("data-i18n", x[1]);
+      x[0].textContent = tr(x[1]);
+    });
+    ask.returnValue = "";
+    ask.showModal();
+  }
+
+  function removeMark(book) {
+    delete marks[book];
+    saveMarks();
+    show(pos);
+  }
+
+  // dalla X alla base o dalla punta che sporge
+  function askRemove() {
+    if (busy) return;
+    ribbons.close();
+    pending = { book: o.current()[0], mark: null };
+    if (ask.showModal) confirm("bk.removeAsk", "bk.removeYes");
+    else removeMark(pending.book);
+  }
 
   function putMark(focus) {
     marks[pending.book] = pending.mark;
@@ -335,7 +370,11 @@ window.TFS_BOOK = function (o) {
     if (focus) rightSlot.querySelector(".bk__ribbon").focus();
   }
 
-  ask.addEventListener("close", function () { if (ask.returnValue === "yes") putMark(false); });
+  ask.addEventListener("close", function () {
+    if (ask.returnValue !== "yes") return;
+    if (pending.mark) putMark(false);
+    else removeMark(pending.book);
+  });
   ask.addEventListener("click", function (e) {
     e.stopPropagation();
     if (e.target === ask) ask.close(); // clic fuori dal riquadro: si annulla
@@ -359,6 +398,7 @@ window.TFS_BOOK = function (o) {
   /* ---------- sfogliare ---------- */
 
   function show(next) {
+    if (next !== pos) ribbons.close(); // cambiando forma o colore il riquadro resta aperto
     pos = next;
     var back = pos > last();
     var open = pos > 0;
@@ -478,6 +518,7 @@ window.TFS_BOOK = function (o) {
     if (next === pos) return;
     // aprire e chiudere la copertina ha la sua animazione in style.css; dal retro a una pagina lontana si va diretti
     if (!pos || !next || reduceMotion || !book.animate || (pos > last() && next < last())) { show(next); return; }
+    ribbons.close();
     var forward = next > pos;
     heading = next;
     var low = Math.min(pos, next); // apertura da cui parte (o a cui torna) il foglio
@@ -486,7 +527,7 @@ window.TFS_BOOK = function (o) {
     if (high > last() && !board) { show(next); return; }
     var front = rightOf(low);
     var behind = board ? rearBoard.cloneNode(true) : leftOf(high);
-    if (behind.querySelector) Array.prototype.forEach.call(behind.querySelectorAll("button:not(.bk__ribbon), [id]"), function (n) { n.remove(); });
+    if (behind.querySelector) Array.prototype.forEach.call(behind.querySelectorAll("button:not(.bk__ribbon):not(.bk__dot), [id]"), function (n) { n.remove(); });
 
     if (board) {
       // l'ultima pagina gira insieme al piatto posteriore
@@ -507,13 +548,13 @@ window.TFS_BOOK = function (o) {
 
   book.addEventListener("click", function (e) {
     if (!o.active()) return;
-    if (e.target.closest(".bk__ribbon")) { // si può premere solo la parte che sporge (il resto sta sotto): si toglie
-      if (busy) return;
-      delete marks[o.current()[0]];
-      saveMarks();
-      show(pos);
+    var spot = e.target.closest(".bk__dot");
+    if (spot) {
+      if (spot.getAttribute("data-kind") === "remove") askRemove();
+      else if (!busy) ribbons.open(spot);
       return;
     }
+    if (e.target.closest(".bk__ribbon")) { askRemove(); return; } // si può premere solo la parte che sporge (il resto sta sotto)
     var forward;
     if (!pos) forward = true;
     else if (pos > last()) forward = false;

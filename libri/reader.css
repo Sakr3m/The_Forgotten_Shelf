@@ -231,7 +231,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__add:focus-visible { opacity: 1; transform: scale(1.08); }
 .bk__add svg { width: 0.78125vw; height: 0.78125vw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 
-/* Il nastro: del colore della copertina, con il filetto dei fregi e la coda di rondine in punta.
+/* Il nastro: del colore della copertina, con il filetto dei fregi in forma e colore a scelta (ribbons.js).
    .bk__ribbon sta dentro la pagina segnata (come le scritte, gira con lei); .bk__mark è la sola punta che sporge quando
    quella pagina è altrove. In Modalità lettura sopra il libro non c'è posto: il nastro è sdraiato sopra la prima riga (.bk__tab) */
 .bk__ribbon,
@@ -284,44 +284,102 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 }
 .bk__book.is-zoom .bk__ribbon--left { left: -3.59375vw; right: auto; } /* -69 px: la punta sporge di 50 come a destra */
 
-.bk__ribbon::before,
-.bk__ribbon::after,
-.bk__mark::before,
-.bk__mark::after,
-.bk__tab::before,
-.bk__tab::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  clip-path: polygon(0 0, 50% 0.52083vw, 100% 0, 100% 100%, 0 100%);
-}
-.bk__tab::before,
-.bk__tab::after,
-.bk__book.is-zoom .bk__ribbon::before,
-.bk__book.is-zoom .bk__ribbon::after { clip-path: polygon(0 0, 100% 0, calc(100% - 0.52083vw) 50%, 100% 100%, 0 100%); }
-.bk__tab.is-left::before,
-.bk__tab.is-left::after,
-.bk__book.is-zoom .bk__ribbon--left::before,
-.bk__book.is-zoom .bk__ribbon--left::after { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0.52083vw 50%); }
-.bk__ribbon::before,
-.bk__mark::before,
-.bk__tab::before { background: var(--tool); }
-.bk__ribbon::after,
-.bk__mark::after,
-.bk__tab::after {
-  inset: 2px;
-  background:
-    linear-gradient(90deg, transparent 30%, var(--cover-light), transparent 70%),
-    var(--leather),
-    var(--cover);
-  background-blend-mode: normal, multiply, normal;
-}
 .bk__ribbon:hover,
 .bk__mark:hover,
 .bk__tab:hover { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
 .bk__ribbon:focus-visible,
 .bk__mark:focus-visible,
 .bk__tab:focus-visible { outline: 2px solid var(--t-bright); }
+
+/* il disegno: stoffa del colore scelto, filetto del colore dei fregi */
+.bk__shape { display: block; width: 100%; height: 100%; overflow: hidden; }
+.bk__ribbon .bk__shape--h,
+.bk__book.is-zoom .bk__ribbon .bk__shape--v { display: none; }
+.bk__book.is-zoom .bk__ribbon .bk__shape--h { display: block; }
+.bk__cloth { fill: var(--bm, var(--cover)); stroke: var(--tool); stroke-width: 2; stroke-linejoin: round; }
+.bk__thread { fill: none; stroke: var(--tool); stroke-width: 2; }
+.bk__metal { fill: var(--tool); stroke: var(--tool); stroke-width: 2; }
+.bk__hole { fill: #08080b; stroke: var(--tool); stroke-width: 2; }
+.bk__cord-edge { fill: none; stroke: var(--tool); stroke-width: 8; }
+.bk__cord { fill: none; stroke: var(--bm, var(--cover)); stroke-width: 4; }
+
+/* i due pallini a metà nastro, a 100 px l'uno dall'altro: quello sopra (o a destra) le forme, l'altro i colori.
+   Sono fratelli del nastro, con z-index: stanno sopra il pulsante che volta pagina */
+.bk__dot {
+  position: absolute;
+  z-index: 1;
+  left: 0.52083vw;
+  width: 1.04167vw;
+  height: 1.04167vw;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.bk__dot::before {
+  content: "";
+  position: absolute;
+  inset: 0.26042vw; /* pallino di 10 px in un'area di 20 */
+  background: var(--tool);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.bk__dot:hover::before,
+.bk__dot:focus-visible::before { transform: scale(1.5); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 0.52083vw rgb(var(--t-halo-rgb)); }
+.bk__dot--shape { top: calc(50% - 6.64063vw); }
+.bk__dot--colour { top: calc(50% - 1.43229vw); }
+.bk__dot--left { left: auto; right: 1.04167vw; }
+
+/* la X alla base: 20 px, a 15 px dalla fine del nastro */
+.bk__dot--remove { top: calc(100% - 5.72917vw); }
+.bk__dot--remove::before { inset: 0; background: rgba(0, 0, 0, 0.65); border: 2px solid var(--tool); box-sizing: border-box; box-shadow: none; }
+.bk__dot--remove:hover::before,
+.bk__dot--remove:focus-visible::before { transform: none; box-shadow: 0 0 0.52083vw rgb(var(--t-halo-rgb)); }
+.bk__dot--remove svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--tool); stroke-width: 2; stroke-linecap: round; }
+.bk__book.is-zoom .bk__dot { top: 0.78125vw; right: auto; }
+.bk__book.is-zoom .bk__dot--shape { left: 16.14583vw; }
+.bk__book.is-zoom .bk__dot--colour { left: 10.9375vw; }
+.bk__book.is-zoom .bk__dot--shape.bk__dot--left { left: 10.46875vw; }
+.bk__book.is-zoom .bk__dot--colour.bk__dot--left { left: 5.26042vw; }
+.bk__book.is-zoom .bk__dot--remove { left: 2.86458vw; }             /* 55 px */
+.bk__book.is-zoom .bk__dot--remove.bk__dot--left { left: 18.54167vw; } /* 356 px: la base è a destra */
+
+/* il riquadro della scelta: file da 4, pallini di 50 px; in tutto 250 px di larghezza */
+.bk__pick {
+  position: fixed;
+  z-index: 60;
+  margin: 0;
+  right: auto;
+  bottom: auto;
+  width: 13.02083vw;
+  box-sizing: border-box;
+  grid-template-columns: repeat(4, 2.60417vw);
+  gap: 0.52083vw;
+  padding: 0.41667vw; /* con il bordo: 10 px dal filo esterno */
+  background: #0f0f13;
+  border: 2px solid var(--t-edge);
+  border-radius: 0.52083vw;
+}
+.bk__pick[open] { display: grid; }
+.bk__choice {
+  width: 2.60417vw;
+  height: 2.60417vw;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.bk__choice:hover,
+.bk__choice:focus-visible,
+.bk__choice[aria-pressed="true"] { border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+.bk__choice .bk__shape { width: 1.04167vw; height: 2.08333vw; }
+.bk__chip { width: 1.5625vw; height: 1.5625vw; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35); box-sizing: border-box; }
 
 @media (prefers-reduced-motion: reduce) {
   .bk__add { transition: none; }
