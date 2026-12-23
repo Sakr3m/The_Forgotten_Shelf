@@ -56,6 +56,7 @@ window.TFS_INFO_TIPS = [
   ['[data-set="route"][data-value="1"]', "cmRoute1", true],
   ['[data-set="route"][data-value="0"]', "cmRoute0", true],
   ['[data-set="route"][data-value="2"]', "cmRoute2", true],
+  ['#cm-fonts', "cmFont", true],
   ['[data-set="b"][data-value="1"]', "cmBold", true],
   ['[data-set="i"][data-value="1"]', "cmItalic", true],
   ['#cm-textsize', "cmSize", true],

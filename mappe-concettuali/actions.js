@@ -48,7 +48,7 @@
     var spot = E.state.mode === "mind" ? freeSpot(parent.x + side * 240, parent.y) : freeSpot(parent.x, parent.y + 160);
     var n = addNode(spot.x, spot.y);
     n.g = parent.g;
-    n.b = parent.b; n.i = parent.i; // il figlio scrive come il padre
+    n.f = parent.f; n.b = parent.b; n.i = parent.i; // il figlio scrive come il padre
     var vertical = E.state.mode !== "mind";
     addEdge(parent.id, vertical ? 4 : side > 0 ? 0 : 8, n.id, vertical ? 12 : side > 0 ? 8 : 0).t = !vertical && !!parent.main;
     E.clearSel();
@@ -223,9 +223,14 @@
   }
   E.setLine = setLine;
   function setText(prop, value) {
+    var list = E.editing && E.editing.node ? [E.node(E.editing.node)] : chosenNodes();
+    // grassetto e corsivo solo dove il carattere li ha (il pulsante è spento, e le scorciatoie Ctrl+B e Ctrl+I non fanno nulla)
+    if ((prop === "b" || prop === "i") && value) {
+      var CF = window.TFS_CM_FONTS;
+      if (!(list.length ? list.map(function (n) { return n.f; }) : [E.style.f]).every(function (f) { return prop === "b" ? CF.bold(f, true) : CF.italic(f, true); })) return;
+    }
     E.style[prop] = value;
     E.saveStyle();
-    var list = E.editing && E.editing.node ? [E.node(E.editing.node)] : chosenNodes();
     apply(list, prop, value);
     if (E.editing) E.editStyle();
   }

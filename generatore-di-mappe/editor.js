@@ -15,7 +15,8 @@
   var nameBox = document.getElementById("mg-namebox");
   var ask = document.getElementById("mg-ask");
 
-  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", styleSet: "", tool: "move", size: "m", textSize: "25" };
+  var F = window.TFS_MAP_FONTS;
+  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT };
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
   var rev = 0;
@@ -83,6 +84,7 @@
       if (!opts.styleSet) opts.style = "parch"; // chi non ha mai scelto la tipologia parte da quella di base
       if (+opts.textSize >= 200) opts.textSize = "250"; // le vecchie tacche 200 e 400
       if (window.TFS_SIZEBAR.STEPS.indexOf(+opts.textSize) < 0) opts.textSize = "25"; // prima erano tre lettere
+      if (!F.valid(opts.font)) opts.font = F.DEFAULT;
     } catch (e) { /* niente */ }
     function use(d) {
       try {
@@ -110,13 +112,9 @@
       g.clearRect(0, 0, canvas.width, canvas.height);
       g.setTransform(k * view.z, 0, 0, k * view.z, -view.x * k * view.z, -view.y * k * view.z);
       M.render(g, world, opts.style, rev);
+      F.ensure(world.labels, redraw); // i caratteri dei nomi arrivano quando servono: appena ci sono si ridisegna
       if (window.TFS_MAP_SEL) window.TFS_MAP_SEL.draw(g, canvas.width / canvas.getBoundingClientRect().width / (k * view.z));
     });
-  }
-
-  // le etichette della mappa sono in Almendra: appena il font arriva si ridisegna (prima compare col ripiego)
-  if (document.fonts && document.fonts.load) {
-    Promise.all(["A", "\u0142"].map(function (sample) { return document.fonts.load('400 25px "Almendra"', sample); })).then(function () { if (world) redraw(); }, function () {});
   }
 
   // il riquadro della mappa prende tutto lo spazio possibile mantenendo la sua forma
@@ -528,7 +526,7 @@
   });
 
   // ---------- nomi (li scrive solo il visitatore) ----------
-  var naming = null, edited_label = null, labelSize = 0;
+  var naming = null, edited_label = null, labelSize = 0, labelFont = F.DEFAULT;
   function openName(p, e, label) {
     closeName(true);
     var box = frame.getBoundingClientRect();
@@ -538,6 +536,9 @@
     edited_label = label || null; // si riscrive un nome che c'è già
     sizeBar.set(label ? label.s : +opts.textSize);
     labelSize = label ? label.s : 0;
+    labelFont = label ? F.find(label.f).k : opts.font;
+    F.loadAll(); // per vedere le anteprime Aa nei pulsanti
+    showFont();
     nameBox.hidden = false;
     // il campo di testo si apre sul punto cliccato, senza uscire dalla mappa
     var x = e.clientX - box.left - nameBox.offsetWidth / 2;
@@ -555,14 +556,34 @@
     var old = edited_label;
     edited_label = null;
     if (!keep || (!old && !text)) return;
-    var size = old ? labelSize : +opts.textSize;
-    if (old && (world.labels.indexOf(old) < 0 || (old.text === text && old.s === size))) return;
+    var size = old ? labelSize : +opts.textSize, face = labelFont;
+    if (old && (world.labels.indexOf(old) < 0 || (old.text === text && old.s === size && F.find(old.f).k === face))) return;
     snapshot();
-    if (!old) world.labels.push({ x: Math.round(p.x), y: Math.round(p.y), s: size, text: text });
-    else if (text) { old.text = text; old.s = size; }
+    if (!old) world.labels.push({ x: Math.round(p.x), y: Math.round(p.y), s: size, f: face, text: text });
+    else if (text) { old.text = text; old.s = size; old.f = face; }
     else world.labels.splice(world.labels.indexOf(old), 1); // svuotato: il nome si toglie
     redraw();
     save();
+  }
+  // i cinque caratteri: il segnato è quello del nome (o dei prossimi); anche il campo di testo scrive con quello
+  var fontBtns = Array.prototype.slice.call(document.querySelectorAll("#mg-fonts [data-font]"));
+  fontBtns.forEach(function (b) {
+    var key = b.getAttribute("data-font"), aa = b.firstElementChild;
+    aa.style.fontFamily = F.css(key);
+    aa.style.fontWeight = F.find(key).w;
+    b.addEventListener("click", function () {
+      labelFont = key;
+      if (!edited_label) opts.font = key; // un nome che c'è già cambia solo lui; senza nome si sceglie per i prossimi
+      showFont();
+      save();
+      nameInput.focus();
+    });
+  });
+  function showFont() {
+    fontBtns.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-font") === labelFont ? "true" : "false"); });
+    nameInput.style.fontFamily = F.css(labelFont);
+    nameInput.style.fontWeight = F.find(labelFont).w;
+    F.load(labelFont);
   }
   var sizeBar = window.TFS_SIZEBAR.make(document.getElementById("mg-textsize"), function (px) {
     if (edited_label) labelSize = px; // vale per quel nome, non per i prossimi

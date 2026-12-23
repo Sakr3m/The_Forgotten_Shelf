@@ -42,8 +42,11 @@
   }
   function editStyle() {
     var n = E.editing.node && E.node(E.editing.node);
-    editBox.style.fontWeight = n ? (n.b ? "700" : "400") : "700";
-    editBox.style.fontStyle = n ? (n.i ? "italic" : "normal") : E.editing.edge ? "italic" : "normal";
+    var CF = window.TFS_CM_FONTS;
+    // il riquadro scrive con il carattere della nuvoletta (linee e insiemi restano in EB Garamond)
+    editBox.style.fontFamily = CF.css(n ? n.f : CF.DEFAULT);
+    editBox.style.fontWeight = n ? (CF.bold(n.f, n.b) ? "700" : "400") : "700";
+    editBox.style.fontStyle = n ? (CF.italic(n.f, n.i) ? "italic" : "normal") : E.editing.edge ? "italic" : "normal";
   }
   E.editStyle = editStyle;
   function placeEdit() {

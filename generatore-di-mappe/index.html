@@ -194,6 +194,13 @@
         <!-- un nome: si scrive, si sceglie la grandezza e si conferma -->
         <div class="mg__namebox" id="mg-namebox" hidden>
           <input class="mg__name" id="mg-name" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+          <div class="mg__fonts" id="mg-fonts" role="radiogroup" data-i18n-label="mg.font">
+            <button class="mg__pal mg__fontbtn" type="button" role="radio" aria-checked="false" data-font="cg" title="Cormorant Garamond"><span class="mg__aa" aria-hidden="true">Aa</span></button>
+            <button class="mg__pal mg__fontbtn" type="button" role="radio" aria-checked="false" data-font="al" title="Almendra"><span class="mg__aa" aria-hidden="true">Aa</span></button>
+            <button class="mg__pal mg__fontbtn" type="button" role="radio" aria-checked="false" data-font="pi" title="Pirata One"><span class="mg__aa" aria-hidden="true">Aa</span></button>
+            <button class="mg__pal mg__fontbtn" type="button" role="radio" aria-checked="false" data-font="gv" title="Great Vibes"><span class="mg__aa" aria-hidden="true">Aa</span></button>
+            <button class="mg__pal mg__fontbtn" type="button" role="radio" aria-checked="false" data-font="ci" title="Cinzel"><span class="mg__aa" aria-hidden="true">Aa</span></button>
+          </div>
           <div class="mg__namerow">
             <div class="sizebar" id="mg-textsize" role="group" data-i18n-label="mg.size"></div>
             <button class="mg__pal mg__ok" type="button" id="mg-name-ok" data-i18n-label="mg.done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 7"/></svg></button>
@@ -233,6 +240,7 @@
   <script src="../js/store.js?v=20261227u"></script>
   <script src="terrain.js?v=20261227u"></script>
   <script src="stamps.js?v=20261227u"></script>
+  <script src="fonts.js?v=20261227u"></script>
   <script src="render.js?v=20261227u"></script>
   <script src="editor.js?v=20261227u"></script>
   <script src="select.js?v=20261227u"></script>

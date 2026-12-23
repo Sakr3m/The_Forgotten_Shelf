@@ -22,7 +22,7 @@ window.TFS_CM_DRAW = (function () {
   var DASHES = [[], [12, 9], [0.1, 8], [13, 8, 0.1, 8]]; // continua, tratteggiata, puntinata, tratto e punto
 
   var measure = document.createElement("canvas").getContext("2d");
-  function font(n, fs) { return (n.i ? "italic " : "") + (n.b ? "700 " : "400 ") + fs + "px " + FONT; }
+  function font(n, fs) { return window.TFS_CM_FONTS.font(n.f, n.b, n.i, fs); } // il carattere scelto per quella nuvoletta (senza scelta: EB Garamond)
 
   function wrap(text, max) {
     var lines = [];
@@ -47,7 +47,7 @@ window.TFS_CM_DRAW = (function () {
   var cache = new WeakMap();
   function box(n, placeholder) {
     var text = n.text || placeholder || "";
-    var key = [text, n.w, n.h, n.shape, n.b, n.i, n.s, n.auto, fontsVersion].join("\u0001");
+    var key = [text, n.w, n.h, n.shape, n.b, n.i, n.f, n.s, n.auto, fontsVersion].join("\u0001");
     var hit = cache.get(n);
     if (hit && hit.key === key) return hit;
     var fs = textSize(n.s), f = TEXT[n.shape] || TEXT.rect, lh = fs * 1.2;

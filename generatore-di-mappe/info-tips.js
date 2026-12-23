@@ -28,6 +28,7 @@ window.TFS_INFO_TIPS = [
   [".mg__rail [data-value=\"river\"]", "mgRiver", true],
   [".mg__rail [data-value=\"road\"]", "mgRoad", true],
   [".mg__rail [data-value=\"name\"]", "mgName", true],
+  ["#mg-fonts", "mgFont", true],
   [".mg__rail [data-value=\"mountain\"]", "mgMountain", true],
   [".mg__rail [data-value=\"hill\"]", "mgHill", true],
   [".mg__rail [data-value=\"forest\"]", "mgForest", true],

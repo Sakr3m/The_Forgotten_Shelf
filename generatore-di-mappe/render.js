@@ -187,7 +187,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.textBaseline = "middle";
     g.lineJoin = "round";
     w.labels.forEach(function (l) {
-      g.font = "400 " + l.s + 'px "Almendra", "Cormorant Garamond", Georgia, serif'; // Almendra solo ha il peso 400; il cirillico ripiega su Cormorant
+      g.font = window.TFS_MAP_FONTS.font(l.f, l.s); // il carattere scelto per quel nome (senza scelta: Cormorant, come prima)
       g.lineWidth = l.s / 4.5;
       g.strokeStyle = c.halo;
       g.strokeText(l.text, l.x, l.y);

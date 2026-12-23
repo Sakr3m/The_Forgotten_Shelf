@@ -225,6 +225,10 @@ html:not(.fonts-loading) .mg__r .mg__l {
   border: 2px solid var(--t-light);
   outline: none;
 }
+/* i cinque caratteri dei nomi: "Aa" scritto in ciascuno (il carattere lo mette editor.js); tutti alla stessa grandezza */
+.mg__fonts { display: flex; justify-content: center; gap: calc(15 * var(--v)); }
+.mg__fontbtn { font-weight: 400; }
+.mg__aa { font-size: calc(25 * var(--v)); line-height: 1; }
 .mg__namerow { display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--v)); }
 .mg__ok { color: var(--t-bright); border-color: var(--t-light); }
 

@@ -30,6 +30,7 @@
       closeFlys(fly);
       fly.hidden = !open;
       b.setAttribute("aria-expanded", open ? "true" : "false");
+      if (b.getAttribute("data-fly") === "cm-fly-text") window.TFS_CM_FONTS.loadAll(); // per vedere le anteprime Aa
       if (b.getAttribute("data-fly") === "cm-fly-line") setTool("line");
       else if (b.getAttribute("data-fly") === "cm-fly-shape") setTool("shape");
       // il menu si apre accanto al suo pulsante, senza uscire dallo schermo
@@ -40,11 +41,19 @@
       }
     });
   });
+  // "Aa" scritto nel carattere di ciascun pulsante
+  styleBtns.forEach(function (b) {
+    if (b.getAttribute("data-set") !== "f") return;
+    var aa = b.firstElementChild;
+    aa.style.fontFamily = window.TFS_CM_FONTS.css(b.getAttribute("data-value"));
+  });
   styleBtns.forEach(function (b) {
     b.addEventListener("click", function () {
+      if (b.getAttribute("aria-disabled") === "true") return;
       var prop = b.getAttribute("data-set"), v = b.getAttribute("data-value");
       if (prop === "shape") { E.setShape(v); setTool("shape"); closeFlys(); }
       else if (prop === "grid") { E.grid = +v; E.saveStyle(); E.redraw(); closeFlys(); }
+      else if (prop === "f") { E.setText("f", v); window.TFS_CM_FONTS.load(v); }
       else if (prop === "b" || prop === "i") E.setText(prop, b.getAttribute("aria-pressed") !== "true");
       else if (prop === "pos" || prop === "always") {
         var list = E.ids(E.sel.groups).map(E.group).filter(Boolean);
@@ -120,14 +129,21 @@
     });
     drawIcons();
     var now = {
-      shape: current(nodes, "shape", E.style.shape), b: current(nodes, "b", E.style.b), i: current(nodes, "i", E.style.i), s: current(nodes, "s", E.style.s),
+      shape: current(nodes, "shape", E.style.shape), f: current(nodes, "f", E.style.f), b: current(nodes, "b", E.style.b), i: current(nodes, "i", E.style.i), s: current(nodes, "s", E.style.s),
       n: current(edges, "n", E.style.n), dash: current(edges, "dash", E.style.dash), arrow: current(edges, "arrow", E.arrowNow()), route: current(edges, "route", E.routeNow()),
       pos: current(groups, "pos", null), always: current(groups, "always", null)
     };
     styleBtns.forEach(function (b) {
       var prop = b.getAttribute("data-set"), v = b.getAttribute("data-value");
       if (prop === "grid") b.setAttribute("aria-checked", E.grid === +v);
-      else if (prop === "b" || prop === "i") b.setAttribute("aria-pressed", now[prop] === true);
+      else if (prop === "f") b.setAttribute("aria-checked", now.f === v);
+      else if (prop === "b" || prop === "i") {
+        // spento (ma ancora sotto il mouse, per la spiegazione) se anche solo uno dei caratteri scelti non ha grassetto o corsivo
+        var CF = window.TFS_CM_FONTS, used = nodes.length ? nodes.map(function (n) { return n.f; }) : [E.style.f];
+        var can = used.every(function (f) { return prop === "b" ? CF.bold(f, true) : CF.italic(f, true); });
+        b.setAttribute("aria-disabled", can ? "false" : "true");
+        b.setAttribute("aria-pressed", can && now[prop] === true);
+      }
       else b.setAttribute("aria-checked", prop === "always" ? now.always === (v === "1") : String(now[prop]) === v);
       if (prop === "pos" || prop === "always") b.disabled = !groups.length;
     });

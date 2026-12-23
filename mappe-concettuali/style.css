@@ -291,7 +291,12 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 .cm__fly .cm__pal[aria-checked="false"] { opacity: 1; }
 .cm__fly .cm__pal[aria-checked="false"] svg,
 .cm__fly .cm__pal[aria-pressed="false"] svg { opacity: 0.6; }
-.cm__fly .cm__pal:disabled { opacity: 0.35; }
+.cm__fly .cm__pal:disabled,
+.cm__fly .cm__pal[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+/* i cinque caratteri: "Aa" scritto in ciascuno (il carattere lo mette panel.js), tutti alla stessa grandezza */
+.cm__fly-row--fonts { grid-auto-columns: calc(60 * var(--v)); }
+.cm__aa { font-size: calc(25 * var(--v)); line-height: 1; }
+.cm__fly .cm__pal[aria-checked="false"] .cm__aa { opacity: 0.6; }
 /* interruttori (si accendono e si spengono da soli, anche insieme ad altri): spento è un cerchio in ombra, acceso è un disco pieno */
 .cm__pal.cm__toggle[aria-pressed="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); }
 .cm__pal.cm__toggle[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }

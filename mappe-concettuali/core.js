@@ -31,7 +31,7 @@
   E.sel = { nodes: {}, groups: {}, edge: 0 };
   E.tool = "select";            // select | move | shape | line
   E.style = {                   // quello che avrà la prossima cosa disegnata
-    shape: "pill", b: false, i: false, s: 25, n: 1, dash: 0, arrow: -1, route: -1
+    shape: "pill", f: window.TFS_CM_FONTS.DEFAULT, b: false, i: false, s: 25, n: 1, dash: 0, arrow: -1, route: -1
   };
   E.grid = 0;                   // 0 spenta, altrimenti quanto si vede: 25 o 50 per cento
   E.panning = false;            // pulsante Sposta della vetrina
@@ -47,6 +47,7 @@
     if (saved) {
       if (D.SHAPES.indexOf(saved.shape) >= 0) E.style.shape = saved.shape;
       E.style.b = !!saved.b; E.style.i = !!saved.i;
+      if (window.TFS_CM_FONTS.valid(saved.f)) E.style.f = saved.f;
       if (saved.s) E.style.s = D.textSize(saved.s);
       if (saved.n >= 1 && saved.n <= 3) E.style.n = saved.n | 0;
       if (saved.dash >= 0 && saved.dash <= 3) E.style.dash = saved.dash | 0;
@@ -73,7 +74,7 @@
   }
   E.emptyDoc = emptyDoc;
   function newNode(d, x, y, more) {
-    return Object.assign({ id: d.next++, x: x, y: y, w: 0, h: 0, shape: E.style.shape, text: "", b: E.style.b, i: E.style.i, s: E.style.s, auto: true, main: false, g: 0 }, more || {});
+    return Object.assign({ id: d.next++, x: x, y: y, w: 0, h: 0, shape: E.style.shape, text: "", f: E.style.f, b: E.style.b, i: E.style.i, s: E.style.s, auto: true, main: false, g: 0 }, more || {});
   }
   E.newNode = newNode;
 
@@ -104,7 +105,7 @@
       if (!n || typeof n.text !== "string" || !isFinite(n.x) || !isFinite(n.y) || !(n.id > 0) || ids[n.id]) throw new Error("bad");
       ids[n.id] = true;
       out.nodes.push({ id: id(n.id), x: +n.x, y: +n.y, w: num(n.w, 0, 4000, 0), h: num(n.h, 0, 4000, 0),
-        shape: D.SHAPES.indexOf(n.shape) >= 0 ? n.shape : "pill", text: n.text.slice(0, 500), b: !!n.b, i: !!n.i,
+        shape: D.SHAPES.indexOf(n.shape) >= 0 ? n.shape : "pill", text: n.text.slice(0, 500), f: window.TFS_CM_FONTS.valid(n.f) ? n.f : window.TFS_CM_FONTS.DEFAULT, b: !!n.b, i: !!n.i,
         s: D.textSize(n.s), auto: !!n.auto, main: !!n.main, g: gids[n.g] ? n.g | 0 : 0 });
     });
     (Array.isArray(d.edges) ? d.edges : []).forEach(function (e) {
