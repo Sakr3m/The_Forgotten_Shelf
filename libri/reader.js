@@ -92,6 +92,7 @@ window.TFS_BOOK = function (o) {
     var room = box.clientHeight;
     var line = parseFloat(getComputedStyle(box).lineHeight);
     var page = [];
+    var limit = room; // altezza concessa alla pagina che si sta riempiendo
 
     // righe di un paragrafo preso da solo
     function lines(part) {
@@ -100,56 +101,103 @@ window.TFS_BOOK = function (o) {
       inner.appendChild(node);
       return Math.round(node.offsetHeight / line);
     }
-    function fits(part) {
+    // il pezzo che resta in questa pagina finisce con una riga giustificata: dev'essere piena, senza buchi tra le parole
+    function tight(part) {
+      if (/^(ja|zh)/.test(lang)) return true; // senza spazi: non si creano buchi
+      var node = piece(part, lang);
       inner.textContent = "";
-      page.concat(part).forEach(function (x) { inner.appendChild(piece(x, lang)); });
-      return inner.offsetHeight <= room;
+      inner.appendChild(node);
+      var text = node.firstChild, range = document.createRange(), word = /[^ \u00a0\u202f]+/g, found, spots = [];
+      while ((found = word.exec(text.data))) {
+        range.setStart(text, found.index);
+        range.setEnd(text, found.index + found[0].length);
+        Array.prototype.push.apply(spots, range.getClientRects());
+      }
+      var bottom = Math.max.apply(null, spots.map(function (r) { return r.top; }));
+      var row = spots.filter(function (r) { return r.top > bottom - line / 2; });
+      var size = parseFloat(getComputedStyle(node).fontSize), box = node.getBoundingClientRect();
+      var wide = row.some(function (r, i) { return i && r.left - row[i - 1].right > size * 0.8; });
+      return !wide && row[row.length - 1].right > box.right - box.width * 0.15;
     }
-    function turn() {
-      if (page.length) pages.push(page);
+    // altezza di una pagina intera
+    function height(parts) {
+      inner.textContent = "";
+      parts.forEach(function (x) { inner.appendChild(piece(x, lang)); });
+      return inner.offsetHeight;
+    }
+    function fits(part) { return height(page.concat(part)) <= limit; }
+
+    // le pagine di una scena. La pagina numero `shortAt` (da 0) si ferma `less` righe prima
+    function lay(scene, end, shortAt, less) {
+      var done = [];
       page = [];
+      function room4() { limit = room - (done.length === shortAt ? less * line : 0); }
+      function turn() {
+        if (page.length) done.push(page);
+        page = [];
+        room4();
+      }
+      room4();
+      scene.forEach(function (testo, index) {
+        var list = words(noRunt(window.TFS_READING.quotes(testo, lang, o.quotes())), lang);
+        var rest = false;
+        var first = index === 0; // il primo paragrafo del capitolo e di ogni scena non ha il rientro
+        function head(k) { return { first: first && !rest, rest: rest, cut: true, text: list.slice(0, k).join("").trim() }; }
+        function tail(k) { return { first: !k && first && !rest, rest: k ? true : rest, text: list.slice(k).join("").trim() }; }
+
+        while (list.length) {
+          if (fits(tail(0))) { page.push(tail(0)); return; }
+          // quante parole entrano ancora in questa pagina
+          var low = 0, high = list.length - 1;
+          while (low < high) {
+            var mid = Math.ceil((low + high) / 2);
+            if (fits(head(mid))) low = mid; else high = mid - 1;
+          }
+          while (low && lines(tail(low)) < 2) low--; // in cima alla pagina dopo almeno due righe
+          // se si sono tolte parole, anche l'ultima riga rimasta qui deve essere piena (se no si allarga a buchi)
+          while (low && (lines(head(low + 1)) === lines(head(low)) || !tight(head(low)))) low--;
+          if (low && lines(head(low)) < 2) low = 0;  // e in fondo a questa anche
+          if (low) {
+            page.push(head(low));
+            list = list.slice(low);
+            rest = true;
+          } else if (!page.length) { // riquadro troppo basso: si mette comunque
+            page.push(tail(0));
+            list = [];
+          }
+          turn();
+        }
+      });
+      if (end && page.length) {
+        var mark = { end: true };
+        if (fits(mark)) page.push(mark);
+      }
+      turn();
+      return done;
     }
 
-    var opening = true; // il primo paragrafo del capitolo e di ogni scena non ha il rientro
-    data.testi[lang].forEach(function (testo) {
-      if (testo === "---") {
-        opening = true;
-        var mark = { end: true };
-        if (page.length && fits(mark)) page.push(mark);
-        turn();
-        return;
-      }
-      var list = words(noRunt(window.TFS_READING.quotes(testo, lang, o.quotes())), lang);
-      var rest = false;
-      var first = opening;
-      opening = false;
-      function head(k) { return { first: first && !rest, rest: rest, cut: true, text: list.slice(0, k).join("").trim() }; }
-      function tail(k) { return { first: !k && first && !rest, rest: k ? true : rest, text: list.slice(k).join("").trim() }; }
+    // righe di testo di una pagina (senza il fregio)
+    function filled(parts) { return Math.round(height(parts.filter(function (x) { return !x.end; })) / line); }
 
-      while (list.length) {
-        if (fits(tail(0))) { page.push(tail(0)); return; }
-        // quante parole entrano ancora in questa pagina
-        var low = 0, high = list.length - 1;
-        while (low < high) {
-          var mid = Math.ceil((low + high) / 2);
-          if (fits(head(mid))) low = mid; else high = mid - 1;
-        }
-        while (low && lines(tail(low)) < 2) low--; // in cima alla pagina dopo almeno due righe
-        // se si sono tolte parole, anche l'ultima riga rimasta qui deve essere piena (se no si allarga a buchi)
-        while (low && lines(head(low + 1)) === lines(head(low))) low--;
-        if (low && lines(head(low)) < 2) low = 0;  // e in fondo a questa anche
-        if (low) {
-          page.push(head(low));
-          list = list.slice(low);
-          rest = true;
-        } else if (!page.length) { // riquadro troppo basso: si mette comunque
-          page.push(tail(0));
-          list = [];
-        }
-        turn();
+    // una scena non finisce con una pagina quasi vuota: se l'ultima ha poche righe, la pagina prima gliene cede
+    function set(scene, end) {
+      if (!scene.length) return;
+      var done = lay(scene, end, -1, 0);
+      var missing = done.length > 1 ? 5 - filled(done[done.length - 1]) : 0;
+      for (var less = missing; missing > 0 && less < missing + 5; less++) {
+        var again = lay(scene, end, done.length - 2, less);
+        if (again.length === done.length && filled(again[again.length - 1]) >= 5) { done = again; break; }
       }
+      pages = pages.concat(done);
+    }
+
+    var scene = [];
+    data.testi[lang].forEach(function (testo) {
+      if (testo !== "---") { scene.push(testo); return; }
+      set(scene, true);
+      scene = [];
     });
-    turn();
+    set(scene, false);
     book.removeChild(box);
   }
 
@@ -309,6 +357,15 @@ window.TFS_BOOK = function (o) {
     o.painted();
   }
 
+  // il carattere arrivato davvero, anche per gli alfabeti che Newsreader non ha (il cirillico lo dà EB Garamond):
+  // si chiede con il testo stesso, così il browser scarica i file che servono a quelle lettere
+  function fontsReady() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var text = data.testi[textLang()].join(" ");
+    return Promise.all(['1em "Newsreader"', '1em "EB Garamond"'].map(function (font) { return document.fonts.load(font, text); }))
+      .then(function () { return document.fonts.ready; });
+  }
+
   function refresh() {
     var keys = o.current();
     var file = (FILES[keys[0]] || {})[keys[1]] || "";
@@ -324,10 +381,7 @@ window.TFS_BOOK = function (o) {
         if (loaded !== file) return;
         data = json;
         // le misure valgono solo con il carattere già arrivato
-        var ready = document.fonts && document.fonts.load
-          ? document.fonts.load('1em Newsreader').then(function () { return document.fonts.ready; })
-          : Promise.resolve();
-        ready.then(rebuild, rebuild);
+        fontsReady().then(rebuild, rebuild);
       })
       .catch(function () { loaded = null; });
   }
@@ -340,7 +394,7 @@ window.TFS_BOOK = function (o) {
   document.addEventListener("tfs:lang", function () {
     rebuild();
     // i caratteri di un'altra lingua arrivano dopo: si rimisura
-    if (document.fonts) window.setTimeout(function () { document.fonts.ready.then(rebuild); }, 100);
+    if (data) fontsReady().then(rebuild, rebuild);
   });
 
   refresh();
