@@ -660,6 +660,7 @@ window.TFS_I18N.strings["pt"] = {
   "info.agDel": "Exclui o lembrete, após confirmação.",
   "info.agRep": "Repete o lembrete todos os dias daqui em diante. Um segundo clique para.",
   "info.agChk": "Marca o lembrete como feito, ou de novo por fazer.",
+  "info.agTxt": "O texto do lembrete: pode ser alterado aqui mesmo. Enter guarda, Esc cancela.",
   "info.agField": "Aqui você escreve um novo lembrete para este dia.",
   "info.agAdd": "Adiciona o lembrete. Algumas visualizações também pedem o horário ou o período do dia.",
   "info.agArrPrev": "Um dia para trás.",

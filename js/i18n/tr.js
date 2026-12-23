@@ -660,6 +660,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.agDel": "Onaydan sonra hatırlatmayı siler.",
   "info.agRep": "Hatırlatmayı bundan sonra her gün yineler. İkinci tıklama durdurur.",
   "info.agChk": "Hatırlatmayı yapıldı veya yeniden yapılacak olarak işaretler.",
+  "info.agTxt": "Hatırlatma metni: doğrudan burada değiştirilebilir. Enter kaydeder, Esc iptal eder.",
   "info.agField": "Bu güne yeni hatırlatmayı buraya yazarsın.",
   "info.agAdd": "Hatırlatmayı ekler. Bazı görünümler saat veya günün bölümünü de sorar.",
   "info.agArrPrev": "Bir gün geri.",

@@ -660,6 +660,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.agDel": "Supprime le rappel, après confirmation.",
   "info.agRep": "Répète le rappel chaque jour à venir. Un second clic l'arrête.",
   "info.agChk": "Marque le rappel comme fait, ou de nouveau à faire.",
+  "info.agTxt": "Le texte du rappel : il se modifie directement ici. Entrée enregistre, Échap annule.",
   "info.agField": "Ici, écrivez un nouveau rappel pour ce jour.",
   "info.agAdd": "Ajoute le rappel. Certaines vues demandent aussi l'heure ou le moment de la journée.",
   "info.agArrPrev": "Un jour en arrière.",

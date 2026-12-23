@@ -661,6 +661,7 @@ window.TFS_I18N.strings["it"] = {
   "info.agDel": "Elimina il promemoria, dopo una conferma.",
   "info.agRep": "Ripete il promemoria ogni giorno a venire. Un secondo clic lo ferma.",
   "info.agChk": "Segna il promemoria come fatto, o di nuovo da fare.",
+  "info.agTxt": "Il testo del promemoria: si può cambiare direttamente qui. Invio salva, Esc annulla.",
   "info.agField": "Qui scrivi un nuovo promemoria per questo giorno.",
   "info.agAdd": "Aggiunge il promemoria. In alcune visualizzazioni chiede anche l'orario o la fase del giorno.",
   "info.agArrPrev": "Un giorno indietro.",

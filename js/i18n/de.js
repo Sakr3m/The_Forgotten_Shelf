@@ -660,6 +660,7 @@ window.TFS_I18N.strings["de"] = {
   "info.agDel": "Löscht die Erinnerung nach Bestätigung.",
   "info.agRep": "Wiederholt die Erinnerung ab jetzt täglich. Ein zweiter Klick beendet das.",
   "info.agChk": "Markiert die Erinnerung als erledigt oder wieder offen.",
+  "info.agTxt": "Der Text der Erinnerung: Du kannst ihn direkt hier ändern. Enter speichert, Esc bricht ab.",
   "info.agField": "Hier schreibst du eine neue Erinnerung für diesen Tag.",
   "info.agAdd": "Fügt die Erinnerung hinzu. Manche Ansichten fragen auch nach Uhrzeit oder Tageszeit.",
   "info.agArrPrev": "Ein Tag zurück.",

@@ -621,6 +621,46 @@
   ask.addEventListener("click", function (e) { if (e.target === ask) closeAsk(); });
   document.addEventListener("keydown", function (e) { if (!ask.hidden && e.key === "Escape") closeAsk(); });
 
+  // ---------- Modificare un promemoria: clic sul testo, si scrive sul posto ----------
+  // Invio o clic altrove salvano, Esc annulla; se si svuota tutto resta il testo di prima. Non si ridisegna la lista,
+  // così il clic che chiude la modifica (su una casella, una X...) arriva comunque a destinazione.
+  function editText(el) {
+    if (el.isContentEditable) return;
+    var id = el.getAttribute("data-id"), before = el.textContent, cancelled = false;
+    try { el.contentEditable = "plaintext-only"; } catch (err) { el.contentEditable = "true"; }
+    el.focus();
+    var range = document.createRange(), sel = window.getSelection();
+    range.selectNodeContents(el);
+    range.collapse(false); // il cursore parte in fondo al testo
+    sel.removeAllRanges();
+    sel.addRange(range);
+
+    function keys(e) {
+      e.stopPropagation(); // Esc e Invio qui valgono solo per la modifica
+      if (e.isComposing) return; // Invio che conferma i caratteri in giapponese, cinese, coreano
+      if (e.key !== "Enter" && e.key !== "Escape") return;
+      e.preventDefault();
+      cancelled = e.key === "Escape";
+      el.blur();
+    }
+    function done() {
+      el.removeEventListener("keydown", keys);
+      el.removeEventListener("blur", done);
+      el.removeAttribute("contenteditable");
+      var it = find(id);
+      var text = el.textContent.replace(/\s+/g, " ").trim();
+      if (cancelled || !text || !it) { el.textContent = before; return; }
+      it.text = text;
+      save(data);
+      // un promemoria ripetuto compare in più ante: il testo nuovo va in tutte
+      Array.prototype.forEach.call(stage.querySelectorAll(".ag__txt"), function (other) {
+        if (other.getAttribute("data-id") === id) other.textContent = text;
+      });
+    }
+    el.addEventListener("keydown", keys);
+    el.addEventListener("blur", done);
+  }
+
   ROLES.forEach(function (role) {
     var el = doors[role];
     var input = el.querySelector(".ag__field");
@@ -653,7 +693,9 @@
         render();
         return;
       }
-      var hit = e.target.closest("[data-id]");
+      var txt = e.target.closest(".ag__txt");
+      if (txt) { editText(txt); return; }
+      var hit = e.target.closest(".ag__chk");
       if (!hit) return;
       var it = find(hit.getAttribute("data-id"));
       if (!it) return;

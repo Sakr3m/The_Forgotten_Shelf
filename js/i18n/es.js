@@ -660,6 +660,7 @@ window.TFS_I18N.strings["es"] = {
   "info.agDel": "Elimina el recordatorio, previa confirmación.",
   "info.agRep": "Repite el recordatorio cada día a partir de ahora. Un segundo clic lo detiene.",
   "info.agChk": "Marca el recordatorio como hecho, o de nuevo pendiente.",
+  "info.agTxt": "El texto del recordatorio: puedes cambiarlo aquí mismo. Intro guarda, Esc cancela.",
   "info.agField": "Aquí escribes un nuevo recordatorio para este día.",
   "info.agAdd": "Añade el recordatorio. En algunas vistas también pide la hora o la parte del día.",
   "info.agArrPrev": "Un día atrás.",

@@ -849,7 +849,8 @@ body[data-theme="parchment"] {
   color: rgba(var(--t-text-rgb), 0.62);
 }
 
-.ag__txt { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
+.ag__txt { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: text; }
+.ag__txt[contenteditable] { outline: none; box-shadow: 0 2px 0 var(--t-light); }
 .ag__it.is-done .ag__txt { color: rgba(var(--ag-ink-rgb), 0.55); text-decoration: line-through; text-decoration-color: rgba(var(--t-main-rgb), 0.55); }
 
 .ag__del {

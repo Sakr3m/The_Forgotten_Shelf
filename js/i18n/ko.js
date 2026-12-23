@@ -660,6 +660,7 @@ window.TFS_I18N.strings["ko"] = {
   "info.agDel": "확인 후 알림을 삭제합니다.",
   "info.agRep": "앞으로 매일 알림을 반복합니다. 다시 누르면 멈춥니다.",
   "info.agChk": "알림을 완료 또는 다시 할 일로 표시합니다.",
+  "info.agTxt": "알림 내용입니다. 여기에서 바로 고칠 수 있습니다. Enter는 저장, Esc는 취소.",
   "info.agField": "이 날의 새 알림을 여기에 씁니다.",
   "info.agAdd": "알림을 추가합니다. 일부 보기에서는 시간이나 시간대도 묻습니다.",
   "info.agArrPrev": "하루 전으로.",

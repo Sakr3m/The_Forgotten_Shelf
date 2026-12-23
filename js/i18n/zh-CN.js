@@ -660,6 +660,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.agDel": "确认后删除该提醒。",
   "info.agRep": "从现在起每天重复该提醒。再点一次停止。",
   "info.agChk": "将提醒标记为已完成或重新待办。",
+  "info.agTxt": "提醒的文字，可以直接在这里修改。按 Enter 保存，按 Esc 取消。",
   "info.agField": "在这里写下当天的新提醒。",
   "info.agAdd": "添加提醒。某些视图还会询问时间或时段。",
   "info.agArrPrev": "后退一天。",

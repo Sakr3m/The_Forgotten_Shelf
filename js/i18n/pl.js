@@ -660,6 +660,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.agDel": "Usuwa przypomnienie po potwierdzeniu.",
   "info.agRep": "Powtarza przypomnienie codziennie od teraz. Drugi klik to zatrzymuje.",
   "info.agChk": "Oznacza przypomnienie jako zrobione lub znów do zrobienia.",
+  "info.agTxt": "Treść przypomnienia: można ją poprawić bezpośrednio tutaj. Enter zapisuje, Esc anuluje.",
   "info.agField": "Tutaj wpisujesz nowe przypomnienie na ten dzień.",
   "info.agAdd": "Dodaje przypomnienie. Niektóre widoki pytają też o godzinę lub porę dnia.",
   "info.agArrPrev": "Dzień wstecz.",

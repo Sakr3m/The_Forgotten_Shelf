@@ -15,6 +15,7 @@ window.TFS_INFO_TIPS = [
   [".ag__del", "agDel", true],                             // X di un promemoria
   [".ag__rep", "agRep", true],                             // pallino della ripetizione
   [".ag__chk", "agChk", true],                             // casella "fatto"
+  [".ag__txt", "agTxt", true],                             // testo del promemoria (si modifica sul posto)
   [".ag__fw", "agField", true],                            // campo dove si scrive il promemoria
   [".ag__at", "agTime", true],                             // casella dell'orario (vista Con orario)
   [".ag__part", "agPart", true],                           // menu della fase del giorno (vista Fasi del giorno)

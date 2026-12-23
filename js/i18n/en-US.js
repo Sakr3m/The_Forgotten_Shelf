@@ -661,6 +661,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.agDel": "Deletes the reminder, after a confirmation.",
   "info.agRep": "Repeats the reminder every day from now on. A second click stops it.",
   "info.agChk": "Marks the reminder as done, or to do again.",
+  "info.agTxt": "The reminder's text: you can change it right here. Enter saves, Esc cancels.",
   "info.agField": "Write a new reminder for this day here.",
   "info.agAdd": "Adds the reminder. Some views also ask for a time or a part of the day.",
   "info.agArrPrev": "One day back.",
