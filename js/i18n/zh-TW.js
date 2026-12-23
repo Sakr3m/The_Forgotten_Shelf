@@ -639,6 +639,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.rbViewIndex": "故事的標題、類型和平均閱讀時間。",
   "info.rbViewCards": "故事的完整卡片：標題、類型、平均閱讀時間和簡介。",
   "info.rbSize": "短篇故事的文字：標準或更大。",
+  "info.quotes": "對話使用“彎引號”或«書角引號»。",
   "info.rbQuiet": "安靜閱讀會隱藏內文以外的一切。",
   "info.rbQuietNote": "注：每個區域的元素只有在滑鼠停留其上時才會暫時重新顯示。",
   "info.rbSide": "將故事清單移到右側或左側。",

@@ -639,6 +639,7 @@ window.TFS_I18N.strings["de"] = {
   "info.rbViewIndex": "Titel, Genre und mittlere Lesedauer der Geschichten.",
   "info.rbViewCards": "Die ganze Karte jeder Geschichte: Titel, Genre, mittlere Lesedauer und eine kurze Beschreibung.",
   "info.rbSize": "Der Text der Geschichten, normal oder größer.",
+  "info.quotes": "Die Dialoge in “Anführungszeichen” oder «Guillemets».",
   "info.rbQuiet": "Ruhiges Lesen blendet alles außer dem Text aus.",
   "info.rbQuietNote": "Hinweis: Die Elemente eines Bereichs werden nur vorübergehend sichtbar, solange sich die Maus darüber befindet.",
   "info.rbSide": "Verschiebt die Liste der Geschichten nach rechts oder links.",

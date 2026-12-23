@@ -41,9 +41,34 @@
     return near || data.lingua;
   }
 
+  /* Virgolette dei dialoghi (Racconti brevi e Libri). choice: "curly" (doppie linguette), "angle" (caporali) o null se
+     il visitatore non ha scelto: allora ogni lingua tiene le sue, e quelle dritte della tastiera diventano linguette. */
+  function quoteStyle(lang, choice) {
+    if (choice) return choice;
+    return /^(fr|ru|es(?!-419))/.test(lang || "") ? "angle" : "curly";
+  }
+
+  function quotes(text, lang, choice) {
+    var angle = choice === "angle";
+    var gap = angle && /^fr/.test(lang) ? "\u202f" : "";
+    var open = angle ? "\u00ab" + gap : "\u201c";
+    var close = angle ? gap + "\u00bb" : "\u201d";
+    // tedesco e polacco hanno già le loro linguette („ così “): si toccano solo per passare ai caporali
+    var low = /^(de|pl)/.test(lang);
+    if (choice && (angle || !low)) { // le virgolette della lingua diventano quelle scelte
+      text = text
+        .replace(low ? /\u201e/g : /[\u00ab\u201c\u300c][ \u00a0\u202f]*/g, open)
+        .replace(low ? /[\u201c\u201d]/g : /[ \u00a0\u202f]*[\u00bb\u201d\u300d]/g, close);
+    }
+    return text
+      .replace(/(^|[\s(\[\u2014'\u2019-])"/g, "$1" + open) // virgolette dritte: apre o chiude secondo il posto
+      .replace(/"/g, close)
+      .replace(/'/g, "\u2019");
+  }
+
   // Riempie `box` con i paragrafi. "---" = linea di separazione.
   // dateClass (facoltativo): se c'è, "## " all'inizio di un paragrafo lo rende una riga di data o titoletto con quella classe
-  function fillText(box, data, dateClass) {
+  function fillText(box, data, dateClass, choice) { // choice !== undefined: si sistemano le virgolette
     var code = textLang(data);
     box.textContent = "";
     data.testi[code].forEach(function (testo) {
@@ -51,7 +76,8 @@
       var p = document.createElement("p");
       p.lang = code;
       if (dateClass && testo.indexOf("## ") === 0) { p.className = dateClass; testo = testo.slice(3); }
-      p.textContent = testo;
+      p.tfsText = testo; // com'è nel file: serve se si cambiano le virgolette
+      p.textContent = choice === undefined ? testo : quotes(testo, code, choice);
       box.appendChild(p);
     });
   }
@@ -101,7 +127,7 @@
       var name = id("look-name");
       if (name) {
         name.removeAttribute("data-i18n");
-        name.textContent = (o.look ? o.look() : tr("rb.textSize") + " " + zoomText(zoom)) + " - " +
+        name.textContent = (o.look ? o.look() : tr("rb.textSize") + " " + zoomText(zoom)) + " - " + (o.extra ? o.extra() + " - " : "") +
           tr(o.ui.classList.contains("is-flipped") ? o.sideKeys.toLeft : o.sideKeys.toRight);
       }
       // sotto la modalità di lettura: lo stato dell'interruttore
@@ -245,5 +271,5 @@
     };
   }
 
-  window.TFS_READING = { setup: setup, label: label, textLang: textLang, fillText: fillText };
+  window.TFS_READING = { setup: setup, label: label, textLang: textLang, fillText: fillText, quotes: quotes, quoteStyle: quoteStyle };
 })();

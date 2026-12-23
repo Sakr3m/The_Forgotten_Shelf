@@ -639,6 +639,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.rbViewIndex": "Öykülerin başlığı, türü ve ortalama okuma süresi.",
   "info.rbViewCards": "Öykülerin tam kartı: başlık, tür, ortalama okuma süresi ve kısa açıklama.",
   "info.rbSize": "Öykülerin yazısı: normal ya da daha büyük.",
+  "info.quotes": "Diyaloglar “çift tırnak” ya da «köşeli tırnak» içinde.",
   "info.rbQuiet": "Sakin okuma metin dışındaki her şeyi gizler.",
   "info.rbQuietNote": "Not: bir alandaki öğeler yalnızca fare üzerindeyken geçici olarak yeniden görünür.",
   "info.rbSide": "Öykü listesini sağa veya sola taşır.",

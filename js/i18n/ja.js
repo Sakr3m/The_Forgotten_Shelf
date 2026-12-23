@@ -639,6 +639,7 @@ window.TFS_I18N.strings["ja"] = {
   "info.rbViewIndex": "作品のタイトル、ジャンル、平均読了時間。",
   "info.rbViewCards": "作品の詳しいカード：タイトル、ジャンル、平均読了時間、短い紹介。",
   "info.rbSize": "短編の文字は、標準か大きめ。",
+  "info.quotes": "会話文は “引用符” か «ギュメ» で。",
   "info.rbQuiet": "静かな読書は本文以外をすべて隠します。",
   "info.rbQuietNote": "注：各エリアの要素は、マウスがその上にある間だけ一時的に表示されます。",
   "info.rbSide": "作品一覧を右か左へ移します。",

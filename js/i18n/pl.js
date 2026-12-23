@@ -639,6 +639,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.rbViewIndex": "Tytuł, gatunek i średni czas czytania opowiadań.",
   "info.rbViewCards": "Pełna karta opowiadania: tytuł, gatunek, średni czas czytania i krótki opis.",
   "info.rbSize": "Tekst opowiadań: zwykły lub większy.",
+  "info.quotes": "Dialogi w “cudzysłowie” lub «ostrokątnym».",
   "info.rbQuiet": "Spokojne czytanie ukrywa wszystko oprócz tekstu.",
   "info.rbQuietNote": "Uwaga: elementy danego obszaru pojawiają się ponownie tymczasowo tylko wtedy, gdy mysz jest nad nim.",
   "info.rbSide": "Przenosi listę opowiadań na prawo lub lewo.",

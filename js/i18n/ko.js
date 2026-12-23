@@ -639,6 +639,7 @@ window.TFS_I18N.strings["ko"] = {
   "info.rbViewIndex": "이야기의 제목, 장르, 평균 읽는 시간.",
   "info.rbViewCards": "이야기의 전체 카드: 제목, 장르, 평균 읽는 시간, 짧은 소개.",
   "info.rbSize": "단편의 글자 크기: 보통 또는 크게.",
+  "info.quotes": "대화는 “따옴표” 또는 «겹화살괄호»로.",
   "info.rbQuiet": "조용한 읽기는 본문 외의 모든 것을 숨깁니다.",
   "info.rbQuietNote": "참고: 각 영역의 요소는 마우스를 올려 둔 동안에만 일시적으로 다시 보입니다.",
   "info.rbSide": "이야기 목록을 오른쪽이나 왼쪽으로 옮깁니다.",

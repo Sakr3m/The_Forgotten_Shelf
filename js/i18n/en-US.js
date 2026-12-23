@@ -640,6 +640,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.rbViewIndex": "Title, genre and average reading time of the stories.",
   "info.rbViewCards": "The full card of each story: title, genre, average reading time and a short description.",
   "info.rbSize": "The stories' text, normal or larger.",
+  "info.quotes": "Dialogue in “curly quotes” or «guillemets».",
   "info.rbQuiet": "Quiet reading hides everything but the text.",
   "info.rbQuietNote": "Note: the elements of an area become temporarily visible again only while the mouse is over it.",
   "info.rbSide": "Moves the story list to the right or left.",

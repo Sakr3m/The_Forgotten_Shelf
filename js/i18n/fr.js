@@ -639,6 +639,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.rbViewIndex": "Titre, genre et durée moyenne de lecture des nouvelles.",
   "info.rbViewCards": "La fiche complète des nouvelles : titre, genre, durée moyenne de lecture et une courte description.",
   "info.rbSize": "Le texte des récits, normal ou plus grand.",
+  "info.quotes": "Les dialogues entre “guillemets anglais” ou « français ».",
   "info.rbQuiet": "La lecture calme masque tout sauf le texte.",
   "info.rbQuietNote": "Note : les éléments d'une zone ne redeviennent visibles temporairement que tant que la souris est dessus.",
   "info.rbSide": "Déplace la liste des nouvelles à droite ou à gauche.",

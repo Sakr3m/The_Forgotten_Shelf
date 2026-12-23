@@ -640,6 +640,7 @@ window.TFS_I18N.strings["it"] = {
   "info.rbViewIndex": "Titolo, genere e durata media di lettura dei racconti.",
   "info.rbViewCards": "La scheda completa dei racconti: titolo, genere, durata media di lettura e una breve descrizione.",
   "info.rbSize": "Il testo dei racconti, normale o più grande.",
+  "info.quotes": "I dialoghi tra “doppie linguette” o «caporali».",
   "info.rbQuiet": "La lettura tranquilla nasconde tutto tranne il testo.",
   "info.rbQuietNote": "Nota: gli elementi di un'area tornano temporaneamente visibili solo mentre ci passi sopra con il mouse.",
   "info.rbSide": "Sposta la lista dei racconti a destra o a sinistra.",

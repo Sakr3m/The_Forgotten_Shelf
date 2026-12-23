@@ -639,6 +639,7 @@ window.TFS_I18N.strings["es"] = {
   "info.rbViewIndex": "Título, género y tiempo medio de lectura de los cuentos.",
   "info.rbViewCards": "La ficha completa de los cuentos: título, género, tiempo medio de lectura y una breve descripción.",
   "info.rbSize": "El texto de los relatos, normal o más grande.",
+  "info.quotes": "Los diálogos entre “comillas inglesas” o «latinas».",
   "info.rbQuiet": "La lectura tranquila oculta todo menos el texto.",
   "info.rbQuietNote": "Nota: los elementos de un área vuelven a verse temporalmente solo mientras pasas el ratón por encima.",
   "info.rbSide": "Mueve la lista de cuentos a la derecha o a la izquierda.",

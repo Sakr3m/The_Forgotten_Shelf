@@ -185,23 +185,27 @@
     page.classList.add("is-intro");
   });
 
-  /* ----- Virgolette dei dialoghi: doppie linguette (di base) o caporali; si ricorda nel browser ----- */
+  /* ----- Virgolette dei dialoghi: doppie linguette o caporali; si ricorda nel browser ----- */
   var QUOTES_KEY = "tfs.bk.quotes";
   var quotesBtn = document.getElementById("bk-quotes");
-  var quotes = "curly";
-  try { if (window.localStorage.getItem(QUOTES_KEY) === "angle") quotes = "angle"; } catch (e) { /* ignora */ }
-  quotesBtn.setAttribute("aria-pressed", quotes === "angle" ? "true" : "false");
-  quotesBtn.addEventListener("click", function () {
-    quotes = quotes === "angle" ? "curly" : "angle";
-    quotesBtn.setAttribute("aria-pressed", quotes === "angle" ? "true" : "false");
-    reader.refresh(); // le pagine si ridividono
+  var quotes = null; // null = non scelte: quelle della lingua del testo (in italiano le linguette)
+  try { var q = window.localStorage.getItem(QUOTES_KEY); if (q === "angle" || q === "curly") quotes = q; } catch (e) { /* ignora */ }
+  function quotesNow() { return window.TFS_READING.quoteStyle(reader ? reader.lang() : document.documentElement.lang, quotes); }
+  function paintQuotes() {
+    quotesBtn.setAttribute("aria-pressed", quotesNow() === "angle" ? "true" : "false");
     if (reading) reading.refresh();
+  }
+  quotesBtn.addEventListener("click", function () {
+    quotes = quotesNow() === "angle" ? "curly" : "angle";
+    reader.refresh(); // le pagine si ridividono
+    paintQuotes();
     try { window.localStorage.setItem(QUOTES_KEY, quotes); } catch (e) { /* ignora */ }
   });
 
   reader = window.TFS_BOOK({
     book: book,
     quotes: function () { return quotes; },
+    painted: function () { paintQuotes(); },
     // chiavi di traduzione del libro e del capitolo scelti
     current: function () {
       return pickers.map(function (p) { return p.menu.querySelector('[aria-current="true"]').getAttribute("data-key"); });
@@ -257,7 +261,7 @@
     sideParts: ["bk-head", "bk-panel", "bk-opts"],
     zones: ["#bk-head, #bk-panel", "#bk-opts"],
     sideKeys: { toLeft: "bk.listToLeft", toRight: "bk.listToRight" },
-    look: function () { return tr(PAPERS[paper]) + " - " + (quotes === "angle" ? "\u00ab \u00bb" : "\u201c \u201d"); },
+    look: function () { return tr(PAPERS[paper]) + " - " + (quotesNow() === "angle" ? "\u00ab \u00bb" : "\u201c \u201d"); },
     quietKey: "bk.readOn",
     onQuiet: function (on) { readOn = on; zoomBook(); }
   });
@@ -265,5 +269,6 @@
     paperBox.addEventListener(type, function () { window.setTimeout(reading.refresh, 0); });
   });
   document.addEventListener("tfs:lang", reading.refresh);
+  paintQuotes();
   reading.applyQuiet();
 })();

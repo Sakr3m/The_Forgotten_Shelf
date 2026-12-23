@@ -636,6 +636,7 @@
 /* le visualizzazioni non scelte restano in ombra; l'interruttore dei lati e' sempre acceso */
 .rb__view[aria-checked="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
 .rb__view[aria-checked="true"],
+.rb__quotes,
 .rb__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 
 
@@ -726,6 +727,8 @@
 .rb-calm.rb-calm.is-away { opacity: 0; transition: opacity 1s ease; }
 
 /* freccia dell'interruttore: a destra quando la lista sta a sinistra, e viceversa */
+.rb__quotes[aria-pressed="false"] .rb__angle,
+.rb__quotes[aria-pressed="true"] .rb__curly { display: none; }
 .rb__to-left, .rb__ui.is-flipped ~ .rb__opts .rb__to-right { display: none; }
 .rb__ui.is-flipped ~ .rb__opts .rb__to-left { display: block; }
 

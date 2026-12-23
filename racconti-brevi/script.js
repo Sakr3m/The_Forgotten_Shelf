@@ -382,13 +382,16 @@
     setState("story");
   }
 
+  var reading = null; // lati, grandezza e lettura tranquilla (vedi in fondo)
+
   function loadText(s) {
     var file = textFile(s);
     fetch(file, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         if (current !== s.id || textFile(s) !== file) return; // nel frattempo se n'è aperto un altro (o un'altra versione)
-        window.TFS_READING.fillText(els.rbody, data, "rb__date"); // "## " = riga di data o titoletto (es. diario)
+        window.TFS_READING.fillText(els.rbody, data, "rb__date", quotes); // "## " = riga di data o titoletto (es. diario)
+        paintQuotes();
       })
       .catch(function () {
         if (current !== s.id || textFile(s) !== file) return;
@@ -452,16 +455,43 @@
   try { saved = window.localStorage.getItem(STORAGE_KEY); } catch (e) { /* ignora */ }
   setView(saved, false);
 
+  /* ----- Virgolette dei dialoghi: doppie linguette o caporali; si ricorda nel browser ----- */
+  var QUOTES_KEY = "tfs.rb.quotes";
+  var quotesBtn = document.getElementById("rb-quotes");
+  var quotes = null; // null = non scelte: quelle della lingua del testo (in italiano le linguette)
+  try { var q = window.localStorage.getItem(QUOTES_KEY); if (q === "angle" || q === "curly") quotes = q; } catch (e) { /* ignora */ }
+
+  // le virgolette in uso: quelle del racconto aperto o, senza, della lingua del sito
+  function quotesNow() {
+    var p = els.rbody.querySelector("p[lang]");
+    return window.TFS_READING.quoteStyle(p ? p.lang : document.documentElement.lang, quotes);
+  }
+  function paintQuotes() {
+    quotesBtn.setAttribute("aria-pressed", quotesNow() === "angle" ? "true" : "false");
+    if (reading) reading.refresh();
+  }
+  quotesBtn.addEventListener("click", function () {
+    quotes = quotesNow() === "angle" ? "curly" : "angle";
+    Array.prototype.forEach.call(els.rbody.querySelectorAll("p"), function (p) { // si cambiano sul posto, senza tornare in cima
+      if (p.tfsText !== undefined) p.textContent = window.TFS_READING.quotes(p.tfsText, p.lang, quotes);
+    });
+    paintQuotes();
+    try { window.localStorage.setItem(QUOTES_KEY, quotes); } catch (e) { /* ignora */ }
+  });
+  document.addEventListener("tfs:lang", paintQuotes);
+
   // lato della lista, grandezza del testo e lettura tranquilla: ../js/reading.js
-  var reading = window.TFS_READING.setup({
+  reading = window.TFS_READING.setup({
     page: "rb",
     ui: ui,
     reader: els.reader,
     entered: function () { return entered; },
     sideParts: ["rb-genres-title", "rb-panel", "rb-opts"],
     zones: ["#rb-genres-title, #rb-panel", "#rb-opts"],
-    sideKeys: { toLeft: "rb.listToLeft", toRight: "rb.listToRight" }
+    sideKeys: { toLeft: "rb.listToLeft", toRight: "rb.listToRight" },
+    extra: function () { return quotesNow() === "angle" ? "\u00ab \u00bb" : "\u201c \u201d"; }
   });
+  paintQuotes();
 
   fetch("racconti.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
