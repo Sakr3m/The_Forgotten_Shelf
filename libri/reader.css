@@ -247,9 +247,12 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   top: -3.125vw;   /* sporge di 50 px sopra il libro (60 sopra la pagina) */
   left: 0.52083vw; /* 10 px dalla costola */
   width: 1.04167vw;
-  height: calc(var(--bm-in, 2.60417vw) + 2.60417vw); /* fino all'ultima riga (--bm-in, misurata da reader.js) */
+  height: calc(100% - 1.30208vw); /* 725 px (col libro alto 770): 25 meno del foglio */
 }
 .bk__ribbon--left { left: auto; right: 1.04167vw; }
+/* il foglio di sinistra è alto 2 px in più e comincia 1 px prima: stessa punta e stessa lunghezza di quello di destra */
+.bk__inside .bk__ribbon,
+.bk__face--back .bk__ribbon { top: -3.07292vw; height: calc(100% - 1.40625vw); }
 
 .bk__mark {
   top: -2.60417vw; /* 50 px */
@@ -263,22 +266,22 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   display: none;
   top: 1.30208vw;    /* 25 px: finisce 5 px sopra il testo */
   left: 22.91667vw;  /* 440 px: dal bordo del foglio */
-  width: 5.72917vw;  /* 110 px: 100 fuori dal libro */
+  width: 3.125vw;    /* 60 px: 50 fuori dal libro */
   height: 1.04167vw;
 }
-.bk__tab.is-left { left: -28.64583vw; } /* -550 px: oltre il bordo di sinistra */
+.bk__tab.is-left { left: -26.04167vw; } /* -500 px: oltre il bordo di sinistra */
 .bk__book.is-zoom .bk__mark { display: none; }
 .bk__book.is-zoom .bk__tab { display: block; }
 .bk__book.is-zoom .bk__tab[hidden][hidden] { display: none; }
 
-/* sdraiato nella pagina: dal bordo esterno (100 px fuori) fino a 10 px dalla costola */
+/* sdraiato nella pagina: lungo 500 px, dalla costola fino a 50 px fuori dal libro */
 .bk__book.is-zoom .bk__ribbon {
   top: 0.78125vw;  /* 15 px */
-  left: 0.52083vw; /* 10 px */
-  width: 28.125vw; /* 540 px */
+  left: 0;
+  width: 26.04167vw; /* 500 px */
   height: 1.04167vw;
 }
-.bk__book.is-zoom .bk__ribbon--left { left: -5.72917vw; right: auto; } /* -110 px */
+.bk__book.is-zoom .bk__ribbon--left { left: -3.59375vw; right: auto; } /* -69 px: finisce sulla costola */
 
 .bk__ribbon::before,
 .bk__ribbon::after,

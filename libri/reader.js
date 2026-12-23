@@ -105,8 +105,6 @@ window.TFS_BOOK = function (o) {
     var line = parseFloat(getComputedStyle(box).lineHeight);
     var page = [];
     var limit = room; // altezza concessa alla pagina che si sta riempiendo
-    // il segnalibro, sulla sua pagina, arriva dove finisce l'ultima riga di una pagina piena
-    book.style.setProperty("--bm-in", parseFloat(getComputedStyle(box).top) + Math.floor(room / line + 0.05) * line + "px");
 
     // righe di un paragrafo preso da solo
     function lines(part) {
