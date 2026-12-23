@@ -503,25 +503,19 @@
       var r = b.getBoundingClientRect(), left = r.left < window.innerWidth / 2;
       var gap = window.innerWidth * 25 / 1920;
       fly.style.left = fly.style.top = "0px";
-      fly.style.left = (left ? r.right + gap : r.left - gap - fly.offsetWidth) + "px";
+      // il menu si apre oltre il nome più lungo della colonna, così i nomi restano leggibili
+      var edge = left ? r.right : r.left;
+      Array.prototype.forEach.call(b.closest(".im__rail").querySelectorAll(".im__lbl"), function (l) {
+        var q = l.getBoundingClientRect();
+        if (q.width) edge = left ? Math.max(edge, q.right) : Math.min(edge, q.left);
+      });
+      fly.style.left = (left ? edge + gap : edge - gap - fly.offsetWidth) + "px";
       fly.style.top = Math.max(gap, Math.min(window.innerHeight - fly.offsetHeight - gap, r.top + r.height / 2 - fly.offsetHeight / 2)) + "px";
     });
   });
 
   each("button[data-tool]", function (b) {
     b.addEventListener("click", function () { if (project) { closeFlys(); setTool(b.getAttribute("data-tool")); } });
-  });
-  // sotto ogni menu si legge il nome del pulsante sotto il mouse
-  each(".im__fly", function (fly) {
-    var value = fly.querySelector(".im__value");
-    if (!value) return;
-    function name(ev) {
-      var b = ev && ev.target.closest("button");
-      value.textContent = b ? b.getAttribute("aria-label") || "" : "";
-    }
-    fly.addEventListener("mouseover", name);
-    fly.addEventListener("focusin", name);
-    fly.addEventListener("mouseleave", function () { name(); });
   });
   each("[data-brush]", function (b) {
     b.addEventListener("click", function () { brush = b.getAttribute("data-brush"); closeFlys(); sync(); });

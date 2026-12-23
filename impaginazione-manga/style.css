@@ -146,13 +146,25 @@
 .im__set { display: flex; flex-direction: column; align-items: center; gap: calc(25 * var(--v)); }
 .im__rail { gap: calc(50 * var(--v)); }
 .im__rail .im__pal { position: relative; }
-.im__lbl { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; pointer-events: none; opacity: 0; font-size: calc(20 * var(--v)); color: var(--t-bright); text-shadow: 0 0 5px #000, 0 0 5px #000; }
-.im__rail--left .im__lbl { left: calc(100% + 10 * var(--v)); }
-.im__rail--right .im__lbl { right: calc(100% + 10 * var(--v)); }
-.im__rail .im__pal:hover .im__lbl, .im__rail .im__pal:focus-visible .im__lbl, .im__fly .im__pal:hover .im__lbl, .im__fly .im__pal:focus-visible .im__lbl { opacity: 1; }
-.im__rail .im__pal[aria-expanded="true"] .im__lbl { opacity: 0; }
+/* il nome della funzione, sempre visibile (col pennino o col dito il passaggio del mouse non c'è): come nel Generatore di mappe,
+   accanto al pallino verso l'interno nelle due colonne, sotto nei menu */
+.im__lbl {
+  position: absolute;
+  top: calc(100% + 5 * var(--v));
+  left: 50%;
+  width: calc(100 * var(--v));
+  transform: translateX(-50%);
+  font-size: calc(15 * var(--v));
+  line-height: calc(20 * var(--v));
+  font-style: italic;
+  font-weight: 700;
+  color: var(--t-text);
+  pointer-events: none;
+}
+.im__rail .im__lbl { top: 50%; width: max-content; max-width: calc(140 * var(--v)); transform: translateY(-50%); }
+.im__rail--left .im__lbl { left: calc(100% + 10 * var(--v)); text-align: left; }
+.im__rail--right .im__lbl { left: auto; right: calc(100% + 10 * var(--v)); text-align: right; }
 .im__rail .im__pal:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
-.im__rail .im__pal:disabled .im__lbl { display: none; }
 .im__pal.im__toggle[aria-pressed="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); }
 .im__pal.im__toggle[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
 #im-colorbtn circle { stroke: currentColor; stroke-width: 1; }
@@ -160,8 +172,11 @@
 .im__fly { position: fixed; z-index: 55; padding: 1.30208vw; background: #0d0c10; border: 2px solid var(--t-edge); text-align: center; font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); font-weight: 700; }
 .im__grid { display: grid; grid-template-columns: repeat(4, calc(50 * var(--v))); gap: 2.60417vw; justify-content: center; }
 .im__grid--one { grid-template-columns: calc(50 * var(--v)); margin-top: 1.35417vw; }
+/* menu con i nomi: colonne larghe quanto il nome, con lo spazio sotto ogni fila */
+.im__grid--named { grid-template-columns: repeat(4, calc(100 * var(--v))); justify-items: center; gap: calc(50 * var(--v)) calc(10 * var(--v)); padding-bottom: calc(45 * var(--v)); }
+.im__grid--named .im__pal { position: relative; }
+.im__grid--named.im__grid--one { grid-template-columns: calc(100 * var(--v)); }
 .im__fly .im__range { margin-top: 0.625vw; }
-.im__fly .im__value:empty::before { content: "\00a0"; }
 .im__pal.im__swatch { background: var(--ink); }
 
 .im__textbox {
