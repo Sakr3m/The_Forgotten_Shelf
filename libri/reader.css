@@ -190,8 +190,8 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   will-change: transform;
 }
 .bk__strip .bk__face { right: -1px; clip-path: inset(-6.25vw 0 0 0); } /* 1 px sopra la striscia dopo: niente righine */
-.bk__strip--edge .bk__face { right: 0; clip-path: inset(-6.25vw -4.16667vw 0 0); }
-.bk__strip--edge .bk__face--back { clip-path: inset(-6.25vw 0 0 -4.16667vw); }
+.bk__strip--edge .bk__face { right: 0; clip-path: inset(-6.25vw -6.25vw 0 0); }
+.bk__strip--edge .bk__face--back { clip-path: inset(-6.25vw 0 0 -6.25vw); }
 
 /* ombra sul foglio che gira (cresce quando è di taglio).
    Due sfumature per striscia, una per bordo: così tra una striscia e l'altra non si vedono scalini */
@@ -261,24 +261,24 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 
 .bk__tab {
   display: none;
-  top: 1.04167vw;    /* 20 px: finisce 10 px sopra il testo */
+  top: 1.30208vw;    /* 25 px: finisce 5 px sopra il testo */
   left: 22.91667vw;  /* 440 px: dal bordo del foglio */
-  width: 3.125vw;    /* 60 px: 50 fuori dal libro */
+  width: 5.72917vw;  /* 110 px: 100 fuori dal libro */
   height: 1.04167vw;
 }
-.bk__tab.is-left { left: -25.52083vw; } /* -490 px: oltre il bordo di sinistra */
+.bk__tab.is-left { left: -28.64583vw; } /* -550 px: oltre il bordo di sinistra */
 .bk__book.is-zoom .bk__mark { display: none; }
 .bk__book.is-zoom .bk__tab { display: block; }
 .bk__book.is-zoom .bk__tab[hidden][hidden] { display: none; }
 
-/* sdraiato nella pagina: dal bordo esterno (50 px fuori) fino a 10 px dal centro della pagina */
+/* sdraiato nella pagina: dal bordo esterno (100 px fuori) fino a 10 px dalla costola */
 .bk__book.is-zoom .bk__ribbon {
-  top: 0.52083vw;
-  left: 11.97917vw;
-  width: 14.0625vw;
+  top: 0.78125vw;  /* 15 px */
+  left: 0.52083vw; /* 10 px */
+  width: 28.125vw; /* 540 px */
   height: 1.04167vw;
 }
-.bk__book.is-zoom .bk__ribbon--left { left: -3.125vw; right: auto; }
+.bk__book.is-zoom .bk__ribbon--left { left: -5.72917vw; right: auto; } /* -110 px */
 
 .bk__ribbon::before,
 .bk__ribbon::after,
