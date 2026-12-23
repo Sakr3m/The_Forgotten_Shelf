@@ -628,6 +628,27 @@
     return e.pointerType === "pen" && e.pressure > 0 ? 0.5 + e.pressure : 1; // cambia la larghezza del tratto
   }
 
+  // quanto è spigolosa la costa: del tutto col mouse e col pennino leggero, per niente premendo a fondo (tra 0,5 e 0,9 sfuma)
+  function jagged(e) {
+    if (e.pointerType !== "pen" || !e.pressure) return 1;
+    return Math.max(0, Math.min(1, (0.9 - e.pressure) / 0.4));
+  }
+
+  // rumore "a spigoli" tra -0.5 e 0.5: come ripple ma senza ammorbidire, così la costa fa punte e tratti dritti
+  function facet(x, y) {
+    function at(i, j) { return M.rng(Math.imul(i, 19349663) ^ Math.imul(j, 83492791))() - 0.5; }
+    var i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j;
+    // ogni quadretto è diviso in due triangoli piani: i bordi restano netti
+    return a + b < 1 ? at(i, j) * (1 - a - b) + at(i + 1, j) * a + at(i, j + 1) * b
+      : at(i + 1, j + 1) * (a + b - 1) + at(i, j + 1) * (1 - a) + at(i + 1, j) * (1 - b);
+  }
+  var facets = null;
+  function facetAt(x, y, i) {
+    if (!facets || facets.length !== world.h.length) facets = new Float32Array(world.h.length).fill(NaN);
+    if (isNaN(facets[i])) facets[i] = facet(x / 5.5, y / 5.5) * 0.8 + facet(x / 2.5, y / 2.5) * 0.2;
+    return facets[i];
+  }
+
   // il rumore della costa è fisso per ogni cella: si calcola una volta sola (prima a ogni pennellata, e il tratto arrancava)
   var roughness = null;
   function roughAt(x, y, i) {
@@ -639,11 +660,15 @@
 
   function dab(p, dir, R) {
     var C = M.CELL;
-    for (var y = Math.max(1, Math.floor((p.y - R) / C)); y <= Math.min(world.rows - 2, Math.ceil((p.y + R) / C)); y++) {
-      for (var x = Math.max(1, Math.floor((p.x - R) / C)); x <= Math.min(world.cols - 2, Math.ceil((p.x + R) / C)); x++) {
-        var d = Math.hypot(x * C - p.x, y * C - p.y) / R;
-        if (d >= 1) continue;
+    // le punte allargano e stringono il pennello cella per cella (la terra più del mare)
+    var amp = drag.jag * (dir > 0 ? 0.8 : 0.5), reach = R * (1 + amp);
+    for (var y = Math.max(1, Math.floor((p.y - reach) / C)); y <= Math.min(world.rows - 2, Math.ceil((p.y + reach) / C)); y++) {
+      for (var x = Math.max(1, Math.floor((p.x - reach) / C)); x <= Math.min(world.cols - 2, Math.ceil((p.x + reach) / C)); x++) {
         var i = y * world.cols + x;
+        var d = Math.hypot(x * C - p.x, y * C - p.y) / R;
+        if (amp) d -= amp * facetAt(x, y, i) * Math.min(1, d * d); // conta sul bordo, non al centro: niente buchi dentro
+        d = Math.max(0, d);
+        if (d >= 1) continue;
         world.h[i] = Math.max(0, Math.min(1, world.h[i] + dir * (1 - d * d) * (0.09 + roughAt(x, y, i) * 0.07)));
       }
     }
@@ -762,7 +787,7 @@
       return;
     }
     snapshot();
-    drag = { id: e.pointerId, tool: tool, line: [], at: p };
+    drag = { id: e.pointerId, tool: tool, line: [], at: p, jag: jagged(e) };
     apply(p, true, force(e));
   });
   canvas.addEventListener("pointermove", function (e) {
@@ -777,6 +802,7 @@
       clampView();
       redraw();
     } else {
+      drag.jag = jagged(e);
       apply(point(e), false, force(e));
     }
   });
