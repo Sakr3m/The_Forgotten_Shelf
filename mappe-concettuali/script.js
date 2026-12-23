@@ -28,12 +28,23 @@
     });
   });
 
-  // le scritte lunghe si rimpiccioliscono finché stanno nel loro medaglione
+  // le scritte lunghe si rimpiccioliscono finché stanno nel loro medaglione. Il corpo scende a passi di 7 unità del disegno
+  // (= 5 px a 1920), così resta sempre un multiplo di 5 px; i due medaglioni laterali usano lo stesso corpo (il più piccolo dei due)
   function fitWords() {
-    Array.prototype.forEach.call(document.querySelectorAll(".cm__word"), function (word) {
+    var STEP = 7;
+    var words = Array.prototype.slice.call(document.querySelectorAll(".cm__word"));
+    var sizes = words.map(function (word) {
       word.style.fontSize = "";
+      var base = parseFloat(getComputedStyle(word).fontSize);
       var width = word.getComputedTextLength();
-      if (width > 240) word.style.fontSize = parseFloat(getComputedStyle(word).fontSize) * 240 / width + "px";
+      var fit = width > 240 ? base * 240 / width : base;
+      return Math.max(3 * STEP, Math.floor(fit / STEP + 0.0001) * STEP);
+    });
+    var side = words.reduce(function (min, word, i) {
+      return word.closest(".cm__medal--c") ? min : Math.min(min, sizes[i]);
+    }, Infinity);
+    words.forEach(function (word, i) {
+      word.style.fontSize = (word.closest(".cm__medal--c") ? sizes[i] : side) + "px";
     });
   }
   document.addEventListener("tfs:lang", function () { window.setTimeout(fitWords, 50); });

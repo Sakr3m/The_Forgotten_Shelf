@@ -17,8 +17,8 @@
 
 .cm__map {
   display: block;
-  width: 70.83333vw; /* 1360 px (il disegno è 1600 x 600: scala 0,85) */
-  height: 24.7917vw; /* 476 px */
+  width: 59.52381vw; /* 1142,9 px: il disegno è 1600 x 560 unità e 1 unità = 5/7 px, così le misure dei medaglioni e delle scritte stanno sui multipli di 5 px */
+  height: 20.83333vw; /* 400 px */
   overflow: visible;
 }
 
@@ -47,7 +47,7 @@
 
 .cm__word {
   font-family: "Philosopher", var(--btn-font, "Philosopher"), var(--serif);
-  font-size: 34px;
+  font-size: 35px; /* unità del disegno: 25 px; script.js la riduce a multipli di 7 unità (5 px) se non sta nel medaglione */
   font-weight: 700;
   letter-spacing: 0.08em;
   text-anchor: middle;
@@ -55,7 +55,7 @@
   fill: var(--t-bright);
   filter: drop-shadow(0 0 10px rgba(var(--t-halo-rgb), 0.55));
 }
-.cm__medal--c .cm__word { font-size: 46px; }
+.cm__medal--c .cm__word { font-size: 49px; } /* 35 px */
 /* i due medaglioni laterali sono i pulsanti della scelta */
 .cm__medal[data-mode] { cursor: pointer; outline: none; }
 .cm__medal[data-mode] .cm__disc { transition: stroke-width 0.25s ease, filter 0.25s ease; }
@@ -104,7 +104,7 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
   top: 100%;
   left: 0;
   right: 0;
-  margin-top: -0.52083vw;
+  margin-top: -3.25521vw; /* "Clicca" a 65 px dal bordo più basso dei medaglioni (anello a puntini); la scritta ha 45 px di margine suo */
   display: flex;
   justify-content: center;
 }

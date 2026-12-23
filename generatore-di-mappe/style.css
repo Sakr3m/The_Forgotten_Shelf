@@ -39,7 +39,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.72917vw; /* 14 px */
+  gap: 0.78125vw; /* 15 px */
   max-width: 90vw;
   margin: 0 auto;
 }
@@ -54,7 +54,7 @@
 .mg__r svg {
   display: block;
   width: 2.34375vw;  /* 45 px */
-  height: 3.28125vw; /* 63 px */
+  height: 3.125vw; /* 60 px */
   margin: 0 auto;
   fill: none;
   stroke: rgba(var(--t-main-rgb), 0.28);
@@ -64,7 +64,7 @@
 
 .mg__r .mg__l {
   display: block;
-  margin-top: 0.625vw; /* 12 px */
+  margin-top: 0.52083vw; /* 10 px */
   font-family: "Philosopher", var(--btn-font, "Philosopher"), var(--serif); /* aste appuntite, in tono con le rune */
   font-weight: 700;
   font-size: 2.60417vw; /* 50 px, come il titolo di prima */
