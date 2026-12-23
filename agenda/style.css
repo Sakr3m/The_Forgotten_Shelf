@@ -341,7 +341,7 @@ body[data-theme="parchment"] {
 }
 
 .ag {
-  --ag-zoom-ms: 1000ms;                              /* durata dello zoom in e dello zoom out dell'agenda: 1 secondo ciascuno */
+  --ag-zoom-ms: 500ms;                               /* durata dello zoom in e dello zoom out dell'agenda: mezzo secondo ciascuno */
   --ag-zoom-ease: cubic-bezier(0.65, 0, 0.35, 1);    /* parte piano, corre al centro, rallenta alla fine */
 }
 
