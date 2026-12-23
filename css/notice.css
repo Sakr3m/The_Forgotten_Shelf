@@ -1,54 +1,170 @@
 /* Finestra Avviso: riquadro grande ma non a tutta pagina, sopra la pagina scurita (velo scuro senza sfocatura, come in Agenda).
-   Logica in js/notice.js. Misure a 1920 in vw. */
+   La cornice è quella dello stile "The Forgotten Shelf" dell'Agenda (arabeschi agli angoli). Logica in js/notice.js. Misure a 1920 in vw, tutte multiple di 5 px:
+   il riquadro è uguale in ogni lingua e il testo non cambia grandezza. */
 
 .nt {
   position: fixed;
   inset: 0;
   z-index: 80;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  /* 100 px dall'alto (50 px sopra i pallini); se la finestra del browser è più bassa sale, fino a 10 px */
+  padding-top: clamp(0.52083vw, calc(100vh - 51.04167vw), 5.20833vw);
   background: rgba(0, 0, 0, 0.94);
 }
 
 .nt__box {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  width: 52.08333vw;  /* 1000 px */
-  height: 33.85417vw; /* 650 px */
-  max-height: calc(100vh - 10.41667vw); /* 100 px sopra e sotto */
-  padding: 2.08333vw 3.125vw; /* 40 px 60 px */
-  background: #0b0b0e;
+  width: 88.54167vw; /* 1700 px, misurato sulla lingua più lunga */
+  height: 44.27083vw; /* 850 px */
+  max-height: calc(100vh - 1.04167vw); /* solo su finestre molto basse: allora il testo scorre */
+  background: radial-gradient(ellipse at 50% 0%, rgba(var(--t-glow-rgb), 0.16), transparent 65%), #0b0b0e;
   border: 2px solid var(--t-edge);
-  border-radius: 0.52083vw;
+  box-shadow: 0 0 3.125vw rgba(var(--t-glow-rgb), 0.22), inset 0 0 3.125vw rgba(var(--t-glow-rgb), 0.08);
   font-family: "Cormorant Garamond", var(--serif);
   font-weight: 700;
   color: var(--t-text);
   text-align: center;
 }
 
+.nt__box::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1.14583vw - 1px);
+  background: var(--t-light);
+  filter: drop-shadow(0 0 0.3em rgba(var(--t-glow-rgb), 0.5));
+  pointer-events: none;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 0) scale(-1 1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(0 36) scale(1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 36) scale(-1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 0) scale(-1 1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(0 36) scale(1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 36) scale(-1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 3.125vw 3.125vw;
+  mask-size: 3.125vw 3.125vw;
+  -webkit-mask-position: left 0.9375vw top 0.9375vw, right 0.9375vw top 0.9375vw, left 0.9375vw bottom 0.9375vw, right 0.9375vw bottom 0.9375vw;
+  mask-position: left 0.9375vw top 0.9375vw, right 0.9375vw top 0.9375vw, left 0.9375vw bottom 0.9375vw, right 0.9375vw bottom 0.9375vw;
+}
+
 .nt__box:focus {
   outline: none;
 }
 
-.nt__title {
-  margin: 0;
-  font-size: 1.5625vw; /* 30 px */
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.nt__body {
+.nt__scroll {
+  display: flex;
+  flex-direction: column;
   flex: 1;
-  width: 100%;
   min-height: 0;
   overflow-y: auto;
+  padding: 1.5625vw 3.125vw;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent;
 }
 
-.nt__text {
-  max-width: 36.45833vw; /* 700 px */
-  margin: 0 0 1.04167vw;
-  font-size: 1.04167vw; /* 20 px */
-  line-height: 1.5;
+.nt__title {
+  margin: 0;
+  font-size: 2.08333vw;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: var(--t-bright);
+  text-shadow: 0 0 0.6em rgba(var(--t-halo-rgb), 0.7);
+}
+
+.nt__lead {
+  max-width: 57.2917vw;
+  margin: 0.52083vw auto 0;
+  font-size: 1.30208vw;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.nt__rule {
+  flex: none;
+  width: 20.8333vw;
+  height: 1px;
+  margin: 1.04167vw auto;
+  background: linear-gradient(to right, transparent, var(--t-light), transparent);
+}
+
+.nt__groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.04167vw;
+}
+
+.nt__group {
+  padding: 0.78125vw 1.04167vw;
+  border: 1px solid rgba(var(--t-main-rgb), 0.35);
+  background: rgba(var(--t-glow-rgb), 0.04);
+}
+
+.nt__group h3 {
+  margin: 0 0 0.26042vw;
+  font-size: 0.78125vw;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(var(--t-text-rgb), 0.7);
+}
+
+.nt__item {
+  margin-top: 0.52083vw;
+  line-height: 1.25;
+}
+
+.nt__item strong {
+  display: block;
+  font-size: 1.04167vw;
+  color: var(--t-bright);
+}
+
+.nt__item span {
+  display: block;
+  font-size: 1.04167vw;
+}
+
+.nt__end {
+  margin-top: auto;
+  padding-top: 1.04167vw;
+}
+
+.nt__cta {
+  margin: 0;
+  font-size: 1.5625vw;
+  color: var(--t-bright);
+  text-shadow: 0 0 0.8em rgba(var(--t-halo-rgb), 0.8);
+}
+
+.nt__thanks {
+  margin: 0.26042vw 0 0;
+  font-size: 1.04167vw;
+}
+
+.nt__sign {
+  margin: 0.26042vw 0 0;
+  font-size: 1.04167vw;
+  font-style: italic;
+  text-align: right;
+}
+
+/* All'apertura le parti salgono una dopo l'altra, l'invito per ultimo */
+.nt.is-shown .nt__rise {
+  animation: nt-rise 0.6s ease both;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+
+@keyframes nt-rise {
+  from { opacity: 0; transform: translateY(0.78125vw); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nt.is-shown .nt__rise { animation: none; }
 }

@@ -3,14 +3,31 @@
    Testi in js/i18n/ (chiavi notice.*), aspetto in css/notice.css. */
 
 (function () {
-  var els = {};
+  // Gruppi e voci: [titolo, descrizione]. Un valore con il punto è una chiave di traduzione, gli altri sono nomi propri.
+  var GROUPS = [
+    ["notice.g1", [["notice.homeT", "notice.homeD"], ["Ni'Arh", "notice.niarhD"]]],
+    ["notice.g2", [["notice.booksT", "notice.booksD"], ["Timeline", "notice.timelineD"], ["notice.animeT", "notice.animeD"]]],
+    ["notice.g3", [["notice.rhythmT", "notice.rhythmD"], ["notice.petT", "notice.petD"], ["notice.rpgT", "notice.rpgD"]]],
+    ["notice.g4", [["notice.toolsT", "notice.toolsD"]]],
+    ["notice.g5", [["Twitch", "notice.twitchD"], ["menu.gameDiaries", "notice.diaryD"]]],
+    ["notice.g6", [["menu.commissions", "notice.bankD"], ["notice.moreT", "notice.moreD"]]]
+  ];
+  var texts = []; // [elemento, chiave]
+  var step = 0;
 
-  function t(key) { return window.TFS_T(key) || ""; }
+  function t(key) { return key.indexOf(".") < 0 ? key : window.TFS_T(key) || ""; }
 
-  function make(tag, className, parent) {
+  function make(tag, className, parent, key) {
     var el = document.createElement(tag);
-    el.className = className;
+    if (className) el.className = className;
+    if (key) texts.push([el, key]);
     parent.appendChild(el);
+    return el;
+  }
+
+  function rise(el) {
+    el.classList.add("nt__rise");
+    el.style.setProperty("--i", step++);
     return el;
   }
 
@@ -26,17 +43,31 @@
       box.setAttribute("aria-modal", "true");
       box.setAttribute("aria-labelledby", "nt-title");
       box.tabIndex = -1;
+      var page = make("div", "nt__scroll", box);
 
-      els.title = make("h2", "nt__title", box);
-      els.title.id = "nt-title";
-      els.body = make("div", "nt__body", box); // qui andranno le novità in arrivo
-      els.text = make("p", "nt__text", box);
+      rise(make("h2", "nt__title", page, "notice.label")).id = "nt-title";
+      rise(make("p", "nt__lead", page, "notice.lead"));
+      make("div", "nt__rule", page);
 
+      var grid = make("div", "nt__groups", page);
+      GROUPS.forEach(function (g) {
+        var group = rise(make("section", "nt__group", grid));
+        make("h3", "", group, g[0]);
+        g[1].forEach(function (item) {
+          var row = make("p", "nt__item", group);
+          make("strong", "", row, item[0]);
+          make("span", "", row, item[1]);
+        });
+      });
+
+      var end = rise(make("div", "nt__end", page));
+      make("p", "nt__cta", end, "notice.cta");
+      make("p", "nt__thanks", end, "notice.ctaD");
+      make("p", "nt__sign", end, "Sakrem");
       return box;
     },
     render: function () {
-      els.title.textContent = t("notice.label");
-      els.text.textContent = t("notice.text");
+      texts.forEach(function (x) { x[0].textContent = t(x[1]); });
     }
   });
 })();

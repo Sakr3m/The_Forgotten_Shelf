@@ -26,6 +26,7 @@
     ["#twitch", "twitch"],
     ["#coffee", "coffee"],
     ["#home-link", "home"],
+    ["#notice", "notice"],
     ["#info", "info"],
     ["#steam", "steam"],
     ["#timeline", "timeline"],
