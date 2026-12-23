@@ -563,6 +563,7 @@ window.TFS_I18N.strings["pl"] = {
   "menu.keeper": "Strażnik Pustki",
   "wall.label": "Ściana Życzeń",
   "home.label": "Strona główna",
+  "notice.label": "Ogłoszenie",
   "info.label": "Informacje",
   "info.hint": "Przytrzymaj mysz na elemencie przez 1,5 sekundy, aby dowiedzieć się, do czego służy.",
   "info.music": "Odtwarzacz muzyki: pokazuje bieżący utwór. Przewijaj utwór paskiem, przechodź do poprzedniego lub następnego, przełączaj między wersją śpiewaną a instrumentalną, włączaj i zatrzymuj muzykę oraz reguluj głośność. Pinezka w lewym górnym rogu, gdy jest włączona, podtrzymuje muzykę po zmianie strony lub karty przeglądarki.",

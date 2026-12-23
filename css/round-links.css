@@ -69,8 +69,9 @@
   white-space: nowrap;
 }
 
-/* Pallino Home, a destra di Ko-fi (30 px di distanza) */
-.round-link--home {
+/* Pallino Home (pagine interne) o Avviso (schermata iniziale), a destra di Ko-fi */
+.round-link--home,
+.round-link--notice {
   left: 18.22917vw; /* 350 px: 50 px dopo Ko-fi */
 }
 
@@ -195,7 +196,52 @@ body[data-shell="page"]:not(.is-entered) .round-link--coffee:not(.is-disabled):f
   display: none;
 }
 
-/* Pallino spento senza barra rossa (es. Home nella schermata iniziale) */
-.round-link.is-off::after {
-  display: none;
+/* Info: al passaggio del mouse la "i" sfuma in una lampadina (solo dove il pulsante è abilitato) */
+.info__letter,
+.info__bulb {
+  transition: opacity 0.3s ease;
+}
+
+.info__bulb {
+  opacity: 0;
+  stroke-width: 1.4;
+}
+
+.round-link--info:not(.is-disabled):hover .info__letter,
+.round-link--info:not(.is-disabled):focus-visible .info__letter {
+  opacity: 0;
+}
+
+.round-link--info:not(.is-disabled):hover .info__bulb,
+.round-link--info:not(.is-disabled):focus-visible .info__bulb {
+  opacity: 1;
+}
+
+/* Avviso: 3,5 s di campanella e 1,5 s di fiamma, con mezzo secondo di incrocio. Il pallino non lampeggia. */
+.notice__bell {
+  animation: notice-bell 5s linear infinite;
+}
+
+.notice__flame {
+  opacity: 0;
+  animation: notice-flame 5s linear infinite;
+}
+
+@keyframes notice-bell {
+  0%, 100% { opacity: 0.5; }
+  5%, 65%  { opacity: 1; }
+  75%, 95% { opacity: 0; }
+}
+
+@keyframes notice-flame {
+  0%, 100% { opacity: 0.5; }
+  5%, 65%  { opacity: 0; }
+  75%, 95% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info__letter,
+  .info__bulb { transition: none; }
+  .notice__bell,
+  .notice__flame { animation: none; }
 }

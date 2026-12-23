@@ -563,6 +563,7 @@ window.TFS_I18N.strings["fr"] = {
   "menu.keeper": "Le Gardien du Vide",
   "wall.label": "Mur des Souhaits",
   "home.label": "Accueil",
+  "notice.label": "Annonce",
   "info.label": "Informations",
   "info.hint": "Garde la souris 1,5 seconde sur un élément pour savoir à quoi il sert.",
   "info.music": "Lecteur de musique : il affiche le morceau en cours. Déplace-toi dans le morceau avec la barre, passe au précédent ou au suivant, bascule entre la version chantée et la version instrumentale, lance ou mets en pause la musique et règle le volume. L'épingle en haut à gauche, si elle est activée, fait continuer la musique quand tu changes de page ou d'onglet du navigateur.",

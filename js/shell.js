@@ -2,7 +2,7 @@
    scritta "Work in progress" in basso e messaggio di errore per i dispositivi non supportati.
    Si scrive qui una volta sola: ogni pagina (home e pagine interne) la inserisce da sé.
 
-   - Nella home basta <body>; nelle pagine interne <body data-shell="page"> rende acceso il pallino Home.
+   - Nella home basta <body> (ha il pallino Avviso); nelle pagine interne <body data-shell="page"> mette al suo posto il pallino Home.
    - <body data-shell="game"> è una pagina con la sua schermata del titolo: pallino Home acceso, ma lettore, pallini e barra compaiono solo dopo il click.
    - Le pagine dentro una cartella impostano prima window.TFS_BASE = "../" (percorso per tornare alla radice del sito). */
 
@@ -57,9 +57,16 @@
   var rightSide = [
     '<a class="round-link round-link--info is-disabled" id="info" role="button" aria-disabled="true" data-i18n-label="info.label">',
     '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true">',
+    '<g class="info__letter">',
     '<circle class="info__dot" cx="12.4" cy="5" r="1.9"/>',
     '<path d="M9.4 9.4h3v9.6"/>',
     '<path d="M8.9 19h7"/>',
+    '</g>',
+    '<g class="info__bulb">', // al passaggio del mouse la "i" diventa una lampadina (css/round-links.css)
+    '<path d="M3 12h1m8-9v1m8 8h1M5.6 5.6l.7.7m12.1-.7l-.7.7"/>',
+    '<path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0-1 3a2 2 0 0 1-4 0a3.5 3.5 0 0 0-1-3"/>',
+    '<path d="M9.7 17h4.6"/>',
+    '</g>',
     '</svg>',
     '</a>',
     '<a class="round-link round-link--steam is-disabled" id="steam" role="button" aria-disabled="true" aria-label="Steam">',
@@ -70,12 +77,22 @@
     '<a class="round-link round-link--timeline is-disabled" id="timeline" role="button" aria-disabled="true">Timeline</a>'
   ].join("\n");
 
-  // Pallino Home, a destra di Ko-fi: porta alla schermata iniziale (index.html).
-  // Nella schermata iniziale stessa non serve: lì resta spento (senza link e senza barra rossa).
-  var homeIcon = '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg>';
+  // A destra di Ko-fi: nelle pagine interne il pallino Home, che porta alla schermata iniziale (index.html).
+  // Nella schermata iniziale, al suo posto, il pallino Avviso: la campanella sfuma di continuo in una fiamma (css/round-links.css).
+  // Il riquadro che dovrà aprire è ancora da scrivere: per ora il click non fa nulla.
   var homeLink = isPage
-    ? '<a class="round-link round-link--home" id="home-link" href="' + base + 'index.html" data-i18n-label="home.label">' + homeIcon + '</a>'
-    : '<a class="round-link round-link--home is-disabled is-off" id="home-link" aria-disabled="true" data-i18n-label="home.label">' + homeIcon + '</a>';
+    ? '<a class="round-link round-link--home" id="home-link" href="' + base + 'index.html" data-i18n-label="home.label"><svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg></a>'
+    : [
+      '<a class="round-link round-link--notice" id="notice" role="button" tabindex="0" data-i18n-label="notice.label">',
+      '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true">',
+      '<g class="notice__bell">',
+      '<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6"/>',
+      '<path d="M9 17v1a3 3 0 0 0 6 0v-1"/>',
+      '</g>',
+      '<path class="notice__flame" d="M12 10.941c2.333-3.308.167-7.823-1-8.941c0 3.395-2.235 5.299-3.667 6.706C5.903 10.114 5 12.327 5 14.294C5 17.998 8.134 21 12 21s7-3.002 7-6.706c0-1.712-1.232-4.403-2.333-5.588c-2.084 3.353-3.257 3.353-4.667 2.235"/>',
+      '</svg>',
+      '</a>'
+    ].join("\n");
 
   // Lettore musicale (logica in js/music.js, aspetto in css/music.css)
   var music = [

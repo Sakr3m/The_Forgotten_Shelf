@@ -564,6 +564,7 @@ window.TFS_I18N.strings["it"] = {
   "menu.keeper": "Il Custode del Vuoto",
   "wall.label": "Muro dei Desideri",
   "home.label": "Home",
+  "notice.label": "Avviso",
   "info.label": "Informazioni",
   "info.hint": "Fermati con il mouse per 1 secondo e mezzo su un elemento per scoprire a cosa serve.",
   "info.music": "Lettore musicale: mostra il brano in corso. Spostati nel brano con la barra, passa al brano precedente o successivo, alterna la versione cantata e quella strumentale, avvia o ferma la musica e regola il volume. La puntina in alto a sinistra, se attiva, fa continuare la musica anche cambiando pagina o scheda del browser.",
