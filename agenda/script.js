@@ -333,7 +333,7 @@
     rn.setAttribute("aria-label", t("ag.resetNext")); rn.title = t("ag.resetNext");
   }
 
-  // ---------- Opzioni ai lati (aspetto a sinistra, visualizzazione a destra) ----------
+  // ---------- Opzioni ai lati (aspetto a sinistra, organizzazione a destra) ----------
   var aspectPals = [].slice.call(document.querySelectorAll(".ag__pal[data-aspect]"));
   var viewPals = [].slice.call(document.querySelectorAll(".ag__pal[data-view]"));
   var aspectName = document.getElementById("ag-aspect-name");

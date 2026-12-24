@@ -376,7 +376,7 @@ body[data-theme="parchment"] {
 }
 
 /* ---------- Opzioni, ai due lati: stesse misure e stesso punto della pagina di Racconti brevi ----------
-   Due colonne larghe 350 px a 50 px dal bordo (a sinistra l'aspetto, a destra la visualizzazione), con il titolo a 173 px dall'alto.
+   Due colonne larghe 350 px a 50 px dal bordo (a sinistra l'aspetto, a destra l'organizzazione), con il titolo a 173 px dall'alto.
    Pallini come quelli in basso: 50 px, bordo 2 px, icona 25 px, 50 px tra uno e l'altro; sotto il pallino scelto c'è il suo nome, in corsivo. */
 .ag__opts {
   position: absolute;
@@ -522,7 +522,7 @@ body[data-theme="parchment"] {
 .ag__size[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
 .ag__size:hover, .ag__size:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
 
-/* lati scambiati: lo stile a destra, visualizzazione e personalizzazione a sinistra */
+/* lati scambiati: lo stile a destra, organizzazione e personalizzazione a sinistra */
 .ag.is-flipped .ag__opts--left { left: calc(1520 * var(--v)); }
 .ag.is-flipped .ag__opts--right { left: calc(50 * var(--v)); }
 .ag.is-flipped .ag__look,
@@ -962,7 +962,7 @@ body[data-theme="parchment"] {
 .ag__stage[data-view="fasce"] .ag__add .ag__part { flex: 1; width: auto; }
 .ag__door--side .ag__add .ag__at { font-size: calc(15 * var(--p)); height: calc(35 * var(--p)); }
 
-/* scelta della fascia (solo nella visualizzazione mattina, pomeriggio, sera) */
+/* scelta della fascia (solo nell'organizzazione mattina, pomeriggio, sera) */
 .ag__add .ag__part {
   flex: none;
   height: calc(40 * var(--p));
