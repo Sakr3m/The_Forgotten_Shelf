@@ -10,7 +10,6 @@
   var levels = Array.prototype.slice.call(panel.querySelectorAll(".mg__level"));
   var GROUNDS = ["meadow", "woodland", "snow", "sand", "arid"];
   var OPENERS = { "mg-water": "water", "mg-ground": "ground", "mg-decor": "decor", "mg-time": "time", "mg-layers": "layers" };
-  var last = { water: "w_sea", ground: "meadow" }; // il pennello che i due "Dipingi" riprendono
   var section = "", shown = "", tool = "", fading = 0;
 
   function sectionOf(t) {
@@ -53,7 +52,6 @@
     if (opts.tool !== tool) {
       tool = opts.tool;
       section = sectionOf(tool);
-      if (last[section]) last[section] = tool;
     }
     show();
   };
@@ -64,7 +62,9 @@
     if (!b) return;
     var own = OPENERS[b.id];
     if (own === "water" || own === "ground") {
-      document.querySelector('#mg-panel [data-value="' + last[own] + '"]').click(); // si è subito pronti a dipingere
+      // si riprende l'ultimo colore usato e si è subito pronti a dipingere
+      var last = E.opts()[own === "water" ? "lastWater" : "lastGround"];
+      document.querySelector('#mg-panel [data-value="' + last + '"]').click();
       section = own;
     } else if (own) section = own;
     else section = sectionOf(b.getAttribute("data-value") || "");
@@ -94,9 +94,10 @@
     wrap.classList.toggle("is-open", v);
     head.setAttribute("aria-expanded", v ? "true" : "false");
   }
-  wrap.addEventListener("mouseenter", function () { fan(true); });
+  // con Informazioni acceso il passaggio del mouse serve alla nuvoletta: il ventaglio si apre col clic, come gli altri menu
+  wrap.addEventListener("mouseenter", function () { if (!document.body.classList.contains("is-info") || wrap.classList.contains("is-open")) fan(true); });
   wrap.addEventListener("mouseleave", function () { closing = window.setTimeout(function () { fan(false); }, 350); });
-  wrap.addEventListener("focusin", function () { fan(true); });
+  wrap.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) fan(true); });
   wrap.addEventListener("focusout", function (e) { if (!wrap.contains(e.relatedTarget)) fan(false); });
   head.addEventListener("click", function () { fan(true); });
   petals.forEach(function (b) { b.addEventListener("click", function () { fan(false); }); });

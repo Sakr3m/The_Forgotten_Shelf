@@ -697,3 +697,5 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.has-tall .mg__rail--top::after { top: calc(64 * var(--v)); }
 .mg.has-tall .mg__rail--info .mg__set:has(> #mg-done)::before { top: calc(-15 * var(--v)); }
 #mg-decos .mg__code { width: calc(200 * var(--v)); justify-self: center; text-align: center; }
+/* il pallino del bioma sta sopra i petali: mentre il ventaglio esce non gli rubano il mouse */
+.mg__bwrap > #mg-biome { z-index: 1; }

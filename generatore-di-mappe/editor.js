@@ -16,7 +16,9 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", lastWater: "w_sea", lastGround: "meadow", gen: null };
+  // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
+  ["land", "sea", "water", "ground", "erase", "other"].forEach(function (k) { opts["size_" + k] = "m"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
@@ -415,7 +417,15 @@
       save();
     });
   });
+  function sizeGroup(tool) {
+    if (WATERS[tool] !== undefined) return "water";
+    if (GROUNDS[tool]) return "ground";
+    return tool === "land" || tool === "sea" || tool === "erase" ? tool : "other";
+  }
   function refresh() {
+    opts.size = opts["size_" + sizeGroup(opts.tool)];
+    if (GROUNDS[opts.tool]) opts.lastGround = opts.tool;
+    if (WATERS[opts.tool] !== undefined) opts.lastWater = opts.tool;
     M.showCompass = opts.compass !== "0";
     M.art = M.ARTS.indexOf(opts.art) >= 0 ? opts.art : "painted";
     [compassBtn, roseBtn].forEach(function (b) { b.setAttribute("aria-pressed", M.showCompass ? "true" : "false"); });
@@ -535,6 +545,7 @@
       }
       if (key === "content") return setContent(value);
       opts[key] = value;
+      if (key === "size") opts["size_" + sizeGroup(opts.tool)] = value;
       if (key === "style") opts.styleSet = "1";
       // i terreni si vedono solo a colori: prendendo il loro pennello la tipologia cambia da sé
       if ((GROUNDS[value] || WATERS[value] !== undefined) && opts.style !== "color") { opts.style = "color"; opts.styleSet = "1"; }
