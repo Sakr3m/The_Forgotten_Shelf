@@ -509,7 +509,7 @@ body[data-theme="parchment"] {
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .ag__size[data-zoom="1"]   { font-size: calc(20 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 65 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
 .ag__size[data-zoom="1.33"] { font-size: calc(30 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 65 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
@@ -517,7 +517,7 @@ body[data-theme="parchment"] {
 .ag__zoom:has(:focus-visible) .ag__size {
   opacity: 1;
   visibility: visible;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .ag__size[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
 .ag__size:hover, .ag__size:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }

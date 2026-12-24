@@ -187,10 +187,12 @@ body:lang(ko) .tv__phrase {
   opacity: 0;
   visibility: hidden;
   transform: translateY(-0.52083vw);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
 }
-.tv__head.is-open .tv__rose { opacity: 1; visibility: visible; transform: none; }
+.tv__head.is-open .tv__rose { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s; }
 
 /* a rosa aperta la lista sotto si smorza */
+.tv__panel { transition: opacity 0.3s ease; }
 .tv__head.is-open ~ .tv__panel { opacity: 0.15; }
 
 .tv__pill {
@@ -447,7 +449,7 @@ body:lang(ko) .tv__phrase {
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .tv__size[data-zoom="1"]    { font-size: 1.04167vw; }
@@ -457,7 +459,7 @@ body:lang(ko) .tv__phrase {
 .tv__zoom:has(:focus-visible) .tv__size {
   opacity: 1;
   visibility: visible;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* aperto: a ventaglio verso il centro della pagina (a sinistra se le opzioni sono a destra, e viceversa) */

@@ -192,7 +192,7 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
   height: calc(40 * var(--v));
   background: var(--dot);
   border-color: transparent;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 .cm__opts .cm__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 80 * var(--v)), calc(var(--fan) * -80 * var(--v))); }
 .cm__opts .cm__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 80 * var(--v)), calc(var(--fan) * 80 * var(--v))); }
@@ -208,7 +208,9 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 .cm__opts .cm__palette:not(.is-open) .cm__color {
   opacity: 0;
   visibility: hidden;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s;
 }
+.cm__opt-title:has(+ .cm__look) { transition: opacity 0.25s ease; }
 .cm__opt-title:has(+ .cm__look .cm__palette.is-open) { opacity: 0.15; }
 /* lati scambiati: tutte le file si rovesciano, così chi stava all'esterno resta all'esterno */
 .cm.is-flipped .cm__look,
