@@ -654,6 +654,8 @@ window.TFS_I18N.strings["tr"] = {
   "info.mgTownBack": "Haritaya döner.",
   "info.mgTownSave": "Planı 3000 × 2000 PNG olarak verir.",
   "info.mgTrail": "Ana haritaya döner. Bölgedeki değişiklikler kalır.",
+  "info.mgPlaceName": "Haritada yerin altında ve planında görünen ad.",
+  "info.mgPlaceNote": "Sana özel notlar: haritada görünmez, yerle birlikte kavram haritasına gider.",
   "info.cmMap": "Haritan. Düzenle ile onu kurar ve değiştirirsin.",
   "info.cmBlank": "Haritanı sıfırdan kurmak için tahtayı boşaltır.",
   "info.cmMind": "Zihin haritalarına geç.",

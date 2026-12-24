@@ -654,6 +654,8 @@ window.TFS_I18N.strings["ja"] = {
   "info.mgTownBack": "地図に戻ります。",
   "info.mgTownSave": "市街図を3000×2000のPNGで保存。",
   "info.mgTrail": "全体地図に戻ります。地方の編集は残ります。",
+  "info.mgPlaceName": "地図の場所の下と市街図に表示される名前です。",
+  "info.mgPlaceNote": "自分用のメモ。地図には出ませんが、概念図には一緒に送られます。",
   "info.cmMap": "あなたのマップです。「編集」で作ったり直したりできます。",
   "info.cmBlank": "ボードを空にして、一からマップを作ります。",
   "info.cmMind": "マインドマップに切り替えます。",

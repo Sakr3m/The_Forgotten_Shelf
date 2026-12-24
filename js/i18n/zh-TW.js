@@ -654,6 +654,8 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.mgTownBack": "返回地圖。",
   "info.mgTownSave": "將平面圖存為 3000 × 2000 PNG。",
   "info.mgTrail": "返回主地圖，地區的修改會保留。",
+  "info.mgPlaceName": "顯示在地圖地點下方及其平面圖上的名稱。",
+  "info.mgPlaceNote": "僅供自己的筆記：不顯示在地圖上，會隨地點進入概念圖。",
   "info.cmMap": "這是你的導圖。用「編輯」來建立和修改它。",
   "info.cmBlank": "清空畫板，從零開始製作導圖。",
   "info.cmMind": "切換到心智圖。",

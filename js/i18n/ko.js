@@ -654,6 +654,8 @@ window.TFS_I18N.strings["ko"] = {
   "info.mgTownBack": "지도로 돌아갑니다.",
   "info.mgTownSave": "평면도를 3000×2000 PNG로 저장.",
   "info.mgTrail": "전체 지도로 돌아갑니다. 지역의 수정은 남습니다.",
+  "info.mgPlaceName": "지도의 장소 아래와 평면도에 표시되는 이름입니다.",
+  "info.mgPlaceNote": "나만의 메모: 지도에는 안 보이고 개념도로 함께 옮겨집니다.",
   "info.cmMap": "내 맵입니다. ‘편집’에서 만들고 바꿀 수 있습니다.",
   "info.cmBlank": "보드를 비워 처음부터 맵을 만듭니다.",
   "info.cmMind": "마인드맵으로 바꿉니다.",

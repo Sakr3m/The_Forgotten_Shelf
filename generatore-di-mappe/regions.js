@@ -115,6 +115,8 @@
   M.drawRealms = function (g, w, rev) {
     if (!w.realm) return;
     var seen = w.realmRev || 0;
+    // mentre si dipinge terra o mare i confini non si ricalcolano a ogni movimento: si rifanno appena si lascia il pennello
+    if (M.stroking && cache.world === w && cache.seen === seen && cache.canvas) return g.drawImage(cache.canvas, 0, 0);
     if (cache.world !== w || cache.rev !== rev || cache.seen !== seen) {
       cache.world = w; cache.rev = rev; cache.seen = seen;
       var C = M.CELL, cols = w.cols, rows = w.rows;

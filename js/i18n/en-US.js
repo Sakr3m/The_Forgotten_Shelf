@@ -655,6 +655,8 @@ window.TFS_I18N.strings["en-US"] = {
   "info.mgTownBack": "Back to the map.",
   "info.mgTownSave": "The town plan as a 3000 × 2000 PNG image.",
   "info.mgTrail": "Returns to the main map. Changes to the region are kept.",
+  "info.mgPlaceName": "The name shown on the map under the place, and on its town plan.",
+  "info.mgPlaceNote": "Your private notes: not shown on the map, but they go with the place into the concept map.",
   "info.cmMap": "Your map. Use Edit to build and change it.",
   "info.cmBlank": "Clears the board so you can build your map from scratch.",
   "info.cmMind": "Switch to mind maps.",

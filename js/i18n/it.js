@@ -655,6 +655,8 @@ window.TFS_I18N.strings["it"] = {
   "info.mgTownBack": "Torna alla mappa.",
   "info.mgTownSave": "La pianta come immagine PNG di 3000 × 2000 pixel.",
   "info.mgTrail": "Riporta alla mappa principale. Le modifiche alla regione restano.",
+  "info.mgPlaceName": "Il nome che compare sulla mappa, sotto il luogo, e sulla sua pianta.",
+  "info.mgPlaceNote": "Appunti solo tuoi: non compaiono sulla mappa, ma seguono il luogo nella mappa concettuale.",
   "info.cmMap": "La tua mappa. Con Modifica la costruisci e la cambi.",
   "info.cmBlank": "Svuota la lavagna, per costruire la tua mappa da zero.",
   "info.cmMind": "Passa alle mappe mentali.",

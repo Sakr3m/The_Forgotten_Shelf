@@ -62,8 +62,13 @@
     }
     button.setAttribute("aria-expanded", "false");
     [button, menu].forEach(function (el) {
-      el.addEventListener("mouseenter", show);
-      el.addEventListener("focusin", show);
+      // con Informazioni acceso il passaggio del mouse serve alla nuvoletta: il menu si apre col clic
+      var over = function () {
+        if (document.body.classList.contains("is-info") && !(open && open.menu === menu)) return;
+        show();
+      };
+      el.addEventListener("mouseenter", over);
+      el.addEventListener("focusin", over);
       el.addEventListener("mouseleave", later);
       el.addEventListener("focusout", later);
     });

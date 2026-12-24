@@ -654,6 +654,8 @@ window.TFS_I18N.strings["fr"] = {
   "info.mgTownBack": "Retour à la carte.",
   "info.mgTownSave": "Le plan en image PNG 3000 × 2000.",
   "info.mgTrail": "Retour à la carte principale. La région garde ses retouches.",
+  "info.mgPlaceName": "Le nom affiché sur la carte, sous le lieu, et sur son plan.",
+  "info.mgPlaceNote": "Vos notes : absentes de la carte, elles suivent le lieu dans la carte conceptuelle.",
   "info.cmMap": "Ta carte. Avec Modifier, tu la construis et la changes.",
   "info.cmBlank": "Vide le tableau pour construire ta carte de zéro.",
   "info.cmMind": "Passe aux cartes mentales.",
