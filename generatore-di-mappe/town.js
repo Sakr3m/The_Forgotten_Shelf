@@ -8,8 +8,8 @@
   M.drawTown = function (g, w, place) {
     var W = 1500, H = 1000, cx = 750, cy = 510;
     var r = M.rng((Math.imul(w.seed | 0, 17) ^ Math.imul(Math.round(place.x), 83492791) ^ Math.imul(Math.round(place.y), 2971215073)) >>> 1);
-    var type = place.t, R = SIZE[type] || 170, season = M.season(w), era = M.era(w);
-    var ruined = type === "ruins" || (era === "millennia" && r() < 0.9), burnt = era === "war", winter = season === "winter";
+    var type = place.t, R = SIZE[type] || 170, season = M.season(w);
+    var ruined = type === "ruins", winter = season === "winter";
     function line(pts, width, color, dash) {
       g.beginPath();
       pts.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
@@ -28,6 +28,7 @@
     // il terreno
     var i = Math.round(place.y / M.CELL) * w.cols + Math.round(place.x / M.CELL);
     var ground = w.paint ? w.paint[i] || 1 : 1;
+    if (ground === 6) ground = 3; // la spiaggia conta come sabbia
     g.fillStyle = winter && ground !== 3 ? "#e7e9e6" : { 1: "#a9b56a", 2: "#e7e9e6", 3: "#e3c57e", 4: "#bd9260", 5: "#7f9450" }[ground] || "#a9b56a";
     if (season === "autumn" && ground === 1) g.fillStyle = "#b3a558";
     g.fillRect(0, 0, W, H);
@@ -138,14 +139,14 @@
     }
     var ROOFS = ["#a8432c", "#b85a34", "#8f3a2a", "#9a6a3a", "#6d6a72"];
     function house(x, y, angle, bw, bh) {
-      var broken = ruined || (burnt && r() < 0.45);
+      var broken = ruined;
       g.save();
       g.translate(x, y);
       g.fillStyle = "rgba(30,18,6,0.3)";
       g.rotate(angle);
       g.fillRect(-bw / 2 + 4, -bh / 2 + 5, bw, bh);
       if (broken) {
-        g.fillStyle = burnt ? "#4a4038" : "#a89c86";
+        g.fillStyle = "#a89c86";
         g.fillRect(-bw / 2, -bh / 2, bw, bh);
         g.strokeStyle = "#5c5042"; g.lineWidth = 3; g.setLineDash([7, 5]);
         g.strokeRect(-bw / 2, -bh / 2, bw, bh); g.setLineDash([]);
@@ -195,7 +196,7 @@
       disc(x, y, rad * 0.62, ruined ? "#8d8068" : winter ? "#eef0f0" : "#8f3a2a");
       g.strokeStyle = "#3a2d1c"; g.lineWidth = 2; g.beginPath(); g.arc(x, y, rad, 0, 7); g.stroke();
     }
-    function hall(x, y, bw, bh) { var keep = burnt; burnt = false; house(x, y, 0, bw, bh); burnt = keep; }
+    function hall(x, y, bw, bh) { house(x, y, 0, bw, bh); }
     if (type === "castle") {
       var keepPts = [[cx - 90, cy - 80], [cx + 90, cy - 80], [cx + 100, cy + 75], [cx - 100, cy + 75]];
       poly(keepPts, "#cbbb95", "#4a3a24", 14);
@@ -247,7 +248,7 @@
           var B = [q.p[0] + (next.p[0] - q.p[0]) * v, q.p[1] + (next.p[1] - q.p[1]) * v];
           var m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
           if (streets.some(function (s) { return s.main && s.pts.some(function (p, i2) { return i2 && M.segDist(m[0], m[1], s.pts[i2 - 1], p) < 22; }); })) continue;
-          if (onRiver(m[0], m[1], 30) || ((ruined || burnt) && r() < (ruined ? 0.45 : 0.15))) continue;
+          if (onRiver(m[0], m[1], 30) || (ruined && r() < 0.45)) continue;
           line([A, B], 17, "#4a3a24");
           line([A, B], 11, "#c3b394");
         }
@@ -274,12 +275,12 @@
     function clear(x, y, pad) { return !inSea(x, y, 40) && !onRiver(x, y, pad + 30) && Math.hypot(x - cx, (y - cy) / 0.92) > R * 1.18 + pad
       && !streets.some(function (s) { return s.pts.some(function (p, k) { return k && M.segDist(x, y, s.pts[k - 1], p) < s.width + pad; }); }) && !taken.some(function (t) { return Math.hypot(t[0] - x, t[1] - y) < pad + t[2]; }); }
     var fields = [];
-    if (ground !== 3 && type !== "ruins" && era !== "millennia") for (n = 0; n < 90 && fields.length < 22; n++) {
+    if (ground !== 3 && type !== "ruins") for (n = 0; n < 90 && fields.length < 22; n++) {
       var fx = 80 + r() * (W - 160), fy = 80 + r() * (H - 160), fw = 70 + r() * 60, fh = 46 + r() * 40;
       if (!clear(fx, fy, Math.max(fw, fh) * 0.6) || fields.some(function (f) { return Math.hypot(f[0] - fx, f[1] - fy) < 120; })) continue;
       fields.push([fx, fy]);
       g.save(); g.translate(fx, fy); g.rotate((r() - 0.5) * 0.5);
-      g.fillStyle = winter ? "#d9dbd4" : burnt && r() < 0.4 ? "#4f4234" : ["#cbb257", "#9aa84a", "#b98e52"][Math.floor(r() * 3)];
+      g.fillStyle = winter ? "#d9dbd4" : ["#cbb257", "#9aa84a", "#b98e52"][Math.floor(r() * 3)];
       g.fillRect(-fw / 2, -fh / 2, fw, fh);
       g.strokeStyle = "rgba(70,48,18,0.55)"; g.lineWidth = 2;
       g.strokeRect(-fw / 2, -fh / 2, fw, fh);
@@ -287,11 +288,10 @@
       g.restore();
     }
     var leaf = season === "autumn" ? ["#8a3516", "#b86a1c", "#c99a2a"] : winter ? ["#6f8070", "#8fa095", "#b9c4bd"] : ["#2f4a1e", "#3f6128", "#567a30"];
-    var trees = ground === 3 ? 30 : era === "millennia" ? 900 : ground === 5 ? 600 : 260;
+    var trees = ground === 3 ? 30 : ground === 5 ? 600 : 260;
     for (n = 0; n < trees; n++) {
       var ex = r() * W, ey = r() * H, er = 7 + r() * 8;
-      if (era !== "millennia" && (!clear(ex, ey, er) || fields.some(function (f) { return Math.hypot(f[0] - ex, f[1] - ey) < 80; }))) continue;
-      if (era === "millennia" && (inSea(ex, ey, 20) || onRiver(ex, ey, 40) || r() < (Math.hypot(ex - cx, ey - cy) < R ? 0.75 : 0.1))) continue;
+      if ((!clear(ex, ey, er) || fields.some(function (f) { return Math.hypot(f[0] - ex, f[1] - ey) < 80; }))) continue;
       disc(ex + 4, ey + 5, er, "rgba(30,18,6,0.3)");
       disc(ex, ey, er, leaf[Math.floor(r() * 3)]);
       disc(ex - er * 0.25, ey - er * 0.3, er * 0.45, "rgba(255,240,190,0.2)");

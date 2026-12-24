@@ -6,7 +6,7 @@ window.TFS_MAP = window.TFS_MAP || {};
 
 (function (M) {
   var STEP = 8; // un punto di colore ogni 8 unità: ingrandito, le sfumature restano morbide
-  var MEADOW = [169, 191, 120], WOOD = [104, 137, 78], ARID = [172, 133, 90], SAND = [228, 207, 148], SNOW = [244, 246, 243];
+  var MEADOW = [169, 191, 120], WOOD = [104, 137, 78], ARID = [172, 133, 90], SAND = [228, 207, 148], SNOW = [244, 246, 243], BEACH = [244, 226, 172];
 
   function ramp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
@@ -30,7 +30,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     return at;
   };
 
-  var TINT = [MEADOW, MEADOW, SNOW, SAND, ARID, WOOD]; // nell'ordine di world.paint
+  var TINT = [MEADOW, MEADOW, SNOW, SAND, ARID, WOOD, BEACH]; // nell'ordine di world.paint
   function ground(w) {
     var cv = document.createElement("canvas");
     cv.width = Math.ceil(w.W / STEP) + 1;

@@ -8,7 +8,7 @@
   var M = window.TFS_MAP, E = window.TFS_MAP_ED, page = document.querySelector(".mg");
   var panel = document.getElementById("mg-panel");
   var levels = Array.prototype.slice.call(panel.querySelectorAll(".mg__level"));
-  var GROUNDS = ["meadow", "woodland", "snow", "sand", "arid"];
+  var GROUNDS = ["meadow", "woodland", "snow", "sand", "beach", "arid"];
   var OPENERS = { "mg-water": "water", "mg-ground": "ground", "mg-decor": "decor", "mg-time": "time", "mg-layers": "layers" };
   var section = "", shown = "", tool = "", fading = 0;
 
@@ -27,7 +27,6 @@
       any = any || on;
     });
     page.classList.toggle("has-panel", any);
-    page.classList.toggle("has-tall", shown === "water" || shown === "ground");
   }
   // cambiando pannello quello vecchio svanisce (0,25 s) e il nuovo compare (0,25 s)
   function show() {
@@ -74,45 +73,62 @@
     document.getElementById(id).addEventListener("click", function () { section = ""; });
   });
 
-  // ---------- il bioma: un pallino che apre a ventaglio i cinque terreni della terra nuova ----------
-  var land = document.getElementById("mg-v-land");
-  var petals = Array.prototype.slice.call(land.querySelectorAll('[data-set="biome"]'));
-  var wrap = document.createElement("div"), closing = 0;
-  wrap.className = "mg__bwrap";
-  var head = wrap.appendChild(document.createElement("button"));
-  head.type = "button";
-  head.className = "mg__pal";
-  head.id = "mg-biome";
-  head.setAttribute("data-i18n-label", "mg.biome");
-  head.setAttribute("aria-expanded", "false");
-  petals.forEach(function (b) { b.classList.add("mg__petal"); wrap.appendChild(b); });
-  // sta nella colonna verso la mappa, così il ventaglio non copre gli altri pallini
-  land.insertBefore(wrap, land.querySelector('[data-kind="rocks"]'));
+  // ---------- il bioma: un pallino che apre a ventaglio le colorazioni (terra nuova, terra dipinta, acqua dipinta) ----------
+  // dove si fermano i petali (px a 1920), dall'alto in basso; x cresce verso la mappa. Stretti come gli altri ventagli del sito
+  var SPOTS = { 5: [[0, -75], [55, -55], [75, 0], [55, 55], [0, 75]], 6: [[-15, -85], [45, -75], [80, -30], [80, 30], [45, 75], [-15, 85]] };
+  function makeFan(id, level, petals, before, chosen, iconOf) {
+    var wrap = document.createElement("div"), closing = 0;
+    wrap.className = "mg__bwrap";
+    var head = wrap.appendChild(document.createElement("button"));
+    head.type = "button";
+    head.className = "mg__pal";
+    head.id = id;
+    head.setAttribute("data-i18n-label", "mg.biome");
+    head.setAttribute("aria-expanded", "false");
+    level.insertBefore(wrap, before);
+    petals.forEach(function (b, i) {
+      var at = SPOTS[petals.length][i];
+      b.classList.add("mg__petal");
+      b.style.setProperty("--x", at[0]);
+      b.style.setProperty("--y", at[1]);
+      wrap.appendChild(b);
+    });
 
-  function fan(v) {
-    window.clearTimeout(closing);
-    wrap.classList.toggle("is-open", v);
-    head.setAttribute("aria-expanded", v ? "true" : "false");
-  }
-  // con Informazioni acceso il passaggio del mouse serve alla nuvoletta: il ventaglio si apre col clic, come gli altri menu
-  wrap.addEventListener("mouseenter", function () { if (!document.body.classList.contains("is-info") || wrap.classList.contains("is-open")) fan(true); });
-  wrap.addEventListener("mouseleave", function () { closing = window.setTimeout(function () { fan(false); }, 350); });
-  wrap.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) fan(true); });
-  wrap.addEventListener("focusout", function (e) { if (!wrap.contains(e.relatedTarget)) fan(false); });
-  head.addEventListener("click", function () { fan(true); });
-  petals.forEach(function (b) { b.addEventListener("click", function () { fan(false); }); });
-
-  // il pallino chiuso mostra il bioma scelto
-  M.docked.push(function () {
-    var chosen = petals.filter(function (b) { return b.getAttribute("data-kind") === E.opts().biome; })[0] || petals[0];
-    var name = head.querySelector(".mg__lbl");
-    var icon = chosen.firstElementChild.outerHTML;
-    if (head.getAttribute("data-kind-shown") !== chosen.getAttribute("data-kind")) {
-      head.innerHTML = icon + '<span class="mg__lbl" aria-hidden="true">' + (name ? name.textContent : "") + "</span>";
-      head.setAttribute("data-kind-shown", chosen.getAttribute("data-kind"));
+    function fan(v) {
+      window.clearTimeout(closing);
+      wrap.classList.toggle("is-open", v);
+      head.setAttribute("aria-expanded", v ? "true" : "false");
     }
-    head.querySelector(".mg__lbl").textContent = window.TFS_T("mg.biome");
-  });
+    // con Informazioni acceso il passaggio del mouse serve alla nuvoletta: il ventaglio si apre col clic, come gli altri menu
+    wrap.addEventListener("mouseenter", function () { if (!document.body.classList.contains("is-info") || wrap.classList.contains("is-open")) fan(true); });
+    wrap.addEventListener("mouseleave", function () { closing = window.setTimeout(function () { fan(false); }, 350); });
+    wrap.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) fan(true); });
+    wrap.addEventListener("focusout", function (e) { if (!wrap.contains(e.relatedTarget)) fan(false); });
+    head.addEventListener("click", function (e) { e.stopPropagation(); fan(true); });
+    petals.forEach(function (b) { b.addEventListener("click", function () { fan(false); }); });
+
+    // il pallino chiuso mostra la colorazione scelta
+    var had = "";
+    M.docked.push(function () {
+      var key = chosen();
+      var one = petals.filter(function (b) { return iconOf(b) === key; })[0] || petals[0];
+      if (had !== iconOf(one)) {
+        had = iconOf(one);
+        head.innerHTML = one.firstElementChild.outerHTML + '<span class="mg__lbl" aria-hidden="true"></span>';
+      }
+      head.querySelector(".mg__lbl").textContent = window.TFS_T("mg.biome");
+    });
+  }
+  function all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function kind(b) { return b.getAttribute("data-kind"); }
+  function value(b) { return b.getAttribute("data-value"); }
+
+  var land = document.getElementById("mg-v-land");
+  // sta nella colonna verso la mappa, così il ventaglio non copre gli altri pallini
+  makeFan("mg-biome", land, all(land, '[data-set="biome"]'), land.querySelector('[data-kind="rocks"]'), function () { return E.opts().biome; }, kind);
+  var grounds = document.getElementById("mg-grounds"), waters = document.getElementById("mg-waters");
+  makeFan("mg-biome-ground", grounds, all(grounds, "[data-value]"), null, function () { return E.opts().lastGround; }, value);
+  makeFan("mg-biome-water", waters, all(waters, "[data-value]"), null, function () { return E.opts().lastWater; }, value);
 
   document.addEventListener("tfs:lang", function () { window.setTimeout(show, 0); });
   document.addEventListener("mg:map", function () { window.setTimeout(show, 0); });

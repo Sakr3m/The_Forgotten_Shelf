@@ -65,7 +65,7 @@
 
   function timeOf(d) {
     d = d || {};
-    return { season: M.SEASONS.indexOf(d.season) >= 0 ? d.season : "spring", era: M.ERAS.indexOf(d.era) >= 0 ? d.era : "today" };
+    return { season: M.SEASONS.indexOf(d.season) >= 0 ? d.season : "spring" };
   }
   function layersOf(d) {
     var out = {};
@@ -89,7 +89,7 @@
       for (var j = 0; j < q.length; j++) out[j] = Math.min(max, q.charCodeAt(j));
       return out;
     }
-    var paint = cells(d.paint, 5), coast = cells(d.coast, 3), water = cells(d.water, 4), realm = cells(d.realm, 6);
+    var paint = cells(d.paint, 6), coast = cells(d.coast, 3), water = cells(d.water, 4), realm = cells(d.realm, 6);
     // le mappe salvate prima avevano i colori del clima: si scrivono adesso, così restano come erano
     if (!d.biomes) {
       var baked = M.bakeBiomes({ seed: d.seed | 0, H: H, cols: cols, rows: rows });
@@ -382,7 +382,7 @@
   var addIcon = addBtn.innerHTML;
   var groundBtn = document.getElementById("mg-ground");
   var groundIcon = groundBtn.innerHTML;
-  var GROUNDS = { meadow: 1, snow: 2, sand: 3, arid: 4, woodland: 5 }; // i pennelli della terra (come si scrivono in world.paint)
+  var GROUNDS = { meadow: 1, snow: 2, sand: 3, arid: 4, woodland: 5, beach: 6 }; // i pennelli della terra (come si scrivono in world.paint)
   var WATERS = { w_sea: 0, w_deep: 1, w_clear: 2, w_ice: 3, w_murk: 4 }; // i pennelli dell'acqua (world.water)
   var waterBtn = document.getElementById("mg-water");
   var waterIcon = waterBtn.innerHTML;
@@ -433,7 +433,7 @@
       var key = box.getAttribute("data-opt"), label = box.nextElementSibling;
       var named = label && label.classList.contains("mg__value");
       if (named) label.textContent = "";
-      Array.prototype.forEach.call(box.children, function (b) {
+      Array.prototype.forEach.call(box.querySelectorAll("button[data-value]"), function (b) {
         var on = b.getAttribute("data-value") === opts[key];
         b.setAttribute(box.getAttribute("role") === "group" ? "aria-pressed" : "aria-checked", on ? "true" : "false");
         if (on && named) label.textContent = nameOf(b);
@@ -1048,7 +1048,7 @@
       }
     }
     // monti, colline e boschi sotto il pennello si adeguano al terreno nuovo
-    var as = [null, "green", "snow", "arid", "arid", "green"][kind];
+    var as = [null, "green", "snow", "arid", "arid", "green", "arid"][kind];
     world.stamps.forEach(function (s) {
       if (Math.hypot(s.x - p.x, s.y - p.y) >= R) return;
       if (s.t === "mountain" || s.t === "hill") s.k = as;

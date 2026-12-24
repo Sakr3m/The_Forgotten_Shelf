@@ -107,19 +107,22 @@ window.TFS_MAP = window.TFS_MAP || {};
     stroke(g, [[w * 0.2, -h * 0.75], [w * 0.45, -h * 0.35], [w * 0.5, 0]], "rgba(70,50,26,0.45)", 0.9);
   }
 
+  var fall = false; // d'autunno le chiome hanno i loro colori
+  var FALL = [["#5a2a10", "#c0661c", "#e0a52e"], ["#5e3a10", "#a8821f", "#e6c24a"]];
   function leafTree(g, x, y, s, pine, snow) {
     shadow(g, x + 3 * s, y, 5 * s, 2 * s, 0.3);
-    var dark = snow > 0.5 ? "#4d6055" : "#1f3516", lit = snow > 0.5 ? "#c9d6cf" : "#7f9c3e";
+    var tone = fall && snow <= 0.5 ? FALL[Math.abs(Math.round(x * 7 + y * 3 + s * 40)) % 2] : null;
+    var dark = snow > 0.5 ? "#4d6055" : tone ? tone[0] : "#1f3516", lit = snow > 0.5 ? "#c9d6cf" : tone ? tone[2] : "#7f9c3e";
     if (pine) {
       fill(g, [[x - 5 * s, y - 1], [x, y - 15 * s], [x + 5 * s, y - 1]], dark);
-      fill(g, [[x - 5 * s, y - 1], [x, y - 15 * s], [x - 0.5 * s, y - 2]], snow > 0.5 ? lit : "#51732c");
+      fill(g, [[x - 5 * s, y - 1], [x, y - 15 * s], [x - 0.5 * s, y - 2]], snow > 0.5 ? lit : tone ? tone[1] : "#51732c");
       return;
     }
     g.fillStyle = dark;
     g.beginPath();
     g.arc(x, y - 6 * s, 5.2 * s, 0, Math.PI * 2);
     g.fill();
-    g.fillStyle = snow > 0.5 ? lit : "#4a6b28";
+    g.fillStyle = snow > 0.5 ? lit : tone ? tone[1] : "#4a6b28";
     g.beginPath();
     g.arc(x - 1.2 * s, y - 7.2 * s, 3.6 * s, 0, Math.PI * 2);
     g.fill();
@@ -137,7 +140,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.moveTo(cx, cy);
       g.quadraticCurveTo(cx + p[0] * 0.5 * s, cy + (p[1] - 5) * s, cx + p[0] * s, cy + p[1] * s);
       g.quadraticCurveTo(cx + p[0] * 0.5 * s, cy + (p[1] - 1) * s, cx, cy);
-      g.fillStyle = i % 2 ? "#6f8f2c" : "#3f6422";
+      g.fillStyle = fall ? (i % 2 ? "#c98a22" : "#8a4a16") : i % 2 ? "#6f8f2c" : "#3f6422";
       g.fill();
     });
   }
@@ -741,11 +744,10 @@ window.TFS_MAP = window.TFS_MAP || {};
     seen.roads.forEach(function (pts) { M.drawRoad(g, pts, "#6b4522", true); });
     list.forEach(function (s) { if (s.t === "mountain" || s.t === "volcano") foothills(g, w, s); });
     list.forEach(function (s) {
-      // d'inverno la neve è ovunque; d'autunno le chiome si accendono (dove il browser sa farlo)
-      var leaves = season === "autumn" && (s.t === "tree" || s.t === "forest") && "filter" in g;
-      if (leaves) g.filter = "hue-rotate(-48deg) saturate(1.15)";
+      // d'inverno la neve è ovunque; d'autunno le chiome si accendono
+      fall = season === "autumn";
       M.drawThing(g, s, season === "winter" ? 1 : snowy(w, s));
-      if (leaves) g.filter = "none";
+      fall = false;
     });
     g.restore();
   }

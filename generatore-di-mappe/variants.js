@@ -56,7 +56,7 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   // apre e chiude i menu; choose(strumento, valore) e current(strumento) li dà editor.js
   // i biomi tra cui scegliere nel menu di "Aggiungi terra": [bioma, chiave del nome, pennello da cui prendere il disegno]
-  M.BIOMES = [["meadow", "meadow"], ["woodland", "woodland"], ["sand", "sand"], ["arid", "arid"], ["snow", "snow"]];
+  M.BIOMES = [["meadow", "meadow"], ["woodland", "woodland"], ["sand", "sand"], ["beach", "beach"], ["arid", "arid"], ["snow", "snow"]];
 
   // queste scelte non stanno in un menu ma nel pannello di fronte allo strumento (rail-panels.js)
   var DOCKED = { land: 1, sea: 1, river: 1 };

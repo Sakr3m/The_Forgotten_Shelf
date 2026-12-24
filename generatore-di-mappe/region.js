@@ -79,7 +79,7 @@
     // alberi e colline sparsi, dove il terreno è libero
     if (p.content !== "bare") for (var n = 0; n < 260; n++) {
       var tx = r() * W, ty = r() * H, ground = w.paint ? w.paint[Math.round(ty / C) * cols + Math.round(tx / C)] : 1;
-      if (!land(tx, ty) || !free(tx, ty, 34) || ground === 3 || ground === 4) continue;
+      if (!land(tx, ty) || !free(tx, ty, 34) || ground === 3 || ground === 4 || ground === 6) continue;
       if (noise(tx / 150, ty / 150, 3) > 0.55) add("tree", tx, ty, 0.6 + r() * 0.35, ground === 2 ? "pine" : undefined);
     }
     // fiumi e strade: gli stessi, con le curve che da lontano non si vedevano

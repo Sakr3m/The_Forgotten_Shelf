@@ -4,7 +4,7 @@
 window.TFS_MAP = window.TFS_MAP || {};
 
 (function (M) {
-  var COLORS = { meadow: "#8a9a45", woodland: "#33521f", sand: "#e3bd70", arid: "#96683c", snow: "#eef0ee",
+  var COLORS = { meadow: "#8a9a45", woodland: "#33521f", sand: "#e3bd70", arid: "#96683c", snow: "#eef0ee", beach: "#efd79a",
     w_sea: "#1c4a66", w_deep: "#081a36", w_clear: "#2fb0b4", w_ice: "#bcd6e2", w_murk: "#475934" };
   var ALIAS = { biome: null };
   var cache = {};

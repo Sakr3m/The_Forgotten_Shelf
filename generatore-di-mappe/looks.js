@@ -1,4 +1,4 @@
-/* Generatore di mappe: i menu di stili d'artista, immagine da scaricare, livelli e tempo (stagioni ed epoche).
+/* Generatore di mappe: i menu di stili d'artista, immagine da scaricare, livelli e stagioni.
    editor.js passa quello che serve in window.TFS_MAP_ED; i disegni li fanno painted.js e layers.js. */
 
 (function () {
@@ -193,25 +193,20 @@
     layersBtn.classList.toggle("is-on", !!(w && w.layers && Object.keys(w.layers).length));
   });
 
-  // il tempo: quattro stagioni nella prima fila, tre epoche nella seconda
+  // le quattro stagioni
   var leaf = '<path d="M5 19C5 9 11 5 20 4c0 10-5 16-15 15zM5 19l8-8"/>';
   popup("mg-timepop", document.getElementById("mg-time"), [
     ["spring", "mg.spring", icon('<path d="M12 12v9M12 12a3 3 0 1 1 0-6 3 3 0 1 1 6 3 3 3 0 1 1-3 5M12 12a3 3 0 1 1-6-3 3 3 0 1 1 3-5"/>')],
     ["summer", "mg.summer", icon('<circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/>')],
     ["autumn", "mg.autumn", icon(leaf)],
-    ["winter", "mg.winter", icon('<path d="M12 3v18M4 7.500l16 9M20 7.500l-16 9M9 4l3 3 3-3M9 20l3-3 3 3"/>')],
-    ["today", "mg.today", icon('<path d="M4 20V9l8-5 8 5v11zM10 20v-6h4v6"/>'), "mg__rowstart"],
-    ["war", "mg.war", icon('<path d="M5 4l14 14M19 4L5 18M4 15l5 5M20 15l-5 5"/>')],
-    ["millennia", "mg.millennia", icon('<path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/>')]
+    ["winter", "mg.winter", icon('<path d="M12 3v18M4 7.500l16 9M20 7.500l-16 9M9 4l3 3 3-3M9 20l3-3 3 3"/>')]
   ], function (v) {
     var w = E.world();
-    return { on: M.season(w) === v || M.era(w) === v };
+    return { on: M.season(w) === v };
   }, function (v) {
     var w = E.world();
     E.snapshot();
-    var t = { season: M.season(w), era: M.era(w) };
-    t[M.SEASONS.indexOf(v) >= 0 ? "season" : "era"] = v;
-    w.time = t;
+    w.time = { season: v };
     E.redraw();
     E.save();
   });

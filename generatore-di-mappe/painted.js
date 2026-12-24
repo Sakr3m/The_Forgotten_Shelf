@@ -10,7 +10,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   var FRAG = [
     "precision highp float;",
     "uniform sampler2D uA, uB, uR, uN, uC, uD, uE, uF;", // A: altezza, distanza dalla costa, bosco, acqua profonda/cristallina; B: neve, sabbia, arido, ghiaccio/palude; C: spiaggia, scogliera, scogli, distanza dal mare; D: neve, arido, verde e E: sabbia, cenere portati dagli elementi; R: monti, colline, foreste
-    "uniform vec2 uSize, uGrid; uniform float uK, uSeed, uArt, uSeason, uEra; uniform vec2 uOff;",
+    "uniform vec2 uSize, uGrid; uniform float uK, uSeed, uArt, uSeason; uniform vec2 uOff;",
     // il rumore è già pronto in uF (preparato una volta all'apertura): una lettura al posto di decine di calcoli per punto
     "vec4 FB(vec2 p) { return texture2D(uF, p / 32.0); }", // r e g: rumore a più ottave; b: a creste; a: grana fine
     "float fbm(vec2 p) { return FB(p).r; }",
@@ -98,6 +98,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     "    float br = (fbm(q / 26.0) - 0.5) * 1.1 + (fine - 0.5) * 0.5;",
     "    float snow = smoothstep(0.30, 0.72, B.r + br), sand = smoothstep(0.30, 0.72, B.g + br), arid = smoothstep(0.30, 0.72, B.b + br);",
     "    float wood = smoothstep(0.32, 0.68, A.b + br * 0.6);",
+    "    float shingle = smoothstep(0.55, 0.85, min(B.r, B.g) + br * 0.3);", // spiaggia dipinta
+    "    snow *= 1.0 - shingle; sand = max(sand, shingle);",
     "    vec3 R = texture2D(uR, p / uSize).rgb;",
     "    vec3 D = texture2D(uD, (p + warp * 2.0) / uSize).rgb; vec2 E = texture2D(uE, (p + warp * 2.0) / uSize).rg;",
     "    float green = smoothstep(0.12, 0.45, D.b + br * 0.3), cold = smoothstep(0.12, 0.45, D.r + br * 0.3);",
@@ -107,11 +109,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     "    arid = max(arid, dust); snow *= 1.0 - dust; sand *= 1.0 - dust; wood *= 1.0 - dust;",
     "    sand = max(sand, dune); snow *= 1.0 - dune; arid *= 1.0 - dune; wood *= 1.0 - dune;",
     "    snow *= 1.0 - ash; sand *= 1.0 - ash; wood *= 1.0 - ash;",
-    // le stagioni e le epoche
+    // le stagioni
     "    if (uSeason > 2.5) snow = max(snow, smoothstep(0.18, 0.62, fbm(q / 55.0) + (fine - 0.5) * 0.3 + 0.12) * (1.0 - sand));",
-    "    float burnt = uEra > 0.5 && uEra < 1.5 ? smoothstep(0.62, 0.72, fbm(q / 62.0 + 31.0) + (fine - 0.5) * 0.12) : 0.0;",
-    "    ash = max(ash, burnt); wood *= 1.0 - burnt; snow *= 1.0 - burnt;",
-    "    if (uEra > 1.5) wood = max(wood, smoothstep(0.50, 0.66, fbm(q / 48.0 + 7.0) + br * 0.2) * (1.0 - sand) * (1.0 - snow) * (1.0 - arid));",
     "    vec3 c = mix(vec3(0.50, 0.57, 0.27), vec3(0.58, 0.63, 0.32), smoothstep(0.35, 0.65, mid + (soft - 0.5) * 0.4));",
     "    c = mix(c, mix(vec3(0.19, 0.30, 0.14), vec3(0.27, 0.38, 0.17), mid) + (fine4.g - 0.5) * 0.12, wood);",
     "    if (uSeason > 0.5 && uSeason < 1.5) c = mix(c, c * vec3(1.20, 1.04, 0.72), 0.75 * (1.0 - wood));",
@@ -121,6 +120,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     "    dry += (smoothstep(0.55, 0.95, sin((q.y + fbm(q / 40.0) * 90.0) / 4.2)) - 0.3) * 0.05;",
     "    c = mix(c, dry, sand);",
     "    c = mix(c, mix(vec3(0.83, 0.86, 0.87), vec3(0.97, 0.97, 0.95), smoothstep(0.3, 0.7, mid)), snow);",
+    "    c = mix(c, mix(vec3(0.93, 0.82, 0.55), vec3(0.98, 0.91, 0.69), fine) + grain * 0.08, shingle);",
     "    c = mix(c, mix(vec3(0.20, 0.17, 0.16), vec3(0.38, 0.31, 0.27), fine), ash * 0.85);",
     // il rilievo: roccia bruna sotto i monti, ombre da luce che viene da nord ovest
     "    vec3 near = texture2D(uR, p / uSize).rgb + texture2D(uR, (p + 9.0) / uSize).rgb + texture2D(uR, (p - 9.0) / uSize).rgb;",
@@ -251,7 +251,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.useProgram(prog);
-    ["uA", "uB", "uR", "uN", "uC", "uD", "uE", "uF", "uSize", "uGrid", "uK", "uSeed", "uArt", "uSeason", "uEra", "uOff"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ["uA", "uB", "uR", "uN", "uC", "uD", "uE", "uF", "uSize", "uGrid", "uK", "uSeed", "uArt", "uSeason", "uOff"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     tex = [0, 1, 2, 4, 5, 6].map(function (i) { // la 3 è la tavoletta del caso
       var t = gl.createTexture();
       gl.activeTexture(gl.TEXTURE0 + i);
@@ -376,8 +376,8 @@ window.TFS_MAP = window.TFS_MAP || {};
         var a0 = land ? Math.max(128, v) : Math.min(127, v);
         var a1 = far[l] >= 120 ? 255 : far[l] * 255 / 120 | 0; // fino a 24 celle
         var a2 = found ? (ground === 5 ? 255 : 0) : A[o + 2];
-        var b0 = found ? (ground === 2 ? 255 : 0) : B[o];
-        var b1 = found ? (ground === 3 ? 255 : 0) : B[o + 1];
+        var b0 = found ? (ground === 2 || ground === 6 ? 255 : 0) : B[o]; // la spiaggia (6) accende neve e sabbia insieme
+        var b1 = found ? (ground === 3 || ground === 6 ? 255 : 0) : B[o + 1];
         var b2 = found ? (ground === 4 ? 255 : 0) : B[o + 2];
         var a3 = A[o + 3], b3 = B[o + 3];
         if (!same || !land || deep[l] < 30000) {
@@ -490,7 +490,6 @@ window.TFS_MAP = window.TFS_MAP || {};
     gl.uniform1f(loc.uSeed, (Math.abs(w.seed) % 997) + 3.5);
     gl.uniform1f(loc.uArt, M.ARTS.indexOf(M.art));
     gl.uniform1f(loc.uSeason, M.SEASONS.indexOf(M.season(w)));
-    gl.uniform1f(loc.uEra, M.ERAS.indexOf(M.era(w)));
   }
   // lo stesso terreno per l'immagine da scaricare: la scheda grafica lo dipinge a tasselli, poi si ricompongono
   M.paintLarge = function (w, rev, k) {
@@ -523,7 +522,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     if (!setup()) return null;
     sendGround(w, rev);
     sendRelief(w);
-    var look = M.art + M.season(w) + M.era(w);
+    var look = M.art + M.season(w);
     var whole = !done || done.world !== w || done.k !== k || done.look !== look;
     if (whole) {
       glCanvas.width = Math.round(w.W * k);
