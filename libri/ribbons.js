@@ -1,6 +1,7 @@
 /* Il segnalibro: forme, colori, opacità. Il pallino col segnalibro è un interruttore: acceso, mostra le scelte
    dalla parte opposta, al posto della lista dei libri (#bk-mk).
-   I disegni sono in px di progetto (schermo di 1920): largo 20, con la cima in alto (y = 0); il bordo del libro sta a y = 50. */
+   I disegni sono in px di progetto (schermo di 1920): il nastro è largo 20, con la cima in alto (y = 0); il bordo del libro
+   sta a y = 50. Sopra il bordo c'è solo la testa di ogni forma: alta 50 px giusti (da y = 0 a 50) e larga fino a 40. */
 
 window.TFS_RIBBONS = function (book) {
   var KEY = "tfs.bk.markStyle";
@@ -13,9 +14,6 @@ window.TFS_RIBBONS = function (book) {
     "point", "corner", "studs", "cord",
     "pen", "chain", "blade", "cross",
     "heart", "flame", "portal", "voidstar"];
-  // quanto sporge dal libro ogni forma: solo il suo fregio (chi ha solo un taglio in cima sporge di 20)
-  var OUT = { waves: 25, cord: 25, flame: 30, eye: 35, portal: 35, fold: 35, calendar: 40, point: 40, heart: 40,
-    pen: 45, cross: 45, voidstar: 50, blade: 50 };
   // "cover" è il colore del libro (quello di partenza), poi le tinte del sito; ogni altro colore si prende dalla barra
   var COLOURS = { cover: "#2b1a4a", gold: "#c9a227", bronze: "#8c5a2b", ivory: "#e4d3a8" };
   // le tappe della barra, dal bianco al nero; ogni tratto è lungo 100
@@ -54,18 +52,9 @@ window.TFS_RIBBONS = function (book) {
 
   function path(d, extra) { return '<path class="bk__cloth" d="' + d + '"' + (extra || "") + "/>"; }
   function line(d, extra) { return '<path class="bk__thread" d="' + d + '"' + (extra || "") + "/>"; }
-  // Il nastro è largo 20 (lati a 1 e 19, col filetto); i primi 50 sporgono dal libro e lì i fregi possono allargarsi
-  // un nastro a onde: i due lati vanno su e giù insieme, a tratti di 24
-  function waves(n) {
-    var d = "M1 1H19", y, k = 0;
-    for (y = 1; y + 24 <= n - 1; y += 24, k++) d += "Q" + (k % 2 ? 14 : 24) + " " + (y + 12) + " 19 " + (y + 24);
-    d += "V" + (n - 1) + "H1V" + y;
-    for (; k > 0; k--, y -= 24) d += "Q" + (k % 2 ? 6 : -4) + " " + (y - 12) + " 1 " + (y - 24);
-    return path(d + "Z");
-  }
+  // Il nastro è largo 20 (lati a 1 e 19, col filetto) e comincia a y = 50, sul bordo del libro. Sopra c'è la testa:
+  // da y = 1 (col filetto arriva a 0) a 50, larga da -10 a 30
   function thick(d, width, dash) { return line(d, ' style="stroke-width:' + width + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "")); }
-  function band(n) { return path("M1 1H19V" + (n - 1) + "H1Z"); }
-
   function metal(d) { return '<path class="bk__metal" d="' + d + '"/>'; }
   function hole(x, y, rx, ry) { return '<ellipse class="bk__hole" cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + (ry || rx) + '"/>'; }
   function dot(x, y, r) { return '<circle class="bk__metal" cx="' + x + '" cy="' + y + '" r="' + r + '"/>'; }
@@ -73,90 +62,117 @@ window.TFS_RIBBONS = function (book) {
     var w = Math.round(r * 0.8);
     return '<path class="' + cls + '" d="M10 ' + (y - r) + "L" + (10 + w) + " " + y + "L10 " + (y + r) + "L" + (10 - w) + " " + y + 'Z"/>';
   }
-  function stem(top, n) { return path("M1 " + top + "H19V" + (n - 1) + "H1Z"); } // il nastro sotto un fregio
+  function stem(n) { return path("M1 50H19V" + (n - 1) + "H1Z"); } // il nastro sotto una testa staccata
+  // testa e nastro in un pezzo solo: `d` va dall'angolo (1, 50) all'angolo (19, 50)
+  function head(d, n) { return path("M1 50" + d + "V" + (n - 1) + "H1Z"); }
+
+  // il corpo a onde: i due lati vanno su e giù insieme, a tratti di 24
+  function waves(n) {
+    var d = "M1 50C-12 40 -10 26 2 22C12 18 14 10 6 1C24 1 30 12 30 22C30 34 16 38 19 50", y, k = 0;
+    for (y = 50; y + 24 <= n - 1; y += 24, k++) d += "Q" + (k % 2 ? 14 : 24) + " " + (y + 12) + " 19 " + (y + 24);
+    d += "V" + (n - 1) + "H1V" + y;
+    for (; k > 0; k--, y -= 24) d += "Q" + (k % 2 ? 6 : -4) + " " + (y - 12) + " 1 " + (y - 24);
+    return path(d + "Z");
+  }
 
   var DRAW = {
     plain: function (n) { return path("M1 1H19V" + (n - 1) + "H1Z"); },
-    tail: function (n) { return path("M1 1L10 11L19 1V" + (n - 1) + "H1Z"); },
-    tip: function (n) { return path("M10 1L19 14V" + (n - 1) + "H1V14Z"); },
-    waves: waves,
-    arch: function (n) { return path("M1 10A9 9 0 0 1 19 10V" + (n - 1) + "H1Z"); },
-    chamfer: function (n) { return path("M6 1H14L19 7V" + (n - 1) + "H1V7Z"); },
-    slant: function (n) { return path("M1 1L19 14V" + (n - 1) + "H1Z"); },
-    battle: function (n) { return path("M1 1H6V8H8V1H12V8H14V1H19V" + (n - 1) + "H1Z"); },
-    lines: function (n) { return path("M1 10A9 9 0 0 1 19 10V" + (n - 1) + "H1Z") + line("M6 12V" + (n - 8) + "M14 12V" + (n - 8)); },
-    film: function (n) { return band(n) + thick("M6 5V" + (n - 5) + "M14 5V" + (n - 5), 3, "4 5"); },
-    stitch: function (n) { return path("M1 10L19 1V" + (n - 1) + "H1Z") + line("M6 13L14 9V" + (n - 6) + "H6Z", ' stroke-dasharray="5 5"'); },
-    calendar: function (n) {
-      return band(n) + line("M2 13H18M6 4V10M14 4V10") + thick("M5 20H15M5 27H15M5 34H15", 3, "3 1");
+    tip: function (n) { return head("H-10L10 1L30 50H19", n); },
+    tail: function (n) { return head("L-10 1L10 24L30 1L19 50", n); },
+    arch: function (n) { return head("H-10V22C-10 9 -1 1 10 1C21 1 30 9 30 22V50H19", n); },
+    chamfer: function (n) { return head("H-10V13L2 1H18L30 13V50H19", n); },
+    slant: function (n) { return head("H-10V1L30 30V50H19", n); },
+    three: function (n) { return head("H-10V1L0 20L10 1L20 20L30 1V50H19", n); },
+    battle: function (n) { return head("H-10V1H-2V13H6V1H14V13H22V1H30V50H19", n); },
+    twin: function (n) { return head("L-10 1L-4 9L2 1L10 38L16 14L23 22L30 14L19 50", n); },
+    lines: function (n) {
+      return head("L-10 12Q-10 1 1 1H19Q30 1 30 12L19 50", n) + line("M1 9L6 44M19 9L14 44M6 56V" + (n - 8) + "M14 56V" + (n - 8));
     },
-    flame: function (n) { return path("M10 1C16 9 8 12 15 18C18 14 17 11 17 10C21 20 20 27 19 30V" + (n - 1) + "H1V28C-2 18 7 17 10 1Z"); },
-    three: function (n) { return path("M1 1L5.5 11L10 1L14.5 11L19 1V" + (n - 1) + "H1Z"); },
-    corner: function (n) { return band(n) + metal("M2 1H18V8L10 18L2 8Z") + hole(10, 7, 2); },
+    stitch: function (n) {
+      return head("H-10V22L30 1V50H19", n) + line("M-5 26L25 10V45H-5Z", ' stroke-dasharray="5 5"') +
+        line("M6 56H14V" + (n - 6) + "H6Z", ' stroke-dasharray="5 5"');
+    },
+    waves: waves,
+    fold: function (n) {
+      return head("H-10V1H16L30 15V50H19", n) + metal("M16 1V15H30Z") + line("M-3 16H9M-3 25H23M-3 34H23M-3 43H12");
+    },
+    calendar: function (n) {
+      return head("H-10V7H30V50H19", n) + metal("M-10 7H30V17H-10Z") + thick("M0 1V11M20 1V11", 4) +
+        thick("M-4 26H24M-4 34H24M-4 42H16", 4, "5 2");
+    },
+    film: function (n) {
+      var holes = "";
+      [5, 14, 23, 32, 41].forEach(function (y) { holes += "M-7 " + y + "h4v4h-4zM23 " + y + "h4v4h-4z"; });
+      return head("H-10V1H30V50H19", n) + metal(holes) + line("M1 7H19V22H1ZM1 29H19V44H1Z") +
+        thick("M6 56V" + (n - 5) + "M14 56V" + (n - 5), 3, "4 5");
+    },
+    eye: function (n) {
+      return head("C-2 46 -10 36 -10 25C-5 14 2 7 10 1C18 7 25 14 30 25C30 36 22 46 19 50", n) +
+        hole(10, 25, 9) + dot(10, 25, 3) + line("M-4 25Q10 8 24 25Q10 42 -4 25");
+    },
+    point: function (n) { return head("H-7V23L10 1L27 23V50H19", n) + rhomb(31, 13, "bk__metal"); },
+    corner: function (n) {
+      return head("H-10V1H30V50H19", n) + metal("M-9 2H6L-9 17ZM29 2H14L29 17ZM-9 49H6L-9 34ZM29 49H14L29 34Z") +
+        rhomb(25, 10, "bk__metal") + hole(10, 25, 2);
+    },
     studs: function (n) {
-      var out = path("M1 8Q10 -3 19 8V" + (n - 1) + "H1Z");
-      for (var y = 12; y < n - 6; y += 18) out += dot(10, y, 2);
+      var out = head("C-6 44 -10 34 -10 20V5Q0 10 10 1Q20 10 30 5V20C30 34 26 44 19 50", n) +
+        dot(-2, 17, 3) + dot(22, 17, 3) + dot(10, 12, 3) + dot(10, 26, 4) + dot(10, 40, 3);
+      for (var y = 62; y < n - 6; y += 18) out += dot(10, y, 2);
       return out;
     },
-    eye: function (n) { return band(n) + line("M3 20Q10 8 17 20Q10 32 3 20Z") + dot(10, 20, 2); },
-    portal: function (n) { return path("M1 14A9 13 0 0 1 19 14V" + (n - 1) + "H1Z") + hole(10, 20, 5, 10); },
-    fold: function (n) { return path("M1 1H12L19 10V" + (n - 1) + "H1Z") + metal("M12 1V10H19Z") + line("M5 18H15M5 25H15M5 32H11"); },
-    point: function (n) { return path("M10 1L19 15V" + (n - 11) + "L10 " + (n - 1) + "L1 " + (n - 11) + "V15Z") + rhomb(30, 9, "bk__metal"); },
+    cord: function (n) {
+      var a = "M10 50", b = "M10 50", end = n - 40; // il rombo in fondo è centrato dove sta la X (25 dalla fine)
+      for (var y = 50; y < end; y += 20) { a += "Q22 " + (y + 10) + " 10 " + (y + 20); b += "Q-2 " + (y + 10) + " 10 " + (y + 20); }
+      return [a, b].map(function (d) { return '<path class="bk__cord-edge" d="' + d + '"/><path class="bk__cord" d="' + d + '"/>'; }).join("") +
+        path("M10 1L30 25L10 49L-10 25Z") + line("M10 10L23 25L10 40L-3 25Z") + rhomb(25, 8, "bk__metal") +
+        path("M10 " + (n - 43) + "L19 " + (n - 25) + "L10 " + (n - 7) + "L1 " + (n - 25) + "Z");
+    },
     pen: function (n) {
-      return stem(45, n) + path("M6 32H14V41H6Z") + metal("M1 40H19V45H1Z") +
-        metal("M10 1C11 9 20 17 18 25L14 33H6L2 25C0 17 9 9 10 1Z") + '<path class="bk__slit" d="M10 5V20"/>' + hole(10, 22, 2.5);
+      return stem(n) + metal("M10 1C11 11 26 21 22 32L17 42H3L-2 32C-6 21 9 11 10 1Z") + path("M-1 42H21V49H-1Z") +
+        '<path class="bk__slit" d="M10 6V25"/>' + hole(10, 28, 3.5);
     },
-    cross: function (n) {
-      return stem(40, n) +
-        path("M4 5Q4 3 6 3H14Q16 3 16 5V18H29Q31 18 31 20V28Q31 30 29 30H16V43Q16 45 14 45H6Q4 45 4 43V30H-9Q-11 30 -11 28V20Q-11 18 -9 18H4Z") +
-        metal("M10 7L13 12H7ZM10 41L13 36H7ZM-7 24L-2 21V27ZM27 24L22 21V27Z") + hole(10, 24, 3.5);
-    },
-    voidstar: function (n) { // un bagliore sottile, alto più che largo, con quattro raggi corti
-      return stem(40, n) + metal("M10 1Q11 23 23 25Q11 27 10 49Q9 27 -3 25Q9 23 10 1Z") +
-        line("M1 16L6 21M19 16L14 21M1 34L6 29M19 34L14 29") + dot(-3, 9, 1) + dot(23, 40, 1);
-    },
-    heart: function (n) { // a quadretti di 4
-      return stem(38, n) + metal("M-4 6H4V10H8V14H12V10H16V6H24V10H28V22H24V26H20V30H16V34H12V38H8V34H4V30H0V26H-4V22H-8V10H-4Z") +
-        '<path class="bk__shine" d="M-4 10H0V14H-4Z"/>';
-    },
-    twin: function (n) { return path("M1 5L5 10L9 5V" + (n - 1) + "H1Z") + path("M11 1L15 6L19 1V" + (n - 41) + "H11Z"); },
-    chain: function (n) {
-      var out = stem(50, n);
-      [10, 33].forEach(function (y) { // una maglia di fronte e una di taglio, a turno
-        out += '<ellipse class="bk__link" cx="10" cy="' + y + '" rx="6" ry="8.5"/>' +
-          '<rect class="bk__metal" x="8.5" y="' + (y + 5) + '" width="3" height="13" rx="1.5"/>';
-      });
-      return out + metal("M3 50H17V54H3Z");
+    chain: function (n) { // un anello solo, grande
+      var ring = "M10 1C21 1 30 12 30 25C30 38 21 49 10 49C-1 49 -10 38 -10 25C-10 12 -1 1 10 1Z" +
+        "M10 11C5 11 0 17 0 25C0 33 5 39 10 39C15 39 20 33 20 25C20 17 15 11 10 11Z";
+      return stem(n) + path(ring, ' fill-rule="evenodd"');
     },
     blade: function (n) { // fuori dal libro l'impugnatura (pomolo, presa, guardia), dentro tutta la lama
       return path("M1 49H19V" + (n - 17) + "L10 " + (n - 1) + "L1 " + (n - 17) + "Z") + line("M10 56V" + (n - 22)) +
         path("M7 12H13V42H7Z") + line("M7 18L13 15M7 25L13 22M7 32L13 29M7 39L13 36") +
         metal("M10 1L15 6L10 12L5 6Z") + metal("M-6 41Q10 46 26 41L27 45Q10 52 -7 45Z");
     },
-    cord: function (n) {
-      var a = "M10 20", b = "M10 20", end = n - 40; // il rombo in fondo è centrato dove sta la X (25 dalla fine)
-      for (var y = 20; y < end; y += 20) { a += "Q22 " + (y + 10) + " 10 " + (y + 20); b += "Q-2 " + (y + 10) + " 10 " + (y + 20); }
-      return [a, b].map(function (d) { return '<path class="bk__cord-edge" d="' + d + '"/><path class="bk__cord" d="' + d + '"/>'; }).join("") +
-        rhomb(12, 11, "bk__cloth") + rhomb(12, 4, "bk__metal") + path("M10 " + (n - 43) + "L19 " + (n - 25) + "L10 " + (n - 7) + "L1 " + (n - 25) + "Z");
+    cross: function (n) { return head("H4V26H-10V12H4V1H16V12H30V26H16V50H19", n); },
+    heart: function (n) { // a quadretti
+      return stem(n) + metal("M5 49V42H0V34H-5V26H-10V8H-5V1H5V8H15V1H25V8H30V26H25V34H20V42H15V49Z") +
+        '<path class="bk__shine" d="M-5 9H0V15H-5Z"/>';
+    },
+    flame: function (n) {
+      return head("C-10 44 -12 30 -6 18C-5 27 -1 30 2 29C-3 18 8 12 10 1C19 10 14 19 18 23C22 22 23 17 22 12C32 22 33 42 19 50", n) +
+        line("M10 22C13 30 19 32 17 39C15 46 4 45 3 39C3 32 9 31 10 22Z");
+    },
+    portal: function (n) {
+      return head("H-10V22C-10 9 -1 1 10 1C21 1 30 9 30 22V50H19", n) + hole(10, 27, 11, 18) + line("M10 16C17 21 16 35 10 38C6 35 6 29 10 27");
+    },
+    voidstar: function (n) { // una stella di quattro raggi, coi raggi piccoli in diagonale
+      return stem(n) + metal("M10 1Q12 22 30 25Q12 28 10 49Q8 28 -10 25Q8 22 10 1Z") +
+        line("M-4 11L3 18M24 11L17 18M-4 39L3 32M24 39L17 32") + hole(10, 25, 3);
     }
   };
 
-  // un nastro lungo `length`; `cut`: se ne vede solo la punta (il resto continua dentro il libro).
-  // `seated`: è nel libro, quindi scende finché fuori resta solo il fregio (il fondo, con la X, non si muove)
-  function svg(length, cut, seated) {
-    var down = seated ? 50 - (OUT[choice.shape] || 20) : 0;
-    var art = DRAW[choice.shape]((cut ? length + 60 : length) - down);
-    if (down) art = '<g transform="translate(0 ' + down + ')">' + art + "</g>";
+  // un nastro lungo `length`; `cut`: se ne vede solo la testa (il resto continua dentro il libro)
+  function svg(length, cut) {
+    var art = DRAW[choice.shape](cut ? length + 60 : length);
     return '<svg class="bk__shape" viewBox="0 0 20 ' + length + '" aria-hidden="true">' + art + "</svg>";
   }
 
   // il segnalibro dentro la pagina
   function paint(button) {
     var tall = Math.round(book.offsetHeight * 1920 / window.innerWidth) - 32.5; // 737,5 px col libro alto 770
-    button.innerHTML = svg(Math.max(200, tall), false, true);
+    button.innerHTML = svg(Math.max(200, tall));
   }
   // la punta che sporge quando la pagina è altrove
-  function stubs(mark) { mark.innerHTML = svg(60, true, true); }
+  function stubs(mark) { mark.innerHTML = svg(60, true); }
 
   /* ---------- la X alla base: si vede solo col mouse sopra il nastro ---------- */
 
