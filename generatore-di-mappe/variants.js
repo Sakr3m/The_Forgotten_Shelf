@@ -82,7 +82,7 @@ window.TFS_MAP = window.TFS_MAP || {};
         b.setAttribute("aria-checked", b.getAttribute("data-kind") === api.current(b.getAttribute("data-set")) ? "true" : "false");
         b.querySelector(".mg__lbl").textContent = api.text(b.getAttribute("data-i18n-label"));
       });
-      var at = button.getBoundingClientRect(), base = menu.parentNode.getBoundingClientRect(), east = !!button.closest("#mg-rail-right");
+      var at = button.getBoundingClientRect(), base = menu.parentNode.getBoundingClientRect(), east = at.left + at.width / 2 > window.innerWidth / 2; // si apre sempre verso la mappa
       var under = !!button.closest("#mg-fly"); // nella griglia degli elementi il menu scende sotto il pulsante, a fianco degli altri strumenti
       var row = button.closest(".mg__set"), edge = row ? row.getBoundingClientRect() : at;
       var x = under ? at.left + at.width / 2 - menu.offsetWidth / 2 : east ? edge.left - menu.offsetWidth - 5 : edge.right + 15;

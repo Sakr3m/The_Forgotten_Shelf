@@ -12,20 +12,20 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261229zlaed">
-  <link rel="stylesheet" href="../css/base.css?v=20261229zlaed">
-  <link rel="stylesheet" href="../css/home.css?v=20261229zlaed">
-  <link rel="stylesheet" href="../css/lang.css?v=20261229zlaed">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261229zlaed">
-  <link rel="stylesheet" href="../css/info.css?v=20261229zlaed">
-  <link rel="stylesheet" href="../css/size-bar.css?v=20261229zlaed">
-  <link rel="stylesheet" href="../css/footer.css?v=20261229zlaed">
-  <link rel="stylesheet" href="../css/music.css?v=20261229zlaed">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261229zlaed">
-  <link rel="stylesheet" href="../css/steam.css?v=20261229zlaed">
-  <link rel="stylesheet" href="../css/page.css?v=20261229zlaed">
-  <link rel="stylesheet" href="../css/bench.css?v=20261229zlaed">
-  <link rel="stylesheet" href="style.css?v=20261229zlaed">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261229zlaee">
+  <link rel="stylesheet" href="../css/base.css?v=20261229zlaee">
+  <link rel="stylesheet" href="../css/home.css?v=20261229zlaee">
+  <link rel="stylesheet" href="../css/lang.css?v=20261229zlaee">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261229zlaee">
+  <link rel="stylesheet" href="../css/info.css?v=20261229zlaee">
+  <link rel="stylesheet" href="../css/size-bar.css?v=20261229zlaee">
+  <link rel="stylesheet" href="../css/footer.css?v=20261229zlaee">
+  <link rel="stylesheet" href="../css/music.css?v=20261229zlaee">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261229zlaee">
+  <link rel="stylesheet" href="../css/steam.css?v=20261229zlaee">
+  <link rel="stylesheet" href="../css/page.css?v=20261229zlaee">
+  <link rel="stylesheet" href="../css/bench.css?v=20261229zlaee">
+  <link rel="stylesheet" href="style.css?v=20261229zlaee">
 </head>
 <body data-shell="game" data-theme="pure">
   <!-- il colore scelto in Personalizzazione, subito, prima che la pagina si disegni (senza data-theme vale l'oro) -->
@@ -37,7 +37,7 @@
       else if (tfsColor === "ivory") document.body.setAttribute("data-theme", "white");
     } catch (e) { /* niente */ }
   </script>
-  <script src="../js/shell.js?v=20261229zlaed"></script>
+  <script src="../js/shell.js?v=20261229zlaee"></script>
 
   <main class="scene page mg" id="page">
     <!-- Benvenuto: il titolo della pagina (anche titolo della scheda del browser, js/page.js; sulla pagina si vede scritto dalle rune) e il solito "Clicca per entrare" -->
@@ -268,13 +268,14 @@
       </div>
     </div>
     <div class="mg__rail mg__rail--right mg__rail--info">
-      <!-- Fine sta sopra, a metà tra la rosa dei venti e la "i" -->
+      <!-- rosa dei venti e Fine; sotto, lo scambio dei lati e la "i" -->
       <div class="mg__set">
+        <button class="mg__pal" type="button" id="mg-rose" data-i18n-label="mg.compass" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2l2.500 7.500L22 12l-7.500 2.500L12 22l-2.500-7.500L2 12l7.500-2.500z"/></svg></button>
         <button class="mg__pal" type="button" id="mg-done" data-i18n-label="mg.done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 7"/></svg></button>
       </div>
       <!-- accende e spegne le spiegazioni: stesso interruttore della "i" in basso, che qui è coperta (js/info.js) -->
       <div class="mg__set">
-        <button class="mg__pal" type="button" id="mg-rose" data-i18n-label="mg.compass" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2l2.500 7.500L22 12l-7.500 2.500L12 22l-2.500-7.500L2 12l7.500-2.500z"/></svg></button>
+        <button class="mg__pal" type="button" id="mg-swap" data-i18n-label="mg.swap"><svg class="mg__to-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="mg__to-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button class="mg__pal mg__toggle" type="button" id="mg-info" data-info-toggle data-i18n-label="info.label" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="1.9" fill="currentColor" stroke="none"/><path d="M9 10.4h3v9.6M8.5 20h7"/></svg></button>
       </div>
     </div>
@@ -315,47 +316,47 @@
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261229zlaed"></script>
-  <script src="../js/transition.js?v=20261229zlaed"></script>
-  <script src="../js/i18n.js?v=20261229zlaed"></script>
-  <script src="../js/lang.js?v=20261229zlaed"></script>
-  <script src="../js/config.js?v=20261229zlaed"></script>
-  <script src="../js/device.js?v=20261229zlaed"></script>
-  <script src="../js/page.js?v=20261229zlaed"></script>
-  <script src="../js/round-links.js?v=20261229zlaed"></script>
-  <script src="../js/music.js?v=20261229zlaed"></script>
-  <script src="../js/overlay.js?v=20261229zlaed"></script>
-  <script src="../js/timeline.js?v=20261229zlaed"></script>
-  <script src="../js/steam.js?v=20261229zlaed"></script>
-  <script src="../js/size-bar.js?v=20261229zlaed"></script>
-  <script src="../js/store.js?v=20261229zlaed"></script>
-  <script src="biomes.js?v=20261229zlaed"></script>
-  <script src="terrain.js?v=20261229zlaed"></script>
-  <script src="stamps.js?v=20261229zlaed"></script>
-  <script src="layers.js?v=20261229zlaed"></script>
-  <script src="region.js?v=20261229zlaed"></script>
-  <script src="town.js?v=20261229zlaed"></script>
-  <script src="fonts.js?v=20261229zlaed"></script>
-  <script src="render.js?v=20261229zlaed"></script>
-  <script src="painted.js?v=20261229zlaed"></script>
-  <script src="painted-stamps.js?v=20261229zlaed"></script>
-  <script src="brush.js?v=20261229zlaed"></script>
-  <script src="rivers.js?v=20261229zlaed"></script>
-  <script src="regions.js?v=20261229zlaed"></script>
-  <script src="lettering.js?v=20261229zlaed"></script>
-  <script src="decor.js?v=20261229zlaed"></script>
-  <script src="paths.js?v=20261229zlaed"></script>
-  <script src="variants.js?v=20261229zlaed"></script>
-  <script src="icons.js?v=20261229zlaed"></script>
-  <script src="editor.js?v=20261229zlaed"></script>
-  <script src="select.js?v=20261229zlaed"></script>
-  <script src="transform.js?v=20261229zlaed"></script>
-  <script src="looks.js?v=20261229zlaed"></script>
-  <script src="places.js?v=20261229zlaed"></script>
-  <script src="rules.js?v=20261229zlaed"></script>
-  <script src="rail-captions.js?v=20261229zlaed"></script>
-  <script src="intro.js?v=20261229zlaed"></script>
-  <script src="info-tips.js?v=20261229zlaed"></script>
-  <script src="../js/info.js?v=20261229zlaed"></script>
+  <script src="../js/fonts.js?v=20261229zlaee"></script>
+  <script src="../js/transition.js?v=20261229zlaee"></script>
+  <script src="../js/i18n.js?v=20261229zlaee"></script>
+  <script src="../js/lang.js?v=20261229zlaee"></script>
+  <script src="../js/config.js?v=20261229zlaee"></script>
+  <script src="../js/device.js?v=20261229zlaee"></script>
+  <script src="../js/page.js?v=20261229zlaee"></script>
+  <script src="../js/round-links.js?v=20261229zlaee"></script>
+  <script src="../js/music.js?v=20261229zlaee"></script>
+  <script src="../js/overlay.js?v=20261229zlaee"></script>
+  <script src="../js/timeline.js?v=20261229zlaee"></script>
+  <script src="../js/steam.js?v=20261229zlaee"></script>
+  <script src="../js/size-bar.js?v=20261229zlaee"></script>
+  <script src="../js/store.js?v=20261229zlaee"></script>
+  <script src="biomes.js?v=20261229zlaee"></script>
+  <script src="terrain.js?v=20261229zlaee"></script>
+  <script src="stamps.js?v=20261229zlaee"></script>
+  <script src="layers.js?v=20261229zlaee"></script>
+  <script src="region.js?v=20261229zlaee"></script>
+  <script src="town.js?v=20261229zlaee"></script>
+  <script src="fonts.js?v=20261229zlaee"></script>
+  <script src="render.js?v=20261229zlaee"></script>
+  <script src="painted.js?v=20261229zlaee"></script>
+  <script src="painted-stamps.js?v=20261229zlaee"></script>
+  <script src="brush.js?v=20261229zlaee"></script>
+  <script src="rivers.js?v=20261229zlaee"></script>
+  <script src="regions.js?v=20261229zlaee"></script>
+  <script src="lettering.js?v=20261229zlaee"></script>
+  <script src="decor.js?v=20261229zlaee"></script>
+  <script src="paths.js?v=20261229zlaee"></script>
+  <script src="variants.js?v=20261229zlaee"></script>
+  <script src="icons.js?v=20261229zlaee"></script>
+  <script src="editor.js?v=20261229zlaee"></script>
+  <script src="select.js?v=20261229zlaee"></script>
+  <script src="transform.js?v=20261229zlaee"></script>
+  <script src="looks.js?v=20261229zlaee"></script>
+  <script src="places.js?v=20261229zlaee"></script>
+  <script src="rules.js?v=20261229zlaee"></script>
+  <script src="rail-captions.js?v=20261229zlaee"></script>
+  <script src="intro.js?v=20261229zlaee"></script>
+  <script src="info-tips.js?v=20261229zlaee"></script>
+  <script src="../js/info.js?v=20261229zlaee"></script>
 </body>
 </html>

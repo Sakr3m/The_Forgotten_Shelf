@@ -917,6 +917,7 @@ window.TFS_I18N.strings["pl"] = {
   "mg.level.6": "dużo",
   "mg.level.7": "bardzo dużo",
   "mg.level.8": "maksimum",
+  "mg.swap": "Zamień strony",
   "menu.hiddenStories": "Ukryte historie",
   "menu.keeper": "Strażnik Pustki",
   "wall.label": "Ściana Życzeń",

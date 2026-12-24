@@ -917,6 +917,7 @@ window.TFS_I18N.strings["ko"] = {
   "mg.level.6": "많게",
   "mg.level.7": "아주 많게",
   "mg.level.8": "최대",
+  "mg.swap": "좌우 바꾸기",
   "menu.hiddenStories": "숨겨진 이야기",
   "menu.keeper": "공허의 수호자",
   "wall.label": "소원의 벽",

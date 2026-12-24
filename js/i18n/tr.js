@@ -917,6 +917,7 @@ window.TFS_I18N.strings["tr"] = {
   "mg.level.6": "çok",
   "mg.level.7": "pek çok",
   "mg.level.8": "en çok",
+  "mg.swap": "Tarafları değiştir",
   "menu.hiddenStories": "Gizli Hikâyeler",
   "menu.keeper": "Boşluğun Bekçisi",
   "wall.label": "Dilek Duvarı",

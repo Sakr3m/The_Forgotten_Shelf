@@ -917,6 +917,7 @@ window.TFS_I18N.strings["de"] = {
   "mg.level.6": "viel",
   "mg.level.7": "sehr viel",
   "mg.level.8": "Maximum",
+  "mg.swap": "Seiten tauschen",
   "menu.hiddenStories": "Verborgene Geschichten",
   "menu.keeper": "Der Hüter der Leere",
   "wall.label": "Wunschwand",

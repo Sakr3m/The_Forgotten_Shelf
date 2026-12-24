@@ -917,6 +917,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "mg.level.6": "較多",
   "mg.level.7": "極多",
   "mg.level.8": "最多",
+  "mg.swap": "左右互換",
   "menu.hiddenStories": "隱藏的故事",
   "menu.keeper": "虛空守護者",
   "wall.label": "願望牆",

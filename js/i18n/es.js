@@ -917,6 +917,7 @@ window.TFS_I18N.strings["es"] = {
   "mg.level.6": "mucho",
   "mg.level.7": "muchísimo",
   "mg.level.8": "máximo",
+  "mg.swap": "Intercambiar lados",
   "menu.hiddenStories": "Historias ocultas",
   "menu.keeper": "El Guardián del Vacío",
   "wall.label": "Muro de Deseos",

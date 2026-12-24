@@ -917,6 +917,7 @@ window.TFS_I18N.strings["ru"] = {
   "mg.level.6": "много",
   "mg.level.7": "очень много",
   "mg.level.8": "максимум",
+  "mg.swap": "Поменять стороны",
   "menu.hiddenStories": "Скрытые истории",
   "menu.keeper": "Хранитель Пустоты",
   "wall.label": "Стена желаний",

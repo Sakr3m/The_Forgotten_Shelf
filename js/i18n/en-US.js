@@ -918,6 +918,7 @@ window.TFS_I18N.strings["en-US"] = {
   "mg.level.6": "a lot",
   "mg.level.7": "very much",
   "mg.level.8": "maximum",
+  "mg.swap": "Swap sides",
   "menu.hiddenStories": "Hidden Stories",
   "menu.keeper": "The Keeper of the Void",
   "wall.label": "Wall of Wishes",

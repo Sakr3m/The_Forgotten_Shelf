@@ -917,6 +917,7 @@ window.TFS_I18N.strings["ja"] = {
   "mg.level.6": "多い",
   "mg.level.7": "とても多い",
   "mg.level.8": "最大",
+  "mg.swap": "左右を入れ替える",
   "menu.hiddenStories": "隠された物語",
   "menu.keeper": "虚無の番人",
   "wall.label": "願いの壁",

@@ -681,11 +681,14 @@
     sideText();
   }
   // come nelle altre pagine: le colonne svaniscono dove sono (mezzo secondo) e ricompaiono dall'altra parte
-  document.getElementById("mg-side").addEventListener("click", function () {
+  // lo stesso scambio dal banco di lavoro: lì si spostano le colonne dei pallini e la mappa
+  function swapSides() {
     if (flipping) return;
     var flipped = !page.classList.contains("is-flipped");
     try { localStorage.setItem(SIDE_KEY, flipped ? "1" : "0"); } catch (e) { /* niente */ }
-    var cols = Array.prototype.slice.call(document.querySelectorAll(".mg__opts"));
+    var cols = Array.prototype.slice.call(document.querySelectorAll(editing ? ".mg__rail, #mg-frame" : ".mg__opts"));
+    closeFlyouts();
+    if (M.closePops) M.closePops();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !cols[0].animate) return setSide(flipped);
     flipping = true;
     var out = cols.map(function (el) { return el.animate({ opacity: 0 }, { duration: 500, fill: "forwards" }); });
@@ -697,7 +700,9 @@
         if (!i) back.onfinish = function () { flipping = false; };
       });
     };
-  });
+  }
+  document.getElementById("mg-side").addEventListener("click", swapSides);
+  document.getElementById("mg-swap").addEventListener("click", swapSides);
   document.addEventListener("tfs:lang", function () { window.setTimeout(sideText, 0); });
   var savedSide = false;
   try { savedSide = localStorage.getItem(SIDE_KEY) === "1"; } catch (e) { /* niente */ }

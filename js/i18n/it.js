@@ -918,6 +918,7 @@ window.TFS_I18N.strings["it"] = {
   "mg.level.6": "tanto",
   "mg.level.7": "tantissimo",
   "mg.level.8": "massimo",
+  "mg.swap": "Scambia i lati",
   "menu.hiddenStories": "Storie Nascoste",
   "menu.keeper": "Il Custode del Vuoto",
   "wall.label": "Muro dei Desideri",

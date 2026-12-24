@@ -917,6 +917,7 @@ window.TFS_I18N.strings["fr"] = {
   "mg.level.6": "beaucoup",
   "mg.level.7": "énormément",
   "mg.level.8": "maximum",
+  "mg.swap": "Échanger les côtés",
   "menu.hiddenStories": "Histoires cachées",
   "menu.keeper": "Le Gardien du Vide",
   "wall.label": "Mur des Souhaits",
