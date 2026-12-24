@@ -73,6 +73,8 @@
     thumb: document.getElementById("rb-thumb"),
     rtitle: document.getElementById("rb-rtitle"),
     rbody: document.getElementById("rb-rbody"),
+    end: document.getElementById("rb-end"),
+    like: document.getElementById("rb-like"),
     reader: document.getElementById("rb-reader"),
     views: document.getElementById("rb-views")
   };
@@ -320,6 +322,38 @@
     return null;
   }
 
+  /* ----- mi piace (per ora solo nel browser) e spazio in fondo al racconto ----- */
+  var LIKES_KEY = "tfs.rb.likes";
+  var likes = {};
+  try { likes = JSON.parse(window.localStorage.getItem(LIKES_KEY)) || {}; } catch (e) { /* ignora */ }
+
+  els.like.addEventListener("click", function () {
+    if (likes[current]) delete likes[current];
+    else likes[current] = 1;
+    els.like.setAttribute("aria-pressed", likes[current] ? "true" : "false");
+    try { window.localStorage.setItem(LIKES_KEY, JSON.stringify(likes)); } catch (e) { /* ignora */ }
+  });
+
+  // 50 px sotto il "Mi piace" solo se il racconto già scorre: se ci sta tutto, niente spazio in più e niente barra.
+  // La sfumatura in basso si toglie quando si è in fondo, per non velare il "Mi piace"
+  function fitEnd() {
+    var r = els.reader;
+    if (els.end.hidden) { r.style.paddingBottom = ""; r.style.removeProperty("--rb-fade"); return; }
+    r.style.paddingBottom = "0px";
+    if (r.scrollHeight > r.clientHeight + 1) r.style.paddingBottom = "2.44792vw"; // 47 px: 50 visibili sotto la scritta
+    fadeEnd();
+  }
+  function fadeEnd() {
+    var r = els.reader;
+    if (!els.end.hidden && r.scrollTop + r.clientHeight >= r.scrollHeight - 2) r.style.setProperty("--rb-fade", "0px");
+    else r.style.removeProperty("--rb-fade");
+  }
+  els.reader.addEventListener("scroll", fadeEnd);
+  if (window.ResizeObserver) { // cambiano il testo, la lingua, il font o la grandezza
+    var endWatch = new ResizeObserver(fitEnd);
+    [els.reader, els.rbody, els.end].forEach(function (n) { endWatch.observe(n); });
+  }
+
   function openStory(id) {
     var s = findStory(id);
     if (!s) return;
@@ -327,6 +361,8 @@
     els.rtitle.setAttribute("data-i18n", titleKey(s));
     els.rtitle.textContent = tr(titleKey(s));
     els.rbody.textContent = "";
+    els.end.hidden = true; // compare quando il testo è arrivato
+    els.like.setAttribute("aria-pressed", likes[id] ? "true" : "false");
     // il testo sta nel file indicato da s.testo; finché non c'è, un avviso
     if (s.testo) loadText(s);
     else els.rbody.appendChild(make("p", "rb__placeholder", "rb.placeholder"));
@@ -343,10 +379,13 @@
         if (current !== s.id) return; // nel frattempo se n'è aperto un altro
         window.TFS_READING.fillText(els.rbody, data, "rb__date", quotes); // "## " = riga di data o titoletto (es. diario)
         paintQuotes();
+        els.end.hidden = false;
+        fitEnd();
       })
       .catch(function () {
         if (current !== s.id) return;
         els.rbody.textContent = "";
+        els.end.hidden = true;
         els.rbody.appendChild(make("p", "rb__placeholder", "rb.placeholder"));
       });
   }

@@ -5,6 +5,7 @@ window.TFS_INFO_TIPS = [
   [".rb__row", "rbRow", true], // un racconto della lista (terzo valore: la codina punta al centro della riga, non al mouse)
   [".rb__panel", "rbList"],    // il resto della colonna (lista, barra, spazi)
   [".rb__home", "rbHome", true], // titolo "Racconti brevi" (la codina punta al centro del titolo, non al mouse)
+  [".rb__like", "rbLike", true], // mi piace in fondo al racconto
   [".rb__reader", "rbReader"], // il testo del racconto
   [".rb__intro", "rbIntro"],   // la riflessione iniziale
   ['.rb__view[data-view="list"]', "rbViewList"],     // aspetto "elenco": titoli e generi

@@ -437,10 +437,10 @@
   /* due sfumature: il testo (sopra 40 px, sotto 60 px) e la striscia della barra di scorrimento (5 px a destra),
      che sfuma sopra e sotto allo stesso modo, per 60 px dalle estremità della sua corsa */
   -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - 3.125vw), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - var(--rb-fade, 3.125vw)), transparent 100%),
     linear-gradient(to bottom, transparent 0, transparent 2.60417vw, #000 calc(2.60417vw + 3.125vw), #000 calc(100% - 3.125vw), transparent 100%);
   mask-image:
-    linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - 3.125vw), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - var(--rb-fade, 3.125vw)), transparent 100%),
     linear-gradient(to bottom, transparent 0, transparent 2.60417vw, #000 calc(2.60417vw + 3.125vw), #000 calc(100% - 3.125vw), transparent 100%);
   -webkit-mask-size: calc(100% - 0.26042vw) 100%, 0.26042vw 100%;
   mask-size: calc(100% - 0.26042vw) 100%, 0.26042vw 100%;
@@ -509,6 +509,47 @@
   border: 0;
   border-top: 1px solid rgba(var(--t-main-rgb), 0.3);
 }
+
+/* ---------- Mi piace, alla fine del racconto: il cuore dentro la riga ----------
+   50 px visibili sotto l'ultima riga del testo (le righe, a metà del cuore, cadono a 75) e 50 px sotto la scritta */
+.rb__rbody > :last-child { margin-bottom: 0; }
+.rb__end { display: flex; flex-direction: column; align-items: center; margin-top: 2.29167vw; /* 44 px: 50 visibili */ }
+.rb__endline { display: flex; align-items: center; gap: 1.04167vw; /* 20 px */ align-self: stretch; }
+.rb__endline::before,
+.rb__endline::after { content: ""; flex: 1; height: 2px; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.6)); }
+.rb__endline::after { transform: scaleX(-1); }
+
+.rb__like {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.60417vw; /* 50 px */
+  height: 2.60417vw;
+  padding: 0;
+  color: var(--t-text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.rb__like svg { width: 1.30208vw; height: 1.30208vw; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; transition: fill 0.25s ease, stroke 0.25s ease; }
+.rb__like:hover,
+.rb__like:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
+.rb__like:active { transform: scale(0.95); }
+.rb__like[aria-pressed="true"] svg { fill: #d0353c; stroke: #d0353c; }
+
+.rb__like-name {
+  margin-top: 0.26042vw; /* 5 px */
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.04167vw; /* 20 px, come le scritte sotto le opzioni */
+  line-height: 1.5625vw;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--t-bright);
+}
+.rb__like-name:lang(ja), .rb__like-name:lang(zh), .rb__like-name:lang(ko) { font-style: normal; letter-spacing: 0.1em; }
 
 /* ---------- Opzioni ----------
    Colonna larga quanto il lettore (350 px), dalla parte opposta alla lista, con il titolo alla stessa altezza di "Racconti brevi".
