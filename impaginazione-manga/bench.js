@@ -180,6 +180,9 @@
       if (!head.own) head.own = head.innerHTML;
       head.innerHTML = on && !/:$/.test(on.getAttribute("data-act")) ? on.innerHTML : head.own;
       head.disabled = petals.every(function (b) { return b.disabled; });
+      // è un interruttore anche il pallino: spento finché non c'è nulla di applicato (nessun retino, foto a colori, mano libera)
+      var act = petals[0] && petals[0].getAttribute("data-act");
+      if (act) head.setAttribute("aria-pressed", !!(!head.disabled && on && !/(:|steady:0)$/.test(on.getAttribute("data-act"))));
     });
   }
   ED.onSync(paint);
