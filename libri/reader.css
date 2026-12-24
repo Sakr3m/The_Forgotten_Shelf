@@ -79,6 +79,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   font-variant-numeric: lining-nums;
   font-size: 0.78125vw; /* 15 px */
   color: rgba(var(--ink-rgb), 0.6);
+  line-height: 1.04167vw /* 20 px */;
 }
 
 /* ---------- frontespizio e risguardo ---------- */
@@ -97,10 +98,10 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__leaf-title {
   margin: 0;
   font-size: 2.34375vw; /* 45 px */
-  line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   text-wrap: balance;
+  line-height: 2.86458vw /* 55 px */;
 }
 
 .bk__leaf-mark {
@@ -116,6 +117,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   font-variant-numeric: lining-nums;
   font-size: 1.5625vw; /* 30 px */
   letter-spacing: 0.08em;
+  line-height: 2.08333vw /* 40 px */;
 }
 
 .bk__rights {
@@ -124,8 +126,8 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   font-size: 0.78125vw; /* 15 px */
   font-weight: 400;
   letter-spacing: 0.08em;
-  line-height: 1.25;
   opacity: 0.6;
+  line-height: 1.04167vw /* 20 px */;
 }
 
 .bk__exlibris {
@@ -141,6 +143,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: rgba(var(--ink-rgb), 0.55);
+  line-height: 1.04167vw /* 20 px */;
 }
 
 /* ---------- foglio che gira ---------- */
@@ -259,12 +262,12 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   top: -3.125vw;   /* sporge di 50 px sopra il libro (60 sopra la pagina) */
   left: 0.52083vw; /* 10 px dalla costola */
   width: 1.04167vw;
-  height: calc(100% - 0.65104vw); /* 737,5 px (col libro alto 770): 12,5 meno del foglio */
+  height: calc(100% - 0.78125vw); /* 735 px (col libro alto 770): 15 meno del foglio */
 }
 .bk__ribbon--left { left: auto; right: 1.04167vw; }
 /* il foglio di sinistra è alto 2 px in più e comincia 1 px prima: stessa punta e stessa lunghezza di quello di destra */
 .bk__inside .bk__ribbon,
-.bk__face--back .bk__ribbon { top: -3.07292vw; height: calc(100% - 0.75521vw); }
+.bk__face--back .bk__ribbon { top: -3.07292vw; height: calc(100% - 0.88542vw); }
 
 .bk__mark {
   top: -2.60417vw; /* 50 px */
@@ -298,7 +301,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__knob {
   position: absolute;
   z-index: 1;
-  top: calc(100% - 5.59896vw);
+  top: calc(100% - 5.72917vw);
   left: 0.52083vw;
   width: 1.04167vw;
   height: 1.04167vw;
@@ -330,7 +333,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   width: 20.83333vw;
   height: 10.9375vw;
   box-sizing: border-box;
-  padding: 1.45833vw; /* con il bordo: 30 px dal filo esterno */
+  padding: 1.5625vw; /* con il bordo: 30 px di spazio dentro il bordo */
   color: var(--t-text);
   background: #0f0f13;
   border: 2px solid var(--t-edge);
@@ -392,8 +395,8 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
     var(--leather),
     var(--cover);
   background-blend-mode: normal, multiply, normal;
-  border: 1px solid rgba(var(--tool-rgb), 0.55);
-  border-radius: 0.625vw 0.3125vw 0.3125vw 0.625vw;
+  border: 2px solid rgba(var(--tool-rgb), 0.55);
+  border-radius: 0.52083vw 0.3125vw 0.3125vw 0.52083vw;
   box-shadow: inset 0 0 3.125vw rgba(0, 0, 0, 0.8);
 }
 .bk__turn .bk__rear-board { left: 0; }
@@ -402,7 +405,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__rear-board::before {
   content: "";
   position: absolute;
-  inset: 1.25vw 2.70833vw 1.25vw 1.25vw;
+  inset: 1.30208vw 2.60417vw 1.30208vw 1.30208vw;
   border: 2px solid rgba(var(--tool-rgb), 0.7);
 }
 
@@ -469,7 +472,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   cursor: pointer;
   transition: opacity 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
-.bk__tool svg { width: 1.25vw; height: 1.25vw; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.bk__tool svg { width: 1.30208vw; height: 1.30208vw; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .bk__tool:hover,
 .bk__tool:focus-visible { opacity: 1; }
 .bk__tool[aria-pressed="true"] { opacity: 1; border-color: rgb(196, 160, 72); box-shadow: 0 0 0.78125vw rgba(196, 160, 72, 0.8); }

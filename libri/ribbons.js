@@ -168,7 +168,7 @@ window.TFS_RIBBONS = function (book) {
 
   // il segnalibro dentro la pagina
   function paint(button) {
-    var tall = Math.round(book.offsetHeight * 1920 / window.innerWidth) - 32.5; // 737,5 px col libro alto 770
+    var tall = Math.round(book.offsetHeight * 1920 / window.innerWidth) - 35; // 735 px col libro alto 770
     button.innerHTML = svg(Math.max(200, tall));
   }
   // la punta che sporge quando la pagina è altrove
@@ -273,10 +273,10 @@ window.TFS_RIBBONS = function (book) {
     });
   }
 
-  // il nastro da solo, grande 1,2 volte quello nella pagina e centrato sull'altezza del libro
+  // il nastro da solo, grande una volta e mezza quello nella pagina e centrato sull'altezza del libro
   function paintBig() {
     var unit = window.innerWidth / 1920;
-    var long = Math.max(200, Math.round(book.offsetHeight / unit) - 32.5), tall = Math.round(long * 1.2);
+    var long = 500, tall = long * 1.5; // 30 x 750 px: sta alta quanto le pagine, 50 px e più dal lettore e dalla barra in basso
     var r = book.getBoundingClientRect(), top = (r.top + r.height / 2 - panel.getBoundingClientRect().top) / unit - tall / 2;
     big.style.top = (top / 19.2) + "vw";
     big.style.height = (tall / 19.2) + "vw";
