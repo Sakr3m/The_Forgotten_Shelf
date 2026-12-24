@@ -122,7 +122,7 @@
     try {
       var state = JSON.parse(localStorage.getItem("tfs.cm")) || { docs: {} };
       var doc = state.docs.concept;
-      if (!doc || !Array.isArray(doc.nodes) || doc.v !== 2) doc = { v: 2, nodes: [], edges: [], groups: [], next: 1 };
+      if (!doc || !Array.isArray(doc.nodes) || doc.v !== 2 || doc.ex >= 0) doc = { v: 2, nodes: [], edges: [], groups: [], next: 1 };
       var next = doc.nodes.concat(doc.edges || [], doc.groups || []).reduce(function (m, n) { return Math.max(m, n.id || 0); }, 0) + 1;
       var same = doc.nodes.filter(function (n) { return n.text === text || n.text === title; })[0];
       if (same) same.text = text;
@@ -132,7 +132,6 @@
       }
       doc.next = next;
       doc.made = true;
-      delete doc.ex;
       state.docs.concept = doc;
       state.mode = "concept";
       localStorage.setItem("tfs.cm", JSON.stringify(state));
