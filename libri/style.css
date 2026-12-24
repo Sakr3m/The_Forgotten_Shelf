@@ -519,6 +519,7 @@
 /* Quello che non è il libro sparisce (1 s) e torna con un clic sul vuoto (mezzo secondo) */
 .bk-calm.bk-calm { transition: opacity 0.5s ease; } /* classe ripetuta: alza la specificità */
 .bk-calm.bk-calm.is-away { opacity: 0; pointer-events: none; transition: opacity 1s ease; } /* invisibile = non cliccabile: lì è "vuoto" */
+.bk-calm.bk-calm.is-away .wall { pointer-events: none; } /* la barra in fondo si riprende il mouse (../css/footer.css): a zona nascosta no */
 
 
 /* ---------- Colonna sinistra: "Libri" e la lista dei libri con i capitoli (come in Racconti brevi, senza i pallini dei generi) ----------

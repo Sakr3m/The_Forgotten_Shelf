@@ -205,8 +205,8 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__shade--right { background: linear-gradient(270deg, rgba(0, 0, 0, 0.22), transparent); }
 
 /* ---------- segnalibro ---------- */
-/* I pallini piccoli di ogni pagina: il "+" del segnalibro in alto verso la costola, a 10 px da tutti e due i lati, e ai
-   lati del numero quelli che tornano al frontespizio e alla copertina. Si vedono appena, per non disturbare */
+/* I pallini piccoli di ogni pagina: il "+" del segnalibro in alto verso la costola, a 10 px da tutti e due i lati, e sulla
+   riga del numero quelli che tornano al frontespizio e alla copertina. Si vedono appena, per non disturbare */
 .bk__add,
 .bk__nav {
   position: absolute;
@@ -235,12 +235,13 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__add { top: 0.52083vw; }
 .bk__add.is-left { right: 0.52083vw; }
 .bk__add.is-right { left: 0.52083vw; }
-.bk__nav { bottom: 1.17188vw; }
-/* 20 px dal centro della pagina; verso la costola "prima pagina", verso il bordo "copertina" */
+/* sulla riga del numero, ai due bordi della pagina, a 10 px come il "+": verso la costola "prima pagina", verso il
+   margine esterno "copertina" */
+.bk__nav { bottom: 1.30208vw; } /* 25 px, come il numero */
 .bk__nav--first.is-left,
-.bk__nav--cover.is-right { left: calc(50% + 1.04167vw); }
+.bk__nav--cover.is-right { right: 0.52083vw; }
 .bk__nav--cover.is-left,
-.bk__nav--first.is-right { right: calc(50% + 1.04167vw); }
+.bk__nav--first.is-right { left: 0.52083vw; }
 
 /* Il nastro: del colore della copertina, con il filetto dei fregi in forma e colore a scelta (ribbons.js).
    .bk__ribbon sta dentro la pagina segnata (come le scritte, gira con lei); .bk__mark è la sola punta che sporge quando
