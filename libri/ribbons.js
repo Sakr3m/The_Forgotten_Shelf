@@ -5,7 +5,8 @@
 window.TFS_RIBBONS = function (book) {
   var KEY = "tfs.bk.markStyle";
   var OPEN_KEY = "tfs.bk.markOpen"; // l'interruttore resta com'era anche ricaricando la pagina
-  var SHAPES = ["plain", "tail", "tip", "waves", "arch", "chamfer", "slant", "battle", "lines", "film", "stitch", "calendar"];
+  var SHAPES = ["plain", "tail", "tip", "waves", "arch", "chamfer", "slant", "battle", "lines", "film", "stitch", "calendar",
+    "flame", "three", "corner", "studs", "eye", "portal", "fold", "point", "pen", "cross", "voidstar", "heart", "twin", "chain", "blade", "cord"];
   // "cover" è il colore del libro (quello di partenza), poi le tinte del sito; ogni altro colore si prende dalla barra
   var COLOURS = { cover: "#2b1a4a", gold: "#c9a227", bronze: "#8c5a2b", ivory: "#e4d3a8" };
   // le tappe della barra, dal bianco al nero; ogni tratto è lungo 100
@@ -55,6 +56,15 @@ window.TFS_RIBBONS = function (book) {
   function thick(d, width, dash) { return line(d, ' style="stroke-width:' + width + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "")); }
   function band(n) { return path("M2 1H18V" + (n - 1) + "H2Z"); }
 
+  function metal(d) { return '<path class="bk__metal" d="' + d + '"/>'; }
+  function hole(x, y, rx, ry) { return '<ellipse class="bk__hole" cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + (ry || rx) + '"/>'; }
+  function dot(x, y, r) { return '<circle class="bk__metal" cx="' + x + '" cy="' + y + '" r="' + r + '"/>'; }
+  function rhomb(y, r, cls) {
+    var w = Math.round(r * 0.8);
+    return '<path class="' + cls + '" d="M10 ' + (y - r) + "L" + (10 + w) + " " + y + "L10 " + (y + r) + "L" + (10 - w) + " " + y + 'Z"/>';
+  }
+  function stem(top, n) { return path("M5 " + top + "H15V" + (n - 1) + "H5Z"); } // il nastro stretto sotto un fregio
+
   var DRAW = {
     plain: function (n) { return path("M1 1H19V" + (n - 1) + "H1Z"); },
     tail: function (n) { return path("M1 1L10 11L19 1V" + (n - 1) + "H1Z"); },
@@ -69,6 +79,39 @@ window.TFS_RIBBONS = function (book) {
     stitch: function (n) { return path("M1 10L19 1V" + (n - 1) + "H1Z") + line("M6 13L14 9V" + (n - 6) + "H6Z", ' stroke-dasharray="5 5"'); },
     calendar: function (n) {
       return band(n) + line("M2 13H18M6 4V10M14 4V10") + thick("M5 20H15M5 27H15M5 34H15", 3, "3 1");
+    },
+    flame: function (n) { return path("M10 1C16 9 8 12 15 18C18 14 17 11 17 10C21 20 19 27 18 30V" + (n - 1) + "H2V28C-1 18 7 17 10 1Z"); },
+    three: function (n) { return path("M1 1L5.5 11L10 1L14.5 11L19 1V" + (n - 1) + "H1Z"); },
+    corner: function (n) { return band(n) + metal("M2 1H18V8L10 18L2 8Z") + hole(10, 7, 2); },
+    studs: function (n) {
+      var out = path("M2 8Q10 -3 18 8V" + (n - 1) + "H2Z");
+      for (var y = 12; y < n - 6; y += 18) out += dot(10, y, 2);
+      return out;
+    },
+    eye: function (n) { return band(n) + line("M3 20Q10 8 17 20Q10 32 3 20Z") + dot(10, 20, 2); },
+    portal: function (n) { return path("M1 14A9 13 0 0 1 19 14V" + (n - 1) + "H1Z") + hole(10, 20, 5, 10); },
+    fold: function (n) { return path("M1 1H12L19 10V" + (n - 1) + "H1Z") + metal("M12 1V10H19Z") + line("M5 18H15M5 25H15M5 32H11"); },
+    point: function (n) { return path("M10 1L19 15V" + (n - 11) + "L10 " + (n - 1) + "L1 " + (n - 11) + "V15Z") + rhomb(30, 9, "bk__metal"); },
+    pen: function (n) {
+      return path("M6 30H14V" + (n - 1) + "H6Z") + path("M10 1L17 22L13 30H7L3 22Z") + line("M10 1V16M6 36H14") + dot(10, 19, 2);
+    },
+    cross: function (n) { return stem(26, n) + path("M7 4H13V11H19V19H13V26H7V19H1V11H7Z") + dot(10, 15, 1); },
+    voidstar: function (n) { return stem(26, n) + metal("M10 1L12 12L19 15L12 18L10 30L8 18L1 15L8 12Z") + hole(10, 15, 2); },
+    heart: function (n) { return stem(24, n) + metal("M3 4H8V8H12V4H17V8H19V15H16V19H13V23H11V26H9V23H7V19H4V15H1V8H3Z"); },
+    twin: function (n) { return path("M1 5L5 10L9 5V" + (n - 1) + "H1Z") + path("M11 1L15 6L19 1V" + (n - 41) + "H11Z"); },
+    chain: function (n) {
+      var out = stem(56, n);
+      for (var y = 9; y < 56; y += 10) out += '<ellipse class="bk__thread" cx="10" cy="' + y + '" rx="4" ry="6"/>';
+      return out;
+    },
+    blade: function (n) {
+      return path("M7 36H13V" + (n - 1) + "H7Z") + path("M10 1L15 12V31H5V12Z") + line("M10 8V30") + metal("M2 31H18V36H2Z");
+    },
+    cord: function (n) {
+      var a = "M10 20", b = "M10 20";
+      for (var y = 20; y < n - 20; y += 20) { a += "Q20 " + (y + 10) + " 10 " + (y + 20); b += "Q0 " + (y + 10) + " 10 " + (y + 20); }
+      return [a, b].map(function (d) { return '<path class="bk__cord-edge" d="' + d + '"/><path class="bk__cord" d="' + d + '"/>'; }).join("") +
+        rhomb(12, 11, "bk__cloth") + rhomb(12, 4, "bk__metal") + rhomb(Math.min(y + 9, n - 10), 8, "bk__cloth");
     }
   };
 
@@ -125,7 +168,6 @@ window.TFS_RIBBONS = function (book) {
   var box = document.getElementById("bk-shapes");         // la lista con tutte le forme
   var big = document.getElementById("bk-big");            // il nastro ingrandito, al posto del libro
   var shapes = document.getElementById("bk-shapes-grid");
-  var SLOTS = 28; // posti nella lista (file da 4): quelli senza forma restano vuoti
   var picked = "";  // la forma scelta, mentre il mouse ne fa provare un'altra
   var shapesOpen = false, shapesFade = []; // lista aperta; le sue dissolvenze in corso
   var marked = false, step = 0;            // interruttore acceso; a ogni cambio le dissolvenze di prima si fermano
@@ -189,12 +231,6 @@ window.TFS_RIBBONS = function (book) {
       ["pointerleave", "blur"].forEach(function (type) { b.addEventListener(type, function () { tryShape(picked); }); });
       shapes.appendChild(b);
     });
-    for (var i = SHAPES.length; i < SLOTS; i++) {
-      var empty = document.createElement("span");
-      empty.className = "bk__void";
-      empty.setAttribute("aria-hidden", "true");
-      shapes.appendChild(empty);
-    }
   }
 
   // il nastro da solo, grande 1,2 volte quello nella pagina e centrato sull'altezza del libro

@@ -861,7 +861,6 @@
 .bk__shapes .bk__grid { row-gap: 0.78125vw; } /* 15 px: sette file stanno sopra i pulsanti in basso */
 .bk__mk.is-picking .bk__rest { display: none; }
 .bk__shapes[hidden], .bk__big[hidden] { display: none; }
-.bk__void { width: 2.60417vw; height: 2.60417vw; box-sizing: border-box; border: 2px dashed var(--t-edge); border-radius: 50%; opacity: 0.5; }
 .bk__big {
   position: absolute;
   left: 46.77083vw; /* 898 px dalla colonna: il centro dello schermo */
