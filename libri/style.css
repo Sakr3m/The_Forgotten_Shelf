@@ -605,7 +605,7 @@
 
 .bk__plist::-webkit-scrollbar { display: none; }
 
-/* Ogni libro è una scheda senza cornice: titolo, genere, durata media (se c'è) e i capitoli in numeri romani.
+/* Ogni libro è una scheda senza cornice: titolo, genere e i capitoli in numeri romani.
    Dietro, un'aura del colore del genere che sfuma da sinistra. La descrizione verrà dopo. */
 .bk__card {
   position: relative;
@@ -631,10 +631,6 @@
 
 .bk__card-meta {
   margin: 0.26042vw 0 0;
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0.625vw;
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   font-size: 0.78125vw;
   color: var(--t-dim);
@@ -647,8 +643,6 @@
   text-transform: uppercase;
   color: var(--genre-text);
 }
-
-.bk__time { font-variant-numeric: lining-nums; letter-spacing: 0.05em; }
 
 /* i capitoli: numeri romani senza cerchi, a capo se sono tanti; quello scelto è chiaro e sottolineato */
 .bk__dots {

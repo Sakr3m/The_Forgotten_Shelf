@@ -83,7 +83,7 @@
 
   function showBook() { page.classList.remove("is-intro"); } // dalla frase si torna al libro scegliendo un capitolo
 
-  // Una scheda per libro: titolo, genere, durata media (data-minutes sul libro, se c'è) e un numero romano per capitolo
+  // Una scheda per libro: titolo, genere e un numero romano per capitolo
   function buildList() {
     plist.textContent = "";
     // in ordine alfabetico (secondo la lingua del sito)
@@ -98,13 +98,6 @@
       card.appendChild(make("h3", "bk__card-title", opt.getAttribute("data-key")));
       var meta = make("p", "bk__card-meta");
       meta.appendChild(make("span", "bk__tag", GENRES[genre] || GENRES.horror));
-      var minutes = opt.getAttribute("data-minutes");
-      if (minutes) {
-        var time = make("span", "bk__time");
-        time.textContent = "\u2248 " + minutes + " ";
-        time.appendChild(make("span", "", "rb.min"));
-        meta.appendChild(time);
-      }
       card.appendChild(meta);
 
       var dots = make("div", "bk__dots");
