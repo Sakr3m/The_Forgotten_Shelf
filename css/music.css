@@ -27,9 +27,10 @@
 
 .music__text {
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
+  gap: 0.26042vw; /* 5 px */
   min-width: 0;
-  line-height: 1.16667; /* titolo + gioco = 35 px */
+  line-height: 1.2; /* titolo e gioco su una riga sola: il lettore resta alto 100 px, a 50 px dal corpo della pagina */
 }
 
 .music__title,
@@ -52,6 +53,10 @@
   letter-spacing: 0.08em;
   color: rgba(var(--t-text-rgb), 0.6);
 }
+
+.music__title { flex: 0 1 auto; min-width: 0; }
+.music__game { flex: 0 1000 auto; min-width: 0; } /* se non ci sta, si accorcia prima il gioco */
+.music__game:not(:empty)::before { content: "· "; }
 
 .music__game:empty {
   display: none;
