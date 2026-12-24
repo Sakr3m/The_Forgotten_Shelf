@@ -125,12 +125,13 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   // nomi, rosa dei venti, grana e cornice
   function finish(g, w, c) {
-    if (M.drawRealms) M.drawRealms(g, w, cache.rev2);
+    var seen = M.shown(w);
+    if (M.drawRealms && seen.realms) M.drawRealms(g, w, cache.rev2);
     if (M.drawGrid) M.drawGrid(g, w);
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.lineJoin = "round";
-    w.labels.forEach(function (l) { M.drawLabel(g, l, c); });
+    seen.labels.forEach(function (l) { M.drawLabel(g, l, c); });
     if (M.drawDecor) M.drawDecor(g, w);
 
     if (M.showCompass !== false) compass(g, c, w.W - 92, w.H - 92);
@@ -156,7 +157,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     if (c.biomes && M.paintGround) {
       var zoom = g.getTransform().a;
       // tanti punti quanti ne mostra lo schermo (a scatti di un quarto, così ingrandendo non si ridipinge a ogni tacca)
-      var ground = M.paintGround(w, rev, Math.max(0.75, Math.min(2, Math.ceil(zoom * 4 - 0.2) / 4)));
+      // per l'immagine da scaricare (M.exportK) il terreno si dipinge a tasselli, alla grandezza chiesta
+      var ground = M.exportK ? M.paintLarge(w, rev, M.exportK) : M.paintGround(w, rev, Math.max(0.75, Math.min(2, Math.ceil(zoom * 4 - 0.2) / 4)));
       if (ground) {
         g.save();
         g.beginPath();
@@ -164,7 +166,8 @@ window.TFS_MAP = window.TFS_MAP || {};
         g.clip();
         g.drawImage(ground, 0, 0, w.W, w.H);
         M.paintThings(g, w);
-        finish(g, w, M.PAINTED);
+        // sulla carta chiara la rosa dei venti si disegna scura
+        finish(g, w, M.art === "atlas" || M.art === "engrave" ? Object.assign({}, M.PAINTED, { compass: "#4a3318" }) : M.PAINTED);
         g.restore();
         return;
       }
@@ -197,7 +200,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.stroke(land);
 
     g.lineCap = "round";
-    w.rivers.forEach(function (pts) {
+    var seen = M.shown(w);
+    seen.rivers.forEach(function (pts) {
       if (pts.length < 2) return;
       // il fiume si allarga scendendo
       for (var i = 0; i < pts.length - 1; i++) {
@@ -218,12 +222,12 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.setLineDash([7, 7]);
     g.lineWidth = 2.4;
     g.strokeStyle = c.road;
-    w.roads.forEach(function (pts) {
+    seen.roads.forEach(function (pts) {
       if (pts.length > 1) { smooth(g, pts); g.stroke(); }
     });
     g.setLineDash([]);
 
-    w.stamps.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (s) { M.drawStamp(g, c, s); });
+    seen.stamps.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (s) { M.drawStamp(g, c, s); });
 
     finish(g, w, c);
     g.restore();

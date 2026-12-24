@@ -10,7 +10,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   var FRAG = [
     "precision highp float;",
     "uniform sampler2D uA, uB, uR, uN, uC, uD, uE, uF;", // A: altezza, distanza dalla costa, bosco, acqua profonda/cristallina; B: neve, sabbia, arido, ghiaccio/palude; C: spiaggia, scogliera, scogli, distanza dal mare; D: neve, arido, verde e E: sabbia, cenere portati dagli elementi; R: monti, colline, foreste
-    "uniform vec2 uSize, uGrid; uniform float uK, uSeed;",
+    "uniform vec2 uSize, uGrid; uniform float uK, uSeed, uArt, uSeason, uEra; uniform vec2 uOff;",
     // il rumore è già pronto in uF (preparato una volta all'apertura): una lettura al posto di decine di calcoli per punto
     "vec4 FB(vec2 p) { return texture2D(uF, p / 32.0); }", // r e g: rumore a più ottave; b: a creste; a: grana fine
     "float fbm(vec2 p) { return FB(p).r; }",
@@ -38,7 +38,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     "  return e;",
     "}",
     "void main() {",
-    "  vec2 p = vec2(gl_FragCoord.x, uSize.y * uK - gl_FragCoord.y) / uK;",
+    "  vec2 p = vec2(gl_FragCoord.x + uOff.x, uOff.y - gl_FragCoord.y) / uK;",
     "  vec2 q = p + uSeed;",
     "  vec2 warp = (FB(q / 13.0).rg - 0.5) * 7.0;",
     "  vec4 A = texture2D(uA, cell(p + warp));",
@@ -107,8 +107,15 @@ window.TFS_MAP = window.TFS_MAP || {};
     "    arid = max(arid, dust); snow *= 1.0 - dust; sand *= 1.0 - dust; wood *= 1.0 - dust;",
     "    sand = max(sand, dune); snow *= 1.0 - dune; arid *= 1.0 - dune; wood *= 1.0 - dune;",
     "    snow *= 1.0 - ash; sand *= 1.0 - ash; wood *= 1.0 - ash;",
+    // le stagioni e le epoche
+    "    if (uSeason > 2.5) snow = max(snow, smoothstep(0.18, 0.62, fbm(q / 55.0) + (fine - 0.5) * 0.3 + 0.12) * (1.0 - sand));",
+    "    float burnt = uEra > 0.5 && uEra < 1.5 ? smoothstep(0.62, 0.72, fbm(q / 62.0 + 31.0) + (fine - 0.5) * 0.12) : 0.0;",
+    "    ash = max(ash, burnt); wood *= 1.0 - burnt; snow *= 1.0 - burnt;",
+    "    if (uEra > 1.5) wood = max(wood, smoothstep(0.50, 0.66, fbm(q / 48.0 + 7.0) + br * 0.2) * (1.0 - sand) * (1.0 - snow) * (1.0 - arid));",
     "    vec3 c = mix(vec3(0.50, 0.57, 0.27), vec3(0.58, 0.63, 0.32), smoothstep(0.35, 0.65, mid + (soft - 0.5) * 0.4));",
     "    c = mix(c, mix(vec3(0.19, 0.30, 0.14), vec3(0.27, 0.38, 0.17), mid) + (fine4.g - 0.5) * 0.12, wood);",
+    "    if (uSeason > 0.5 && uSeason < 1.5) c = mix(c, c * vec3(1.20, 1.04, 0.72), 0.75 * (1.0 - wood));",
+    "    if (uSeason > 1.5 && uSeason < 2.5) c = mix(c, mix(c * vec3(1.14, 0.93, 0.70), mix(vec3(0.55, 0.22, 0.08), vec3(0.80, 0.52, 0.14), smoothstep(0.3, 0.7, mid + (fine - 0.5))), wood), 0.85);",
     "    c = mix(c, mix(vec3(0.55, 0.38, 0.22), vec3(0.72, 0.55, 0.33), mid), arid);",
     "    vec3 dry = mix(vec3(0.84, 0.66, 0.37), vec3(0.95, 0.83, 0.54), smoothstep(0.3, 0.7, mid + (soft - 0.5)));",
     "    dry += (smoothstep(0.55, 0.95, sin((q.y + fbm(q / 40.0) * 90.0) / 4.2)) - 0.3) * 0.05;",
@@ -136,6 +143,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     "      c = mix(c, mix(c, vec3(0.20, 0.30, 0.13), 0.65), grove * (1.0 - sand) * (1.0 - rock) * 0.75);",
     "      vec3 leaf = mix(vec3(0.10, 0.19, 0.09), vec3(0.45, 0.55, 0.22), t.y);",
     "      leaf = mix(leaf, leaf * 0.55 + vec3(0.42, 0.46, 0.46), snow * 0.7);",
+    "      if (uSeason > 1.5 && uSeason < 2.5) leaf = mix(leaf, mix(vec3(0.50, 0.16, 0.06), vec3(0.93, 0.62, 0.15), t.y), smoothstep(0.25, 0.75, mid + (fine - 0.5) * 0.6));",
     "      c = mix(c, leaf, t.x);",
     "    }",
     "    c += grain * 0.07 + (fine - 0.5) * 0.09;",
@@ -155,6 +163,35 @@ window.TFS_MAP = window.TFS_MAP || {};
     "    col = mix(sea, c, land);",
     "  }",
     // carta vecchia: macchie e bordi appena in ombra
+    "  if (uArt > 0.5) {",
+    "    float lum = dot(col, vec3(0.30, 0.59, 0.11));",
+    "    float shoal = texture2D(uA, cell(p + warp)).g * 24.0 + (mid - 0.5) * 0.8;",
+    "    float rim = 1.0 - smoothstep(0.004, 0.016, abs(h - 0.5));",
+    "    if (uArt < 1.5) {", // acquerello: colori stemperati, carta che traspare, pigmento raccolto sui bordi
+    "      vec3 wash = mix(vec3(lum), col, 1.25);",
+    "      wash = mix(wash, vec3(0.97, 0.95, 0.89), clamp(0.24 + (fbm(q / 150.0) - 0.5) * 0.45 + (soft - 0.5) * 0.12, 0.0, 0.55));",
+    "      wash *= 1.0 - (1.0 - smoothstep(0.004, 0.05, abs(h - 0.5))) * 0.22;",
+    "      col = wash + (fine - 0.5) * 0.06 + grain * 0.07;",
+    "    } else if (uArt < 2.5) {", // atlante antico: seppia con un ricordo dei colori, mare chiaro con le linee di costa
+    "      vec3 old = mix(vec3(0.33, 0.22, 0.12), vec3(0.95, 0.86, 0.63), smoothstep(0.08, 0.88, lum));",
+    "      vec3 ground = mix(old, col * vec3(1.18, 1.02, 0.74), 0.38);",
+    "      vec3 tide = mix(vec3(0.63, 0.68, 0.56), vec3(0.77, 0.73, 0.55), smoothstep(0.0, 14.0, shoal)) + (soft - 0.5) * 0.10;",
+    "      tide = mix(tide, vec3(0.30, 0.28, 0.20), smoothstep(0.80, 0.97, sin(shoal * 3.6)) * (1.0 - smoothstep(1.0, 6.0, shoal)) * 0.55);",
+    "      col = mix(tide, ground, land);",
+    "      col = mix(col, vec3(0.24, 0.15, 0.07), rim * 0.8) + grain * 0.06;",
+    "    } else {", // incisione: inchiostro su carta, tratteggio più fitto dove il terreno è scuro
+    "      vec3 paper = vec3(0.93, 0.89, 0.78) + (soft - 0.5) * 0.08, black = vec3(0.16, 0.12, 0.09);",
+    "      float dark = smoothstep(0.62, 0.22, lum);",
+    "      float one = smoothstep(0.55, 0.90, sin((p.x + p.y + (mid - 0.5) * 6.0) * 1.25));",
+    "      float two = smoothstep(0.55, 0.90, sin((p.x - p.y + (mid - 0.5) * 6.0) * 1.25));",
+    "      float ink = one * dark * 0.75 + two * smoothstep(0.55, 1.0, dark) * 0.65;",
+    "      vec3 ground = mix(paper * (0.80 + 0.25 * smoothstep(0.2, 0.75, lum)), black, clamp(ink, 0.0, 0.85));",
+    "      float wave = smoothstep(0.82, 0.98, sin(shoal * 3.2)) * (1.0 - smoothstep(0.8, 7.0, shoal));",
+    "      vec3 tide = mix(paper * 0.93, black, wave * 0.6);",
+    "      col = mix(tide, ground, land);",
+    "      col = mix(col, black, rim * 0.95) + grain * 0.08;",
+    "    }",
+    "  }",
     "  col *= 0.95 + 0.1 * fbm(p / 210.0 + uSeed);",
     "  vec2 u = p / uSize, edge = min(u, 1.0 - u) * uSize;",
     "  float burn = 1.0 - smoothstep(0.0, 150.0, min(edge.x, edge.y) + (fbm(q / 60.0) - 0.5) * 110.0);",
@@ -214,7 +251,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.useProgram(prog);
-    ["uA", "uB", "uR", "uN", "uC", "uD", "uE", "uF", "uSize", "uGrid", "uK", "uSeed"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ["uA", "uB", "uR", "uN", "uC", "uD", "uE", "uF", "uSize", "uGrid", "uK", "uSeed", "uArt", "uSeason", "uEra", "uOff"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     tex = [0, 1, 2, 4, 5, 6].map(function (i) { // la 3 è la tavoletta del caso
       var t = gl.createTexture();
       gl.activeTexture(gl.TEXTURE0 + i);
@@ -352,7 +389,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   var layers = [0, 1, 2].map(function () { return document.createElement("canvas"); }); // rilievo, terreno A, terreno B
   var reliefKey = "", reliefList = {};
   function sendRelief(w) {
-    var list = w.stamps.filter(function (s) { return LIFT[s.t] || ground(s).length; });
+    var list = M.shown(w).stamps.filter(function (s) { return LIFT[s.t] || ground(s).length; });
     var now = {}; // elementi aggiunti, tolti o cambiati: si ridipinge attorno a loro
     list.forEach(function (s) {
       var reach = Math.max.apply(null, ground(s).map(function (g) { return g[1]; }).concat(LIFT[s.t] ? LIFT[s.t][1] : 0));
@@ -398,30 +435,56 @@ window.TFS_MAP = window.TFS_MAP || {};
   }
 
   var done = null;
+  function setUniforms(w, k) {
+    ["uA", "uB", "uR", "uN", "uC", "uD", "uE", "uF"].forEach(function (n, i) { gl.uniform1i(loc[n], i); });
+    gl.uniform2f(loc.uSize, w.W, w.H);
+    gl.uniform2f(loc.uGrid, w.cols, w.rows);
+    gl.uniform1f(loc.uK, k);
+    gl.uniform1f(loc.uSeed, (Math.abs(w.seed) % 997) + 3.5);
+    gl.uniform1f(loc.uArt, M.ARTS.indexOf(M.art));
+    gl.uniform1f(loc.uSeason, M.SEASONS.indexOf(M.season(w)));
+    gl.uniform1f(loc.uEra, M.ERAS.indexOf(M.era(w)));
+  }
+  // lo stesso terreno per l'immagine da scaricare: la scheda grafica lo dipinge a tasselli, poi si ricompongono
+  M.paintLarge = function (w, rev, k) {
+    if (!setup()) return null;
+    sendGround(w, rev);
+    sendRelief(w);
+    var W = Math.round(w.W * k), H = Math.round(w.H * k), T = 1024;
+    var out = document.createElement("canvas");
+    out.width = W;
+    out.height = H;
+    var og = out.getContext("2d");
+    glCanvas.width = glCanvas.height = T;
+    gl.viewport(0, 0, T, T);
+    gl.disable(gl.SCISSOR_TEST);
+    setUniforms(w, k);
+    for (var y = 0; y < H; y += T) {
+      for (var x = 0; x < W; x += T) {
+        gl.uniform2f(loc.uOff, x, y + T);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        og.drawImage(glCanvas, x, y);
+      }
+    }
+    done = null; // allo schermo si ridipinge tutto
+    dirty = null;
+    return gl.isContextLost() ? null : out;
+  };
   // il terreno dipinto, k punti per ogni unità di mappa; torna il canvas, o null se la scheda grafica non ce la fa.
   // Se è la stessa mappa alla stessa finezza, si ridipinge solo il pezzo cambiato.
   M.paintGround = function (w, rev, k) {
     if (!setup()) return null;
     sendGround(w, rev);
     sendRelief(w);
-    var whole = !done || done.world !== w || done.k !== k;
+    var look = M.art + M.season(w) + M.era(w);
+    var whole = !done || done.world !== w || done.k !== k || done.look !== look;
     if (whole) {
       glCanvas.width = Math.round(w.W * k);
       glCanvas.height = Math.round(w.H * k);
       gl.viewport(0, 0, glCanvas.width, glCanvas.height);
       gl.disable(gl.SCISSOR_TEST);
-      gl.uniform1i(loc.uA, 0);
-      gl.uniform1i(loc.uB, 1);
-      gl.uniform1i(loc.uR, 2);
-      gl.uniform1i(loc.uN, 3);
-      gl.uniform1i(loc.uC, 4);
-      gl.uniform1i(loc.uD, 5);
-      gl.uniform1i(loc.uE, 6);
-      gl.uniform1i(loc.uF, 7);
-      gl.uniform2f(loc.uSize, w.W, w.H);
-      gl.uniform2f(loc.uGrid, w.cols, w.rows);
-      gl.uniform1f(loc.uK, k);
-      gl.uniform1f(loc.uSeed, (Math.abs(w.seed) % 997) + 3.5);
+      setUniforms(w, k);
+      gl.uniform2f(loc.uOff, 0, w.H * k);
     } else if (dirty) {
       var x = Math.max(0, Math.floor(dirty[0] * k)), y = Math.max(0, Math.floor(dirty[1] * k));
       var x2 = Math.min(glCanvas.width, Math.ceil(dirty[2] * k)), y2 = Math.min(glCanvas.height, Math.ceil(dirty[3] * k));
@@ -434,7 +497,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     if (whole || dirty) gl.drawArrays(gl.TRIANGLES, 0, 3);
     dirty = null;
     if (gl.isContextLost() || gl.drawingBufferWidth < glCanvas.width) return null;
-    done = { world: w, k: k };
+    done = { world: w, k: k, look: look };
     return glCanvas;
   };
 })(window.TFS_MAP);

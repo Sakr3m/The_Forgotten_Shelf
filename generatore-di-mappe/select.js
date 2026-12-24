@@ -76,8 +76,14 @@
   function inside(b, p) { return p.x >= b.x1 - 3 && p.x <= b.x2 + 3 && p.y >= b.y1 - 3 && p.y <= b.y2 + 3; }
 
   // che cosa c'è sotto il puntatore: prima i nomi (stanno sopra), poi gli elementi dal più vicino a chi guarda, poi strade e fiumi
+  // si scelgono solo le cose dei livelli liberi
+  function free(w) {
+    return { labels: M.can(w, "names") ? w.labels : [], stamps: M.can(w, "stamps") ? w.stamps : [],
+      rivers: M.can(w, "rivers") ? w.rivers : [], roads: M.can(w, "roads") ? w.roads : [] };
+  }
+
   function at(p) {
-    var w = world(), i;
+    var w = free(world()), i;
     for (i = w.labels.length - 1; i >= 0; i--) if (inside(bounds(w.labels[i]), p)) return w.labels[i];
     var stamps = w.stamps.slice().sort(function (a, b) { return a.y - b.y; });
     for (i = stamps.length - 1; i >= 0; i--) {
@@ -122,7 +128,7 @@
     if (!drag || e.pointerId !== drag.id) return;
     var p = E.point(e);
     if (drag.box) {
-      var w = world(), r = rect(drag.from, p);
+      var w = free(world()), r = rect(drag.from, p);
       drag.to = p;
       chosen = drag.before.concat(w.stamps.concat(w.labels, w.rivers, w.roads).filter(function (o) { return drag.before.indexOf(o) < 0 && inBox(o, r); }));
     } else {

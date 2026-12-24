@@ -575,3 +575,20 @@ html:not(.fonts-loading) .mg__r .mg__l {
 /* interruttore (la "i"): spento è un cerchio in ombra, acceso è un disco pieno, come nelle mappe concettuali */
 .mg__rail .mg__pal.mg__toggle[aria-pressed="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); }
 .mg__rail .mg__pal.mg__toggle[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
+
+/* la colonna di destra del banco ha più pulsanti: un poco più stretti tra loro */
+.mg__rail--right:not(.mg__rail--info) { gap: calc(30 * var(--v)); }
+.mg__rail--right .mg__set { gap: calc(15 * var(--v)); }
+/* i menu di stili, immagine, livelli e tempo (looks.js) */
+.mg__pop { position: fixed; z-index: 60; column-gap: calc(10 * var(--v)); row-gap: calc(65 * var(--v)); padding-bottom: calc(60 * var(--v)); }
+.mg__pop[hidden] { display: none; }
+.mg__pop .mg__pal { position: relative; }
+.mg__pop .mg__rowstart { grid-column-start: 1; }
+.mg__pop .mg__layer[data-state="1"] { border-style: dashed; }
+.mg__pop .mg__layer[data-state="2"] svg { opacity: 0.25; }
+.mg__pop .mg__layer[data-state="2"]::after { content: ""; position: absolute; left: 5px; right: 5px; top: 50%; height: 2px; background: currentColor; transform: rotate(-45deg); }
+/* l'avviso sopra la mappa */
+.mg__toast { position: absolute; left: 50%; bottom: 15px; transform: translateX(-50%); margin: 0; padding: calc(5 * var(--v)) calc(20 * var(--v)); z-index: 6; white-space: nowrap; pointer-events: none;
+  background: #0d0c10; border: 2px solid var(--t-edge); color: var(--t-bright); font: 700 calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--serif); }
+.mg__toast[hidden] { display: none; }
+.mg__pop .mg__lbl { white-space: pre-line; }

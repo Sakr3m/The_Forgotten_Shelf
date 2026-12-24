@@ -72,7 +72,7 @@
     }
     if (d.legend) { // solo quello che sulla mappa c'è davvero
       var have = {};
-      w.stamps.forEach(function (s) { if (!have[s.t]) have[s.t] = s; });
+      M.shown(w).stamps.forEach(function (s) { if (!have[s.t]) have[s.t] = s; });
       var list = ORDER.filter(function (t) { return have[t]; }).slice(0, 8);
       if (list.length) {
         g.font = font(20);

@@ -629,13 +629,14 @@ window.TFS_MAP = window.TFS_MAP || {};
   // e quando cambia un elemento si ridisegna solo il pezzo attorno a lui
   var sheet = null, kept = null;
   M.paintThings = function (g, w) {
-    var k = Math.max(0.75, Math.min(2, Math.ceil(g.getTransform().a * 4 - 0.2) / 4));
+    var k = M.exportK || Math.max(0.75, Math.min(2, Math.ceil(g.getTransform().a * 4 - 0.2) / 4));
+    var seen = M.shown(w), season = M.season(w);
     var items = new Map();
-    w.stamps.forEach(function (s) {
+    seen.stamps.forEach(function (s) {
       var key = [s.t, s.x, s.y, s.s, s.v, s.k, s.dx, s.dy, s.r, s.f, farmed(w, s), snowy(w, s)].join();
       items.set(key, [s.x, s.y, reach(s)]);
     });
-    var paths = JSON.stringify([w.rivers, w.roads]);
+    var paths = JSON.stringify([seen.rivers, seen.roads, season]);
     var whole = !kept || kept.world !== w || kept.k !== k || kept.paths !== paths;
     var box = null;
     function grow(q) {
@@ -663,22 +664,53 @@ window.TFS_MAP = window.TFS_MAP || {};
         pen.clip();
         pen.clearRect(box[0], box[1], box[2] - box[0], box[3] - box[1]);
       }
-      things(pen, w, box);
+      things(pen, w, box, seen, season);
       pen.restore();
       kept = { world: w, k: k, paths: paths, items: items };
     }
-    g.drawImage(sheet, 0, 0, sheet.width / k, sheet.height / k);
+    g.drawImage(tinted(sheet, M.art), 0, 0, sheet.width / k, sheet.height / k);
+    // dopo l'immagine grande il foglio si butta: occupa troppa memoria e allo schermo non serve
+    if (M.exportK) { sheet = null; kept = null; shade = null; }
   };
 
-  function things(g, w, box) {
+  // negli stili d'artista anche gli elementi cambiano mano: si scolorano e si tingono come la carta
+  var shade = null;
+  var TINTS = { water: [0, "#fdf6e8"], atlas: [0.6, "#ecd2a0"], engrave: [1, "#f1e6cc"] };
+  function tinted(src, art) {
+    var t = TINTS[art];
+    if (!t) return src;
+    if (!shade) shade = document.createElement("canvas");
+    if (shade.width !== src.width || shade.height !== src.height) { shade.width = src.width; shade.height = src.height; }
+    var g = shade.getContext("2d");
+    g.globalCompositeOperation = "source-over";
+    g.globalAlpha = 1;
+    g.clearRect(0, 0, shade.width, shade.height);
+    g.drawImage(src, 0, 0);
+    if (t[0]) {
+      g.globalCompositeOperation = "saturation";
+      g.globalAlpha = t[0];
+      g.fillStyle = "#808080";
+      g.fillRect(0, 0, shade.width, shade.height);
+    }
+    g.globalCompositeOperation = "multiply";
+    g.globalAlpha = art === "water" ? 0.6 : 1;
+    g.fillStyle = t[1];
+    g.fillRect(0, 0, shade.width, shade.height);
+    g.globalCompositeOperation = "destination-in";
+    g.globalAlpha = art === "water" ? 0.92 : 1;
+    g.drawImage(src, 0, 0);
+    return shade;
+  }
+
+  function things(g, w, box, seen, season) {
     function inside(s) { var r = reach(s); return !box || (s.x + r > box[0] && s.x - r < box[2] && s.y + r > box[1] && s.y - r < box[3]); }
-    var list = w.stamps.filter(inside).sort(function (a, b) { return a.y - b.y; });
+    var list = seen.stamps.filter(inside).sort(function (a, b) { return a.y - b.y; });
     g.save();
     g.lineCap = "round";
     g.lineJoin = "round";
     list.forEach(function (s) { if (farmed(w, s)) fields(g, w, s); });
-    w.rivers.forEach(function (pts) { if (pts.length > 1) river(g, pts); });
-    w.roads.forEach(function (pts) {
+    seen.rivers.forEach(function (pts) { if (pts.length > 1) river(g, pts); });
+    seen.roads.forEach(function (pts) {
       if (pts.length < 2) return;
       stroke(g, pts, "rgba(232,210,158,0.75)", 4);
       g.setLineDash([6, 5]);
@@ -687,8 +719,11 @@ window.TFS_MAP = window.TFS_MAP || {};
     });
     list.forEach(function (s) { if (s.t === "mountain" || s.t === "volcano") foothills(g, w, s); });
     list.forEach(function (s) {
-      var fn = DRAW[s.t];
-      M.drawThing(g, s, snowy(w, s));
+      // d'inverno la neve è ovunque; d'autunno le chiome si accendono (dove il browser sa farlo)
+      var leaves = season === "autumn" && (s.t === "tree" || s.t === "forest") && "filter" in g;
+      if (leaves) g.filter = "hue-rotate(-48deg) saturate(1.15)";
+      M.drawThing(g, s, season === "winter" ? 1 : snowy(w, s));
+      if (leaves) g.filter = "none";
     });
     g.restore();
   }

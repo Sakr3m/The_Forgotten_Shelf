@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", density: "one", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", gen: null };
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
@@ -37,7 +37,7 @@
     }
     for (i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
     return { app: "tfs-map", v: 1, biomes: 1, gen: world.gen, paint: world.paint ? bytes64(world.paint) : "", water: world.water ? bytes64(world.water) : "", coast: world.coast ? bytes64(world.coast) : "", seed: world.seed, shape: world.shape, type: world.type, content: world.content, style: opts.style, edited: edited,
-      realm: world.realm ? bytes64(world.realm) : "", deco: world.deco || null, h: btoa(s), stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels };
+      realm: world.realm ? bytes64(world.realm) : "", deco: world.deco || null, art: opts.art, time: world.time || null, layers: world.layers || null, h: btoa(s), stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels };
   }
 
   function bytes64(bytes) {
@@ -49,6 +49,16 @@
   function decoOf(d) {
     d = d || {};
     return { title: !!d.title, name: typeof d.name === "string" ? d.name.slice(0, 40) : "", legend: !!d.legend, scale: !!d.scale, grid: d.grid === 1 || d.grid === 2 ? d.grid : 0 };
+  }
+
+  function timeOf(d) {
+    d = d || {};
+    return { season: M.SEASONS.indexOf(d.season) >= 0 ? d.season : "spring", era: M.ERAS.indexOf(d.era) >= 0 ? d.era : "today" };
+  }
+  function layersOf(d) {
+    var out = {};
+    M.LAYERS.forEach(function (k) { if (d && (d[k] === 1 || (d[k] === 2 && k !== "land"))) out[k] = d[k]; });
+    return out;
   }
 
   // Controlla un salvataggio (anche un file scelto dal visitatore): se qualcosa non torna, lancia un errore
@@ -78,7 +88,7 @@
     function paths(a) {
       return a.filter(function (p) { return Array.isArray(p) && p.every(function (q) { return num(q[0]) && num(q[1]); }) && p.length > 1; });
     }
-    return { realm: realm, deco: decoOf(d.deco), gen: M.rules(d.gen), seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h, paint: paint, coast: coast, water: water,
+    return { realm: realm, deco: decoOf(d.deco), time: timeOf(d.time), layers: layersOf(d.layers), gen: M.rules(d.gen), seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h, paint: paint, coast: coast, water: water,
       stamps: d.stamps.filter(function (x) { return M.STAMPS.indexOf(x.t) >= 0 && num(x.x) && num(x.y) && num(x.s) && num(x.v) && (x.dx === undefined || (num(x.dx) && num(x.dy))); }),
       rivers: paths(d.rivers), roads: paths(d.roads),
       labels: d.labels.filter(function (l) { return typeof l.text === "string" && num(l.x) && num(l.y) && num(l.s); }) };
@@ -187,7 +197,7 @@
   // com'è adesso il terreno (e quello che ci sta sopra)
   function capture() {
     return { h: world.h.slice(), paint: world.paint ? world.paint.slice() : null, coast: world.coast ? world.coast.slice() : null, water: world.water ? world.water.slice() : null, edited: edited, realm: world.realm ? world.realm.slice() : null,
-      data: JSON.stringify({ content: world.content, stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels, deco: world.deco }) };
+      data: JSON.stringify({ content: world.content, stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels, deco: world.deco, time: world.time }) };
   }
   // un passo nuovo: quello che si era annullato non si può più rifare
   function remember(entry) {
@@ -219,6 +229,7 @@
     world.realm = s.realm;
     world.realmRev = (world.realmRev || 0) + 1;
     var d = JSON.parse(s.data);
+    world.time = d.time;
     world.content = d.content;
     world.stamps = d.stamps;
     world.rivers = d.rivers;
@@ -320,7 +331,7 @@
     note.textContent = t("mg.note");
   }
 
-  // il nome sotto i pallini; per il riquadro anche la grandezza in pixel dell'immagine che si scarica (vedi mg-png: il doppio della mappa)
+  // il nome sotto i pallini; per il riquadro anche la grandezza in pixel dell'immagine che si scarica (l'immagine standard è il doppio della mappa)
   function nameOf(b) {
     var size = b.parentNode.getAttribute("data-opt") === "shape" && M.SHAPES[b.getAttribute("data-value")];
     return t(b.getAttribute("data-i18n-label")) + (size ? " (" + size[0] * 2 + " \u00d7 " + size[1] * 2 + ")" : "");
@@ -334,6 +345,7 @@
   });
   function refresh() {
     M.showCompass = opts.compass !== "0";
+    M.art = M.ARTS.indexOf(opts.art) >= 0 ? opts.art : "painted";
     compassBtn.setAttribute("aria-pressed", M.showCompass ? "true" : "false");
     groups.forEach(function (box) {
       var key = box.getAttribute("data-opt"), label = box.nextElementSibling;
@@ -364,6 +376,7 @@
 
   function closeFlyouts(but) {
     if (closeVariants) closeVariants();
+    if (but !== undefined && M.closePops) M.closePops();
     flyouts.forEach(function (f) {
       if (f[1] === but) return;
       f[1].hidden = true;
@@ -617,8 +630,8 @@
   var actionName = document.getElementById("mg-val-actions");
   function nameAction(e) {
     var b = e.target.closest("button");
-    // per l'immagine si dice anche la sua grandezza in pixel: il doppio della mappa (vedi mg-png)
-    actionName.textContent = !b ? "" : t(b.getAttribute("data-i18n-label")) + (b.id === "mg-png" && world ? " (" + world.W * 2 + " \u00d7 " + world.H * 2 + ")" : "");
+    // le grandezze in pixel dell'immagine stanno nel suo menu (looks.js)
+    actionName.textContent = !b ? "" : t(b.getAttribute("data-i18n-label"));
   }
   actions.addEventListener("mouseover", nameAction);
   actions.addEventListener("focusin", nameAction);
@@ -634,16 +647,29 @@
     a.click();
     window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
   }
-  document.getElementById("mg-png").addEventListener("click", function () {
+  // l'immagine alla grandezza chiesta (k punti per unità di mappa); done dice se il dispositivo ce l'ha fatta
+  function exportPng(k, done) {
     closeName(true);
     var out = document.createElement("canvas");
-    out.width = world.W * 2;
-    out.height = world.H * 2;
+    out.width = Math.round(world.W * k);
+    out.height = Math.round(world.H * k);
     var og = out.getContext("2d");
-    og.scale(2, 2);
-    M.render(og, world, opts.style, rev);
-    out.toBlob(function (blob) { if (blob) download(blob, "the-forgotten-shelf-map.png"); }, "image/png");
-  });
+    function failed() { M.exportK = 0; redraw(); done(false); }
+    try {
+      og.scale(k, k);
+      M.exportK = k;
+      M.render(og, world, opts.style, rev);
+      M.exportK = 0;
+      // una tela troppo grande per il dispositivo resta vuota senza dire niente: si guarda un pixel
+      if (!og.getImageData(out.width - 2, out.height - 2, 1, 1).data[3]) return failed();
+      out.toBlob(function (blob) {
+        if (!blob) return failed();
+        download(blob, "the-forgotten-shelf-map-" + out.width + "x" + out.height + ".png");
+        redraw();
+        done(true);
+      }, "image/png");
+    } catch (e) { failed(); }
+  }
   document.getElementById("mg-save").addEventListener("click", function () {
     closeName(true);
     download(new Blob([JSON.stringify(pack())], { type: "application/json" }), "the-forgotten-shelf-map.json");
@@ -661,6 +687,7 @@
         remember({ world: world, edited: edited });
         edited = true;
         if (M.STYLES[d.style]) { opts.style = d.style; opts.styleSet = "1"; }
+        if (M.ARTS.indexOf(d.art) >= 0) opts.art = d.art;
         setWorld(w);
         sync();
       });
@@ -950,13 +977,13 @@
     var R = RADIUS[opts.size] * 0.7 * f;
     function near(x, y) { return Math.hypot(x - p.x, y - p.y) < R; }
     var center = { x: p.x, y: p.y };
-    world.stamps = world.stamps.filter(function (s) { return s.dx === undefined ? !near(s.x, s.y - 12 * s.s) : M.bridgeDist(s, center) >= R; });
-    world.labels = world.labels.filter(function (l) { return !(Math.abs(l.y - p.y) < l.s && Math.abs(l.x - p.x) < l.s * l.text.length * 0.28); });
+    if (M.can(world, "stamps")) world.stamps = world.stamps.filter(function (s) { return s.dx === undefined ? !near(s.x, s.y - 12 * s.s) : M.bridgeDist(s, center) >= R; });
+    if (M.can(world, "names")) world.labels = world.labels.filter(function (l) { return !(Math.abs(l.y - p.y) < l.s && Math.abs(l.x - p.x) < l.s * l.text.length * 0.28); });
     var keep = function (path) { // conta tutto il tratto, non solo i suoi punti
       return !path.some(function (b, i) { return i && M.segDist(p.x, p.y, path[i - 1], b) < R; });
     };
-    world.rivers = world.rivers.filter(keep);
-    world.roads = world.roads.filter(keep);
+    if (M.can(world, "rivers")) world.rivers = world.rivers.filter(keep);
+    if (M.can(world, "roads")) world.roads = world.roads.filter(keep);
   }
 
   function apply(p, first, f) {
@@ -1009,6 +1036,10 @@
     e.preventDefault();
     var tool = hand ? "move" : rubber ? "erase" : opts.tool;
     var p = point(e);
+    // un livello bloccato o nascosto non si tocca
+    var layer = tool === "land" || tool === "sea" || GROUNDS[tool] || WATERS[tool] !== undefined ? "land" : tool === "river" ? "rivers" : tool === "road" ? "roads"
+      : tool === "name" ? "names" : tool === "realm" ? "realms" : tool === "move" || tool === "select" || tool === "erase" ? "" : "stamps";
+    if (layer && !M.can(world, layer)) { M.say("mg.layerStop"); return; }
     if (tool === "name") {
       openName(p, e);
       return;
@@ -1099,6 +1130,16 @@
   window.TFS_MAP_ED = {
     canvas: canvas, point: point, snapshot: snapshot, save: save, redraw: redraw,
     world: function () { return world; },
+    opts: function () { return opts; }, text: t, exportPng: exportPng,
+    closeFlyouts: function () { closeFlyouts(); },
+    setArt: function (art) {
+      opts.art = art;
+      opts.style = "color";
+      opts.styleSet = "1";
+      refresh();
+      redraw();
+      save();
+    },
     selecting: function () { return editing && !!world && opts.tool === "select" && !naming; },
     editLabel: function (label, e) { openName({ x: label.x, y: label.y }, e, label); }
   };
