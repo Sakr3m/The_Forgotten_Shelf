@@ -728,7 +728,7 @@ window.TFS_I18N.strings["de"] = {
   "info.bkMarkYes": "Die Markierung verlässt die alte Seite und kommt hierher.",
   "info.bkMarkNo": "Das Lesezeichen bleibt, wo es war.",
   "info.bkMarkAdd": "Ein Lesezeichen auf dieser Seite: eines pro Buch.",
-  "info.bkReadMode": "Das Buch ganz groß und sonst nichts. Mit Alt ziehst du es zur Seite.",
+  "info.bkReadMode": "Das Buch ganz groß und sonst nichts. Mit Alt ziehst du es zur Seite, mit Strg markierst du, wie weit du bist.",
   "info.bkResetPos": "Das Buch kehrt in die Bildschirmmitte zurück.",
   "info.bkMark": "Die markierte Seite, immer griffbereit.",
   "info.quotes": "Die Dialoge in “Anführungszeichen” oder «Guillemets».",

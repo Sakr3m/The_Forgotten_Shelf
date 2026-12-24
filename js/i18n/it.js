@@ -729,7 +729,7 @@ window.TFS_I18N.strings["it"] = {
   "info.bkMarkYes": "Il segno lascia la vecchia pagina e viene qui.",
   "info.bkMarkNo": "Il segnalibro resta dov'era.",
   "info.bkMarkAdd": "Un segnalibro su questa pagina: uno per libro.",
-  "info.bkReadMode": "Il libro grande e nient'altro. Con Alt lo trascini di lato.",
+  "info.bkReadMode": "Il libro grande e nient'altro. Con Alt lo trascini di lato, con Ctrl evidenzi il punto a cui sei arrivato.",
   "info.bkResetPos": "Il libro torna in mezzo allo schermo.",
   "info.bkMark": "La pagina che hai segnato, sempre a portata di mano.",
   "info.quotes": "I dialoghi tra “doppie linguette” o «caporali».",

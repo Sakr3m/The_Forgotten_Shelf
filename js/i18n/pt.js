@@ -728,7 +728,7 @@ window.TFS_I18N.strings["pt"] = {
   "info.bkMarkYes": "O marcador deixa a página antiga e vem para aqui.",
   "info.bkMarkNo": "O marcador fica onde estava.",
   "info.bkMarkAdd": "Um marcador nesta página: um por livro.",
-  "info.bkReadMode": "O livro grande e nada mais. Com Alt você o arrasta para o lado.",
+  "info.bkReadMode": "O livro grande e nada mais. Com Alt você o arrasta para o lado; com Ctrl marca até onde chegou.",
   "info.bkResetPos": "O livro volta para o meio da tela.",
   "info.bkMark": "A página que marcou, sempre à mão.",
   "info.quotes": "Os diálogos entre “aspas curvas” ou «angulares».",

@@ -728,7 +728,7 @@ window.TFS_I18N.strings["ko"] = {
   "info.bkMarkYes": "책갈피가 이전 페이지를 떠나 여기로 와요.",
   "info.bkMarkNo": "책갈피는 원래 자리에 남아요.",
   "info.bkMarkAdd": "이 페이지에 책갈피를. 책마다 하나씩이에요.",
-  "info.bkReadMode": "커다란 책만 남습니다. Alt 드래그로 책을 옆으로 옮깁니다.",
+  "info.bkReadMode": "커다란 책만 남습니다. Alt 드래그로 책을 옆으로 옮기고, Ctrl 드래그로 읽은 자리를 표시합니다.",
   "info.bkResetPos": "책이 화면 가운데로 돌아옵니다.",
   "info.bkMark": "표시해 둔 페이지를 언제든 바로.",
   "info.quotes": "대화는 “따옴표” 또는 «겹화살괄호»로.",

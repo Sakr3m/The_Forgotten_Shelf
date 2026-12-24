@@ -729,7 +729,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.bkMarkYes": "The mark leaves the old page and comes here.",
   "info.bkMarkNo": "The bookmark stays where it was.",
   "info.bkMarkAdd": "A bookmark on this page: one per book.",
-  "info.bkReadMode": "A big book and nothing else. Alt-drag slides it sideways.",
+  "info.bkReadMode": "A big book and nothing else. Alt-drag slides it sideways; Ctrl-drag highlights where you got to.",
   "info.bkResetPos": "The book goes back to the middle of the screen.",
   "info.bkMark": "The page you marked, always within reach.",
   "info.quotes": "Dialogue in “curly quotes” or «guillemets».",

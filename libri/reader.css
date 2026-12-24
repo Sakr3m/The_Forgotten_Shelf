@@ -440,3 +440,11 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 
 /* le pagine non si evidenziano, né trascinando né cliccando */
 .bk .bk__book { -webkit-user-select: none; user-select: none; }
+
+/* con Ctrl (Cmd) si evidenziano le parole per segnare il punto (handling.js) */
+.bk .bk__book.is-marking .bk__text,
+.bk .bk__book.is-marked .bk__text { -webkit-user-select: text; user-select: text; }
+.bk__book.is-zoom.is-marking,
+.bk__book.is-zoom.is-marking * { cursor: text; }
+.bk__book.is-zoom.is-marking button { pointer-events: none; } /* i pulsanti che voltano pagina coprono le parole */
+.bk__text ::selection { background: rgba(196, 160, 72, 0.4); }

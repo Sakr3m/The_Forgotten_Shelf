@@ -728,7 +728,7 @@ window.TFS_I18N.strings["es"] = {
   "info.bkMarkYes": "La marca deja la otra página y viene aquí.",
   "info.bkMarkNo": "El marcapáginas se queda donde estaba.",
   "info.bkMarkAdd": "Un marcapáginas en esta página: uno por libro.",
-  "info.bkReadMode": "El libro en grande y nada más. Con Alt lo arrastras de lado.",
+  "info.bkReadMode": "El libro en grande y nada más. Con Alt lo arrastras de lado; con Ctrl resaltas hasta dónde has llegado.",
   "info.bkResetPos": "El libro vuelve al centro de la pantalla.",
   "info.bkMark": "La página que marcaste, siempre a mano.",
   "info.quotes": "Los diálogos entre “comillas inglesas” o «latinas».",
