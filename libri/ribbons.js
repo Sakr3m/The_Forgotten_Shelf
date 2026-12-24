@@ -67,7 +67,7 @@ window.TFS_RIBBONS = function (book) {
   function dot(kind, left) { // kind: "shape", "colour", "opacity" o "remove" (la X)
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "bk__dot bk__dot--" + kind + (left ? " bk__dot--left" : "");
+    b.className = "bk__knob bk__knob--" + kind + (left ? " bk__knob--left" : "");
     var key = { shape: "bk.markShape", colour: "bk.markColour", opacity: "bk.markOpacity", remove: "bk.markRemove" }[kind];
     b.setAttribute("data-i18n-label", key);
     b.setAttribute("aria-label", tr(key));
@@ -145,13 +145,13 @@ window.TFS_RIBBONS = function (book) {
     var r = from.getBoundingClientRect();
     pick.style.left = r.left + r.width / 2 + "px"; // il perno del ventaglio è il centro del pallino
     pick.style.top = r.top + r.height / 2 + "px";
-    spread(book.classList.contains("is-zoom") ? 90 : from.classList.contains("bk__dot--left") ? 180 : 0);
+    spread(book.classList.contains("is-zoom") ? 90 : from.classList.contains("bk__knob--left") ? 180 : 0);
     pick.show();
   }
 
   // un clic fuori chiude soltanto: non volta pagina e non esce dalla Modalità lettura
   document.addEventListener("click", function (e) {
-    if (!pick.open || pick.contains(e.target) || (e.target.closest && e.target.closest(".bk__dot"))) return;
+    if (!pick.open || pick.contains(e.target) || (e.target.closest && e.target.closest(".bk__knob"))) return;
     close();
     e.stopPropagation();
   }, true);

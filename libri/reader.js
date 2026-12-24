@@ -528,7 +528,7 @@ window.TFS_BOOK = function (o) {
     if (high > last() && !board) { show(next); return; }
     var front = rightOf(low);
     var behind = board ? rearBoard.cloneNode(true) : leftOf(high);
-    if (behind.querySelector) Array.prototype.forEach.call(behind.querySelectorAll("button:not(.bk__ribbon):not(.bk__dot), [id]"), function (n) { n.remove(); });
+    if (behind.querySelector) Array.prototype.forEach.call(behind.querySelectorAll("button:not(.bk__ribbon):not(.bk__knob), [id]"), function (n) { n.remove(); });
 
     if (board) {
       // l'ultima pagina gira insieme al piatto posteriore
@@ -549,7 +549,7 @@ window.TFS_BOOK = function (o) {
 
   book.addEventListener("click", function (e) {
     if (!o.active()) return;
-    var spot = e.target.closest(".bk__dot");
+    var spot = e.target.closest(".bk__knob");
     if (spot) {
       if (spot.getAttribute("data-kind") === "remove") askRemove();
       else if (!busy) ribbons.open(spot);

@@ -308,7 +308,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 
 /* i tre pallini a metà nastro, a 100 px l'uno dall'altro: in alto (o a destra) le forme, in mezzo i colori, poi l'opacità.
    Sono fratelli del nastro, con z-index: stanno sopra il pulsante che volta pagina */
-.bk__dot {
+.bk__knob {
   position: absolute;
   z-index: 1;
   left: 0.52083vw;
@@ -319,7 +319,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   border: 0;
   cursor: pointer;
 }
-.bk__dot::before {
+.bk__knob::before {
   content: "";
   position: absolute;
   inset: 0.26042vw; /* pallino di 10 px in un'area di 20 */
@@ -328,28 +328,28 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.bk__dot:hover::before,
-.bk__dot:focus-visible::before { transform: scale(1.5); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 0.52083vw rgb(var(--t-halo-rgb)); }
-.bk__dot--shape { top: calc(50% - 9.24479vw); }
-.bk__dot--colour { top: calc(50% - 4.03646vw); }
-.bk__dot--opacity { top: calc(50% + 1.17188vw); }
-.bk__dot--left { left: auto; right: 1.04167vw; }
+.bk__knob:hover::before,
+.bk__knob:focus-visible::before { transform: scale(1.5); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 0.52083vw rgb(var(--t-halo-rgb)); }
+.bk__knob--shape { top: calc(50% - 9.24479vw); }
+.bk__knob--colour { top: calc(50% - 4.03646vw); }
+.bk__knob--opacity { top: calc(50% + 1.17188vw); }
+.bk__knob--left { left: auto; right: 1.04167vw; }
 
 /* la X alla base: 20 px, a 15 px dalla fine del nastro */
-.bk__dot--remove { top: calc(100% - 5.72917vw); }
-.bk__dot--remove::before { inset: 0; background: rgba(0, 0, 0, 0.65); border: 2px solid var(--tool); box-sizing: border-box; box-shadow: none; }
-.bk__dot--remove:hover::before,
-.bk__dot--remove:focus-visible::before { transform: none; box-shadow: 0 0 0.52083vw rgb(var(--t-halo-rgb)); }
-.bk__dot--remove svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--tool); stroke-width: 2; stroke-linecap: round; }
-.bk__book.is-zoom .bk__dot { top: 0.78125vw; right: auto; }
-.bk__book.is-zoom .bk__dot--shape { left: 18.75vw; }
-.bk__book.is-zoom .bk__dot--colour { left: 13.54167vw; }
-.bk__book.is-zoom .bk__dot--opacity { left: 8.33333vw; }
-.bk__book.is-zoom .bk__dot--shape.bk__dot--left { left: 13.07292vw; }
-.bk__book.is-zoom .bk__dot--colour.bk__dot--left { left: 7.86458vw; }
-.bk__book.is-zoom .bk__dot--opacity.bk__dot--left { left: 2.65625vw; }
-.bk__book.is-zoom .bk__dot--remove { left: 2.86458vw; }             /* 55 px */
-.bk__book.is-zoom .bk__dot--remove.bk__dot--left { left: 18.54167vw; } /* 356 px: la base è a destra */
+.bk__knob--remove { top: calc(100% - 5.72917vw); }
+.bk__knob--remove::before { inset: 0; background: rgba(0, 0, 0, 0.65); border: 2px solid var(--tool); box-sizing: border-box; box-shadow: none; }
+.bk__knob--remove:hover::before,
+.bk__knob--remove:focus-visible::before { transform: none; box-shadow: 0 0 0.52083vw rgb(var(--t-halo-rgb)); }
+.bk__knob--remove svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--tool); stroke-width: 2; stroke-linecap: round; }
+.bk__book.is-zoom .bk__knob { top: 0.78125vw; right: auto; }
+.bk__book.is-zoom .bk__knob--shape { left: 18.75vw; }
+.bk__book.is-zoom .bk__knob--colour { left: 13.54167vw; }
+.bk__book.is-zoom .bk__knob--opacity { left: 8.33333vw; }
+.bk__book.is-zoom .bk__knob--shape.bk__knob--left { left: 13.07292vw; }
+.bk__book.is-zoom .bk__knob--colour.bk__knob--left { left: 7.86458vw; }
+.bk__book.is-zoom .bk__knob--opacity.bk__knob--left { left: 2.65625vw; }
+.bk__book.is-zoom .bk__knob--remove { left: 2.86458vw; }             /* 55 px */
+.bk__book.is-zoom .bk__knob--remove.bk__knob--left { left: 18.54167vw; } /* 356 px: la base è a destra */
 
 /* il ventaglio: il riquadro è solo il perno (grande zero, senza sfondo), le scelte si aprono ad arco */
 .bk__pick {
