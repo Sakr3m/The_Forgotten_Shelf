@@ -510,16 +510,18 @@ window.TFS_BOOK = function (o) {
       anims.push(node.animate(frames(function (e) { return { transform: "rotateY(" + hinge(e) + "deg)" }; }), timing));
       a.shades.concat(b.shades).forEach(function (x) { darken(x, hinge); });
     } else {
-      var width = node.offsetWidth, w = width / STRIPS, parent = node;
+      // strisce larghe un numero intero di pixel (l'ultima prende il resto), se no a fine giro il testo si sposta di un pixel o due
+      var width = node.offsetWidth, w = Math.floor(width / STRIPS), parent = node;
       for (var i = 0; i < STRIPS; i++) {
         (function (i) {
           var strip = el("div", "bk__strip" + (i === STRIPS - 1 ? " bk__strip--edge" : ""));
           strip.style.left = (i ? w : 0) + "px";
-          strip.style.width = w + "px";
+          var edge = i === STRIPS - 1, own = edge ? width - i * w : w;
+          strip.style.width = own + "px";
           var a = face(front.cloneNode(true), false), b = face(behind.cloneNode(true), true);
           a.wrap.style.width = b.wrap.style.width = width + "px";
           a.wrap.style.left = -i * w + "px";
-          b.wrap.style.left = -(width - (i + 1) * w - 1) + "px"; // il retro si legge dall'altra parte
+          b.wrap.style.left = -(width - i * w - own - (edge ? 0 : 1)) + "px"; // il retro si legge dall'altra parte
           strip.appendChild(a.node);
           strip.appendChild(b.node);
           parent.appendChild(strip);

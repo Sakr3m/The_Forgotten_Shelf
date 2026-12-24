@@ -183,7 +183,6 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__face--back .bk__wrap { box-shadow: inset -2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45); }
 
 /* la carta che si piega: ogni striscia è attaccata a quella prima e ne mostra il suo pezzo di pagina */
-.bk__turn--curl { right: 0.52083vw; }
 .bk__strip {
   position: absolute;
   top: 0;
@@ -264,10 +263,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   width: 1.04167vw;
   height: calc(100% - 0.78125vw); /* 735 px (col libro alto 770): 15 meno del foglio */
 }
-.bk__ribbon--left { left: auto; right: 1.04167vw; }
-/* il foglio di sinistra è alto 2 px in più e comincia 1 px prima: stessa punta e stessa lunghezza di quello di destra */
-.bk__inside .bk__ribbon,
-.bk__face--back .bk__ribbon { top: -3.07292vw; height: calc(100% - 0.88542vw); }
+.bk__ribbon--left { left: auto; right: 0.52083vw; }
 
 .bk__mark {
   top: -2.60417vw; /* 50 px */
@@ -275,7 +271,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   width: 1.04167vw;
   height: 3.125vw; /* fino al bordo dei fogli */
 }
-.bk__mark.is-left { left: -2.08333vw; }
+.bk__mark.is-left { left: -1.5625vw; }
 
 .bk__ribbon:hover,
 .bk__mark:hover { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
@@ -321,7 +317,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__knob:focus-visible { outline: 2px solid var(--t-bright); }
 .bk__knob svg { width: 0.52083vw; height: 0.52083vw; fill: none; stroke: var(--bm-edge); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8)); }
 @media (hover: none) { .bk__knob { opacity: 1; } } /* sui telefoni non c'è il mouse: resta visibile */
-.bk__knob--left { left: auto; right: 1.04167vw; }
+.bk__knob--left { left: auto; right: 0.52083vw; }
 
 @media (prefers-reduced-motion: reduce) {
   .bk__add,

@@ -187,12 +187,13 @@
   right: 0.52083vw; /* 10 px: lo spessore che si vede a destra */
 }
 
-/* Prima pagina: rientra di 10 px dentro il piatto posteriore */
+/* Pagine a libro aperto: 430 x 750 tutte e due (e il foglio che gira), se no a fine giro il testo fa uno scatto.
+   A destra la prima pagina rientra di 20 px dal piatto posteriore */
 .bk__leaf {
   top: 0.52083vw;
   bottom: 0.52083vw;
   left: 0;
-  right: 0.52083vw;
+  right: 1.04167vw;
 }
 
 .bk__flip {
@@ -382,7 +383,7 @@
 .bk__menu { display: none; }
 
 /* ----- Interno del libro ----- */
-.bk__inside,
+.bk__inside > .bk__slot,
 .bk__leaf {
   color: var(--ink);
   background: var(--stain), var(--grain), var(--paper);
@@ -391,9 +392,16 @@
 
 .bk__inside {
   transform: rotateY(180deg);
-  border: 0.52083vw solid var(--cover); /* il bordo di pelle attorno al risguardo, alto come la pagina di destra */
-  border-right-width: 0;              /* verso la costola niente bordo */
+  background: var(--cover);
   border-radius: 0.52083vw 0.3125vw 0.3125vw 0.52083vw;
+}
+
+/* il risguardo dentro il bordo di pelle di 10 px (verso la costola niente bordo). Non è un "border": quello il browser
+   lo arrotonda a 9 px e la pagina di sinistra veniva più larga e più alta di quella di destra */
+.bk__inside > .bk__slot {
+  top: 0.52083vw;
+  bottom: 0.52083vw;
+  left: 0.52083vw;
   box-shadow: inset -2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45);
 }
 
