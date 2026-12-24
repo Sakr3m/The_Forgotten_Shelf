@@ -313,6 +313,10 @@ window.TFS_BOOK = function (o) {
   }
   function rightOf(s) { return s > 1 ? textPage(2 * s - 2) : frontPage(); }
 
+  // anche sul retro, a libro finito: "prima pagina" verso la costola (lì a destra), "copertina" verso il bordo
+  rearBoard.appendChild(dot("bk__nav bk__nav--first", "first", "bk.first"));
+  rearBoard.appendChild(dot("bk__nav bk__nav--cover", "cover", "bk.cover"));
+
   function fill(slot, node) { slot.textContent = ""; slot.appendChild(node); }
 
   /* ---------- segnalibro ---------- */

@@ -419,16 +419,24 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   position: absolute;
   left: 0;
   right: 1.5625vw;
-  bottom: 3.125vw;
+  bottom: 2.86458vw; /* 55 px */
   margin: 0;
   text-align: center;
   font-family: "Cormorant Garamond", var(--serif);
   font-weight: 700;
   font-size: 0.78125vw;
+  line-height: 1.30208vw; /* 25 px, quanto i pallini ai lati */
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--tool);
 }
+
+/* i due pallini per tornare indietro: in riga con la scritta, a 15 px dal filetto, del colore dei fregi */
+.bk__rear-board .bk__nav { bottom: 2.86458vw; color: var(--tool); opacity: 0.55; }
+.bk__rear-board .bk__nav:hover,
+.bk__rear-board .bk__nav:focus-visible { opacity: 1; }
+.bk__rear-board .bk__nav--cover { left: 2.08333vw; }  /* 40 px */
+.bk__rear-board .bk__nav--first { right: 3.38542vw; } /* 65 px: a destra c'è anche la curva del dorso */
 
 .bk__rear-open { z-index: 1; }
 
