@@ -412,7 +412,7 @@ window.TFS_RIBBONS = function (book) {
   document.addEventListener("click", function (e) {
     if (!box.hidden && !box.contains(e.target) && !panel.contains(e.target)) openShapes(false);
   }, true);
-  preview.addEventListener("click", function () { openShapes(true); });
+  preview.addEventListener("click", function () { openShapes(!shapesOpen, true); }); // ripremuto: richiude senza cambiare forma
   window.addEventListener("resize", function () { openShapes(false); });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape" || !shapesOpen) return;
