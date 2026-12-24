@@ -114,6 +114,7 @@ window.TFS_INFO_TIPS = [
   ["[data-var=\"tree:palm\"]", "mgvTreePalm", true],
   ["[data-var=\"volcano:active\"]", "mgvVolcanoActive", true],
   ["[data-var=\"volcano:dormant\"]", "mgvVolcanoDormant", true],
+  ["#mg-v-elem [data-value=\"seavolcano\"]", "mgvSeaVolcano", true],
   ["#mg-water", "mgWater", true],
   ["[data-value=\"woodland\"]", "mgWoodland", true],
   ["[data-var=\"mountain:cap\"]", "mgvMountainCap", true],

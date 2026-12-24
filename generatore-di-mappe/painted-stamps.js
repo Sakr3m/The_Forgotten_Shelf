@@ -508,33 +508,42 @@ window.TFS_MAP = window.TFS_MAP || {};
       stroke(g, [[a, b], [a, b - 9]], "#4c6128", 1);
     }
   }
-  // stessa roccia e stessa mano dei monti (due versanti, canaloni, piede sfumato), con la bocca spalancata in cima
+  // stessa roccia e stessa mano dei monti (due versanti, canaloni, piede sfumato), con la bocca spalancata in cima.
+  // Sta in piedi anche da solo: fianchi che si allargano verso il basso e un piede tondo che sfuma nel terreno
   function volcano(g, v, snow, kind) {
     var asleep = kind === "dormant";
     var tone = asleep ? ["rgba(184,150,112,1)", "rgba(140,108,78,0.95)", "rgba(94,68,48,1)", "rgba(80,60,42,0.95)"]
       : ["rgba(168,118,88,1)", "rgba(122,80,60,0.95)", "rgba(72,44,34,1)", "rgba(62,40,32,0.95)"];
     var r = M.rng(v + 61);
     var lipL = [-10, -40], lipR = [10, -41];
-    var left = jag(r, [-34, 3], lipL, 4, 8), right = jag(r, lipR, [35, 4], 4, 8);
-    var spine = jag(r, [1, -37], [7 + r() * 5, 5], 3, 10);
+    var left = jag(r, [-48, 5], [-23, -14], 3, 6).concat(jag(r, [-23, -14], lipL, 3, 6).slice(1));
+    var right = jag(r, lipR, [24, -13], 3, 6).concat(jag(r, [24, -13], [50, 6], 3, 6).slice(1));
+    var spine = jag(r, [1, -37], [7 + r() * 5, 10], 3, 10);
+    var end = spine[spine.length - 1];
+    var footL = jag(r, end, [-26, 12], 2, 6).concat(jag(r, [-26, 12], [-48, 5], 2, 5).slice(1));
+    var footR = jag(r, [50, 6], [29, 13], 2, 5).concat(jag(r, [29, 13], end, 2, 6).slice(1));
     function fade(a, b) {
-      var grad = g.createLinearGradient(0, -40, 0, 7);
+      var grad = g.createLinearGradient(0, -40, 0, 14);
       grad.addColorStop(0, a);
-      grad.addColorStop(0.65, b);
+      grad.addColorStop(0.55, b);
       grad.addColorStop(1, b.replace(/[\d.]+\)$/, "0)"));
       return grad;
     }
-    shadow(g, 17, 3, 32, 7, 0.26);
-    fill(g, left.concat(spine, [[-4, 6]]), fade(tone[0], tone[1]));
-    fill(g, spine.concat(right.slice().reverse()), fade(tone[2], tone[3]));
+    // la falda di detriti attorno al piede: lo lega al terreno
+    var skirt = asleep ? "rgba(128,102,70," : "rgba(58,44,38,";
+    oval(g, 2, 5, 58, 13, skirt + "0.16)");
+    oval(g, 2, 4, 48, 10, skirt + "0.2)");
+    shadow(g, 22, 4, 38, 8, 0.22);
+    fill(g, left.concat(spine, footL), fade(tone[0], tone[1]));
+    fill(g, spine.concat(footR.slice().reverse(), right.slice().reverse()), fade(tone[2], tone[3]));
     // canaloni che scendono dalla bocca
-    [[-7, -37, -25, -2], [-3, -36, -12, 1], [2, -36, -2, 2], [5, -37, 17, 1], [8, -39, 28, -1]].forEach(function (c, i) {
+    [[-7, -37, -34, 3], [-3, -36, -17, 7], [2, -36, -3, 8], [5, -37, 23, 7], [8, -39, 39, 3]].forEach(function (c, i) {
       var line = jag(r, [c[0], c[1]], [c[2], c[3]], 3, 8);
-      stroke(g, line, "rgba(48,28,18,0.55)", 1.1);
-      if (i < 3) stroke(g, line.map(function (q) { return [q[0] - 1.4, q[1]]; }), "rgba(238,208,170,0.4)", 0.8);
+      stroke(g, line.slice(0, -1), "rgba(48,28,18,0.5)", 1.1);
+      if (i < 3) stroke(g, line.slice(0, -2).map(function (q) { return [q[0] - 1.4, q[1]]; }), "rgba(238,208,170,0.4)", 0.8);
     });
-    stroke(g, left.slice(2), "rgba(46,26,16,0.85)", 1.1);
-    stroke(g, right.slice(0, -2), "rgba(46,26,16,0.85)", 1.1);
+    stroke(g, left.slice(3), "rgba(46,26,16,0.8)", 1.1);
+    stroke(g, right.slice(0, -3), "rgba(46,26,16,0.8)", 1.1);
     // la bocca: parete di fondo, interno buio, orlo davanti rotto
     var back = jag(r, lipL, lipR, 3, 6).map(function (q, i, all) { return [q[0], q[1] - Math.sin(Math.PI * i / (all.length - 1)) * 4]; });
     var front = jag(r, lipL, lipR, 3, 5).map(function (q, i, all) { return [q[0], q[1] + Math.sin(Math.PI * i / (all.length - 1)) * 4]; });
@@ -544,7 +553,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       oval(g, 0, -40, 6, 1.9, "#4d8a9a");
       oval(g, -1.5, -40.4, 2.5, 0.7, "rgba(210,240,245,0.6)");
       stroke(g, front, tone[0], 1.6);
-      [[-22, 3], [-13, 5], [19, 5], [27, 3]].forEach(function (q) { leafTree(g, q[0], q[1], 0.45, true, snow > 0.5 ? 1 : 0); });
+      [[-34, 6], [-20, 9], [27, 10], [39, 7]].forEach(function (q) { leafTree(g, q[0], q[1], 0.45, true, snow > 0.5 ? 1 : 0); });
       return;
     }
     oval(g, 0, -40, 8, 5, "rgba(255,140,30,0.35)");
@@ -564,6 +573,23 @@ window.TFS_MAP = window.TFS_MAP || {};
     });
     stroke(g, [[-5, -42], [-3, -45]], "rgba(255,170,60,0.8)", 1);
     stroke(g, [[5, -43], [7, -47]], "rgba(255,170,60,0.7)", 1);
+  }
+  // il vulcano sottomarino non si vede: acqua chiara che ribolle, schiuma ad anelli e un filo di vapore
+  function seavolcano(g, v) {
+    var r = M.rng(v + 17);
+    oval(g, 0, 0, 34, 16, "rgba(120,205,200,0.22)");
+    oval(g, 0, 0, 24, 11, "rgba(150,225,212,0.3)");
+    oval(g, 0, 0, 13, 6, "rgba(215,248,232,0.45)");
+    [[30, 14, 26, 2.4, 0.55], [19, 8.5, 18, 2.8, 0.75], [8, 3.6, 12, 3.2, 0.9]].forEach(function (ring) {
+      for (var i = 0; i < ring[2]; i++) {
+        var a = (i + r() * 0.8) / ring[2] * Math.PI * 2, size = ring[3] * (0.45 + r() * 0.8);
+        oval(g, Math.cos(a) * ring[0] * (0.88 + r() * 0.24), Math.sin(a) * ring[1] * (0.88 + r() * 0.24), size, size * 0.62, "rgba(240,252,250," + ring[4] + ")");
+      }
+    });
+    for (var b = 0; b < 9; b++) oval(g, (r() - 0.5) * 22, -r() * 13, 1 + r() * 1.8, 1 + r() * 1.6, "rgba(255,255,255,0.85)");
+    [[0, -14, 5, 0.6], [3, -22, 6.5, 0.45], [8, -30, 7.5, 0.3]].forEach(function (c) {
+      oval(g, c[0], c[1], c[2], c[2] * 0.75, "rgba(236,242,244," + c[3] + ")");
+    });
   }
   function belltower(g) {
     house(g, 8, 3, 24, 12, "#a8492f");
@@ -670,7 +696,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   }
 
   var DRAW = { bridge: span, hill: hill, temple: temple, ruins: ruins, stones: stones, camp: camp, cave: cave, mine: mine, mill: mill,
-    lighthouse: lighthouse, ship: ship, port: port, serpent: serpent, dunes: dunes, swamp: swamp, volcano: volcano, belltower: belltower, village: village, city: city, castle: castle,
+    lighthouse: lighthouse, ship: ship, port: port, serpent: serpent, dunes: dunes, swamp: swamp, volcano: volcano, seavolcano: seavolcano, belltower: belltower, village: village, city: city, castle: castle,
     mountain: range, forest: forest,
     tree: function (g, v, snow, kind) {
       if (kind === "palm") { palm(g, -5, 0, 1.15); palm(g, 6, 3, 0.85); return; }
@@ -698,7 +724,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   function footSpots(w, s) {
     var r = M.rng(s.v + 7), out = [];
     for (var i = 0; i < 6; i++) {
-      var a = r() * 6.283, d = (30 + r() * 20) * s.s, x = s.x + Math.cos(a) * d, y = s.y + 4 + Math.abs(Math.sin(a)) * d * 0.45, size = (0.3 + r() * 0.3) * s.s;
+      var a = r() * 6.283, d = (s.t === "volcano" ? 46 + r() * 20 : 30 + r() * 20) * s.s, x = s.x + Math.cos(a) * d, y = s.y + 4 + Math.abs(Math.sin(a)) * d * 0.45, size = (0.3 + r() * 0.3) * s.s;
       var tree = s.t === "mountain" && s.k !== "arid" && r() < (s.k === "cap" ? 0.3 : 0.7);
       if (M.heightAt(w, x, y) >= M.SEA + 0.02) out.push({ x: x, y: y, size: size, tree: tree });
     }

@@ -336,14 +336,14 @@ window.TFS_MAP = window.TFS_MAP || {};
     // il vulcano: più grande degli altri monti, dentro una catena e con la sua conca di cenere libera tutt'attorno
     if (nature) volcano();
     function volcano() {
-      var best = null, score = 0;
+      var best = null, score = 0, alone = r() < 0.5; // a volte in mezzo ai monti, a volte per conto suo
       for (var i = 0; i < 2500; i++) {
         var x = 100 + r() * (w.W - 200), y = 110 + r() * (w.H - 180);
         if (M.heightAt(w, x, y) < SEA || cellDist(x, y) < 15 || !clear(x, y, 35)) continue;
         if (w.rivers.some(function (rv) { return rv.some(function (p) { return Math.hypot(p[0] - x, p[1] - y) < 65; }); })) continue;
         var near = w.stamps.filter(function (s) { return s.t === "mountain" && Math.hypot(s.x - x, s.y - y) < 170; }).length;
-        var mark = Math.min(near, 12) + r();
-        if (near && mark > score) { score = mark; best = [x, y]; }
+        var mark = alone ? (near ? 0.5 : 1) + r() : Math.min(near, 12) + r();
+        if (mark > score) { score = mark; best = [x, y]; }
       }
       if (!best) return;
       var room = { mountain: 1, hill: 1, forest: 1, tree: 1 };
@@ -414,6 +414,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       }
     }
     if (nature) atSea("serpent", 1 + (r() < 0.5 ? 1 : 0), 1.1);
+    if (nature && r() < 0.6) atSea("seavolcano", 1, 1.1);
     if (built) atSea("ship", 1 + (r() < 0.5 ? 1 : 0), 1);
 
     // strade tra i luoghi e ponti dove scavalcano un fiume (roadnet.js)

@@ -119,6 +119,14 @@ window.TFS_MAP = window.TFS_MAP || {};
       lines(g, [[-3, -29, -6, -17, -2, -10], [3, -28, 6, -18]]);
       lines(g, [[-1, -40, -5, -46, -1, -52, -5, -58], [6, -40, 10, -47, 6, -54]]);
     },
+    seavolcano: function (g, c) {
+      [[24, 10], [14, 5.5], [5, 2]].forEach(function (q) {
+        g.beginPath();
+        g.ellipse(0, 0, q[0], q[1], 0, 0, Math.PI * 2);
+        g.stroke();
+      });
+      lines(g, [[-3, -8, -6, -15, -3, -20], [4, -8, 7, -14, 4, -21, 7, -26]]);
+    },
     camp: function (g, c) {
       poly(g, [-22, 2, -11, -18, 0, 2], c.roof, c.ink);
       poly(g, [-2, 4, 10, -20, 22, 4], c.fill, c.ink);
@@ -292,8 +300,8 @@ window.TFS_MAP = window.TFS_MAP || {};
   };
 
   M.STAMPS = Object.keys(draw);
-  M.AFLOAT = { ship: true, bridge: true, port: true, serpent: true }; // possono stare sull'acqua
-  M.SEA_ONLY = { ship: true, serpent: true };   // stanno solo in mare: se sotto arriva la terra spariscono
+  M.AFLOAT = { ship: true, bridge: true, port: true, serpent: true, seavolcano: true }; // possono stare sull'acqua
+  M.SEA_ONLY = { ship: true, serpent: true, seavolcano: true };   // stanno solo in mare: se sotto arriva la terra spariscono
   M.COASTAL = { bridge: true, port: true };     // restano dove sono anche se la costa cambia
 
   // Ponte tirato a mano: (x, y) è il centro, (dx, dy) mezzo percorso. Un impalcato con le assi, i parapetti e i quattro pilastrini
