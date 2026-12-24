@@ -5,17 +5,34 @@
 window.TFS_RIBBONS = function (book) {
   var KEY = "tfs.bk.markStyle";
   var SHAPES = ["tail", "point", "lines", "cord", "stitch", "clasp", "twin", "plain"];
-  // "cover" è il colore del libro (quello di partenza), le tinte del sito (prima fila) e le semplici (seconda)
-  var COLOURS = { cover: "#2b1a4a", gold: "#c9a227", bronze: "#8c5a2b", ivory: "#e4d3a8", white: "#f8f8f8", green: "#1f4a3a", red: "#7a1420", black: "#0d0d0f" };
+  // "cover" è il colore del libro (quello di partenza), poi le tinte del sito; ogni altro colore si prende dalla barra
+  var COLOURS = { cover: "#2b1a4a", gold: "#c9a227", bronze: "#8c5a2b", ivory: "#e4d3a8" };
+  // le tappe della barra, dal bianco al nero; ogni tratto è lungo 100
+  var STOPS = ["#ffffff", "#ff0000", "#ffff00", "#00ff00", "#00ffff", "#0000ff", "#ff00ff", "#000000"];
   var BOOK_COLOUR = { custode: "void" }; // il nome del colore di ogni libro (data-cover)
-  var LIGHT = { ivory: true, white: true }; // le tinte chiare hanno il filetto scuro, se no sulla carta spariscono
-
   function colourKey(name) { return "bk.colour." + (name === "cover" ? BOOK_COLOUR[book.getAttribute("data-cover")] : name); }
+  // choice.colour è il nome di una tinta qui sopra oppure un "#rrggbb" preso dalla barra
+  function isFree(value) { return /^#[0-9a-f]{6}$/.test(value); }
+  function ink(value) { return isFree(value) ? value : COLOURS[value]; }
+  function parts(hex) { return [1, 3, 5].map(function (i) { return parseInt(hex.slice(i, i + 2), 16); }); }
+  // il colore in un punto della barra, e il punto della barra più vicino a un colore
+  function barColour(at) {
+    var i = Math.min(Math.floor(at / 100), STOPS.length - 2), t = at / 100 - i, a = parts(STOPS[i]), b = parts(STOPS[i + 1]);
+    return "#" + a.map(function (x, k) { var v = Math.round(x + (b[k] - x) * t); return (v < 16 ? "0" : "") + v.toString(16); }).join("");
+  }
+  function barAt(value) {
+    var want = parts(value), best = 0, gap = Infinity;
+    for (var at = 0; at <= (STOPS.length - 1) * 100; at++) {
+      var d = parts(barColour(at)).reduce(function (sum, x, k) { return sum + (x - want[k]) * (x - want[k]); }, 0);
+      if (d < gap) { gap = d; best = at; }
+    }
+    return best;
+  }
   var choice = { shape: "tail", colour: "cover", opacity: "100" };
   try {
     var saved = JSON.parse(window.localStorage.getItem(KEY)) || {};
     if (SHAPES.indexOf(saved.shape) >= 0) choice.shape = saved.shape;
-    if (COLOURS[saved.colour]) choice.colour = saved.colour;
+    if (COLOURS[saved.colour] || isFree(saved.colour)) choice.colour = saved.colour;
     var op = Math.round(Number(saved.opacity));
     if (op >= 10 && op <= 100) choice.opacity = String(op);
   } catch (e) { /* restano quelli di partenza */ }
@@ -88,6 +105,7 @@ window.TFS_RIBBONS = function (book) {
   var panel = document.getElementById("bk-mk");  // le opzioni del segnalibro, al loro posto
   var marker = document.getElementById("bk-marker");
   var range = document.getElementById("bk-mk-range");
+  var hue = document.getElementById("bk-mk-hue");
   var grids = { shape: document.getElementById("bk-mk-shape"), colour: document.getElementById("bk-mk-colour") };
 
   function save() { try { window.localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) { /* ignora */ } }
@@ -95,7 +113,8 @@ window.TFS_RIBBONS = function (book) {
   // il nome sotto la griglia: la scelta toccata oppure, a riposo, quella in uso
   function caption(kind, name) {
     var node = document.getElementById("bk-mk-" + kind + "-name");
-    var key = kind === "colour" ? colourKey(name || choice[kind]) : "bk." + kind + "." + (name || choice[kind]);
+    var value = name || choice[kind];
+    var key = kind === "colour" ? colourKey(isFree(value) ? "custom" : value) : "bk." + kind + "." + value;
     node.setAttribute("data-i18n", key);
     node.textContent = tr(key);
   }
@@ -124,12 +143,16 @@ window.TFS_RIBBONS = function (book) {
     });
   }
 
-  function edge(name) { return LIGHT[name] ? "#8a6a1f" : "var(--tool)"; }
+  // le tinte chiare hanno il filetto scuro, se no sulla carta spariscono
+  function edge(value) {
+    var c = parts(ink(value));
+    return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] > 170 ? "#8a6a1f" : "var(--tool)";
+  }
 
   function paintPanel() {
     // il riquadro sta fuori dal libro: il colore dei fregi va letto e passato come valore
     panel.style.setProperty("--tool", getComputedStyle(book).getPropertyValue("--tool"));
-    panel.style.setProperty("--bm", COLOURS[choice.colour]);
+    panel.style.setProperty("--bm", ink(choice.colour));
     panel.style.setProperty("--bm-edge", edge(choice.colour));
     Object.keys(grids).forEach(function (kind) {
       Array.prototype.forEach.call(grids[kind].children, function (b) {
@@ -145,13 +168,16 @@ window.TFS_RIBBONS = function (book) {
       });
       caption(kind);
     });
+    var now = ink(choice.colour);
+    if (barColour(Number(hue.value)) !== now) hue.value = String(barAt(now));
+    hue.setAttribute("aria-valuetext", now.toUpperCase());
     range.value = choice.opacity;
     range.setAttribute("aria-valuetext", choice.opacity + "%");
     document.getElementById("bk-mk-value").textContent = choice.opacity + "%";
   }
 
   function apply() {
-    book.style.setProperty("--bm", COLOURS[choice.colour]);
+    book.style.setProperty("--bm", ink(choice.colour));
     book.style.setProperty("--bm-edge", edge(choice.colour));
     book.style.setProperty("--bm-op", choice.opacity / 100);
     if (!panel.hidden) paintPanel();
@@ -170,6 +196,12 @@ window.TFS_RIBBONS = function (book) {
   panel.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); toggle(false); marker.focus({ preventScroll: true }); }
     else if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.stopPropagation(); // sulla riga dell'opacità non sfogliano
+  });
+  hue.addEventListener("input", function () {
+    choice.colour = barColour(Number(hue.value));
+    save();
+    apply();
+    redraw();
   });
   range.addEventListener("input", function () {
     choice.opacity = range.value;

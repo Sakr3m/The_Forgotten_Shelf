@@ -847,4 +847,11 @@
 .bk__range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1.04167vw; height: 1.04167vw; margin-top: calc(1px - 0.52083vw); border: 2px solid var(--t-light); border-radius: 50%; background: #0d0c10; box-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.6); }
 .bk__range::-moz-range-thumb { box-sizing: border-box; width: 1.04167vw; height: 1.04167vw; border: 2px solid var(--t-light); border-radius: 50%; background: #0d0c10; box-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.6); }
 .bk__range:focus-visible { outline: 1px dashed var(--t-light); }
+
+/* la barra dei colori: dal bianco al nero passando per tutte le tinte; il cursore prende il colore scelto */
+.bk__range--hue { margin-top: 1.04167vw; }
+.bk__range--hue::-webkit-slider-runnable-track { height: 0.52083vw; border-radius: 0.26042vw; background: linear-gradient(90deg, #fff, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #000); box-shadow: 0 0 0 2px var(--t-edge); }
+.bk__range--hue::-moz-range-track { height: 0.52083vw; border-radius: 0.26042vw; background: linear-gradient(90deg, #fff, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #000); box-shadow: 0 0 0 2px var(--t-edge); }
+.bk__range--hue::-webkit-slider-thumb { margin-top: -0.26042vw; background: var(--bm); }
+.bk__range--hue::-moz-range-thumb { background: var(--bm); }
 @media (prefers-reduced-motion: reduce) { .bk__mk { animation: none; } }
