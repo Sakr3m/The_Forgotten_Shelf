@@ -32,6 +32,10 @@ window.TFS_MAP = window.TFS_MAP || {};
       ["broad", "vBroad", '<path d="M12 3a6.500 6.500 0 1 0 .1 0M12 16v5"/>'],
       ["pine", "vPine", '<path d="M12 3l6 13H6zM12 16v5"/>'],
       ["palm", "vPalm", '<path d="M11 21c2-5 2-9 0-12M11 9c-3-3-6-2-8 1M11 9c3-4 7-3 9 1M11 9c-1-4 1-6 4-6"/>']],
+    bridge: [
+      ["stone", "vStone", '<path d="M2 17c4-11 16-11 20 0M7 17c2-5 8-5 10 0M2 10h20"/>'],
+      ["wood", "vWood", '<path d="M2 11h20M2 15h20M6 11v10M12 11v10M18 11v10"/>'],
+      ["rope", "vRope", '<path d="M4 6v13M20 6v13M4 8c5 8 11 8 16 0M4 13c5 7 11 7 16 0M9 14v4M15 14v4"/>']],
     volcano: [
       ["active", "vActive", '<path d="M3 20l6-11h6l6 11zM12 6V2M8 6L6 3M16 6l2-3"/>'],
       ["dormant", "vDormant", '<path d="M3 20l6-11 3 2 3-2 6 11z"/>']]

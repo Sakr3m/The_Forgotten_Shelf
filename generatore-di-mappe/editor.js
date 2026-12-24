@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1" };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", density: "one" };
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
@@ -276,7 +276,7 @@
   var WATERS = { w_sea: 0, w_deep: 1, w_clear: 2, w_ice: 3, w_murk: 4 }; // i pennelli dell'acqua (world.water)
   var waterBtn = document.getElementById("mg-water");
   var waterIcon = waterBtn.innerHTML;
-  var flyouts = [[groundBtn, document.getElementById("mg-grounds")], [waterBtn, document.getElementById("mg-waters")], [addBtn, document.getElementById("mg-fly")], [document.getElementById("mg-sizebtn"), document.getElementById("mg-sizes")]];
+  var flyouts = [[groundBtn, document.getElementById("mg-grounds")], [waterBtn, document.getElementById("mg-waters")], [addBtn, document.getElementById("mg-fly")], [document.getElementById("mg-sizebtn"), document.getElementById("mg-sizes")], [document.getElementById("mg-density"), document.getElementById("mg-densities")]];
 
   // le scelte che descrivono la mappa seguono la mappa che si sta guardando
   function sync() {
@@ -689,6 +689,16 @@
   // ---------- strumenti sul canvas ----------
   var RADIUS = { s: 22, m: 45, l: 85 };
   var SCALE = { s: 0.75, m: 1.1, l: 1.7 };
+  var SEEDS = { mountain: 28, hill: 28, forest: 24, tree: 16, swamp: 42, dunes: 40 }; // gli elementi che si seminano, e a che distanza
+  // quanto è grande il tocco dello strumento in mano, in pixel dello schermo (0: non è un pennello)
+  M.brushRing(canvas, frame, function () {
+    var t = opts.tool, R = RADIUS[opts.size];
+    if (!editing || !world) return 0;
+    if (t === "erase") R *= 0.7;
+    else if (SEEDS[t]) R = opts.density === "one" ? 0 : R * 1.5;
+    else if (t !== "land" && t !== "sea" && !GROUNDS[t] && WATERS[t] === undefined) return 0;
+    return R * view.z * canvas.getBoundingClientRect().width / world.W;
+  });
   var drag = null;
 
   function point(e) {
@@ -799,7 +809,7 @@
   // il ponte si tira: parte dove si preme e arriva dove si lascia, nella direzione del trascinamento. Un clic mette quello ad arco
   function bridge(p, first) {
     if (first) {
-      drag.stamp = { t: "bridge", x: Math.round(p.x), y: Math.round(p.y), s: SCALE[opts.size], v: 0 };
+      drag.stamp = { t: "bridge", x: Math.round(p.x), y: Math.round(p.y), s: SCALE[opts.size], v: 0, k: opts.v_bridge };
       world.stamps.push(drag.stamp);
       return;
     }
@@ -820,7 +830,7 @@
     if (M.SEA_ONLY[opts.tool] ? !wet : wet && !M.AFLOAT[opts.tool]) return;
     var s = { t: opts.tool, x: Math.round(p.x), y: Math.round(p.y), s: SCALE[opts.size], v: Math.floor(Math.random() * 1000) };
     if (M.VARIANTS[opts.tool]) s.k = opts["v_" + opts.tool];
-    if (["mountain", "forest", "hill", "tree", "swamp", "dunes"].indexOf(opts.tool) >= 0) {
+    if (SEEDS[opts.tool]) {
       s.x += Math.round((Math.random() - 0.5) * 10);
       s.s *= 0.85 + Math.random() * 0.3;
     }
@@ -890,9 +900,15 @@
       var list = tool === "river" ? world.rivers : world.roads;
       if (line.length > 1 && list.indexOf(line) < 0) list.push(line);
     } else {
-      var gap = { mountain: 28, hill: 28, forest: 24, tree: 16, swamp: 42, dunes: 40 }[tool];
+      var gap = SEEDS[tool];
       // montagne, colline, foreste, paludi e dune si "seminano" trascinando; gli edifici uno per clic
-      if (first || (gap && Math.hypot(p.x - drag.at.x, p.y - drag.at.y) > gap * SCALE[opts.size])) {
+      if (gap && opts.density !== "one") { // la semina: tanti insieme, sparsi nel cerchio del pennello
+        var R = RADIUS[opts.size] * 1.5;
+        if (first || Math.hypot(p.x - drag.at.x, p.y - drag.at.y) > R * 0.45) {
+          M.scatter(world.stamps, tool, p, R, gap * SCALE[opts.size], opts.density, stampAt);
+          drag.at = p;
+        }
+      } else if (first || (gap && Math.hypot(p.x - drag.at.x, p.y - drag.at.y) > gap * SCALE[opts.size])) {
         stampAt(p);
         drag.at = p;
       }

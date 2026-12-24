@@ -22,18 +22,29 @@
   }
 
   // quanto è grande davvero il disegno di un elemento: si disegna una volta da parte e si guardano i pixel
-  function shape(type) {
-    if (sizes[type]) return sizes[type];
+  function shape(s) {
+    var key = s.t + ":" + (s.k || "") + ":" + s.v % 15;
+    if (sizes[key]) return sizes[key];
     var c = document.createElement("canvas");
-    c.width = c.height = 160;
+    c.width = c.height = 200;
     var g = c.getContext("2d");
-    M.drawStamp(g, M.STYLES.ink, { t: type, x: 80, y: 100, s: 1, v: 0 });
-    var d = g.getImageData(0, 0, 160, 160).data, x1 = 160, y1 = 160, x2 = 0, y2 = 0;
-    for (var y = 0; y < 160; y++) for (var x = 0; x < 160; x++) {
-      if (d[(y * 160 + x) * 4 + 3] < 20) continue;
+    var one = { t: s.t, x: 100, y: 120, s: 1, v: s.v, k: s.k };
+    if (!M.drawThing(g, one)) M.drawStamp(g, M.STYLES.ink, one);
+    var d = g.getImageData(0, 0, 200, 200).data, x1 = 200, y1 = 200, x2 = 0, y2 = 0;
+    for (var y = 0; y < 200; y++) for (var x = 0; x < 200; x++) {
+      if (d[(y * 200 + x) * 4 + 3] < 90) continue;
       x1 = Math.min(x1, x); x2 = Math.max(x2, x + 1); y1 = Math.min(y1, y); y2 = Math.max(y2, y + 1);
     }
-    return (sizes[type] = { x1: x1 - 80, y1: y1 - 100, x2: x2 - 80, y2: y2 - 100 });
+    return (sizes[key] = { x1: x1 - 100, y1: y1 - 120, x2: x2 - 100, y2: y2 - 120 });
+  }
+  // il riquadro di un riquadro girato di `a` attorno a (x, y)
+  function turned(x, y, x1, y1, x2, y2, a) {
+    var cos = Math.cos(a || 0), sin = Math.sin(a || 0), xs = [], ys = [];
+    [[x1, y1], [x2, y1], [x1, y2], [x2, y2]].forEach(function (p) {
+      xs.push(x + p[0] * cos - p[1] * sin);
+      ys.push(y + p[0] * sin + p[1] * cos);
+    });
+    return { x1: Math.min.apply(null, xs), y1: Math.min.apply(null, ys), x2: Math.max.apply(null, xs), y2: Math.max.apply(null, ys) };
   }
 
   function bounds(o) {
@@ -44,14 +55,14 @@
     if (isLabel(o)) {
       measure.font = window.TFS_MAP_FONTS.font(o.f, o.s);
       var half = measure.measureText(o.text).width / 2;
-      return { x1: o.x - half, y1: o.y - o.s * 0.55, x2: o.x + half, y2: o.y + o.s * 0.55 };
+      return turned(o.x, o.y, -half, -o.s * 0.55, half, o.s * 0.55, o.r);
     }
     if (o.dx !== undefined) { // ponte tirato
       var m = 10 * o.s, ax = Math.abs(o.dx) + m, ay = Math.abs(o.dy) + m;
       return { x1: o.x - ax, y1: o.y - ay, x2: o.x + ax, y2: o.y + ay };
     }
-    var b = shape(o.t);
-    return { x1: o.x + b.x1 * o.s, y1: o.y + b.y1 * o.s, x2: o.x + b.x2 * o.s, y2: o.y + b.y2 * o.s };
+    var b = shape(o);
+    return turned(o.x, o.y, (o.f ? -b.x2 : b.x1) * o.s, b.y1 * o.s, (o.f ? -b.x1 : b.x2) * o.s, b.y2 * o.s, o.r);
   }
 
   function nearPath(path, p) {
@@ -167,8 +178,9 @@
 
   // i riquadri tratteggiati sopra la mappa (non finiscono nell'immagine scaricata); px = quanto vale un pixel dello schermo
   function draw(g, px) {
-    if (!E.selecting()) return;
+    if (!E.selecting()) { watcher(0); return; }
     prune();
+    watcher(chosen.length);
     function frame(r, pad) {
       [["#14100a", 3, []], ["#f2cf6b", 1.5, [6, 4]]].forEach(function (s) {
         g.strokeStyle = s[0];
@@ -182,5 +194,11 @@
     if (drag && drag.box) frame(rect(drag.from, drag.to), 0);
   }
 
-  window.TFS_MAP_SEL = { down: down, draw: draw, clear: function () { chosen = []; drag = null; }, count: function () { return chosen.length; } };
+  var watcher = function () {};
+  window.TFS_MAP_SEL = {
+    down: down, draw: draw, clear: function () { chosen = []; drag = null; }, count: function () { return chosen.length; },
+    list: function () { prune(); return chosen.slice(); },
+    set: function (list) { chosen = list; },
+    watch: function (fn) { watcher = fn; }
+  };
 })();

@@ -48,7 +48,12 @@ window.TFS_MAP = window.TFS_MAP || {};
     var tone = ROCK[kind] || ROCK.plain;
     var r = M.rng(v * 31 + 7);
     var top = [(r() - 0.5) * 12, -38 - r() * 16], L = [-25 - r() * 10, 2], R = [25 + r() * 11, 3];
-    var left = jag(r, L, top, 3, 11), right = jag(r, top, R, 3, 11);
+    // la sagoma: massiccio, guglia alta e stretta, dorsale larga e bassa, spianata (la mesa delle terre aride), gemelle
+    var shape = v % 5, rough = 11, flat = null;
+    if (shape === 1) { top[1] -= 9; L[0] *= 0.72; R[0] *= 0.72; rough = 13; }
+    if (shape === 2) { top[1] += 13; L[0] *= 1.3; R[0] *= 1.3; rough = 8; }
+    if (shape === 3 && kind === "arid") { top[1] += 14; flat = [top[0] + 13, top[1] + 1]; top[0] -= 9; rough = 5; }
+    var left = jag(r, L, top, 3, rough), right = flat ? [top].concat(jag(r, flat, R, 3, rough)) : jag(r, top, R, 3, rough);
     var spine = jag(r, top, [top[0] + 3 + r() * 9, 4], 3, 12);
     function fade(a, b) {
       var grad = g.createLinearGradient(0, top[1], 0, 5);
@@ -171,8 +176,18 @@ window.TFS_MAP = window.TFS_MAP || {};
   var ROOFS = ["#a8492f", "#94402b", "#b86a3a", "#7d4a33"];
   function village(g, v) {
     var r = M.rng(v + 11), list = [];
-    for (var i = 0; i < 7; i++) list.push([(r() - 0.5) * 36, (r() - 0.5) * 18, 7 + r() * 4, r()]);
-    list.sort(function (a, b) { return a[1] - b[1]; }).forEach(function (h) { house(g, h[0], h[1], h[2], h[2] * 0.55, ROOFS[Math.floor(h[3] * 4)]); });
+    var plan = v % 3; // 0 sparso, 1 lungo una via, 2 attorno alla piazza con la chiesa
+    for (var i = 0; i < 7; i++) {
+      var x = (r() - 0.5) * 36, y = (r() - 0.5) * 18;
+      if (plan === 1) { x = (i - 3) * 8 + (r() - 0.5) * 3; y = (i % 2 ? 7 : -5) + (i - 3) * 1.2; }
+      if (plan === 2) { x = Math.cos(i * 0.9 + 0.3) * 21; y = Math.sin(i * 0.9 + 0.3) * 12; }
+      list.push([x, y, 7 + r() * 4, r()]);
+    }
+    if (plan === 2) list.push([0, 1, 0, -1]);
+    list.sort(function (a, b) { return a[1] - b[1]; }).forEach(function (h) {
+      if (h[3] < 0) keep(g, h[0], h[1], 7, 19, "#7c2f22");
+      else house(g, h[0], h[1], h[2], h[2] * 0.55, ROOFS[Math.floor(h[3] * 4)]);
+    });
   }
   function walls(g, rx, ry, front) {
     var from = front ? 0 : Math.PI, n = 14, pts = [];
@@ -479,10 +494,93 @@ window.TFS_MAP = window.TFS_MAP || {};
         g.restore();
       }
     });
+    if (v % 5 === 4) { // due cime sorelle
+      g.save();
+      g.translate(v % 2 ? 17 : -17, -2);
+      g.scale(0.82, 0.82);
+      mountain(g, v * 7 + 1, snow, kind);
+      g.restore();
+    }
     mountain(g, v, snow, kind);
   }
 
-  var DRAW = { hill: hill, temple: temple, ruins: ruins, stones: stones, camp: camp, cave: cave, mine: mine, mill: mill,
+  // il ponte, di lungo `half*2` e girato di `a`: l'impalcato segue la direzione, piloni e archi scendono sempre in verticale
+  var SPAN = {
+    stone: { deck: "#d9c9a4", side: "#9c8560", dark: "#5a4830", rail: "#f1e5c6", w: 6.5, rise: 5, step: 20 },
+    wood: { deck: "#b0834f", side: "#6e4a28", dark: "#40290f", rail: "#d8ae72", w: 5.5, rise: 2, step: 13 },
+    rope: { deck: "#a87c4a", side: "#6e4a28", dark: "#3a2413", rail: "#d9c08c", w: 4, rise: -6, step: 9 }
+  };
+  function span(g, half, a, kind) {
+    var T = SPAN[kind] || SPAN.stone, cos = Math.cos(a), sin = Math.sin(a), nx = -sin, ny = cos;
+    if (ny < 0) { nx = -nx; ny = -ny; } // il lato "davanti" è quello verso chi guarda
+    var pieces = Math.max(2, Math.round(half * 2 / T.step)), n = pieces * 4;
+    function at(t, side, up) { // t da 0 a 1 lungo il ponte; side da -1 (dietro) a 1 (davanti); up = quanto si alza
+      var u = (t - 0.5) * 2 * half;
+      return [cos * u + nx * side * T.w, sin * u + ny * side * T.w - (up || 0) - Math.sin(Math.PI * t) * T.rise];
+    }
+    function edge(side, up, from, to) {
+      var out = [];
+      for (var i = from === undefined ? 0 : from; i <= (to === undefined ? n : to); i++) out.push(at(i / n, side, up));
+      return out;
+    }
+    var face = Math.abs(cos), deep = kind === "stone" ? 9 : 4;
+    // l'ombra sull'acqua
+    fill(g, edge(1, -deep - 4).concat(edge(-1, -deep - 4).reverse()), "rgba(15,20,25,0.25)");
+    if (kind !== "rope") { // i piloni, con la schiuma attorno
+      for (var p = 1; p < pieces; p++) {
+        var q = at(p / pieces, 0.6), foot = q[1] + deep + 5, width = kind === "stone" ? 4.5 : 1.8;
+        g.fillStyle = "rgba(225,238,232,0.55)";
+        g.beginPath();
+        g.ellipse(q[0], foot, width + 2.5, 2, 0, 0, Math.PI * 2);
+        g.fill();
+        fill(g, [[q[0] - width / 2, q[1]], [q[0] + width / 2, q[1]], [q[0] + width / 2, foot], [q[0] - width / 2, foot]], T.side);
+        stroke(g, [[q[0] - width / 2, q[1]], [q[0] - width / 2, foot]], T.dark, 0.8);
+      }
+    }
+    if (kind === "stone" && face > 0.25) { // il fianco con gli archi
+      fill(g, edge(1, 0).concat(edge(1, -deep).reverse()), T.side);
+      for (var s = 0; s < pieces; s++) {
+        var from = at((s + 0.16) / pieces, 1), to = at((s + 0.84) / pieces, 1), mid = at((s + 0.5) / pieces, 1);
+        g.fillStyle = "rgba(28,34,40,0.85)";
+        g.beginPath();
+        g.moveTo(from[0], from[1] + deep);
+        g.quadraticCurveTo(mid[0], mid[1] - 1, to[0], to[1] + deep);
+        g.fill();
+      }
+      stroke(g, edge(1, -deep), T.dark, 1);
+    } else if (kind === "wood") stroke(g, edge(1, -2.5), T.side, 3);
+    // l'impalcato
+    fill(g, edge(1, 0).concat(edge(-1, 0).reverse()), T.deck);
+    for (var k = 1; k < n; k += kind === "stone" ? 2 : 1) stroke(g, [at(k / n, -1), at(k / n, 1)], "rgba(60,40,18,0.35)", 0.7);
+    if (kind === "rope") { // corde tese fra i pali alle due rive
+      [-1, 1].forEach(function (side) {
+        var rope = [];
+        for (var i = 0; i <= n; i++) rope.push(at(i / n, side, 9 - Math.sin(Math.PI * i / n) * 3.5));
+        for (i = 2; i < n; i += 3) stroke(g, [at(i / n, side), rope[i]], "rgba(70,48,22,0.8)", 0.7);
+        stroke(g, rope, T.rail, 1.3);
+        [0, 1].forEach(function (t) { stroke(g, [at(t, side), at(t, side, 12)], T.dark, 2.6); });
+      });
+      return;
+    }
+    [-1, 1].forEach(function (side) { // parapetti
+      var up = kind === "stone" ? 3 : 4.5;
+      if (kind === "stone") fill(g, edge(side, up).concat(edge(side, 0).reverse()), side > 0 ? "#c4b08a" : "#b09b74");
+      else for (var i = 0; i <= pieces; i++) stroke(g, [at(i / pieces, side), at(i / pieces, side, up)], T.dark, 1.6);
+      stroke(g, edge(side, up), T.rail, 1.4);
+      stroke(g, edge(side, 0), T.dark, 0.7);
+    });
+    if (kind === "stone") { // i quattro cippi alle testate
+      [0, 1].forEach(function (t) {
+        [-1, 1].forEach(function (side) {
+          var c = at(t, side);
+          fill(g, [[c[0] - 2.2, c[1] + 1], [c[0] - 2.2, c[1] - 6], [c[0] + 2.2, c[1] - 6], [c[0] + 2.2, c[1] + 1]], "#e3d3ad");
+          stroke(g, [[c[0] - 2.2, c[1] + 1], [c[0] - 2.2, c[1] - 6], [c[0] + 2.2, c[1] - 6], [c[0] + 2.2, c[1] + 1]], T.dark, 0.6);
+        });
+      });
+    }
+  }
+
+  var DRAW = { bridge: span, hill: hill, temple: temple, ruins: ruins, stones: stones, camp: camp, cave: cave, mine: mine, mill: mill,
     lighthouse: lighthouse, ship: ship, port: port, serpent: serpent, dunes: dunes, swamp: swamp, volcano: volcano, belltower: belltower, village: village, city: city, castle: castle,
     mountain: range, forest: forest,
     tree: function (g, v, snow, kind) {
@@ -590,10 +688,6 @@ window.TFS_MAP = window.TFS_MAP || {};
     list.forEach(function (s) { if (s.t === "mountain" || s.t === "volcano") foothills(g, w, s); });
     list.forEach(function (s) {
       var fn = DRAW[s.t];
-      if (!fn) { // il ponte: il disegno di sempre
-        M.drawStamp(g, P, s);
-        return;
-      }
       M.drawThing(g, s, snowy(w, s));
     });
     g.restore();
@@ -605,6 +699,13 @@ window.TFS_MAP = window.TFS_MAP || {};
       if (!fn) return false;
       g.save();
       g.translate(s.x, s.y);
+      if (s.t === "bridge") { // tirato a mano (centro e mezzo percorso) o messo con un clic
+        g.scale(s.s, s.s);
+        if (s.dx !== undefined) span(g, Math.hypot(s.dx, s.dy) / s.s, Math.atan2(s.dy, s.dx), s.k);
+        else span(g, 24, (s.r || 0) * (s.f ? -1 : 1), s.k);
+        g.restore();
+        return true;
+      }
       if (s.r) g.rotate(s.r);
       g.scale(s.f ? -s.s : s.s, s.s);
       fn(g, s.v, snow || 0, s.k);

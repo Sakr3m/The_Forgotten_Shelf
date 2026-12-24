@@ -541,6 +541,14 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__fly--grounds { grid-template-columns: repeat(3, calc(100 * var(--v))); left: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); }
 .mg__vars { z-index: 3; padding-top: calc(15 * var(--v)); padding-bottom: calc(40 * var(--v)); }
 #mg-sizes { right: calc(215 * var(--v)); top: calc(53 * var(--v)); }
+#mg-densities { right: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); grid-template-columns: repeat(4, calc(100 * var(--v))); }
+.mg__dots path { stroke-width: 2.6; }
+/* la colonna per trasformare quello che è scelto: sta tra la mappa e i pulsanti di destra, senza coprire il foglio */
+.mg__xform { position: absolute; right: calc(170 * var(--v)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: calc(40 * var(--v)); }
+.mg__xform[hidden] { display: none; }
+/* il cerchio del pennello sotto il mouse */
+.mg__ring { position: absolute; left: 0; top: 0; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45); pointer-events: none; box-sizing: border-box; }
+.mg__ring[hidden] { display: none; }
 
 /* menu aperto: solo il bordo chiaro, così non sembra scelto insieme allo strumento in uso */
 .mg__rail .mg__pal[aria-expanded="true"] { opacity: 1; color: var(--t-bright); border-color: var(--t-light); }

@@ -132,9 +132,13 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.font = window.TFS_MAP_FONTS.font(l.f, l.s); // il carattere scelto per quel nome (senza scelta: Cormorant, come prima)
       g.lineWidth = l.s / 4.5;
       g.strokeStyle = c.halo;
-      g.strokeText(l.text, l.x, l.y);
+      g.save();
+      g.translate(l.x, l.y);
+      if (l.r) g.rotate(l.r);
+      g.strokeText(l.text, 0, 0);
       g.fillStyle = c.text;
-      g.fillText(l.text, l.x, l.y);
+      g.fillText(l.text, 0, 0);
+      g.restore();
     });
 
     if (M.showCompass !== false) compass(g, c, w.W - 92, w.H - 92);
