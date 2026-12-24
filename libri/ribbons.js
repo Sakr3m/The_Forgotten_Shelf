@@ -4,6 +4,7 @@
 
 window.TFS_RIBBONS = function (book) {
   var KEY = "tfs.bk.markStyle";
+  var OPEN_KEY = "tfs.bk.markOpen"; // l'interruttore resta com'era anche ricaricando la pagina
   var SHAPES = ["tail", "point", "lines", "cord", "stitch", "clasp", "twin", "plain"];
   // "cover" è il colore del libro (quello di partenza), poi le tinte del sito; ogni altro colore si prende dalla barra
   var COLOURS = { cover: "#2b1a4a", gold: "#c9a227", bronze: "#8c5a2b", ivory: "#e4d3a8" };
@@ -187,6 +188,7 @@ window.TFS_RIBBONS = function (book) {
     list.forEach(function (n) { n.hidden = open; });
     panel.hidden = !open;
     marker.setAttribute("aria-pressed", String(open));
+    try { window.localStorage.setItem(OPEN_KEY, open ? "1" : "0"); } catch (e) { /* ignora */ }
     if (open) paintPanel();
   }
 
@@ -209,6 +211,7 @@ window.TFS_RIBBONS = function (book) {
     apply();
   });
   apply();
+  try { if (window.localStorage.getItem(OPEN_KEY) === "1") toggle(true); } catch (e) { /* resta spento */ }
 
   return { paint: paint, stubs: stubs, removeButton: removeButton, onChange: function (fn) { redraw = fn; } };
 };
