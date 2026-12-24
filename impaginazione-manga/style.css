@@ -144,7 +144,7 @@
 .im__help { display: none; position: absolute; left: 0; right: 0; bottom: calc(10 * var(--v)); margin: 0; text-align: center; pointer-events: none; font: italic 400 calc(20 * var(--v)) "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); color: rgba(var(--t-text-rgb), 0.8); }
 .im.is-full .im__help { display: block; }
 /* il foglio ingrandito si allarga fino a qui, senza finire sotto le colonne e i pulsanti d'angolo */
-.im.is-full .im__board { height: calc(100% - 75 * var(--v)); width: calc(100% - 750 * var(--v)); margin: calc(20 * var(--v)) auto 0; }
+.im.is-full .im__board { height: calc(100% - 75 * var(--v)); width: calc(100% - 900 * var(--v)); margin: calc(20 * var(--v)) auto 0; }
 .im.is-entered.is-swapping .im__stage, .im.is-entered.is-swapping .im__opts { transition: opacity 0.5s ease; pointer-events: none; }
 .im.is-entered.is-swapping.is-out .im__stage, .im.is-entered.is-swapping.is-out .im__opts { opacity: 0; }
 #im-colorbtn circle { stroke: currentColor; stroke-width: 1; }
