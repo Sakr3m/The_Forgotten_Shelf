@@ -5,7 +5,12 @@
 window.TFS_RIBBONS = function (book) {
   var KEY = "tfs.bk.markStyle";
   var SHAPES = ["tail", "point", "lines", "cord", "stitch", "clasp", "twin", "plain"];
-  var COLOURS = { cover: "var(--cover)", red: "#7a1420", green: "#1f4d34", blue: "#1d3266", purple: "#46245f", gold: "#8a6a1f", black: "#101014", teal: "#14525a" };
+  // "cover" è il colore del libro (quello di partenza), le tinte del sito (prima fila) e le semplici (seconda)
+  var COLOURS = { cover: "#2b1a4a", gold: "#c9a227", bronze: "#8c5a2b", ivory: "#e4d3a8", white: "#f8f8f8", green: "#1f4a3a", red: "#7a1420", black: "#0d0d0f" };
+  var BOOK_COLOUR = { custode: "void" }; // il nome del colore di ogni libro (data-cover)
+  var LIGHT = { ivory: true, white: true }; // le tinte chiare hanno il filetto scuro, se no sulla carta spariscono
+
+  function colourKey(name) { return "bk.colour." + (name === "cover" ? BOOK_COLOUR[book.getAttribute("data-cover")] : name); }
   var choice = { shape: "tail", colour: "cover", opacity: "100" };
   try {
     var saved = JSON.parse(window.localStorage.getItem(KEY)) || {};
@@ -90,7 +95,7 @@ window.TFS_RIBBONS = function (book) {
   // il nome sotto la griglia: la scelta toccata oppure, a riposo, quella in uso
   function caption(kind, name) {
     var node = document.getElementById("bk-mk-" + kind + "-name");
-    var key = "bk." + kind + "." + (name || choice[kind]);
+    var key = kind === "colour" ? colourKey(name || choice[kind]) : "bk." + kind + "." + (name || choice[kind]);
     node.setAttribute("data-i18n", key);
     node.textContent = tr(key);
   }
@@ -103,8 +108,9 @@ window.TFS_RIBBONS = function (book) {
       b.className = "bk__pal bk__choice";
       b.setAttribute("role", "radio");
       b.setAttribute("data-name", name);
-      b.setAttribute("data-i18n-label", "bk." + kind + "." + name);
-      b.setAttribute("aria-label", tr("bk." + kind + "." + name));
+      var key = kind === "colour" ? colourKey(name) : "bk." + kind + "." + name;
+      b.setAttribute("data-i18n-label", key);
+      b.setAttribute("aria-label", tr(key));
       if (kind === "colour") b.innerHTML = '<span class="bk__chip"></span>';
       b.addEventListener("click", function () {
         choice[kind] = name;
@@ -118,17 +124,18 @@ window.TFS_RIBBONS = function (book) {
     });
   }
 
-  // il riquadro sta fuori dal libro: il colore della copertina va letto e passato come valore
-  function ink(name) { return name === "cover" ? getComputedStyle(book).getPropertyValue("--cover").trim() : COLOURS[name]; }
+  function edge(name) { return LIGHT[name] ? "#8a6a1f" : "var(--tool)"; }
 
   function paintPanel() {
-    ["--cover", "--tool"].forEach(function (v) { panel.style.setProperty(v, getComputedStyle(book).getPropertyValue(v)); });
-    panel.style.setProperty("--bm", ink(choice.colour));
+    // il riquadro sta fuori dal libro: il colore dei fregi va letto e passato come valore
+    panel.style.setProperty("--tool", getComputedStyle(book).getPropertyValue("--tool"));
+    panel.style.setProperty("--bm", COLOURS[choice.colour]);
+    panel.style.setProperty("--bm-edge", edge(choice.colour));
     Object.keys(grids).forEach(function (kind) {
       Array.prototype.forEach.call(grids[kind].children, function (b) {
         var name = b.getAttribute("data-name");
         b.setAttribute("aria-checked", String(choice[kind] === name));
-        if (kind === "colour") b.firstChild.style.background = ink(name);
+        if (kind === "colour") b.firstChild.style.background = COLOURS[name];
         else {
           var keep = choice.shape; // la punta di ogni modello, nel colore scelto
           choice.shape = name;
@@ -145,6 +152,7 @@ window.TFS_RIBBONS = function (book) {
 
   function apply() {
     book.style.setProperty("--bm", COLOURS[choice.colour]);
+    book.style.setProperty("--bm-edge", edge(choice.colour));
     book.style.setProperty("--bm-op", choice.opacity / 100);
     if (!panel.hidden) paintPanel();
   }

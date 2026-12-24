@@ -291,7 +291,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__mark:focus-visible,
 .bk__tab:focus-visible { outline: 2px solid var(--t-bright); }
 
-/* il disegno: stoffa del colore scelto, filetto del colore dei fregi */
+/* il disegno: stoffa del colore scelto, filetto del colore dei fregi (scuro sulle tinte chiare) */
 .bk__shape { display: block; width: 100%; height: 100%; overflow: hidden; }
 .bk__ribbon .bk__shape,
 .bk__mark .bk__shape,
@@ -299,12 +299,12 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__ribbon .bk__shape--h,
 .bk__book.is-zoom .bk__ribbon .bk__shape--v { display: none; }
 .bk__book.is-zoom .bk__ribbon .bk__shape--h { display: block; }
-.bk__cloth { fill: var(--bm, var(--cover)); stroke: var(--tool); stroke-width: 2; stroke-linejoin: round; }
-.bk__thread { fill: none; stroke: var(--tool); stroke-width: 2; }
-.bk__metal { fill: var(--tool); stroke: var(--tool); stroke-width: 2; }
-.bk__hole { fill: #08080b; stroke: var(--tool); stroke-width: 2; }
-.bk__cord-edge { fill: none; stroke: var(--tool); stroke-width: 8; }
-.bk__cord { fill: none; stroke: var(--bm, var(--cover)); stroke-width: 4; }
+.bk__cloth { fill: var(--bm); stroke: var(--bm-edge); stroke-width: 2; stroke-linejoin: round; }
+.bk__thread { fill: none; stroke: var(--bm-edge); stroke-width: 2; }
+.bk__metal { fill: var(--bm-edge); stroke: var(--bm-edge); stroke-width: 2; }
+.bk__hole { fill: #08080b; stroke: var(--bm-edge); stroke-width: 2; }
+.bk__cord-edge { fill: none; stroke: var(--bm-edge); stroke-width: 8; }
+.bk__cord { fill: none; stroke: var(--bm); stroke-width: 4; }
 
 /* la X alla base del nastro: 20 px, a 15 px dalla fine. È sorella del nastro, con z-index: sta sopra il pulsante che volta pagina */
 .bk__knob {
