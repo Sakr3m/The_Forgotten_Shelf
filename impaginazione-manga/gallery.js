@@ -165,7 +165,9 @@
 
   // ---------- lati delle due colonne ----------
   page.classList.toggle("is-flipped", read(SIDE_KEY) === "1");
-  document.getElementById("im-side").addEventListener("click", function () {
+  // lo stesso scambio dalla schermata di base e dal banco
+  each("#im-side, #im-side2", function (b) { b.addEventListener("click", swap); });
+  function swap() {
     write(SIDE_KEY, page.classList.toggle("is-flipped") ? "1" : "0");
-  });
+  }
 })();

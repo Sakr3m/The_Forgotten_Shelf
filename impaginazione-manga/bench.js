@@ -19,12 +19,13 @@
     lastSel = key || null;
     if (forced) return forced;
     if (tool === "draw") return "draw";
+    if (tool === "shape") return "shape";
     if (tool === "pan" || tool === "image") return "image";
     if (tool === "select") return balloon() ? "balloon" : panel() ? "panel" : "page";
     return "page";
   }
 
-  // ---------- i comandi: [è acceso?, si può?, fai] ----------
+  // ---------- i comandi: [è acceso? (null = è un'azione), si può?, fai] ----------
   function change(fn) { // una modifica alla tavola che si può annullare
     ED.snapshot();
     fn();
@@ -79,12 +80,12 @@
         change(function () { if (value) p.fx = newEffect(value); else delete p.fx; });
       }];
       case "flevel": return [p && p.fx && p.fx.d === +value, !!(p && p.fx), function () { change(function () { p.fx.d = +value; }); }];
-      case "addtail": return [false, !!(b && b.tail && (b.tails || []).length < 3), function () {
+      case "addtail": return [null, !!(b && b.tail && (b.tails || []).length < 3), function () {
         change(function () {
           b.tails = (b.tails || []).concat([[b.x + 90 - 60 * (b.tails || []).length, b.y + b.h / 2 + 70]]);
         });
       }];
-      case "deltail": return [false, !!(b && b.tails), function () {
+      case "deltail": return [null, !!(b && b.tails), function () {
         change(function () { b.tails.pop(); if (!b.tails.length) delete b.tails; });
       }];
       case "join": return [b && b.join, !!(b && b.tail), function () { flag(b, "join"); }];
@@ -95,8 +96,8 @@
       case "steady": return [o.steady === +value, true, function () { o.steady = +value; ED.sync(); }];
       case "vis": return [layer(value) !== 1, true, function () { setLayer(value, 1); }];
       case "lock": return [layer(value) === 2, true, function () { setLayer(value, 2); }];
-      case "copy": return [false, !!ED.selection(), ED.copy];
-      case "paste": return [false, ED.clipboard(), ED.paste];
+      case "copy": return [null, !!ED.selection(), ED.copy];
+      case "paste": return [null, ED.clipboard(), ED.paste];
     }
   }
   function parts(b) { var q = b.getAttribute("data-act").split(":"); return command(q[0], q[1] || ""); }
@@ -159,7 +160,8 @@
     all("[data-act]").forEach(function (b) {
       var c = parts(b);
       b.disabled = !c[1];
-      b.setAttribute("aria-pressed", !!(c[1] && c[0]));
+      if (c[0] === null) b.removeAttribute("aria-pressed"); // le azioni restano accese
+      else b.setAttribute("aria-pressed", !!(c[1] && c[0]));
     });
     Object.keys(sliders).forEach(function (id) {
       var s = sliders[id], input = el(id), v;

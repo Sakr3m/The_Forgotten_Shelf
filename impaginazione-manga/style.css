@@ -90,8 +90,8 @@
 .im.is-flipped .im__opts--right { left: calc(50 * var(--v)); }
 .im.is-flipped .im__pals, .im.is-flipped .im__askbtns { flex-direction: row-reverse; }
 
-#im-side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
-.im.is-flipped #im-side svg { transform: scaleX(-1); } /* la freccia guarda sempre verso l'esterno */
+#im-side, #im-side2 { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
+.im.is-flipped #im-side svg, .im.is-flipped #im-side2 svg { transform: scaleX(-1); } /* la freccia guarda sempre verso l'esterno */
 
 /* freccia del verso di lettura */
 .im__to-left, #im-dir.is-rtl .im__to-right { display: none; }

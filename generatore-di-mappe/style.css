@@ -557,6 +557,11 @@ html:not(.fonts-loading) .mg__r .mg__l {
 #mg-rail.has-menu .mg__pal.is-on:not(:hover):not(:focus-visible),
 #mg-rail #mg-layers.is-on:not([aria-expanded="true"]):not(:hover):not(:focus-visible) { box-shadow: none; }
 
+/* stessa regola degli altri banchi: resta acceso (bordo compreso) solo lo strumento scelto o il menu aperto */
+#mg-rail .mg__pal:not([aria-pressed="true"]):not(.is-on):not([aria-expanded="true"]):not(:hover):not(:focus-visible),
+#mg-rail.has-menu .mg__pal[aria-pressed="true"]:not(:hover):not(:focus-visible),
+#mg-rail.has-menu .mg__pal.is-on:not(:hover):not(:focus-visible),
+#mg-rail #mg-layers.is-on:not([aria-expanded="true"]):not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); }
 .mg.is-editing .mg__rail { display: flex; }
 .mg__group { display: contents; }
 

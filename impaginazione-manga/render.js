@@ -74,6 +74,18 @@
     if (far <= 24) return [a, b];
     return simplify(list.slice(0, at + 1)).slice(0, -1).concat(simplify(list.slice(at)));
   }
+  // le forme di base, iscritte nel riquadro trascinato
+  function basic(kind, x, y, w, h) {
+    var sides = { pentagon: 5, hexagon: 6, ellipse: 32 }[kind];
+    if (kind === "rect") return rect(x, y, w, h).pts;
+    if (kind === "triangle") return [[x + w / 2, y], [x + w, y + h], [x, y + h]];
+    if (kind === "diamond") return [[x + w / 2, y], [x + w, y + h / 2], [x + w / 2, y + h], [x, y + h / 2]];
+    if (kind === "trapezoid") return [[x + w * 0.2, y], [x + w * 0.8, y], [x + w, y + h], [x, y + h]];
+    var turn = kind === "hexagon" ? 0 : -Math.PI / 2, raw = [];
+    for (var i = 0; i < sides; i++) raw.push([Math.cos(turn + i * 2 * Math.PI / sides), Math.sin(turn + i * 2 * Math.PI / sides)]);
+    var r = bounds(raw);
+    return raw.map(function (p) { return [Math.round(x + (p[0] - r.x) / r.w * w), Math.round(y + (p[1] - r.y) / r.h * h)]; });
+  }
   function shape(trace, limit) {
     if (trace.length < 3) return null;
     var turn = 0, best = 0;
@@ -430,5 +442,5 @@
     if (hide.text !== 1) balloons(g, pg.balloons);
   }
 
-  window.TFS_MANGA = { W: W, H: H, gaps: gaps, width: width, unturn: unturn, NAMES: NAMES, template: template, shape: shape, split: split, path: path, bounds: bounds, page: page, BRUSHES: BRUSHES, BALLOONS: BALLOONS, TAILED: TAILED };
+  window.TFS_MANGA = { W: W, H: H, gaps: gaps, width: width, unturn: unturn, NAMES: NAMES, template: template, basic: basic, shape: shape, split: split, path: path, bounds: bounds, page: page, BRUSHES: BRUSHES, BALLOONS: BALLOONS, TAILED: TAILED };
 })();

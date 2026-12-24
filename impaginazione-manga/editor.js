@@ -21,7 +21,7 @@
   var assets = {};  // id -> dati dell'immagine (data:...)
   var images = {};  // id -> Image pronta da disegnare
   // strumenti: select (vignette e balloon), pan (solo immagini), shape, cut, draw, image (carica nelle vignette vuote)
-  var tool = "select", sel = null, drag = null, undo = [], redo = [], penSeen = 0;
+  var tool = "select", form = "free", sel = null, drag = null, undo = [], redo = [], penSeen = 0;
   var fingers = {}, pinch = null, reach = 28; // dita appoggiate, ingrandimento a due dita, quanto vicino bisogna toccare una maniglia
   var hand = false, space = false, over = false; // "Sposta foglio" acceso, barra spaziatrice giù, mouse sulla tela
   var brush = "pencil", ink = "#000000";
@@ -149,7 +149,7 @@
     if (sel && sel.panel) {
       M.path(g, sel.panel.pts);
       g.stroke();
-      if (tool === "select") sel.panel.pts.forEach(handle);
+      if (tool === "select" && sel.panel.pts.length <= 12) sel.panel.pts.forEach(handle); // i cerchi non hanno angoli da tirare
       if (tool === "select" && sel.panel.fx && sel.panel.fx.k !== "speed") handle([sel.panel.fx.x, sel.panel.fx.y]);
     }
     if (sel && sel.balloon) {
@@ -161,8 +161,8 @@
       if (b.tail) handle(b.tail);
       (b.tails || []).forEach(handle);
     }
-    if (drag && (drag.cut || drag.trace)) {
-      var line = drag.trace || [drag.from, drag.to];
+    if (drag && (drag.cut || drag.trace || drag.box)) {
+      var line = drag.trace || (drag.box ? outline(drag.from, drag.to) : [drag.from, drag.to]);
       g.setLineDash([16, 10]);
       g.beginPath();
       line.forEach(function (q, i) { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); });
@@ -192,6 +192,7 @@
     handButton.disabled = V.zoom() <= 1;
     handButton.setAttribute("aria-pressed", hand);
     each("button[data-tool]", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === tool); });
+    each("[data-shape]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-shape") === form); });
     each("[data-brush]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-brush") === brush); });
     each("[data-ink]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-ink") === ink); });
     // tratto e colore si accendono solo con il disegno
@@ -351,7 +352,7 @@
       for (i = 0; b && b.tails && i < b.tails.length; i++) if (near(p, b.tails[i])) return { kind: "tail", b: b, i: i };
       if (sel && sel.panel && sel.panel.fx && sel.panel.fx.k !== "speed" && near(p, [sel.panel.fx.x, sel.panel.fx.y])) return { kind: "focus", panel: sel.panel };
       if (b && near(p, [b.x + b.w / 2, b.y + b.h / 2])) return { kind: "size", b: b };
-      if (sel && sel.panel) {
+      if (sel && sel.panel && sel.panel.pts.length <= 12) {
         for (i = 0; i < sel.panel.pts.length; i++) if (near(p, sel.panel.pts[i])) return { kind: "corner", panel: sel.panel, i: i };
       }
       for (i = locked("text") ? -1 : cur().balloons.length - 1; i >= 0; i--) {
@@ -435,7 +436,7 @@
       drag = { id: e.pointerId, kind: hit.kind, hit: hit, at: p, start: p, moved: false, hand: side };
     } else if (now === "shape") {
       sel = null;
-      drag = { id: e.pointerId, trace: [p] };
+      drag = form === "free" ? { id: e.pointerId, trace: [p] } : { id: e.pointerId, box: true, from: p, to: p };
     } else if (now === "cut") {
       sel = null;
       drag = { id: e.pointerId, cut: true, from: p, to: p };
@@ -511,6 +512,7 @@
       });
     }
     else if (drag.trace) drag.trace.push(p);
+    else if (drag.box) drag.to = p;
     else if (drag.cut) {
       var a = drag.from;
       // quasi orizzontale o quasi verticale: si raddrizza
@@ -589,8 +591,22 @@
     save();
   }
 
-  function draw(trace) {
-    var pts = M.shape(trace, wide());
+  // il contorno della forma che si sta trascinando, richiuso
+  function outline(a, b) {
+    var pts = M.basic(form, Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]));
+    return pts.concat([pts[0]]);
+  }
+  // un tocco senza trascinare mette la forma in una misura comoda
+  function dropShape(a, b) {
+    var w = Math.abs(b[0] - a[0]), h = Math.abs(b[1] - a[1]), x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]);
+    if (w < 20 && h < 20) { w = h = 360; x = a[0] - 180; y = a[1] - 180; }
+    else if (w < 60 || h < 60) return;
+    x = Math.max(0, Math.min(wide() - w, x));
+    y = Math.max(0, Math.min(M.H - h, y));
+    add(M.basic(form, x, y, Math.min(w, wide()), Math.min(h, M.H)));
+  }
+  function draw(trace) { add(M.shape(trace, wide())); }
+  function add(pts) {
     if (!pts || cur().panels.length >= 60) return;
     snapshot();
     cur().panels.push({ pts: pts });
@@ -609,6 +625,7 @@
     drag = null;
     if (d.cut) cut(d.from, d.to);
     else if (d.trace) draw(d.trace);
+    else if (d.box) dropShape(d.from, d.to);
     else if (d.stroke || d.moved) save();
     // un tocco su un balloon senza trascinarlo apre il testo; su una vignetta vuota, con le immagini, carica
     if (d.kind === "balloon" && !d.moved && !d.hand) openText(d.hit.b);
@@ -682,6 +699,9 @@
   // ---------- menu a comparsa del banco (balloon, tratto e colore) ----------
   each("button[data-tool]", function (b) {
     b.addEventListener("click", function () { if (project) { setTool(b.getAttribute("data-tool")); } });
+  });
+  each("[data-shape]", function (b) {
+    b.addEventListener("click", function () { form = b.getAttribute("data-shape"); sync(); });
   });
   each("[data-brush]", function (b) {
     b.addEventListener("click", function () { brush = b.getAttribute("data-brush"); sync(); });
