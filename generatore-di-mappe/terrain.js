@@ -131,6 +131,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     }
     var world = { seed: seed, shape: shape, type: type, W: W, H: H, cols: cols, rows: rows, h: h,
       content: "bare", stamps: [], rivers: [], roads: [], labels: [] };
+    world.paint = M.bakeBiomes(world);
     if (content !== "bare") M.populate(world, content);
     return world;
   };
@@ -142,6 +143,17 @@ window.TFS_MAP = window.TFS_MAP || {};
     w.rivers = [];
     w.roads = [];
     decorate(w, noiseMaker(w.seed), rng(w.seed + 17));
+  };
+
+  // I biomi di ogni cella: 1 prato, 2 neve, 3 sabbia, 4 terra arida, 5 bosco. Li scrive "Genera" secondo il clima;
+  // la terra disegnata a mano ha invece solo il bioma scelto
+  M.bakeBiomes = function (w) {
+    var at = M.climate(w.seed, w.H), out = new Uint8Array(w.cols * w.rows);
+    for (var i = 0; i < out.length; i++) {
+      var z = at((i % w.cols) * CELL, Math.floor(i / w.cols) * CELL);
+      out[i] = z.snow > 0.5 ? 2 : z.sand > 0.5 ? 3 : z.arid > 0.5 ? 4 : z.wood > 0.5 ? 5 : 1;
+    }
+    return out;
   };
 
   M.heightAt = function (w, px, py) {
@@ -385,7 +397,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   function dress(w, climate, r) {
     w.stamps.forEach(function (s) {
       var z = climate(s.x, s.y), cold = z.snow > 0.5, dry = z.sand > 0.5 || z.arid > 0.5;
-      if (s.t === "mountain" || s.t === "hill") s.k = cold ? "snow" : dry ? "arid" : z.snow < 0.2 && z.sand < 0.2 && z.arid < 0.2 ? "green" : undefined;
+      if (s.t === "mountain" || s.t === "hill") s.k = cold ? (s.v % 3 ? "snow" : s.t === "mountain" ? "cap" : "snow") : dry ? "arid" : z.snow < 0.2 && z.sand < 0.2 && z.arid < 0.2 ? "green" : undefined;
       else if (s.t === "forest") s.k = cold ? "snow" : s.v % 3 ? "broad" : "pine";
       else if (s.t === "tree") s.k = cold ? "pine" : z.sand > 0.5 ? "palm" : s.v % 2 ? "pine" : "broad";
       else if (s.t === "volcano") s.k = r() < 0.65 ? "active" : "dormant";

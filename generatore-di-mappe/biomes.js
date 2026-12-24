@@ -28,20 +28,16 @@ window.TFS_MAP = window.TFS_MAP || {};
     return at;
   };
 
-  var base = null;
+  var TINT = [MEADOW, MEADOW, SNOW, SAND, ARID, WOOD]; // nell'ordine di world.paint
   function ground(w) {
-    if (base && base.seed === w.seed && base.W === w.W && base.H === w.H) return base.canvas;
     var cv = document.createElement("canvas");
     cv.width = Math.ceil(w.W / STEP) + 1;
     cv.height = Math.ceil(w.H / STEP) + 1;
-    var g = cv.getContext("2d"), img = g.createImageData(cv.width, cv.height), at = M.climate(w.seed, w.H);
+    var g = cv.getContext("2d"), img = g.createImageData(cv.width, cv.height);
     for (var y = 0, i = 0; y < cv.height; y++) {
       for (var x = 0; x < cv.width; x++, i += 4) {
-        var z = at(x * STEP, y * STEP), col = MEADOW;
-        [[WOOD, z.wood], [ARID, z.arid], [SAND, z.sand], [SNOW, z.snow]].forEach(function (l) {
-          var k = l[1];
-          if (k) col = [col[0] + (l[0][0] - col[0]) * k, col[1] + (l[0][1] - col[1]) * k, col[2] + (l[0][2] - col[2]) * k];
-        });
+        var j = Math.min(w.rows - 1, y * STEP / M.CELL) * w.cols + Math.min(w.cols - 1, x * STEP / M.CELL);
+        var col = TINT[w.paint ? w.paint[j] : 0];
         img.data[i] = col[0];
         img.data[i + 1] = col[1];
         img.data[i + 2] = col[2];
@@ -49,7 +45,6 @@ window.TFS_MAP = window.TFS_MAP || {};
       }
     }
     g.putImageData(img, 0, 0);
-    base = { seed: w.seed, W: w.W, H: w.H, canvas: cv };
     return cv;
   }
 

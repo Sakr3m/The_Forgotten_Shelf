@@ -9,12 +9,11 @@ window.TFS_MAP = window.TFS_MAP || {};
   var VERT = "attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }";
   var FRAG = [
     "precision highp float;",
-    "uniform sampler2D uA, uB, uR, uN, uC, uD, uE;", // C: spiaggia, scogliera, scogli, distanza dal mare; D: neve, arido, verde e E: sabbia, cenere portati dagli elementi // A: altezza, distanza dalla costa, bosco; B: neve, sabbia, arido; R: monti, colline, foreste
+    "uniform sampler2D uA, uB, uR, uN, uC, uD, uE, uF;", // A: altezza, distanza dalla costa, bosco, acqua profonda/cristallina; B: neve, sabbia, arido, ghiaccio/palude; C: spiaggia, scogliera, scogli, distanza dal mare; D: neve, arido, verde e E: sabbia, cenere portati dagli elementi; R: monti, colline, foreste
     "uniform vec2 uSize, uGrid; uniform float uK, uSeed;",
-    // il caso viene da una tavoletta di numeri già pronta (uN): leggerla costa molto meno che calcolarlo ogni volta
-    "float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(uN, (i + f + 0.5) / 256.0).r; }",
-    "float fbm(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * noise(p); p = p * 2.03 + 17.3; a *= 0.5; } return s / 0.9375; }",
-    "float ridge(vec2 p) { float s = 0.0, a = 0.55; for (int i = 0; i < 4; i++) { float n = 1.0 - abs(noise(p) * 2.0 - 1.0); s += a * n * n; p = p * 2.1 + 9.1; a *= 0.5; } return s; }",
+    // il rumore è già pronto in uF (preparato una volta all'apertura): una lettura al posto di decine di calcoli per punto
+    "vec4 FB(vec2 p) { return texture2D(uF, p / 32.0); }", // r e g: rumore a più ottave; b: a creste; a: grana fine
+    "float fbm(vec2 p) { return FB(p).r; }",
     "vec2 cell(vec2 p) { return (p / 4.0 + 0.5) / uGrid; }",
     // alberelli: uno per quadretto, spostato a caso; torna (copertura, luce)
     "vec2 canopy(vec2 p, float size, float amount) {",
@@ -29,43 +28,67 @@ window.TFS_MAP = window.TFS_MAP || {};
     "  return vec2(best, light);",
     "}",
     "float elevation(vec2 p, float high) {",
-    "  vec2 w = p + (vec2(noise(p / 23.0), noise(p / 23.0 + 40.0)) - 0.5) * 16.0;",
-    "  vec3 m = texture2D(uR, w / uSize).rgb;",
-    "  float e = fbm(p / 46.0) * 7.0 + ridge(p / 17.0) * 1.1;",
-    "  if (high > 0.0) e += m.r * (0.25 + 1.25 * ridge(w / 30.0)) * 26.0 + m.g * (0.5 + fbm(w / 14.0)) * 7.0;",
+    "  vec4 base = FB(p / 46.0);",
+    "  float e = base.r * 7.0 + FB(p / 17.0).b * 1.1;",
+    "  if (high > 0.0) {",
+    "    vec2 w = p + (FB(p / 23.0).rg - 0.5) * 16.0;",
+    "    vec3 m = texture2D(uR, w / uSize).rgb;",
+    "    e += m.r * (0.25 + 1.25 * FB(w / 30.0).b) * 26.0 + m.g * (0.5 + FB(w / 14.0).r) * 7.0;",
+    "  }",
     "  return e;",
     "}",
     "void main() {",
     "  vec2 p = vec2(gl_FragCoord.x, uSize.y * uK - gl_FragCoord.y) / uK;",
     "  vec2 q = p + uSeed;",
-    "  vec2 warp = (vec2(fbm(q / 13.0), fbm(q / 13.0 + 31.0)) - 0.5) * 7.0;",
+    "  vec2 warp = (FB(q / 13.0).rg - 0.5) * 7.0;",
     "  vec4 A = texture2D(uA, cell(p + warp));",
     "  float h = A.r + (fbm(q / 7.0) - 0.5) * 0.022;",
     "  float land = smoothstep(0.497, 0.503, h);",
-    "  float grain = noise(q * 0.9) - 0.5, soft = fbm(q / 70.0), mid = fbm(q / 19.0), fine = fbm(q / 4.5);",
-    // mare: chiaro e verdastro sotto costa, blu profondo al largo, a chiazze come un acquerello
-    "  float far = texture2D(uA, cell(p + warp * 3.0)).g;",
-    "  vec2 swirl = q / 130.0 + vec2(fbm(q / 90.0), fbm(q / 90.0 + 12.0)) * 1.6;",
-    "  float cloud = fbm(swirl);",
-    "  vec3 sea = mix(vec3(0.36, 0.55, 0.56), vec3(0.17, 0.36, 0.45), smoothstep(0.02, 0.22, far + (mid - 0.5) * 0.12));",
-    "  sea = mix(sea, vec3(0.08, 0.21, 0.31), smoothstep(0.18, 0.75, far + (soft - 0.5) * 0.5));",
-    "  sea += (cloud - 0.5) * vec3(0.22, 0.25, 0.25) + (mid - 0.5) * 0.07 + (fine - 0.5) * 0.05;",
-    "  sea = mix(sea, vec3(0.62, 0.74, 0.70), smoothstep(0.62, 0.80, cloud) * 0.30);",
-    "  float wave = smoothstep(0.93, 1.0, sin((far * 40.0 + (mid - 0.5) * 2.2) * 6.2832 / 2.4));",
-    "  sea += wave * (1.0 - smoothstep(0.03, 0.2, far)) * 0.10;",
-    "  sea = mix(sea, vec3(0.80, 0.84, 0.74), smoothstep(0.455, 0.497, h) * (0.45 + 0.4 * mid));",
+    "  vec4 soft4 = FB(q / 70.0), mid4 = FB(q / 19.0), fine4 = FB(q / 4.5);",
+    "  float grain = texture2D(uF, q * 0.9 / 256.0).a - 0.5, soft = soft4.r, mid = mid4.r, fine = fine4.r;",
     "  vec4 C = texture2D(uC, cell(p + warp));",
-    "  float shoal = A.g * 40.0;", // celle di distanza dalla costa
-    "  if (C.b > 0.02 && h < 0.5 && shoal < 9.0) {", // scogli: sassi sparsi davanti alla costa, con la schiuma attorno
-    "    vec2 g = q / 8.0, i = floor(g);",
-    "    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {",
-    "      vec2 c = i + vec2(float(x), float(y)); vec4 k = texture2D(uN, (c + 57.5) / 256.0);",
-    "      if (k.a > 0.62 * (1.0 - shoal / 11.0)) continue;",
-    "      vec2 d = g - c - 0.15 - k.gb * 0.7; float r = 0.16 + 0.3 * k.r; float l = length(d * vec2(1.0, 1.35)) + (noise(q / 2.2) - 0.5) * 0.22;",
-    "      float on = smoothstep(0.02, 0.4, C.b);",
-    "      sea = mix(sea, vec3(0.86, 0.91, 0.88), (1.0 - smoothstep(r, r + 0.2, l)) * 0.75 * on);",
-    "      vec3 stone = mix(vec3(0.24, 0.18, 0.12), vec3(0.72, 0.62, 0.45), clamp(0.5 - (d.x + d.y) / r * 0.45, 0.0, 1.0));",
-    "      sea = mix(sea, stone, (1.0 - smoothstep(r - 0.07, r, l)) * on);",
+    "  vec3 sea = vec3(0.0);",
+    // mare: chiaro e verdastro sotto costa, blu profondo al largo, a chiazze come un acquerello
+    "  if (land < 0.999) {",
+    "    float far = texture2D(uA, cell(p + warp * 3.0)).g * 0.6;",
+    "    vec2 swirl = q / 130.0 + FB(q / 90.0).rg * 1.6;",
+    "    float cloud = fbm(swirl);",
+    "    sea = mix(vec3(0.36, 0.55, 0.56), vec3(0.17, 0.36, 0.45), smoothstep(0.02, 0.22, far + (mid - 0.5) * 0.12));",
+    "    sea = mix(sea, vec3(0.08, 0.21, 0.31), smoothstep(0.18, 0.60, far + (soft - 0.5) * 0.4));",
+    // acque dipinte: profonda, cristallina, ghiacciata, di palude
+    "    vec2 at = p + warp * 2.0, wet = vec2(0.0);", // si guarda un po' attorno: un'acqua sfuma nell'altra
+    "    wet += vec2(texture2D(uA, cell(at)).a, texture2D(uB, cell(at)).a) * 0.2;",
+    "    wet += vec2(texture2D(uA, cell(at + vec2(11.0, 4.0))).a, texture2D(uB, cell(at + vec2(11.0, 4.0))).a) * 0.2;",
+    "    wet += vec2(texture2D(uA, cell(at - vec2(11.0, 4.0))).a, texture2D(uB, cell(at - vec2(11.0, 4.0))).a) * 0.2;",
+    "    wet += vec2(texture2D(uA, cell(at + vec2(-4.0, 11.0))).a, texture2D(uB, cell(at + vec2(-4.0, 11.0))).a) * 0.2;",
+    "    wet += vec2(texture2D(uA, cell(at - vec2(-4.0, 11.0))).a, texture2D(uB, cell(at - vec2(-4.0, 11.0))).a) * 0.2;",
+    "    wet = (wet - 0.502) * 2.0 + (mid - 0.5) * 0.35;",
+    "    float deep = smoothstep(0.08, 0.85, -wet.x), clear = smoothstep(0.08, 0.85, wet.x), ice = smoothstep(0.32, 0.62, wet.y), murk = smoothstep(0.08, 0.85, -wet.y);",
+    "    sea = mix(sea, vec3(0.035, 0.10, 0.21), deep);",
+    "    sea = mix(sea, mix(vec3(0.42, 0.80, 0.74), vec3(0.12, 0.55, 0.66), smoothstep(0.02, 0.4, far + (soft - 0.5) * 0.3)), clear);",
+    "    sea = mix(sea, mix(vec3(0.30, 0.37, 0.22), vec3(0.19, 0.27, 0.19), mid), murk);",
+    "    sea += (cloud - 0.5) * vec3(0.22, 0.25, 0.25) * (1.0 - deep * 0.5) + (mid - 0.5) * 0.07 + (fine - 0.5) * 0.05;",
+    "    sea = mix(sea, vec3(0.62, 0.74, 0.70), smoothstep(0.62, 0.80, cloud) * 0.30 * (1.0 - deep) * (1.0 - murk));",
+    "    float wave = smoothstep(0.93, 1.0, sin((far * 40.0 + (mid - 0.5) * 2.2) * 6.2832 / 2.4));",
+    "    sea += wave * (1.0 - smoothstep(0.03, 0.2, far)) * 0.10 * (1.0 - ice);",
+    "    sea = mix(sea, vec3(0.80, 0.84, 0.74), smoothstep(0.455, 0.497, h) * (0.45 + 0.4 * mid) * (1.0 - murk * 0.7));",
+    "    if (ice > 0.01) {", // banchisa: lastre chiare con le crepe
+    "      float crack = smoothstep(0.82, 0.97, FB(q / 26.0).b + (fine - 0.5) * 0.2);",
+    "      vec3 frozen = mix(vec3(0.72, 0.82, 0.87), vec3(0.93, 0.96, 0.97), smoothstep(0.3, 0.7, mid + (soft - 0.5)));",
+    "      sea = mix(sea, mix(frozen, vec3(0.36, 0.52, 0.63), crack * 0.8) + grain * 0.05, ice);",
+    "    }",
+    "    float shoal = A.g * 24.0;", // celle di distanza dalla costa
+    "    if (C.b > 0.02 && h < 0.5 && shoal < 9.0) {", // scogli: sassi sparsi davanti alla costa, con la schiuma attorno
+    "      vec2 g = q / 8.0, i = floor(g);",
+    "      for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {",
+    "        vec2 c = i + vec2(float(x), float(y)); vec4 k = texture2D(uN, (c + 57.5) / 256.0);",
+    "        if (k.a > 0.62 * (1.0 - shoal / 11.0)) continue;",
+    "        vec2 d = g - c - 0.15 - k.gb * 0.7; float r = 0.16 + 0.3 * k.r; float l = length(d * vec2(1.0, 1.35)) + (fine - 0.5) * 0.22;",
+    "        float on = smoothstep(0.02, 0.4, C.b);",
+    "        sea = mix(sea, vec3(0.86, 0.91, 0.88), (1.0 - smoothstep(r, r + 0.2, l)) * 0.75 * on);",
+    "        vec3 stone = mix(vec3(0.24, 0.18, 0.12), vec3(0.72, 0.62, 0.45), clamp(0.5 - (d.x + d.y) / r * 0.45, 0.0, 1.0));",
+    "        sea = mix(sea, stone, (1.0 - smoothstep(r - 0.07, r, l)) * on);",
+    "      }",
     "    }",
     "  }",
     // terra
@@ -74,9 +97,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     "    vec4 B = texture2D(uB, cell(p + warp * 2.0));",
     "    float br = (fbm(q / 26.0) - 0.5) * 1.1 + (fine - 0.5) * 0.5;",
     "    float snow = smoothstep(0.30, 0.72, B.r + br), sand = smoothstep(0.30, 0.72, B.g + br), arid = smoothstep(0.30, 0.72, B.b + br);",
-    "    float wood = smoothstep(0.32, 0.68, A.b + br * 0.8);",
+    "    float wood = smoothstep(0.32, 0.68, A.b + br * 0.6);",
     "    vec3 R = texture2D(uR, p / uSize).rgb;",
-    "    wood = max(wood, smoothstep(0.18, 0.45, R.b + br * 0.35));",
     "    vec3 D = texture2D(uD, (p + warp * 2.0) / uSize).rgb; vec2 E = texture2D(uE, (p + warp * 2.0) / uSize).rg;",
     "    float green = smoothstep(0.12, 0.45, D.b + br * 0.3), cold = smoothstep(0.12, 0.45, D.r + br * 0.3);",
     "    float dust = smoothstep(0.12, 0.45, D.g + br * 0.3), dune = smoothstep(0.12, 0.45, E.r + br * 0.3), ash = smoothstep(0.12, 0.5, E.g + br * 0.35);",
@@ -85,8 +107,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     "    arid = max(arid, dust); snow *= 1.0 - dust; sand *= 1.0 - dust; wood *= 1.0 - dust;",
     "    sand = max(sand, dune); snow *= 1.0 - dune; arid *= 1.0 - dune; wood *= 1.0 - dune;",
     "    snow *= 1.0 - ash; sand *= 1.0 - ash; wood *= 1.0 - ash;",
-    "    vec3 c = mix(vec3(0.40, 0.48, 0.21), vec3(0.62, 0.64, 0.33), smoothstep(0.32, 0.70, soft + (mid - 0.5) * 0.5));",
-    "    c = mix(c, vec3(0.74, 0.68, 0.40), smoothstep(0.58, 0.74, fbm(q / 34.0 + 77.0)) * 0.7);",
+    "    vec3 c = mix(vec3(0.50, 0.57, 0.27), vec3(0.58, 0.63, 0.32), smoothstep(0.35, 0.65, mid + (soft - 0.5) * 0.4));",
+    "    c = mix(c, mix(vec3(0.19, 0.30, 0.14), vec3(0.27, 0.38, 0.17), mid) + (fine4.g - 0.5) * 0.12, wood);",
     "    c = mix(c, mix(vec3(0.55, 0.38, 0.22), vec3(0.72, 0.55, 0.33), mid), arid);",
     "    vec3 dry = mix(vec3(0.84, 0.66, 0.37), vec3(0.95, 0.83, 0.54), smoothstep(0.3, 0.7, mid + (soft - 0.5)));",
     "    dry += (smoothstep(0.55, 0.95, sin((q.y + fbm(q / 40.0) * 90.0) / 4.2)) - 0.3) * 0.05;",
@@ -105,20 +127,18 @@ window.TFS_MAP = window.TFS_MAP || {};
     "    c = mix(c, stone, rock * 0.85);",
     "    c *= 0.60 + 0.66 * clamp(light, 0.0, 1.0);",
     // boschi fitti, e alberi sparsi nei prati
-    "    float open = (1.0 - rock) * (1.0 - sand) * (1.0 - arid * 0.8) * (1.0 - ash);",
-    "    float scatter = smoothstep(0.56, 0.70, fbm(q / 38.0 + 140.0)) * 0.45;",
-    "    float amount = max(wood * (1.0 - sand) * (1.0 - rock * 0.7), scatter * open * (1.0 - snow));",
+    "    float grove = smoothstep(0.18, 0.45, R.b + br * 0.35);", // gli alberi ci sono solo dove qualcuno ha messo un bosco
+    "    float amount = grove * (1.0 - sand) * (1.0 - rock * 0.7);",
     "    if (amount > 0.02) {",
     "      vec2 t = canopy(q, 6.4, min(1.0, amount * 1.15));",
     "      vec2 sh = canopy(q - vec2(2.0, 2.2), 6.4, min(1.0, amount * 1.15));",
     "      c = mix(c, c * 0.55, max(sh.x - t.x, 0.0) * 0.8);",
-    "      c = mix(c, mix(c, vec3(0.20, 0.30, 0.13), 0.65), wood * (1.0 - sand) * (1.0 - rock) * 0.75);",
+    "      c = mix(c, mix(c, vec3(0.20, 0.30, 0.13), 0.65), grove * (1.0 - sand) * (1.0 - rock) * 0.75);",
     "      vec3 leaf = mix(vec3(0.10, 0.19, 0.09), vec3(0.45, 0.55, 0.22), t.y);",
     "      leaf = mix(leaf, leaf * 0.55 + vec3(0.42, 0.46, 0.46), snow * 0.7);",
     "      c = mix(c, leaf, t.x);",
     "    }",
     "    c += grain * 0.07 + (fine - 0.5) * 0.09;",
-    "    c = mix(c, vec3(0.86, 0.75, 0.52), (1.0 - smoothstep(0.503, 0.522, h)) * 0.75);", // spiaggia
     "    c = mix(c, vec3(0.20, 0.14, 0.08), (1.0 - smoothstep(0.503, 0.509, h)) * 0.7);", // filo di costa
     "    float inland = C.a * 10.0 + (mid - 0.5) * 2.4 + (fine - 0.5);", // celle di distanza dal mare
     "    float beach = smoothstep(0.1, 0.5, C.r) * (1.0 - smoothstep(2.8, 4.2, inland));",
@@ -127,7 +147,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     "    if (cliff > 0.01) {", // parete alta dove guarda a sud (si vede di fronte), orlo di roccia altrove
     "      float low = texture2D(uA, cell(p + warp + vec2(0.0, 13.0 + (mid - 0.5) * 10.0))).r;",
     "      float face = max(1.0 - smoothstep(0.47, 0.51, low), 1.0 - smoothstep(1.2, 2.2, inland));",
-    "      vec3 wall = mix(vec3(0.23, 0.16, 0.11), vec3(0.62, 0.50, 0.34), smoothstep(0.25, 0.75, noise(vec2(q.x / 2.6, q.y / 17.0)) + (fine - 0.5) * 0.5));",
+    "      vec3 wall = mix(vec3(0.23, 0.16, 0.11), vec3(0.62, 0.50, 0.34), smoothstep(0.25, 0.75, texture2D(uF, vec2(q.x / 2.6, q.y / 17.0) / 256.0).a + (fine - 0.5) * 0.5));",
     "      c = mix(c, wall, face * cliff);",
     "      float up = 1.0 - smoothstep(0.47, 0.51, texture2D(uA, cell(p + warp + vec2(0.0, 17.0 + (mid - 0.5) * 10.0))).r);",
     "      c = mix(c, vec3(0.87, 0.77, 0.54), clamp(up - face, 0.0, 1.0) * cliff * 0.9);", // il ciglio in luce
@@ -142,6 +162,21 @@ window.TFS_MAP = window.TFS_MAP || {};
     "  col += grain * 0.035;",
     "  gl_FragColor = vec4(col, 1.0);",
     "}"
+  ].join("\n");
+
+  // Prepara le texture di rumore: si disegna una volta sola, all'apertura, e poi si legge soltanto
+  var BAKE = [
+    "precision highp float;",
+    "uniform sampler2D uN;",
+    "float val(vec2 p, float period, vec2 off) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);",
+    "  vec2 a = mod(i, period), b = mod(i + 1.0, period);",
+    "  float v00 = texture2D(uN, (a + off + 0.5) / 256.0).r, v10 = texture2D(uN, (vec2(b.x, a.y) + off + 0.5) / 256.0).r;",
+    "  float v01 = texture2D(uN, (vec2(a.x, b.y) + off + 0.5) / 256.0).r, v11 = texture2D(uN, (b + off + 0.5) / 256.0).r;",
+    "  return mix(mix(v00, v10, f.x), mix(v01, v11, f.x), f.y); }",
+    "float sum(vec2 p, vec2 off) { float s = 0.0, a = 0.5, f = 1.0; for (int i = 0; i < 4; i++) { s += a * val(p * f, 32.0 * f, off + float(i) * 17.0); f *= 2.0; a *= 0.5; } return s / 0.9375; }",
+    "float crest(vec2 p) { float s = 0.0, a = 0.55, f = 1.0; for (int i = 0; i < 4; i++) { float n = 1.0 - abs(val(p * f, 32.0 * f, vec2(61.0 + float(i) * 13.0, 5.0)) * 2.0 - 1.0); s += a * n * n; f *= 2.0; a *= 0.5; } return s; }",
+    "void main() { vec2 p = gl_FragCoord.xy / 1024.0 * 32.0;",
+    "  gl_FragColor = vec4(sum(p, vec2(0.0)), sum(p, vec2(97.0, 43.0)), crest(p), val(p * 8.0, 256.0, vec2(11.0, 131.0))); }"
   ].join("\n");
 
   var gl = null, glCanvas = null, prog = null, loc = {}, tex = [], failed = false;
@@ -160,21 +195,26 @@ window.TFS_MAP = window.TFS_MAP || {};
       if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; }
       return s;
     }
-    var v = shader(gl.VERTEX_SHADER, VERT), f = shader(gl.FRAGMENT_SHADER, FRAG);
-    prog = gl.createProgram();
-    if (!v || !f) { failed = true; return false; }
-    gl.attachShader(prog, v);
-    gl.attachShader(prog, f);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { failed = true; return false; }
-    gl.useProgram(prog);
+    var v = shader(gl.VERTEX_SHADER, VERT);
+    function program(src) {
+      var f = shader(gl.FRAGMENT_SHADER, src), p = gl.createProgram();
+      if (!v || !f) return null;
+      gl.attachShader(p, v);
+      gl.attachShader(p, f);
+      gl.bindAttribLocation(p, 0, "a");
+      gl.linkProgram(p);
+      return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
+    }
+    prog = program(FRAG);
+    var bake = program(BAKE);
+    if (!prog || !bake) { failed = true; return false; }
     var b = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, b);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    var a = gl.getAttribLocation(prog, "a");
-    gl.enableVertexAttribArray(a);
-    gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    ["uA", "uB", "uR", "uN", "uC", "uD", "uE", "uSize", "uGrid", "uK", "uSeed"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.useProgram(prog);
+    ["uA", "uB", "uR", "uN", "uC", "uD", "uE", "uF", "uSize", "uGrid", "uK", "uSeed"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     tex = [0, 1, 2, 4, 5, 6].map(function (i) { // la 3 è la tavoletta del caso
       var t = gl.createTexture();
       gl.activeTexture(gl.TEXTURE0 + i);
@@ -191,6 +231,22 @@ window.TFS_MAP = window.TFS_MAP || {};
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p, gl.REPEAT); });
     [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p, gl.LINEAR); });
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, table);
+    // la texture del rumore pronto (unità 7)
+    var baked = gl.createTexture(), buffer = gl.createFramebuffer();
+    gl.activeTexture(gl.TEXTURE7);
+    gl.bindTexture(gl.TEXTURE_2D, baked);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p, gl.REPEAT); });
+    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p, gl.LINEAR); });
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1024, 1024, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, buffer);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, baked, 0);
+    gl.activeTexture(gl.TEXTURE0); // mentre si scrive nella texture non la si deve leggere
+    gl.useProgram(bake);
+    gl.uniform1i(gl.getUniformLocation(bake, "uN"), 3);
+    gl.viewport(0, 0, 1024, 1024);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.useProgram(prog);
     done = sent = null;
     reliefKey = "";
     return true;
@@ -203,98 +259,93 @@ window.TFS_MAP = window.TFS_MAP || {};
     else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
   }
 
-  // il clima di ogni cella, dal seme (si calcola una volta per mappa)
-  var zones = null;
-  function climate(w) {
-    if (zones && zones.seed === w.seed && zones.cols === w.cols && zones.rows === w.rows) return zones;
-    var at = M.climate(w.seed, w.H), n = w.cols * w.rows;
-    zones = { seed: w.seed, cols: w.cols, rows: w.rows, snow: new Uint8Array(n), sand: new Uint8Array(n), arid: new Uint8Array(n), wood: new Uint8Array(n) };
-    for (var i = 0; i < n; i++) {
-      var z = at((i % w.cols) * M.CELL, Math.floor(i / w.cols) * M.CELL);
-      zones.snow[i] = z.snow * 255;
-      zones.sand[i] = z.sand * 255;
-      zones.arid[i] = z.arid * 255;
-      zones.wood[i] = z.wood * (1 - z.snow * 0.5) * (1 - z.sand) * 255;
-    }
-    return zones;
-  }
-
   // il terreno di base (altezze, costa, zone, anche quelle dipinte a mano): cambia solo con rev
   var dirty = null; // [x0, y0, x1, y1] in unità di mappa: il pezzo da ridipingere
   function touch(x0, y0, x1, y1) {
     dirty = dirty ? [Math.min(dirty[0], x0), Math.min(dirty[1], y0), Math.max(dirty[2], x1), Math.max(dirty[3], y1)] : [x0, y0, x1, y1];
   }
 
-  var sent = null;
+  // Distanza (in celle, circa) dalle celle di partenza e quale di esse è la più vicina: due passate, molto più svelto
+  // di un'esplorazione cella per cella
+  function nearest(cols, rows, from, dist, src) {
+    var n = cols * rows, i, x, y;
+    for (i = 0; i < n; i++) { dist[i] = from(i) ? 0 : 30000; src[i] = i; }
+    function look(j, cost) { if (dist[j] + cost < dist[i]) { dist[i] = dist[j] + cost; src[i] = src[j]; } }
+    for (y = 0, i = 0; y < rows; y++) for (x = 0; x < cols; x++, i++) {
+      if (!dist[i]) continue;
+      if (x) look(i - 1, 5);
+      if (y) { look(i - cols, 5); if (x) look(i - cols - 1, 7); if (x < cols - 1) look(i - cols + 1, 7); }
+    }
+    for (y = rows - 1, i = n - 1; y >= 0; y--) for (x = cols - 1; x >= 0; x--, i--) {
+      if (!dist[i]) continue;
+      if (x < cols - 1) look(i + 1, 5);
+      if (y < rows - 1) { look(i + cols, 5); if (x) look(i + cols - 1, 7); if (x < cols - 1) look(i + cols + 1, 7); }
+    }
+  }
+
+  var sent = null, work = null;
   function sendGround(w, rev) {
     if (sent && sent.world === w && sent.rev === rev) return;
-    var n = w.cols * w.rows, A = new Uint8Array(n * 4), B = new Uint8Array(n * 4), z = climate(w);
-    var far = new Int16Array(n).fill(-1), queue = [], i;
-    for (i = 0; i < n; i++) if (w.h[i] >= M.SEA) { far[i] = 0; queue.push(i); }
-    for (var k = 0; k < queue.length; k++) {
-      var c = queue[k], x = c % w.cols;
-      if (far[c] >= 40) continue;
-      var nb = [x > 0 ? c - 1 : -1, x < w.cols - 1 ? c + 1 : -1, c - w.cols, c + w.cols];
-      for (i = 0; i < 4; i++) if (nb[i] >= 0 && nb[i] < n && far[nb[i]] < 0) { far[nb[i]] = far[c] + 1; queue.push(nb[i]); }
-    }
-    var deep = new Int16Array(n).fill(-1), front = []; // distanza dal mare, per spiagge e scogliere
-    for (i = 0; i < n; i++) if (w.h[i] < M.SEA) { deep[i] = 0; front.push(i); }
-    for (k = 0; k < front.length; k++) {
-      var d = front[k], dx = d % w.cols;
-      if (deep[d] >= 10) continue;
-      var by = [dx > 0 ? d - 1 : -1, dx < w.cols - 1 ? d + 1 : -1, d - w.cols, d + w.cols];
-      for (i = 0; i < 4; i++) if (by[i] >= 0 && by[i] < n && deep[by[i]] < 0) { deep[by[i]] = deep[d] + 1; front.push(by[i]); }
-    }
-    var C = new Uint8Array(n * 4);
-    for (i = 0; i < n; i++) {
-      var shore = w.coast ? w.coast[i] : 0;
-      C[i * 4] = shore === 1 ? 255 : 0;
-      C[i * 4 + 1] = shore === 2 ? 255 : 0;
-      C[i * 4 + 2] = shore === 3 ? 255 : 0;
-      C[i * 4 + 3] = deep[i] < 0 ? 255 : deep[i] * 255 / 10;
-    }
-    for (i = 0; i < n; i++) {
-      var v = Math.round(w.h[i] * 255), paint = w.paint ? w.paint[i] : 0, o = i * 4;
-      A[o] = w.h[i] >= M.SEA ? Math.max(128, v) : Math.min(127, v);
-      A[o + 1] = far[i] < 0 ? 255 : far[i] * 255 / 40;
-      A[o + 2] = paint ? 0 : z.wood[i];
-      B[o] = paint ? (paint === 2 ? 255 : 0) : z.snow[i];
-      B[o + 1] = paint ? (paint === 3 ? 255 : 0) : z.sand[i];
-      B[o + 2] = paint ? (paint === 4 ? 255 : 0) : z.arid[i];
-      A[o + 3] = B[o + 3] = 255;
+    var n = w.cols * w.rows, i, o, h = w.h, SEA = M.SEA;
+    if (!work || work.n !== n) work = { n: n, far: new Int16Array(n), dry: new Int32Array(n), deep: new Int16Array(n), wet: new Int32Array(n) };
+    var far = work.far, dry = work.dry, deep = work.deep, wet = work.wet;
+    nearest(w.cols, w.rows, function (j) { return h[j] >= SEA; }, far, dry);
+    nearest(w.cols, w.rows, function (j) { return h[j] < SEA; }, deep, wet);
+    var A = new Uint8Array(n * 4), B = new Uint8Array(n * 4), C = new Uint8Array(n * 4);
+    var paint = w.paint, water = w.water, coast = w.coast;
+    var SIGN = [[128, 128], [0, 128], [255, 128], [128, 255], [128, 0]]; // mare, profondo, cristallino, ghiacciato, palude
+    for (i = 0, o = 0; i < n; i++, o += 4) {
+      var land = h[i] >= SEA, v = Math.round(h[i] * 255);
+      // il bioma e il tipo d'acqua continuano oltre la riva, così sfumando non spunta un altro colore
+      var ground = paint ? paint[land ? i : dry[i]] : 0, sea = SIGN[water ? water[land ? wet[i] : i] : 0];
+      A[o] = land ? Math.max(128, v) : Math.min(127, v);
+      A[o + 1] = far[i] >= 120 ? 255 : far[i] * 255 / 120; // fino a 24 celle
+      A[o + 2] = ground === 5 ? 255 : 0;
+      A[o + 3] = sea[0];
+      B[o] = ground === 2 ? 255 : 0;
+      B[o + 1] = ground === 3 ? 255 : 0;
+      B[o + 2] = ground === 4 ? 255 : 0;
+      B[o + 3] = sea[1];
+      var shore = coast ? coast[i] : 0;
+      C[o] = shore === 1 ? 255 : 0;
+      C[o + 1] = shore === 2 ? 255 : 0;
+      C[o + 2] = shore === 3 ? 255 : 0;
+      C[o + 3] = deep[i] >= 50 ? 255 : deep[i] * 255 / 50; // fino a 10 celle
     }
     if (sent && sent.world === w) { // quali celle sono diverse da prima
       var x0 = w.cols, y0 = w.rows, x1 = -1, y1 = -1;
-      for (i = 0; i < n * 4; i++) {
-        if (A[i] === sent.A[i] && B[i] === sent.B[i] && C[i] === sent.C[i]) continue;
-        var cx = (i >> 2) % w.cols, cy = Math.floor((i >> 2) / w.cols);
+      var a = new Uint32Array(A.buffer), b = new Uint32Array(B.buffer), c = new Uint32Array(C.buffer);
+      for (i = 0; i < n; i++) {
+        if (a[i] === sent.a[i] && b[i] === sent.b[i] && c[i] === sent.c[i]) continue;
+        var cx = i % w.cols, cy = (i - cx) / w.cols;
         if (cx < x0) x0 = cx;
         if (cx > x1) x1 = cx;
         if (cy < y0) y0 = cy;
         if (cy > y1) y1 = cy;
       }
-      // il margine copre le coste "stortate" e le sfumature (fino a una ventina di unità)
-      if (x1 >= 0) touch(x0 * M.CELL - 24, y0 * M.CELL - 24, x1 * M.CELL + 24, y1 * M.CELL + 24);
+      // il margine copre le coste "stortate" e le sfumature (fino a una quarantina di unità)
+      if (x1 >= 0) touch(x0 * M.CELL - 40, y0 * M.CELL - 40, x1 * M.CELL + 40, y1 * M.CELL + 40);
     }
     upload(0, w.cols, w.rows, A);
     upload(1, w.cols, w.rows, B);
     upload(4, w.cols, w.rows, C);
-    sent = { world: w, rev: rev, A: A, B: B, C: C };
+    sent = { world: w, rev: rev, a: new Uint32Array(A.buffer), b: new Uint32Array(B.buffer), c: new Uint32Array(C.buffer) };
   }
 
   // il rilievo segue gli elementi messi sulla mappa: monti (rosso), colline (verde), foreste (blu)
   var LIFT = { mountain: [0, 40, 0.85], volcano: [0, 40, 0.9], mine: [0, 34, 0.7], cave: [0, 26, 0.5], hill: [1, 28, 0.8], forest: [2, 27, 0.75] };
   // e il terreno che portano con sé: [immagine, canale, raggio] (immagine 0: neve, arido, verde; 1: sabbia, cenere)
   var SNOW = [0, 0], ARID = [0, 1], GREEN = [0, 2], SAND = [1, 0], ASH = [1, 1];
+  // Ogni elemento tinge un po'; vicini si sommano: un monte solo lascia una chiazza, tanti coprono la zona
   function ground(s) {
-    var peak = { snow: SNOW, arid: ARID, green: GREEN }[s.k];
-    if (s.t === "mountain") return peak ? [[peak, 66]] : [];
-    if (s.t === "hill") return peak ? [[peak, 42]] : [];
-    if (s.t === "forest") return [[s.k === "snow" ? SNOW : GREEN, 42]];
-    if (s.t === "tree") return [[s.k === "palm" ? SAND : GREEN, 26]];
-    if (s.t === "volcano") return s.k === "dormant" ? [[GREEN, 80]] : [[ARID, 105], [ASH, 68]];
-    if (s.t === "dunes") return [[SAND, 55]];
-    if (s.t === "swamp") return [[GREEN, 34]];
+    var peak = { snow: SNOW, cap: ARID, arid: ARID, green: GREEN }[s.k];
+    if (s.t === "mountain") return peak ? [[peak, 60, 0.5]] : [];
+    if (s.t === "hill") return peak ? [[peak, 40, 0.5]] : [];
+    if (s.t === "forest") return [[s.k === "snow" ? SNOW : GREEN, 42, 0.6]];
+    if (s.t === "tree") return [[s.k === "palm" ? SAND : GREEN, 26, 0.5]];
+    if (s.t === "volcano") return s.k === "dormant" ? [[GREEN, 80, 0.9]] : [[ARID, 105, 0.95], [ASH, 68, 0.95]];
+    if (s.t === "dunes") return [[SAND, 55, 0.7]];
+    if (s.t === "swamp") return [[GREEN, 34, 0.6]];
     return [];
   }
 
@@ -339,7 +390,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     list.forEach(function (s) {
       var l = LIFT[s.t];
       if (l) spot(pens[0], l[0], s.x, s.y - (l[0] === 2 ? 4 : 10 * s.s), l[1] * s.s, l[2]);
-      ground(s).forEach(function (g) { spot(pens[1 + g[0][0]], g[0][1], s.x, s.y - 8, g[1] * s.s, 0.95); });
+      ground(s).forEach(function (g) { spot(pens[1 + g[0][0]], g[0][1], s.x, s.y - 8, g[1] * s.s, g[2]); });
     });
     upload(2, 0, 0, layers[0]);
     upload(5, 0, 0, layers[1]);
@@ -366,6 +417,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       gl.uniform1i(loc.uC, 4);
       gl.uniform1i(loc.uD, 5);
       gl.uniform1i(loc.uE, 6);
+      gl.uniform1i(loc.uF, 7);
       gl.uniform2f(loc.uSize, w.W, w.H);
       gl.uniform2f(loc.uGrid, w.cols, w.rows);
       gl.uniform1f(loc.uK, k);

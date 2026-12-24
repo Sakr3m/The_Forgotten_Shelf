@@ -39,6 +39,7 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   // i colori di un monte: [luce, mezza luce, ombra, ombra in basso]
   var ROCK = {
+    cap: ["rgba(196,170,138,1)", "rgba(150,122,96,0.95)", "rgba(98,74,56,1)", "rgba(84,66,50,0.95)"],
     plain: ["rgba(214,178,128,1)", "rgba(166,126,83,0.95)", "rgba(112,76,49,1)", "rgba(92,66,42,0.95)"],
     snow: ["rgba(232,236,240,1)", "rgba(196,203,210,0.95)", "rgba(132,146,162,1)", "rgba(120,134,150,0.95)"],
     arid: ["rgba(226,160,96,1)", "rgba(188,116,64,0.95)", "rgba(136,70,40,1)", "rgba(116,62,36,0.95)"]
@@ -68,8 +69,8 @@ window.TFS_MAP = window.TFS_MAP || {};
       stroke(g, jag(r, s, [s[0] - 6 - r() * 8, s[1] + 5 + r() * 8], 2, 4), "rgba(245,222,176,0.55)", 0.8);
     }
     // innevata: la cupola bianca; normale e arida: senza neve (senza variante, come decide il clima)
-    if (kind === "snow" || (!kind && (snow > 0.35 || top[1] < -47))) {
-      var drop = kind === "snow" || snow > 0.35 ? 0.66 : 0.3;
+    if (kind === "snow" || kind === "cap" || (!kind && (snow > 0.35 || top[1] < -47))) {
+      var drop = kind === "snow" || (!kind && snow > 0.35) ? 0.66 : 0.3;
       var li = Math.round((left.length - 1) * (1 - drop)), ri = Math.round((right.length - 1) * drop), si = Math.round((spine.length - 1) * drop * 0.9);
       var edgeL = jag(r, left[li], spine[si], 3, 9), edgeR = jag(r, spine[si], right[ri], 3, 9);
       fill(g, left.slice(li).concat(spine.slice(1, si + 1), edgeL.slice().reverse().slice(1)), "#f6f5ef");
@@ -495,16 +496,89 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   M.PAINTED = P;
   // disegna sopra il terreno dipinto tutto quello che c'è sulla mappa, tranne i nomi
+  // attorno a monti e vulcani: massi e piccoli pini, a seconda del terreno
+  function foothills(g, w, s) {
+    var r = M.rng(s.v + 7);
+    for (var i = 0; i < 6; i++) {
+      var a = r() * 6.283, d = (30 + r() * 20) * s.s, x = s.x + Math.cos(a) * d, y = s.y + 4 + Math.abs(Math.sin(a)) * d * 0.45, size = (0.3 + r() * 0.3) * s.s;
+      var tree = s.t === "mountain" && s.k !== "arid" && r() < (s.k === "cap" ? 0.3 : 0.7);
+      if (M.heightAt(w, x, y) < M.SEA + 0.02) continue;
+      g.save();
+      g.translate(x, y);
+      g.scale(size, size);
+      if (tree) leafTree(g, 0, 0, 1.1, true, s.k === "snow" ? 1 : 0);
+      else {
+        var tone = s.t === "volcano" ? ["#5a4a44", "#2c2320"] : s.k === "snow" ? ["#eef2f4", "#8fa0b0"] : s.k === "arid" ? ["#d9955a", "#7e462a"] : ["#b99a74", "#5e452f"];
+        oval(g, 2, 1, 9, 3.5, "rgba(40,30,20,0.3)");
+        fill(g, [[-8, 1], [-5, -6], [1, -8], [7, -3], [8, 1]], tone[1]);
+        fill(g, [[-8, 1], [-5, -6], [1, -8], [0, 1]], tone[0]);
+      }
+      g.restore();
+    }
+  }
+
+  function farmed(w, s) { // campi solo sul prato
+    var i = Math.round(s.y / M.CELL) * w.cols + Math.round(s.x / M.CELL);
+    return (s.t === "village" || s.t === "city") && (!w.paint || w.paint[i] <= 1);
+  }
+  function snowy(w, s) {
+    var i = Math.round(s.y / M.CELL) * w.cols + Math.round(s.x / M.CELL);
+    return w.paint && w.paint[i] === 2 ? 1 : 0;
+  }
+  function reach(s) { return 140 * s.s + Math.max(Math.abs(s.dx || 0), Math.abs(s.dy || 0)); }
+
+  // Gli elementi stanno su un foglio trasparente tenuto da parte: mentre si dipinge il terreno si ricopia e basta,
+  // e quando cambia un elemento si ridisegna solo il pezzo attorno a lui
+  var sheet = null, kept = null;
   M.paintThings = function (g, w) {
-    var at = M.climate(w.seed, w.H);
+    var k = Math.max(0.75, Math.min(2, Math.ceil(g.getTransform().a * 4 - 0.2) / 4));
+    var items = new Map();
+    w.stamps.forEach(function (s) {
+      var key = [s.t, s.x, s.y, s.s, s.v, s.k, s.dx, s.dy, farmed(w, s), snowy(w, s)].join();
+      items.set(key, [s.x, s.y, reach(s)]);
+    });
+    var paths = JSON.stringify([w.rivers, w.roads]);
+    var whole = !kept || kept.world !== w || kept.k !== k || kept.paths !== paths;
+    var box = null;
+    function grow(q) {
+      box = box ? [Math.min(box[0], q[0] - q[2]), Math.min(box[1], q[1] - q[2]), Math.max(box[2], q[0] + q[2]), Math.max(box[3], q[1] + q[2])]
+        : [q[0] - q[2], q[1] - q[2], q[0] + q[2], q[1] + q[2]];
+    }
+    if (!whole) {
+      items.forEach(function (q, key) { if (!kept.items.has(key)) grow(q); });
+      kept.items.forEach(function (q, key) { if (!items.has(key)) grow(q); });
+    }
+    if (whole || box) {
+      if (!sheet) sheet = document.createElement("canvas");
+      if (whole) {
+        sheet.width = Math.round(w.W * k);
+        sheet.height = Math.round(w.H * k);
+      }
+      var pen = sheet.getContext("2d");
+      pen.save();
+      pen.scale(k, k);
+      if (box) {
+        // ai pixel interi, per non lasciare righe tra il pezzo nuovo e il resto
+        box = [Math.floor(box[0] * k) / k, Math.floor(box[1] * k) / k, Math.ceil(box[2] * k) / k, Math.ceil(box[3] * k) / k];
+        pen.beginPath();
+        pen.rect(box[0], box[1], box[2] - box[0], box[3] - box[1]);
+        pen.clip();
+        pen.clearRect(box[0], box[1], box[2] - box[0], box[3] - box[1]);
+      }
+      things(pen, w, box);
+      pen.restore();
+      kept = { world: w, k: k, paths: paths, items: items };
+    }
+    g.drawImage(sheet, 0, 0, sheet.width / k, sheet.height / k);
+  };
+
+  function things(g, w, box) {
+    function inside(s) { var r = reach(s); return !box || (s.x + r > box[0] && s.x - r < box[2] && s.y + r > box[1] && s.y - r < box[3]); }
+    var list = w.stamps.filter(inside).sort(function (a, b) { return a.y - b.y; });
     g.save();
     g.lineCap = "round";
     g.lineJoin = "round";
-    w.stamps.forEach(function (s) { // niente campi su neve, sabbia o terra arida
-      if (s.t !== "village" && s.t !== "city") return;
-      var z = at(s.x, s.y), paint = w.paint ? w.paint[Math.round(s.y / M.CELL) * w.cols + Math.round(s.x / M.CELL)] : 0;
-      if (paint ? paint === 1 : z.snow < 0.3 && z.sand < 0.3 && z.arid < 0.5) fields(g, w, s);
-    });
+    list.forEach(function (s) { if (farmed(w, s)) fields(g, w, s); });
     w.rivers.forEach(function (pts) { if (pts.length > 1) river(g, pts); });
     w.roads.forEach(function (pts) {
       if (pts.length < 2) return;
@@ -513,20 +587,19 @@ window.TFS_MAP = window.TFS_MAP || {};
       stroke(g, pts, "#6b4522", 1.8);
       g.setLineDash([]);
     });
-    w.stamps.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (s) {
+    list.forEach(function (s) { if (s.t === "mountain" || s.t === "volcano") foothills(g, w, s); });
+    list.forEach(function (s) {
       var fn = DRAW[s.t];
       if (!fn) { // il ponte: il disegno di sempre
         M.drawStamp(g, P, s);
         return;
       }
-      var i = Math.round(s.y / M.CELL) * w.cols + Math.round(s.x / M.CELL);
-      var paint = w.paint ? w.paint[i] : 0;
       g.save();
       g.translate(s.x, s.y);
       g.scale(s.s, s.s);
-      fn(g, s.v, paint ? (paint === 2 ? 1 : 0) : at(s.x, s.y).snow, s.k);
+      fn(g, s.v, snowy(w, s), s.k);
       g.restore();
     });
     g.restore();
-  };
+  }
 })(window.TFS_MAP);

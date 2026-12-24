@@ -18,7 +18,8 @@ window.TFS_MAP = window.TFS_MAP || {};
       ["cliff", "vCliff", '<path d="M3 5h9l2 4-2 3 2 7M7 8v9M3 19c3-2 4-2 6 0s4 2 6 0 3-2 6 0"/>'],
       ["beach", "vBeach", '<path d="M3 15c6 0 8-4 18-4M3 19c6 0 8-3 18-3M7 7h.01M11 5h.01M14 8h.01M9 10h.01"/>']],
     mountain: [
-      ["green", "vPlain", PEAK], ["snow", "vSnowy", PEAK + '<path d="M9 9l2 2 2-2 2 2"/>'],
+      ["green", "vPlain", PEAK], ["cap", "vCap", '<path d="M2 19L12 5l10 14zM9.5 8.5l2.5 2 2.5-2"/>'],
+      ["snow", "vSnowy", PEAK + '<path d="M9 9l2 2 2-2 2 2"/>'],
       ["arid", "vArid", '<path d="M2 20l6-12h3l2 4 2-3 7 11zM9 13l1 4"/>']],
     hill: [
       ["green", "vPlain", '<path d="M2 19c3-12 17-12 20 0z"/>'], ["snow", "vSnowy", '<path d="M2 19c3-12 17-12 20 0zM7 13l3 2 2-2 2 2 3-2"/>'],
@@ -37,6 +38,9 @@ window.TFS_MAP = window.TFS_MAP || {};
   };
 
   // apre e chiude i menu; choose(strumento, valore) e current(strumento) li dà editor.js
+  // i biomi tra cui scegliere nel menu di "Aggiungi terra": [bioma, chiave del nome, pennello da cui prendere il disegno]
+  M.BIOMES = [["meadow", "meadow"], ["woodland", "woodland"], ["sand", "sand"], ["arid", "arid"], ["snow", "snow"]];
+
   M.variantMenus = function (api) {
     var rail = document.getElementById("mg-rail");
     var menus = {}, open = "", closing = 0, opening = 0;
@@ -58,7 +62,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       var menu = menus[tool];
       menu.hidden = false;
       Array.prototype.forEach.call(menu.children, function (b) {
-        b.setAttribute("aria-checked", b.getAttribute("data-kind") === api.current(tool) ? "true" : "false");
+        b.setAttribute("aria-checked", b.getAttribute("data-kind") === api.current(b.getAttribute("data-set")) ? "true" : "false");
         b.querySelector(".mg__lbl").textContent = api.text(b.getAttribute("data-i18n-label"));
       });
       var at = button.getBoundingClientRect(), base = rail.getBoundingClientRect();
@@ -75,19 +79,24 @@ window.TFS_MAP = window.TFS_MAP || {};
       menu.hidden = true;
       menu.setAttribute("role", "radiogroup");
       menu.style.gridTemplateColumns = "repeat(" + M.VARIANTS[tool].length + ", calc(100 * var(--v)))";
-      M.VARIANTS[tool].forEach(function (v) {
+      var biomes = tool !== "land" ? [] : M.BIOMES.map(function (b) {
+        return [b[0], b[1], document.querySelector('#mg-grounds [data-value="' + b[0] + '"] svg').innerHTML, "biome"];
+      });
+      M.VARIANTS[tool].concat(biomes).forEach(function (v) {
+        var set = v[3] || tool; // la forma della costa o il bioma
         var b = menu.appendChild(document.createElement("button"));
         b.type = "button";
         b.className = "mg__pal";
         b.setAttribute("role", "radio");
         b.setAttribute("data-kind", v[0]);
-        b.setAttribute("data-var", tool + ":" + v[0]);
+        b.setAttribute("data-var", set + ":" + v[0]);
+        b.setAttribute("data-set", set);
         b.setAttribute("data-i18n-label", "mg." + v[1]);
         b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + v[2] + '</svg><span class="mg__lbl" aria-hidden="true"></span>';
         b.addEventListener("click", function (e) {
           e.stopPropagation();
           close();
-          api.choose(tool, v[0]);
+          api.choose(tool, v[0], set);
         });
       });
       [button, menu].forEach(function (el) {
