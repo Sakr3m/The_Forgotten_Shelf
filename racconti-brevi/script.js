@@ -248,7 +248,7 @@
     });
   }
 
-  function refit() { fitLines(); snapSizes(); updateBar(); }
+  function refit() { snapSizes(); updateBar(); }
   if (window.ResizeObserver) new ResizeObserver(refit).observe(els.plist);
   window.addEventListener("resize", refit);
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", refit);
@@ -265,12 +265,9 @@
   }
 
   function rowIndex(s, row) {
-    var line = make("span", "rb__line");
-    line.appendChild(make("span", "rb__row-title", titleKey(s)));
-    line.appendChild(document.createElement("i"));
-    line.appendChild(time(s, "rb__time"));
-    row.appendChild(line);
+    row.appendChild(make("span", "rb__row-title", titleKey(s)));
     row.appendChild(tagLine(s, "rb__row-genre"));
+    row.appendChild(time(s, "rb__time rb__row-time"));
   }
 
   function rowCard(s, row) {
@@ -284,20 +281,6 @@
     // breve descrizione: chiave rb.desc.<id> in js/i18n/; finché non c'è, "in arrivo"
     var text = make("span", "rb__card-text", tr("rb.desc." + s.id) ? "rb.desc." + s.id : "rb.descSoon");
     row.appendChild(text);
-  }
-
-  // Sommario: capisce quali titoli vanno a capo su questo schermo e stringe il loro riquadro sulla riga più lunga,
-  // così i puntini cominciano subito dopo la scritta
-  function fitLines() {
-    Array.prototype.forEach.call(els.plist.querySelectorAll(".rb__line"), function (line) {
-      var title = line.firstChild;
-      title.style.width = "";
-      var range = document.createRange();
-      range.selectNodeContents(title);
-      var rects = Array.prototype.slice.call(range.getClientRects());
-      var wrapped = rects.some(function (r) { return r.top > rects[0].top + 2; });
-      if (wrapped) title.style.width = Math.ceil(Math.max.apply(null, rects.map(function (r) { return r.width; }))) + 1 + "px";
-    });
   }
 
   function renderList() {

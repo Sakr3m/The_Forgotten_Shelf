@@ -368,12 +368,9 @@
   color: var(--t-dim);
 }
 
-/* ---------- Sommario: titolo, puntini e tempo; sotto il genere ---------- */
+/* ---------- Sommario: titolo a tutta larghezza, sotto il genere, poi il tempo in basso a destra ---------- */
 .rb__ui[data-view="index"] .rb__row { padding-right: 0.26042vw; }
-/* titolo su due righe: puntini e tempo restano all'altezza della prima riga, come negli altri */
-.rb__line { display: flex; align-items: baseline; gap: 0.26042vw; }
-.rb__line .rb__row-title { min-width: 0; }
-.rb__line i { flex: 1; min-width: 0.52083vw; border-bottom: 2px dotted rgba(var(--t-main-rgb), 0.35); }
+.rb__row-time { display: block; text-align: right; }
 
 .rb__time {
   flex: none;
