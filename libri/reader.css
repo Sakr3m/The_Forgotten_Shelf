@@ -485,7 +485,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk.is-entered .bk__book.is-still { transition: none; }
 
 /* ---------- libro al contrario: si specchia tutto il volume, poi si rimettono dritte le cose da leggere ---------- */
-.bk__book.is-mirrored .bk__page > :not(.bk__ribbon):not(.bk__knob),
+.bk__book.is-mirrored .bk__page > :not(.bk__ribbon):not(.bk__knob):not(.bk__rows),
 .bk__book.is-mirrored .bk__plate,
 .bk__book.is-mirrored .bk__rear-board > *,
 .bk__book.is-mirrored .bk__shape { scale: -1 1; }

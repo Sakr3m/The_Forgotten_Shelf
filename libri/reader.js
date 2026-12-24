@@ -53,6 +53,14 @@ window.TFS_BOOK = function (o) {
   var ribbons = window.TFS_RIBBONS(book); // forme, colori, opacità (ribbons.js)
   ribbons.onChange(function () { show(pos); });
 
+  var feathers = window.TFS_FEATHERS(book, { // la piuma sulle righe (feather.js)
+    keys: function () { return o.current(); },
+    lang: function () { return markLang(); },
+    pageOf: function (mark) { return pageOf(mark); },
+    start: function (number) { return pages[number - 1][0].at; },
+    rows: function (number) { return pages[number - 1].rows; }
+  });
+
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
   function mirrored() { return book.classList.contains("is-mirrored"); } // il libro al contrario
   function el(tag, className, text) {
@@ -223,6 +231,7 @@ window.TFS_BOOK = function (o) {
       scene = [];
     });
     set(scene, false);
+    pages.forEach(function (p) { p.rows = filled(p); }); // per la piuma, una per riga
     book.removeChild(box);
   }
 
@@ -258,6 +267,7 @@ window.TFS_BOOK = function (o) {
       text.lang = lang;
       part.forEach(function (p) { text.appendChild(piece(p, lang)); });
       node.appendChild(text);
+      feathers.render(node, number, left);
     }
     node.appendChild(el("p", "bk__folio", String(number)));
     // ai lati del numero: verso la costola si torna al frontespizio, verso il bordo alla copertina
@@ -441,6 +451,8 @@ window.TFS_BOOK = function (o) {
     book.classList.toggle("is-open", open);
     book.classList.toggle("is-back", back);
     placeMark([pos]);
+    var s2 = Math.min(pos, last());
+    feathers.view(open && !back ? [2 * s2 - 3, 2 * s2 - 2].filter(function (n) { return n > 0 && pages[n - 1]; }) : []);
     buttons.open.tabIndex = open ? -1 : 0;
     buttons.prev.tabIndex = open && !back ? 0 : -1;
     buttons.next.tabIndex = open && !back ? 0 : -1;
@@ -556,7 +568,7 @@ window.TFS_BOOK = function (o) {
     if (high > last() && !board) { show(next); return; }
     var front = rightOf(low);
     var behind = board ? rearBoard.cloneNode(true) : leftOf(high);
-    if (behind.querySelector) Array.prototype.forEach.call(behind.querySelectorAll("button:not(.bk__ribbon):not(.bk__knob):not(.bk__add):not(.bk__nav), [id]"), function (n) { n.remove(); });
+    if (behind.querySelector) Array.prototype.forEach.call(behind.querySelectorAll("button:not(.bk__ribbon):not(.bk__knob):not(.bk__add):not(.bk__nav):not(.bk__row), [id]"), function (n) { n.remove(); });
 
     if (board) {
       // l'ultima pagina gira insieme al piatto posteriore
@@ -579,6 +591,8 @@ window.TFS_BOOK = function (o) {
     if (!o.active() || e.target.closest(".bk__tools")) return;
     if (e.target.closest(".bk__knob")) { askRemove(); return; } // la X
     if (e.target.closest(".bk__ribbon")) { askRemove(); return; } // si può premere solo la parte che sporge (il resto sta sotto)
+    var row = e.target.closest(".bk__row");
+    if (row) { if (!busy) feathers.press(row); return; }
     var dotted = e.target.closest(".bk__add, .bk__nav");
     if (dotted) {
       if (dotted.classList.contains("bk__add")) placeHere(Number(dotted.getAttribute("data-page")), e.detail === 0);
