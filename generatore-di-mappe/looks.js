@@ -75,6 +75,7 @@
       paint();
       var at = button.getBoundingClientRect();
       if (fan) {
+        document.dispatchEvent(new CustomEvent("mg:fan", { detail: menu }));
         menu.style.left = at.left + "px";
         menu.style.top = at.top + "px";
         // si apre verso il centro della pagina
@@ -100,6 +101,13 @@
       said.textContent = before;
       gone = window.setTimeout(function () { menu.hidden = true; }, 250);
     }
+    // si apre un altro ventaglio: questo sparisce all'istante, senza animazione
+    if (fan) document.addEventListener("mg:fan", function (e) {
+      if (e.detail === menu || !open || open.menu !== menu) return;
+      close();
+      window.clearTimeout(gone);
+      menu.hidden = true;
+    });
     button.setAttribute("aria-expanded", "false");
     [button, menu].forEach(function (el) {
       // con Informazioni acceso il passaggio del mouse serve alla nuvoletta: il menu si apre col clic

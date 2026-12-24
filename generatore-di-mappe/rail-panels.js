@@ -30,7 +30,10 @@
     page.classList.toggle("has-panel", any);
   }
   // cambiando pannello quello vecchio svanisce (0,25 s) e il nuovo compare (0,25 s)
+  var MENUS = ["decor", "time", "layers"]; // sezioni che non cambiano lo strumento in mano
+  var rail = document.getElementById("mg-rail");
   function show() {
+    rail.classList.toggle("has-menu", MENUS.indexOf(section) >= 0);
     Object.keys(OPENERS).forEach(function (id) {
       document.getElementById(id).setAttribute("aria-expanded", OPENERS[id] === section ? "true" : "false");
     });
@@ -74,7 +77,7 @@
     show();
   });
   ["mg-edit", "mg-done"].forEach(function (id) {
-    document.getElementById(id).addEventListener("click", function () { section = ""; });
+    document.getElementById(id).addEventListener("click", function () { section = ""; rail.classList.remove("has-menu"); });
   });
 
   // ---------- il bioma: un pallino che apre a ventaglio le colorazioni (terra nuova, terra dipinta, acqua dipinta) ----------
@@ -84,9 +87,19 @@
     var closing = 0;
     function fan(v) {
       window.clearTimeout(closing);
+      if (v) {
+        wrap.classList.remove("is-cut");
+        document.dispatchEvent(new CustomEvent("mg:fan", { detail: wrap }));
+      }
       wrap.classList.toggle("is-open", v);
       head.setAttribute("aria-expanded", v ? "true" : "false");
     }
+    // si apre un altro ventaglio: questo sparisce all'istante, senza animazione
+    document.addEventListener("mg:fan", function (e) {
+      if (e.detail === wrap || !wrap.classList.contains("is-open")) return;
+      wrap.classList.add("is-cut");
+      fan(false);
+    });
     // con Informazioni acceso il passaggio del mouse serve alla nuvoletta: il ventaglio si apre col clic, come gli altri menu
     wrap.addEventListener("mouseenter", function () { if (!document.body.classList.contains("is-info") || wrap.classList.contains("is-open")) fan(true); });
     wrap.addEventListener("mouseleave", function () { closing = window.setTimeout(function () { fan(false); }, 350); });

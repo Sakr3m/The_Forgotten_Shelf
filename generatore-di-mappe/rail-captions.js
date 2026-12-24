@@ -11,7 +11,10 @@
     cap.setAttribute("aria-hidden", "true");
     function show() {
       // nelle file di interruttori (ornamenti, livelli) se ne accendono tanti: lì conta solo il mouse
-      var b = over || !row.closest(".mg__rail--info") && !row.hasAttribute("data-toggle") && row.querySelector('button[aria-expanded="true"], button[aria-checked="true"], button[aria-pressed="true"], button.is-on');
+      // con Ornamenti, Stagione o Livelli aperti il nome dello strumento in mano tace, come il suo pallino
+      var chosen = row.closest("#mg-rail.has-menu") ? 'button[aria-expanded="true"]'
+        : 'button[aria-expanded="true"], button[aria-checked="true"], button[aria-pressed="true"], button.is-on:not(#mg-layers)';
+      var b = over || !row.closest(".mg__rail--info") && !row.hasAttribute("data-toggle") && row.querySelector(chosen);
       var name = b && b.querySelector(".mg__lbl"), text = name ? name.textContent : "";
       if (cap.textContent !== text) cap.textContent = text;
     }
@@ -24,6 +27,8 @@
     row.addEventListener("focusout", leave);
     // la scelta e la lingua cambiano da altri file: il nome li segue
     new MutationObserver(show).observe(row, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-expanded", "aria-checked", "aria-pressed", "class"] });
+    var rail = row.closest("#mg-rail");
+    if (rail) new MutationObserver(show).observe(rail, { attributes: true, attributeFilter: ["class"] });
     show();
   });
 })();
