@@ -567,7 +567,7 @@ window.TFS_BOOK = function (o) {
   });
 
   document.addEventListener("keydown", function (e) {
-    if (!o.active() || ask.open || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!o.active() || ask.open || book.classList.contains("is-shaping") || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.closest && e.target.closest("input, select, textarea, [role=slider], [role=radiogroup], .lang")) return;
     if (e.key === "ArrowRight") go(aim() + 1);
     else if (e.key === "ArrowLeft") go(aim() - 1);

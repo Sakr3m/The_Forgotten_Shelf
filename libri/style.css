@@ -853,7 +853,33 @@
 .bk__range--hue::-moz-range-track { height: 0.52083vw; border-radius: 0.26042vw; background: linear-gradient(90deg, #fff, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #000); box-shadow: 0 0 0 2px var(--t-edge); }
 .bk__range--hue::-webkit-slider-thumb { margin-top: -0.26042vw; background: var(--bm); }
 .bk__range--hue::-moz-range-thumb { background: var(--bm); }
-/* il pallino con la forma in uso: acceso come una scelta, ma non si preme */
-.bk__mk .bk__preview { display: flex; margin: 0 auto 1.04167vw; cursor: default; opacity: 1; color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); transform: none; }
+/* il pallino con la forma in uso: apre la casella delle forme */
+.bk__mk .bk__preview { display: flex; margin: 0 auto 1.04167vw; }
+.bk__preview[aria-expanded="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 .bk__preview .bk__shape { width: 1.04167vw; height: 2.08333vw; }
-@media (prefers-reduced-motion: reduce) { .bk__mk { animation: none; } }
+/* mentre è aperta il libro si fa da parte: restano la casella (400 px, file da 4) e il nastro ingrandito sulla costola */
+.bk__book.is-shaping { filter: opacity(0); } /* filter e non opacity: così il libro sparisce e torna di colpo, senza la dissolvenza dell'ingresso */
+.bk__shapes {
+  position: absolute;
+  top: 0;
+  left: 20.83333vw; /* a 450 px dal bordo dello schermo */
+  width: 20.83333vw;
+  box-sizing: border-box;
+  padding: 1.04167vw 0;
+  border: 2px solid var(--t-edge);
+  border-radius: 0.52083vw;
+  animation: bk-mk-in 0.3s ease;
+}
+.bk__ui.is-flipped .bk__shapes { left: -23.4375vw; }
+.bk__shapes[hidden], .bk__big[hidden] { display: none; }
+.bk__void { width: 2.60417vw; height: 2.60417vw; box-sizing: border-box; border: 2px dashed var(--t-edge); border-radius: 50%; opacity: 0.5; }
+.bk__big {
+  position: absolute;
+  left: 46.77083vw; /* 898 px dalla colonna: il centro dello schermo */
+  width: 1.25vw;    /* 24 px: 1,2 volte il nastro */
+  opacity: var(--bm-op, 1);
+  filter: drop-shadow(0 0 0.625vw rgba(var(--t-glow-rgb), 0.45));
+  animation: bk-mk-in 0.3s ease;
+}
+.bk__ui.is-flipped .bk__big { left: -29.79167vw; }
+@media (prefers-reduced-motion: reduce) { .bk__mk, .bk__shapes, .bk__big { animation: none; } }

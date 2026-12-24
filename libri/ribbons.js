@@ -117,7 +117,11 @@ window.TFS_RIBBONS = function (book) {
   var marker = document.getElementById("bk-marker");
   var range = document.getElementById("bk-mk-range");
   var hue = document.getElementById("bk-mk-hue");
-  var shapeBar = document.getElementById("bk-mk-shape"); // una tacca per forma
+  var preview = document.getElementById("bk-mk-preview"); // il pallino con la forma in uso
+  var box = document.getElementById("bk-shapes");         // la casella con tutte le forme
+  var big = document.getElementById("bk-big");            // il nastro ingrandito, al posto del libro
+  var shapes = document.getElementById("bk-shapes-grid");
+  var SLOTS = 28; // posti nella casella (file da 4): quelli senza forma restano vuoti
   var grids = { colour: document.getElementById("bk-mk-colour") };
 
   function save() { try { window.localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) { /* ignora */ } }
@@ -153,6 +157,52 @@ window.TFS_RIBBONS = function (book) {
     });
   }
 
+  function fillShapes() {
+    SHAPES.forEach(function (name) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "bk__pal bk__choice";
+      b.setAttribute("role", "radio");
+      b.setAttribute("data-name", name);
+      b.setAttribute("data-i18n-label", "bk.shape." + name);
+      b.setAttribute("aria-label", tr("bk.shape." + name));
+      b.addEventListener("click", function () {
+        choice.shape = name;
+        save();
+        apply();
+        redraw();
+      });
+      ["pointerenter", "focus"].forEach(function (type) { b.addEventListener(type, function () { caption("shape", name); }); });
+      ["pointerleave", "blur"].forEach(function (type) { b.addEventListener(type, function () { caption("shape"); }); });
+      shapes.appendChild(b);
+    });
+    for (var i = SHAPES.length; i < SLOTS; i++) {
+      var empty = document.createElement("span");
+      empty.className = "bk__void";
+      empty.setAttribute("aria-hidden", "true");
+      shapes.appendChild(empty);
+    }
+  }
+
+  // il nastro da solo, grande 1,2 volte quello nella pagina e centrato sull'altezza del libro
+  function paintBig() {
+    var unit = window.innerWidth / 1920;
+    var long = Math.max(200, Math.round(book.offsetHeight / unit) - 35), tall = Math.round(long * 1.2);
+    var r = book.getBoundingClientRect(), top = (r.top + r.height / 2 - panel.getBoundingClientRect().top) / unit - tall / 2;
+    big.style.top = (top / 19.2) + "vw";
+    big.style.height = (tall / 19.2) + "vw";
+    big.innerHTML = svg(long, "up");
+  }
+
+  function openShapes(open) {
+    box.hidden = !open;
+    big.hidden = !open;
+    book.classList.toggle("is-shaping", open); // il libro si fa da parte
+    book.inert = open;                        // e intanto non si preme
+    preview.setAttribute("aria-expanded", String(open));
+    if (open) paintBig();
+  }
+
   // le tinte chiare hanno il filetto scuro, se no sulla carta spariscono
   function edge(value) {
     var c = parts(ink(value));
@@ -164,6 +214,7 @@ window.TFS_RIBBONS = function (book) {
     panel.style.setProperty("--tool", getComputedStyle(book).getPropertyValue("--tool"));
     panel.style.setProperty("--bm", ink(choice.colour));
     panel.style.setProperty("--bm-edge", edge(choice.colour));
+    panel.style.setProperty("--bm-op", choice.opacity / 100);
     Array.prototype.forEach.call(grids.colour.children, function (b) {
       var name = b.getAttribute("data-name");
       b.setAttribute("aria-checked", String(choice.colour === name));
@@ -171,9 +222,15 @@ window.TFS_RIBBONS = function (book) {
     });
     caption("colour");
     caption("shape");
-    document.getElementById("bk-mk-preview").innerHTML = svg(40, "up", true); // la punta, nel colore scelto
-    shapeBar.value = String(SHAPES.indexOf(choice.shape));
-    shapeBar.setAttribute("aria-valuetext", tr("bk.shape." + choice.shape));
+    preview.innerHTML = svg(40, "up", true); // la punta, nel colore scelto
+    Array.prototype.forEach.call(shapes.querySelectorAll("button"), function (b) {
+      var keep = choice.shape, name = b.getAttribute("data-name");
+      b.setAttribute("aria-checked", String(keep === name));
+      choice.shape = name;
+      b.innerHTML = svg(40, "up", true);
+      choice.shape = keep;
+    });
+    if (!big.hidden) paintBig();
     var now = ink(choice.colour);
     if (barColour(Number(hue.value)) !== now) hue.value = String(barAt(now));
     hue.setAttribute("aria-valuetext", now.toUpperCase());
@@ -195,18 +252,26 @@ window.TFS_RIBBONS = function (book) {
     marker.setAttribute("aria-pressed", String(open));
     try { window.localStorage.setItem(OPEN_KEY, open ? "1" : "0"); } catch (e) { /* ignora */ }
     if (open) paintPanel();
+    else openShapes(false);
   }
 
   fillColours();
-  shapeBar.addEventListener("input", function () {
-    choice.shape = SHAPES[Number(shapeBar.value)];
-    save();
-    apply();
-    redraw();
+  fillShapes();
+  // qualunque altro comando (modalità lettura, lista, lingua, pallini a destra...) chiude subito la casella, prima di fare il suo
+  document.addEventListener("click", function (e) {
+    if (!box.hidden && !box.contains(e.target) && !panel.contains(e.target)) openShapes(false);
+  }, true);
+  preview.addEventListener("click", function () { openShapes(box.hidden); });
+  window.addEventListener("resize", function () { if (!box.hidden) openShapes(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || box.hidden) return;
+    e.preventDefault();
+    openShapes(false);
+    preview.focus({ preventScroll: true });
   });
   marker.addEventListener("click", function () { toggle(panel.hidden); });
   panel.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); toggle(false); marker.focus({ preventScroll: true }); }
+    if (e.key === "Escape" && box.hidden) { e.preventDefault(); e.stopPropagation(); toggle(false); marker.focus({ preventScroll: true }); }
     else if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.stopPropagation(); // sulla riga dell'opacità non sfogliano
   });
   hue.addEventListener("input", function () {
