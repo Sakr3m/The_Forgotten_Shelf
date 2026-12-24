@@ -2,7 +2,7 @@
 
 .lang {
   position: fixed;
-  /* 30px dall'alto e 40px da destra a 1920 di larghezza, in proporzione su ogni schermo */
+  /* 30px dall'alto e 50 px da destra a 1920 di larghezza, in proporzione su ogni schermo */
   top: 1.5625vw;    /* 30 px */
   right: 2.60417vw; /* 50 px dal bordo */
   z-index: 10;
@@ -213,7 +213,3 @@
   font-size: 0.9375em;
   letter-spacing: 0.2em;
 }
-
-
-/* la sigla della lingua: 15 px; il riquadro resta misurato sulla sua unita di 16 px */
-#lang-current { font-size: 0.9375em; }

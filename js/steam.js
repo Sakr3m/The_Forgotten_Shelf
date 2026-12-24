@@ -13,6 +13,7 @@
   var sales = null;  // scelta di giochi in saldo, null = non ancora arrivata
   var gems = null;   // tutte le perle, nell'ordine del file; null = non ancora caricate
   var failed = false;
+  var gemsFailed = false;
   var loading = false;
   var loadedAt = 0;
   var timer = 0;
@@ -72,7 +73,7 @@
     els.box.setAttribute("aria-label", "Steam");
     els.gemsTitle.textContent = t("steam.gems");
     els.salesTitle.textContent = t("steam.sale");
-    column(els.gems, gems, t(gems ? "steam.soon" : "steam.loading"));
+    column(els.gems, gems, t(gems ? "steam.soon" : gemsFailed ? "steam.error" : "steam.loading"));
     column(els.sales, sales, t(failed ? "steam.error" : "steam.loading"));
   }
 
@@ -103,9 +104,10 @@
 
   function loadGems() {
     if (gems) return;
+    gemsFailed = false;
     getJson(base + "steam/perle.json")
       .then(function (json) { gems = json.perle || []; })
-      .catch(function () { /* si riprova alla prossima apertura */ })
+      .catch(function () { gemsFailed = true; }) // si riprova alla prossima apertura
       .then(render);
   }
 

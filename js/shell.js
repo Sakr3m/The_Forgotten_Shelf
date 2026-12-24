@@ -1,4 +1,4 @@
-/* Parte fissa comune a tutte le pagine: selettore lingua (in alto a destra), pallini (in alto a sinistra),
+/* Parte fissa comune a tutte le pagine: selettore lingua (in alto a destra), pallini (in basso),
    scritta "Work in progress" in basso e messaggio di errore per i dispositivi non supportati.
    Si scrive qui una volta sola: ogni pagina (home e pagine interne) la inserisce da sé.
 

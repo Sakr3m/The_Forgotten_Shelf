@@ -1,4 +1,4 @@
-/* Pallini Discord e Coffee: ognuno porta al link impostato in config.js (links.<data-link>).
+/* Pallini Discord, Twitch e Coffee: ognuno porta al link impostato in config.js (links.<data-link>).
    Se il link non c'è ancora, il pallino resta spento e barrato e il click non fa nulla. */
 
 (function () {

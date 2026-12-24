@@ -61,7 +61,7 @@
 /* Pulsante-cornice. Tutte le misure sono in em: scala col font-size. */
 .menu-button {
   position: relative;
-  /* riquadro 435x80 px a 1920 di larghezza, uguale per tutte le lingue:
+  /* riquadro 440x80 px a 1920 di larghezza, uguale per tutte le lingue:
      cambia solo con la risoluzione (percentuale della larghezza dello schermo) */
   width: 22.91667vw; /* 440 px */
   height: 4.16667vw;
@@ -183,7 +183,7 @@
 }
 
 .menu-button:active {
-  transform: translateY(0) scale(0.98);
+  transform: scale(0.98);
 }
 
 .menu-button:focus-visible {

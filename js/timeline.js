@@ -106,9 +106,8 @@
   function renderRead() {
     els.read.textContent = "";
     var message = "";
-    if (!data) message = "";
-    else if (!data.length) message = t("tl.empty");
-    else if (!saga) message = t("tl.pickSaga");
+    if (data && !data.length) message = t("tl.empty");
+    else if (data && !saga) message = t("tl.pickSaga");
     if (!data || !data.length || !saga) {
       make("p", "tl__msg", message, els.read);
       return;

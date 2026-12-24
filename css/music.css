@@ -1,5 +1,5 @@
-/* Lettore musicale, in alto a sinistra in alto, alla stessa altezza di tendina lingua e pallini (per ora: la posizione definitiva si decide dopo).
-   Misure a 1920 di larghezza: pannello 345×100 px, a 40 px dal bordo sinistro e 30 px dall'alto.
+/* Lettore musicale, in alto a sinistra, alla stessa altezza di tendina lingua e pallini (per ora: la posizione definitiva si decide dopo).
+   Misure a 1920 di larghezza: pannello 350×100 px, a 50 px dal bordo sinistro e 30 px dall'alto.
    Tutto è in vw, quindi scala con la risoluzione. Bordi a 2 px fissi, come pallini e tendina lingua. */
 
 .music {
@@ -57,7 +57,7 @@
   display: none;
 }
 
-/* Pulsanti tondi: stesso stile dei pallini in alto a sinistra */
+/* Pulsanti tondi: stesso stile dei pallini in basso */
 .music__btn {
   display: flex;
   align-items: center;
