@@ -479,7 +479,7 @@ window.TFS_BOOK = function (o) {
   // un foglio che gira attorno alla costola: davanti `front`, dietro `behind`. Si muovono solo rotazioni e trasparenze
   // (le fa la scheda grafica, senza ridisegnare le pagine). Il piatto posteriore (`board`) è rigido, la carta si piega
   function sheet(front, behind, board, forward, done) {
-    var node = el("div", "bk__turn " + (board ? "bk__turn--board" : "bk__turn--curl"));
+    var node = el("div", board ? "bk__turn bk__turn--board" : "bk__turn");
     book.appendChild(node);
     var timing = { duration: TURN_MS, easing: "linear", fill: "both" };
     var anims = [];
