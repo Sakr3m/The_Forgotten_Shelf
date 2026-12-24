@@ -132,6 +132,10 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.textBaseline = "middle";
     g.lineJoin = "round";
     seen.labels.forEach(function (l) { M.drawLabel(g, l, c); });
+    // i nomi dati ai luoghi stanno sotto di loro
+    if (M.state(w, "names") !== 2) seen.stamps.forEach(function (s) {
+      if (s.name) M.drawLabel(g, { x: s.x, y: s.y + 9 * s.s + 12, s: 18, f: window.TFS_MAP_FONTS.DEFAULT, text: s.name }, c);
+    });
     if (M.drawDecor) M.drawDecor(g, w);
 
     if (M.showCompass !== false) compass(g, c, w.W - 92, w.H - 92);

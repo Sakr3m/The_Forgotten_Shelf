@@ -86,6 +86,12 @@
   E.doc = E.state.docs[E.state.mode];
   E.refresh();
   window.setTimeout(E.nameRows, 300);
+  // chi arriva dal generatore di mappe (un luogo portato qui) entra direttamente nella mappa concettuale
+  if (window.location.hash === "#concettuale") window.setTimeout(function () {
+    var medal = document.querySelector('.cm__medal[data-mode="concept"]');
+    if (medal) medal.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    window.history.replaceState(null, "", window.location.pathname);
+  }, 200);
   if (document.fonts && document.fonts.load) {
     Promise.all(["400", "700", "italic 400", "italic 700"].map(function (f) { return document.fonts.load(f + " 21px " + D.FONT, "Aаł"); })).then(function () {
       D.fontsChanged();

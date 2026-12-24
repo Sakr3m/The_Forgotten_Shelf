@@ -187,6 +187,7 @@
     if (!E.selecting()) { watcher(0); return; }
     prune();
     watcher(chosen.length);
+    document.dispatchEvent(new CustomEvent("mg:picked"));
     function frame(r, pad) {
       [["#14100a", 3, []], ["#f2cf6b", 1.5, [6, 4]]].forEach(function (s) {
         g.strokeStyle = s[0];

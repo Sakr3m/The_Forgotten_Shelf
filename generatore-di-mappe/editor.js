@@ -37,7 +37,7 @@
     }
     for (i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
     return { app: "tfs-map", v: 1, biomes: 1, gen: world.gen, paint: world.paint ? bytes64(world.paint) : "", water: world.water ? bytes64(world.water) : "", coast: world.coast ? bytes64(world.coast) : "", seed: world.seed, shape: world.shape, type: world.type, content: world.content, style: opts.style, edited: edited,
-      realm: world.realm ? bytes64(world.realm) : "", deco: world.deco || null, art: opts.art, time: world.time || null, layers: world.layers || null, h: btoa(s), stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels };
+      realm: world.realm ? bytes64(world.realm) : "", deco: world.deco || null, art: opts.art, time: world.time || null, layers: world.layers || null, level: world.level || 0, kids: world.kids || null, h: btoa(s), stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels };
   }
 
   function bytes64(bytes) {
@@ -88,10 +88,65 @@
     function paths(a) {
       return a.filter(function (p) { return Array.isArray(p) && p.every(function (q) { return num(q[0]) && num(q[1]); }) && p.length > 1; });
     }
-    return { realm: realm, deco: decoOf(d.deco), time: timeOf(d.time), layers: layersOf(d.layers), gen: M.rules(d.gen), seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h, paint: paint, coast: coast, water: water,
-      stamps: d.stamps.filter(function (x) { return M.STAMPS.indexOf(x.t) >= 0 && num(x.x) && num(x.y) && num(x.s) && num(x.v) && (x.dx === undefined || (num(x.dx) && num(x.dy))); }),
+    return { realm: realm, deco: decoOf(d.deco), time: timeOf(d.time), layers: layersOf(d.layers), level: d.level === 1 ? 1 : 0, kids: d.kids && typeof d.kids === "object" ? d.kids : null, gen: M.rules(d.gen), seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h, paint: paint, coast: coast, water: water,
+      stamps: d.stamps.filter(function (x) { return M.STAMPS.indexOf(x.t) >= 0 && num(x.x) && num(x.y) && num(x.s) && num(x.v) && (x.dx === undefined || (num(x.dx) && num(x.dy))); }).map(function (x) {
+        if (x.name !== undefined) x.name = String(x.name).slice(0, 40);
+        if (x.note !== undefined) x.note = String(x.note).slice(0, 600);
+        return x;
+      }),
       rivers: paths(d.rivers), roads: paths(d.roads),
       labels: d.labels.filter(function (l) { return typeof l.text === "string" && num(l.x) && num(l.y) && num(l.s); }) };
+  }
+
+  // ---------- regioni: si entra in un luogo e si torna indietro. Il salvataggio è sempre quello della mappa principale ----------
+  var trail = []; // [{ world, key }] le mappe sopra quella che si guarda
+  function packOne(w) {
+    var keep = world;
+    world = w;
+    var d = pack();
+    world = keep;
+    return d;
+  }
+  function packAll() {
+    var w = world, data = packOne(w);
+    for (var i = trail.length - 1; i >= 0; i--) {
+      var up = trail[i];
+      (up.world.kids || (up.world.kids = {}))[up.key] = data;
+      data = packOne(up.world);
+    }
+    return data;
+  }
+  // torna alla mappa principale (prima di generarne o aprirne un'altra)
+  function toTop() {
+    if (!trail.length) return;
+    packAll();
+    world = trail[0].world;
+    trail = [];
+  }
+  function goTo(w) {
+    undo = [];
+    redo = [];
+    view = { z: 1, x: 0, y: 0 };
+    setWorld(w);
+    sync();
+    save();
+  }
+  function enter(stamp) {
+    if (world.level) return;
+    var key = Math.round(stamp.x) + "_" + Math.round(stamp.y), child = null;
+    if (world.kids && world.kids[key]) {
+      try { child = unpack(world.kids[key]); } catch (e) { child = null; }
+    }
+    if (!child) child = M.zoomRegion(world, stamp);
+    child.time = world.time;
+    trail.push({ world: world, key: key });
+    goTo(child);
+  }
+  function back() {
+    if (!trail.length) return;
+    var up = trail.pop();
+    (up.world.kids || (up.world.kids = {}))[up.key] = packOne(world);
+    goTo(up.world);
   }
 
   var saveTimer = 0;
@@ -102,7 +157,7 @@
   function flush() {
     window.clearTimeout(saveTimer);
     if (!world) return;
-    var data = pack();
+    var data = packAll();
     try { localStorage.setItem(KEY + "-opts", JSON.stringify(opts)); } catch (e) { /* niente */ }
     window.TFS_STORE.set(KEY, data).then(function () {
       localStorage.removeItem(KEY); // la vecchia copia non serve più
@@ -258,6 +313,7 @@
     confirmLoss(function () {
       Object.keys(change || {}).forEach(function (k) { opts[k] = change[k]; });
       // la mappa di prima si può sempre recuperare con "Annulla"
+      toTop();
       if (world) remember({ world: world, edited: edited });
       edited = false;
       setWorld(M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content, opts.gen));
@@ -269,6 +325,7 @@
   function regenerate(seed, change, done) {
     confirmLoss(function () {
       Object.keys(change || {}).forEach(function (k) { opts[k] = change[k]; });
+      toTop();
       if (world) remember({ world: world, edited: edited });
       edited = false;
       setWorld(M.generate(seed, opts.shape, opts.type, opts.content, opts.gen));
@@ -672,7 +729,7 @@
   }
   document.getElementById("mg-save").addEventListener("click", function () {
     closeName(true);
-    download(new Blob([JSON.stringify(pack())], { type: "application/json" }), "the-forgotten-shelf-map.json");
+    download(new Blob([JSON.stringify(packAll())], { type: "application/json" }), "the-forgotten-shelf-map.json");
   });
   var file = document.getElementById("mg-file");
   document.getElementById("mg-open").addEventListener("click", function () { file.click(); });
@@ -684,6 +741,7 @@
       var d = JSON.parse(text), w = unpack(d);
       // se ci sono ritocchi a mano si chiede prima: il file sostituisce la mappa
       confirmLoss(function () {
+        toTop();
         remember({ world: world, edited: edited });
         edited = true;
         if (M.STYLES[d.style]) { opts.style = d.style; opts.styleSet = "1"; }
@@ -1131,6 +1189,8 @@
     canvas: canvas, point: point, snapshot: snapshot, save: save, redraw: redraw,
     world: function () { return world; },
     opts: function () { return opts; }, text: t, exportPng: exportPng,
+    editing: function () { return editing && !!world; }, enter: enter, back: back, flush: flush,
+    depth: function () { return trail.length; },
     closeFlyouts: function () { closeFlyouts(); },
     setArt: function (art) {
       opts.art = art;

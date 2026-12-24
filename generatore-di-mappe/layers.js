@@ -30,7 +30,7 @@
       if (!p || lot(s) >= p) return out.push(s);
       // accampamenti, mulini e ponti spariscono; il resto lascia le sue rovine
       if (s.t === "camp" || s.t === "bridge" || s.t === "mill") return;
-      out.push({ t: "ruins", x: s.x, y: s.y, s: s.s * (s.t === "city" ? 1.3 : 1), v: s.v });
+      out.push({ t: "ruins", x: s.x, y: s.y, s: s.s * (s.t === "city" ? 1.3 : 1), v: s.v, name: s.name });
     });
     return out;
   }

@@ -592,3 +592,23 @@ html:not(.fonts-loading) .mg__r .mg__l {
   background: #0d0c10; border: 2px solid var(--t-edge); color: var(--t-bright); font: 700 calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--serif); }
 .mg__toast[hidden] { display: none; }
 .mg__pop .mg__lbl { white-space: pre-line; }
+
+/* la scheda di un luogo (places.js) */
+.mg__card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 7; display: flex; flex-direction: column; gap: calc(15 * var(--v));
+  width: calc(450 * var(--v)); padding: calc(15 * var(--v)) calc(15 * var(--v)) calc(50 * var(--v)); box-sizing: border-box; background: #0d0c10; border: 2px solid var(--t-edge); box-shadow: 0 0 calc(40 * var(--v)) rgba(0, 0, 0, 0.8); }
+.mg__card[hidden], .mg__town[hidden], .mg__trail[hidden] { display: none; }
+.mg__notes { width: 100%; box-sizing: border-box; resize: none; padding: calc(10 * var(--v)); background: #000; color: var(--t-bright); border: 2px solid var(--t-light); outline: none;
+  font: 700 calc(20 * var(--v)) / calc(25 * var(--v)) "Cormorant Garamond", var(--serif); }
+.mg__cardrow { display: flex; justify-content: space-around; }
+.mg__cardrow .mg__pal, .mg__townbar .mg__pal, .mg__xform .mg__pal { position: relative; }
+.mg__cardrow .mg__pal[hidden], .mg__xform .mg__pal[hidden] { display: none; }
+.mg__xform { gap: calc(30 * var(--v)); }
+.mg__xform .mg__lbl { display: none; }
+/* la pianta di un luogo copre la mappa */
+.mg__town { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; background: #0d0c10; }
+.mg__townsheet { max-width: 100%; max-height: 100%; }
+.mg__townbar { position: absolute; left: 15px; bottom: 15px; display: flex; gap: calc(25 * var(--v)); padding: calc(10 * var(--v)) calc(30 * var(--v)) calc(55 * var(--v)); background: #0d0c10; border: 2px solid var(--t-edge); }
+.mg__townbar .mg__lbl { white-space: pre-line; text-align: center; }
+.mg__trail { position: absolute; left: 15px; top: 15px; z-index: 6; }
+.mg__trailback { cursor: pointer; padding: calc(5 * var(--v)) calc(20 * var(--v)); background: #0d0c10; border: 2px solid var(--t-edge); color: var(--t-bright);
+  font: 700 calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--serif); }
