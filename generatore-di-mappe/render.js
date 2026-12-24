@@ -157,7 +157,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     // "A colori" è dipinta (painted.js): se la scheda grafica non ce la fa, resta la versione piatta qui sotto
     if (c.biomes && M.paintGround) {
       var zoom = g.getTransform().a;
-      var ground = M.paintGround(w, rev, M.draft ? 0.75 : zoom > 1.5 ? 2 : 1.5);
+      // tanti punti quanti ne mostra lo schermo (a scatti di un quarto, così ingrandendo non si ridipinge a ogni tacca)
+      var ground = M.paintGround(w, rev, Math.max(0.75, Math.min(2, Math.ceil(zoom * 4 - 0.2) / 4)));
       if (ground) {
         g.save();
         g.beginPath();

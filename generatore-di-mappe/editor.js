@@ -840,7 +840,6 @@
     }
     snapshot();
     drag = { id: e.pointerId, tool: tool, line: [], at: p, jag: jagged(e) };
-    M.draft = true;
     apply(p, true, force(e));
   });
   canvas.addEventListener("pointermove", function (e) {
@@ -864,7 +863,6 @@
     if (drag.tool === "river" || drag.tool === "road") finishLine();
     if (!drag.pan) save();
     drag = null;
-    if (M.draft) { M.draft = false; redraw(); }
   }
   // il tratto provvisorio diventa quello definitivo
   function finishLine() {

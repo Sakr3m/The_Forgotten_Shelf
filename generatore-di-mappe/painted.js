@@ -9,11 +9,10 @@ window.TFS_MAP = window.TFS_MAP || {};
   var VERT = "attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }";
   var FRAG = [
     "precision highp float;",
-    "uniform sampler2D uA, uB, uR;", // A: altezza, distanza dalla costa, bosco; B: neve, sabbia, arido; R: monti, colline, foreste
+    "uniform sampler2D uA, uB, uR, uN;", // A: altezza, distanza dalla costa, bosco; B: neve, sabbia, arido; R: monti, colline, foreste
     "uniform vec2 uSize, uGrid; uniform float uK, uSeed;",
-    "float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }",
-    "float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);",
-    "  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y); }",
+    // il caso viene da una tavoletta di numeri già pronta (uN): leggerla costa molto meno che calcolarlo ogni volta
+    "float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return texture2D(uN, (i + f + 0.5) / 256.0).r; }",
     "float fbm(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * noise(p); p = p * 2.03 + 17.3; a *= 0.5; } return s / 0.9375; }",
     "float ridge(vec2 p) { float s = 0.0, a = 0.55; for (int i = 0; i < 4; i++) { float n = 1.0 - abs(noise(p) * 2.0 - 1.0); s += a * n * n; p = p * 2.1 + 9.1; a *= 0.5; } return s; }",
     "vec2 cell(vec2 p) { return (p / 4.0 + 0.5) / uGrid; }",
@@ -21,18 +20,20 @@ window.TFS_MAP = window.TFS_MAP || {};
     "vec2 canopy(vec2 p, float size, float amount) {",
     "  vec2 g = p / size, i = floor(g); float best = 0.0, light = 0.0, top = -9.0;",
     "  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {",
-    "    vec2 c = i + vec2(float(x), float(y)), o = vec2(hash(c + 1.7), hash(c + 8.3));",
-    "    if (hash(c + 4.1) > amount) continue;",
-    "    vec2 d = g - c - 0.15 - o * 0.7; float r = 0.5 + 0.22 * hash(c + 2.9); float l = length(d * vec2(1.15, 1.0));",
+    "    vec2 c = i + vec2(float(x), float(y)); vec4 k = texture2D(uN, (c + 0.5) / 256.0); vec2 o = k.gb;",
+    "    if (k.a > amount) continue;",
+    "    vec2 d = g - c - 0.15 - o * 0.7; float r = 0.5 + 0.22 * k.r; float l = length(d * vec2(1.15, 1.0));",
     "    float cov = 1.0 - smoothstep(r - 0.14, r, l); float z = c.y + o.y;",
-    "    if (cov > 0.05 && z > top) { top = z; best = cov; light = clamp(0.5 - (d.x + d.y) * 0.95 / r * 0.6 - smoothstep(r * 0.6, r, l) * 0.35, 0.0, 1.0) + (hash(c + 6.2) - 0.5) * 0.25; }",
+    "    if (cov > 0.05 && z > top) { top = z; best = cov; light = clamp(0.5 - (d.x + d.y) * 0.95 / r * 0.6 - smoothstep(r * 0.6, r, l) * 0.35, 0.0, 1.0) + (fract(k.r * 7.0) - 0.5) * 0.25; }",
     "  }",
     "  return vec2(best, light);",
     "}",
-    "float elevation(vec2 p) {",
+    "float elevation(vec2 p, float high) {",
     "  vec2 w = p + (vec2(noise(p / 23.0), noise(p / 23.0 + 40.0)) - 0.5) * 16.0;",
     "  vec3 m = texture2D(uR, w / uSize).rgb;",
-    "  return m.r * (0.25 + 1.25 * ridge(w / 30.0)) * 26.0 + m.g * (0.5 + fbm(w / 14.0)) * 7.0 + fbm(p / 46.0) * 7.0 + ridge(p / 17.0) * 1.1;",
+    "  float e = fbm(p / 46.0) * 7.0 + ridge(p / 17.0) * 1.1;",
+    "  if (high > 0.0) e += m.r * (0.25 + 1.25 * ridge(w / 30.0)) * 26.0 + m.g * (0.5 + fbm(w / 14.0)) * 7.0;",
+    "  return e;",
     "}",
     "void main() {",
     "  vec2 p = vec2(gl_FragCoord.x, uSize.y * uK - gl_FragCoord.y) / uK;",
@@ -70,7 +71,9 @@ window.TFS_MAP = window.TFS_MAP || {};
     "    c = mix(c, dry, sand);",
     "    c = mix(c, mix(vec3(0.83, 0.86, 0.87), vec3(0.97, 0.97, 0.95), smoothstep(0.3, 0.7, mid)), snow);",
     // il rilievo: roccia bruna sotto i monti, ombre da luce che viene da nord ovest
-    "    float e = elevation(p), ex = elevation(p + vec2(1.6, 0.0)), ey = elevation(p + vec2(0.0, 1.6));",
+    "    vec3 near = texture2D(uR, p / uSize).rgb + texture2D(uR, (p + 9.0) / uSize).rgb + texture2D(uR, (p - 9.0) / uSize).rgb;",
+    "    float high = near.r + near.g;",
+    "    float e = elevation(p, high), ex = elevation(p + vec2(1.6, 0.0), high), ey = elevation(p + vec2(0.0, 1.6), high);",
     "    vec3 n = normalize(vec3((e - ex) / 1.6, (e - ey) / 1.6, 1.0));",
     "    float light = dot(n, normalize(vec3(-0.65, -0.55, 0.62)));",
     "    float rock = smoothstep(0.10, 0.55, R.r + (mid - 0.5) * 0.3);",
@@ -138,7 +141,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     var a = gl.getAttribLocation(prog, "a");
     gl.enableVertexAttribArray(a);
     gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    ["uA", "uB", "uR", "uSize", "uGrid", "uK", "uSeed"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ["uA", "uB", "uR", "uN", "uSize", "uGrid", "uK", "uSeed"].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     tex = [0, 1, 2].map(function (i) {
       var t = gl.createTexture();
       gl.activeTexture(gl.TEXTURE0 + i);
@@ -148,7 +151,15 @@ window.TFS_MAP = window.TFS_MAP || {};
       return t;
     });
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    done = null;
+    var table = new Uint8Array(256 * 256 * 4), r = M.rng(41);
+    for (var i = 0; i < table.length; i++) table[i] = r() * 256;
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p, gl.REPEAT); });
+    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p, gl.LINEAR); });
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, table);
+    done = sent = null;
+    reliefKey = "";
     return true;
   }
 
@@ -176,6 +187,11 @@ window.TFS_MAP = window.TFS_MAP || {};
   }
 
   // il terreno di base (altezze, costa, zone, anche quelle dipinte a mano): cambia solo con rev
+  var dirty = null; // [x0, y0, x1, y1] in unità di mappa: il pezzo da ridipingere
+  function touch(x0, y0, x1, y1) {
+    dirty = dirty ? [Math.min(dirty[0], x0), Math.min(dirty[1], y0), Math.max(dirty[2], x1), Math.max(dirty[3], y1)] : [x0, y0, x1, y1];
+  }
+
   var sent = null;
   function sendGround(w, rev) {
     if (sent && sent.world === w && sent.rev === rev) return;
@@ -198,19 +214,41 @@ window.TFS_MAP = window.TFS_MAP || {};
       B[o + 2] = paint ? (paint === 4 ? 255 : 0) : z.arid[i];
       A[o + 3] = B[o + 3] = 255;
     }
+    if (sent && sent.world === w) { // quali celle sono diverse da prima
+      var x0 = w.cols, y0 = w.rows, x1 = -1, y1 = -1;
+      for (i = 0; i < n * 4; i++) {
+        if (A[i] === sent.A[i] && B[i] === sent.B[i]) continue;
+        var cx = (i >> 2) % w.cols, cy = Math.floor((i >> 2) / w.cols);
+        if (cx < x0) x0 = cx;
+        if (cx > x1) x1 = cx;
+        if (cy < y0) y0 = cy;
+        if (cy > y1) y1 = cy;
+      }
+      // il margine copre le coste "stortate" e le sfumature (fino a una ventina di unità)
+      if (x1 >= 0) touch(x0 * M.CELL - 24, y0 * M.CELL - 24, x1 * M.CELL + 24, y1 * M.CELL + 24);
+    }
     upload(0, w.cols, w.rows, A);
     upload(1, w.cols, w.rows, B);
-    sent = { world: w, rev: rev };
+    sent = { world: w, rev: rev, A: A, B: B };
   }
 
   // il rilievo segue gli elementi messi sulla mappa: monti (rosso), colline (verde), foreste (blu)
-  var relief = document.createElement("canvas"), reliefKey = "";
+  var relief = document.createElement("canvas"), reliefKey = "", reliefList = {};
   var LIFT = { mountain: [0, 40, 0.85], volcano: [0, 40, 0.9], mine: [0, 34, 0.7], cave: [0, 26, 0.5], hill: [1, 28, 0.8], forest: [2, 27, 0.75] };
   function sendRelief(w) {
     var list = w.stamps.filter(function (s) { return LIFT[s.t]; });
     var key = w.W + "x" + w.H + ":" + list.map(function (s) { return s.t[0] + s.x + "," + s.y + "," + Math.round(s.s * 10); }).join(";");
-    if (key === reliefKey) return key;
+    if (key === reliefKey) return;
     reliefKey = key;
+    var now = {}; // elementi aggiunti o tolti: si ridipinge attorno a loro
+    list.forEach(function (s) { now[s.t + "," + s.x + "," + s.y + "," + Math.round(s.s * 10)] = [s.x, s.y, LIFT[s.t][1] * s.s + 30]; });
+    [[now, reliefList], [reliefList, now]].forEach(function (p) {
+      Object.keys(p[0]).forEach(function (k) {
+        var q = p[0][k];
+        if (!p[1][k]) touch(q[0] - q[2], q[1] - q[2], q[0] + q[2], q[1] + q[2]);
+      });
+    });
+    reliefList = now;
     relief.width = w.W / 4;
     relief.height = w.H / 4;
     var g = relief.getContext("2d");
@@ -229,29 +267,42 @@ window.TFS_MAP = window.TFS_MAP || {};
     });
     g.globalCompositeOperation = "source-over";
     upload(2, 0, 0, relief);
-    return key;
   }
 
   var done = null;
-  // il terreno dipinto, k punti per ogni unità di mappa; torna il canvas, o null se la scheda grafica non ce la fa
+  // il terreno dipinto, k punti per ogni unità di mappa; torna il canvas, o null se la scheda grafica non ce la fa.
+  // Se è la stessa mappa alla stessa finezza, si ridipinge solo il pezzo cambiato.
   M.paintGround = function (w, rev, k) {
     if (!setup()) return null;
     sendGround(w, rev);
-    var key = sendRelief(w);
-    if (done && done.world === w && done.rev === rev && done.key === key && done.k >= k) return glCanvas;
-    glCanvas.width = Math.round(w.W * k);
-    glCanvas.height = Math.round(w.H * k);
-    gl.viewport(0, 0, glCanvas.width, glCanvas.height);
-    gl.uniform1i(loc.uA, 0);
-    gl.uniform1i(loc.uB, 1);
-    gl.uniform1i(loc.uR, 2);
-    gl.uniform2f(loc.uSize, w.W, w.H);
-    gl.uniform2f(loc.uGrid, w.cols, w.rows);
-    gl.uniform1f(loc.uK, k);
-    gl.uniform1f(loc.uSeed, (Math.abs(w.seed) % 997) + 3.5);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    sendRelief(w);
+    var whole = !done || done.world !== w || done.k !== k;
+    if (whole) {
+      glCanvas.width = Math.round(w.W * k);
+      glCanvas.height = Math.round(w.H * k);
+      gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+      gl.disable(gl.SCISSOR_TEST);
+      gl.uniform1i(loc.uA, 0);
+      gl.uniform1i(loc.uB, 1);
+      gl.uniform1i(loc.uR, 2);
+      gl.uniform1i(loc.uN, 3);
+      gl.uniform2f(loc.uSize, w.W, w.H);
+      gl.uniform2f(loc.uGrid, w.cols, w.rows);
+      gl.uniform1f(loc.uK, k);
+      gl.uniform1f(loc.uSeed, (Math.abs(w.seed) % 997) + 3.5);
+    } else if (dirty) {
+      var x = Math.max(0, Math.floor(dirty[0] * k)), y = Math.max(0, Math.floor(dirty[1] * k));
+      var x2 = Math.min(glCanvas.width, Math.ceil(dirty[2] * k)), y2 = Math.min(glCanvas.height, Math.ceil(dirty[3] * k));
+      if (x2 <= x || y2 <= y) dirty = null;
+      else {
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(x, Math.round(w.H * k) - y2, x2 - x, y2 - y); // WebGL conta le righe dal basso
+      }
+    }
+    if (whole || dirty) gl.drawArrays(gl.TRIANGLES, 0, 3);
+    dirty = null;
     if (gl.isContextLost() || gl.drawingBufferWidth < glCanvas.width) return null;
-    done = { world: w, rev: rev, key: key, k: k };
+    done = { world: w, k: k };
     return glCanvas;
   };
 })(window.TFS_MAP);
