@@ -727,6 +727,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.bkMarkYes": "Zakładka opuszcza starą stronę i trafia tutaj.",
   "info.bkMarkNo": "Zakładka zostaje tam, gdzie była.",
   "info.bkMarkAdd": "Zakładka na tej stronie: jedna na książkę.",
+  "info.bkReadMode": "Duża książka i nic więcej. Alt i przeciąganie: książka się przesuwa. Ctrl i przeciąganie: fragment świeci razem ze źródłem, gotowy do zrzutu ekranu.",
   "info.bkMark": "Zaznaczona strona, zawsze pod ręką.",
   "info.quotes": "Dialogi w “cudzysłowie” lub «ostrokątnym».",
   "info.rbQuiet": "Spokojne czytanie ukrywa wszystko oprócz tekstu.",

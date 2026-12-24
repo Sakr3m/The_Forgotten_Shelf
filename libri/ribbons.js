@@ -132,30 +132,24 @@ window.TFS_RIBBONS = function (book) {
     }
   };
 
-  // un nastro lungo `length`; `cut`: se ne vede solo la punta (il resto continua dentro il libro). `dir`: "up", "right", "left"
-  function svg(length, dir, cut) {
-    var turn = { up: "", right: "translate(" + length + " 0) rotate(90)", left: "translate(0 20) rotate(-90)" }[dir];
-    var box = dir === "up" ? "0 0 20 " + length : "0 0 " + length + " 20";
-    return '<svg class="bk__shape bk__shape--' + (dir === "up" ? "v" : "h") + '" viewBox="' + box + '" aria-hidden="true"><g transform="' + turn + '">' +
-      DRAW[choice.shape](cut ? length + 60 : length) + "</g></svg>";
+  // un nastro lungo `length`; `cut`: se ne vede solo la punta (il resto continua dentro il libro)
+  function svg(length, cut) {
+    return '<svg class="bk__shape" viewBox="0 0 20 ' + length + '" aria-hidden="true">' + DRAW[choice.shape](cut ? length + 60 : length) + "</svg>";
   }
 
-  // il segnalibro dentro la pagina: in piedi e sdraiato (il CSS mostra quello giusto)
-  function paint(button, left) {
+  // il segnalibro dentro la pagina
+  function paint(button) {
     var tall = Math.round(book.offsetHeight * 1920 / window.innerWidth) - 32.5; // 737,5 px col libro alto 770
-    button.innerHTML = svg(Math.max(200, tall), "up") + svg(462.5, left ? "left" : "right");
+    button.innerHTML = svg(Math.max(200, tall));
   }
-  // le punte che sporgono quando la pagina è altrove
-  function stubs(mark, tab, left) {
-    mark.innerHTML = svg(60, "up", true);
-    tab.innerHTML = svg(60, left ? "left" : "right", true);
-  }
+  // la punta che sporge quando la pagina è altrove
+  function stubs(mark) { mark.innerHTML = svg(60, true); }
 
   /* ---------- la X alla base: si vede solo col mouse sopra il nastro ---------- */
 
   // il nastro nella pagina sta sotto il pulsante che la volta, quindi :hover non lo raggiunge: si guarda dove sta il mouse
   function hovering(e) {
-    return Array.prototype.some.call(book.querySelectorAll(".bk__ribbon, .bk__mark, .bk__tab"), function (n) {
+    return Array.prototype.some.call(book.querySelectorAll(".bk__ribbon, .bk__mark"), function (n) {
       var r = n.getBoundingClientRect();
       return r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
     });
@@ -257,7 +251,7 @@ window.TFS_RIBBONS = function (book) {
     var r = book.getBoundingClientRect(), top = (r.top + r.height / 2 - panel.getBoundingClientRect().top) / unit - tall / 2;
     big.style.top = (top / 19.2) + "vw";
     big.style.height = (tall / 19.2) + "vw";
-    big.innerHTML = svg(long, "up");
+    big.innerHTML = svg(long);
   }
 
   // le iconcine della lista: disegnate solo all'apertura (rifarle sotto il mouse farebbe perdere il click)
@@ -266,7 +260,7 @@ window.TFS_RIBBONS = function (book) {
       var name = b.getAttribute("data-name");
       b.setAttribute("aria-checked", String(picked === name));
       choice.shape = name;
-      b.innerHTML = svg(54, "up", true);
+      b.innerHTML = svg(54, true);
     });
     choice.shape = picked;
   }
@@ -344,7 +338,7 @@ window.TFS_RIBBONS = function (book) {
     });
     caption("colour");
     caption("shape");
-    preview.innerHTML = svg(54, "up", true); // la punta, nel colore scelto
+    preview.innerHTML = svg(54, true); // la punta, nel colore scelto
     if (shapesOpen) paintBig();
     var now = ink(choice.colour);
     if (barColour(Number(hue.value)) !== now) hue.value = String(barAt(now));

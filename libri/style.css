@@ -123,7 +123,7 @@
   visibility: hidden;
   cursor: pointer;
   /* Modalità lettura: il libro si ingrandisce (--bk-z, deciso da script.js) restando al centro dello schermo (--bk-dy) */
-  transform: translateY(var(--bk-dy, 0px)) scale(var(--bk-z, 1)) translateX(0);
+  transform: translate(var(--bk-dx, 0px), var(--bk-dy, 0px)) scale(var(--bk-z, 1)) translateX(0);
 }
 
 /* Colore delle pagine (scelto in Personalizzazione, data-paper sul libro): carta, inchiostro, macchie e taglio */
@@ -410,7 +410,7 @@
 .bk__leaf { transition: visibility 0s linear 1s; }
 .bk__pages { transition: left 0s linear 1s; }
 
-.bk__book.is-open { transform: translateY(var(--bk-dy, 0px)) scale(var(--bk-z, 1)) translateX(50%); } /* prima si sposta, poi si ingrandisce: la costola resta al centro */
+.bk__book.is-open { transform: translate(var(--bk-dx, 0px), var(--bk-dy, 0px)) scale(var(--bk-z, 1)) translateX(50%); } /* prima si sposta, poi si ingrandisce: la costola resta al centro */
 .bk__book.is-open .bk__pages { left: 0; transition: none; } /* aperto, il piatto posteriore arriva fino alla costola */
 .bk__book.is-open .bk__flip { transform: rotateY(-180deg); }
 .bk__book.is-open .bk__leaf { visibility: visible; transition: visibility 0s; }

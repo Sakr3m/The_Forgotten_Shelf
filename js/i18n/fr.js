@@ -727,6 +727,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.bkMarkYes": "Le repère quitte l'ancienne page et vient ici.",
   "info.bkMarkNo": "Le marque-page reste où il était.",
   "info.bkMarkAdd": "Un marque-page sur cette page : un par livre.",
+  "info.bkReadMode": "Le livre en grand et rien d'autre. Alt et glisser : il se déplace. Ctrl et glisser : le passage s'illumine avec sa source, prêt pour une capture.",
   "info.bkMark": "La page que vous avez marquée, toujours à portée de main.",
   "info.quotes": "Les dialogues entre “guillemets anglais” ou « français ».",
   "info.rbQuiet": "La lecture calme masque tout sauf le texte.",

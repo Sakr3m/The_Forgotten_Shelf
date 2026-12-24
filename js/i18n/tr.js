@@ -727,6 +727,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.bkMarkYes": "Ayraç eski sayfadan ayrılıp buraya gelir.",
   "info.bkMarkNo": "Ayraç olduğu yerde kalır.",
   "info.bkMarkAdd": "Bu sayfaya bir ayraç: her kitaba bir tane.",
+  "info.bkReadMode": "Büyük kitap, başka hiçbir şey yok. Alt ile sürükle: kitap yer değiştirir. Ctrl ile sürükle: bölüm kaynağıyla vurgulanır, ekran görüntüsüne hazır.",
   "info.bkMark": "İşaretlediğin sayfa hep elinin altında.",
   "info.quotes": "Diyaloglar “çift tırnak” ya da «köşeli tırnak» içinde.",
   "info.rbQuiet": "Sakin okuma metin dışındaki her şeyi gizler.",

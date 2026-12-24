@@ -226,17 +226,15 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 .bk__add[hidden][hidden] { display: none; }
-.bk__book.is-zoom .bk__add { top: 0.52083vw; left: 20.83333vw; } /* Modalità lettura: nell'angolo, a 10 px dal bordo alto e da quello esterno del foglio */
 .bk__add:hover,
 .bk__add:focus-visible { opacity: 1; transform: scale(1.08); }
 .bk__add svg { width: 0.78125vw; height: 0.78125vw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 
 /* Il nastro: del colore della copertina, con il filetto dei fregi in forma e colore a scelta (ribbons.js).
    .bk__ribbon sta dentro la pagina segnata (come le scritte, gira con lei); .bk__mark è la sola punta che sporge quando
-   quella pagina è altrove. In Modalità lettura sopra il libro non c'è posto: il nastro è sdraiato sopra la prima riga (.bk__tab) */
+   quella pagina è altrove */
 .bk__ribbon,
-.bk__mark,
-.bk__tab {
+.bk__mark {
   position: absolute;
   padding: 0;
   background: none;
@@ -263,45 +261,16 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 }
 .bk__mark.is-left { left: -2.08333vw; }
 
-.bk__tab {
-  display: none;
-  top: 1.30208vw;    /* 25 px: finisce 5 px sopra il testo */
-  left: 22.91667vw;  /* 440 px: dal bordo del foglio */
-  width: 3.125vw;    /* 60 px: 50 fuori dal libro */
-  height: 1.04167vw;
-}
-.bk__tab.is-left { left: -26.04167vw; } /* -500 px: oltre il bordo di sinistra */
-.bk__book.is-zoom .bk__mark { display: none; }
-.bk__book.is-zoom .bk__tab { display: block; }
-.bk__book.is-zoom .bk__tab[hidden][hidden] { display: none; }
-
-/* sdraiato nella pagina: lungo 460 px, da 40 px dalla costola fino a 50 px fuori dal libro */
-.bk__book.is-zoom .bk__ribbon {
-  top: 0.78125vw;  /* 15 px */
-  left: 1.95313vw;   /* 37,5 px */
-  width: 24.08854vw; /* 462,5 px */
-  height: 1.04167vw;
-}
-.bk__book.is-zoom .bk__ribbon--left { left: -3.59375vw; right: auto; } /* -69 px: la punta sporge di 50 come a destra */
-
 .bk__ribbon:hover,
-.bk__mark:hover,
-.bk__tab:hover { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
+.bk__mark:hover { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
 .bk__ribbon:focus-visible,
-.bk__mark:focus-visible,
-.bk__tab:focus-visible { outline: 2px solid var(--t-bright); }
+.bk__mark:focus-visible { outline: 2px solid var(--t-bright); }
 
 /* il disegno: stoffa del colore scelto, filetto del colore dei fregi (scuro sulle tinte chiare) */
 /* il disegno è tagliato solo in lunghezza: di lato i fregi possono uscire dai 20 px del nastro */
-.bk__shape { display: block; width: 100%; height: 100%; overflow: visible; }
-.bk__shape--v { clip-path: inset(0 -1.04167vw); }
-.bk__shape--h { clip-path: inset(-1.04167vw 0); }
+.bk__shape { display: block; width: 100%; height: 100%; overflow: visible; clip-path: inset(0 -1.04167vw); }
 .bk__ribbon .bk__shape,
-.bk__mark .bk__shape,
-.bk__tab .bk__shape { opacity: var(--bm-op, 1); }
-.bk__ribbon .bk__shape--h,
-.bk__book.is-zoom .bk__ribbon .bk__shape--v { display: none; }
-.bk__book.is-zoom .bk__ribbon .bk__shape--h { display: block; }
+.bk__mark .bk__shape { opacity: var(--bm-op, 1); }
 .bk__cloth { fill: var(--bm); stroke: var(--bm-edge); stroke-width: 2; stroke-linejoin: round; }
 .bk__thread { fill: none; stroke: var(--bm-edge); stroke-width: 2; }
 .bk__metal { fill: var(--bm-edge); stroke: var(--bm-edge); stroke-width: 2; }
@@ -338,8 +307,6 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__knob svg { width: 0.52083vw; height: 0.52083vw; fill: none; stroke: var(--bm-edge); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8)); }
 @media (hover: none) { .bk__knob { opacity: 1; } } /* sui telefoni non c'è il mouse: resta visibile */
 .bk__knob--left { left: auto; right: 1.04167vw; }
-.bk__book.is-zoom .bk__knob { top: 0.78125vw; left: 2.73438vw; right: auto; } /* 52,5 px */
-.bk__book.is-zoom .bk__knob--left { left: 18.67188vw; }                        /* 358,5 px: la base è a destra */
 
 @media (prefers-reduced-motion: reduce) {
   .bk__add,
@@ -463,3 +430,32 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 /* mentre gira l'ultimo foglio a destra non resta niente: il piatto posteriore se ne va con lui e si vede già lo sfondo */
 .bk__book.is-open.is-turning-back > .bk__leaf,
 .bk__book.is-open.is-turning-back > .bk__pages { visibility: hidden; transition: none; }
+
+/* ---------- Modalità lettura: con Alt si sposta il libro, con Ctrl (Cmd) si evidenzia (handling.js) ---------- */
+.bk__book.is-zoom.is-grab,
+.bk__book.is-zoom.is-grab * { cursor: grab; }
+.bk__book.is-zoom.is-dragging,
+.bk__book.is-zoom.is-dragging * { cursor: grabbing; }
+.bk.is-entered .bk__book.is-dragging { transition: none; } /* segue il mouse senza ritardo */
+.bk__book.is-zoom.is-marking,
+.bk__book.is-zoom.is-marking * { cursor: text; }
+/* mentre si evidenzia i pulsanti che voltano pagina si tolgono di mezzo, così si arriva alle parole */
+.bk__book.is-zoom.is-marking button { pointer-events: none; }
+.bk__text ::selection { background: rgba(196, 160, 72, 0.4); }
+/* la fonte sotto l'evidenziato: in vw di progetto, poi la Modalità lettura la ingrandisce col libro */
+.bk__source {
+  position: absolute;
+  z-index: 2;
+  right: 2.08333vw;
+  margin: 0;
+  padding: 0 0.52083vw;
+  font-family: "Cormorant Garamond", var(--serif);
+  font-weight: 700;
+  font-size: 0.72917vw;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid rgba(196, 160, 72, 0.8);
+}

@@ -727,6 +727,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.bkMarkYes": "書籤離開原本的頁面，來到這裡。",
   "info.bkMarkNo": "書籤留在原處。",
   "info.bkMarkAdd": "在這一頁放書籤：每本書一枚。",
+  "info.bkReadMode": "只留下一本大書。按住 Alt 拖曳可移動書本；按住 Ctrl 拖曳，段落會連同出處一起標亮，方便截圖。",
   "info.bkMark": "你標記的那一頁，隨時都能回去。",
   "info.quotes": "對話使用“彎引號”或«書角引號»。",
   "info.rbQuiet": "安靜閱讀會隱藏內文以外的一切。",

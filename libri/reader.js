@@ -36,7 +36,6 @@ window.TFS_BOOK = function (o) {
   var heading = 0;    // apertura verso cui sta andando il foglio
   var jump = false;   // si sta andando al segnalibro di un altro capitolo
   var ribbon = document.getElementById("bk-mark");
-  var tab = document.getElementById("bk-tab"); // la linguetta di lato, in Modalità lettura
   var add = document.getElementById("bk-add");
   var ask = document.getElementById("bk-ask"); // "sposto il segnalibro?"
   var pending = null; // segnalibro in attesa di conferma
@@ -296,7 +295,7 @@ window.TFS_BOOK = function (o) {
     b.type = "button";
     b.setAttribute("data-i18n-label", "bk.markRemove");
     b.setAttribute("aria-label", tr("bk.markRemove"));
-    ribbons.paint(b, number % 2 === 1);
+    ribbons.paint(b);
     return b;
   }
 
@@ -317,11 +316,9 @@ window.TFS_BOOK = function (o) {
         left = s > spreadOf(number);
       }
     }
-    [ribbon, tab].forEach(function (b) {
-      b.hidden = !mark || seen;
-      b.classList.toggle("is-left", left);
-    });
-    ribbons.stubs(ribbon, tab, left);
+    ribbon.hidden = !mark || seen;
+    ribbon.classList.toggle("is-left", left);
+    ribbons.stubs(ribbon);
     // il "+" sta su ogni pagina di destra col testo, tranne quella che ha già il segnalibro
     add.hidden = !(s > 1 && s <= last() && pages[2 * s - 3] && marked() !== 2 * s - 2);
   }
@@ -400,7 +397,6 @@ window.TFS_BOOK = function (o) {
     } else goToMark();
   }
   ribbon.addEventListener("click", useMark);
-  tab.addEventListener("click", useMark);
 
   /* ---------- sfogliare ---------- */
 
@@ -559,7 +555,7 @@ window.TFS_BOOK = function (o) {
     if (!pos) forward = true;
     else if (pos > last()) forward = false;
     else if (e.detail === 0) forward = e.target === buttons.next; // da tastiera: dice il pulsante
-    else forward = e.clientX >= window.innerWidth / 2;           // la costola sta al centro dello schermo
+    else forward = e.clientX >= window.innerWidth / 2 + (parseFloat(book.style.getPropertyValue("--bk-dx")) || 0); // la costola: al centro, o dove il libro è stato spostato
     go(aim() + (forward ? 1 : -1));
     if (e.detail === 0) { // il fuoco segue il libro
       (pos > last() ? buttons.rear : !pos ? buttons.open : forward ? buttons.next : buttons.prev).focus();

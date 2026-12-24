@@ -220,17 +220,18 @@
   });
 
   /* ----- Modalità lettura: sparisce tutto quello che sta attorno al libro (../js/reading.js; un clic sul vuoto
-     torna alla vista normale) e il libro si ingrandisce fino a stare a 25 px esatti dal bordo di sopra e da quello di sotto, al centro dello schermo, in 1 s ----- */
+     torna alla vista normale) e il libro si ingrandisce in 1 s: in alto il segnalibro e in basso il libro stanno a 25 px esatti dal bordo ----- */
   var readOn = false;
   function zoomBook() {
     var f = 1, dy = 0;
     if (readOn && entered) {
       var h = book.offsetHeight;
-      f = (window.innerHeight - 50) / h;
-      dy = window.innerHeight / 2 - (book.offsetTop + h / 2);
+      var out = window.innerWidth * 50 / 1920; // quanto il segnalibro sporge sopra il libro
+      f = (window.innerHeight - 50) / (h + out);
+      dy = (window.innerHeight + out * f) / 2 - (book.offsetTop + h / 2);
     }
     book.style.setProperty("--bk-z", f);
-    book.classList.toggle("is-zoom", readOn && entered); // ingrandito, il segnalibro esce di lato (reader.css)
+    book.classList.toggle("is-zoom", readOn && entered); // vale per spostarlo ed evidenziare (handling.js)
     book.style.setProperty("--bk-dy", dy + "px");
   }
   window.addEventListener("resize", zoomBook);
@@ -272,7 +273,7 @@
     // il libro a schermo: da aperto il piatto girato sporge a sinistra del riquadro di .bk__book
     inReader: function (x, y) {
       if (document.getElementById("bk-ask").open) return true; // la domanda sul segnalibro non fa uscire dalla lettura
-      return [book, book.querySelector(".bk__flip"), book.querySelector(".bk__rear"), book.querySelector(".bk__mark"), book.querySelector(".bk__tab")].concat(Array.prototype.slice.call(book.querySelectorAll(".bk__ribbon"))).some(function (n) {
+      return [book, book.querySelector(".bk__flip"), book.querySelector(".bk__rear"), book.querySelector(".bk__mark")].concat(Array.prototype.slice.call(book.querySelectorAll(".bk__ribbon"))).some(function (n) {
         if (getComputedStyle(n).visibility === "hidden") return false;
         var r = n.getBoundingClientRect();
         return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;

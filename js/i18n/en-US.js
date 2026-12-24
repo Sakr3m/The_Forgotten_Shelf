@@ -728,6 +728,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.bkMarkYes": "The mark leaves the old page and comes here.",
   "info.bkMarkNo": "The bookmark stays where it was.",
   "info.bkMarkAdd": "A bookmark on this page: one per book.",
+  "info.bkReadMode": "A big book and nothing else. Alt-drag moves it. Ctrl-drag lights up a passage with its source, ready for a screenshot.",
   "info.bkMark": "The page you marked, always within reach.",
   "info.quotes": "Dialogue in “curly quotes” or «guillemets».",
   "info.rbQuiet": "Quiet reading hides everything but the text.",

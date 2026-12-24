@@ -727,6 +727,7 @@ window.TFS_I18N.strings["ja"] = {
   "info.bkMarkYes": "しおりは前のページを離れて、ここに来ます。",
   "info.bkMarkNo": "しおりは元の場所のままです。",
   "info.bkMarkAdd": "このページにしおりを。1冊につき1枚です。",
+  "info.bkReadMode": "大きな本だけの画面。Altを押しながらドラッグすると本が動き、Ctrlを押しながらなら一節が出典つきで光り、スクリーンショット向きになります。",
   "info.bkMark": "しおりを挟んだページは、いつでもすぐそこに。",
   "info.quotes": "会話文は “引用符” か «ギュメ» で。",
   "info.rbQuiet": "静かな読書は本文以外をすべて隠します。",

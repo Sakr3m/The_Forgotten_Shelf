@@ -728,6 +728,7 @@ window.TFS_I18N.strings["it"] = {
   "info.bkMarkYes": "Il segno lascia la vecchia pagina e viene qui.",
   "info.bkMarkNo": "Il segnalibro resta dov'era.",
   "info.bkMarkAdd": "Un segnalibro su questa pagina: uno per libro.",
+  "info.bkReadMode": "Il libro grande e nient'altro. Alt e trascini: si sposta. Ctrl e trascini: la frase si illumina con la sua fonte, pronta da fotografare.",
   "info.bkMark": "La pagina che hai segnato, sempre a portata di mano.",
   "info.quotes": "I dialoghi tra “doppie linguette” o «caporali».",
   "info.rbQuiet": "La lettura tranquilla nasconde tutto tranne il testo.",

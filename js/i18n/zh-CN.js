@@ -727,6 +727,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.bkMarkYes": "书签离开原来的页面，来到这里。",
   "info.bkMarkNo": "书签留在原处。",
   "info.bkMarkAdd": "在这一页放书签：每本书一枚。",
+  "info.bkReadMode": "只留下一本大书。按住 Alt 拖动可移动书本；按住 Ctrl 拖动，段落会连同出处一起高亮，方便截图。",
   "info.bkMark": "你标记的那一页，随时都能回去。",
   "info.quotes": "对话使用“弯引号”或«书角引号»。",
   "info.rbQuiet": "安静阅读会隐藏正文以外的一切。",
