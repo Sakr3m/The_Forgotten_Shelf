@@ -1,7 +1,6 @@
 /* Elementi di Racconti brevi che il pulsante Info sa spiegare: [selettore, chiave] (testi: info.<chiave> in js/i18n/).
    Conta l'elemento più interno: un racconto dentro la lista spiega il racconto, non la lista. */
 window.TFS_INFO_TIPS = [
-  [".rb__ver", "rbVer"],       // pallino V1 / V2
   [".rb__dot", "rbDots"],      // pallini dei generi
   [".rb__row", "rbRow", true], // un racconto della lista (terzo valore: la codina punta al centro della riga, non al mouse)
   [".rb__panel", "rbList"],    // il resto della colonna (lista, barra, spazi)

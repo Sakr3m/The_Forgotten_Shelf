@@ -1,4 +1,4 @@
-/* Stili solo della pagina "Racconti brevi" (quelli comuni a tutte le pagine interne stanno in css/page.css).
+/* Stili solo della pagina "Racconti brevi".
    Misure in vw, riferimento 1920 px. */
 
 /* Benvenuto al centro della pagina (riflessione + "Clicca per entrare"), poi l'elenco dei racconti */
@@ -80,9 +80,6 @@
 .rb__page::after { right: 0; transform: scaleX(-1); }
 
 .rb.is-entered .rb__page { opacity: 1; }
-
-/* nel Sommario il titolo sta al centro: la pagina comincia sotto */
-.rb:has(.rb__ui[data-view="contents"]) .rb__page { top: 9.89583vw; }
 
 /* Passando alla lettura la riflessione svanisce (e ricompare tornando indietro) */
 .rb.is-reading .rb__welcome {
@@ -182,7 +179,7 @@
   outline: none;
 }
 
-/* ---------- etichetta del genere (lettura e schede) ---------- */
+/* ---------- etichetta del genere (schede) ---------- */
 .rb__tag {
   display: inline-block;
   box-sizing: border-box;
@@ -368,52 +365,6 @@
   color: var(--t-dim);
 }
 
-/* ---------- Versioni (V1, V2): pallino accanto al titolo, grande quanto il titolo; si apre a ventaglio ---------- */
-.rb__ver {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  margin: -0.3em 0 -0.3em 0.6em;
-  vertical-align: middle;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1em; /* come il titolo */
-  font-weight: 700;
-  font-variant-numeric: lining-nums;
-  letter-spacing: 0;
-}
-.rb__line .rb__ver { font-size: 1.04167vw; flex: none; align-self: center; margin-top: 0; margin-bottom: 0; }
-
-.rb__ver-b {
-  box-sizing: border-box;
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5625vw;  /* 30 px */
-  height: 1.5625vw;
-  overflow: hidden;
-  font-size: 0.78125vw; /* 15 px: la scritta V1 dentro un pallino che la contiene */
-  line-height: 1;
-  color: var(--t-bright);
-  background: #000;
-  border: 2px solid var(--t-light);
-  border-radius: 50%;
-  box-shadow: 0 0 0.6em rgba(var(--t-halo-rgb), 0.4);
-  cursor: pointer;
-  transition: width 0.25s ease, margin 0.25s ease, opacity 0.25s ease, border-width 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-/* chiuso: restano nascosti (dietro al pallino scelto) quelli non scelti */
-.rb__ui .rb__ver:not(.is-open) .rb__ver-b[aria-checked="false"] {
-  width: 0;
-  margin-left: -0.35em;
-  opacity: 0;
-  border-width: 0;
-  transform: scale(0.4);
-  pointer-events: none;
-}
-.rb__ver-b:hover { color: var(--t-bright); border-color: var(--t-light); }
-.rb__ui[data-view="cards"] .rb__ver-b { font-size: 1.04167vw; width: 1.82292vw; height: 1.82292vw; } /* 17,5 px */
-
 /* ---------- Sommario: titolo, puntini e tempo; sotto il genere ---------- */
 .rb__ui[data-view="index"] .rb__row { padding-right: 0.26042vw; }
 .rb__line { display: flex; align-items: baseline; gap: 0.26042vw; }
@@ -511,16 +462,6 @@
   color: var(--t-bright);
 }
 
-/* V1 / V2 accanto al titolo nella lettura: più piccola del titolo */
-.rb__rver {
-  margin-left: 0.5em;
-  font-size: 0.58333em; /* 17,5 px */
-  font-variant-numeric: lining-nums;
-  letter-spacing: 0.08em;
-  color: var(--t-text);
-}
-.rb__rver:empty { display: none; }
-
 /* riga del copyright: sottile e discreta, a circa 10 px dal titolo */
 .rb__rights {
   margin: 0.41667vw 0 2.08333vw; /* circa 10 px dal titolo; 40 px prima del testo */
@@ -564,8 +505,6 @@
   border-top: 1px solid rgba(var(--t-main-rgb), 0.3);
 }
 
-/* ---------- Scelta della visualizzazione, sotto il selettore della lingua ----------
-   Riquadro largo come il selettore della lingua (stessi bordi), con un'etichetta e tre voci che si possono cliccare per intero */
 /* ---------- Opzioni ----------
    Colonna larga quanto il lettore (350 px), dalla parte opposta alla lista, con il titolo alla stessa altezza di "Racconti brevi".
    I pallini sono come quelli in basso: 50 px, bordo 2 px, icona 25 px, 50 px tra uno e l'altro */
@@ -677,7 +616,7 @@
   width: 3.125vw;
 }
 
-/* le tre scelte: pallini da 50 px nascosti dietro a quello grande */
+/* le due scelte: pallini da 50 px nascosti dietro a quello grande */
 .rb__size {
   position: absolute;
   top: 0;

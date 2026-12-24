@@ -1,5 +1,5 @@
 {
-  "_nota": "Un racconto per voce. id = nome corto senza spazi (il titolo tradotto sta in js/i18n.js alla chiave rb.story.<id>); genere = psychological, romance, horror, elegy, thriller o surreal (la tag principale: colore e sottolineatura); tags = tag in più facoltative, es. legend; minuti = durata di lettura (null = non mostrarla); breve descrizione per le schede = chiave rb.desc.<id> in js/i18n.js; testo = null finché non c'è (poi: il file da aprire, es. testi/cinere.json). versioni = facoltativo, elenco di file (V1, V2...): compare il pallino V accanto al titolo; la prima è quella di partenza.",
+  "_nota": "Un racconto per voce. id = nome corto senza spazi (il titolo tradotto sta in js/i18n/ alla chiave rb.story.<id>); genere = psychological, romance, horror, elegy, thriller o surreal (la tag principale: colore e sottolineatura); tags = tag in più facoltative, es. legend; minuti = durata di lettura (null = non mostrarla); breve descrizione per le schede = chiave rb.desc.<id> in js/i18n/; testo = null finché non c'è (poi: il file da aprire, es. testi/cinere.json).",
   "racconti": [
     {
       "id": "witness",
@@ -17,8 +17,13 @@
       "id": "wrongHour",
       "genere": "surreal",
       "minuti": 4,
-      "testo": "testi/l-ora-sbagliata.json",
-      "versioni": ["testi/l-ora-sbagliata.json", "testi/l-ora-sbagliata-v2.json"]
+      "testo": "testi/l-ora-sbagliata.json"
+    },
+    {
+      "id": "wrongHour2",
+      "genere": "surreal",
+      "minuti": 4,
+      "testo": "testi/l-ora-sbagliata-v2.json"
     },
     {
       "id": "favoritePlace",

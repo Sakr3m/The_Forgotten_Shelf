@@ -1,6 +1,6 @@
 /* Pulsante Info (la "i" in basso a destra): è un interruttore, parte sempre spento su ogni pagina (lo stato non si salva).
    Acceso:
-   - compare una nuvoletta da fumetto che dice di fermare il mouse 2 secondi su un elemento. Si apre a ogni accensione e si chiude
+   - compare una nuvoletta da fumetto che dice di fermare il mouse 1,5 secondi su un elemento. Si apre a ogni accensione e si chiude
      da sola dopo 5 secondi oppure al primo clic del visitatore, dove vuole;
    - fermando il mouse 1,5 secondi su un elemento spiegabile compare un fumetto con la sua spiegazione (sopra o sotto l'elemento, o dove sta il mouse se è grande).
    Quali elementi si spiegano: la lista qui sotto (elementi comuni) più quelle della pagina (window.TFS_INFO_TIPS, [selettore, chiave]).
@@ -148,8 +148,6 @@
       tip.appendChild(noteEl);
     }
     var go = function () {
-      // dentro una finestra in primo piano (<dialog>) il fumetto va messo lì, se no le resta sotto
-      (hit.node.closest("dialog[open]") || document.body).appendChild(tip);
       if (!on || popBusy || langOpen() || cur !== hit.node) return;
       // una domanda aperta (dialog) sta sopra tutta la pagina: il fumetto deve starci dentro, se no resta sotto
       var host = hit.node.closest("dialog[open]") || document.body;
@@ -247,11 +245,10 @@
     mouse.x = e.clientX;
     mouse.y = e.clientY;
   });
-  ["mousedown", "keydown", "wheel", "scroll", "touchstart"].forEach(function (type) {
-    document.addEventListener(type, function () {
-      if (type === "mousedown" && on && cur) arm(cur); // un click fa sparire il fumetto: se il mouse resta fermo ricomincia il conto
-    }, true);
-  });
+  // un clic fa sparire il fumetto: se il mouse resta fermo ricomincia il conto
+  document.addEventListener("mousedown", function () {
+    if (on && cur) arm(cur);
+  }, true);
 
   // quando si apre il menu delle lingue, il fumetto in corso sparisce
   new MutationObserver(function () {

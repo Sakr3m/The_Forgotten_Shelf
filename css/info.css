@@ -134,7 +134,6 @@
 }
 
 /* Con le informazioni accese gli elementi spiegabili hanno il cursore "aiuto" */
-body.is-info [data-info],
 body.is-info .music,
 body.is-info .music *,
 body.is-info .lang,
