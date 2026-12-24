@@ -84,6 +84,7 @@ window.TFS_I18N.strings["ja"] = {
   "bk.colour.ivory": "枠のない物語",
   "bk.colour.gold": "The Forgotten Shelf",
   "info.bkMarkShape": "しおりの形は八種類。",
+  "info.bkMarkPreview": "選んだ形の、今の姿。",
   "info.bkMarkColour": "リボン用のサイトの4色。最初は本そのものの色。",
   "info.bkMarkBar": "白から黒まで、すべての色を一本の線に。",
   "info.bkShapeItem": "リボンがすぐにこの形になります。",

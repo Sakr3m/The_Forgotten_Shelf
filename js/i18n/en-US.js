@@ -84,6 +84,7 @@ window.TFS_I18N.strings["en-US"] = {
   "bk.colour.ivory": "Unframed stories",
   "bk.colour.gold": "The Forgotten Shelf",
   "info.bkMarkShape": "Eight different shapes for your bookmark.",
+  "info.bkMarkPreview": "The shape you chose, as it looks now.",
   "info.bkMarkColour": "Four of the site's shades for the ribbon, starting with the book's own.",
   "info.bkMarkBar": "Every color in one line, from white to black.",
   "info.bkShapeItem": "The shape the ribbon takes right away.",

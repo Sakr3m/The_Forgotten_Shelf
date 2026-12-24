@@ -84,6 +84,7 @@ window.TFS_I18N.strings["pl"] = {
   "bk.colour.ivory": "Opowieści bez ram",
   "bk.colour.gold": "The Forgotten Shelf",
   "info.bkMarkShape": "Osiem różnych kształtów zakładki.",
+  "info.bkMarkPreview": "Wybrany kształt, taki jak teraz.",
   "info.bkMarkColour": "Cztery odcienie strony dla wstążki, począwszy od koloru książki.",
   "info.bkMarkBar": "Wszystkie kolory w jednej linii, od bieli do czerni.",
   "info.bkShapeItem": "Kształt, który wstążka przyjmuje od razu.",

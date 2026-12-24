@@ -84,6 +84,7 @@ window.TFS_I18N.strings["es"] = {
   "bk.colour.ivory": "Historias sin marco",
   "bk.colour.gold": "The Forgotten Shelf",
   "info.bkMarkShape": "Ocho formas distintas para tu marcapáginas.",
+  "info.bkMarkPreview": "La forma elegida, tal como está ahora.",
   "info.bkMarkColour": "Cuatro tonos del sitio para la cinta, empezando por el del libro.",
   "info.bkMarkBar": "Todos los colores en una línea, del blanco al negro.",
   "info.bkShapeItem": "La forma que la cinta adopta al momento.",

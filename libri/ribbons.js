@@ -161,6 +161,7 @@ window.TFS_RIBBONS = function (book) {
     });
     caption("colour");
     caption("shape");
+    document.getElementById("bk-mk-preview").innerHTML = svg(40, "up", true); // la punta, nel colore scelto
     shapeBar.value = String(SHAPES.indexOf(choice.shape));
     shapeBar.setAttribute("aria-valuetext", tr("bk.shape." + choice.shape));
     var now = ink(choice.colour);

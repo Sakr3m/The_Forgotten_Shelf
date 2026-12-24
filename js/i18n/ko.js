@@ -84,6 +84,7 @@ window.TFS_I18N.strings["ko"] = {
   "bk.colour.ivory": "틀 없는 이야기",
   "bk.colour.gold": "The Forgotten Shelf",
   "info.bkMarkShape": "책갈피 모양 여덟 가지.",
+  "info.bkMarkPreview": "지금 고른 모양.",
   "info.bkMarkColour": "리본에 쓰는 사이트의 네 가지 색, 첫 번째는 책의 고유색.",
   "info.bkMarkBar": "흰색에서 검은색까지, 모든 색이 한 줄에.",
   "info.bkShapeItem": "리본이 바로 이 모양이 됩니다.",

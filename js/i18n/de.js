@@ -84,6 +84,7 @@ window.TFS_I18N.strings["de"] = {
   "bk.colour.ivory": "Geschichten ohne Rahmen",
   "bk.colour.gold": "The Forgotten Shelf",
   "info.bkMarkShape": "Acht verschiedene Formen für dein Lesezeichen.",
+  "info.bkMarkPreview": "Die gewählte Form, so wie sie jetzt aussieht.",
   "info.bkMarkColour": "Vier Töne der Seite für das Band, angefangen beim Ton des Buches.",
   "info.bkMarkBar": "Alle Farben in einer Linie, von Weiß bis Schwarz.",
   "info.bkShapeItem": "Diese Form nimmt das Band sofort an.",

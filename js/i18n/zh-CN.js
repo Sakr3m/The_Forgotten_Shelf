@@ -84,6 +84,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "bk.colour.ivory": "无框故事",
   "bk.colour.gold": "The Forgotten Shelf",
   "info.bkMarkShape": "书签有八种不同的样式。",
+  "info.bkMarkPreview": "当前所选样式的模样。",
   "info.bkMarkColour": "丝带的四种网站色调，第一种是这本书的专属色。",
   "info.bkMarkBar": "从白到黑，所有颜色尽在一条线上。",
   "info.bkShapeItem": "丝带会立刻变成这个样式。",

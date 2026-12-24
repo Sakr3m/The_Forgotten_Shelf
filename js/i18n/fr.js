@@ -84,6 +84,7 @@ window.TFS_I18N.strings["fr"] = {
   "bk.colour.ivory": "Histoires sans cadre",
   "bk.colour.gold": "The Forgotten Shelf",
   "info.bkMarkShape": "Huit formes différentes pour ton marque-page.",
+  "info.bkMarkPreview": "La forme choisie, telle qu'elle est maintenant.",
   "info.bkMarkColour": "Quatre teintes du site pour le ruban, à commencer par celle du livre.",
   "info.bkMarkBar": "Toutes les couleurs sur une ligne, du blanc au noir.",
   "info.bkShapeItem": "La forme que le ruban prend aussitôt.",

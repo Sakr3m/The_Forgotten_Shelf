@@ -84,6 +84,7 @@ window.TFS_I18N.strings["it"] = {
   "bk.colour.ivory": "Storie senza cornice",
   "bk.colour.gold": "The Forgotten Shelf",
   "info.bkMarkShape": "Otto forme diverse per il tuo segnalibro.",
+  "info.bkMarkPreview": "La forma scelta, com'è adesso.",
   "info.bkMarkColour": "Quattro tinte del sito per il nastro, a partire da quella del libro.",
   "info.bkMarkBar": "Tutti i colori in una riga, dal bianco al nero.",
   "info.bkShapeItem": "La forma che il nastro prende subito.",

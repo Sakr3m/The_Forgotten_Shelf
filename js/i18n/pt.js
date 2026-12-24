@@ -84,6 +84,7 @@ window.TFS_I18N.strings["pt"] = {
   "bk.colour.ivory": "Histórias sem moldura",
   "bk.colour.gold": "The Forgotten Shelf",
   "info.bkMarkShape": "Oito formatos diferentes para o seu marcador.",
+  "info.bkMarkPreview": "O formato escolhido, como está agora.",
   "info.bkMarkColour": "Quatro tons do site para a fita, a começar pelo do livro.",
   "info.bkMarkBar": "Todas as cores numa linha, do branco ao preto.",
   "info.bkShapeItem": "O formato que a fita assume na hora.",

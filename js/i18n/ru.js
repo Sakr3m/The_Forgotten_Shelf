@@ -84,6 +84,7 @@ window.TFS_I18N.strings["ru"] = {
   "bk.colour.ivory": "Истории без рамки",
   "bk.colour.gold": "The Forgotten Shelf",
   "info.bkMarkShape": "Восемь разных форм для закладки.",
+  "info.bkMarkPreview": "Выбранная форма, как она выглядит сейчас.",
   "info.bkMarkColour": "Четыре оттенка сайта для ленты, начиная с цвета книги.",
   "info.bkMarkBar": "Все цвета в одной полосе, от белого до чёрного.",
   "info.bkShapeItem": "Эту форму лента принимает сразу.",

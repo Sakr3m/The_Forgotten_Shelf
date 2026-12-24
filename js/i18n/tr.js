@@ -84,6 +84,7 @@ window.TFS_I18N.strings["tr"] = {
   "bk.colour.ivory": "Çerçevesiz hikâyeler",
   "bk.colour.gold": "The Forgotten Shelf",
   "info.bkMarkShape": "Ayracın için sekiz farklı biçim.",
+  "info.bkMarkPreview": "Seçtiğin biçim, şu anki haliyle.",
   "info.bkMarkColour": "Kurdele için sitenin dört tonu, ilki kitabın kendi rengi.",
   "info.bkMarkBar": "Beyazdan siyaha, tüm renkler tek çizgide.",
   "info.bkShapeItem": "Şeridin hemen aldığı biçim.",

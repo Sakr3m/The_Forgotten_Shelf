@@ -853,4 +853,7 @@
 .bk__range--hue::-moz-range-track { height: 0.52083vw; border-radius: 0.26042vw; background: linear-gradient(90deg, #fff, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #000); box-shadow: 0 0 0 2px var(--t-edge); }
 .bk__range--hue::-webkit-slider-thumb { margin-top: -0.26042vw; background: var(--bm); }
 .bk__range--hue::-moz-range-thumb { background: var(--bm); }
+/* il pallino con la forma in uso: acceso come una scelta, ma non si preme */
+.bk__mk .bk__preview { display: flex; margin: 0 auto 1.04167vw; cursor: default; opacity: 1; color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); transform: none; }
+.bk__preview .bk__shape { width: 1.04167vw; height: 2.08333vw; }
 @media (prefers-reduced-motion: reduce) { .bk__mk { animation: none; } }
