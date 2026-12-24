@@ -482,6 +482,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
 /* a 50 px ai lati dalla cornice del banco (che sta a 25 px dallo schermo) */
 .mg__rail--left { left: 75px; }
 .mg__rail--right { right: 75px; }
+/* la "i" sta da sola nell'angolo in basso a destra, a 50 px dalla cornice come le colonne */
+.mg__rail--info { top: auto; bottom: 75px; transform: none; }
 .mg__set { display: flex; flex-direction: column; gap: calc(25 * var(--v)); } /* tra un pulsante e l'altro */
 
 /* il nome della funzione, sempre visibile: nelle due colonne accanto al pallino, verso l'interno; nei menu sotto */
@@ -534,6 +536,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__fly .mg__lbl { width: calc(100 * var(--v)); }
 .mg__fly--grid { grid-template-columns: repeat(4, calc(100 * var(--v))); left: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); }
 .mg__fly--grounds { grid-template-columns: repeat(4, calc(100 * var(--v))); left: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); }
+.mg__vars { z-index: 3; padding-top: calc(15 * var(--v)); padding-bottom: calc(40 * var(--v)); }
 #mg-sizes { right: calc(215 * var(--v)); top: calc(53 * var(--v)); }
 
 /* menu aperto: solo il bordo chiaro, così non sembra scelto insieme allo strumento in uso */

@@ -5,7 +5,7 @@ window.TFS_MAP = window.TFS_MAP || {};
 
 (function (M) {
   var P = { ink: "#3a2413", fill: "#ead9b4", shade: "#a98a5f", leaf: "#3f5c2a", roof: "#a8492f", river: "#3f7188",
-    road: "#6b4522", text: "#24140a", halo: "rgba(240,226,190,0.92)", grain: "", compass: "#d8bc78", frame: "#c9a862" };
+    road: "#6b4522", text: "#24140a", halo: "rgba(240,226,190,0.92)", grain: "", compass: "#d8bc78", noFrame: true };
 
   function path(g, pts) {
     g.beginPath();
@@ -37,7 +37,14 @@ window.TFS_MAP = window.TFS_MAP || {};
     return jag(r, a, m, depth - 1, amp * 0.55).concat(jag(r, m, b, depth - 1, amp * 0.55).slice(1));
   }
 
-  function mountain(g, v, snow) {
+  // i colori di un monte: [luce, mezza luce, ombra, ombra in basso]
+  var ROCK = {
+    plain: ["rgba(214,178,128,1)", "rgba(166,126,83,0.95)", "rgba(112,76,49,1)", "rgba(92,66,42,0.95)"],
+    snow: ["rgba(232,236,240,1)", "rgba(196,203,210,0.95)", "rgba(132,146,162,1)", "rgba(120,134,150,0.95)"],
+    arid: ["rgba(226,160,96,1)", "rgba(188,116,64,0.95)", "rgba(136,70,40,1)", "rgba(116,62,36,0.95)"]
+  };
+  function mountain(g, v, snow, kind) {
+    var tone = ROCK[kind] || ROCK.plain;
     var r = M.rng(v * 31 + 7);
     var top = [(r() - 0.5) * 12, -38 - r() * 16], L = [-25 - r() * 10, 2], R = [25 + r() * 11, 3];
     var left = jag(r, L, top, 3, 11), right = jag(r, top, R, 3, 11);
@@ -50,8 +57,8 @@ window.TFS_MAP = window.TFS_MAP || {};
       return grad;
     }
     shadow(g, 14, 2, 26, 6, 0.22);
-    fill(g, left.concat(spine.slice(1)), fade("rgba(214,178,128,1)", "rgba(166,126,83,0.95)"));
-    fill(g, spine.concat(right.slice().reverse()), fade("rgba(112,76,49,1)", "rgba(92,66,42,0.95)"));
+    fill(g, left.concat(spine.slice(1)), fade(tone[0], tone[1]));
+    fill(g, spine.concat(right.slice().reverse()), fade(tone[2], tone[3]));
     // canaloni
     for (var i = 1; i < 6; i++) {
       var a = right[Math.floor(i * (right.length - 1) / 7)], s = spine[Math.min(spine.length - 1, i + 1)];
@@ -60,8 +67,9 @@ window.TFS_MAP = window.TFS_MAP || {};
       stroke(g, jag(r, b, [b[0] + 3 + r() * 5, b[1] + 7 + r() * 9], 2, 5), "rgba(92,60,34,0.45)", 0.9);
       stroke(g, jag(r, s, [s[0] - 6 - r() * 8, s[1] + 5 + r() * 8], 2, 4), "rgba(245,222,176,0.55)", 0.8);
     }
-    if (snow > 0.35 || top[1] < -47) {
-      var drop = snow > 0.35 ? 0.55 : 0.3;
+    // innevata: la cupola bianca; normale e arida: senza neve (senza variante, come decide il clima)
+    if (kind === "snow" || (!kind && (snow > 0.35 || top[1] < -47))) {
+      var drop = kind === "snow" || snow > 0.35 ? 0.66 : 0.3;
       var li = Math.round((left.length - 1) * (1 - drop)), ri = Math.round((right.length - 1) * drop), si = Math.round((spine.length - 1) * drop * 0.9);
       var edgeL = jag(r, left[li], spine[si], 3, 9), edgeR = jag(r, spine[si], right[ri], 3, 9);
       fill(g, left.slice(li).concat(spine.slice(1, si + 1), edgeL.slice().reverse().slice(1)), "#f6f5ef");
@@ -71,13 +79,19 @@ window.TFS_MAP = window.TFS_MAP || {};
     stroke(g, spine.slice(0, -2), "rgba(52,32,18,0.6)", 0.9);
   }
 
-  function hill(g, v) {
+  var MOUND = {
+    plain: ["rgba(202,192,110,0.8)", "rgba(128,128,62,0.6)", "rgba(80,84,38,0)"],
+    snow: ["rgba(250,251,250,0.95)", "rgba(178,190,202,0.8)", "rgba(150,164,180,0)"],
+    arid: ["rgba(222,164,98,0.9)", "rgba(160,100,54,0.75)", "rgba(130,80,42,0)"]
+  };
+  function hill(g, v, snow, kind) {
+    var tone = MOUND[kind] || MOUND.plain;
     var w = 16 + (v % 7), h = 9 + (v % 5);
     shadow(g, 6, 1, w * 0.9, 4, 0.2);
     var grad = g.createLinearGradient(-w, -h, w * 0.7, 3);
-    grad.addColorStop(0, "rgba(202,192,110,0.8)");
-    grad.addColorStop(0.55, "rgba(128,128,62,0.6)");
-    grad.addColorStop(1, "rgba(80,84,38,0)");
+    grad.addColorStop(0, tone[0]);
+    grad.addColorStop(0.55, tone[1]);
+    grad.addColorStop(1, tone[2]);
     g.beginPath();
     g.moveTo(-w, 2);
     g.quadraticCurveTo(-w * 0.5, -h, 0, -h);
@@ -108,8 +122,24 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.arc(x - 2 * s, y - 8.4 * s, 1.6 * s, 0, Math.PI * 2);
     g.fill();
   }
-  function forest(g, v, snow) {
-    var r = M.rng(v + 3), pine = v % 3 === 0 || snow > 0.5, list = [];
+  function palm(g, x, y, s) {
+    shadow(g, x + 6 * s, y, 7 * s, 2 * s, 0.3);
+    stroke(g, [[x, y], [x + 1.5 * s, y - 7 * s], [x + 1 * s, y - 14 * s]], "#7a5230", 2 * s);
+    [[-9, 3], [-7, -4], [0, -7], [7, -4], [9, 3]].forEach(function (p, i) {
+      var cx = x + 1 * s, cy = y - 14 * s;
+      g.beginPath();
+      g.moveTo(cx, cy);
+      g.quadraticCurveTo(cx + p[0] * 0.5 * s, cy + (p[1] - 5) * s, cx + p[0] * s, cy + p[1] * s);
+      g.quadraticCurveTo(cx + p[0] * 0.5 * s, cy + (p[1] - 1) * s, cx, cy);
+      g.fillStyle = i % 2 ? "#6f8f2c" : "#3f6422";
+      g.fill();
+    });
+  }
+  function forest(g, v, snow, kind) {
+    var r = M.rng(v + 3), list = [];
+    if (kind === "snow") snow = 1;
+    else if (kind) snow = 0;
+    var pine = kind ? kind !== "broad" : v % 3 === 0 || snow > 0.5;
     for (var i = 0; i < 9; i++) list.push([(r() - 0.5) * 30, (r() - 0.5) * 18, 0.65 + r() * 0.35]);
     list.sort(function (a, b) { return a[1] - b[1]; }).forEach(function (t) { leafTree(g, t[0], t[1], t[2], pine, snow); });
   }
@@ -407,17 +437,24 @@ window.TFS_MAP = window.TFS_MAP || {};
       stroke(g, [[a, b], [a, b - 9]], "#4c6128", 1);
     }
   }
-  function volcano(g, v) {
+  function volcano(g, v, snow, kind) {
+    var asleep = kind === "dormant";
     var r = M.rng(v + 61);
     var left = jag(r, [-32, 3], [-9, -38], 3, 8), right = jag(r, [9, -38], [32, 4], 3, 8);
     shadow(g, 16, 4, 32, 8, 0.28);
     var grad = g.createLinearGradient(-30, -30, 30, 0);
-    grad.addColorStop(0, "#9b7354");
-    grad.addColorStop(1, "#3b2820");
+    grad.addColorStop(0, asleep ? "#a9a56a" : "#9b7354");
+    grad.addColorStop(1, asleep ? "#4a4a2c" : "#3b2820");
     fill(g, left.concat(right), grad);
     stroke(g, left, "rgba(40,22,14,0.85)", 1);
     stroke(g, right, "rgba(40,22,14,0.85)", 1);
     oval(g, 0, -38, 9, 3.2, "#2a140c");
+    if (asleep) { // spento: un laghetto nel cratere, niente lava né fumo
+      oval(g, 0, -37.6, 6, 2, "#4d8a9a");
+      stroke(g, jag(r, [-2, -35], [-12, -8], 3, 8), "rgba(60,54,30,0.5)", 1);
+      stroke(g, jag(r, [3, -35], [15, -10], 3, 7), "rgba(40,36,20,0.5)", 1);
+      return;
+    }
     oval(g, 0, -37.6, 6, 2, "#ff8a1f");
     stroke(g, jag(r, [-1, -36], [-11, -6], 3, 9), "#f0661a", 2.4);
     stroke(g, jag(r, [3, -36], [14, -14], 3, 7), "#d94a14", 1.8);
@@ -430,24 +467,29 @@ window.TFS_MAP = window.TFS_MAP || {};
     stroke(g, [[-13, -46], [-5, -46]], "#3a2413", 1.4);
   }
   // una catena, non un picco solo: la montagna ha una o due compagne più basse ai fianchi
-  function range(g, v, snow) {
+  function range(g, v, snow, kind) {
     var r = M.rng(v + 71);
     [[-19, -7, 0.55], [21, -3, 0.62]].forEach(function (p, i) {
       if (r() < (i ? 0.45 : 0.75)) {
         g.save();
         g.translate(p[0] + (r() - 0.5) * 8, p[1]);
         g.scale(p[2], p[2]);
-        mountain(g, v * 3 + i, snow);
+        mountain(g, v * 3 + i, snow, kind);
         g.restore();
       }
     });
-    mountain(g, v, snow);
+    mountain(g, v, snow, kind);
   }
 
   var DRAW = { hill: hill, temple: temple, ruins: ruins, stones: stones, camp: camp, cave: cave, mine: mine, mill: mill,
     lighthouse: lighthouse, ship: ship, port: port, serpent: serpent, dunes: dunes, swamp: swamp, volcano: volcano, belltower: belltower, village: village, city: city, castle: castle,
     mountain: range, forest: forest,
-    tree: function (g, v, snow) { leafTree(g, -5, 0, 1.05, v % 2 === 1, snow); leafTree(g, 4, 2, 0.85, v % 2 === 1, snow); },
+    tree: function (g, v, snow, kind) {
+      if (kind === "palm") { palm(g, -5, 0, 1.15); palm(g, 6, 3, 0.85); return; }
+      var pine = kind ? kind === "pine" : v % 2 === 1;
+      leafTree(g, -5, 0, 1.05, pine, kind ? 0 : snow);
+      leafTree(g, 4, 2, 0.85, pine, kind ? 0 : snow);
+    },
     tower: function (g) { keep(g, 0, 2, 12, 30, "#8b3a27"); }
   };
 
@@ -482,7 +524,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.save();
       g.translate(s.x, s.y);
       g.scale(s.s, s.s);
-      fn(g, s.v, paint ? (paint === 2 ? 1 : 0) : at(s.x, s.y).snow);
+      fn(g, s.v, paint ? (paint === 2 ? 1 : 0) : at(s.x, s.y).snow, s.k);
       g.restore();
     });
     g.restore();

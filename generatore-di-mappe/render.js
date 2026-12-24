@@ -142,8 +142,9 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.fillStyle = g.createPattern(grain(c.grain), "repeat");
       g.fillRect(0, 0, w.W, w.H);
     }
+    if (c.noFrame) return; // la mappa dipinta arriva fino al bordo
     g.lineWidth = 3;
-    g.strokeStyle = c.frame || c.ink;
+    g.strokeStyle = c.ink;
     g.strokeRect(14, 14, w.W - 28, w.H - 28);
     g.lineWidth = 1;
     g.strokeRect(22, 22, w.W - 44, w.H - 44);

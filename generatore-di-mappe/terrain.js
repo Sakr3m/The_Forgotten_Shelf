@@ -367,6 +367,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     });
 
     // fiumi e strade restano in vista: si sgombera ciò che li coprirebbe (non gli insediamenti)
+    dress(w, climate, r);
+
     var room = { mountain: 30, hill: 20, forest: 17, swamp: 18, dunes: 22 };
     var paths = w.rivers.concat(w.roads);
     w.stamps = w.stamps.filter(function (s) {
@@ -376,6 +378,17 @@ window.TFS_MAP = window.TFS_MAP || {};
         }
         return false;
       });
+    });
+  }
+
+  // la variante di monti, colline, boschi e vulcani secondo il clima del punto in cui stanno
+  function dress(w, climate, r) {
+    w.stamps.forEach(function (s) {
+      var z = climate(s.x, s.y), cold = z.snow > 0.5, dry = z.sand > 0.5 || z.arid > 0.5;
+      if (s.t === "mountain" || s.t === "hill") s.k = cold ? "snow" : dry ? "arid" : z.snow < 0.2 && z.sand < 0.2 && z.arid < 0.2 ? "green" : undefined;
+      else if (s.t === "forest") s.k = cold ? "snow" : s.v % 3 ? "broad" : "pine";
+      else if (s.t === "tree") s.k = cold ? "pine" : z.sand > 0.5 ? "palm" : s.v % 2 ? "pine" : "broad";
+      else if (s.t === "volcano") s.k = r() < 0.65 ? "active" : "dormant";
     });
   }
 

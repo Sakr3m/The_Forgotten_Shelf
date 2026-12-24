@@ -1,0 +1,107 @@
+/* Generatore di mappe: le varianti di alcuni strumenti (coste della terra e del mare, tipi di montagna, bosco, vulcano...).
+   Passando col mouse sul pulsante si apre il menu con le varianti; il clic sul pulsante usa l'ultima scelta.
+   editor.js tiene la scelta (opts.v_<strumento>), painted.js e painted-stamps.js la disegnano. */
+
+window.TFS_MAP = window.TFS_MAP || {};
+
+(function (M) {
+  var ROUND = '<circle cx="12" cy="12" r="8"/>';
+  var PEAK = '<path d="M2 20L12 4l10 16z"/>';
+  // strumento -> [valore, chiave del nome, chiave della nuvoletta, disegno]; il primo è quello di partenza
+  M.VARIANTS = {
+    land: [
+      ["jagged", "vJagged", '<path d="M4 9l3-1 1-4 4 3 5-3 0 5 4 2-4 3 2 6-6-2-3 4-2-5-5 0 2-4z"/>'],
+      ["round", "vRound", ROUND],
+      ["rocks", "vRocks", '<path d="M3 8l5-4 7 2 1 6-6 4-6-3zM16 18l2-3 3 3zM10 21l2-2 2 2zM19 11l2-2 1 3z"/>']],
+    sea: [
+      ["round", "vSoft", '<path d="M3 14c4-8 14-8 18 0M3 18c3-2 4-2 6 0s4 2 6 0 3-2 6 0"/>'],
+      ["cliff", "vCliff", '<path d="M3 5h9l2 4-2 3 2 7M7 8v9M3 19c3-2 4-2 6 0s4 2 6 0 3-2 6 0"/>'],
+      ["beach", "vBeach", '<path d="M3 15c6 0 8-4 18-4M3 19c6 0 8-3 18-3M7 7h.01M11 5h.01M14 8h.01M9 10h.01"/>']],
+    mountain: [
+      ["green", "vPlain", PEAK], ["snow", "vSnowy", PEAK + '<path d="M9 9l2 2 2-2 2 2"/>'],
+      ["arid", "vArid", '<path d="M2 20l6-12h3l2 4 2-3 7 11zM9 13l1 4"/>']],
+    hill: [
+      ["green", "vPlain", '<path d="M2 19c3-12 17-12 20 0z"/>'], ["snow", "vSnowy", '<path d="M2 19c3-12 17-12 20 0zM7 13l3 2 2-2 2 2 3-2"/>'],
+      ["arid", "vArid", '<path d="M2 19c3-12 17-12 20 0zM12 11l-2 4 2 3"/>']],
+    forest: [
+      ["broad", "vBroad", '<path d="M8 4a5 5 0 1 0 .1 0M8 14v6M17 8a4 4 0 1 0 .1 0M17 16v4"/>'],
+      ["pine", "vPine", '<path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3"/>'],
+      ["snow", "vSnowy", '<path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3M5.500 8.500l2.500 2 2.500-2"/>']],
+    tree: [
+      ["broad", "vBroad", '<path d="M12 3a6.500 6.500 0 1 0 .1 0M12 16v5"/>'],
+      ["pine", "vPine", '<path d="M12 3l6 13H6zM12 16v5"/>'],
+      ["palm", "vPalm", '<path d="M11 21c2-5 2-9 0-12M11 9c-3-3-6-2-8 1M11 9c3-4 7-3 9 1M11 9c-1-4 1-6 4-6"/>']],
+    volcano: [
+      ["active", "vActive", '<path d="M3 20l6-11h6l6 11zM12 6V2M8 6L6 3M16 6l2-3"/>'],
+      ["dormant", "vDormant", '<path d="M3 20l6-11 3 2 3-2 6 11z"/>']]
+  };
+
+  // apre e chiude i menu; choose(strumento, valore) e current(strumento) li dà editor.js
+  M.variantMenus = function (api) {
+    var rail = document.getElementById("mg-rail");
+    var menus = {}, open = "", closing = 0, opening = 0;
+    function close() {
+      window.clearTimeout(closing);
+      window.clearTimeout(opening);
+      if (open) menus[open].hidden = true;
+      open = "";
+    }
+    function later() {
+      window.clearTimeout(opening);
+      window.clearTimeout(closing);
+      closing = window.setTimeout(close, 350);
+    }
+    function show(tool, button) {
+      window.clearTimeout(closing);
+      if (open && open !== tool) menus[open].hidden = true;
+      open = tool;
+      var menu = menus[tool];
+      menu.hidden = false;
+      Array.prototype.forEach.call(menu.children, function (b) {
+        b.setAttribute("aria-checked", b.getAttribute("data-kind") === api.current(tool) ? "true" : "false");
+        b.querySelector(".mg__lbl").textContent = api.text(b.getAttribute("data-i18n-label"));
+      });
+      var at = button.getBoundingClientRect(), base = rail.getBoundingClientRect();
+      var under = !!button.closest("#mg-fly"); // nella griglia degli elementi il menu scende sotto il pulsante, a fianco degli altri strumenti
+      var x = under ? at.left + at.width / 2 - menu.offsetWidth / 2 : at.right + 5;
+      var y = under ? at.bottom : at.top + at.height / 2 - menu.offsetHeight / 2;
+      menu.style.left = Math.round(x - base.left) + "px";
+      menu.style.top = Math.round(Math.min(y, window.innerHeight - 30 - menu.offsetHeight) - base.top) + "px";
+    }
+    Object.keys(M.VARIANTS).forEach(function (tool) {
+      var button = rail.querySelector('[data-value="' + tool + '"]');
+      var menu = menus[tool] = rail.appendChild(document.createElement("div"));
+      menu.className = "mg__fly mg__vars";
+      menu.hidden = true;
+      menu.setAttribute("role", "radiogroup");
+      menu.style.gridTemplateColumns = "repeat(" + M.VARIANTS[tool].length + ", calc(100 * var(--v)))";
+      M.VARIANTS[tool].forEach(function (v) {
+        var b = menu.appendChild(document.createElement("button"));
+        b.type = "button";
+        b.className = "mg__pal";
+        b.setAttribute("role", "radio");
+        b.setAttribute("data-kind", v[0]);
+        b.setAttribute("data-var", tool + ":" + v[0]);
+        b.setAttribute("data-i18n-label", "mg." + v[1]);
+        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + v[2] + '</svg><span class="mg__lbl" aria-hidden="true"></span>';
+        b.addEventListener("click", function (e) {
+          e.stopPropagation();
+          close();
+          api.choose(tool, v[0]);
+        });
+      });
+      [button, menu].forEach(function (el) {
+        // nella griglia il menu aspetta un attimo: passando sopra per andare altrove non si apre
+        el.addEventListener("mouseenter", function () {
+          window.clearTimeout(opening);
+          if (el === menu || !button.closest("#mg-fly")) show(tool, button);
+          else opening = window.setTimeout(function () { show(tool, button); }, 200);
+        });
+        el.addEventListener("mouseleave", later);
+        el.addEventListener("focusin", function () { show(tool, button); });
+        el.addEventListener("focusout", later);
+      });
+    });
+    return close;
+  };
+})(window.TFS_MAP);
