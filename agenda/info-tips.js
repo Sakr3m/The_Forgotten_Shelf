@@ -6,7 +6,7 @@ window.TFS_INFO_TIPS = [
   ['.ag__pal[data-aspect="tfs"]', "agAspTfs", true],
   ['.ag__pal[data-aspect="niarh"]', "agAspNiarh", true],
   ['.ag__pal[data-aspect="parch"]', "agAspParch", true],
-  ['.ag__pal[data-view="orari"]', "agViewHours", true],    // pallini della Visualizzazione
+  ['.ag__pal[data-view="orari"]', "agViewHours", true],    // pallini della Organizzazione
   ['.ag__pal[data-view="obiettivi"]', "agViewGoals", true],
   ['.ag__pal[data-view="fasce"]', "agViewParts", true],
   [".ag__zoom", "agSize", "side"],                   // grandezza del testo: fumetto di lato, come in Racconti brevi

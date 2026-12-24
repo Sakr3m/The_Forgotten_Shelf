@@ -18,7 +18,7 @@
   // I promemoria stanno solo nel browser dell'utente (localStorage, chiave STORE_KEY), mai sul sito, come
   // { "v": 1, "items": [ { "id": "...", "text": "...", "date": "AAAA-MM-GG", "time": "HH:MM" oppure "", "part": "m", "p", "s" oppure "", "done": false,
   //   e se si ripete ogni giorno: "rep": true, "until": "AAAA-MM-GG" (ultimo giorno in cui compare) oppure null, "dd": { "AAAA-MM-GG": true } (fatto, giorno per giorno) } ] }
-  // (part è la fascia scelta nella visualizzazione mattina, pomeriggio, sera)
+  // (part è la fascia scelta nell'organizzazione mattina, pomeriggio, sera)
   var STORE_KEY = "tfs.agenda";
   var memory = null; // se il browser non permette di salvare, si resta in memoria finché la pagina è aperta
 
@@ -44,7 +44,7 @@
 
   var data = load();
 
-  // Ogni promemoria appartiene alla visualizzazione in cui e' stato scritto (view); gli altri non si toccano, ricompaiono tornando in quella.
+  // Ogni promemoria appartiene all'organizzazione in cui e' stato scritto (view); gli altri non si toccano, ricompaiono tornando in quella.
   // Quelli salvati prima di questa regola la deducono da cosa hanno: fascia -> fasce, orario -> orari, niente -> obiettivi.
   function viewOf(it) { return it.view || (it.part ? "fasce" : it.time ? "orari" : "obiettivi"); }
 
@@ -52,7 +52,7 @@
   function itemsOf(d) {
     var k = keyOf(d);
     return data.items.filter(function (it) {
-      if (!it || viewOf(it) !== prefs.view) return false; // ogni visualizzazione ha i suoi promemoria
+      if (!it || viewOf(it) !== prefs.view) return false; // ogni organizzazione ha i suoi promemoria
       if (it.date === k) return true;
       return it.rep === true && k > it.date && (!it.until || k <= it.until);
     });
@@ -87,7 +87,7 @@
     }
   }
 
-  // ---------- Aspetto e visualizzazione (si ricordano nel browser) ----------
+  // ---------- Aspetto e organizzazione (si ricordano nel browser) ----------
   // Stile: colori e forma delle ante (mai i font). Il primo, "Default" (bianco, senza ornamenti), è quello di base.
   // theme è il colore di tutta la pagina (lettore, pallini, barra): senza data-theme vale l'oro.
   var ASPECTS = [
@@ -96,7 +96,7 @@
     { id: "niarh", key: "ag.asp.niarh", theme: "bronze" },
     { id: "parch", key: "ag.asp.parch", theme: "parchment" }
   ];
-  // Visualizzazione: come sono organizzati i promemoria dentro le ante
+  // Organizzazione: come sono organizzati i promemoria dentro le ante
   var VIEWS = [
     { id: "obiettivi", key: "ag.view.goals" },
     { id: "orari",     key: "ag.view.hours" },
@@ -277,7 +277,7 @@
       PARTS.forEach(function (pt) {
         var g = items.filter(function (it) { return partOf(it) === pt.id; }).sort(byTime);
         if (!g.length && role !== "center") return;
-        if (!pt.id) { g.forEach(function (it) { row(it, false); }); return; } // senza fascia (scritti in un'altra visualizzazione): in cima, senza titolo
+        if (!pt.id) { g.forEach(function (it) { row(it, false); }); return; } // senza fascia (scritti in un'altra organizzazione): in cima, senza titolo
         group(t(pt.key), !g.length);
         g.forEach(function (it) { row(it, false); });
       });
@@ -518,7 +518,7 @@
   stage.addEventListener("transitionend", function (e) { if (e.propertyName === "grid-template-columns") measurePh(); }); // le ante cambiano larghezza
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measurePh);
 
-  // il + resta spento finché non c'è tutto quello che serve: il testo e, secondo la visualizzazione, l'orario o la fascia
+  // il + resta spento finché non c'è tutto quello che serve: il testo e, secondo l'organizzazione, l'orario o la fascia
   function updateAdd(role) {
     var el = doors[role];
     var ok = el.querySelector(".ag__field").value.trim() !== "";
