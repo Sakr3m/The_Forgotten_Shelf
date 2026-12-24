@@ -35,8 +35,14 @@
       bytes[i] = world.h[i] >= M.SEA ? Math.max(128, v) : Math.min(127, v);
     }
     for (i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
-    return { app: "tfs-map", v: 1, seed: world.seed, shape: world.shape, type: world.type, content: world.content, style: opts.style, edited: edited,
+    return { app: "tfs-map", v: 1, paint: world.paint ? bytes64(world.paint) : "", seed: world.seed, shape: world.shape, type: world.type, content: world.content, style: opts.style, edited: edited,
       h: btoa(s), stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels };
+  }
+
+  function bytes64(bytes) {
+    var s = "";
+    for (var i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return btoa(s);
   }
 
   // Controlla un salvataggio (anche un file scelto dal visitatore): se qualcosa non torna, lancia un errore
@@ -47,11 +53,18 @@
     if (s.length !== cols * rows) throw new Error("size");
     var h = new Float32Array(s.length);
     for (var i = 0; i < s.length; i++) h[i] = s.charCodeAt(i) / 255;
+    var paint = null; // il terreno dipinto a mano, se c'è
+    if (d.paint) {
+      var q = atob(d.paint);
+      if (q.length !== h.length) throw new Error("size");
+      paint = new Uint8Array(q.length);
+      for (i = 0; i < q.length; i++) paint[i] = Math.min(4, q.charCodeAt(i));
+    }
     function num(n) { return typeof n === "number" && isFinite(n); }
     function paths(a) {
       return a.filter(function (p) { return Array.isArray(p) && p.every(function (q) { return num(q[0]) && num(q[1]); }) && p.length > 1; });
     }
-    return { seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h,
+    return { seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h, paint: paint,
       stamps: d.stamps.filter(function (x) { return M.STAMPS.indexOf(x.t) >= 0 && num(x.x) && num(x.y) && num(x.s) && num(x.v) && (x.dx === undefined || (num(x.dx) && num(x.dy))); }),
       rivers: paths(d.rivers), roads: paths(d.roads),
       labels: d.labels.filter(function (l) { return typeof l.text === "string" && num(l.x) && num(l.y) && num(l.s); }) };
@@ -158,7 +171,7 @@
   // ---------- annulla e ripeti ----------
   // com'è adesso il terreno (e quello che ci sta sopra)
   function capture() {
-    return { h: world.h.slice(), edited: edited,
+    return { h: world.h.slice(), paint: world.paint ? world.paint.slice() : null, edited: edited,
       data: JSON.stringify({ content: world.content, stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels }) };
   }
   // un passo nuovo: quello che si era annullato non si può più rifare
@@ -185,6 +198,7 @@
     }
     to.push(capture());
     world.h.set(s.h);
+    world.paint = s.paint;
     var d = JSON.parse(s.data);
     world.content = d.content;
     world.stamps = d.stamps;
@@ -245,7 +259,10 @@
   var note = document.getElementById("mg-note");
   var addBtn = document.getElementById("mg-add");
   var addIcon = addBtn.innerHTML;
-  var flyouts = [[addBtn, document.getElementById("mg-fly")], [document.getElementById("mg-sizebtn"), document.getElementById("mg-sizes")]];
+  var groundBtn = document.getElementById("mg-ground");
+  var groundIcon = groundBtn.innerHTML;
+  var GROUNDS = { meadow: 1, snow: 2, sand: 3, arid: 4 }; // i pennelli del terreno (come si scrivono in world.paint)
+  var flyouts = [[groundBtn, document.getElementById("mg-grounds")], [addBtn, document.getElementById("mg-fly")], [document.getElementById("mg-sizebtn"), document.getElementById("mg-sizes")]];
 
   // le scelte che descrivono la mappa seguono la mappa che si sta guardando
   function sync() {
@@ -281,7 +298,10 @@
     var chosen = document.querySelector('#mg-fly [data-value="' + opts.tool + '"]');
     addBtn.innerHTML = chosen ? chosen.querySelector("svg").outerHTML : addIcon;
     addBtn.classList.toggle("is-on", !!chosen);
-    canvas.setAttribute("data-tool", opts.tool);
+    var ground = document.querySelector('#mg-grounds [data-value="' + opts.tool + '"]');
+    groundBtn.innerHTML = ground ? ground.querySelector("svg").outerHTML : groundIcon;
+    groundBtn.classList.toggle("is-on", !!ground);
+    canvas.setAttribute("data-tool", GROUNDS[opts.tool] ? "land" : opts.tool);
     if (opts.tool !== "select" && window.TFS_MAP_SEL && window.TFS_MAP_SEL.count()) window.TFS_MAP_SEL.clear();
     if (world) redraw();
     railNames();
@@ -319,6 +339,8 @@
       if (key === "content") return setContent(value);
       opts[key] = value;
       if (key === "style") opts.styleSet = "1";
+      // i terreni si vedono solo a colori: prendendo il loro pennello la tipologia cambia da sé
+      if (GROUNDS[value] && opts.style !== "color") { opts.style = "color"; opts.styleSet = "1"; }
       closeName(true);
       closeFlyouts();
       refresh();
@@ -387,6 +409,7 @@
     confirmLoss(function () {
       snapshot();
       world.h.fill(0.3);
+      world.paint = null;
       world.content = "bare";
       world.stamps = [];
       world.rivers = [];
@@ -740,6 +763,19 @@
     world.stamps.push(s);
   }
 
+  // pennello del terreno: prato, neve, sabbia o terra arida, solo sulla terra, con l'orlo irregolare
+  function ground(p, kind, f) {
+    var C = M.CELL, R = RADIUS[opts.size] * f;
+    if (!world.paint) world.paint = new Uint8Array(world.h.length);
+    for (var y = Math.max(0, Math.floor((p.y - R * 1.3) / C)); y <= Math.min(world.rows - 1, Math.ceil((p.y + R * 1.3) / C)); y++) {
+      for (var x = Math.max(0, Math.floor((p.x - R * 1.3) / C)); x <= Math.min(world.cols - 1, Math.ceil((p.x + R * 1.3) / C)); x++) {
+        var i = y * world.cols + x;
+        if (world.h[i] >= M.SEA && Math.hypot(x * C - p.x, y * C - p.y) < R * (1 + roughAt(x, y, i) * 0.6)) world.paint[i] = kind;
+      }
+    }
+    rev++;
+  }
+
   function erase(p, f) {
     var R = RADIUS[opts.size] * 0.7 * f;
     function near(x, y) { return Math.hypot(x - p.x, y - p.y) < R; }
@@ -757,6 +793,7 @@
     var tool = drag.tool;
     if (tool === "land" || tool === "sea") paint(p, first, tool === "land" ? 1 : -1, f);
     else if (tool === "erase") erase(p, f);
+    else if (GROUNDS[tool]) ground(p, GROUNDS[tool], f);
     else if (tool === "bridge") bridge(p, first);
     else if (tool === "river" || tool === "road") {
       var raw = drag.raw || (drag.raw = []), last = raw[raw.length - 1];
@@ -803,6 +840,7 @@
     }
     snapshot();
     drag = { id: e.pointerId, tool: tool, line: [], at: p, jag: jagged(e) };
+    M.draft = true;
     apply(p, true, force(e));
   });
   canvas.addEventListener("pointermove", function (e) {
@@ -826,6 +864,7 @@
     if (drag.tool === "river" || drag.tool === "road") finishLine();
     if (!drag.pan) save();
     drag = null;
+    if (M.draft) { M.draft = false; redraw(); }
   }
   // il tratto provvisorio diventa quello definitivo
   function finishLine() {

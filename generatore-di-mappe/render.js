@@ -80,8 +80,8 @@ window.TFS_MAP = window.TFS_MAP || {};
   function compass(g, c, x, y) {
     g.save();
     g.translate(x, y);
-    g.strokeStyle = c.ink;
-    g.fillStyle = c.ink;
+    g.strokeStyle = c.compass || c.ink;
+    g.fillStyle = c.compass || c.ink;
     g.lineWidth = 1.2;
     g.globalAlpha = 0.8;
     g.beginPath();
@@ -123,11 +123,53 @@ window.TFS_MAP = window.TFS_MAP || {};
     return c;
   }
 
+  // nomi, rosa dei venti, grana e cornice
+  function finish(g, w, c) {
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.lineJoin = "round";
+    w.labels.forEach(function (l) {
+      g.font = window.TFS_MAP_FONTS.font(l.f, l.s); // il carattere scelto per quel nome (senza scelta: Cormorant, come prima)
+      g.lineWidth = l.s / 4.5;
+      g.strokeStyle = c.halo;
+      g.strokeText(l.text, l.x, l.y);
+      g.fillStyle = c.text;
+      g.fillText(l.text, l.x, l.y);
+    });
+
+    compass(g, c, w.W - 92, w.H - 92);
+    if (c.grain) {
+      g.fillStyle = g.createPattern(grain(c.grain), "repeat");
+      g.fillRect(0, 0, w.W, w.H);
+    }
+    g.lineWidth = 3;
+    g.strokeStyle = c.frame || c.ink;
+    g.strokeRect(14, 14, w.W - 28, w.H - 28);
+    g.lineWidth = 1;
+    g.strokeRect(22, 22, w.W - 44, w.H - 44);
+  }
+
   var cache = { world: null, rev: -1, path: null };
 
   // Disegna tutta la mappa. g è già scalato in unità del mondo; rev cambia quando cambia il terreno.
   M.render = function (g, w, styleName, rev) {
     var c = M.STYLES[styleName];
+    // "A colori" è dipinta (painted.js): se la scheda grafica non ce la fa, resta la versione piatta qui sotto
+    if (c.biomes && M.paintGround) {
+      var zoom = g.getTransform().a;
+      var ground = M.paintGround(w, rev, M.draft ? 0.75 : zoom > 1.5 ? 2 : 1.5);
+      if (ground) {
+        g.save();
+        g.beginPath();
+        g.rect(0, 0, w.W, w.H);
+        g.clip();
+        g.drawImage(ground, 0, 0, w.W, w.H);
+        M.paintThings(g, w);
+        finish(g, w, M.PAINTED);
+        g.restore();
+        return;
+      }
+    }
     if (cache.world !== w || cache.rev !== rev) cache = { world: w, rev: rev, path: coast(w) };
     var land = cache.path;
 
@@ -184,28 +226,7 @@ window.TFS_MAP = window.TFS_MAP || {};
 
     w.stamps.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (s) { M.drawStamp(g, c, s); });
 
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    g.lineJoin = "round";
-    w.labels.forEach(function (l) {
-      g.font = window.TFS_MAP_FONTS.font(l.f, l.s); // il carattere scelto per quel nome (senza scelta: Cormorant, come prima)
-      g.lineWidth = l.s / 4.5;
-      g.strokeStyle = c.halo;
-      g.strokeText(l.text, l.x, l.y);
-      g.fillStyle = c.text;
-      g.fillText(l.text, l.x, l.y);
-    });
-
-    compass(g, c, w.W - 92, w.H - 92);
-    if (c.grain) {
-      g.fillStyle = g.createPattern(grain(c.grain), "repeat");
-      g.fillRect(0, 0, w.W, w.H);
-    }
-    g.lineWidth = 3;
-    g.strokeStyle = c.ink;
-    g.strokeRect(14, 14, w.W - 28, w.H - 28);
-    g.lineWidth = 1;
-    g.strokeRect(22, 22, w.W - 44, w.H - 44);
+    finish(g, w, c);
     g.restore();
   };
 })(window.TFS_MAP);

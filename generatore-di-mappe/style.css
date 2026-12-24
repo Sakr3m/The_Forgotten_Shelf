@@ -533,6 +533,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 
 .mg__fly .mg__lbl { width: calc(100 * var(--v)); }
 .mg__fly--grid { grid-template-columns: repeat(4, calc(100 * var(--v))); left: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); }
+.mg__fly--grounds { grid-template-columns: repeat(4, calc(100 * var(--v))); left: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); }
 #mg-sizes { right: calc(215 * var(--v)); top: calc(53 * var(--v)); }
 
 /* menu aperto: solo il bordo chiaro, così non sembra scelto insieme allo strumento in uso */

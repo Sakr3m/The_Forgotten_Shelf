@@ -19,7 +19,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       var u = y / H + (fbm(x / 210 + 300, y / 210 + 300, 4) - 0.5) * 0.35;
       return {
         snow: ramp((0.28 - u) / 0.08),
-        sand: ramp((u - 0.66) / 0.08),
+        sand: ramp((u - 0.71) / 0.08),
         arid: ramp((fbm(x / 200 + 500, y / 200 + 500, 4) - 0.54) / 0.06) * ramp((u - 0.42) / 0.14),
         wood: ramp((fbm(x / 170 + 210, y / 170 + 210, 4) - 0.56) / 0.06) // lo stesso disegno con cui nascono le foreste
       };
