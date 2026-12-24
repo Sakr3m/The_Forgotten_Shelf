@@ -283,7 +283,6 @@ window.TFS_BOOK = function (o) {
       node.appendChild(ribbons.removeButton(left)); // la X alla base
     } else {
       var add = dot("bk__add" + side, "add", "bk.markAdd"); // il "+", in alto verso la costola
-      if (myMarks()[o.current()[0]]) add.classList.add("has-mark"); // c'è già altrove: il fumetto Info lo dice diverso
       add.setAttribute("data-page", String(number));
       if (myMarks()[o.current()[0]]) add.classList.add("has-mark"); // la nuvoletta Info cambia (info-tips.js)
       node.appendChild(add);
@@ -397,7 +396,6 @@ window.TFS_BOOK = function (o) {
     });
     ask.setAttribute("data-kind", question); // per il fumetto Info
     ask.returnValue = "";
-    ask.setAttribute("data-kind", question);
     ask.showModal();
   }
 
@@ -599,8 +597,8 @@ window.TFS_BOOK = function (o) {
 
   book.addEventListener("click", function (e) {
     if (!o.active() || e.target.closest(".bk__tools")) return;
-    if (e.target.closest(".bk__knob")) { askRemove(); return; } // la X
-    if (e.target.closest(".bk__ribbon")) { askRemove(); return; } // si può premere solo la parte che sporge (il resto sta sotto)
+    // la X, oppure la parte del nastro che sporge (il resto sta sotto)
+    if (e.target.closest(".bk__knob, .bk__ribbon")) { askRemove(); return; }
     var row = e.target.closest(".bk__row");
     if (row) { if (!busy) feathers.press(row); return; }
     var dotted = e.target.closest(".bk__add, .bk__nav");

@@ -1,4 +1,4 @@
-/* Stili solo della pagina "Libri" (quelli comuni a tutte le pagine interne stanno in css/page.css).
+/* Stili solo della pagina "Libri" (quelli comuni alle pagine stanno nella cartella css/).
    Schermata d'ingresso con la scritta centrale e, dopo il click, il libro. Misure in vw, riferimento 1920 px. */
 
 /* Il titolo c'è solo per i lettori di schermo e per la scheda del browser */
@@ -105,7 +105,7 @@
 
 /* ===== Il libro =====
    Al centro, largo 450 px; in altezza arriva a 50 px dal lettore musicale (che finisce a 130 px dall'alto) e a 50 px
-   dai pallini in basso (che iniziano a 80 px dal fondo). "Lavori in corso" non conta.
+   dai pallini in basso (che iniziano a 80 px dal fondo).
    Aperto si sposta di mezza larghezza, così la costola sta al centro e le due pagine sono 900 px in tutto. */
 .bk__book {
   --leather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.6' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='50'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -355,9 +355,6 @@
   text-wrap: balance;
   font-variant-numeric: lining-nums; /* i numeri dei capitoli alti come le maiuscole (l'1 non sembra una I) */
   color: var(--tool);
-}
-
-.bk__name {
   display: flex;
   margin: 0;
   flex-direction: column;

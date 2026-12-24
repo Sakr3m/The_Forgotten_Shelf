@@ -1,6 +1,6 @@
 /* Logica solo della pagina "Libri" (controllo dispositivo e titolo della scheda sono in ../js/page.js).
    Il benvenuto è la scritta al centro con "Clicca per entrare". Il click (o Invio/Spazio) le fa svanire
-   e comparire il libro, lettore, pallini, barra e "Lavori in corso" (prima c'è solo la lingua). */
+   e comparire il libro, lettore, pallini e barra (prima c'è solo la lingua). */
 
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
