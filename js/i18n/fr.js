@@ -278,7 +278,7 @@ window.TFS_I18N.strings["fr"] = {
   "rb.descSoon": "Description à venir",
   "rb.placeholder": "Le texte de ce récit arrivera bientôt.",
   "rb.views": "Affichage",
-  "rb.readMode": "Mode essentiel",
+  "rb.readMode": "Mode concentration",
   "rb.look": "Personnalisation",
   "rb.quiet": "Lecture paisible",
   "rb.allVisible": "Tout visible",

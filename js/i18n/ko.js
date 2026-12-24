@@ -278,7 +278,7 @@ window.TFS_I18N.strings["ko"] = {
   "rb.descSoon": "소개 글 준비 중",
   "rb.placeholder": "이 이야기의 본문은 곧 공개됩니다.",
   "rb.views": "보기",
-  "rb.readMode": "간단 모드",
+  "rb.readMode": "집중 모드",
   "rb.look": "맞춤 설정",
   "rb.quiet": "조용한 읽기",
   "rb.allVisible": "모두 표시",

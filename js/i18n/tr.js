@@ -278,7 +278,7 @@ window.TFS_I18N.strings["tr"] = {
   "rb.descSoon": "Açıklama yakında",
   "rb.placeholder": "Bu hikâyenin metni yakında gelecek.",
   "rb.views": "Görünüm",
-  "rb.readMode": "Temel mod",
+  "rb.readMode": "Odak modu",
   "rb.look": "Kişiselleştirme",
   "rb.quiet": "Sakin okuma",
   "rb.allVisible": "Her şey görünür",

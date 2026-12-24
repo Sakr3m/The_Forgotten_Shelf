@@ -278,7 +278,7 @@ window.TFS_I18N.strings["de"] = {
   "rb.descSoon": "Beschreibung folgt",
   "rb.placeholder": "Der Text dieser Geschichte folgt bald.",
   "rb.views": "Ansicht",
-  "rb.readMode": "Reduzierter Modus",
+  "rb.readMode": "Fokusmodus",
   "rb.look": "Anpassung",
   "rb.quiet": "Ruhiges Lesen",
   "rb.allVisible": "Alles sichtbar",
