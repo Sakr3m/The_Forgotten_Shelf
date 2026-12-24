@@ -423,7 +423,7 @@ window.TFS_I18N.strings["ja"] = {
   "mg.wide": "横長",
   "mg.square": "正方形",
   "mg.tall": "縦長",
-  "mg.lands": "地形",
+  "mg.lands": "地域",
   "mg.continent": "大陸",
   "mg.peninsula": "半島",
   "mg.island": "島",

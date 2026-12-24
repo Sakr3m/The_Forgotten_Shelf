@@ -423,7 +423,7 @@ window.TFS_I18N.strings["es"] = {
   "mg.wide": "Horizontal",
   "mg.square": "Cuadrado",
   "mg.tall": "Vertical",
-  "mg.lands": "Terreno",
+  "mg.lands": "Territorio",
   "mg.continent": "Continente",
   "mg.peninsula": "Península",
   "mg.island": "Isla",

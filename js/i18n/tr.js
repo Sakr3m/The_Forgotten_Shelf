@@ -423,7 +423,7 @@ window.TFS_I18N.strings["tr"] = {
   "mg.wide": "Yatay",
   "mg.square": "Kare",
   "mg.tall": "Dikey",
-  "mg.lands": "Arazi",
+  "mg.lands": "Bölge",
   "mg.continent": "Kıta",
   "mg.peninsula": "Yarımada",
   "mg.island": "Ada",

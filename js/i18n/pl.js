@@ -423,7 +423,7 @@ window.TFS_I18N.strings["pl"] = {
   "mg.wide": "Pozioma",
   "mg.square": "Kwadrat",
   "mg.tall": "Pionowa",
-  "mg.lands": "Teren",
+  "mg.lands": "Terytorium",
   "mg.continent": "Kontynent",
   "mg.peninsula": "Półwysep",
   "mg.island": "Wyspa",

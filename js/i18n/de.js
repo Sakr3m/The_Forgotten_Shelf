@@ -423,7 +423,7 @@ window.TFS_I18N.strings["de"] = {
   "mg.wide": "Querformat",
   "mg.square": "Quadrat",
   "mg.tall": "Hochformat",
-  "mg.lands": "Gelände",
+  "mg.lands": "Gebiet",
   "mg.continent": "Kontinent",
   "mg.peninsula": "Halbinsel",
   "mg.island": "Insel",

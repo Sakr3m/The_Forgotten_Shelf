@@ -423,7 +423,7 @@ window.TFS_I18N.strings["ko"] = {
   "mg.wide": "가로",
   "mg.square": "정사각형",
   "mg.tall": "세로",
-  "mg.lands": "지형",
+  "mg.lands": "지역",
   "mg.continent": "대륙",
   "mg.peninsula": "반도",
   "mg.island": "섬",

@@ -423,7 +423,7 @@ window.TFS_I18N.strings["ru"] = {
   "mg.wide": "Альбомная",
   "mg.square": "Квадрат",
   "mg.tall": "Книжная",
-  "mg.lands": "Местность",
+  "mg.lands": "Территория",
   "mg.continent": "Континент",
   "mg.peninsula": "Полуостров",
   "mg.island": "Остров",
