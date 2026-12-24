@@ -87,7 +87,17 @@ window.TFS_RIBBONS = function (book) {
     tab.innerHTML = svg(60, left ? "left" : "right", true);
   }
 
-  /* ---------- la X alla base ---------- */
+  /* ---------- la X alla base: si vede solo col mouse sopra il nastro ---------- */
+
+  // il nastro nella pagina sta sotto il pulsante che la volta, quindi :hover non lo raggiunge: si guarda dove sta il mouse
+  function hovering(e) {
+    return Array.prototype.some.call(book.querySelectorAll(".bk__ribbon, .bk__mark, .bk__tab"), function (n) {
+      var r = n.getBoundingClientRect();
+      return r.width > 0 && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    });
+  }
+  book.addEventListener("pointermove", function (e) { book.classList.toggle("is-on-mark", e.pointerType === "mouse" && hovering(e)); });
+  book.addEventListener("pointerleave", function () { book.classList.remove("is-on-mark"); });
 
   function removeButton(left) {
     var b = document.createElement("button");
@@ -95,7 +105,7 @@ window.TFS_RIBBONS = function (book) {
     b.className = "bk__knob" + (left ? " bk__knob--left" : "");
     b.setAttribute("data-i18n-label", "bk.markRemove");
     b.setAttribute("aria-label", tr("bk.markRemove"));
-    b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg>';
+    b.innerHTML = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6"/></svg>';
     return b;
   }
 

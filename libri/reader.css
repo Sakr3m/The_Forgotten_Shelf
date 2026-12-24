@@ -306,7 +306,8 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__cord-edge { fill: none; stroke: var(--bm-edge); stroke-width: 8; }
 .bk__cord { fill: none; stroke: var(--bm); stroke-width: 4; }
 
-/* la X alla base del nastro: 20 px, a 15 px dalla fine. È sorella del nastro, con z-index: sta sopra il pulsante che volta pagina */
+/* la X alla base del nastro: un segno da 10 px, senza cerchio, che compare solo col mouse sul segnalibro (ribbons.js).
+   La zona che si preme resta di 20 px, a 15 px dalla fine. È sorella del nastro, con z-index: sta sopra il pulsante che volta pagina */
 .bk__knob {
   position: absolute;
   z-index: 1;
@@ -314,22 +315,29 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   left: 0.52083vw;
   width: 1.04167vw;
   height: 1.04167vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0;
-  background: rgba(0, 0, 0, 0.65);
-  border: 2px solid var(--tool);
+  background: none;
+  border: 0;
   border-radius: 50%;
-  box-sizing: border-box;
   cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
 }
-.bk__knob:hover,
-.bk__knob:focus-visible { box-shadow: 0 0 0.52083vw rgb(var(--t-halo-rgb)); }
-.bk__knob svg { position: absolute; top: -2px; left: -2px; width: 1.04167vw; height: 1.04167vw; fill: none; stroke: var(--tool); stroke-width: 2; stroke-linecap: round; }
+.bk__book.is-on-mark .bk__knob,
+.bk__knob:focus-visible { opacity: 1; }
+.bk__knob:focus-visible { outline: 2px solid var(--t-bright); }
+.bk__knob svg { width: 0.52083vw; height: 0.52083vw; fill: none; stroke: var(--bm-edge); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8)); }
+@media (hover: none) { .bk__knob { opacity: 1; } } /* sui telefoni non c'è il mouse: resta visibile */
 .bk__knob--left { left: auto; right: 1.04167vw; }
 .bk__book.is-zoom .bk__knob { top: 0.78125vw; left: 2.86458vw; right: auto; } /* 55 px */
 .bk__book.is-zoom .bk__knob--left { left: 18.54167vw; }                        /* 356 px: la base è a destra */
 
 @media (prefers-reduced-motion: reduce) {
-  .bk__add { transition: none; }
+  .bk__add,
+  .bk__knob { transition: none; }
 }
 
 /* la domanda prima di spostare il segnalibro: 400 x 210, pulsanti 150 x 50 */
