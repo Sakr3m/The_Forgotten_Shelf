@@ -431,31 +431,12 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__book.is-open.is-turning-back > .bk__leaf,
 .bk__book.is-open.is-turning-back > .bk__pages { visibility: hidden; transition: none; }
 
-/* ---------- Modalità lettura: con Alt si sposta il libro, con Ctrl (Cmd) si evidenzia (handling.js) ---------- */
+/* ---------- Modalità lettura: con Alt si sposta il libro, (handling.js) ---------- */
 .bk__book.is-zoom.is-grab,
 .bk__book.is-zoom.is-grab * { cursor: grab; }
 .bk__book.is-zoom.is-dragging,
 .bk__book.is-zoom.is-dragging * { cursor: grabbing; }
 .bk.is-entered .bk__book.is-dragging { transition: none; } /* segue il mouse senza ritardo */
-.bk__book.is-zoom.is-marking,
-.bk__book.is-zoom.is-marking * { cursor: text; }
-/* mentre si evidenzia i pulsanti che voltano pagina si tolgono di mezzo, così si arriva alle parole */
-.bk__book.is-zoom.is-marking button { pointer-events: none; }
-.bk__text ::selection { background: rgba(196, 160, 72, 0.4); }
-/* la fonte sotto l'evidenziato: in vw di progetto, poi la Modalità lettura la ingrandisce col libro */
-.bk__source {
-  position: absolute;
-  z-index: 2;
-  right: 2.08333vw;
-  margin: 0;
-  padding: 0 0.52083vw;
-  font-family: "Cormorant Garamond", var(--serif);
-  font-weight: 700;
-  font-size: 0.72917vw;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  color: var(--ink);
-  background: var(--paper);
-  border: 2px solid rgba(196, 160, 72, 0.8);
-}
+
+/* le pagine non si evidenziano, né trascinando né cliccando */
+.bk .bk__book { -webkit-user-select: none; user-select: none; }

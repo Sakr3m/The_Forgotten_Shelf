@@ -514,6 +514,9 @@
 .bk__view[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 /* Compatta e Completa vanno sempre dal centro verso il bordo, da entrambi i lati */
 .bk__ui.is-flipped ~ .bk__opts .bk__views { flex-direction: row-reverse; }
+/* il pallino che rimette il libro al centro: sta verso il bordo, da entrambi i lati; spento se è già al centro */
+.bk__recentre[aria-disabled="true"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
+.bk__ui.is-flipped ~ .bk__opts .bk__calmrow { flex-direction: row-reverse; }
 .bk__quiet[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 
 /* Quello che non è il libro sparisce (1 s) e torna con un clic sul vuoto (mezzo secondo) */

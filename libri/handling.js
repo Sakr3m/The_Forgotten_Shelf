@@ -1,105 +1,53 @@
-/* Modalità lettura: il libro si maneggia tenendo premuto un tasto.
-   Alt + trascinamento: si sposta di lato, restando a 25 px dai bordi (in altezza riempie già lo schermo).
-   Ctrl (Cmd sul Mac) + trascinamento: si evidenzia il testo di una pagina sola, per farne uno screenshot: sotto
-   l'evidenziato compare la fonte. Il testo del libro non si copia.
-   Con uno dei due tasti premuto il clic non volta pagina. */
+/* Modalità lettura: con Alt + trascinamento il libro si sposta di lato, entro i margini che avrebbe da aperto.
+   La posizione resta salvata; il pallino accanto a quello della Modalità lettura la riporta al centro.
+   Con Alt premuto il clic non volta pagina. */
 (function () {
-  var book = document.getElementById("bk-book") || document.querySelector(".bk__book");
+  var book = document.getElementById("bk-book");
+  var reset = document.getElementById("bk-recentre");
+  var KEY = "tfs.bk.shift";
   var EDGE = 25;
-  var dx = 0;
-  var drag = null;    // { from, start }: spostamento in corso
-  var mark = null;    // { text, anchor }: evidenziazione in corso
+  var want = 0;        // dove lo si è messo, in px di progetto (schermo di 1920); resta anche fuori dalla lettura
+  var dx = 0;          // dove sta adesso, in px dello schermo
+  var drag = null;     // { from, start }: spostamento in corso
   var swallow = false; // il clic che segue non deve fare altro
   var usedAlt = false;
-  var source = null;  // la riga con la fonte, sotto l'evidenziato
+
+  try { want = Number(window.localStorage.getItem(KEY)) || 0; } catch (e) { /* resta al centro */ }
 
   function zoomed() { return book.classList.contains("is-zoom"); }
+  function unit() { return window.innerWidth / 1920; }
 
-  // quanto ci si può spostare di lato: chiuso il libro è largo una pagina, aperto due
-  function place(x) {
-    var r = book.offsetWidth * (parseFloat(book.style.getPropertyValue("--bk-z")) || 1);
-    var half = book.classList.contains("is-open") ? r : r / 2;
-    var most = Math.max(0, document.documentElement.clientWidth / 2 - EDGE - half);
-    dx = zoomed() ? Math.max(-most, Math.min(most, x)) : 0;
+  // quanto ci si può allontanare dal centro. Vale la misura da aperto anche a libro chiuso: aprendosi, il piatto di
+  // sinistra prende posto da quella parte e il libro non deve uscire dallo schermo
+  function most() {
+    var page = book.offsetWidth * (parseFloat(book.style.getPropertyValue("--bk-z")) || 1);
+    return Math.max(0, document.documentElement.clientWidth / 2 - EDGE - page);
+  }
+  function place() {
+    var limit = zoomed() ? most() : 0;
+    dx = Math.max(-limit, Math.min(limit, want * unit()));
     var value = dx + "px";
     if (book.style.getPropertyValue("--bk-dx") !== value) book.style.setProperty("--bk-dx", value);
   }
-  // si apre il libro, o si esce dalla lettura: si rientra nei margini
-  new MutationObserver(function () { place(dx); }).observe(book, { attributes: true, attributeFilter: ["class"] });
-  window.addEventListener("resize", function () { window.setTimeout(function () { place(dx); }, 0); });
-
-  /* ---------- evidenziare ---------- */
-
-  function textUnder(x, y) {
-    return Array.prototype.filter.call(book.querySelectorAll("#bk-left .bk__text, #bk-right .bk__text"), function (n) {
-      var r = n.parentNode.getBoundingClientRect(); // vale tutto il foglio, margini compresi
-      return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
-    })[0];
+  function keep() {
+    try { window.localStorage.setItem(KEY, String(Math.round(want))); } catch (e) { /* ignora */ }
+    reset.setAttribute("aria-disabled", String(!Math.round(want)));
   }
-  // il punto del testo sotto il mouse; fuori dalla pagina si ferma all'inizio o alla fine: mai nell'altra
-  function caret(text, x, y) {
-    var r = text.getBoundingClientRect();
-    var last = text.lastElementChild;
-    var end = last ? last.getBoundingClientRect().bottom : r.bottom;
-    if (y < r.top) return [text, 0];
-    if (y >= Math.min(end, r.bottom)) return [text, text.childNodes.length];
-    x = Math.max(r.left + 1, Math.min(r.right - 1, x));
-    var at = null;
-    if (document.caretPositionFromPoint) {
-      var p = document.caretPositionFromPoint(x, y);
-      if (p) at = [p.offsetNode, p.offset];
-    } else if (document.caretRangeFromPoint) {
-      var range = document.caretRangeFromPoint(x, y);
-      if (range) at = [range.startContainer, range.startOffset];
-    }
-    return at && text.contains(at[0]) ? at : null;
-  }
-
-  function unsign() {
-    if (source) source.remove();
-    source = null;
-  }
-  // la fonte sta appena sotto le righe evidenziate (sopra, se in fondo non c'è posto): chi ritaglia se la porta dietro.
-  // È dentro la pagina, quindi si sposta e gira con lei
-  function sign(text) {
-    unsign();
-    var chosen = window.getSelection();
-    if (chosen.isCollapsed || !chosen.rangeCount) return;
-    var lines = chosen.getRangeAt(0).getClientRects();
-    if (!lines.length) return;
-    var page = text.parentNode;
-    var box = page.getBoundingClientRect();
-    var scale = box.width / page.offsetWidth || 1;
-    var title = document.querySelector('[aria-current="true"][data-key^="menu."]');
-    var name = title && window.TFS_T && window.TFS_T(title.getAttribute("data-key"));
-    source = document.createElement("p");
-    source.className = "bk__source";
-    source.textContent = ["\u00a9 Sakrem", name, "The Forgotten Shelf"].filter(Boolean).join(" \u00b7 ");
-    page.appendChild(source);
-    var top = (lines[lines.length - 1].bottom - box.top) / scale + 2;
-    if (top + source.offsetHeight > page.offsetHeight) top = (lines[0].top - box.top) / scale - source.offsetHeight - 2;
-    source.style.top = top + "px";
-  }
-  // un'evidenziazione tolta (clic, Esc, pagina voltata) porta via la sua fonte
-  document.addEventListener("selectionchange", function () { if (window.getSelection().isCollapsed) unsign(); });
-  // il primo Esc toglie l'evidenziato, senza uscire dalla Modalità lettura
-  window.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape" || !source) return;
-    e.stopImmediatePropagation();
-    window.getSelection().removeAllRanges();
-    unsign();
-  }, true);
-  // il testo del libro non si copia e non si trascina via
-  function inBook(node) { return !!node && book.contains(node); }
-  document.addEventListener("copy", function (e) { if (inBook(window.getSelection().anchorNode)) e.preventDefault(); });
-  book.addEventListener("dragstart", function (e) { e.preventDefault(); });
-
-  /* ---------- tasti e mouse ---------- */
+  reset.addEventListener("click", function () {
+    want = 0;
+    keep();
+    place();
+  });
+  // si apre il libro, si entra o si esce dalla lettura
+  new MutationObserver(place).observe(book, { attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("resize", function () { window.setTimeout(place, 0); });
+  keep();
 
   function keys(e) {
-    var move = e.altKey && !e.ctrlKey && !e.metaKey, pick = (e.ctrlKey || e.metaKey) && !e.altKey;
+    var move = e.altKey && !e.ctrlKey && !e.metaKey;
+    // il pulsante di pagina appena premuto, con Alt, si incornicerebbe: sembra la pagina intera evidenziata
+    if (zoomed() && move && book.contains(document.activeElement)) document.activeElement.blur();
     book.classList.toggle("is-grab", zoomed() && move && !drag);
-    book.classList.toggle("is-marking", zoomed() && (pick || !!mark));
   }
   document.addEventListener("keydown", keys);
   document.addEventListener("keyup", function (e) {
@@ -107,54 +55,37 @@
     // dopo uno spostamento, lasciare Alt non deve aprire il menu del browser
     if (e.key === "Alt" && usedAlt) { e.preventDefault(); usedAlt = false; }
   });
-  window.addEventListener("blur", function () { book.classList.remove("is-grab", "is-marking"); });
+  window.addEventListener("blur", function () { book.classList.remove("is-grab"); });
 
   book.addEventListener("pointerdown", function (e) {
     swallow = false;
-    if (source && e.button === 0) { window.getSelection().removeAllRanges(); unsign(); }
-    if (!zoomed() || e.button !== 0) return;
-    var pick = e.ctrlKey || e.metaKey;
-    if (!pick && !e.altKey) return;
+    if (!zoomed() || e.button !== 0 || !e.altKey || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     swallow = true;
-    keys(e);
-    if (e.altKey && !pick) {
-      usedAlt = true;
-      drag = { from: e.clientX, start: dx };
-      book.classList.remove("is-grab");
-      book.classList.add("is-dragging");
-    } else if (pick && !e.altKey) {
-      book.classList.add("is-marking"); // prima di cercare la parola: i pulsanti si tolgono di mezzo
-      window.getSelection().removeAllRanges();
-      var text = textUnder(e.clientX, e.clientY);
-      var at = text && caret(text, e.clientX, e.clientY);
-      if (at) mark = { text: text, anchor: at };
-    }
+    usedAlt = true;
+    drag = { from: e.clientX, start: dx };
+    book.classList.remove("is-grab");
+    book.classList.add("is-dragging");
   });
   window.addEventListener("pointermove", function (e) {
-    if (drag) place(drag.start + e.clientX - drag.from);
-    if (!mark) return;
-    var at = caret(mark.text, e.clientX, e.clientY);
-    if (at) window.getSelection().setBaseAndExtent(mark.anchor[0], mark.anchor[1], at[0], at[1]);
+    if (!drag) return;
+    var limit = most();
+    want = Math.max(-limit, Math.min(limit, drag.start + e.clientX - drag.from)) / unit();
+    place();
   });
   function release(e) {
+    if (drag) keep();
     drag = null;
     book.classList.remove("is-dragging");
-    if (mark) {
-      sign(mark.text);
-      mark = null;
-    }
     keys(e);
   }
   window.addEventListener("pointerup", release);
   window.addEventListener("pointercancel", release);
-  // prima di tutti gli altri: il clic di chi sposta o evidenzia non volta pagina e non esce dalla lettura
+  // prima di tutti gli altri: il clic di chi sposta non volta pagina e non esce dalla lettura
   window.addEventListener("click", function (e) {
     if (!swallow) return;
     swallow = false;
     e.stopPropagation();
     e.preventDefault();
   }, true);
-  // sul Mac Ctrl+clic aprirebbe il menu
-  book.addEventListener("contextmenu", function (e) { if (zoomed() && e.ctrlKey) e.preventDefault(); });
 })();
