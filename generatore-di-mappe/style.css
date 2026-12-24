@@ -41,6 +41,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.78125vw; /* 15 px */
+  min-height: 6.77083vw; /* 130 px: il posto del titolo è tenuto anche prima che le rune siano composte, così niente salti */
   max-width: 90vw;
   margin: 0 auto;
 }
