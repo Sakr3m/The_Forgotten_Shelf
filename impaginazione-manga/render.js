@@ -1,7 +1,10 @@
 /* Impaginazione manga: geometria delle vignette e disegno della tavola (a schermo e per l'immagine scaricata).
-   La tavola misura sempre 1000 x 1414 unità. */
+   La tavola misura 1000 x 1414 unità (2000 di larghezza se è doppia). */
 (function () {
-  var W = 1000, H = 1414, M = 50, GAP = 16;
+  var W = 1000, H = 1414, M = 50;
+  var GX = 16, GY = 16; // lo spazio bianco tra vignette affiancate (GX) e tra vignette una sopra l'altra (GY)
+  function gaps(x, y) { GX = x; GY = y; }
+  function width(pg) { return pg && pg.wide ? W * 2 : W; }
 
   function rect(x, y, w, h) { return { pts: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] }; }
 
@@ -12,11 +15,11 @@
   // righe: [altezza relativa, numero di vignette]
   function rows(list, x, w) {
     var total = list.reduce(function (s, r) { return s + r[0]; }, 0);
-    var free = H - M * 2 - GAP * (list.length - 1), y = M, out = [];
+    var free = H - M * 2 - GY * (list.length - 1), y = M, out = [];
     list.forEach(function (r) {
-      var rh = Math.round(free * r[0] / total), cw = Math.round((w - GAP * (r[1] - 1)) / r[1]);
-      for (var i = 0; i < r[1]; i++) out.push(rect(x + i * (cw + GAP), y, cw, rh));
-      y += rh + GAP;
+      var rh = Math.round(free * r[0] / total), cw = Math.round((w - GX * (r[1] - 1)) / r[1]);
+      for (var i = 0; i < r[1]; i++) out.push(rect(x + i * (cw + GX), y, cw, rh));
+      y += rh + GY;
     });
     return out;
   }
@@ -42,10 +45,10 @@
     } else if (name === "center") out = rows([[1, 1], [2.2, 1], [1, 1]], M, w);
     else if (name === "side") { // una vignetta alta di fianco a tre
       var lw = 405;
-      out = [rect(M, M, lw, H - M * 2)].concat(rows([[1, 1], [1, 1], [1, 1]], M + lw + GAP, w - lw - GAP));
+      out = [rect(M, M, lw, H - M * 2)].concat(rows([[1, 1], [1, 1], [1, 1]], M + lw + GX, w - lw - GX));
     } else if (name === "stagger") { // due colonne con le altezze sfalsate
-      var cw = (w - GAP) / 2, tall = 804, low = H - M * 2 - GAP - tall, x2 = M + cw + GAP;
-      out = [rect(M, M, cw, tall), rect(x2, M, cw, low), rect(M, M + tall + GAP, cw, low), rect(x2, M + low + GAP, cw, tall)];
+      var cw = (w - GX) / 2, tall = 804, low = H - M * 2 - GY - tall, x2 = M + cw + GX;
+      out = [rect(M, M, cw, tall), rect(x2, M, cw, low), rect(M, M + tall + GY, cw, low), rect(x2, M + low + GY, cw, tall)];
     } else if (name === "inset") { // tavola intera con un riquadro inserito sopra
       out = [rect(M, M, w, H - M * 2), rect(W - M - 430, H - M - 490, 400, 460)];
     } else {
@@ -71,7 +74,7 @@
     if (far <= 24) return [a, b];
     return simplify(list.slice(0, at + 1)).slice(0, -1).concat(simplify(list.slice(at)));
   }
-  function shape(trace) {
+  function shape(trace, limit) {
     if (trace.length < 3) return null;
     var turn = 0, best = 0;
     trace.forEach(function (p, i) {
@@ -84,7 +87,7 @@
       var p = pts[(i + pts.length - 1) % pts.length], q = pts[i], n = pts[(i + 1) % pts.length];
       if (away(q, p, n) < 30 || Math.hypot(q[0] - n[0], q[1] - n[1]) < 45) { pts.splice(i, 1); i = -1; }
     }
-    pts = pts.map(function (p) { return [Math.max(0, Math.min(W, p[0])), Math.max(0, Math.min(H, p[1]))]; });
+    pts = pts.map(function (p) { return [Math.max(0, Math.min(limit || W, p[0])), Math.max(0, Math.min(H, p[1]))]; });
     // i lati quasi orizzontali o verticali si raddrizzano, quelli inclinati restano inclinati
     pts.forEach(function (p, i) {
       var q = pts[(i + 1) % pts.length], dx = Math.abs(q[0] - p[0]), dy = Math.abs(q[1] - p[1]);
@@ -101,12 +104,13 @@
     var dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
     var nx = -dy / len, ny = dx / len;
     if (ny < 0 || (ny === 0 && nx < 0)) { nx = -nx; ny = -ny; } // la prima parte è sempre quella sopra (o a sinistra)
+    var gap = Math.abs(nx) * GX + Math.abs(ny) * GY;
     function half(sign) {
       var out = [];
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i], q = pts[(i + 1) % pts.length];
-        var dp = sign * ((p[0] - a[0]) * nx + (p[1] - a[1]) * ny) - GAP / 2;
-        var dq = sign * ((q[0] - a[0]) * nx + (q[1] - a[1]) * ny) - GAP / 2;
+        var dp = sign * ((p[0] - a[0]) * nx + (p[1] - a[1]) * ny) - gap / 2;
+        var dq = sign * ((q[0] - a[0]) * nx + (q[1] - a[1]) * ny) - gap / 2;
         if (dp >= 0) out.push(p);
         if ((dp >= 0) !== (dq >= 0)) {
           var k = dp / (dp - dq);
@@ -309,58 +313,122 @@
     }
   }
 
-  function balloon(g, b) {
+  // le coordinate di un punto della tavola viste da un balloon ruotato
+  function unturn(b, p) {
+    if (!b.r) return p;
+    var a = -b.r * Math.PI / 180, c = Math.cos(a), n = Math.sin(a), dx = p[0] - b.x, dy = p[1] - b.y;
+    return [b.x + dx * c - dy * n, b.y + dx * n + dy * c];
+  }
+  function turned(g, b) {
+    if (!b.r) return;
+    g.translate(b.x, b.y);
+    g.rotate(b.r * Math.PI / 180);
+    g.translate(-b.x, -b.y);
+  }
+  // la sagoma, con le eventuali codette in più (ognuna è la stessa sagoma ridisegnata fusa)
+  function outline(g, b, pass) {
     g.save();
+    turned(g, b);
     g.lineWidth = 4;
     g.strokeStyle = "#000";
     g.fillStyle = "#fff";
     g.lineJoin = "round";
-    balloonShape(g, b);
-    var sfx = b.type === "sfx" || b.type === "impact", box = b.type === "box" || b.type === "dark";
-    g.font = window.TFS_MANGA_FONTS.font(b);
-    g.textAlign = "center";
-    g.textBaseline = "middle";
-    var lines = wrap(g, b.text, b.w * (box || sfx ? 0.92 : 0.78));
-    var lh = b.size * 1.15;
-    lines.forEach(function (line, n) {
-      var y = b.y + (n - (lines.length - 1) / 2) * lh;
-      if (b.type === "sfx") {
-        g.lineWidth = b.size / 7;
-        g.strokeStyle = "#fff";
-        g.strokeText(line, b.x, y);
-      }
-      g.fillStyle = b.type === "dark" ? "#fff" : "#000";
-      g.fillText(line, b.x, y);
+    var tails = b.tail ? [b.tail].concat(b.tails || []) : [null];
+    var fused = tails.length > 1 || b.join, passes = fused ? (pass ? [pass] : [1, 2]) : [0];
+    passes.forEach(function (n) {
+      tails.forEach(function (tail) {
+        var copy = tail ? Object.assign({}, b, { tail: unturn(b, tail) }) : b;
+        g.save();
+        // fusione: prima tutti i contorni spessi il doppio, poi tutti i riempimenti che coprono le linee interne
+        if (n === 1) { g.lineWidth = 8; g.fillStyle = "rgba(0,0,0,0)"; }
+        if (n === 2) g.strokeStyle = "rgba(0,0,0,0)";
+        balloonShape(g, copy);
+        g.restore();
+      });
     });
     g.restore();
   }
-
-  // o: { images: {id: Image} }. Ogni vignetta copre quelle sotto; i disegni stanno sopra, i balloon sopra a tutto.
-  function page(g, pg, o) {
-    g.fillStyle = "#fff";
-    g.fillRect(0, 0, W, H);
-    g.lineWidth = 5;
-    g.lineJoin = "miter";
-    g.strokeStyle = "#000";
-    pg.panels.forEach(function (p) {
-      var im = p.img && o.images[p.img.id];
-      path(g, p.pts);
-      g.fillStyle = "#fff";
-      g.fill();
-      if (im && im.complete && im.naturalWidth) {
-        g.save();
-        g.clip();
-        g.translate(p.img.x, p.img.y);
-        g.scale(p.img.flip ? -p.img.s : p.img.s, p.img.s);
-        g.drawImage(im, -im.naturalWidth / 2, -im.naturalHeight / 2);
-        g.restore();
-        path(g, p.pts);
+  function lettering(g, b) {
+    g.save();
+    turned(g, b);
+    g.lineJoin = "round";
+    var sfx = b.type === "sfx" || b.type === "impact", box = b.type === "box" || b.type === "dark";
+    var dark = b.type === "dark", edge = b.out !== undefined ? b.out : b.type === "sfx" ? 7 : 0;
+    g.font = window.TFS_MANGA_FONTS.font(b);
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    function paint(line, x, y) {
+      if (edge) {
+        g.lineWidth = b.size * edge / 50;
+        g.strokeStyle = dark ? "#000" : "#fff";
+        g.strokeText(line, x, y);
       }
-      g.stroke();
+      g.fillStyle = dark ? "#fff" : "#000";
+      g.fillText(line, x, y);
+    }
+    var lh = b.lh || 1.15;
+    if (b.vert) window.TFS_MANGA_PRO.vertical(g, b, lh, paint);
+    else {
+      var lines = wrap(g, b.text, b.w * (box || sfx ? 0.92 : 0.78));
+      lines.forEach(function (line, n) { paint(line, b.x, b.y + (n - (lines.length - 1) / 2) * b.size * lh); });
+    }
+    g.restore();
+  }
+  function balloons(g, list) {
+    // i balloon "fusi" fanno un corpo solo: contorni di tutti, poi riempimenti di tutti, poi i testi
+    var joined = list.filter(function (b) { return b.join; });
+    [1, 2].forEach(function (pass) { joined.forEach(function (b) { outline(g, b, pass); }); });
+    joined.forEach(function (b) { lettering(g, b); });
+    list.forEach(function (b) {
+      if (b.join) return;
+      outline(g, b);
+      lettering(g, b);
     });
-    strokes(g, pg.strokes);
-    pg.balloons.forEach(function (b) { balloon(g, b); });
   }
 
-  window.TFS_MANGA = { W: W, H: H, NAMES: NAMES, template: template, shape: shape, split: split, path: path, bounds: bounds, page: page, BRUSHES: BRUSHES, BALLOONS: BALLOONS, TAILED: TAILED };
+  // o: { images: {id: Image}, bw: spessore dei bordi, layers: {strato: 1 nascosto, 2 bloccato} }.
+  // Ogni vignetta copre quelle sotto; i disegni stanno sopra, i balloon sopra a tutto.
+  function page(g, pg, o) {
+    var P = window.TFS_MANGA_PRO, wide = width(pg), hide = o.layers || {}, border = o.bw === undefined ? 5 : o.bw;
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, wide, H);
+    g.lineJoin = "miter";
+    g.strokeStyle = "#000";
+    var out = [];
+    function photo(p, im) {
+      g.save();
+      g.translate(p.img.x, p.img.y);
+      g.scale(p.img.flip ? -p.img.s : p.img.s, p.img.s);
+      var src = p.img.mode ? P.photo(im, p.img.id, p.img.mode, p.img.s) : im;
+      g.drawImage(src, -im.naturalWidth / 2, -im.naturalHeight / 2);
+      g.restore();
+    }
+    pg.panels.forEach(function (p) {
+      var im = hide.img !== 1 && p.img && o.images[p.img.id], pts = P.bleed(p, wide), r = bounds(pts);
+      path(g, pts);
+      g.fillStyle = "#fff";
+      g.fill();
+      var ready = im && im.complete && im.naturalWidth;
+      g.save();
+      g.clip();
+      if (ready) photo(p, im);
+      if (hide.tone !== 1) {
+        if (p.tone) P.tone(g, p.tone, r);
+        if (p.fx) P.effect(g, p.fx, r);
+      }
+      g.restore();
+      if (ready && p.img.out) out.push([p, im]);
+      if (!p.nb && border) {
+        path(g, pts);
+        g.lineWidth = border;
+        g.strokeStyle = "#000";
+        g.stroke();
+      }
+    });
+    out.forEach(function (q) { photo(q[0], q[1]); }); // fuori dalla vignetta: l'immagine passa sopra i bordi
+    if (hide.ink !== 1) strokes(g, pg.strokes);
+    if (hide.text !== 1) balloons(g, pg.balloons);
+  }
+
+  window.TFS_MANGA = { W: W, H: H, gaps: gaps, width: width, unturn: unturn, NAMES: NAMES, template: template, shape: shape, split: split, path: path, bounds: bounds, page: page, BRUSHES: BRUSHES, BALLOONS: BALLOONS, TAILED: TAILED };
 })();

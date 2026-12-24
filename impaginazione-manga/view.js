@@ -5,19 +5,20 @@
 
   var M = window.TFS_MANGA;
   var MAX = 6;
+  var W = M.W; // larghezza della tavola che si sta guardando (doppia o singola)
   var z = 1, x = 0, y = 0, s = 1; // ingrandimento, angolo in alto a sinistra (in unità della tavola), pixel per unità
 
   function clamp(cw, ch) {
-    x = Math.max(0, Math.min(M.W - cw / s, x));
+    x = Math.max(0, Math.min(W - cw / s, x));
     y = Math.max(0, Math.min(M.H - ch / s, y));
   }
 
   function fit(canvas, holder) {
     var w = holder.clientWidth, h = holder.clientHeight;
-    var k = Math.min(w / M.W, h / M.H);
+    var k = Math.min(w / W, h / M.H);
     if (!(k > 0)) return;
     s = k * z;
-    var cw = Math.min(w, Math.floor(M.W * s)), ch = Math.min(h, Math.floor(M.H * s));
+    var cw = Math.min(w, Math.floor(W * s)), ch = Math.min(h, Math.floor(M.H * s));
     canvas.style.width = cw + "px";
     canvas.style.height = ch + "px";
     var dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -60,6 +61,7 @@
 
   window.TFS_MANGA_VIEW = {
     fit: fit,
+    width: function (v) { W = v; },
     apply: apply,
     point: point,
     zoomAt: zoomAt,

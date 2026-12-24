@@ -16,6 +16,8 @@
   var help = document.getElementById("im-help");
 
   var project = null;
+  // gli extra di pro.js: righello, prospettiva, stabilizzatore, aggancio, guide
+  var opts = { steady: 0, ruler: false, persp: false, vp: [500, 500], snap: false, guides: false };
   var assets = {};  // id -> dati dell'immagine (data:...)
   var images = {};  // id -> Image pronta da disegnare
   // strumenti: select (vignette e balloon), pan (solo immagini), shape, cut, draw, image (carica nelle vignette vuote)
@@ -66,8 +68,10 @@
     pending = true;
     requestAnimationFrame(function () {
       pending = false;
+      M.gaps(gap("gx"), gap("gy"));
       V.apply(g, canvas);
-      M.page(g, cur(), { images: images });
+      g.clearRect(0, 0, M.W * 2, M.H);
+      M.page(g, cur(), { images: images, bw: project.bw, layers: project.layers });
       // se un carattere sta ancora arrivando, appena c'è si ridisegna (una volta sola per ogni testo)
       var key = JSON.stringify(cur().balloons), wait = key !== fontAsked && F.load(cur().balloons);
       if (wait) { fontAsked = key; wait.then(redraw); }
@@ -75,6 +79,9 @@
     });
   }
 
+  function gap(k) { return project.gx === undefined && k === "gx" || project.gy === undefined && k === "gy" ? 16 : project[k]; }
+  function wide() { return M.width(cur()); }
+  function locked(k) { return !!(project.layers && project.layers[k]); } // strato nascosto o bloccato: non si tocca
   function handle(p) {
     g.fillStyle = "#e0a52e";
     g.strokeStyle = "#000";
@@ -96,6 +103,28 @@
 
   // segni che servono solo mentre si lavora: numeri di lettura, "+" nelle vignette vuote, selezione, tratti in corso
   function overlay() {
+    if (opts.guides) {
+      g.lineWidth = 2 / V.zoom();
+      g.setLineDash([10, 8]);
+      g.strokeStyle = "#d0312d"; // taglio
+      g.strokeRect(25, 25, wide() - 50, M.H - 50);
+      g.strokeStyle = "#2f62c9"; // area sicura per i testi
+      g.strokeRect(75, 75, wide() - 150, M.H - 150);
+      if (cur().wide) { g.beginPath(); g.moveTo(M.W, 0); g.lineTo(M.W, M.H); g.stroke(); }
+      g.setLineDash([]);
+    }
+    if (opts.persp && tool === "draw") { // raggi verso il punto di fuga
+      var v = opts.vp;
+      g.lineWidth = 1 / V.zoom();
+      g.strokeStyle = "rgba(47,98,201,0.5)";
+      g.beginPath();
+      for (var k = 0; k < 24; k++) {
+        g.moveTo(v[0], v[1]);
+        g.lineTo(v[0] + Math.cos(k * Math.PI / 12) * 3000, v[1] + Math.sin(k * Math.PI / 12) * 3000);
+      }
+      g.stroke();
+      handle(v);
+    }
     g.textAlign = "center";
     g.textBaseline = "middle";
     if (tool === "select") {
@@ -121,6 +150,7 @@
       M.path(g, sel.panel.pts);
       g.stroke();
       if (tool === "select") sel.panel.pts.forEach(handle);
+      if (tool === "select" && sel.panel.fx && sel.panel.fx.k !== "speed") handle([sel.panel.fx.x, sel.panel.fx.y]);
     }
     if (sel && sel.balloon) {
       var b = sel.balloon;
@@ -129,6 +159,7 @@
       g.setLineDash([]);
       handle([b.x + b.w / 2, b.y + b.h / 2]);
       if (b.tail) handle(b.tail);
+      (b.tails || []).forEach(handle);
     }
     if (drag && (drag.cut || drag.trace)) {
       var line = drag.trace || [drag.from, drag.to];
@@ -142,6 +173,7 @@
 
   function holder() { return document.getElementById("im-frame").parentNode; }
   function fit() {
+    if (project) V.width(wide());
     V.fit(canvas, holder());
     redraw();
   }
@@ -199,14 +231,16 @@
   function snapshot() { push(record()); }
   function mirror() { // verso di lettura: si specchiano tutte le tavole
     project.rtl = !project.rtl;
-    function flip(q) { return [M.W - q[0], q[1]]; }
     project.pages.forEach(function (pg) {
+      var w = M.width(pg);
+      function flip(q) { return [w - q[0], q[1]]; }
       pg.panels.forEach(function (p) {
         p.pts = p.pts.map(flip).reverse();
-        if (p.img) p.img.x = M.W - p.img.x;
+        if (p.img) p.img.x = w - p.img.x;
+        if (p.fx) { p.fx.x = w - p.fx.x; p.fx.a = (540 - p.fx.a) % 360; }
       });
-      pg.balloons.forEach(function (b) { b.x = M.W - b.x; if (b.tail) b.tail = flip(b.tail); });
-      pg.strokes.forEach(function (st) { st.p.forEach(function (q) { q[0] = M.W - q[0]; }); });
+      pg.balloons.forEach(function (b) { b.x = w - b.x; if (b.tail) b.tail = flip(b.tail); if (b.tails) b.tails = b.tails.map(flip); if (b.r) b.r = -b.r; });
+      pg.strokes.forEach(function (st) { st.p.forEach(function (q) { q[0] = w - q[0]; }); });
     });
   }
   function apply(u) {
@@ -248,6 +282,7 @@
     reset();
     to.push(apply(u));
     if (cur() !== was && u.op !== "set") V.reset();
+    V.width(wide());
     save(); sync(); fit();
   }
   function forget() { undo = []; redo = []; }
@@ -295,12 +330,15 @@
   }
   function force(e) { return e.pointerType === "pen" && e.pressure ? Math.round((0.3 + e.pressure * 1.2) * 100) / 100 : 1; }
   function near(p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1]) < reach; }
-  function inside(b, p) { return Math.abs(p[0] - b.x) <= b.w / 2 && Math.abs(p[1] - b.y) <= b.h / 2; }
+  function inside(b, p) {
+    var q = M.unturn(b, p);
+    return Math.abs(q[0] - b.x) <= b.w / 2 && Math.abs(q[1] - b.y) <= b.h / 2;
+  }
   function panelAt(p) {
     g.save();
     g.setTransform(1, 0, 0, 1, 0, 0);
     var found = null;
-    cur().panels.forEach(function (q) { M.path(g, q.pts); if (g.isPointInPath(p[0], p[1])) found = q; });
+    cur().panels.forEach(function (q) { M.path(g, window.TFS_MANGA_PRO.bleed(q, wide())); if (g.isPointInPath(p[0], p[1])) found = q; });
     g.restore();
     return found;
   }
@@ -309,12 +347,14 @@
     var i, q;
     if (tool === "select") { // vignette e balloon
       var b = sel && sel.balloon;
-      if (b && b.tail && near(p, b.tail)) return { kind: "tail", b: b };
+      if (b && b.tail && near(p, b.tail)) return { kind: "tail", b: b, i: -1 };
+      for (i = 0; b && b.tails && i < b.tails.length; i++) if (near(p, b.tails[i])) return { kind: "tail", b: b, i: i };
+      if (sel && sel.panel && sel.panel.fx && sel.panel.fx.k !== "speed" && near(p, [sel.panel.fx.x, sel.panel.fx.y])) return { kind: "focus", panel: sel.panel };
       if (b && near(p, [b.x + b.w / 2, b.y + b.h / 2])) return { kind: "size", b: b };
       if (sel && sel.panel) {
         for (i = 0; i < sel.panel.pts.length; i++) if (near(p, sel.panel.pts[i])) return { kind: "corner", panel: sel.panel, i: i };
       }
-      for (i = cur().balloons.length - 1; i >= 0; i--) {
+      for (i = locked("text") ? -1 : cur().balloons.length - 1; i >= 0; i--) {
         if (inside(cur().balloons[i], p)) return { kind: "balloon", b: cur().balloons[i] };
       }
     }
@@ -370,7 +410,7 @@
     if (drag || pinch) return;
     if ((hand || space) && e.button < 2) { // si sposta il foglio
       e.preventDefault();
-      closeFlys();
+     
       closeText();
       canvas.setPointerCapture(e.pointerId);
       drag = { id: e.pointerId, view: [e.clientX, e.clientY] };
@@ -381,11 +421,14 @@
     var side = e.button === 1 || e.button === 2;       // tasto del pennino, tasto destro o rotella: si sposta l'immagine
     if (e.button !== 0 && !rubber && !side) return;
     e.preventDefault();
-    closeFlys();
+   
     var p = point(e), now = side ? "pan" : rubber ? "draw" : tool;
+    window.setTimeout(sync, 0); // i pannelli seguono ciò che si sceglie
     canvas.setPointerCapture(e.pointerId);
     closeText();
-    if (now === "select" || now === "pan" || now === "image") {
+    if (now === "draw" && opts.persp && near(p, opts.vp)) {
+      drag = { id: e.pointerId, vp: true };
+    } else if (now === "select" || now === "pan" || now === "image") {
       var hit = pick(p);
       if (!hit) { sel = null; redraw(); return; }
       sel = hit.b ? { balloon: hit.b } : { panel: hit.panel };
@@ -396,6 +439,8 @@
     } else if (now === "cut") {
       sel = null;
       drag = { id: e.pointerId, cut: true, from: p, to: p };
+    } else if (locked("ink")) {
+      sel = null;
     } else {
       sel = null;
       snapshot();
@@ -442,11 +487,26 @@
       return;
     }
     var p = point(e);
-    if (drag.stroke) {
+    if (drag.vp) opts.vp = p;
+    else if (drag.stroke && (opts.ruler || opts.persp)) { // un segmento dritto, se serve verso il punto di fuga
+      var list0 = drag.stroke.p, from = list0[0], to = p;
+      if (opts.persp) {
+        var ux = from[0] - opts.vp[0], uy = from[1] - opts.vp[1], len = Math.hypot(ux, uy) || 1;
+        var along = ((p[0] - from[0]) * ux + (p[1] - from[1]) * uy) / len;
+        to = [from[0] + ux / len * along, from[1] + uy / len * along];
+      }
+      var steps = Math.max(1, Math.round(Math.hypot(to[0] - from[0], to[1] - from[1]) / 12));
+      list0.length = 1;
+      for (var s = 1; s <= steps; s++) list0.push([from[0] + (to[0] - from[0]) * s / steps, from[1] + (to[1] - from[1]) * s / steps, from[2]]);
+    }
+    else if (drag.stroke) {
       // il pennino manda molti più segnali di quanti ne arrivino qui: si recuperano tutti, così le curve restano tonde
       var all = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
       (all.length ? all : [e]).forEach(function (ev) {
         var q = point(ev), list = drag.stroke.p, last = list[list.length - 1];
+        // stabilizzatore: il tratto insegue la punta, e i tremolii si perdono
+        var k = [1, 0.5, 0.28, 0.14][opts.steady];
+        q = [Math.round((last[0] + (q[0] - last[0]) * k) * 10) / 10, Math.round((last[1] + (q[1] - last[1]) * k) * 10) / 10];
         if (Math.hypot(q[0] - last[0], q[1] - last[1]) >= 2 / V.zoom()) list.push([q[0], q[1], force(ev)]);
       });
     }
@@ -469,20 +529,25 @@
       }
       var dx = p[0] - drag.at[0], dy = p[1] - drag.at[1], b = drag.hit.b;
       drag.at = p;
-      if (drag.kind === "tail") b.tail = p;
+      if (drag.kind === "tail") { if (drag.hit.i < 0) b.tail = p; else b.tails[drag.hit.i] = p; }
+      else if (drag.kind === "focus") { q.fx.x = p[0]; q.fx.y = p[1]; }
       else if (drag.kind === "size") {
-        b.w = Math.max(80, Math.abs(p[0] - b.x) * 2);
-        b.h = Math.max(50, Math.abs(p[1] - b.y) * 2);
+        var u = M.unturn(b, p);
+        b.w = Math.max(80, Math.abs(u[0] - b.x) * 2);
+        b.h = Math.max(50, Math.abs(u[1] - b.y) * 2);
       } else if (drag.kind === "balloon") {
         b.x += dx; b.y += dy;
         if (b.tail) b.tail = [b.tail[0] + dx, b.tail[1] + dy];
+        if (b.tails) b.tails = b.tails.map(function (c) { return [c[0] + dx, c[1] + dy]; });
       } else if (drag.kind === "corner") {
-        q.pts[drag.hit.i] = [Math.max(0, Math.min(M.W, p[0])), Math.max(0, Math.min(M.H, p[1]))];
+        if (opts.snap) p = snapPoint(p, q);
+        q.pts[drag.hit.i] = [Math.max(0, Math.min(wide(), p[0])), Math.max(0, Math.min(M.H, p[1]))];
         cur().custom = true;
       } else if (moving === "pan") {
         q.img.x += dx;
         q.img.y += dy;
       } else { // sposta la vignetta, con la sua immagine
+        if (q.fx) { q.fx.x += dx; q.fx.y += dy; }
         q.pts = q.pts.map(function (c) { return [c[0] + dx, c[1] + dy]; });
         if (q.img) { q.img.x += dx; q.img.y += dy; }
         cur().custom = true;
@@ -490,6 +555,20 @@
     }
     redraw();
   });
+
+  // l'aggancio: un angolo si allinea a margini, mezzeria e angoli delle altre vignette
+  function snapPoint(p, own) {
+    var xs = [50, wide() / 2, wide() - 50], ys = [50, M.H / 2, M.H - 50];
+    cur().panels.forEach(function (q) {
+      if (q !== own) q.pts.forEach(function (c) { xs.push(c[0]); ys.push(c[1]); });
+    });
+    function near1(v, list) {
+      var best = v, d = 12 / V.zoom();
+      list.forEach(function (c) { if (Math.abs(c - v) < d) { d = Math.abs(c - v); best = c; } });
+      return best;
+    }
+    return [near1(p[0], xs), near1(p[1], ys)];
+  }
 
   function cut(a, b) {
     if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 60) return;
@@ -511,7 +590,7 @@
   }
 
   function draw(trace) {
-    var pts = M.shape(trace);
+    var pts = M.shape(trace, wide());
     if (!pts || cur().panels.length >= 60) return;
     snapshot();
     cur().panels.push({ pts: pts });
@@ -596,59 +675,33 @@
   document.getElementById("im-yes").addEventListener("click", function () { ask.hidden = true; if (answer) answer(); });
 
   function on(id, fn) {
-    document.getElementById(id).addEventListener("click", function () { if (project) { closeFlys(); fn(); sync(); redraw(); } });
+    document.getElementById(id).addEventListener("click", function () { if (project) { fn(); sync(); redraw(); } });
   }
   function reset() { closeText(); sel = null; }
 
   // ---------- menu a comparsa del banco (balloon, tratto e colore) ----------
-  function closeFlys() {
-    each(".im__fly", function (f) { f.hidden = true; });
-    each("[data-fly]", function (b) { b.setAttribute("aria-expanded", "false"); });
-  }
-  each("[data-fly]", function (b) {
-    b.addEventListener("click", function () {
-      var fly = document.getElementById(b.getAttribute("data-fly")), open = fly.hidden;
-      closeFlys();
-      if (!open) return;
-      fly.hidden = false;
-      b.setAttribute("aria-expanded", "true");
-      var r = b.getBoundingClientRect(), left = r.left < window.innerWidth / 2;
-      var gap = window.innerWidth * 25 / 1920;
-      fly.style.left = fly.style.top = "0px";
-      // il menu si apre oltre il nome più lungo della colonna, così i nomi restano leggibili
-      var edge = left ? r.right : r.left;
-      Array.prototype.forEach.call(b.closest(".im__rail").querySelectorAll(".im__lbl"), function (l) {
-        var q = l.getBoundingClientRect();
-        if (q.width) edge = left ? Math.max(edge, q.right) : Math.min(edge, q.left);
-      });
-      fly.style.left = (left ? edge + gap : edge - gap - fly.offsetWidth) + "px";
-      fly.style.top = Math.max(gap, Math.min(window.innerHeight - fly.offsetHeight - gap, r.top + r.height / 2 - fly.offsetHeight / 2)) + "px";
-    });
-  });
-
   each("button[data-tool]", function (b) {
-    b.addEventListener("click", function () { if (project) { closeFlys(); setTool(b.getAttribute("data-tool")); } });
+    b.addEventListener("click", function () { if (project) { setTool(b.getAttribute("data-tool")); } });
   });
   each("[data-brush]", function (b) {
-    b.addEventListener("click", function () { brush = b.getAttribute("data-brush"); closeFlys(); sync(); });
+    b.addEventListener("click", function () { brush = b.getAttribute("data-brush"); sync(); });
   });
   each("[data-ink]", function (b) {
     b.addEventListener("click", function () {
       ink = b.getAttribute("data-ink");
       if (brush === "erase" || brush === "white") brush = "pencil"; // scegliendo un colore si torna a disegnare
-      closeFlys(); sync();
+      sync();
     });
   });
   each("[data-add]", function (b) {
     b.addEventListener("click", function () {
       if (!project) return;
-      closeFlys();
-      var type = b.getAttribute("data-add");
-      var r = sel && sel.panel ? M.bounds(sel.panel.pts) : { x: 0, y: 0, w: M.W, h: M.H };
-      var wide = type === "sfx" || type === "impact", flat = type === "box" || type === "dark";
-      var bw = wide ? 360 : flat ? 320 : 280, bh = flat ? 100 : wide ? 150 : 180;
+       var type = b.getAttribute("data-add");
+      var r = sel && sel.panel ? M.bounds(sel.panel.pts) : { x: 0, y: 0, w: wide(), h: M.H };
+      var big = type === "sfx" || type === "impact", flat = type === "box" || type === "dark";
+      var bw = big ? 360 : flat ? 320 : 280, bh = flat ? 100 : big ? 150 : 180;
       var x = Math.round(r.x + r.w / 2), y = Math.round(r.y + Math.min(r.h / 2, 160));
-      var item = { type: type, x: x, y: y, w: bw, h: bh, size: wide ? 80 : 30, text: wide ? "BOOM!" : "...", f: lastFont[F.group(type)] };
+      var item = { type: type, x: x, y: y, w: bw, h: bh, size: big ? 80 : 30, text: big ? "BOOM!" : "...", f: lastFont[F.group(type)] };
       if (V.zoom() > 1) { // a foglio ingrandito il balloon nasce in mezzo a quello che si sta guardando
         var mid = canvas.getBoundingClientRect(), seen = point({ clientX: mid.left + mid.width / 2, clientY: mid.top + mid.height / 2 });
         item.x = x = Math.round(seen[0]);
@@ -716,7 +769,7 @@
   function applyFull(v) {
     page.classList.toggle("is-full", v);
     reset();
-    closeFlys();
+   
     V.reset();
     hand = space = false;
     tool = "select";
@@ -783,7 +836,6 @@
     if (e.key === "Escape") {
       if (!ask.hidden) ask.hidden = true;
       else if (!box.hidden) { closeText(); redraw(); }
-      else if (page.querySelector(".im__fly:not([hidden])")) closeFlys();
       else setFull(false);
       return;
     }
@@ -805,6 +857,10 @@
       document.getElementById(e.key === "PageUp" ? "im-page-prev" : "im-page-next").click();
     }
     if (e.key === "Delete") document.getElementById("im-delete").click();
+    if ((e.ctrlKey || e.metaKey) && (k === "c" || k === "v")) {
+      e.preventDefault();
+      if (k === "c") copy(); else paste();
+    }
   });
   document.addEventListener("tfs:lang", function () { window.setTimeout(sync, 0); });
 
@@ -826,6 +882,34 @@
     });
   }
 
+  // ---------- copia e incolla: un balloon o una vignetta, anche da una tavola all'altra ----------
+  var clip = null;
+  function copy() {
+    if (!sel) return;
+    clip = sel.balloon ? { balloon: JSON.stringify(sel.balloon) } : { panel: JSON.stringify(sel.panel) };
+    sync();
+  }
+  function paste() {
+    if (!clip) return;
+    var item = JSON.parse(clip.balloon || clip.panel);
+    snapshot();
+    if (clip.balloon) {
+      item.x += 30; item.y += 30;
+      if (item.tail) item.tail = [item.tail[0] + 30, item.tail[1] + 30];
+      if (item.tails) item.tails = item.tails.map(function (c) { return [c[0] + 30, c[1] + 30]; });
+      cur().balloons.push(item);
+      sel = { balloon: item };
+    } else {
+      item.pts = item.pts.map(function (c) { return [c[0] + 30, c[1] + 30]; });
+      if (item.img) { item.img.x += 30; item.img.y += 30; }
+      if (item.fx) { item.fx.x += 30; item.fx.y += 30; }
+      cur().panels.push(item);
+      cur().custom = true;
+      sel = { panel: item };
+    }
+    save(); sync(); redraw();
+  }
+
   var ready = null;
   window.TFS_MANGA_ED = {
     enter: function () {
@@ -842,6 +926,17 @@
     run: run,
     snapshot: snapshot,
     onSync: function (fn) { listeners.push(fn); },
+    opts: opts,
+    selection: function () { return sel; },
+    tool: function () { return tool; },
+    editing: editing,
+    save: save,
+    redraw: redraw,
+    sync: sync,
+    fit: fit,
+    copy: copy,
+    paste: paste,
+    clipboard: function () { return !!clip; },
     // dopo un cambio fatto dalla schermata di base
     changed: function () { reset(); save(); sync(); fit(); },
     // sostituisce il progetto con uno caricato da file (già controllato da files.js)

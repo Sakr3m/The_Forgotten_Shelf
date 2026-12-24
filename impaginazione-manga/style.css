@@ -143,49 +143,10 @@
 .im__help { display: none; position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; pointer-events: none; font: italic 400 calc(20 * var(--v)) "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); color: rgba(var(--t-text-rgb), 0.8); }
 .im.is-full .im__help { display: block; }
 /* il foglio ingrandito si allarga fino a qui, senza finire sotto le colonne e i pulsanti d'angolo */
-.im.is-full .im__board { height: calc(100% - 40 * var(--v)); width: calc(100% - 950 * var(--v)); margin: 0 auto; }
+.im.is-full .im__board { height: calc(100% - 65 * var(--v)); width: calc(100% - 750 * var(--v)); margin: calc(25 * var(--v)) auto 0; }
 .im.is-entered.is-swapping .im__stage, .im.is-entered.is-swapping .im__opts { transition: opacity 0.5s ease; pointer-events: none; }
 .im.is-entered.is-swapping.is-out .im__stage, .im.is-entered.is-swapping.is-out .im__opts { opacity: 0; }
-.im__rail { display: none; position: fixed; top: 50%; transform: translateY(-50%); z-index: 51; flex-direction: column; transition: opacity 0.5s ease; font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); }
-.im__rail--left { left: calc(75 * var(--v)); }
-.im__rail--right { right: calc(75 * var(--v)); }
-.im.is-full .im__rail { display: flex; }
-.im.is-swapping.is-out .im__rail { opacity: 0; }
-/* spaziature come nei banchi di Mappe concettuali e Generatore di mappe: 25 px tra i pulsanti, 50 tra un gruppo e l'altro */
-.im__set { display: flex; flex-direction: column; align-items: center; gap: calc(25 * var(--v)); }
-.im__rail { gap: calc(50 * var(--v)); }
-.im__rail .im__pal { position: relative; }
-/* il nome della funzione, sempre visibile (col pennino o col dito il passaggio del mouse non c'è): come nel Generatore di mappe,
-   accanto al pallino verso l'interno nelle due colonne, sotto nei menu */
-.im__lbl {
-  position: absolute;
-  top: calc(100% + 5 * var(--v));
-  left: 50%;
-  width: calc(100 * var(--v));
-  transform: translateX(-50%);
-  font-size: calc(15 * var(--v));
-  line-height: calc(20 * var(--v));
-  font-style: italic;
-  font-weight: 700;
-  color: var(--t-text);
-  pointer-events: none;
-}
-.im__rail .im__lbl { top: 50%; width: max-content; max-width: calc(140 * var(--v)); transform: translateY(-50%); }
-.im__rail--left .im__lbl { left: calc(100% + 10 * var(--v)); text-align: left; }
-.im__rail--right .im__lbl { left: auto; right: calc(100% + 10 * var(--v)); text-align: right; }
-.im__rail .im__pal:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
-.im__pal.im__toggle[aria-pressed="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); }
-.im__pal.im__toggle[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
 #im-colorbtn circle { stroke: currentColor; stroke-width: 1; }
-/* menu a comparsa: file da quattro, con la stessa spaziatura delle colonne */
-.im__fly { position: fixed; z-index: 55; padding: 1.30208vw; background: #0d0c10; border: 2px solid var(--t-edge); text-align: center; font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); font-weight: 700; }
-.im__grid { display: grid; grid-template-columns: repeat(4, calc(50 * var(--v))); gap: 2.60417vw; justify-content: center; }
-.im__grid--one { grid-template-columns: calc(50 * var(--v)); margin-top: 1.35417vw; }
-/* menu con i nomi: colonne larghe quanto il nome, con lo spazio sotto ogni fila */
-.im__grid--named { grid-template-columns: repeat(4, calc(100 * var(--v))); justify-items: center; gap: calc(50 * var(--v)) calc(10 * var(--v)); padding-bottom: calc(45 * var(--v)); }
-.im__grid--named .im__pal { position: relative; }
-.im__grid--named.im__grid--one { grid-template-columns: calc(100 * var(--v)); }
-.im__fly .im__range { margin-top: 0.625vw; }
 .im__pal.im__swatch { background: var(--ink); }
 
 .im__textbox {
