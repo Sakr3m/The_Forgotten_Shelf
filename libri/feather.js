@@ -15,7 +15,7 @@ window.TFS_FEATHERS = function (book, o) {
   try { all = JSON.parse(window.localStorage.getItem(KEY)) || {}; } catch (e) { all = {}; }
 
   // il calamo verso il testo, le barbe (chiare sopra, più dorate sotto) verso fuori, con due spacchi e il piumino alla base
-  var ART = '<svg viewBox="0 0 60 16" aria-hidden="true">' +
+  var ART = '<svg viewBox="0 0 60 16" preserveAspectRatio="none" aria-hidden="true">' +
     '<path class="bk__down" d="M18 10.6C15 9.6 14 7 11 6.8M17 11C13.5 10 12 8.8 8.5 9.4M18 11.4C16 13.6 13.5 14.6 11 14.2M19 11C17 8 17 6 15 4.8M17.5 11.3C14 12 12.5 13 10 12.6"/>' +
     '<path class="bk__vane" d="M17 10.6C17 7 21 3.6 27 2.6C30 2 33 1.9 35 2.1L32.6 5C36 2.2 41 1 46 .9C48 .9 49.5 1 50.5 1.2L48.6 3.1C52 1.2 57 .6 59.2 2C60.6 3.2 59.6 5.4 57 7.2C53.5 9.8 49 11.3 45 12L44.2 10.3C41 13 36 14.6 30 14.6C24 14.6 19 13 17 10.6Z"/>' +
     '<path class="bk__barbs" d="M20 10.9Q19.2 8.8 20.5 6.2M23 10.5Q23 7.4 25 3.9M26 10.1Q26.7 6.8 29.5 3M29 9.7Q30 6.4 33 2.8M33 9Q34 6.2 37 2.9M36.9 8.3Q38.5 5.4 42 2M41 7.5Q42.8 4.9 46.5 1.8M45 6.7Q46.5 4.8 50 2.6M49 5.7Q51 3.9 55 1.7M53 4.7Q54.8 3.7 58.5 2.3M20 10.9Q19.7 11.5 21 12M23 10.5Q23.7 12 26 13.4M26 10.1Q27.2 12 30 13.8M29 9.7Q30.4 11.6 33.5 13.6M33 9Q34.7 10.9 38 12.8M36.9 8.3Q38.7 10 42 11.6M41 7.5Q42.2 9.1 45 10.6M45 6.7Q46.2 8.2 49 9.8M49 5.7Q50.2 7.1 53 8.4"/>' +

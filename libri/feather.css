@@ -39,16 +39,16 @@
 /* la piumina: comincia accanto al testo ed esce dal bordo */
 .bk__row svg {
   position: absolute;
-  top: 0.5599vw;
+  top: 0.52083vw; /* 10 px */
   width: 3.125vw; /* 60 px */
-  height: 0.83333vw;
+  height: 0.78125vw; /* 15 px */
   overflow: visible;
   opacity: 0;
   visibility: hidden;
   filter: drop-shadow(0 0.05208vw 0.10417vw rgba(0, 0, 0, 0.5));
 }
-.is-right > .bk__row svg { left: 0.26042vw; }
-.is-left > .bk__row svg { right: 0.26042vw; transform: scaleX(-1); }
+.is-right > .bk__row svg { right: -1.30208vw; } /* fuori dalla pagina 25 px, da tutte e due le parti */
+.is-left > .bk__row svg { left: -1.30208vw; transform: scaleX(-1); }
 .bk__row.is-set svg { opacity: 1; visibility: visible; }
 .bk__vane { fill: #f3e7c4; stroke: #8a6a1f; stroke-width: 0.5; stroke-linejoin: round; }
 .bk__barbs, .bk__down, .bk__quill, .bk__calamus { fill: none; stroke-linecap: round; }
