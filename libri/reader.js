@@ -55,6 +55,7 @@ window.TFS_BOOK = function (o) {
   ribbons.onChange(function () { show(pos); });
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
+  function mirrored() { return book.classList.contains("is-mirrored"); } // il libro al contrario
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
@@ -259,6 +260,7 @@ window.TFS_BOOK = function (o) {
     var rights = el("p", "bk__rights", "\u00a9 2026 Sakrem \u2014 ");
     rights.appendChild(translated("span", "", "rb.rights"));
     node.appendChild(rights);
+    node.appendChild(window.TFS_HANDLING.tools()); // specchia, sposta, al centro (handling.js)
     return node;
   }
 
@@ -548,14 +550,15 @@ window.TFS_BOOK = function (o) {
   }
 
   book.addEventListener("click", function (e) {
-    if (!o.active()) return;
+    if (!o.active() || e.target.closest(".bk__tools")) return;
     if (e.target.closest(".bk__knob")) { askRemove(); return; } // la X
     if (e.target.closest(".bk__ribbon")) { askRemove(); return; } // si può premere solo la parte che sporge (il resto sta sotto)
     var forward;
     if (!pos) forward = true;
     else if (pos > last()) forward = false;
     else if (e.detail === 0) forward = e.target === buttons.next; // da tastiera: dice il pulsante
-    else forward = e.clientX >= window.innerWidth / 2 + (parseFloat(book.style.getPropertyValue("--bk-dx")) || 0); // la costola: al centro, o dove il libro è stato spostato
+    // la costola: al centro, o dove il libro è stato spostato. Specchiato, si va avanti dalla parte sinistra
+    else forward = (e.clientX >= window.innerWidth / 2 + (parseFloat(book.style.getPropertyValue("--bk-dx")) || 0)) !== mirrored();
     go(aim() + (forward ? 1 : -1));
     if (e.detail === 0) { // il fuoco segue il libro
       (pos > last() ? buttons.rear : !pos ? buttons.open : forward ? buttons.next : buttons.prev).focus();
@@ -565,8 +568,8 @@ window.TFS_BOOK = function (o) {
   document.addEventListener("keydown", function (e) {
     if (!o.active() || ask.open || book.classList.contains("is-shaping") || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target.closest && e.target.closest("input, select, textarea, [role=slider], [role=radiogroup], .lang")) return;
-    if (e.key === "ArrowRight") go(aim() + 1);
-    else if (e.key === "ArrowLeft") go(aim() - 1);
+    if (e.key === (mirrored() ? "ArrowLeft" : "ArrowRight")) go(aim() + 1);
+    else if (e.key === (mirrored() ? "ArrowRight" : "ArrowLeft")) go(aim() - 1);
     else if (e.key === "Escape" && pos && !busy) show(0);
     else return;
     e.preventDefault();

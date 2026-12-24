@@ -1,49 +1,161 @@
-/* Modalità lettura: con Alt + trascinamento il libro si sposta di lato, entro i margini che avrebbe da aperto.
-   La posizione resta salvata; il pallino accanto a quello della Modalità lettura la riporta al centro.
-   Ctrl (Cmd sul Mac) + trascinamento: si evidenziano le parole di una pagina sola, per segnare dove si è arrivati.
-   Il testo del libro non si copia. Con uno dei due tasti premuto il clic non volta pagina. */
+/* I tre pallini del frontespizio e quello che si fa col mouse sul libro. Valgono tutti solo in Modalità lettura
+   (col libro piccolo i pallini non si vedono e il libro è quello normale). Sono tre interruttori:
+   - Specchia (resta salvato): il libro si apre verso destra e si sfogliano le pagine di sinistra.
+   - Sposta: i clic sul libro non voltano pagina, lo trascinano di lato. La posizione resta salvata.
+   - Al centro (resta salvato, di base spento): acceso, il libro dimentica la posizione e riparte ogni volta dal centro.
+   Ctrl (Cmd sul Mac) + trascinamento, in Modalità lettura: si evidenziano le parole di una pagina sola, per segnare
+   dove si è arrivati. Il testo del libro non si copia. */
 (function () {
   var book = document.getElementById("bk-book");
-  var reset = document.getElementById("bk-recentre");
-  var KEY = "tfs.bk.shift";
+  var SHIFT_KEY = "tfs.bk.shift";
+  var MIRROR_KEY = "tfs.bk.mirror";
+  var CENTRE_KEY = "tfs.bk.centred";
   var EDGE = 25;
+  var FADE = 250;
   var want = 0;        // dove lo si è messo, in px di progetto (schermo di 1920); resta anche fuori dalla lettura
   var dx = 0;          // dove sta adesso, in px dello schermo
+  var moving = false;  // l'interruttore "sposta"
+  var mirrored = false;
+  var centred = false; // l'interruttore "al centro"
+  var wasZoomed = false;
   var drag = null;     // { from, start }: spostamento in corso
   var mark = null;     // { text, anchor }: evidenziazione in corso
   var swallow = false; // il clic che segue non deve fare altro
-  var usedAlt = false;
+  var flipping = false;
 
-  try { want = Number(window.localStorage.getItem(KEY)) || 0; } catch (e) { /* resta al centro */ }
+  try {
+    want = Number(window.localStorage.getItem(SHIFT_KEY)) || 0;
+    mirrored = window.localStorage.getItem(MIRROR_KEY) === "1";
+    centred = window.localStorage.getItem(CENTRE_KEY) === "1";
+  } catch (e) { /* al centro e dritto */ }
 
+  function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
   function zoomed() { return book.classList.contains("is-zoom"); }
   function unit() { return window.innerWidth / 1920; }
+  function save(key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* ignora */ } }
 
-  // quanto ci si può allontanare dal centro. Vale la misura da aperto anche a libro chiuso: aprendosi, il piatto di
-  // sinistra prende posto da quella parte e il libro non deve uscire dallo schermo
-  function most() {
+  /* ---------- i tre pallini ---------- */
+
+  var TOOLS = [
+    // nome, chiave, disegno
+    ["mirror", "bk.flip", '<path d="M12 3v18" stroke-dasharray="2 3"/><path d="M9 7L3 12l6 5zM15 7l6 5-6 5z"/>'],
+    ["move", "bk.move", '<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>'],
+    ["centre", "bk.resetPos", '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>']
+  ];
+  function isOn(name) { return name === "move" ? moving : name === "centre" ? centred : mirrored; }
+  function paintTools() {
+    Array.prototype.forEach.call(book.querySelectorAll(".bk__tool"), function (b) {
+      b.setAttribute("aria-pressed", String(isOn(b.getAttribute("data-tool"))));
+    });
+  }
+  // la riga dei pallini, rifatta ogni volta che si ridisegna il frontespizio (reader.js)
+  function tools() {
+    var row = document.createElement("div");
+    row.className = "bk__tools";
+    TOOLS.forEach(function (tool) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "bk__tool";
+      b.setAttribute("data-tool", tool[0]);
+      b.setAttribute("data-i18n-label", tool[1]);
+      b.setAttribute("aria-label", tr(tool[1]));
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + tool[2] + "</svg>";
+      b.setAttribute("aria-pressed", String(isOn(tool[0])));
+      row.appendChild(b);
+    });
+    return row;
+  }
+  window.TFS_HANDLING = { tools: tools };
+
+  book.addEventListener("click", function (e) {
+    var b = e.target.closest(".bk__tool");
+    if (!b) return;
+    var name = b.getAttribute("data-tool");
+    if (name === "move") {
+      moving = !moving;
+      book.classList.toggle("is-moving", moving);
+      paintTools();
+    } else if (name === "centre") {
+      centred = !centred;
+      save(CENTRE_KEY, centred ? "1" : "0");
+      if (centred) recentre();
+      paintTools();
+      place();
+    } else flip();
+  });
+
+  // in movimento le scritte si vedrebbero al rovescio: si gira da fermo, a libro spento, che poi si riaccende
+  function turnAround() {
+    book.classList.add("is-still");
+    var on = mirrored && zoomed();
+    book.classList.toggle("is-mirrored", on);
+    book.style.setProperty("--bk-m", on ? "-1" : "1");
+    place();
+    void book.offsetWidth; // la nuova posizione vale subito, senza scorrerci
+    book.classList.remove("is-still");
+  }
+  function canFade() { return book.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function fadeIn() {
+    if (!canFade()) { flipping = false; return; }
+    book.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE }).onfinish = function () { flipping = false; };
+  }
+  function flip() {
+    if (flipping) return;
+    mirrored = !mirrored;
+    save(MIRROR_KEY, mirrored ? "1" : "0");
+    paintTools();
+    if (!canFade()) { turnAround(); return; }
+    flipping = true;
+    var out = book.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE, fill: "forwards" });
+    out.onfinish = function () {
+      turnAround();
+      out.cancel();
+      fadeIn();
+    };
+  }
+
+  /* ---------- posizione ---------- */
+
+  // fin dove si può andare, in px dal centro. Dalla parte in cui si apre il piatto, a libro chiuso si lascia anche
+  // tutto il suo posto: così, aprendolo, ci sta e resta a 25 px dal bordo
+  function bounds() {
     var page = book.offsetWidth * (parseFloat(book.style.getPropertyValue("--bk-z")) || 1);
-    return Math.max(0, document.documentElement.clientWidth / 2 - EDGE - page);
+    var half = document.documentElement.clientWidth / 2;
+    var open = half - EDGE - page;            // libro aperto: due pagine attorno alla costola
+    var closed = half - EDGE - page * 1.5;    // chiuso, dal lato del piatto: la costola a 25 px più una pagina
+    var near = open, far = open;              // near: il lato verso cui il piatto si apre
+    var shut = !book.classList.contains("is-open"), back = book.classList.contains("is-back");
+    if (shut || back) near = closed;
+    var leftward = back ? mirrored : !mirrored; // il piatto va (o è) a sinistra
+    var min = leftward ? -near : -far, max = leftward ? far : near;
+    if (min > max) min = max = (min + max) / 2; // schermo stretto
+    return { min: min, max: max };
+  }
+  function clamp(x) {
+    var b = bounds();
+    return Math.max(b.min, Math.min(b.max, x));
   }
   function place() {
-    var limit = zoomed() ? most() : 0;
-    dx = Math.max(-limit, Math.min(limit, want * unit()));
+    dx = zoomed() ? clamp(want * unit()) : 0;
     var value = dx + "px";
     if (book.style.getPropertyValue("--bk-dx") !== value) book.style.setProperty("--bk-dx", value);
   }
-  function keep() {
-    try { window.localStorage.setItem(KEY, String(Math.round(want))); } catch (e) { /* ignora */ }
-    reset.setAttribute("aria-disabled", String(!Math.round(want)));
-  }
-  reset.addEventListener("click", function () {
+  function keep() { save(SHIFT_KEY, String(Math.round(want))); }
+  function recentre() {
     want = 0;
     keep();
-    place();
-  });
+  }
   // si apre il libro, si entra o si esce dalla lettura
-  new MutationObserver(place).observe(book, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(function () {
+    if (zoomed() !== wasZoomed) {
+      wasZoomed = zoomed();
+      if (wasZoomed && centred) recentre();
+      if (mirrored) { turnAround(); fadeIn(); } // specchiato solo in lettura
+    }
+    place();
+  }).observe(book, { attributes: true, attributeFilter: ["class"] });
   window.addEventListener("resize", function () { window.setTimeout(place, 0); });
-  keep();
+  place();
 
   /* ---------- evidenziare ---------- */
 
@@ -132,34 +244,26 @@
   /* ---------- tasti e mouse ---------- */
 
   function keys(e) {
-    var move = e.altKey && !e.ctrlKey && !e.metaKey, pick = (e.ctrlKey || e.metaKey) && !e.altKey;
+    var pick = (e.ctrlKey || e.metaKey) && !e.altKey;
     // il pulsante di pagina appena premuto, con un tasto, si incornicerebbe: sembra la pagina intera evidenziata
-    if (zoomed() && (move || pick) && book.contains(document.activeElement)) document.activeElement.blur();
-    book.classList.toggle("is-grab", zoomed() && move && !drag);
+    if (zoomed() && pick && book.contains(document.activeElement)) document.activeElement.blur();
     book.classList.toggle("is-marking", zoomed() && (pick || !!mark));
   }
   document.addEventListener("keydown", keys);
-  document.addEventListener("keyup", function (e) {
-    keys(e);
-    // dopo uno spostamento, lasciare Alt non deve aprire il menu del browser
-    if (e.key === "Alt" && usedAlt) { e.preventDefault(); usedAlt = false; }
-  });
-  window.addEventListener("blur", function () { book.classList.remove("is-grab", "is-marking"); });
+  document.addEventListener("keyup", keys);
+  window.addEventListener("blur", function () { book.classList.remove("is-marking"); });
 
   book.addEventListener("pointerdown", function (e) {
     swallow = false;
-    if (e.button !== 0) return;
+    if (e.button !== 0 || e.target.closest(".bk__tool")) return;
     if (book.classList.contains("is-marked")) clear();
-    var pick = e.ctrlKey || e.metaKey;
-    if (!zoomed() || (!pick && !e.altKey) || (pick && e.altKey)) return;
+    var pick = (e.ctrlKey || e.metaKey) && !e.altKey;
+    if (!zoomed() || (!pick && !moving)) return;
     e.preventDefault();
     swallow = true;
-    keys(e);
     window.getSelection().removeAllRanges();
     if (!pick) {
-      usedAlt = true;
       drag = { from: e.clientX, start: dx };
-      book.classList.remove("is-grab");
       book.classList.add("is-dragging");
       return;
     }
@@ -170,11 +274,10 @@
     if (mark.anchor) choose(mark.anchor);
   });
   // anche il mouse "vecchio stile" non deve selezionare per conto suo
-  book.addEventListener("mousedown", function (e) { if (zoomed() && (e.ctrlKey || e.metaKey || e.altKey)) e.preventDefault(); });
+  book.addEventListener("mousedown", function (e) { if (zoomed() && (e.ctrlKey || e.metaKey)) e.preventDefault(); });
   window.addEventListener("pointermove", function (e) {
     if (drag) {
-      var limit = most();
-      want = Math.max(-limit, Math.min(limit, drag.start + e.clientX - drag.from)) / unit();
+      want = clamp(drag.start + e.clientX - drag.from) / unit();
       place();
     }
     if (!mark) return;

@@ -422,7 +422,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__rear-open { z-index: 1; }
 
 /* libro finito: si vede solo il retro, che si porta al centro dello schermo */
-.bk__book.is-open.is-back { transform: translateY(var(--bk-dy, 0px)) scale(var(--bk-z, 1)) translateX(100%); }
+.bk__book.is-open.is-back { transform: translateY(var(--bk-dy, 0px)) scale(var(--bk-z, 1)) scaleX(var(--bk-m, 1)) translateX(100%); }
 .bk__book.is-back .bk__rear { display: block; }
 .bk__book.is-open.is-back > .bk__flip,
 .bk__book.is-open.is-back > .bk__leaf,
@@ -431,12 +431,51 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__book.is-open.is-turning-back > .bk__leaf,
 .bk__book.is-open.is-turning-back > .bk__pages { visibility: hidden; transition: none; }
 
-/* ---------- Modalità lettura: con Alt si sposta il libro, (handling.js) ---------- */
-.bk__book.is-zoom.is-grab,
-.bk__book.is-zoom.is-grab * { cursor: grab; }
+/* ---------- i tre pallini del frontespizio (handling.js) ---------- */
+.bk__tools {
+  position: relative;
+  z-index: 2; /* sopra il pulsante che volta pagina */
+  display: flex;
+  gap: 2.60417vw; /* 50 px, quanto un pallino */
+  margin-top: 2.60417vw;
+  visibility: hidden; /* solo in Modalità lettura; il posto resta, così il frontespizio non si sposta */
+}
+.bk__book.is-zoom .bk__tools { visibility: visible; }
+.bk__tool {
+  width: 2.60417vw; /* 50 px */
+  height: 2.60417vw;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.bk__tool svg { width: 1.25vw; height: 1.25vw; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.bk__tool:hover,
+.bk__tool:focus-visible { opacity: 1; }
+.bk__tool[aria-pressed="true"] { opacity: 1; border-color: rgb(196, 160, 72); box-shadow: 0 0 0.78125vw rgba(196, 160, 72, 0.8); }
+
+/* "sposta" acceso, in lettura: il libro si prende e si trascina */
+.bk__book.is-zoom.is-moving,
+.bk__book.is-zoom.is-moving * { cursor: grab; }
+.bk__book.is-zoom.is-moving .bk__tool { cursor: pointer; }
 .bk__book.is-zoom.is-dragging,
 .bk__book.is-zoom.is-dragging * { cursor: grabbing; }
-.bk.is-entered .bk__book.is-dragging { transition: none; } /* segue il mouse senza ritardo */
+.bk.is-entered .bk__book.is-dragging,
+.bk.is-entered .bk__book.is-still { transition: none; }
+
+/* ---------- libro al contrario: si specchia tutto il volume, poi si rimettono dritte le cose da leggere ---------- */
+.bk__book.is-mirrored .bk__page > :not(.bk__ribbon):not(.bk__knob),
+.bk__book.is-mirrored .bk__plate,
+.bk__book.is-mirrored .bk__rear-board > *,
+.bk__book.is-mirrored .bk__shape { scale: -1 1; }
 
 /* le pagine non si evidenziano, né trascinando né cliccando */
 .bk .bk__book { -webkit-user-select: none; user-select: none; }

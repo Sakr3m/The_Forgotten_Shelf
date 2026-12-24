@@ -123,7 +123,7 @@
   visibility: hidden;
   cursor: pointer;
   /* Modalità lettura: il libro si ingrandisce (--bk-z, deciso da script.js) restando al centro dello schermo (--bk-dy) */
-  transform: translate(var(--bk-dx, 0px), var(--bk-dy, 0px)) scale(var(--bk-z, 1)) translateX(0);
+  transform: translate(var(--bk-dx, 0px), var(--bk-dy, 0px)) scale(var(--bk-z, 1)) scaleX(var(--bk-m, 1)) translateX(0);
 }
 
 /* Colore delle pagine (scelto in Personalizzazione, data-paper sul libro): carta, inchiostro, macchie e taglio */
@@ -410,7 +410,7 @@
 .bk__leaf { transition: visibility 0s linear 1s; }
 .bk__pages { transition: left 0s linear 1s; }
 
-.bk__book.is-open { transform: translate(var(--bk-dx, 0px), var(--bk-dy, 0px)) scale(var(--bk-z, 1)) translateX(50%); } /* prima si sposta, poi si ingrandisce: la costola resta al centro */
+.bk__book.is-open { transform: translate(var(--bk-dx, 0px), var(--bk-dy, 0px)) scale(var(--bk-z, 1)) scaleX(var(--bk-m, 1)) translateX(50%); } /* prima si sposta, poi si ingrandisce: la costola resta al centro */
 .bk__book.is-open .bk__pages { left: 0; transition: none; } /* aperto, il piatto posteriore arriva fino alla costola */
 .bk__book.is-open .bk__flip { transform: rotateY(-180deg); }
 .bk__book.is-open .bk__leaf { visibility: visible; transition: visibility 0s; }
@@ -514,9 +514,6 @@
 .bk__view[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 /* Compatta e Completa vanno sempre dal centro verso il bordo, da entrambi i lati */
 .bk__ui.is-flipped ~ .bk__opts .bk__views { flex-direction: row-reverse; }
-/* il pallino che rimette il libro al centro: sta verso il bordo, da entrambi i lati; spento se è già al centro */
-.bk__recentre[aria-disabled="true"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
-.bk__ui.is-flipped ~ .bk__opts .bk__calmrow { flex-direction: row-reverse; }
 .bk__quiet[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 
 /* Quello che non è il libro sparisce (1 s) e torna con un clic sul vuoto (mezzo secondo) */
