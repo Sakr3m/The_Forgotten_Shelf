@@ -186,6 +186,11 @@
       if (anchored) {
         below = r.top - h - 12 < 8;
         top = below ? r.bottom + 12 : r.top - h - 12;
+        // elemento alto quasi quanto la finestra (le pagine in Modalità lettura): né sopra né sotto, si punta al suo centro
+        if (below && r.bottom + 12 + h > window.innerHeight - 8) {
+          below = false;
+          top = r.top + r.height / 2 - h - 12;
+        }
       } else {
         var gap = 22;
         below = mouse.y - h - gap < 8;
