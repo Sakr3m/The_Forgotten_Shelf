@@ -11,6 +11,7 @@
   var MIRROR_KEY = "tfs.bk.mirror";
   var CENTRE_KEY = "tfs.bk.centred";
   var EDGE = 25;
+  var LIP = 10;
   var FADE = 250;
   var want = 0;        // dove lo si è messo, in px di progetto (schermo di 1920); resta anche fuori dalla lettura
   var dx = 0;          // dove sta adesso, in px dello schermo
@@ -116,18 +117,13 @@
 
   /* ---------- posizione ---------- */
 
-  // fin dove si può andare, in px dal centro. Dalla parte in cui si apre il piatto, a libro chiuso si lascia anche
-  // tutto il suo posto: così, aprendolo, ci sta e resta a 25 px dal bordo
+  // fin dove si può andare, in px dal centro: si conta sempre il libro aperto, anche quando è chiuso, così aprendolo
+  // sta a 25 px esatti dal bordo. Dalla parte del piatto anteriore il libro è 10 px più stretto (lo spessore del taglio)
   function bounds() {
-    var page = book.offsetWidth * (parseFloat(book.style.getPropertyValue("--bk-z")) || 1);
+    var z = parseFloat(book.style.getPropertyValue("--bk-z")) || 1;
+    var page = book.offsetWidth * z, front = page - LIP * unit() * z;
     var half = document.documentElement.clientWidth / 2;
-    var open = half - EDGE - page;            // libro aperto: due pagine attorno alla costola
-    var closed = half - EDGE - page * 1.5;    // chiuso, dal lato del piatto: la costola a 25 px più una pagina
-    var near = open, far = open;              // near: il lato verso cui il piatto si apre
-    var shut = !book.classList.contains("is-open"), back = book.classList.contains("is-back");
-    if (shut || back) near = closed;
-    var leftward = back ? mirrored : !mirrored; // il piatto va (o è) a sinistra
-    var min = leftward ? -near : -far, max = leftward ? far : near;
+    var min = -(half - EDGE - (mirrored ? page : front)), max = half - EDGE - (mirrored ? front : page);
     if (min > max) min = max = (min + max) / 2; // schermo stretto
     return { min: min, max: max };
   }
