@@ -229,6 +229,12 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__fonts { display: flex; justify-content: center; gap: calc(15 * var(--v)); }
 .mg__fontbtn { font-weight: 400; }
 .mg__aa { font-size: calc(25 * var(--v)); line-height: 1; }
+.mg__bendrow { display: flex; flex-direction: column; align-items: center; color: var(--t-bright); font: 700 calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--serif); }
+.mg__bendrow .sizebar__range { width: calc(260 * var(--v)); }
+#mg-decos { right: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); grid-template-columns: repeat(4, calc(100 * var(--v))); }
+#mg-decos .mg__code { grid-column: 1 / -1; width: calc(330 * var(--v)); margin: 0; letter-spacing: 0; }
+#mg-decos .mg__code[hidden] { display: none; }
+.mg__vars[data-many] { row-gap: calc(50 * var(--v)); }
 .mg__namerow { display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--v)); }
 .mg__ok { color: var(--t-bright); border-color: var(--t-light); }
 

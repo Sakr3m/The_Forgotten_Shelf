@@ -32,6 +32,15 @@ window.TFS_MAP = window.TFS_MAP || {};
       ["broad", "vBroad", '<path d="M12 3a6.500 6.500 0 1 0 .1 0M12 16v5"/>'],
       ["pine", "vPine", '<path d="M12 3l6 13H6zM12 16v5"/>'],
       ["palm", "vPalm", '<path d="M11 21c2-5 2-9 0-12M11 9c-3-3-6-2-8 1M11 9c3-4 7-3 9 1M11 9c-1-4 1-6 4-6"/>']],
+    realm: [
+      ["auto", "vAuto", '<path d="M4 20L15 9M17 3v4M15 5h4M20 11v3M18.500 12.500h3M9 4v3M7.500 5.500h3"/>'],
+      ["r1", "vRed", '<circle cx="12" cy="12" r="8" fill="#be342c" stroke="none"/>'],
+      ["r2", "vBlue", '<circle cx="12" cy="12" r="8" fill="#345cbe" stroke="none"/>'],
+      ["r3", "vGold", '<circle cx="12" cy="12" r="8" fill="#deac28" stroke="none"/>'],
+      ["r4", "vGreen", '<circle cx="12" cy="12" r="8" fill="#3a8c42" stroke="none"/>'],
+      ["r5", "vPurple", '<circle cx="12" cy="12" r="8" fill="#8042a6" stroke="none"/>'],
+      ["r6", "vOrange", '<circle cx="12" cy="12" r="8" fill="#e07024" stroke="none"/>'],
+      ["r0", "vNoRealm", '<circle cx="12" cy="12" r="8"/><path d="M6 18L18 6"/>']],
     river: [
       ["plain", "vRiver", '<path d="M14 3c-6 4 4 6-2 10s-1 6-3 8"/>'],
       ["delta", "vDelta", '<path d="M12 3c-4 4 3 6 0 10M12 13l-6 8M12 13v8M12 13l6 8"/>'],
@@ -73,24 +82,27 @@ window.TFS_MAP = window.TFS_MAP || {};
         b.setAttribute("aria-checked", b.getAttribute("data-kind") === api.current(b.getAttribute("data-set")) ? "true" : "false");
         b.querySelector(".mg__lbl").textContent = api.text(b.getAttribute("data-i18n-label"));
       });
-      var at = button.getBoundingClientRect(), base = rail.getBoundingClientRect();
+      var at = button.getBoundingClientRect(), base = menu.parentNode.getBoundingClientRect(), east = !!button.closest("#mg-rail-right");
       var under = !!button.closest("#mg-fly"); // nella griglia degli elementi il menu scende sotto il pulsante, a fianco degli altri strumenti
-      var x = under ? at.left + at.width / 2 - menu.offsetWidth / 2 : at.right + 5;
+      var x = under ? at.left + at.width / 2 - menu.offsetWidth / 2 : east ? at.left - menu.offsetWidth - 5 : at.right + 5;
       var y = under ? at.bottom : at.top + at.height / 2 - menu.offsetHeight / 2;
       menu.style.left = Math.round(x - base.left) + "px";
       menu.style.top = Math.round(Math.min(y, window.innerHeight - 30 - menu.offsetHeight) - base.top) + "px";
     }
     Object.keys(M.VARIANTS).forEach(function (tool) {
-      var button = rail.querySelector('[data-value="' + tool + '"]');
-      var menu = menus[tool] = rail.appendChild(document.createElement("div"));
+      var button = document.querySelector('.mg__rail [data-value="' + tool + '"]');
+      var menu = menus[tool] = button.closest(".mg__rail").appendChild(document.createElement("div"));
       menu.className = "mg__fly mg__vars";
       menu.hidden = true;
       menu.setAttribute("role", "radiogroup");
-      menu.style.gridTemplateColumns = "repeat(" + M.VARIANTS[tool].length + ", calc(100 * var(--v)))";
       var biomes = tool !== "land" ? [] : M.BIOMES.map(function (b) {
         return [b[0], b[1], "", "biome"];
       });
-      M.VARIANTS[tool].concat(biomes).forEach(function (v) {
+      var all = M.VARIANTS[tool].concat(biomes);
+      // mai più di 4 per fila
+      menu.style.gridTemplateColumns = "repeat(" + Math.min(all.length, 4) + ", calc(100 * var(--v)))";
+      if (all.length > 4) menu.setAttribute("data-many", "");
+      all.forEach(function (v) {
         var set = v[3] || tool; // la forma della costa o il bioma
         var b = menu.appendChild(document.createElement("button"));
         b.type = "button";

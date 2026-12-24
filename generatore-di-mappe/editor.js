@@ -37,13 +37,18 @@
     }
     for (i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
     return { app: "tfs-map", v: 1, biomes: 1, gen: world.gen, paint: world.paint ? bytes64(world.paint) : "", water: world.water ? bytes64(world.water) : "", coast: world.coast ? bytes64(world.coast) : "", seed: world.seed, shape: world.shape, type: world.type, content: world.content, style: opts.style, edited: edited,
-      h: btoa(s), stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels };
+      realm: world.realm ? bytes64(world.realm) : "", deco: world.deco || null, h: btoa(s), stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels };
   }
 
   function bytes64(bytes) {
     var s = "";
     for (var i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
     return btoa(s);
+  }
+
+  function decoOf(d) {
+    d = d || {};
+    return { title: !!d.title, name: typeof d.name === "string" ? d.name.slice(0, 40) : "", legend: !!d.legend, scale: !!d.scale, grid: d.grid === 1 || d.grid === 2 ? d.grid : 0 };
   }
 
   // Controlla un salvataggio (anche un file scelto dal visitatore): se qualcosa non torna, lancia un errore
@@ -62,7 +67,7 @@
       for (var j = 0; j < q.length; j++) out[j] = Math.min(max, q.charCodeAt(j));
       return out;
     }
-    var paint = cells(d.paint, 5), coast = cells(d.coast, 3), water = cells(d.water, 4);
+    var paint = cells(d.paint, 5), coast = cells(d.coast, 3), water = cells(d.water, 4), realm = cells(d.realm, 6);
     // le mappe salvate prima avevano i colori del clima: si scrivono adesso, così restano come erano
     if (!d.biomes) {
       var baked = M.bakeBiomes({ seed: d.seed | 0, H: H, cols: cols, rows: rows });
@@ -73,7 +78,7 @@
     function paths(a) {
       return a.filter(function (p) { return Array.isArray(p) && p.every(function (q) { return num(q[0]) && num(q[1]); }) && p.length > 1; });
     }
-    return { gen: M.rules(d.gen), seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h, paint: paint, coast: coast, water: water,
+    return { realm: realm, deco: decoOf(d.deco), gen: M.rules(d.gen), seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h, paint: paint, coast: coast, water: water,
       stamps: d.stamps.filter(function (x) { return M.STAMPS.indexOf(x.t) >= 0 && num(x.x) && num(x.y) && num(x.s) && num(x.v) && (x.dx === undefined || (num(x.dx) && num(x.dy))); }),
       rivers: paths(d.rivers), roads: paths(d.roads),
       labels: d.labels.filter(function (l) { return typeof l.text === "string" && num(l.x) && num(l.y) && num(l.s); }) };
@@ -181,8 +186,8 @@
   // ---------- annulla e ripeti ----------
   // com'è adesso il terreno (e quello che ci sta sopra)
   function capture() {
-    return { h: world.h.slice(), paint: world.paint ? world.paint.slice() : null, coast: world.coast ? world.coast.slice() : null, water: world.water ? world.water.slice() : null, edited: edited,
-      data: JSON.stringify({ content: world.content, stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels }) };
+    return { h: world.h.slice(), paint: world.paint ? world.paint.slice() : null, coast: world.coast ? world.coast.slice() : null, water: world.water ? world.water.slice() : null, edited: edited, realm: world.realm ? world.realm.slice() : null,
+      data: JSON.stringify({ content: world.content, stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels, deco: world.deco }) };
   }
   // un passo nuovo: quello che si era annullato non si può più rifare
   function remember(entry) {
@@ -211,12 +216,15 @@
     world.paint = s.paint;
     world.coast = s.coast;
     world.water = s.water;
+    world.realm = s.realm;
+    world.realmRev = (world.realmRev || 0) + 1;
     var d = JSON.parse(s.data);
     world.content = d.content;
     world.stamps = d.stamps;
     world.rivers = d.rivers;
     world.roads = d.roads;
     world.labels = d.labels;
+    world.deco = d.deco;
     edited = s.edited;
     rev++;
     sync();
@@ -297,7 +305,7 @@
   var WATERS = { w_sea: 0, w_deep: 1, w_clear: 2, w_ice: 3, w_murk: 4 }; // i pennelli dell'acqua (world.water)
   var waterBtn = document.getElementById("mg-water");
   var waterIcon = waterBtn.innerHTML;
-  var flyouts = [[groundBtn, document.getElementById("mg-grounds")], [waterBtn, document.getElementById("mg-waters")], [addBtn, document.getElementById("mg-fly")], [document.getElementById("mg-sizebtn"), document.getElementById("mg-sizes")], [document.getElementById("mg-density"), document.getElementById("mg-densities")]];
+  var flyouts = [[groundBtn, document.getElementById("mg-grounds")], [waterBtn, document.getElementById("mg-waters")], [addBtn, document.getElementById("mg-fly")], [document.getElementById("mg-sizebtn"), document.getElementById("mg-sizes")], [document.getElementById("mg-density"), document.getElementById("mg-densities")], [document.getElementById("mg-decor"), document.getElementById("mg-decos")]];
 
   // le scelte che descrivono la mappa seguono la mappa che si sta guardando
   function sync() {
@@ -387,6 +395,39 @@
   });
   var COASTS_SEEN = { beach: 1, cliff: 1, rocks: 1 };
 
+  // gli ornamenti: cartiglio, legenda, scala, griglia
+  var decoBox = document.getElementById("mg-decos"), titleInput = document.getElementById("mg-decotitle");
+  function decoShow() {
+    var d = (world && world.deco) || {};
+    Array.prototype.forEach.call(decoBox.querySelectorAll("button[data-deco]"), function (b) {
+      var k = b.getAttribute("data-deco");
+      b.setAttribute("aria-pressed", d[k] ? "true" : "false");
+      if (k === "grid") b.classList.toggle("is-hex", d.grid === 2);
+    });
+    titleInput.hidden = !d.title;
+    if (document.activeElement !== titleInput) titleInput.value = d.name || "";
+    titleInput.placeholder = t("mg.titlePrompt");
+  }
+  document.getElementById("mg-decor").addEventListener("click", decoShow);
+  decoBox.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-deco]");
+    if (!b) return;
+    var k = b.getAttribute("data-deco");
+    snapshot();
+    var d = world.deco = decoOf(world.deco);
+    d[k] = k === "grid" ? (d.grid + 1) % 3 : !d[k];
+    decoShow();
+    if (k === "title" && d.title) titleInput.focus();
+    redraw();
+    save();
+  });
+  titleInput.addEventListener("input", function () {
+    (world.deco = decoOf(world.deco)).name = titleInput.value;
+    edited = true;
+    redraw();
+    save();
+  });
+
   groups.forEach(function (box) {
     var key = box.getAttribute("data-opt");
     box.addEventListener("click", function (e) {
@@ -475,6 +516,7 @@
       world.paint = null;
       world.coast = null;
       world.water = null;
+      world.realm = null;
       world.content = "bare";
       world.stamps = [];
       world.rivers = [];
@@ -639,6 +681,7 @@
     edited_label = label || null; // si riscrive un nome che c'è già
     sizeBar.set(label ? label.s : +opts.textSize);
     labelSize = label ? label.s : 0;
+    bend.value = label && label.c ? String(label.c) : "0";
     labelFont = label ? F.find(label.f).k : opts.font;
     F.loadAll(); // per vedere le anteprime Aa nei pulsanti
     showFont();
@@ -660,10 +703,20 @@
     edited_label = null;
     if (!keep || (!old && !text)) return;
     var size = old ? labelSize : +opts.textSize, face = labelFont;
-    if (old && (world.labels.indexOf(old) < 0 || (old.text === text && old.s === size && F.find(old.f).k === face))) return;
+    var curve = +bend.value;
+    if (old && (world.labels.indexOf(old) < 0 || (old.text === text && old.s === size && F.find(old.f).k === face && (old.c || 0) === curve))) return;
     snapshot();
-    if (!old) world.labels.push({ x: Math.round(p.x), y: Math.round(p.y), s: size, f: face, text: text });
-    else if (text) { old.text = text; old.s = size; old.f = face; }
+    if (!old) {
+      var made = { x: Math.round(p.x), y: Math.round(p.y), s: size, f: face, text: text };
+      // un nome scritto su un fiume si distende lungo l'acqua (con l'arco scelto a mano no)
+      var flow = curve ? null : M.riverPath(world, p, text.length * size * 0.5);
+      if (curve) made.c = curve;
+      else if (flow) made.p = flow;
+      world.labels.push(made);
+    } else if (text) {
+      old.text = text; old.s = size; old.f = face;
+      if (curve !== (old.c || 0)) { old.c = curve; delete old.p; }
+    }
     else world.labels.splice(world.labels.indexOf(old), 1); // svuotato: il nome si toglie
     redraw();
     save();
@@ -688,6 +741,7 @@
     nameInput.style.fontWeight = F.find(labelFont).w;
     F.load(labelFont);
   }
+  var bend = document.getElementById("mg-bend");
   var sizeBar = window.TFS_SIZEBAR.make(document.getElementById("mg-textsize"), function (px) {
     if (edited_label) labelSize = px; // vale per quel nome, non per i prossimi
     else opts.textSize = String(px);
@@ -696,11 +750,11 @@
   });
   nameBox.addEventListener("keydown", function (e) {
     e.stopPropagation();
-    if (e.key === "Enter" && (e.target === nameInput || e.target === sizeBar.range)) closeName(true);
+    if (e.key === "Enter" && (e.target === nameInput || e.target === sizeBar.range || e.target === bend)) closeName(true);
     if (e.key === "Escape") closeName(false);
   });
   // cliccando dentro il riquadro si continua a scrivere
-  nameBox.addEventListener("mousedown", function (e) { if (e.target !== nameInput && e.target !== sizeBar.range) e.preventDefault(); });
+  nameBox.addEventListener("mousedown", function (e) { if (e.target !== nameInput && e.target !== sizeBar.range && e.target !== bend) e.preventDefault(); });
   nameBox.addEventListener("click", function (e) {
     if (e.target.closest("#mg-name-ok")) closeName(true);
   });
@@ -717,6 +771,7 @@
     if (!editing || !world) return 0;
     if (t === "erase") R *= 0.7;
     else if (SEEDS[t]) R = opts.density === "one" ? 0 : R * 1.5;
+    else if (t === "realm") R = opts.v_realm === "auto" ? 0 : R;
     else if (t !== "land" && t !== "sea" && !GROUNDS[t] && WATERS[t] === undefined) return 0;
     return R * view.z * canvas.getBoundingClientRect().width / world.W;
   });
@@ -910,7 +965,11 @@
     else if (tool === "erase") erase(p, f);
     else if (GROUNDS[tool]) ground(p, GROUNDS[tool], f);
     else if (WATERS[tool] !== undefined) water(p, WATERS[tool], f);
-    else if (tool === "bridge") bridge(p, first);
+    else if (tool === "realm") {
+      var k = opts.v_realm;
+      if (k !== "auto") M.realmDab(world, p, RADIUS[opts.size] * f, +k.slice(1), roughAt);
+      else if (first) M.autoRealms(world);
+    } else if (tool === "bridge") bridge(p, first);
     else if (tool === "river" || tool === "road") {
       var raw = drag.raw || (drag.raw = []), last = raw[raw.length - 1];
       if (last && Math.hypot(p.x - last[0], p.y - last[1]) < 4) return;

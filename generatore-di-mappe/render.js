@@ -125,21 +125,13 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   // nomi, rosa dei venti, grana e cornice
   function finish(g, w, c) {
+    if (M.drawRealms) M.drawRealms(g, w, cache.rev2);
+    if (M.drawGrid) M.drawGrid(g, w);
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.lineJoin = "round";
-    w.labels.forEach(function (l) {
-      g.font = window.TFS_MAP_FONTS.font(l.f, l.s); // il carattere scelto per quel nome (senza scelta: Cormorant, come prima)
-      g.lineWidth = l.s / 4.5;
-      g.strokeStyle = c.halo;
-      g.save();
-      g.translate(l.x, l.y);
-      if (l.r) g.rotate(l.r);
-      g.strokeText(l.text, 0, 0);
-      g.fillStyle = c.text;
-      g.fillText(l.text, 0, 0);
-      g.restore();
-    });
+    w.labels.forEach(function (l) { M.drawLabel(g, l, c); });
+    if (M.drawDecor) M.drawDecor(g, w);
 
     if (M.showCompass !== false) compass(g, c, w.W - 92, w.H - 92);
     if (c.grain) {
@@ -158,6 +150,7 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   // Disegna tutta la mappa. g è già scalato in unità del mondo; rev cambia quando cambia il terreno.
   M.render = function (g, w, styleName, rev) {
+    cache.rev2 = rev;
     var c = M.STYLES[styleName];
     // "A colori" è dipinta (painted.js): se la scheda grafica non ce la fa, resta la versione piatta qui sotto
     if (c.biomes && M.paintGround) {
