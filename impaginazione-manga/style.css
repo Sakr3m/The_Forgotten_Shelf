@@ -216,6 +216,9 @@
 .im__export .im__pals { margin-top: calc(15 * var(--v)); }
 .im__export .im__value { margin-top: calc(5 * var(--v)); height: calc(25 * var(--v)); }
 .im__export .im__sep { margin: calc(10 * var(--v)) 0; }
+/* risoluzione, colore e formato: resta acceso solo quello scelto, gli altri spenti (i tre di Scarica sono azioni e restano accesi) */
+.im__export [data-dl][aria-checked="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); box-shadow: none; }
+.im__export [data-dl][aria-checked="false"]:not(:hover):not(:focus-visible) svg { opacity: 0.55; }
 .im__export .im__pal:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
 .im__dlpages { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: calc(20 * var(--v)) calc(50 * var(--v)); max-height: calc(330 * var(--v)); overflow-y: auto; padding: calc(10 * var(--v)) 0; margin-top: calc(5 * var(--v)); } /* in file da quattro */
 .im__dlpages .im__pal { font-size: calc(20 * var(--v)); }
