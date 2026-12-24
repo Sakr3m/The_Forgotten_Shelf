@@ -1037,7 +1037,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.rbRow": "Opowiadanie. Kolorowa kreska po lewej oznacza gatunek.",
   "info.rbList": "Lista opowiadań w kolejności alfabetycznej. Kolorowe kropki u góry filtrują ją według gatunku.",
   "info.rbReader": "Tu czyta się wybrane opowiadanie. Przewijaj kółkiem myszy.",
-  "info.rbLike": "Twoje polubienie tego opowiadania. Możesz je też cofnąć.",
+  "info.rbLike": "Twoje polubienie tego opowiadania. Możesz je też cofnąć. Liczba obejmuje polubienia wszystkich.",
   "info.rbIntro": "Myśl o tych opowiadaniach.\nWybierz jedno z listy, aby zacząć.",
   "info.rbViewList": "Same tytuły i gatunki opowiadań, po kolei.",
   "info.rbViewIndex": "Tytuł, gatunek i średni czas czytania opowiadań.",

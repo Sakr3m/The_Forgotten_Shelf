@@ -1037,7 +1037,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.rbRow": "Une nouvelle. Le trait coloré à gauche indique son genre.",
   "info.rbList": "La liste des nouvelles, par ordre alphabétique. Les points colorés en haut la filtrent par genre.",
   "info.rbReader": "La nouvelle choisie se lit ici. Fais défiler avec la molette de la souris.",
-  "info.rbLike": "Ton j’aime pour cette nouvelle. Tu peux aussi le retirer.",
+  "info.rbLike": "Ton j’aime pour cette nouvelle. Tu peux aussi le retirer. Le nombre compte ceux de tout le monde.",
   "info.rbIntro": "Une pensée sur ces nouvelles.\nChoisis-en une dans la liste pour commencer.",
   "info.rbViewList": "Seulement les titres et les genres des nouvelles, dans l'ordre.",
   "info.rbViewIndex": "Titre, genre et durée moyenne de lecture des nouvelles.",

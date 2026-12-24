@@ -1037,7 +1037,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.rbRow": "一篇故事。左侧的彩色线条表示类型。",
   "info.rbList": "故事列表按标题顺序排列。上方的彩色圆点可按类型筛选。",
   "info.rbReader": "所选的故事在这里阅读。用鼠标滚轮滚动。",
-  "info.rbLike": "给这篇故事的喜欢，也可以取消。",
+  "info.rbLike": "给这篇故事的喜欢，也可以取消。数字是所有人的喜欢总数。",
   "info.rbIntro": "对这些故事的一点想法。\n从列表中选一篇开始吧。",
   "info.rbViewList": "仅按顺序显示故事的标题和类型。",
   "info.rbViewIndex": "故事的标题、类型和平均阅读时间。",

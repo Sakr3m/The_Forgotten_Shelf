@@ -1037,7 +1037,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.rbRow": "Bir öykü. Soldaki renkli çizgi türünü gösterir.",
   "info.rbList": "Alfabetik sıraya dizilmiş öykü listesi. Üstteki renkli noktalar listeyi türe göre süzer.",
   "info.rbReader": "Seçilen öykü burada okunur. Fare tekerleğiyle kaydır.",
-  "info.rbLike": "Bu öyküye verdiğin beğeni. Geri de alabilirsin.",
+  "info.rbLike": "Bu öyküye verdiğin beğeni. Geri de alabilirsin. Sayı herkesin beğenilerini gösterir.",
   "info.rbIntro": "Bu öykülere dair bir düşünce.\nBaşlamak için listeden birini seç.",
   "info.rbViewList": "Öykülerin yalnızca başlık ve türleri, sırayla.",
   "info.rbViewIndex": "Öykülerin başlığı, türü ve ortalama okuma süresi.",

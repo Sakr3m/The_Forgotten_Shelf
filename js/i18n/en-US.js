@@ -1037,7 +1037,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.rbRow": "A story. The colored line on the left shows its genre.",
   "info.rbList": "The list of stories, in alphabetical order. The colored dots above filter it by genre.",
   "info.rbReader": "The chosen story is read here. Scroll with the mouse wheel.",
-  "info.rbLike": "Your like for this story. You can also take it back.",
+  "info.rbLike": "Your like for this story. You can also take it back. The number counts everyone’s.",
   "info.rbIntro": "A thought about these stories.\nPick one from the list to begin.",
   "info.rbViewList": "Just the titles and genres of the stories, in order.",
   "info.rbViewIndex": "Title, genre and average reading time of the stories.",

@@ -75,6 +75,7 @@
     rbody: document.getElementById("rb-rbody"),
     end: document.getElementById("rb-end"),
     like: document.getElementById("rb-like"),
+    likeN: document.getElementById("rb-like-n"),
     reader: document.getElementById("rb-reader"),
     views: document.getElementById("rb-views")
   };
@@ -331,8 +332,29 @@
   try { likes = JSON.parse(window.localStorage.getItem(LIKES_KEY)) || {}; } catch (e) { /* ignora */ }
 
   function likeId(id) { return "rb-" + id; }
-  function paintLike() { els.like.setAttribute("aria-pressed", likes[likeId(current)] ? "true" : "false"); }
+  var totals = {};  // mi piace di tutti, per ID
+  var clicks = {};  // clic fatti, per non sovrascrivere con un totale chiesto prima
+
+  function paintLike() {
+    var key = likeId(current);
+    els.like.setAttribute("aria-pressed", likes[key] ? "true" : "false");
+    // il numero sta dopo la scritta; a zero non si mostra
+    els.likeN.textContent = totals[key] > 0 ? " \u00b7 " + totals[key].toLocaleString(document.documentElement.lang) : "";
+  }
+  function loadTotals() {
+    var before = Object.assign({}, clicks);
+    window.fetch(cfg.likes.totals, { cache: "no-store" })
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then(function (data) {
+        Object.keys(data).forEach(function (key) {
+          if (!sending[key] && clicks[key] === before[key]) totals[key] = data[key];
+        });
+        paintLike();
+      })
+      .catch(function () { /* senza totali resta solo la scritta */ });
+  }
   function setLike(key, on) {
+    if (totals[key] !== undefined) totals[key] = Math.max(0, totals[key] + (on ? 1 : -1));
     if (on) likes[key] = 1;
     else delete likes[key];
     try { window.localStorage.setItem(LIKES_KEY, JSON.stringify(likes)); } catch (e) { /* ignora */ }
@@ -344,6 +366,7 @@
     if (sending[key]) return;
     var on = !likes[key];
     sending[key] = true;
+    clicks[key] = (clicks[key] || 0) + 1;
     setLike(key, on); // il cuore cambia subito; se l'invio fallisce torna com'era
     window.fetch(cfg.likes.endpoint, { method: "POST", body: JSON.stringify({ id: key, liked: on }), keepalive: true })
       .then(function (res) { if (!res.ok) throw new Error(res.status); })
@@ -380,6 +403,7 @@
     els.rbody.textContent = "";
     els.end.hidden = true; // compare quando il testo è arrivato
     paintLike();
+    loadTotals();
     // il testo sta nel file indicato da s.testo; finché non c'è, un avviso
     if (s.testo) loadText(s);
     else els.rbody.appendChild(make("p", "rb__placeholder", "rb.placeholder"));

@@ -1037,7 +1037,7 @@ window.TFS_I18N.strings["es"] = {
   "info.rbRow": "Un cuento. La línea de color de la izquierda indica su género.",
   "info.rbList": "La lista de relatos, en orden alfabético. Los puntos de color de arriba la filtran por género.",
   "info.rbReader": "Aquí se lee el relato elegido. Desplázate con la rueda del ratón.",
-  "info.rbLike": "Tu me gusta para este relato. También puedes quitarlo.",
+  "info.rbLike": "Tu me gusta para este relato. También puedes quitarlo. El número cuenta los de todos.",
   "info.rbIntro": "Un pensamiento sobre estos relatos.\nElige uno de la lista para empezar.",
   "info.rbViewList": "Solo los títulos y géneros de los cuentos, en orden.",
   "info.rbViewIndex": "Título, género y tiempo medio de lectura de los cuentos.",
