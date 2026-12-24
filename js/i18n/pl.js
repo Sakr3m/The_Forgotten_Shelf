@@ -677,7 +677,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.mgCatPlaces": "Świątynie, ruiny, kamienne kręgi, obozy, jaskinie, kopalnie i wydmy.",
   "info.mgCatSea": "Port, statek i potwory: wąż, kraken i wieloryb.",
   "info.mgvSeaVolcano": "Piana i para tam, gdzie morze wrze.",
-  "info.bkHome": "Powrót do książek: tom się zamyka.",
+  "info.bkHome": "Książka usuwa się na bok i wraca zdanie powitalne.",
   "info.cmMap": "Twoja mapa. W trybie Edytuj budujesz ją i zmieniasz.",
   "info.cmBlank": "Czyści tablicę, aby zbudować mapę od zera.",
   "info.cmMind": "Przejdź do map myśli.",

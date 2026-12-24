@@ -678,7 +678,7 @@ window.TFS_I18N.strings["it"] = {
   "info.mgCatPlaces": "Templi, rovine, cerchi di pietre, accampamenti, grotte, miniere e dune.",
   "info.mgCatSea": "Porto, nave e mostri marini: serpente, kraken e balena.",
   "info.mgvSeaVolcano": "Schiuma e vapore dove il mare ribolle.",
-  "info.bkHome": "Torna ai libri: il volume si chiude.",
+  "info.bkHome": "Il libro si fa da parte e torna la frase d'ingresso.",
   "info.cmMap": "La tua mappa. Con Modifica la costruisci e la cambi.",
   "info.cmBlank": "Svuota la lavagna, per costruire la tua mappa da zero.",
   "info.cmMind": "Passa alle mappe mentali.",

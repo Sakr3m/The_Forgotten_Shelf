@@ -677,7 +677,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.mgCatPlaces": "Tapınaklar, harabeler, taş çemberler, kamplar, mağaralar, madenler ve kumullar.",
   "info.mgCatSea": "Liman, gemi ve canavarlar: yılan, kraken ve balina.",
   "info.mgvSeaVolcano": "Denizin kaynadığı yerde köpük ve buhar.",
-  "info.bkHome": "Kitaplara dön: cilt kapanır.",
+  "info.bkHome": "Kitap kenara çekilir ve giriş cümlesi geri döner.",
   "info.cmMap": "Haritan. Düzenle ile onu kurar ve değiştirirsin.",
   "info.cmBlank": "Haritanı sıfırdan kurmak için tahtayı boşaltır.",
   "info.cmMind": "Zihin haritalarına geç.",

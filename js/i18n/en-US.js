@@ -678,7 +678,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.mgCatPlaces": "Temples, ruins, stone circles, camps, caves, mines and dunes.",
   "info.mgCatSea": "Harbour, ship and sea monsters: serpent, kraken and whale.",
   "info.mgvSeaVolcano": "Foam and steam where the sea boils.",
-  "info.bkHome": "Back to the books: the volume closes.",
+  "info.bkHome": "The book steps aside and the opening line returns.",
   "info.cmMap": "Your map. Use Edit to build and change it.",
   "info.cmBlank": "Clears the board so you can build your map from scratch.",
   "info.cmMind": "Switch to mind maps.",

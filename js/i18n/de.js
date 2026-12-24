@@ -677,7 +677,7 @@ window.TFS_I18N.strings["de"] = {
   "info.mgCatPlaces": "Tempel, Ruinen, Steinkreise, Lager, Höhlen, Minen und Dünen.",
   "info.mgCatSea": "Hafen, Schiff und Seeungeheuer: Seeschlange, Krake und Wal.",
   "info.mgvSeaVolcano": "Gischt und Dampf, wo das Meer brodelt.",
-  "info.bkHome": "Zurück zu den Büchern: Der Band schließt sich.",
+  "info.bkHome": "Das Buch tritt zur Seite, und der Eingangssatz kehrt zurück.",
   "info.cmMap": "Deine Map. Mit Bearbeiten baust und änderst du sie.",
   "info.cmBlank": "Leert die Tafel, damit du deine Map von Grund auf baust.",
   "info.cmMind": "Zu den Mindmaps wechseln.",

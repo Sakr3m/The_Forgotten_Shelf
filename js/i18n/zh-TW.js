@@ -677,7 +677,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.mgCatPlaces": "神廟、廢墟、石陣、營地、洞穴、礦場和沙丘。",
   "info.mgCatSea": "港口、船和海怪：海蛇、海怪和巨鯨。",
   "info.mgvSeaVolcano": "海水沸騰處的泡沫與蒸氣。",
-  "info.bkHome": "回到書目，書卷隨之闔上。",
+  "info.bkHome": "書退到一旁，開篇的那句話重新出現。",
   "info.cmMap": "這是你的導圖。用「編輯」來建立和修改它。",
   "info.cmBlank": "清空畫板，從零開始製作導圖。",
   "info.cmMind": "切換到心智圖。",

@@ -677,7 +677,7 @@ window.TFS_I18N.strings["ko"] = {
   "info.mgCatPlaces": "신전, 폐허, 환상열석, 야영지, 동굴, 광산, 모래언덕.",
   "info.mgCatSea": "항구, 배, 바다 괴물: 바다뱀, 크라켄, 고래.",
   "info.mgvSeaVolcano": "바다가 끓어오르는 곳의 거품과 김.",
-  "info.bkHome": "책 목록으로 돌아가며 책이 덮입니다.",
+  "info.bkHome": "책이 물러나고 첫 화면의 문장이 돌아옵니다.",
   "info.cmMap": "내 맵입니다. ‘편집’에서 만들고 바꿀 수 있습니다.",
   "info.cmBlank": "보드를 비워 처음부터 맵을 만듭니다.",
   "info.cmMind": "마인드맵으로 바꿉니다.",

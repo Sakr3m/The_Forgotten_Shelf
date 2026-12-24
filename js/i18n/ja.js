@@ -677,7 +677,7 @@ window.TFS_I18N.strings["ja"] = {
   "info.mgCatPlaces": "神殿、廃墟、環状列石、野営地、洞窟、鉱山、砂丘。",
   "info.mgCatSea": "港、船、海の怪物：海蛇、クラーケン、鯨。",
   "info.mgvSeaVolcano": "海が煮えたつところに、泡と湯気。",
-  "info.bkHome": "本の一覧に戻り、本を閉じます。",
+  "info.bkHome": "本が脇へ下がり、最初の言葉が戻ってきます。",
   "info.cmMap": "あなたのマップです。「編集」で作ったり直したりできます。",
   "info.cmBlank": "ボードを空にして、一からマップを作ります。",
   "info.cmMind": "マインドマップに切り替えます。",

@@ -677,7 +677,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.mgCatPlaces": "Temples, ruines, cercles de pierres, campements, grottes, mines et dunes.",
   "info.mgCatSea": "Port, navire et monstres marins : serpent, kraken et baleine.",
   "info.mgvSeaVolcano": "Écume et vapeur là où la mer bouillonne.",
-  "info.bkHome": "Retour aux livres : le volume se referme.",
+  "info.bkHome": "Le livre s'efface et la phrase d'accueil revient.",
   "info.cmMap": "Ta carte. Avec Modifier, tu la construis et la changes.",
   "info.cmBlank": "Vide le tableau pour construire ta carte de zéro.",
   "info.cmMind": "Passe aux cartes mentales.",
