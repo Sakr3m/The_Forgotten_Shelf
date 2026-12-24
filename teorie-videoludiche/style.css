@@ -443,8 +443,8 @@ body:lang(ko) .tv__phrase {
 .tv__zoom { --fan: 0; --dir: -1; }
 .tv__ui.is-flipped ~ .tv__opts .tv__zoom { --dir: 1; }
 .tv__ui.is-flipped ~ .tv__opts .tv__zoom:hover::before { right: auto; left: 100%; }
-.tv__size[data-zoom="1"]    { transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), calc(var(--fan) * 1.5625vw)); }
-.tv__size[data-zoom="1.33"] { transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), calc(var(--fan) * -1.5625vw)); }
+.tv__size[data-zoom="1"]    { transform: translate(calc(var(--fan) * var(--dir) * 2.86458vw), calc(var(--fan) * 1.5625vw)); }
+.tv__size[data-zoom="1.33"] { transform: translate(calc(var(--fan) * var(--dir) * 2.86458vw), calc(var(--fan) * -1.5625vw)); }
 
 .tv__size[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 .tv__size:hover, .tv__size:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }

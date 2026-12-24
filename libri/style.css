@@ -769,9 +769,9 @@
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 /* a ventaglio verso il centro della pagina: -45/-60, -70/0, -45/+60 px */
-.bk__sheet[data-paper="white"] { transform: translate(calc(var(--fan) * var(--dir) * 2.34375vw), calc(var(--fan) * -3.125vw)); }
-.bk__sheet[data-paper="old"]   { transform: translate(calc(var(--fan) * var(--dir) * 3.64583vw), 0); }
-.bk__sheet[data-paper="dark"]  { transform: translate(calc(var(--fan) * var(--dir) * 2.34375vw), calc(var(--fan) * 3.125vw)); }
+.bk__sheet[data-paper="white"] { transform: translate(calc(var(--fan) * var(--dir) * 1.82292vw), calc(var(--fan) * -2.86458vw)); }
+.bk__sheet[data-paper="old"]   { transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), 0); }
+.bk__sheet[data-paper="dark"]  { transform: translate(calc(var(--fan) * var(--dir) * 1.82292vw), calc(var(--fan) * 2.86458vw)); }
 
 .bk__paper:hover .bk__sheet,
 .bk__paper:has(:focus-visible) .bk__sheet {

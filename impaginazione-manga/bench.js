@@ -194,13 +194,14 @@
       }
       return out;
     }
-    if (n === 2) return arc(2, 75, -35, 35);
-    if (n === 3) return arc(3, 90, -50, 50);
-    if (n === 4) return arc(4, 100, -60, 60);
-    if (n <= 6) return arc(n, 125, -70, 70);
-    if (n === 7) return arc(7, 155, -75, 75);
-    if (n === 8) return arc(3, 80, -55, 55).concat(arc(5, 155, -60, 60));
-    return arc(5, 90, -90, 90).concat(arc(n - 5, 160, -90, 90));
+    if (n === 2) return arc(2, 65, -28, 28);
+    if (n === 3) return arc(3, 65, -56, 56);
+    if (n === 4) return arc(4, 80, -68, 68);
+    if (n === 5) return arc(5, 100, -75, 75);
+    if (n === 6) return arc(6, 120, -75, 75);
+    if (n === 7) return arc(7, 140, -75, 75);
+    if (n === 8) return arc(3, 70, -55, 55).concat(arc(5, 135, -60, 60));
+    return arc(5, 80, -90, 90).concat(arc(n - 5, 145, -90, 90));
   }
   function open(f, v) {
     window.clearTimeout(f.timer);

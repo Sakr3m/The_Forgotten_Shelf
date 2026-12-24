@@ -101,6 +101,7 @@
 .im__palette { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); --fan: 0; --dir: -1; }
 .im__palette.is-open { --fan: 1; }
 .im.is-flipped .im__palette { --dir: 1; }
+.im__title:has(+ .im__pals .im__palette.is-open) { opacity: 0.15; } /* il ventaglio passa sopra al titolo, come in Mappe concettuali */
 .im__opts .im__fan { position: relative; z-index: 2; color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
 .im__opts .im__fan svg circle { fill: #ffffff; }
 .im__opts .im__fan[data-color="ivory"] svg circle { fill: rgb(234, 226, 206); }
@@ -117,10 +118,10 @@
   border-color: transparent;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
-.im__opts .im__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 80 * var(--v)), calc(var(--fan) * -80 * var(--v))); }
-.im__opts .im__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 80 * var(--v)), calc(var(--fan) * 80 * var(--v))); }
-.im__opts .im__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 105 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
-.im__opts .im__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 105 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
+.im__opts .im__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 30 * var(--v)), calc(var(--fan) * -75 * var(--v))); }
+.im__opts .im__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 30 * var(--v)), calc(var(--fan) * 75 * var(--v))); }
+.im__opts .im__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 75 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
+.im__opts .im__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 75 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
 .im__opts .im__color[aria-checked="false"] { opacity: 0.8; }
 .im__opts .im__color:hover,
 .im__opts .im__color:focus-visible { border-color: #ffffff; opacity: 1; }
