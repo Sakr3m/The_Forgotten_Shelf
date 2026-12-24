@@ -371,6 +371,9 @@
 /* ---------- Sommario: titolo a tutta larghezza, sotto il genere, poi il tempo in basso a destra ---------- */
 .rb__ui[data-view="index"] .rb__row { padding-right: 0.26042vw; }
 .rb__row-time { display: block; text-align: right; }
+.rb__ui[data-view="index"] .rb__row-title,
+.rb__ui[data-view="index"] .rb__row-time { line-height: 1.30208vw; } /* 25 px */
+.rb__ui[data-view="index"] .rb__row-genre { display: block; line-height: 1.04167vw; } /* 20 px */
 
 .rb__time {
   flex: none;
