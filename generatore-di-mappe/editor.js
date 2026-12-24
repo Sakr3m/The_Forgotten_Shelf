@@ -887,7 +887,7 @@
   // quanto è grande il tocco dello strumento in mano, in pixel dello schermo (0: non è un pennello)
   M.brushRing(canvas, frame, function () {
     var t = opts.tool, R = RADIUS[opts.size];
-    if (!editing || !world) return 0;
+    if (!editing || !world || M.toolOff) return 0;
     if (t === "erase") R *= 0.7;
     else if (SEEDS[t]) R = opts.density === "one" ? 0 : R * 1.5;
     else if (t !== "realm" && t !== "land" && t !== "sea" && !GROUNDS[t] && WATERS[t] === undefined) return 0;
@@ -1173,7 +1173,7 @@
     var hand = e.button === 1 || e.button === 2;       // tasto del pennino, tasto destro o rotella premuta: si sposta la mappa
     if (e.button !== 0 && !rubber && !hand) return;
     e.preventDefault();
-    var tool = hand ? "move" : rubber ? "erase" : opts.tool;
+    var tool = hand ? "move" : rubber ? "erase" : M.toolOff ? "move" : opts.tool; // toolOff: strumento spento (rail-panels.js)
     var p = point(e);
     // un livello bloccato o nascosto non si tocca
     var layer = tool === "land" || tool === "sea" || GROUNDS[tool] || WATERS[tool] !== undefined ? "land" : tool === "river" ? "rivers" : tool === "road" ? "roads"
@@ -1291,7 +1291,7 @@
       decoShow();
       refresh();
     },
-    selecting: function () { return editing && !!world && opts.tool === "select" && !naming; },
+    selecting: function () { return editing && !!world && opts.tool === "select" && !naming && !M.toolOff; },
     editLabel: function (label, e) { openName({ x: label.x, y: label.y }, e, label); }
   };
 

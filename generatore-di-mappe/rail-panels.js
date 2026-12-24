@@ -32,8 +32,17 @@
   // cambiando pannello quello vecchio svanisce (0,25 s) e il nuovo compare (0,25 s)
   var MENUS = ["decor", "time", "layers"]; // sezioni che non cambiano lo strumento in mano
   var rail = document.getElementById("mg-rail");
+  // con Ornamenti, Stagione o Livelli aperti lo strumento di prima è spento davvero: sulla mappa si sposta soltanto
+  var canvas = E.canvas;
+  function muteTool(v) {
+    var t = E.opts().tool;
+    rail.classList.toggle("has-menu", v);
+    M.toolOff = v;
+    canvas.setAttribute("data-tool", v ? "move" : GROUNDS.indexOf(t) >= 0 || t.indexOf("w_") === 0 ? "land" : t);
+    if (v && window.TFS_MAP_SEL && window.TFS_MAP_SEL.count()) window.TFS_MAP_SEL.clear();
+  }
   function show() {
-    rail.classList.toggle("has-menu", MENUS.indexOf(section) >= 0);
+    muteTool(MENUS.indexOf(section) >= 0);
     Object.keys(OPENERS).forEach(function (id) {
       document.getElementById(id).setAttribute("aria-expanded", OPENERS[id] === section ? "true" : "false");
     });
@@ -77,7 +86,7 @@
     show();
   });
   ["mg-edit", "mg-done"].forEach(function (id) {
-    document.getElementById(id).addEventListener("click", function () { section = ""; rail.classList.remove("has-menu"); });
+    document.getElementById(id).addEventListener("click", function () { section = ""; muteTool(false); });
   });
 
   // ---------- il bioma: un pallino che apre a ventaglio le colorazioni (terra nuova, terra dipinta, acqua dipinta) ----------
