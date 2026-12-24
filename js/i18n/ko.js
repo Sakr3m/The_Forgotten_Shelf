@@ -260,7 +260,7 @@ window.TFS_I18N.strings["ko"] = {
   "rb.desc.cinere": "낮은 목소리로 전해지는 전설.",
   "rb.desc.blindMirror": "쇼윈도 속, 아무도 비추지 않는 거울.",
   "rb.desc.wrongHour": "보이는 그 순간이 결코 그 순간이 아니다.",
-  "rb.desc.wrongHour2": "보이는 그 순간이 결코 그 순간이 아니다.",
+  "rb.desc.wrongHour2": "좀처럼 오려 하지 않는 순간이 있다.",
   "rb.story.witness": "목격자",
   "rb.story.blindMirror": "눈먼 거울",
   "rb.story.wrongHour": "잘못된 시간 V1",

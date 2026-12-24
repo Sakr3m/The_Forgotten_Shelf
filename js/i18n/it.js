@@ -261,7 +261,7 @@ window.TFS_I18N.strings["it"] = {
   "rb.desc.cinere": "Una leggenda che si racconta a voce bassa.",
   "rb.desc.blindMirror": "Uno specchio in vetrina che non riflette nessuno.",
   "rb.desc.wrongHour": "Non è mai il momento che sembra essere.",
-  "rb.desc.wrongHour2": "Non è mai il momento che sembra essere.",
+  "rb.desc.wrongHour2": "Certi momenti non vogliono proprio arrivare.",
   "rb.story.witness": "Il Testimone",
   "rb.story.blindMirror": "Lo Specchio Cieco",
   "rb.story.wrongHour": "L'Ora Sbagliata V1",

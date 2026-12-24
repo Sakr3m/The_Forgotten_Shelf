@@ -260,7 +260,7 @@ window.TFS_I18N.strings["ru"] = {
   "rb.desc.cinere": "Легенда, которую рассказывают вполголоса.",
   "rb.desc.blindMirror": "Зеркало в витрине, в котором никто не отражается.",
   "rb.desc.wrongHour": "Это никогда не тот момент, каким кажется.",
-  "rb.desc.wrongHour2": "Это никогда не тот момент, каким кажется.",
+  "rb.desc.wrongHour2": "Некоторые моменты никак не хотят наступать.",
   "rb.story.witness": "Свидетель",
   "rb.story.blindMirror": "Слепое зеркало",
   "rb.story.wrongHour": "Неверный час V1",

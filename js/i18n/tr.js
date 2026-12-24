@@ -260,7 +260,7 @@ window.TFS_I18N.strings["tr"] = {
   "rb.desc.cinere": "Alçak sesle anlatılan bir efsane.",
   "rb.desc.blindMirror": "Vitrindeki, kimseyi yansıtmayan bir ayna.",
   "rb.desc.wrongHour": "Hiçbir zaman göründüğü an değil.",
-  "rb.desc.wrongHour2": "Hiçbir zaman göründüğü an değil.",
+  "rb.desc.wrongHour2": "Bazı anlar bir türlü gelmek bilmiyor.",
   "rb.story.witness": "Tanık",
   "rb.story.blindMirror": "Kör Ayna",
   "rb.story.wrongHour": "Yanlış Saat V1",

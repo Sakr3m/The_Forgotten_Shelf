@@ -260,7 +260,7 @@ window.TFS_I18N.strings["de"] = {
   "rb.desc.cinere": "Eine Legende, die man leise erzählt.",
   "rb.desc.blindMirror": "Ein Spiegel im Schaufenster, der niemanden spiegelt.",
   "rb.desc.wrongHour": "Es ist nie der Moment, der es zu sein scheint.",
-  "rb.desc.wrongHour2": "Es ist nie der Moment, der es zu sein scheint.",
+  "rb.desc.wrongHour2": "Manche Momente wollen einfach nicht kommen.",
   "rb.story.witness": "Der Zeuge",
   "rb.story.blindMirror": "Der blinde Spiegel",
   "rb.story.wrongHour": "Die falsche Stunde V1",

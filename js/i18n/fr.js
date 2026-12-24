@@ -260,7 +260,7 @@ window.TFS_I18N.strings["fr"] = {
   "rb.desc.cinere": "Une légende que l’on raconte à voix basse.",
   "rb.desc.blindMirror": "Un miroir en vitrine qui ne reflète personne.",
   "rb.desc.wrongHour": "Ce n’est jamais le moment que l’on croit.",
-  "rb.desc.wrongHour2": "Ce n’est jamais le moment que l’on croit.",
+  "rb.desc.wrongHour2": "Certains moments ne veulent vraiment pas arriver.",
   "rb.story.witness": "Le Témoin",
   "rb.story.blindMirror": "Le Miroir Aveugle",
   "rb.story.wrongHour": "La Mauvaise Heure V1",

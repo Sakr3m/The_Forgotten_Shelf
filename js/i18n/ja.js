@@ -260,7 +260,7 @@ window.TFS_I18N.strings["ja"] = {
   "rb.desc.cinere": "声をひそめて語られる伝説。",
   "rb.desc.blindMirror": "ショーウィンドウの、誰も映さない鏡。",
   "rb.desc.wrongHour": "見えている瞬間が、本当の瞬間とは限らない。",
-  "rb.desc.wrongHour2": "見えている瞬間が、本当の瞬間とは限らない。",
+  "rb.desc.wrongHour2": "どうしても訪れようとしない瞬間がある。",
   "rb.story.witness": "目撃者",
   "rb.story.blindMirror": "盲目の鏡",
   "rb.story.wrongHour": "間違った時刻 V1",

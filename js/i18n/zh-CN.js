@@ -260,7 +260,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "rb.desc.cinere": "一则低声讲述的传说。",
   "rb.desc.blindMirror": "橱窗里一面不映出任何人的镜子。",
   "rb.desc.wrongHour": "从来都不是它看起来的那个时刻。",
-  "rb.desc.wrongHour2": "从来都不是它看起来的那个时刻。",
+  "rb.desc.wrongHour2": "有些时刻，就是迟迟不肯到来。",
   "rb.story.witness": "目击者",
   "rb.story.blindMirror": "盲镜",
   "rb.story.wrongHour": "错误的时刻 V1",

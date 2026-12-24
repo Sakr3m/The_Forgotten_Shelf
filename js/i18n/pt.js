@@ -260,7 +260,7 @@ window.TFS_I18N.strings["pt"] = {
   "rb.desc.cinere": "Uma lenda contada em voz baixa.",
   "rb.desc.blindMirror": "Um espelho na vitrine que não reflete ninguém.",
   "rb.desc.wrongHour": "Nunca é o momento que parece ser.",
-  "rb.desc.wrongHour2": "Nunca é o momento que parece ser.",
+  "rb.desc.wrongHour2": "Há momentos que teimam em não chegar.",
   "rb.story.witness": "A Testemunha",
   "rb.story.blindMirror": "O Espelho Cego",
   "rb.story.wrongHour": "A Hora Errada V1",

@@ -260,7 +260,7 @@ window.TFS_I18N.strings["pl"] = {
   "rb.desc.cinere": "Legenda opowiadana cichym głosem.",
   "rb.desc.blindMirror": "Lustro na wystawie, w którym nikt się nie odbija.",
   "rb.desc.wrongHour": "To nigdy nie jest taka chwila, jaka się wydaje.",
-  "rb.desc.wrongHour2": "To nigdy nie jest taka chwila, jaka się wydaje.",
+  "rb.desc.wrongHour2": "Niektóre chwile po prostu nie chcą nadejść.",
   "rb.story.witness": "Świadek",
   "rb.story.blindMirror": "Ślepe Lustro",
   "rb.story.wrongHour": "Zła Godzina V1",

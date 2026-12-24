@@ -261,7 +261,7 @@ window.TFS_I18N.strings["en-US"] = {
   "rb.desc.cinere": "A legend told in a low voice.",
   "rb.desc.blindMirror": "A mirror in a shop window that reflects no one.",
   "rb.desc.wrongHour": "It's never the moment it seems to be.",
-  "rb.desc.wrongHour2": "It's never the moment it seems to be.",
+  "rb.desc.wrongHour2": "Some moments just refuse to arrive.",
   "rb.story.witness": "The Witness",
   "rb.story.blindMirror": "The Blind Mirror",
   "rb.story.wrongHour": "The Wrong Hour V1",
