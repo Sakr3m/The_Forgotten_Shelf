@@ -857,20 +857,12 @@
 .bk__mk .bk__preview { display: flex; margin: 0 auto 1.04167vw; }
 .bk__preview[aria-expanded="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 .bk__preview .bk__shape { width: 1.04167vw; height: 2.08333vw; }
-/* mentre è aperta il libro si fa da parte: restano la casella (400 px, file da 4) e il nastro ingrandito sulla costola */
+/* mentre la lista è aperta il libro si fa da parte e resta il nastro ingrandito sulla costola;
+   la lista (file da 4) prende nella colonna il posto di colore e opacità */
 .bk__book.is-shaping { filter: opacity(0); } /* filter e non opacity: così il libro sparisce e torna di colpo, senza la dissolvenza dell'ingresso */
-.bk__shapes {
-  position: absolute;
-  top: 0;
-  left: 20.83333vw; /* a 450 px dal bordo dello schermo */
-  width: 20.83333vw;
-  box-sizing: border-box;
-  padding: 1.04167vw 0;
-  border: 2px solid var(--t-edge);
-  border-radius: 0.52083vw;
-  animation: bk-mk-in 0.3s ease;
-}
-.bk__ui.is-flipped .bk__shapes { left: -23.4375vw; }
+.bk__shapes { animation: bk-mk-in 0.3s ease; }
+.bk__shapes .bk__grid { row-gap: 0.78125vw; } /* 15 px: sette file stanno sopra i pulsanti in basso */
+.bk__mk.is-picking .bk__rest { display: none; }
 .bk__shapes[hidden], .bk__big[hidden] { display: none; }
 .bk__void { width: 2.60417vw; height: 2.60417vw; box-sizing: border-box; border: 2px dashed var(--t-edge); border-radius: 50%; opacity: 0.5; }
 .bk__big {
