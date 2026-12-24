@@ -659,3 +659,5 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-entered.is-editing.is-flipped .mg__stage { padding-left: calc(250 * var(--v)); padding-right: calc(350 * var(--v)); }
 .mg.is-flipped :is(#mg-fly, #mg-grounds, #mg-waters, #mg-decos) { left: auto; right: calc(265 * var(--v)); }
 .mg.is-flipped :is(#mg-sizes, #mg-densities) { right: auto; left: calc(165 * var(--v)); }
+/* unica eccezione allo specchio: Annulla resta a sinistra e Ripeti a destra */
+.mg.is-flipped .mg__rail--top .mg__set { flex-direction: row; }
