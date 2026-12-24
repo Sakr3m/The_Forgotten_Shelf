@@ -67,6 +67,7 @@ window.TFS_I18N.strings["fr"] = {
   "bk.removeYes": "Retirer",
   "info.bkMarkRemove": "Le marque-page quitte le livre.",
   "info.bkRemoveYes": "La page reste sans marque.",
+  "bk.shapeAll": "Toutes les formes",
   "bk.shape.tail": "Queue d'aronde",
   "bk.shape.tip": "Pointe simple",
   "bk.shape.waves": "Ondulé",

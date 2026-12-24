@@ -854,7 +854,8 @@
 /* il pallino con la forma in uso: apre la casella delle forme */
 .bk__mk .bk__preview { display: flex; margin: 0 auto 1.04167vw; }
 .bk__preview[aria-expanded="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
-.bk__preview .bk__shape { width: 1.04167vw; height: 2.08333vw; }
+.bk__preview .bk__shape,
+.bk__shapes .bk__choice .bk__shape { width: 1.04167vw; height: 2.08333vw; } /* stessa misura in tutti i pallini */
 /* mentre la lista è aperta il libro si fa da parte e resta il nastro ingrandito sulla costola;
    la lista (file da 4) prende nella colonna il posto di colore e opacità */
 .bk__book.is-shaping { filter: opacity(0); } /* filter e non opacity: così il libro sparisce e torna di colpo, senza la dissolvenza dell'ingresso */

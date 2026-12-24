@@ -67,6 +67,7 @@ window.TFS_I18N.strings["tr"] = {
   "bk.removeYes": "Kaldır",
   "info.bkMarkRemove": "Ayraç kitaptan çıkar.",
   "info.bkRemoveYes": "Sayfa işaretsiz kalır.",
+  "bk.shapeAll": "Tüm biçimler",
   "bk.shape.tail": "Kırlangıç kuyruğu",
   "bk.shape.tip": "Sade sivri uç",
   "bk.shape.waves": "Dalgalı",

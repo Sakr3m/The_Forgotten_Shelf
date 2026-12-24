@@ -67,6 +67,7 @@ window.TFS_I18N.strings["ru"] = {
   "bk.removeYes": "Убрать",
   "info.bkMarkRemove": "Закладка покидает книгу.",
   "info.bkRemoveYes": "Страница остаётся без отметки.",
+  "bk.shapeAll": "Все формы",
   "bk.shape.tail": "Ласточкин хвост",
   "bk.shape.tip": "Простое остриё",
   "bk.shape.waves": "Волнистая",

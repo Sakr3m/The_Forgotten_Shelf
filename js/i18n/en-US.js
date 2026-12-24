@@ -67,6 +67,7 @@ window.TFS_I18N.strings["en-US"] = {
   "bk.removeYes": "Remove",
   "info.bkMarkRemove": "The bookmark leaves the book.",
   "info.bkRemoveYes": "The page is left unmarked.",
+  "bk.shapeAll": "All shapes",
   "bk.shape.tail": "Swallowtail",
   "bk.shape.tip": "Simple point",
   "bk.shape.waves": "Wavy",

@@ -67,6 +67,7 @@ window.TFS_I18N.strings["pt"] = {
   "bk.removeYes": "Tirar",
   "info.bkMarkRemove": "O marcador sai do livro.",
   "info.bkRemoveYes": "A página fica sem marca.",
+  "bk.shapeAll": "Todos os formatos",
   "bk.shape.tail": "Cauda de andorinha",
   "bk.shape.tip": "Ponta simples",
   "bk.shape.waves": "Ondulado",

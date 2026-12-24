@@ -67,6 +67,7 @@ window.TFS_I18N.strings["es"] = {
   "bk.removeYes": "Quitar",
   "info.bkMarkRemove": "El marcapáginas sale del libro.",
   "info.bkRemoveYes": "La página queda sin marca.",
+  "bk.shapeAll": "Todas las formas",
   "bk.shape.tail": "Cola de golondrina",
   "bk.shape.tip": "Punta sencilla",
   "bk.shape.waves": "Ondulado",

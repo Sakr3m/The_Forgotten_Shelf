@@ -45,16 +45,17 @@ window.TFS_RIBBONS = function (book) {
 
   function path(d, extra) { return '<path class="bk__cloth" d="' + d + '"' + (extra || "") + "/>"; }
   function line(d, extra) { return '<path class="bk__thread" d="' + d + '"' + (extra || "") + "/>"; }
+  // Il nastro è largo 20 (lati a 1 e 19, col filetto); i primi 50 sporgono dal libro e lì i fregi possono allargarsi
   // un nastro a onde: i due lati vanno su e giù insieme, a tratti di 24
   function waves(n) {
-    var d = "M3 1H17", y, k = 0;
-    for (y = 1; y + 24 <= n - 1; y += 24, k++) d += "Q" + (k % 2 ? 13 : 21) + " " + (y + 12) + " 17 " + (y + 24);
-    d += "V" + (n - 1) + "H3V" + y;
-    for (; k > 0; k--, y -= 24) d += "Q" + (k % 2 ? 7 : -1) + " " + (y - 12) + " 3 " + (y - 24);
+    var d = "M1 1H19", y, k = 0;
+    for (y = 1; y + 24 <= n - 1; y += 24, k++) d += "Q" + (k % 2 ? 14 : 24) + " " + (y + 12) + " 19 " + (y + 24);
+    d += "V" + (n - 1) + "H1V" + y;
+    for (; k > 0; k--, y -= 24) d += "Q" + (k % 2 ? 6 : -4) + " " + (y - 12) + " 1 " + (y - 24);
     return path(d + "Z");
   }
   function thick(d, width, dash) { return line(d, ' style="stroke-width:' + width + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "")); }
-  function band(n) { return path("M2 1H18V" + (n - 1) + "H2Z"); }
+  function band(n) { return path("M1 1H19V" + (n - 1) + "H1Z"); }
 
   function metal(d) { return '<path class="bk__metal" d="' + d + '"/>'; }
   function hole(x, y, rx, ry) { return '<ellipse class="bk__hole" cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + (ry || rx) + '"/>'; }
@@ -63,7 +64,7 @@ window.TFS_RIBBONS = function (book) {
     var w = Math.round(r * 0.8);
     return '<path class="' + cls + '" d="M10 ' + (y - r) + "L" + (10 + w) + " " + y + "L10 " + (y + r) + "L" + (10 - w) + " " + y + 'Z"/>';
   }
-  function stem(top, n) { return path("M5 " + top + "H15V" + (n - 1) + "H5Z"); } // il nastro stretto sotto un fregio
+  function stem(top, n) { return path("M1 " + top + "H19V" + (n - 1) + "H1Z"); } // il nastro sotto un fregio
 
   var DRAW = {
     plain: function (n) { return path("M1 1H19V" + (n - 1) + "H1Z"); },
@@ -72,7 +73,7 @@ window.TFS_RIBBONS = function (book) {
     waves: waves,
     arch: function (n) { return path("M1 10A9 9 0 0 1 19 10V" + (n - 1) + "H1Z"); },
     chamfer: function (n) { return path("M6 1H14L19 7V" + (n - 1) + "H1V7Z"); },
-    slant: function (n) { return path("M1 14L19 1V" + (n - 1) + "H1Z"); },
+    slant: function (n) { return path("M1 1L19 14V" + (n - 1) + "H1Z"); },
     battle: function (n) { return path("M1 1H6V8H8V1H12V8H14V1H19V" + (n - 1) + "H1Z"); },
     lines: function (n) { return path("M1 10A9 9 0 0 1 19 10V" + (n - 1) + "H1Z") + line("M6 12V" + (n - 8) + "M14 12V" + (n - 8)); },
     film: function (n) { return band(n) + thick("M6 5V" + (n - 5) + "M14 5V" + (n - 5), 3, "4 5"); },
@@ -80,11 +81,11 @@ window.TFS_RIBBONS = function (book) {
     calendar: function (n) {
       return band(n) + line("M2 13H18M6 4V10M14 4V10") + thick("M5 20H15M5 27H15M5 34H15", 3, "3 1");
     },
-    flame: function (n) { return path("M10 1C16 9 8 12 15 18C18 14 17 11 17 10C21 20 19 27 18 30V" + (n - 1) + "H2V28C-1 18 7 17 10 1Z"); },
+    flame: function (n) { return path("M10 1C16 9 8 12 15 18C18 14 17 11 17 10C21 20 20 27 19 30V" + (n - 1) + "H1V28C-2 18 7 17 10 1Z"); },
     three: function (n) { return path("M1 1L5.5 11L10 1L14.5 11L19 1V" + (n - 1) + "H1Z"); },
     corner: function (n) { return band(n) + metal("M2 1H18V8L10 18L2 8Z") + hole(10, 7, 2); },
     studs: function (n) {
-      var out = path("M2 8Q10 -3 18 8V" + (n - 1) + "H2Z");
+      var out = path("M1 8Q10 -3 19 8V" + (n - 1) + "H1Z");
       for (var y = 12; y < n - 6; y += 18) out += dot(10, y, 2);
       return out;
     },
@@ -93,25 +94,41 @@ window.TFS_RIBBONS = function (book) {
     fold: function (n) { return path("M1 1H12L19 10V" + (n - 1) + "H1Z") + metal("M12 1V10H19Z") + line("M5 18H15M5 25H15M5 32H11"); },
     point: function (n) { return path("M10 1L19 15V" + (n - 11) + "L10 " + (n - 1) + "L1 " + (n - 11) + "V15Z") + rhomb(30, 9, "bk__metal"); },
     pen: function (n) {
-      return path("M6 30H14V" + (n - 1) + "H6Z") + path("M10 1L17 22L13 30H7L3 22Z") + line("M10 1V16M6 36H14") + dot(10, 19, 2);
+      return stem(45, n) + path("M6 32H14V41H6Z") + metal("M1 40H19V45H1Z") +
+        metal("M10 1C11 9 20 17 18 25L14 33H6L2 25C0 17 9 9 10 1Z") + '<path class="bk__slit" d="M10 5V20"/>' + hole(10, 22, 2.5);
     },
-    cross: function (n) { return stem(26, n) + path("M7 4H13V11H19V19H13V26H7V19H1V11H7Z") + dot(10, 15, 1); },
-    voidstar: function (n) { return stem(26, n) + metal("M10 1L12 12L19 15L12 18L10 30L8 18L1 15L8 12Z") + hole(10, 15, 2); },
-    heart: function (n) { return stem(24, n) + metal("M3 4H8V8H12V4H17V8H19V15H16V19H13V23H11V26H9V23H7V19H4V15H1V8H3Z"); },
+    cross: function (n) {
+      return stem(40, n) +
+        path("M4 5Q4 3 6 3H14Q16 3 16 5V18H29Q31 18 31 20V28Q31 30 29 30H16V43Q16 45 14 45H6Q4 45 4 43V30H-9Q-11 30 -11 28V20Q-11 18 -9 18H4Z") +
+        metal("M10 7L13 12H7ZM10 41L13 36H7ZM-7 24L-2 21V27ZM27 24L22 21V27Z") + hole(10, 24, 3.5);
+    },
+    voidstar: function (n) { // un bagliore sottile, alto più che largo, con quattro raggi corti
+      return stem(40, n) + metal("M10 1Q11 23 23 25Q11 27 10 49Q9 27 -3 25Q9 23 10 1Z") +
+        line("M1 16L6 21M19 16L14 21M1 34L6 29M19 34L14 29") + dot(-3, 9, 1) + dot(23, 40, 1);
+    },
+    heart: function (n) { // a quadretti di 4
+      return stem(38, n) + metal("M-4 6H4V10H8V14H12V10H16V6H24V10H28V22H24V26H20V30H16V34H12V38H8V34H4V30H0V26H-4V22H-8V10H-4Z") +
+        '<path class="bk__shine" d="M-4 10H0V14H-4Z"/>';
+    },
     twin: function (n) { return path("M1 5L5 10L9 5V" + (n - 1) + "H1Z") + path("M11 1L15 6L19 1V" + (n - 41) + "H11Z"); },
     chain: function (n) {
-      var out = stem(56, n);
-      for (var y = 9; y < 56; y += 10) out += '<ellipse class="bk__thread" cx="10" cy="' + y + '" rx="4" ry="6"/>';
-      return out;
+      var out = stem(50, n);
+      [10, 33].forEach(function (y) { // una maglia di fronte e una di taglio, a turno
+        out += '<ellipse class="bk__link" cx="10" cy="' + y + '" rx="6" ry="8.5"/>' +
+          '<rect class="bk__metal" x="8.5" y="' + (y + 5) + '" width="3" height="13" rx="1.5"/>';
+      });
+      return out + metal("M3 50H17V54H3Z");
     },
-    blade: function (n) {
-      return path("M7 36H13V" + (n - 1) + "H7Z") + path("M10 1L15 12V31H5V12Z") + line("M10 8V30") + metal("M2 31H18V36H2Z");
+    blade: function (n) { // fuori dal libro l'impugnatura (pomolo, presa, guardia), dentro tutta la lama
+      return path("M1 49H19V" + (n - 17) + "L10 " + (n - 1) + "L1 " + (n - 17) + "Z") + line("M10 56V" + (n - 22)) +
+        path("M7 12H13V42H7Z") + line("M7 18L13 15M7 25L13 22M7 32L13 29M7 39L13 36") +
+        metal("M10 1L15 6L10 12L5 6Z") + metal("M-6 41Q10 46 26 41L27 45Q10 52 -7 45Z");
     },
     cord: function (n) {
-      var a = "M10 20", b = "M10 20";
-      for (var y = 20; y < n - 20; y += 20) { a += "Q20 " + (y + 10) + " 10 " + (y + 20); b += "Q0 " + (y + 10) + " 10 " + (y + 20); }
+      var a = "M10 20", b = "M10 20", end = n - 40; // il rombo in fondo è centrato dove sta la X (25 dalla fine)
+      for (var y = 20; y < end; y += 20) { a += "Q22 " + (y + 10) + " 10 " + (y + 20); b += "Q-2 " + (y + 10) + " 10 " + (y + 20); }
       return [a, b].map(function (d) { return '<path class="bk__cord-edge" d="' + d + '"/><path class="bk__cord" d="' + d + '"/>'; }).join("") +
-        rhomb(12, 11, "bk__cloth") + rhomb(12, 4, "bk__metal") + rhomb(Math.min(y + 9, n - 10), 8, "bk__cloth");
+        rhomb(12, 11, "bk__cloth") + rhomb(12, 4, "bk__metal") + path("M10 " + (n - 43) + "L19 " + (n - 25) + "L10 " + (n - 7) + "L1 " + (n - 25) + "Z");
     }
   };
 
@@ -125,8 +142,8 @@ window.TFS_RIBBONS = function (book) {
 
   // il segnalibro dentro la pagina: in piedi e sdraiato (il CSS mostra quello giusto)
   function paint(button, left) {
-    var tall = Math.round(book.offsetHeight * 1920 / window.innerWidth) - 35; // 735 px col libro alto 770
-    button.innerHTML = svg(Math.max(200, tall), "up") + svg(460, left ? "left" : "right");
+    var tall = Math.round(book.offsetHeight * 1920 / window.innerWidth) - 32.5; // 737,5 px col libro alto 770
+    button.innerHTML = svg(Math.max(200, tall), "up") + svg(462.5, left ? "left" : "right");
   }
   // le punte che sporgono quando la pagina è altrove
   function stubs(mark, tab, left) {
@@ -236,7 +253,7 @@ window.TFS_RIBBONS = function (book) {
   // il nastro da solo, grande 1,2 volte quello nella pagina e centrato sull'altezza del libro
   function paintBig() {
     var unit = window.innerWidth / 1920;
-    var long = Math.max(200, Math.round(book.offsetHeight / unit) - 35), tall = Math.round(long * 1.2);
+    var long = Math.max(200, Math.round(book.offsetHeight / unit) - 32.5), tall = Math.round(long * 1.2);
     var r = book.getBoundingClientRect(), top = (r.top + r.height / 2 - panel.getBoundingClientRect().top) / unit - tall / 2;
     big.style.top = (top / 19.2) + "vw";
     big.style.height = (tall / 19.2) + "vw";
@@ -249,7 +266,7 @@ window.TFS_RIBBONS = function (book) {
       var name = b.getAttribute("data-name");
       b.setAttribute("aria-checked", String(picked === name));
       choice.shape = name;
-      b.innerHTML = svg(40, "up", true);
+      b.innerHTML = svg(54, "up", true);
     });
     choice.shape = picked;
   }
@@ -327,7 +344,7 @@ window.TFS_RIBBONS = function (book) {
     });
     caption("colour");
     caption("shape");
-    preview.innerHTML = svg(40, "up", true); // la punta, nel colore scelto
+    preview.innerHTML = svg(54, "up", true); // la punta, nel colore scelto
     if (shapesOpen) paintBig();
     var now = ink(choice.colour);
     if (barColour(Number(hue.value)) !== now) hue.value = String(barAt(now));

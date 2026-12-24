@@ -67,6 +67,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "bk.removeYes": "取下",
   "info.bkMarkRemove": "書籤會從書中取下。",
   "info.bkRemoveYes": "這一頁不再有標記。",
+  "bk.shapeAll": "全部樣式",
   "bk.shape.tail": "燕尾",
   "bk.shape.tip": "簡潔尖頭",
   "bk.shape.waves": "波浪",

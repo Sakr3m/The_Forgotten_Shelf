@@ -67,6 +67,7 @@ window.TFS_I18N.strings["ko"] = {
   "bk.removeYes": "빼기",
   "info.bkMarkRemove": "책갈피가 책에서 빠집니다.",
   "info.bkRemoveYes": "페이지에 표시가 남지 않습니다.",
+  "bk.shapeAll": "모든 모양",
   "bk.shape.tail": "제비꼬리",
   "bk.shape.tip": "단순한 뾰족 끝",
   "bk.shape.waves": "물결",

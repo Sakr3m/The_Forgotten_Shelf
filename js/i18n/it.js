@@ -67,6 +67,7 @@ window.TFS_I18N.strings["it"] = {
   "bk.removeYes": "Togli",
   "info.bkMarkRemove": "Il segnalibro lascia il libro.",
   "info.bkRemoveYes": "La pagina torna libera dal segno.",
+  "bk.shapeAll": "Tutte le forme",
   "bk.shape.tail": "Coda di rondine",
   "bk.shape.tip": "Punta semplice",
   "bk.shape.waves": "A onde",

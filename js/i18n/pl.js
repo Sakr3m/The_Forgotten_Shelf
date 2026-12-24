@@ -67,6 +67,7 @@ window.TFS_I18N.strings["pl"] = {
   "bk.removeYes": "Usuń",
   "info.bkMarkRemove": "Zakładka znika z książki.",
   "info.bkRemoveYes": "Strona zostaje bez znaku.",
+  "bk.shapeAll": "Wszystkie kształty",
   "bk.shape.tail": "Jaskółczy ogon",
   "bk.shape.tip": "Prosty czubek",
   "bk.shape.waves": "Falowana",

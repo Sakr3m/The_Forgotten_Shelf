@@ -67,6 +67,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "bk.removeYes": "取下",
   "info.bkMarkRemove": "书签会从书中取下。",
   "info.bkRemoveYes": "这一页不再有标记。",
+  "bk.shapeAll": "全部样式",
   "bk.shape.tail": "燕尾",
   "bk.shape.tip": "简洁尖头",
   "bk.shape.waves": "波浪",

@@ -248,12 +248,12 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   top: -3.125vw;   /* sporge di 50 px sopra il libro (60 sopra la pagina) */
   left: 0.52083vw; /* 10 px dalla costola */
   width: 1.04167vw;
-  height: calc(100% - 0.78125vw); /* 735 px (col libro alto 770): 15 meno del foglio */
+  height: calc(100% - 0.65104vw); /* 737,5 px (col libro alto 770): 12,5 meno del foglio */
 }
 .bk__ribbon--left { left: auto; right: 1.04167vw; }
 /* il foglio di sinistra è alto 2 px in più e comincia 1 px prima: stessa punta e stessa lunghezza di quello di destra */
 .bk__inside .bk__ribbon,
-.bk__face--back .bk__ribbon { top: -3.07292vw; height: calc(100% - 0.88542vw); }
+.bk__face--back .bk__ribbon { top: -3.07292vw; height: calc(100% - 0.75521vw); }
 
 .bk__mark {
   top: -2.60417vw; /* 50 px */
@@ -278,8 +278,8 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 /* sdraiato nella pagina: lungo 460 px, da 40 px dalla costola fino a 50 px fuori dal libro */
 .bk__book.is-zoom .bk__ribbon {
   top: 0.78125vw;  /* 15 px */
-  left: 2.08333vw;   /* 40 px */
-  width: 23.95833vw; /* 460 px */
+  left: 1.95313vw;   /* 37,5 px */
+  width: 24.08854vw; /* 462,5 px */
   height: 1.04167vw;
 }
 .bk__book.is-zoom .bk__ribbon--left { left: -3.59375vw; right: auto; } /* -69 px: la punta sporge di 50 come a destra */
@@ -292,7 +292,10 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__tab:focus-visible { outline: 2px solid var(--t-bright); }
 
 /* il disegno: stoffa del colore scelto, filetto del colore dei fregi (scuro sulle tinte chiare) */
-.bk__shape { display: block; width: 100%; height: 100%; overflow: hidden; }
+/* il disegno è tagliato solo in lunghezza: di lato i fregi possono uscire dai 20 px del nastro */
+.bk__shape { display: block; width: 100%; height: 100%; overflow: visible; }
+.bk__shape--v { clip-path: inset(0 -1.04167vw); }
+.bk__shape--h { clip-path: inset(-1.04167vw 0); }
 .bk__ribbon .bk__shape,
 .bk__mark .bk__shape,
 .bk__tab .bk__shape { opacity: var(--bm-op, 1); }
@@ -303,15 +306,18 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__thread { fill: none; stroke: var(--bm-edge); stroke-width: 2; }
 .bk__metal { fill: var(--bm-edge); stroke: var(--bm-edge); stroke-width: 2; }
 .bk__hole { fill: #08080b; stroke: var(--bm-edge); stroke-width: 2; }
+.bk__link { fill: none; stroke: var(--bm-edge); stroke-width: 3; }
+.bk__shine { fill: var(--bm); }
+.bk__slit { stroke: #08080b; stroke-width: 1.5; }
 .bk__cord-edge { fill: none; stroke: var(--bm-edge); stroke-width: 8; }
 .bk__cord { fill: none; stroke: var(--bm); stroke-width: 4; }
 
 /* la X alla base del nastro: un segno da 10 px, senza cerchio, che compare solo col mouse sul segnalibro (ribbons.js).
-   La zona che si preme resta di 20 px, a 15 px dalla fine. È sorella del nastro, con z-index: sta sopra il pulsante che volta pagina */
+   La zona che si preme resta di 20 px, a 15 px dalla fine del nastro. È sorella del nastro, con z-index: sta sopra il pulsante che volta pagina */
 .bk__knob {
   position: absolute;
   z-index: 1;
-  top: calc(100% - 5.72917vw);
+  top: calc(100% - 5.59896vw);
   left: 0.52083vw;
   width: 1.04167vw;
   height: 1.04167vw;
@@ -332,8 +338,8 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__knob svg { width: 0.52083vw; height: 0.52083vw; fill: none; stroke: var(--bm-edge); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8)); }
 @media (hover: none) { .bk__knob { opacity: 1; } } /* sui telefoni non c'è il mouse: resta visibile */
 .bk__knob--left { left: auto; right: 1.04167vw; }
-.bk__book.is-zoom .bk__knob { top: 0.78125vw; left: 2.86458vw; right: auto; } /* 55 px */
-.bk__book.is-zoom .bk__knob--left { left: 18.54167vw; }                        /* 356 px: la base è a destra */
+.bk__book.is-zoom .bk__knob { top: 0.78125vw; left: 2.73438vw; right: auto; } /* 52,5 px */
+.bk__book.is-zoom .bk__knob--left { left: 18.67188vw; }                        /* 358,5 px: la base è a destra */
 
 @media (prefers-reduced-motion: reduce) {
   .bk__add,

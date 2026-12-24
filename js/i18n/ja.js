@@ -67,6 +67,7 @@ window.TFS_I18N.strings["ja"] = {
   "bk.removeYes": "外す",
   "info.bkMarkRemove": "しおりを本から外します。",
   "info.bkRemoveYes": "ページの目印がなくなります。",
+  "bk.shapeAll": "すべての形",
   "bk.shape.tail": "燕尾",
   "bk.shape.tip": "シンプルな剣先",
   "bk.shape.waves": "波形",

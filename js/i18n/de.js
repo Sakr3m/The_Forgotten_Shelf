@@ -67,6 +67,7 @@ window.TFS_I18N.strings["de"] = {
   "bk.removeYes": "Entfernen",
   "info.bkMarkRemove": "Das Lesezeichen verlässt das Buch.",
   "info.bkRemoveYes": "Die Seite bleibt ohne Markierung.",
+  "bk.shapeAll": "Alle Formen",
   "bk.shape.tail": "Schwalbenschwanz",
   "bk.shape.tip": "Einfache Spitze",
   "bk.shape.waves": "Gewellt",
