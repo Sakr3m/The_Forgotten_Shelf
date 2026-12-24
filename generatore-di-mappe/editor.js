@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", gen: null };
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
@@ -173,7 +173,7 @@
     try {
       var o = JSON.parse(localStorage.getItem(KEY + "-opts"));
       Object.keys(opts).forEach(function (k) { if (o && typeof o[k] === "string") opts[k] = o[k]; });
-      if (!opts.styleSet) opts.style = "parch"; // chi non ha mai scelto la tipologia parte da quella di base
+      if (!opts.styleSet) opts.style = "color"; // chi non ha mai scelto la tipologia parte da quella di base
       if (+opts.textSize >= 200) opts.textSize = "250"; // le vecchie tacche 200 e 400
       if (window.TFS_SIZEBAR.STEPS.indexOf(+opts.textSize) < 0) opts.textSize = "25"; // prima erano tre lettere
       if (!F.valid(opts.font)) opts.font = F.DEFAULT;

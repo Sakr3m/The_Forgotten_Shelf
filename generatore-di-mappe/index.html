@@ -12,20 +12,20 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261229zladk">
-  <link rel="stylesheet" href="../css/base.css?v=20261229zladk">
-  <link rel="stylesheet" href="../css/home.css?v=20261229zladk">
-  <link rel="stylesheet" href="../css/lang.css?v=20261229zladk">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261229zladk">
-  <link rel="stylesheet" href="../css/info.css?v=20261229zladk">
-  <link rel="stylesheet" href="../css/size-bar.css?v=20261229zladk">
-  <link rel="stylesheet" href="../css/footer.css?v=20261229zladk">
-  <link rel="stylesheet" href="../css/music.css?v=20261229zladk">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261229zladk">
-  <link rel="stylesheet" href="../css/steam.css?v=20261229zladk">
-  <link rel="stylesheet" href="../css/page.css?v=20261229zladk">
-  <link rel="stylesheet" href="../css/bench.css?v=20261229zladk">
-  <link rel="stylesheet" href="style.css?v=20261229zladk">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261229zladn">
+  <link rel="stylesheet" href="../css/base.css?v=20261229zladn">
+  <link rel="stylesheet" href="../css/home.css?v=20261229zladn">
+  <link rel="stylesheet" href="../css/lang.css?v=20261229zladn">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261229zladn">
+  <link rel="stylesheet" href="../css/info.css?v=20261229zladn">
+  <link rel="stylesheet" href="../css/size-bar.css?v=20261229zladn">
+  <link rel="stylesheet" href="../css/footer.css?v=20261229zladn">
+  <link rel="stylesheet" href="../css/music.css?v=20261229zladn">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261229zladn">
+  <link rel="stylesheet" href="../css/steam.css?v=20261229zladn">
+  <link rel="stylesheet" href="../css/page.css?v=20261229zladn">
+  <link rel="stylesheet" href="../css/bench.css?v=20261229zladn">
+  <link rel="stylesheet" href="style.css?v=20261229zladn">
 </head>
 <body data-shell="game" data-theme="pure">
   <!-- il colore scelto in Personalizzazione, subito, prima che la pagina si disegni (senza data-theme vale l'oro) -->
@@ -37,7 +37,7 @@
       else if (tfsColor === "ivory") document.body.setAttribute("data-theme", "white");
     } catch (e) { /* niente */ }
   </script>
-  <script src="../js/shell.js?v=20261229zladk"></script>
+  <script src="../js/shell.js?v=20261229zladn"></script>
 
   <main class="scene page mg" id="page">
     <!-- Benvenuto: il titolo della pagina (anche titolo della scheda del browser, js/page.js; sulla pagina si vede scritto dalle rune) e il solito "Clicca per entrare" -->
@@ -81,31 +81,30 @@
         <p class="mg__opt-title" data-i18n="mg.rules"></p>
         <div class="mg__rulebox" id="mg-rule-sea">
           <p class="mg__rulet"><label for="mg-r-sea" data-i18n="mg.ruleSea"></label> <span class="mg__rulev"></span></p>
-          <input class="sizebar__range" type="range" id="mg-r-sea" data-rule="sea" min="-2" max="2" step="1">
+          <input class="sizebar__range" type="range" id="mg-r-sea" data-rule="sea" min="-4" max="4" step="1">
         </div>
         <div class="mg__rulebox" id="mg-rule-mount">
           <p class="mg__rulet"><label for="mg-r-mount" data-i18n="mg.ruleMount"></label> <span class="mg__rulev"></span></p>
-          <input class="sizebar__range" type="range" id="mg-r-mount" data-rule="mount" min="-2" max="2" step="1">
+          <input class="sizebar__range" type="range" id="mg-r-mount" data-rule="mount" min="-4" max="4" step="1">
         </div>
         <div class="mg__rulebox" id="mg-rule-wood">
           <p class="mg__rulet"><label for="mg-r-wood" data-i18n="mg.ruleWood"></label> <span class="mg__rulev"></span></p>
-          <input class="sizebar__range" type="range" id="mg-r-wood" data-rule="wood" min="-2" max="2" step="1">
+          <input class="sizebar__range" type="range" id="mg-r-wood" data-rule="wood" min="-4" max="4" step="1">
         </div>
         <div class="mg__rulebox" id="mg-rule-town">
           <p class="mg__rulet"><label for="mg-r-town" data-i18n="mg.ruleTown"></label> <span class="mg__rulev"></span></p>
-          <input class="sizebar__range" type="range" id="mg-r-town" data-rule="town" min="-2" max="2" step="1">
+          <input class="sizebar__range" type="range" id="mg-r-town" data-rule="town" min="-4" max="4" step="1">
         </div>
         <div class="mg__rulebox" id="mg-rule-clim">
           <p class="mg__rulet"><label for="mg-r-clim" data-i18n="mg.ruleClim"></label> <span class="mg__rulev"></span></p>
-          <input class="sizebar__range" type="range" id="mg-r-clim" data-rule="clim" min="-2" max="2" step="1">
+          <input class="sizebar__range" type="range" id="mg-r-clim" data-rule="clim" min="-4" max="4" step="1">
         </div>
         <div class="mg__sep"></div>
-        <p class="mg__opt-title"><label for="mg-code" data-i18n="mg.code"></label></p>
-        <input class="mg__code" id="mg-code" type="text" maxlength="24" autocomplete="off" spellcheck="false">
-        <div class="mg__pals">
+        <div class="mg__codehead">
+          <p class="mg__opt-title"><label for="mg-code" data-i18n="mg.code"></label></p>
           <button class="mg__pal" type="button" id="mg-code-copy" data-i18n-label="mg.codeCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button>
-          <button class="mg__pal" type="button" id="mg-code-load" data-i18n-label="mg.codeLoad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 7"/></svg></button>
         </div>
+        <input class="mg__code" id="mg-code" type="text" maxlength="24" autocomplete="off" spellcheck="false">
         <p class="mg__value" id="mg-code-said" aria-live="polite"></p>
       </div>
     </div>
@@ -113,10 +112,10 @@
       <button class="mg__gen" type="button" id="mg-edit" data-i18n="mg.edit">Edit</button>
       <p class="mg__opt-title" id="mg-t-style" data-i18n="mg.style"></p>
       <div class="mg__pals" data-opt="style" role="radiogroup" aria-labelledby="mg-t-style">
+        <button class="mg__pal" type="button" role="radio" data-value="color" data-i18n-label="mg.color"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#8fb06a" stroke="none"/></svg></button>
         <button class="mg__pal" type="button" role="radio" data-value="parch" data-i18n-label="mg.parch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#e4d1a8" stroke="none"/></svg></button>
         <button class="mg__pal" type="button" role="radio" data-value="ink" data-i18n-label="mg.ink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#ffffff" stroke="#111111" stroke-width="3"/></svg></button>
         <button class="mg__pal" type="button" role="radio" data-value="night" data-i18n-label="mg.night"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#2a2618" stroke="none"/></svg></button>
-        <button class="mg__pal" type="button" role="radio" data-value="color" data-i18n-label="mg.color"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#8fb06a" stroke="none"/></svg></button>
       </div>
       <p class="mg__value"></p>
       <div class="mg__sep"></div>
@@ -316,46 +315,46 @@
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261229zladk"></script>
-  <script src="../js/transition.js?v=20261229zladk"></script>
-  <script src="../js/i18n.js?v=20261229zladk"></script>
-  <script src="../js/lang.js?v=20261229zladk"></script>
-  <script src="../js/config.js?v=20261229zladk"></script>
-  <script src="../js/device.js?v=20261229zladk"></script>
-  <script src="../js/page.js?v=20261229zladk"></script>
-  <script src="../js/round-links.js?v=20261229zladk"></script>
-  <script src="../js/music.js?v=20261229zladk"></script>
-  <script src="../js/overlay.js?v=20261229zladk"></script>
-  <script src="../js/timeline.js?v=20261229zladk"></script>
-  <script src="../js/steam.js?v=20261229zladk"></script>
-  <script src="../js/size-bar.js?v=20261229zladk"></script>
-  <script src="../js/store.js?v=20261229zladk"></script>
-  <script src="biomes.js?v=20261229zladk"></script>
-  <script src="terrain.js?v=20261229zladk"></script>
-  <script src="stamps.js?v=20261229zladk"></script>
-  <script src="layers.js?v=20261229zladk"></script>
-  <script src="region.js?v=20261229zladk"></script>
-  <script src="town.js?v=20261229zladk"></script>
-  <script src="fonts.js?v=20261229zladk"></script>
-  <script src="render.js?v=20261229zladk"></script>
-  <script src="painted.js?v=20261229zladk"></script>
-  <script src="painted-stamps.js?v=20261229zladk"></script>
-  <script src="brush.js?v=20261229zladk"></script>
-  <script src="rivers.js?v=20261229zladk"></script>
-  <script src="regions.js?v=20261229zladk"></script>
-  <script src="lettering.js?v=20261229zladk"></script>
-  <script src="decor.js?v=20261229zladk"></script>
-  <script src="paths.js?v=20261229zladk"></script>
-  <script src="variants.js?v=20261229zladk"></script>
-  <script src="icons.js?v=20261229zladk"></script>
-  <script src="editor.js?v=20261229zladk"></script>
-  <script src="select.js?v=20261229zladk"></script>
-  <script src="transform.js?v=20261229zladk"></script>
-  <script src="looks.js?v=20261229zladk"></script>
-  <script src="places.js?v=20261229zladk"></script>
-  <script src="rules.js?v=20261229zladk"></script>
-  <script src="intro.js?v=20261229zladk"></script>
-  <script src="info-tips.js?v=20261229zladk"></script>
-  <script src="../js/info.js?v=20261229zladk"></script>
+  <script src="../js/fonts.js?v=20261229zladn"></script>
+  <script src="../js/transition.js?v=20261229zladn"></script>
+  <script src="../js/i18n.js?v=20261229zladn"></script>
+  <script src="../js/lang.js?v=20261229zladn"></script>
+  <script src="../js/config.js?v=20261229zladn"></script>
+  <script src="../js/device.js?v=20261229zladn"></script>
+  <script src="../js/page.js?v=20261229zladn"></script>
+  <script src="../js/round-links.js?v=20261229zladn"></script>
+  <script src="../js/music.js?v=20261229zladn"></script>
+  <script src="../js/overlay.js?v=20261229zladn"></script>
+  <script src="../js/timeline.js?v=20261229zladn"></script>
+  <script src="../js/steam.js?v=20261229zladn"></script>
+  <script src="../js/size-bar.js?v=20261229zladn"></script>
+  <script src="../js/store.js?v=20261229zladn"></script>
+  <script src="biomes.js?v=20261229zladn"></script>
+  <script src="terrain.js?v=20261229zladn"></script>
+  <script src="stamps.js?v=20261229zladn"></script>
+  <script src="layers.js?v=20261229zladn"></script>
+  <script src="region.js?v=20261229zladn"></script>
+  <script src="town.js?v=20261229zladn"></script>
+  <script src="fonts.js?v=20261229zladn"></script>
+  <script src="render.js?v=20261229zladn"></script>
+  <script src="painted.js?v=20261229zladn"></script>
+  <script src="painted-stamps.js?v=20261229zladn"></script>
+  <script src="brush.js?v=20261229zladn"></script>
+  <script src="rivers.js?v=20261229zladn"></script>
+  <script src="regions.js?v=20261229zladn"></script>
+  <script src="lettering.js?v=20261229zladn"></script>
+  <script src="decor.js?v=20261229zladn"></script>
+  <script src="paths.js?v=20261229zladn"></script>
+  <script src="variants.js?v=20261229zladn"></script>
+  <script src="icons.js?v=20261229zladn"></script>
+  <script src="editor.js?v=20261229zladn"></script>
+  <script src="select.js?v=20261229zladn"></script>
+  <script src="transform.js?v=20261229zladn"></script>
+  <script src="looks.js?v=20261229zladn"></script>
+  <script src="places.js?v=20261229zladn"></script>
+  <script src="rules.js?v=20261229zladn"></script>
+  <script src="intro.js?v=20261229zladn"></script>
+  <script src="info-tips.js?v=20261229zladn"></script>
+  <script src="../js/info.js?v=20261229zladn"></script>
 </body>
 </html>

@@ -17,23 +17,24 @@
   function gen() { return M.rules(api.opts().gen); }
   function mapCode() {
     var o = api.opts(), g = gen();
-    return "TFS-" + SHAPES.indexOf(o.shape) + TYPES.indexOf(o.type) + M.CONTENTS.indexOf(o.content) + "-" +
-      (api.seed() >>> 0).toString(36).toUpperCase() + "-" + M.RULES.map(function (k) { return g[k] + 2; }).join("");
+    return "TFS9-" + SHAPES.indexOf(o.shape) + TYPES.indexOf(o.type) + M.CONTENTS.indexOf(o.content) + "-" +
+      (api.seed() >>> 0).toString(36).toUpperCase() + "-" + M.RULES.map(function (k) { return g[k] * 2 + 4; }).join("");
   }
   function readCode(text) {
-    var m = /^\s*TFS-([0-2])([0-3])([0-3])-([0-9A-Z]{1,7})-([0-4]{5})\s*$/i.exec(text);
-    if (!m) return null;
+    // TFS9: nove livelli (cifre 0-8). I codici di prima (TFS, cifre 0-4) si leggono ancora
+    var m = /^\s*TFS(9?)-([0-2])([0-3])([0-3])-([0-9A-Z]{1,7})-([0-8]{5})\s*$/i.exec(text);
+    if (!m || (!m[1] && /[5-8]/.test(m[6]))) return null;
     var rule = {};
-    M.RULES.forEach(function (k, i) { rule[k] = +m[5][i] - 2; });
-    return { seed: parseInt(m[4], 36), change: { shape: SHAPES[+m[1]], type: TYPES[+m[2]], content: M.CONTENTS[+m[3]], gen: rule } };
+    M.RULES.forEach(function (k, i) { rule[k] = m[1] ? (+m[6][i] - 4) / 2 : +m[6][i] - 2; });
+    return { seed: parseInt(m[5], 36), change: { shape: SHAPES[+m[2]], type: TYPES[+m[3]], content: M.CONTENTS[+m[4]], gen: rule } };
   }
 
   function show() {
     var g = gen();
     sliders.forEach(function (s) {
       var k = s.getAttribute("data-rule");
-      s.value = String(g[k]);
-      s.parentNode.querySelector(".mg__rulev").textContent = api.text("mg.level." + (g[k] + 2));
+      s.value = String(g[k] * 2);
+      s.parentNode.querySelector(".mg__rulev").textContent = api.text("mg.level." + (g[k] * 2 + 4));
     });
     if (document.activeElement !== code && api.seed() !== undefined) code.value = mapCode();
   }
@@ -63,12 +64,12 @@
   sliders.forEach(function (s) {
     var k = s.getAttribute("data-rule");
     s.addEventListener("input", function () {
-      s.parentNode.querySelector(".mg__rulev").textContent = api.text("mg.level." + (+s.value + 2));
+      s.parentNode.querySelector(".mg__rulev").textContent = api.text("mg.level." + (+s.value + 4));
     });
     // lasciando il cursore la stessa mappa si rifà con la regola nuova: si vede subito che cosa cambia
     s.addEventListener("change", function () {
       var next = gen(), before = api.opts().gen;
-      next[k] = +s.value;
+      next[k] = +s.value / 2;
       api.opts().gen = next;
       api.keep();
       if (api.seed() !== undefined) api.regenerate(api.seed(), {}, show);
@@ -90,7 +91,8 @@
     code.blur();
     api.regenerate(found.seed, found.change, show);
   }
-  document.getElementById("mg-code-load").addEventListener("click", load);
+  // un codice si usa incollandolo nel riquadro, o scrivendolo e premendo Invio
   code.addEventListener("keydown", function (e) { if (e.key === "Enter") load(); });
+  code.addEventListener("paste", function () { window.setTimeout(load, 0); });
   document.addEventListener("mg:map", function () { if (open) show(); });
 })();

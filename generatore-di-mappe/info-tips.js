@@ -46,7 +46,6 @@ window.TFS_INFO_TIPS = [
   ["#mg-rule-clim", "mgRuleClim", true],
   ["#mg-code", "mgCode", true],
   ["#mg-code-copy", "mgCodeCopy", true],
-  ["#mg-code-load", "mgCodeLoad", true],
   ["[data-var=\"river:plain\"]", "mgvRiverPlain", true],
   ["[data-var=\"river:delta\"]", "mgvRiverDelta", true],
   ["[data-var=\"river:lake\"]", "mgvRiverLake", true],

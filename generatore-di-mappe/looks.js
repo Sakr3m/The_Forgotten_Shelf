@@ -13,17 +13,22 @@
 
   function close() {
     window.clearTimeout(closing);
-    if (open) { open.menu.hidden = true; open.button.setAttribute("aria-expanded", "false"); open = null; }
+    if (!open) return;
+    open.button.setAttribute("aria-expanded", "false");
+    open.shut();
+    open = null;
   }
   function later() { window.clearTimeout(closing); closing = window.setTimeout(close, 300); }
 
   // items: [valore, chiave del testo, disegno, classe in più]
-  function popup(id, button, items, state, choose) {
+  // fan: { title } e il menu è un ventaglio di pallini che esce da dietro il pulsante (senza, è una griglia accanto)
+  function popup(id, button, items, state, choose, fan) {
     var menu = page.appendChild(document.createElement("div"));
     menu.id = id;
-    menu.className = "mg__fly mg__vars mg__pop";
+    menu.className = fan ? "mg__artfan" : "mg__fly mg__vars mg__pop";
     menu.hidden = true;
-    menu.style.gridTemplateColumns = "repeat(" + Math.min(4, items.length) + ", calc(100 * var(--v)))";
+    if (!fan) menu.style.gridTemplateColumns = "repeat(" + Math.min(4, items.length) + ", calc(100 * var(--v)))";
+    var said = fan && button.parentNode.nextElementSibling, before = "", gone = 0;
     items.forEach(function (it) {
       var b = menu.appendChild(document.createElement("button"));
       b.type = "button";
@@ -34,8 +39,14 @@
       b.addEventListener("click", function (e) {
         e.stopPropagation();
         choose(it[0]);
+        if (fan) return close();
         if (open) paint();
       });
+      // nel ventaglio i pallini non hanno scritte: il nome compare sotto la fila, come per i colori della pagina
+      if (fan) {
+        b.addEventListener("mouseenter", function () { said.textContent = E.text(it[1]); });
+        b.addEventListener("mouseleave", function () { said.textContent = before; });
+      }
     });
     function paint() {
       Array.prototype.forEach.call(menu.children, function (b) {
@@ -43,22 +54,43 @@
         b.setAttribute("aria-pressed", s.on ? "true" : "false");
         b.setAttribute("data-state", s.level || 0);
         b.querySelector(".mg__lbl").textContent = s.name || E.text(b.getAttribute("data-i18n-label"));
+        if (fan) b.setAttribute("aria-label", E.text(b.getAttribute("data-i18n-label")));
       });
     }
     function show() {
       window.clearTimeout(closing);
       if (open && open.menu !== menu) close();
-      open = { menu: menu, button: button };
+      var was = open;
       E.closeFlyouts();
+      open = { menu: menu, button: button, shut: shut };
+      window.clearTimeout(gone);
+      if (fan && !was) before = said.textContent;
       menu.hidden = false;
       button.setAttribute("aria-expanded", "true");
       paint();
       var at = button.getBoundingClientRect();
+      if (fan) {
+        menu.style.left = at.left + "px";
+        menu.style.top = at.top + "px";
+        // si apre verso il centro della pagina
+        menu.style.setProperty("--dir", at.left + at.width / 2 > window.innerWidth / 2 ? "-1" : "1");
+        void menu.offsetWidth; // così l'apertura si vede muovere
+        menu.classList.add("is-open");
+        fan.title.classList.add("is-back");
+        return;
+      }
       // si apre sempre verso la mappa: a sinistra se il pulsante sta nella metà destra, e viceversa
       var x = at.left + at.width / 2 > window.innerWidth / 2 ? at.left - menu.offsetWidth - 5 : at.right + 5;
       var y = at.top + at.height / 2 - menu.offsetHeight / 2;
       menu.style.left = Math.round(Math.max(30, Math.min(x, window.innerWidth - 30 - menu.offsetWidth))) + "px";
       menu.style.top = Math.round(Math.max(30, Math.min(y, window.innerHeight - 30 - menu.offsetHeight))) + "px";
+    }
+    function shut() {
+      if (!fan) { menu.hidden = true; return; }
+      menu.classList.remove("is-open");
+      fan.title.classList.remove("is-back");
+      said.textContent = before;
+      gone = window.setTimeout(function () { menu.hidden = true; }, 250);
     }
     button.setAttribute("aria-expanded", "false");
     [button, menu].forEach(function (el) {
@@ -72,7 +104,7 @@
       el.addEventListener("mouseleave", later);
       el.addEventListener("focusout", later);
     });
-    button.addEventListener("click", show);
+    button.addEventListener("click", function () { window.setTimeout(show, 0); });
     return { show: show, paint: paint };
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
@@ -92,14 +124,15 @@
     if (key && !stay) hide = window.setTimeout(function () { toast.hidden = true; }, 2500);
   };
 
-  // gli stili d'artista escono dal pallino "A colori"
+  // gli stili d'artista escono a ventaglio dal pallino "A colori"
   var color = document.querySelector('[data-opt="style"] [data-value="color"]');
   popup("mg-arts", color, [
     ["painted", "mg.artPainted", DOT("#8fb06a")],
     ["water", "mg.artWater", DOT("#cfe0d2", "#8fb0c0")],
     ["atlas", "mg.artAtlas", DOT("#c9a566", "#7a5a2c")],
     ["engrave", "mg.artEngrave", DOT("#f1e6cc", "#2a2018")]
-  ], function (v) { return { on: E.opts().style === "color" && E.opts().art === v }; }, function (v) { E.setArt(v); });
+  ], function (v) { return { on: E.opts().style === "color" && E.opts().art === v }; }, function (v) { E.setArt(v); },
+    { title: document.getElementById("mg-t-style") });
 
   // l'immagine da scaricare, in tre grandezze
   function pixels(size) {

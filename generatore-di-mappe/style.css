@@ -612,3 +612,26 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__trail { position: absolute; left: 15px; top: 15px; z-index: 6; }
 .mg__trailback { cursor: pointer; padding: calc(5 * var(--v)) calc(20 * var(--v)); background: #0d0c10; border: 2px solid var(--t-edge); color: var(--t-bright);
   font: 700 calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--serif); }
+
+/* il copia sta accanto al titolo del codice mappa (rules.js) */
+.mg__codehead { display: flex; align-items: center; justify-content: center; gap: calc(15 * var(--v)); }
+.mg__codehead > .mg__opt-title { margin: 0; }
+
+/* gli stili d'artista a ventaglio attorno al pallino "A colori" (looks.js): pallini da 50 che escono da dietro di lui */
+.mg__artfan { position: fixed; z-index: 8; width: calc(50 * var(--v)); height: calc(50 * var(--v)); pointer-events: none; --fan: 0; --dir: -1; }
+.mg__artfan[hidden] { display: none; }
+.mg__artfan.is-open { --fan: 1; }
+.mg__artfan .mg__pal { position: absolute; top: 0; left: 0; background: #000; pointer-events: auto; opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.mg__artfan.is-open .mg__pal { opacity: 0.8; }
+.mg__artfan.is-open .mg__pal[aria-pressed="true"], .mg__artfan.is-open .mg__pal:hover, .mg__artfan.is-open .mg__pal:focus-visible { opacity: 1; border-color: #ffffff; }
+.mg__artfan:not(.is-open) .mg__pal { pointer-events: none; }
+.mg__artfan .mg__lbl { display: none; }
+.mg__artfan [data-pick="painted"] { transform: translate(calc(var(--fan) * var(--dir) * 75 * var(--v)), calc(var(--fan) * -90 * var(--v))); }
+.mg__artfan [data-pick="water"] { transform: translate(calc(var(--fan) * var(--dir) * 110 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
+.mg__artfan [data-pick="atlas"] { transform: translate(calc(var(--fan) * var(--dir) * 110 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
+.mg__artfan [data-pick="engrave"] { transform: translate(calc(var(--fan) * var(--dir) * 75 * var(--v)), calc(var(--fan) * 90 * var(--v))); }
+#mg-t-style { transition: opacity 0.25s ease; }
+#mg-t-style.is-back { opacity: 0.15; }
+/* tra il pallino e il ventaglio un appoggio invisibile: il mouse può attraversare il vuoto senza che si richiuda */
+.mg__artfan.is-open::before { content: ""; position: absolute; pointer-events: auto; top: calc(-90 * var(--v)); left: calc((var(--dir) - 1) * 75 * var(--v) + 40 * var(--v)); width: calc(115 * var(--v)); height: calc(230 * var(--v)); }

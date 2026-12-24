@@ -97,14 +97,18 @@ window.TFS_MAP = window.TFS_MAP || {};
   // gli insiemi di elementi: nessuno, solo naturali, solo artificiali, tutti
   M.CONTENTS = ["bare", "nature", "built", "full"];
 
-  // le regole di Genera: mare, monti, boschi, paesi e clima, ognuna da -2 a 2 (0 = come sempre)
+  // le regole di Genera: mare, monti, boschi, paesi e clima, ognuna da -2 a 2 a mezzi passi: nove livelli (0 = come sempre)
   M.RULES = ["sea", "mount", "wood", "town", "clim"];
   M.rules = function (g) {
     var out = {};
-    M.RULES.forEach(function (k) { out[k] = Math.max(-2, Math.min(2, Math.round((g && +g[k]) || 0))); });
+    M.RULES.forEach(function (k) { out[k] = Math.max(-2, Math.min(2, Math.round(((g && +g[k]) || 0) * 2) / 2)); });
     return out;
   };
-  var MORE = [0.2, 0.55, 1, 1.7, 2.7]; // quanto di più o di meno
+  var MORE = [0.2, 0.55, 1, 1.7, 2.7]; // quanto di più o di meno, ai passi interi
+  function more(v) { // i mezzi passi stanno a metà strada
+    var at = v + 2, low = Math.floor(at);
+    return at === low ? MORE[low] : (MORE[low] + MORE[low + 1]) / 2;
+  }
 
   M.generate = function (seed, shape, type, content, rules) {
     var gen = M.rules(rules);
@@ -191,7 +195,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   function decorate(w, fbm, r) {
     var dist = seaDistance(w);
     var nature = w.content !== "built", built = w.content !== "nature"; // quali elementi vanno messi
-    var gen = M.rules(w.gen), mount = MORE[gen.mount + 2], wood = MORE[gen.wood + 2], town = MORE[gen.town + 2];
+    var gen = M.rules(w.gen), mount = more(gen.mount), wood = more(gen.wood), town = more(gen.town);
     var climate = M.climate(w.seed, w.H, gen.clim, gen.wood); // le zone di neve e deserto (biomes.js): niente boschi sulla sabbia, le dune stanno lì
     function cellDist(px, py) { return dist[Math.round(py / CELL) * w.cols + Math.round(px / CELL)]; }
     function free(px, py, gap) {
