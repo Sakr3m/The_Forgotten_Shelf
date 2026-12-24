@@ -147,27 +147,6 @@
   ], function (v) { return { on: E.opts().style === "color" && E.opts().art === v }; }, function (v) { E.setArt(v); },
     { title: document.getElementById("mg-t-style") });
 
-  // l'immagine da scaricare, in tre grandezze
-  function pixels(size) {
-    var w = E.world(), long = Math.max(w.W, w.H), k = size === "k8" ? 7680 / long : size === "k4" ? 3840 / long : 2;
-    return { k: k, w: Math.round(w.W * k), h: Math.round(w.H * k) };
-  }
-  var sheet = icon('<path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01"/>');
-  var word = function (t) { return icon('<rect x="2" y="5" width="20" height="14"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">' + t + '</text>'); };
-  popup("mg-sizesout", document.getElementById("mg-png"), [
-    ["std", "mg.std", sheet], ["k4", "mg.k4", word("4K")], ["k8", "mg.k8", word("8K")]
-  ], function (v) {
-    var p = pixels(v);
-    return { name: E.text("mg." + v) + "\n" + p.w + " × " + p.h };
-  }, function (v) {
-    var p = pixels(v);
-    close();
-    M.say("mg.exportBusy", true);
-    window.setTimeout(function () { // prima si vede l'avviso, poi si dipinge
-      E.exportPng(p.k, function (ok) { M.say(ok ? "" : "mg.exportFail"); });
-    }, 60);
-  });
-
   // i livelli: ogni pallino gira tra libero, bloccato e nascosto (il terreno non si nasconde)
   var LAYER_ICONS = {
     land: '<path d="M4 9l5-5 8 2 3 7-6 7-8-2z"/>', stamps: '<path d="M3 17.5l6-11 4 7 2-3 6 7z"/>',

@@ -325,7 +325,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__rulet .mg__rulev { font-style: italic; color: var(--t-text); margin-left: calc(10 * var(--v)); }
 .mg__code { display: block; box-sizing: border-box; width: calc(310 * var(--v)); height: calc(50 * var(--v)); margin: calc(15 * var(--v)) auto 0; border: 2px solid var(--t-edge); background: transparent; color: var(--t-bright); font: 700 calc(20 * var(--v)) / 1 "Cormorant Garamond", var(--serif); letter-spacing: 0.1em; text-align: center; }
 .mg__code:focus-visible { outline: none; border-color: var(--t-light); }
-.mg__opts .mg__rulesbtn[aria-pressed="false"] { opacity: 0.55; }
+.mg__opts .mg__rulesbtn[aria-pressed="false"], .mg__opts #mg-png[aria-pressed="false"] { opacity: 0.55; }
 .mg__opt-title:has(+ .mg__look) { transition: opacity 0.25s ease; }
 .mg__opt-title:has(+ .mg__look .mg__palette.is-open) { opacity: 0.15; }
 /* lati scambiati: tutte le file si rovesciano, così chi stava all'esterno resta all'esterno */
@@ -428,7 +428,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 
 /* sotto Genera e Modifica il primo titolo, senza riga */
 /* il primo titolo di ogni colonna sta alla stessa distanza dal pulsante in alto (a sinistra è dentro la sua "pagina") */
-.mg__gen + .mg__opt-title, #mg-page-main > .mg__opt-title:first-child, #mg-page-rules > .mg__opt-title:first-child { margin-top: calc(20 * var(--v)); }
+.mg__gen + .mg__opt-title, #mg-page-main > .mg__opt-title:first-child, #mg-page-rules > .mg__opt-title:first-child, #mg-page-export > .mg__opt-title:first-child { margin-top: calc(20 * var(--v)); }
 
 /* domanda prima di buttare via i ritocchi */
 .mg__ask {

@@ -7,12 +7,10 @@
 
   var M = window.TFS_MAP, api = M.rulesApi;
   var SHAPES = ["wide", "square", "tall"], TYPES = ["continent", "peninsula", "island", "archipelago"];
-  var button = document.getElementById("mg-rules");
-  var column = document.querySelector(".mg__opts--left");
-  var main = document.getElementById("mg-page-main"), rules = document.getElementById("mg-page-rules");
+  var rules = document.getElementById("mg-page-rules");
   var code = document.getElementById("mg-code"), said = document.getElementById("mg-code-said");
   var sliders = Array.prototype.slice.call(rules.querySelectorAll("input[data-rule]"));
-  var open = false, busy = false, hush = 0;
+  var hush = 0;
 
   function gen() { return M.rules(api.opts().gen); }
   function mapCode() {
@@ -44,22 +42,8 @@
     hush = window.setTimeout(function () { said.textContent = ""; }, 2500);
   }
 
-  // le due schede si scambiano con una dissolvenza: 0,25 s in uscita e 0,25 s in entrata
-  button.addEventListener("click", function () {
-    if (busy) return;
-    busy = true;
-    open = !open;
-    button.setAttribute("aria-pressed", open ? "true" : "false");
-    column.classList.add("is-fading");
-    window.setTimeout(function () {
-      main.hidden = open;
-      rules.hidden = !open;
-      show();
-      void column.offsetWidth;
-      column.classList.remove("is-fading");
-      busy = false;
-    }, 250);
-  });
+  // la scheda si apre e si chiude in pages.js
+  document.addEventListener("mg:page", show);
 
   sliders.forEach(function (s) {
     var k = s.getAttribute("data-rule");
@@ -94,5 +78,5 @@
   // un codice si usa incollandolo nel riquadro, o scrivendolo e premendo Invio
   code.addEventListener("keydown", function (e) { if (e.key === "Enter") load(); });
   code.addEventListener("paste", function () { window.setTimeout(load, 0); });
-  document.addEventListener("mg:map", function () { if (open) show(); });
+  document.addEventListener("mg:map", function () { if (!rules.hidden) show(); });
 })();

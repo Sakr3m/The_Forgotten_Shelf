@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", lastWater: "w_sea", lastGround: "meadow", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", gen: null };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
   ["land", "sea", "water", "ground", "erase", "other"].forEach(function (k) { opts["size_" + k] = "m"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
@@ -404,6 +404,10 @@
   // il nome sotto i pallini; per il riquadro anche la grandezza in pixel dell'immagine che si scarica (l'immagine standard è il doppio della mappa)
   function nameOf(b) {
     var size = b.parentNode.getAttribute("data-opt") === "shape" && M.SHAPES[b.getAttribute("data-value")];
+    if (b.parentNode.getAttribute("data-opt") === "outSize" && world) {
+      var out = pixels(b.getAttribute("data-value"));
+      return t(b.getAttribute("data-i18n-label")) + " \u00b7 " + out.w + " \u00d7 " + out.h;
+    }
     return t(b.getAttribute("data-i18n-label")) + (size ? " (" + size[0] * 2 + " \u00d7 " + size[1] * 2 + ")" : "");
   }
 
@@ -743,8 +747,14 @@
     a.click();
     window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
   }
-  // l'immagine alla grandezza chiesta (k punti per unità di mappa); done dice se il dispositivo ce l'ha fatta
-  function exportPng(k, done) {
+  // le tre risoluzioni: lo standard è il doppio della mappa, 4K e 8K hanno il lato lungo fissato
+  function pixels(size) {
+    var long = Math.max(world.W, world.H), k = size === "k8" ? 7680 / long : size === "k4" ? 3840 / long : 2;
+    return { k: k, w: Math.round(world.W * k), h: Math.round(world.H * k) };
+  }
+  // l'immagine alla risoluzione e nel formato scelti; done dice se il dispositivo ce l'ha fatta
+  function exportImage(done) {
+    var k = pixels(opts.outSize).k, jpeg = opts.outType === "jpeg";
     closeName(true);
     var out = document.createElement("canvas");
     out.width = Math.round(world.W * k);
@@ -760,10 +770,10 @@
       if (!og.getImageData(out.width - 2, out.height - 2, 1, 1).data[3]) return failed();
       out.toBlob(function (blob) {
         if (!blob) return failed();
-        download(blob, "the-forgotten-shelf-map-" + out.width + "x" + out.height + ".png");
+        download(blob, "the-forgotten-shelf-map-" + out.width + "x" + out.height + (jpeg ? ".jpg" : ".png"));
         redraw();
         done(true);
-      }, "image/png");
+      }, jpeg ? "image/jpeg" : "image/png", 0.92);
     } catch (e) { failed(); }
   }
   document.getElementById("mg-save").addEventListener("click", function () {
@@ -1280,7 +1290,7 @@
   window.TFS_MAP_ED = {
     canvas: canvas, point: point, snapshot: snapshot, save: save, redraw: redraw,
     world: function () { return world; },
-    opts: function () { return opts; }, text: t, exportPng: exportPng,
+    opts: function () { return opts; }, text: t, exportImage: exportImage,
     editing: function () { return editing && !!world; }, enter: enter, back: back, flush: flush,
     depth: function () { return trail.length; },
     closeFlyouts: function () { closeFlyouts(); },
