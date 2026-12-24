@@ -10,7 +10,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   // strumento -> [valore, chiave del nome, chiave della nuvoletta, disegno]; il primo è quello di partenza
   M.VARIANTS = {
     land: [
-      ["jagged", "vJagged", '<path d="M4 9l3-1 1-4 4 3 5-3 0 5 4 2-4 3 2 6-6-2-3 4-2-5-5 0 2-4z"/>'],
+      ["jagged", "vJagged", '<path d="M4 8l3-1 1-4 4 3 5-3 0 5 4 2-4 3 2 6-6-2-3 4-2-5-5 0 2-4z"/>'],
       ["round", "vRound", ROUND],
       ["rocks", "vRocks", '<path d="M3 8l5-4 7 2 1 6-6 4-6-3zM16 18l2-3 3 3zM10 21l2-2 2 2zM19 11l2-2 1 3z"/>']],
     sea: [

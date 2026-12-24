@@ -58,9 +58,9 @@
     '<a class="round-link round-link--info is-disabled" id="info" role="button" aria-disabled="true" data-i18n-label="info.label">',
     '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true">',
     '<g class="info__letter">',
-    '<circle class="info__dot" cx="12.4" cy="5" r="1.9"/>',
-    '<path d="M9.4 9.4h3v9.6"/>',
-    '<path d="M8.9 19h7"/>',
+    '<circle class="info__dot" cx="12" cy="6" r="1.9"/>',
+    '<path d="M9 10.4h3v9.6"/>',
+    '<path d="M8.5 20h7"/>',
     '</g>',
     '<g class="info__bulb">', // al passaggio del mouse la "i" diventa una lampadina (css/round-links.css)
     '<path d="M3 12h1m8-9v1m8 8h1M5.6 5.6l.7.7m12.1-.7l-.7.7"/>',

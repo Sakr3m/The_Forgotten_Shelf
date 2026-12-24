@@ -23,6 +23,7 @@ window.TFS_INFO_TIPS = [
   ["#mg-fancolor", "mgPageColor", true],
   ["#mg-side", "mgSide", true],
   ["#mg-compass", "mgCompass", true],
+  ["#mg-rose", "mgCompass", true],
   ["[data-value=\"realm\"]", "mgRealm", true],
   ["#mg-decor", "mgDecor", true],
   ["#mg-decos [data-deco=\"title\"]", "mgDTitle", true],

@@ -165,8 +165,8 @@
 
   // i livelli: ogni pallino gira tra libero, bloccato e nascosto (il terreno non si nasconde)
   var LAYER_ICONS = {
-    land: '<path d="M4 9l5-5 8 2 3 7-6 7-8-2z"/>', stamps: '<path d="M3 19l6-11 4 7 2-3 6 7z"/>',
-    rivers: '<path d="M7 3c6 4-3 7 3 10s-2 6 3 8M13 3c6 4-2 7 4 10s-2 6 2 8"/>', roads: '<path d="M5 21C5 12 19 13 19 3" stroke-dasharray="3 3"/>',
+    land: '<path d="M4 9l5-5 8 2 3 7-6 7-8-2z"/>', stamps: '<path d="M3 17.5l6-11 4 7 2-3 6 7z"/>',
+    rivers: '<path d="M6 3c6 4-3 7 3 10s-2 6 3 8M12 3c6 4-2 7 4 10s-2 6 2 8"/>', roads: '<path d="M5 21C5 12 19 13 19 3" stroke-dasharray="3 3"/>',
     names: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>', realms: '<path d="M6 21V4M6 5h12l-3 4 3 4H6"/>'
   };
   var layersBtn = document.getElementById("mg-layers");

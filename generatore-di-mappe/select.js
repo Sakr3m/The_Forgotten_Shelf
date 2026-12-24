@@ -195,9 +195,9 @@
 
   // i riquadri tratteggiati sopra la mappa (non finiscono nell'immagine scaricata); px = quanto vale un pixel dello schermo
   function draw(g, px) {
-    if (!E.selecting()) { watcher(0); return; }
+    if (!E.selecting()) { watcher(0, false); return; }
     prune();
-    watcher(chosen.length);
+    watcher(chosen.length, true);
     document.dispatchEvent(new CustomEvent("mg:picked"));
     function frame(r, pad) {
       [["#14100a", 3, []], ["#f2cf6b", 1.5, [6, 4]]].forEach(function (s) {
@@ -214,7 +214,7 @@
 
   var watcher = function () {};
   window.TFS_MAP_SEL = {
-    down: down, draw: draw, remove: function () { prune(); remove(); }, clear: function () { chosen = []; drag = null; }, count: function () { return chosen.length; },
+    down: down, draw: draw, bounds: bounds, remove: function () { prune(); remove(); }, clear: function () { chosen = []; drag = null; }, count: function () { return chosen.length; },
     list: function () { prune(); return chosen.slice(); },
     set: function (list) { chosen = list; },
     watch: function (fn) { watcher = fn; }

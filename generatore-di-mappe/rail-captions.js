@@ -5,12 +5,12 @@
   "use strict";
   if (window.TFS_DEVICE.isMobile) return;
 
-  Array.prototype.forEach.call(document.querySelectorAll(".mg__rail:not(.mg__rail--info) .mg__set, #mg-xform"), function (row) {
+  Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__set, #mg-xform"), function (row) {
     var cap = row.appendChild(document.createElement("p")), over = null;
     cap.className = "mg__cap";
     cap.setAttribute("aria-hidden", "true");
     function show() {
-      var b = over || row.querySelector('button[aria-expanded="true"], button[aria-checked="true"], button[aria-pressed="true"], button.is-on');
+      var b = over || !row.closest(".mg__rail--info") && row.querySelector('button[aria-expanded="true"], button[aria-checked="true"], button[aria-pressed="true"], button.is-on');
       var name = b && b.querySelector(".mg__lbl"), text = name ? name.textContent : "";
       if (cap.textContent !== text) cap.textContent = text;
     }

@@ -1,5 +1,5 @@
 /* Generatore di mappe: ridimensiona, ruota, specchia, duplica, ridisegna o cancella quello che è stato scelto con Seleziona.
-   La colonna di pulsanti compare solo quando c'è qualcosa di scelto. */
+   La scheda dei comandi compare prendendo Seleziona. */
 
 (function () {
   "use strict";
@@ -100,5 +100,9 @@
     run(what);
   });
 
-  S.watch(function (n) { panel.hidden = !n; });
+  // la scheda si apre con Seleziona; finché non è scelto niente i comandi restano in ombra
+  S.watch(function (n, on) {
+    panel.hidden = !on;
+    Array.prototype.forEach.call(panel.querySelectorAll("[data-do]"), function (b) { b.disabled = !n; });
+  });
 })();

@@ -406,15 +406,19 @@
   }
 
   var compassBtn = document.getElementById("mg-compass");
-  compassBtn.addEventListener("click", function () {
-    opts.compass = opts.compass === "0" ? "1" : "0";
-    refresh();
-    save();
+  var roseBtn = document.getElementById("mg-rose"); // lo stesso interruttore, nel banco di lavoro
+  [compassBtn, roseBtn].forEach(function (b) {
+    b.addEventListener("click", function () {
+      opts.compass = opts.compass === "0" ? "1" : "0";
+      refresh();
+      redraw();
+      save();
+    });
   });
   function refresh() {
     M.showCompass = opts.compass !== "0";
     M.art = M.ARTS.indexOf(opts.art) >= 0 ? opts.art : "painted";
-    compassBtn.setAttribute("aria-pressed", M.showCompass ? "true" : "false");
+    [compassBtn, roseBtn].forEach(function (b) { b.setAttribute("aria-pressed", M.showCompass ? "true" : "false"); });
     groups.forEach(function (box) {
       var key = box.getAttribute("data-opt"), label = box.nextElementSibling;
       var named = label && label.classList.contains("mg__value");
@@ -1042,23 +1046,72 @@
     rev++;
   }
 
+  // la gomma toglie quello che il cerchio tocca davvero: il disegno di un elemento, non solo il suo centro,
+  // e di fiumi e strade solo il pezzo che ci passa sotto
+  function fromBox(p, b, keep) { // distanza da un riquadro, ristretto di `keep` per lato (gli angoli sono vuoti)
+    var mx = (b.x2 - b.x1) * keep, my = (b.y2 - b.y1) * keep;
+    return Math.hypot(Math.max(b.x1 + mx - p.x, 0, p.x - b.x2 + mx), Math.max(b.y1 + my - p.y, 0, p.y - b.y2 + my));
+  }
+  var GROVE = { forest: 22, tree: 8 }; // attorno ai boschi il terreno dipinge altre chiome: toccarle cancella il bosco
+
+  // il percorso a passi di circa 5 unità, lungo la stessa curva con cui viene disegnato (i fiumi sono arrotondati)
+  function walk(path, curved) {
+    var out = [path[0].slice()];
+    function mid(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
+    for (var i = 0; i < path.length - 1; i++) {
+      var b = path[i], d = path[i + 1], from = b, ctrl = b, to = d;
+      if (curved) {
+        if (i) from = mid(path[i - 1], b);
+        if (i < path.length - 2) to = mid(b, d);
+      } else ctrl = mid(b, d);
+      var n = Math.max(1, Math.ceil((Math.hypot(ctrl[0] - from[0], ctrl[1] - from[1]) + Math.hypot(to[0] - ctrl[0], to[1] - ctrl[1])) / 5));
+      for (var k = 1; k <= n; k++) {
+        var t = k / n, u = 1 - t;
+        out.push([u * u * from[0] + 2 * u * t * ctrl[0] + t * t * to[0], u * u * from[1] + 2 * u * t * ctrl[1] + t * t * to[1]]);
+      }
+    }
+    return out;
+  }
+  function cut(paths, p, R, curved) {
+    var out = [];
+    paths.forEach(function (path) {
+      var pts = walk(path, curved);
+      function under(q) { return Math.hypot(q[0] - p.x, q[1] - p.y) < R; }
+      if (!pts.some(under)) return out.push(path);
+      var run = [];
+      pts.concat([null]).forEach(function (q) {
+        if (q && !under(q)) return run.push([Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]);
+        if (run.length > 4) out.push(run); // i mozziconi spariscono
+        run = [];
+      });
+    });
+    return out;
+  }
+
   function erase(p, f) {
-    var R = RADIUS[opts.size] * 0.7 * f;
-    function near(x, y) { return Math.hypot(x - p.x, y - p.y) < R; }
-    var center = { x: p.x, y: p.y };
-    if (M.can(world, "stamps")) world.stamps = world.stamps.filter(function (s) { return s.dx === undefined ? !near(s.x, s.y - 12 * s.s) : M.bridgeDist(s, center) >= R; });
-    if (M.can(world, "names")) world.labels = world.labels.filter(function (l) { return !(Math.abs(l.y - p.y) < l.s && Math.abs(l.x - p.x) < l.s * l.text.length * 0.28); });
-    var keep = function (path) { // conta tutto il tratto, non solo i suoi punti
-      return !path.some(function (b, i) { return i && M.segDist(p.x, p.y, path[i - 1], b) < R; });
-    };
-    if (M.can(world, "rivers")) world.rivers = world.rivers.filter(keep);
-    if (M.can(world, "roads")) world.roads = world.roads.filter(keep);
+    var R = RADIUS[opts.size] * 0.7 * f, box = window.TFS_MAP_SEL.bounds;
+    if (M.can(world, "stamps")) world.stamps = world.stamps.filter(function (s) {
+      if (s.dx !== undefined) return M.bridgeDist(s, p) >= R + 6 * s.s;
+      if (GROVE[s.t] && Math.hypot(s.x - p.x, s.y - p.y) < R + GROVE[s.t] * s.s) return false;
+      return fromBox(p, box(s), 0.15) >= R;
+    });
+    if (M.can(world, "names")) world.labels = world.labels.filter(function (l) { return fromBox(p, box(l), 0) >= R * 0.4; });
+    if (M.can(world, "rivers")) world.rivers = cut(world.rivers, p, R + 3, true);
+    if (M.can(world, "roads")) world.roads = cut(world.roads, p, R + 2, false);
+  }
+
+  // muovendo in fretta il mouse manda pochi segnali: la gomma ripassa tutto il tragitto
+  function rub(p, first, f) {
+    var from = first ? p : drag.at, d = Math.hypot(p.x - from.x, p.y - from.y);
+    var n = Math.max(1, Math.ceil(d / (RADIUS[opts.size] * 0.3 * f)));
+    for (var k = 1; k <= n; k++) erase({ x: from.x + (p.x - from.x) * k / n, y: from.y + (p.y - from.y) * k / n }, f);
+    drag.at = p;
   }
 
   function apply(p, first, f) {
     var tool = drag.tool;
     if (tool === "land" || tool === "sea") paint(p, first, tool === "land" ? 1 : -1, f);
-    else if (tool === "erase") erase(p, f);
+    else if (tool === "erase") rub(p, first, f);
     else if (GROUNDS[tool]) ground(p, GROUNDS[tool], f);
     else if (WATERS[tool] !== undefined) water(p, WATERS[tool], f);
     else if (tool === "realm") {
