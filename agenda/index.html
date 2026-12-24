@@ -12,22 +12,22 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261229zlabx">
-  <link rel="stylesheet" href="../css/base.css?v=20261229zlabx">
-  <link rel="stylesheet" href="../css/home.css?v=20261229zlabx">
-  <link rel="stylesheet" href="../css/lang.css?v=20261229zlabx">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261229zlabx">
-  <link rel="stylesheet" href="../css/info.css?v=20261229zlabx">
-  <link rel="stylesheet" href="../css/footer.css?v=20261229zlabx">
-  <link rel="stylesheet" href="../css/music.css?v=20261229zlabx">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261229zlabx">
-  <link rel="stylesheet" href="../css/steam.css?v=20261229zlabx">
-  <link rel="stylesheet" href="../css/page.css?v=20261229zlabx">
-  <link rel="stylesheet" href="style.css?v=20261229zlabx">
-  <link rel="stylesheet" href="doors.css?v=20261229zlabx">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261229zlaby">
+  <link rel="stylesheet" href="../css/base.css?v=20261229zlaby">
+  <link rel="stylesheet" href="../css/home.css?v=20261229zlaby">
+  <link rel="stylesheet" href="../css/lang.css?v=20261229zlaby">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261229zlaby">
+  <link rel="stylesheet" href="../css/info.css?v=20261229zlaby">
+  <link rel="stylesheet" href="../css/footer.css?v=20261229zlaby">
+  <link rel="stylesheet" href="../css/music.css?v=20261229zlaby">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261229zlaby">
+  <link rel="stylesheet" href="../css/steam.css?v=20261229zlaby">
+  <link rel="stylesheet" href="../css/page.css?v=20261229zlaby">
+  <link rel="stylesheet" href="style.css?v=20261229zlaby">
+  <link rel="stylesheet" href="doors.css?v=20261229zlaby">
 </head>
 <body data-shell="game" data-theme="pure">
-  <script src="../js/shell.js?v=20261229zlabx"></script>
+  <script src="../js/shell.js?v=20261229zlaby"></script>
 
   <main class="scene page ag" id="page">
     <!-- Titolo solo per i lettori di schermo e per la scheda del browser (js/page.js): sulla pagina non si vede -->
@@ -45,10 +45,18 @@
       <div class="ag__hint-box"><p class="home__hint" data-i18n="home.hint">Click to enter</p></div>
     </div>
 
-    <!-- Opzioni, come in Racconti brevi ma da tutti e due i lati: a sinistra lo stile (colori e forma delle ante) e la visualizzazione
-         (come sono organizzati i promemoria: con orari, solo obiettivi, mattina/pomeriggio/sera), a destra personalizzazione, zoom e file. Compaiono dopo il click insieme alle ante;
+    <!-- Opzioni, come in Racconti brevi ma da tutti e due i lati: a sinistra la visualizzazione (come sono organizzati i promemoria: con orari,
+         solo obiettivi, mattina/pomeriggio/sera) e sotto lo stile (colori e forma delle ante), a destra personalizzazione, zoom e file. Compaiono dopo il click insieme alle ante;
          script.js scrive il nome della scelta sotto i pallini e si ricorda la scelta nel browser. -->
     <div class="ag__opts ag__opts--left">
+      <p class="ag__opt-title" id="ag-view-title" data-i18n="ag.view">View</p>
+      <div class="ag__pals" id="ag-views" role="radiogroup" aria-labelledby="ag-view-title">
+        <button class="ag__pal" type="button" role="radio" data-view="obiettivi" data-i18n-label="ag.view.goals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 7l1.500 1.500L9 5.500M12 7.500h7.500M4.500 16l1.500 1.500 3-3M12 16.500h7.500"/></svg></button>
+        <button class="ag__pal" type="button" role="radio" data-view="orari" data-i18n-label="ag.view.hours"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3.500 2"/></svg></button>
+        <button class="ag__pal" type="button" role="radio" data-view="fasce" data-i18n-label="ag.view.parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 17.500h17M7 17.500a5 5 0 0 1 10 0M12 5.500v3M5.500 9.500l2 2M18.500 9.500l-2 2"/></svg></button>
+      </div>
+      <p class="ag__opt-value" id="ag-view-name"></p>
+      <div class="ag__orule"></div>
       <p class="ag__opt-title" id="ag-aspect-title" data-i18n="ag.aspect">Style</p>
       <div class="ag__pals ag__pals--wrap" id="ag-aspects" role="radiogroup" aria-labelledby="ag-aspect-title">
         <button class="ag__pal" type="button" role="radio" data-aspect="base" data-i18n-label="ag.asp.base"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#ffffff" stroke="none"/></svg></button>
@@ -57,14 +65,6 @@
         <button class="ag__pal" type="button" role="radio" data-aspect="parch" data-i18n-label="ag.asp.parch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#e4d1a8" stroke="#704e2a" stroke-width="1.5"/></svg></button>
       </div>
       <p class="ag__opt-value" id="ag-aspect-name"></p>
-      <div class="ag__orule"></div>
-      <p class="ag__opt-title" id="ag-view-title" data-i18n="ag.view">View</p>
-      <div class="ag__pals" id="ag-views" role="radiogroup" aria-labelledby="ag-view-title">
-        <button class="ag__pal" type="button" role="radio" data-view="obiettivi" data-i18n-label="ag.view.goals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 7l1.500 1.500L9 5.500M12 7.500h7.500M4.500 16l1.500 1.500 3-3M12 16.500h7.500"/></svg></button>
-        <button class="ag__pal" type="button" role="radio" data-view="orari" data-i18n-label="ag.view.hours"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3.500 2"/></svg></button>
-        <button class="ag__pal" type="button" role="radio" data-view="fasce" data-i18n-label="ag.view.parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 17.500h17M7 17.500a5 5 0 0 1 10 0M12 5.500v3M5.500 9.500l2 2M18.500 9.500l-2 2"/></svg></button>
-      </div>
-      <p class="ag__opt-value" id="ag-view-name"></p>
     </div>
     <div class="ag__opts ag__opts--right">
       <p class="ag__opt-title" data-i18n="rb.look">Customization</p>
@@ -124,22 +124,22 @@
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261229zlabx"></script>
-  <script src="../js/transition.js?v=20261229zlabx"></script>
-  <script src="../js/i18n.js?v=20261229zlabx"></script>
-  <script src="../js/lang.js?v=20261229zlabx"></script>
-  <script src="../js/config.js?v=20261229zlabx"></script>
-  <script src="../js/device.js?v=20261229zlabx"></script>
-  <script src="../js/page.js?v=20261229zlabx"></script>
-  <script src="../js/round-links.js?v=20261229zlabx"></script>
-  <script src="../js/music.js?v=20261229zlabx"></script>
-  <script src="../js/overlay.js?v=20261229zlabx"></script>
-  <script src="../js/timeline.js?v=20261229zlabx"></script>
-  <script src="../js/steam.js?v=20261229zlabx"></script>
-  <script src="script.js?v=20261229zlabx"></script>
-  <script src="file.js?v=20261229zlabx"></script>
-  <script src="touch.js?v=20261229zlabx"></script>
-  <script src="info-tips.js?v=20261229zlabx"></script>
-  <script src="../js/info.js?v=20261229zlabx"></script>
+  <script src="../js/fonts.js?v=20261229zlaby"></script>
+  <script src="../js/transition.js?v=20261229zlaby"></script>
+  <script src="../js/i18n.js?v=20261229zlaby"></script>
+  <script src="../js/lang.js?v=20261229zlaby"></script>
+  <script src="../js/config.js?v=20261229zlaby"></script>
+  <script src="../js/device.js?v=20261229zlaby"></script>
+  <script src="../js/page.js?v=20261229zlaby"></script>
+  <script src="../js/round-links.js?v=20261229zlaby"></script>
+  <script src="../js/music.js?v=20261229zlaby"></script>
+  <script src="../js/overlay.js?v=20261229zlaby"></script>
+  <script src="../js/timeline.js?v=20261229zlaby"></script>
+  <script src="../js/steam.js?v=20261229zlaby"></script>
+  <script src="script.js?v=20261229zlaby"></script>
+  <script src="file.js?v=20261229zlaby"></script>
+  <script src="touch.js?v=20261229zlaby"></script>
+  <script src="info-tips.js?v=20261229zlaby"></script>
+  <script src="../js/info.js?v=20261229zlaby"></script>
 </body>
 </html>
