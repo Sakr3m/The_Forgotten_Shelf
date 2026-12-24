@@ -51,7 +51,7 @@
     function paths(a) {
       return a.filter(function (p) { return Array.isArray(p) && p.every(function (q) { return num(q[0]) && num(q[1]); }) && p.length > 1; });
     }
-    return { seed: d.seed | 0, shape: d.shape, type: d.type, content: d.content === "bare" ? "bare" : "full", W: W, H: H, cols: cols, rows: rows, h: h,
+    return { seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h,
       stamps: d.stamps.filter(function (x) { return M.STAMPS.indexOf(x.t) >= 0 && num(x.x) && num(x.y) && num(x.s) && num(x.v) && (x.dx === undefined || (num(x.dx) && num(x.dy))); }),
       rivers: paths(d.rivers), roads: paths(d.roads),
       labels: d.labels.filter(function (l) { return typeof l.text === "string" && num(l.x) && num(l.y) && num(l.s); }) };
@@ -85,6 +85,7 @@
       if (+opts.textSize >= 200) opts.textSize = "250"; // le vecchie tacche 200 e 400
       if (window.TFS_SIZEBAR.STEPS.indexOf(+opts.textSize) < 0) opts.textSize = "25"; // prima erano tre lettere
       if (!F.valid(opts.font)) opts.font = F.DEFAULT;
+      if (M.CONTENTS.indexOf(opts.content) < 0) opts.content = "full";
     } catch (e) { /* niente */ }
     function use(d) {
       try {
@@ -214,19 +215,19 @@
       // la mappa di prima si può sempre recuperare con "Annulla"
       if (world) remember({ world: world, edited: edited });
       edited = false;
-      setWorld(M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content === "full"));
+      setWorld(M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content));
       sync();
     });
   }
 
-  // Stesso terreno, con o senza elementi
+  // Stesso terreno, con un altro insieme di elementi (o senza)
   function setContent(value) {
     if (value === world.content) return;
     confirmLoss(function () {
       var was = edited;
       snapshot();
       edited = was;
-      if (value === "full") M.populate(world);
+      if (value !== "bare") M.populate(world, value);
       else {
         world.content = "bare";
         world.stamps = [];
@@ -879,7 +880,7 @@
     if (started) return;
     started = true;
     load().then(function () {
-      if (!world) world = M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content === "full");
+      if (!world) world = M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content);
       opts.tool = "move";
       setWorld(world);
       sync();

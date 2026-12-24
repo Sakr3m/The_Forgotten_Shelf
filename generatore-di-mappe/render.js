@@ -12,7 +12,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     night: { sea: "#0d0f16", land: "#1c1a17", ink: "#d9c58a", ripple: "217,197,138", fill: "#242119", shade: "#4c4430",
       leaf: "#2f3324", roof: "#6b5327", river: "#7f9cb0", road: "#b89a5c", text: "#f4e7bd", halo: "#15130f", grain: "217,197,138" },
     color: { sea: "#6f9fb5", land: "#a9bf78", ink: "#2c2a1e", ripple: "235,245,240", fill: "#e9e2cf", shade: "#9a9382",
-      leaf: "#4f7a45", roof: "#b4553a", river: "#4d87ad", road: "#7b5a34", text: "#1d1a10", halo: "#e9e2cf", grain: "60,60,30" }
+      leaf: "#4f7a45", roof: "#b4553a", river: "#4d87ad", road: "#7b5a34", text: "#1d1a10", halo: "#e9e2cf", grain: "60,60,30", biomes: true }
   };
 
   // Linea di costa (marching squares): restituisce anelli chiusi
@@ -150,6 +150,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     });
     g.fillStyle = c.land;
     g.fill(land, "evenodd");
+    if (c.biomes) M.drawBiomes(g, w, land); // prato, boschi, neve, sabbia e terra arida (biomes.js)
     g.lineWidth = 2.2;
     g.strokeStyle = c.ink;
     g.stroke(land);

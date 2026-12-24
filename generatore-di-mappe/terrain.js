@@ -93,7 +93,11 @@ window.TFS_MAP = window.TFS_MAP || {};
     };
   }
 
-  M.generate = function (seed, shape, type, full) {
+  M.noiseMaker = noiseMaker;
+  // gli insiemi di elementi: nessuno, solo naturali, solo artificiali, tutti
+  M.CONTENTS = ["bare", "nature", "built", "full"];
+
+  M.generate = function (seed, shape, type, content) {
     var W = M.SHAPES[shape][0], H = M.SHAPES[shape][1];
     var cols = W / CELL + 1, rows = H / CELL + 1;
     var h = new Float32Array(cols * rows);
@@ -127,13 +131,13 @@ window.TFS_MAP = window.TFS_MAP || {};
     }
     var world = { seed: seed, shape: shape, type: type, W: W, H: H, cols: cols, rows: rows, h: h,
       content: "bare", stamps: [], rivers: [], roads: [], labels: [] };
-    if (full) M.populate(world);
+    if (content !== "bare") M.populate(world, content);
     return world;
   };
 
   // Riempie di elementi il terreno così com'è (anche se ritoccato a mano); i nomi scritti restano
-  M.populate = function (w) {
-    w.content = "full";
+  M.populate = function (w, content) {
+    w.content = content;
     w.stamps = [];
     w.rivers = [];
     w.roads = [];
@@ -164,6 +168,8 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   function decorate(w, fbm, r) {
     var dist = seaDistance(w);
+    var nature = w.content !== "built", built = w.content !== "nature"; // quali elementi vanno messi
+    var climate = M.climate(w.seed, w.H); // le zone di neve e deserto (biomes.js): niente boschi sulla sabbia, le dune stanno lì
     function cellDist(px, py) { return dist[Math.round(py / CELL) * w.cols + Math.round(px / CELL)]; }
     function free(px, py, gap) {
       for (var i = 0; i < w.stamps.length; i++) {
@@ -189,25 +195,37 @@ window.TFS_MAP = window.TFS_MAP || {};
       var before = w.stamps.length;
       for (var i = 0; i < 600 && w.stamps.length - before < n; i++) scatter(t, 1, gap, test, function () { return 1; });
     }
-    some("city", 4, coast, 190);
-    some("castle", 2, inland, 160);
-    some("village", 7, function (x, y, d) { return d >= 3; }, 95);
-    some("tower", 2, coast, 120);
-    some("ruins", 2, inland, 120);
-    some("temple", 1, inland, 110);
-    some("stones", 1, function (x, y, d) { return d >= 5; }, 100);
+    if (built) {
+      some("city", 4, coast, 190);
+      some("castle", 2, inland, 160);
+      some("village", 7, function (x, y, d) { return d >= 3; }, 95);
+      some("tower", 2, coast, 120);
+      some("ruins", 2, inland, 120);
+      some("temple", 1, inland, 110);
+      some("stones", 1, function (x, y, d) { return d >= 5; }, 100);
+      some("mill", 2, function (x, y, d) { return d >= 4; }, 80);
+      some("belltower", 2, function (x, y, d) { return d >= 4; }, 80);
+      some("camp", 2, inland, 80);
+      some("lighthouse", 1, function (x, y, d) { return d >= 1 && d <= 2; }, 70);
+    }
 
-    // catene montuose: dove un rumore "a creste" è alto, lontano dalla costa
-    scatter("mountain", 5200, 30, function (x, y, d) {
-      return d >= 7 && Math.abs(fbm(x / 260 + 90, y / 260 + 90, 3) - 0.5) < 0.035;
-    }, function () { return 0.75 + r() * 0.55; });
-    scatter("hill", 1400, 34, function (x, y, d) {
-      var v = Math.abs(fbm(x / 260 + 90, y / 260 + 90, 3) - 0.5);
-      return d >= 5 && v >= 0.04 && v < 0.065;
-    }, function () { return 0.8 + r() * 0.4; });
-    scatter("forest", 4200, 27, function (x, y, d) {
-      return d >= 3 && fbm(x / 170 + 210, y / 170 + 210, 4) > 0.615;
-    }, function () { return 0.8 + r() * 0.35; });
+    if (nature) {
+      // catene montuose: dove un rumore "a creste" è alto, lontano dalla costa
+      scatter("mountain", 5200, 30, function (x, y, d) {
+        return d >= 7 && Math.abs(fbm(x / 260 + 90, y / 260 + 90, 3) - 0.5) < 0.035;
+      }, function () { return 0.75 + r() * 0.55; });
+      scatter("hill", 1400, 34, function (x, y, d) {
+        var v = Math.abs(fbm(x / 260 + 90, y / 260 + 90, 3) - 0.5);
+        return d >= 5 && v >= 0.04 && v < 0.065;
+      }, function () { return 0.8 + r() * 0.4; });
+      scatter("forest", 4200, 27, function (x, y, d) {
+        return d >= 3 && fbm(x / 170 + 210, y / 170 + 210, 4) > 0.615 && climate(x, y).sand < 0.3;
+      }, function () { return 0.8 + r() * 0.35; });
+      // alberi sparsi, fuori dai boschi
+      scatter("tree", 260, 40, function (x, y, d) {
+        return d >= 3 && climate(x, y).sand < 0.3;
+      }, function () { return 0.8 + r() * 0.3; });
+    }
 
     // fiumi: partono da una montagna lontana dal mare e scendono verso la distanza più piccola, serpeggiando
     var peaks = w.stamps.filter(function (s) { return s.t === "mountain" && cellDist(s.x, s.y) >= 14; });
@@ -262,7 +280,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     function shore(x, y) { var d = cellDist(x, y); return d >= 1 && d <= 2; }
     var cities = w.stamps.filter(function (s) { return s.t === "city"; });
     var ports = 0;
-    for (var n = 0; n < 1500 && ports < 2; n++) {
+    for (var n = 0; built && n < 1500 && ports < 2; n++) {
       var near1 = n < 1000 && cities.length ? cities[n % cities.length] : null;
       var px = near1 ? near1.x + (r() - 0.5) * 240 : 40 + r() * (w.W - 80);
       var py = near1 ? near1.y + (r() - 0.5) * 240 : 40 + r() * (w.H - 80);
@@ -285,11 +303,17 @@ window.TFS_MAP = window.TFS_MAP || {};
       s.t = t;
       s.s = 1;
     }
-    carve("mine", ["mountain"]);
-    carve("cave", ["hill", "mountain"]);
+    if (built) {
+      if (nature) carve("mine", ["mountain"]); // la miniera si scava in una montagna; senza montagne sta da sola nell'entroterra
+      else scatter("mine", 300, 120, function (x, y, d) { return d >= 8 && !w.stamps.some(function (o) { return o.t === "mine"; }); }, function () { return 1; });
+    }
+    if (nature) {
+      carve("cave", ["hill", "mountain"]);
+      carve("volcano", ["mountain"]);
+    }
 
     // paludi: a macchie lungo il tratto basso di un paio di fiumi
-    w.rivers.slice(0, 2).forEach(function (rv) {
+    (nature ? w.rivers.slice(0, 2) : []).forEach(function (rv) {
       var mid = rv[Math.floor(rv.length * 0.7)], made = 0;
       for (var i = 0; i < 120 && made < 4; i++) {
         var x = mid[0] + (r() - 0.5) * 150, y = mid[1] + (r() - 0.5) * 110;
@@ -299,11 +323,11 @@ window.TFS_MAP = window.TFS_MAP || {};
       }
     });
 
-    // dune: non in tutte le mappe, un piccolo deserto in una zona rimasta vuota
-    if (r() < 0.6) {
+    // dune: nel deserto, in una zona rimasta vuota
+    if (nature) {
       for (var tryD = 0; tryD < 900; tryD++) {
         var cx = 60 + r() * (w.W - 120), cy = 60 + r() * (w.H - 120);
-        if (M.heightAt(w, cx, cy) < SEA || cellDist(cx, cy) < 5 || !free(cx, cy, 45)) continue;
+        if (M.heightAt(w, cx, cy) < SEA || cellDist(cx, cy) < 4 || climate(cx, cy).sand < 0.8 || !free(cx, cy, 45)) continue;
         for (var j2 = 0, made2 = 0; j2 < 90 && made2 < 9; j2++) {
           var dx2 = cx + (r() - 0.5) * 230, dy2 = cy + (r() - 0.5) * 150;
           if (M.heightAt(w, dx2, dy2) < SEA + 0.015 || !free(dx2, dy2, 34)) continue;
@@ -315,16 +339,32 @@ window.TFS_MAP = window.TFS_MAP || {};
     }
 
     // mostri marini: uno o due, in mare aperto, lontani dalle coste e dalla rosa dei venti
-    var beasts = 1 + (r() < 0.5 ? 1 : 0);
-    for (var m2 = 0, found = 0; m2 < 900 && found < beasts; m2++) {
-      var sx = 70 + r() * (w.W - 140), sy = 70 + r() * (w.H - 140);
-      if (sx > w.W - 190 && sy > w.H - 190) continue;
-      var open = free(sx, sy, 220);
-      for (var a2 = 0; a2 < 8 && open; a2++) open = M.heightAt(w, sx + Math.cos(a2 * Math.PI / 4) * 65, sy + Math.sin(a2 * Math.PI / 4) * 65) < SEA;
-      if (!open || M.heightAt(w, sx, sy) >= SEA) continue;
-      put("serpent", sx, sy, 1.1);
-      found++;
+    function atSea(t, n, size) {
+      for (var m2 = 0, found = 0; m2 < 900 && found < n; m2++) {
+        var sx = 70 + r() * (w.W - 140), sy = 70 + r() * (w.H - 140);
+        if (sx > w.W - 190 && sy > w.H - 190) continue;
+        var open = free(sx, sy, 220);
+        for (var a2 = 0; a2 < 8 && open; a2++) open = M.heightAt(w, sx + Math.cos(a2 * Math.PI / 4) * 65, sy + Math.sin(a2 * Math.PI / 4) * 65) < SEA;
+        if (!open || M.heightAt(w, sx, sy) >= SEA) continue;
+        put(t, sx, sy, size);
+        found++;
+      }
     }
+    if (nature) atSea("serpent", 1 + (r() < 0.5 ? 1 : 0), 1.1);
+    if (built) atSea("ship", 1 + (r() < 0.5 ? 1 : 0), 1);
+
+    // ponti: dove una strada attraversa un fiume
+    var bridges = 0;
+    w.roads.forEach(function (road) {
+      road.forEach(function (p) {
+        if (bridges >= 3 || w.stamps.some(function (s) { return s.t === "bridge" && Math.hypot(s.x - p[0], s.y - p[1]) < 120; })) return;
+        var over = w.rivers.some(function (rv) {
+          for (var i = 1; i < rv.length; i++) if (segDist(p[0], p[1], rv[i - 1], rv[i]) < 16) return true;
+          return false;
+        });
+        if (over) { put("bridge", p[0], p[1] + 5, 1); bridges++; }
+      });
+    });
 
     // fiumi e strade restano in vista: si sgombera ciò che li coprirebbe (non gli insediamenti)
     var room = { mountain: 30, hill: 20, forest: 17, swamp: 18, dunes: 22 };

@@ -9,6 +9,8 @@ window.TFS_INFO_TIPS = [
   ["[data-opt=\"type\"] [data-value=\"island\"]", "mgIsland", true],
   ["[data-opt=\"type\"] [data-value=\"archipelago\"]", "mgArchipelago", true],
   ["[data-opt=\"content\"] [data-value=\"bare\"]", "mgBare", true],
+  ["[data-opt=\"content\"] [data-value=\"nature\"]", "mgNature", true],
+  ["[data-opt=\"content\"] [data-value=\"built\"]", "mgBuilt", true],
   ["[data-opt=\"content\"] [data-value=\"full\"]", "mgFull", true],
   ["#mg-edit", "mgEdit", true],
   ["[data-opt=\"style\"] [data-value=\"ink\"]", "mgInk", true],
