@@ -6,6 +6,7 @@
 
   Array.prototype.forEach.call(buttons, function (button) {
     button.addEventListener("click", function () {
+      if (button.classList.contains("is-disabled")) return; // barrato: non si apre anche se la pagina esiste
       var target = pages[button.dataset.page];
       // pagina non ancora costruita: nessuna azione
       if (target) { if (window.TFS_GO) window.TFS_GO(target); else window.location.href = target; }
