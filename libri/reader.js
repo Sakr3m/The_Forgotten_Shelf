@@ -9,7 +9,7 @@ window.TFS_BOOK = function (o) {
   // un file per capitolo; chi manca qui non è ancora scritto (si vede solo il frontespizio)
   var FILES = { "menu.keeper": { "bk.ch1": "testi/custode-del-vuoto-1.json", "bk.ch2": "testi/custode-del-vuoto-2.json", "bk.ch3": "testi/custode-del-vuoto-3.json" } };
   var TURN_MS = 950;
-  var MARK_KEY = "tfs.bk.mark"; // segnalibri, uno per libro: { "menu.keeper": { chapter, at } }
+  var MARK_KEY = "tfs.bk.mark"; // segnalibri, uno per libro e per lingua: { "it": { "menu.keeper": { chapter, at } } }
 
   var book = o.book;
   var leftSlot = document.getElementById("bk-left");
@@ -42,6 +42,16 @@ window.TFS_BOOK = function (o) {
   var pending = null; // segnalibro in attesa di conferma
   var marks = {};
   try { marks = JSON.parse(window.localStorage.getItem(MARK_KEY)) || {}; } catch (e) { marks = {}; }
+  // la lingua del segnalibro è quella scelta nel menu: le varianti (USA/GBR, ESP/LAT, CHN/TWN) sono la stessa lingua
+  function markLang() { return (document.documentElement.lang || "en").split("-")[0]; }
+  function myMarks() { return marks[markLang()] || (marks[markLang()] = {}); }
+  // quelli salvati prima (senza lingua) passano alla lingua di adesso
+  Object.keys(marks).forEach(function (book) {
+    if (!marks[book].chapter) return;
+    myMarks()[book] = marks[book];
+    delete marks[book];
+    saveMarks();
+  });
   var ribbons = window.TFS_RIBBONS(book); // forme, colori, opacità (ribbons.js)
   ribbons.onChange(function () { show(pos); });
 
@@ -276,7 +286,7 @@ window.TFS_BOOK = function (o) {
 
   // la pagina segnata, se è di questo capitolo (0 = nessuna)
   function marked() {
-    var keys = o.current(), mark = marks[keys[0]];
+    var keys = o.current(), mark = myMarks()[keys[0]];
     return mark && mark.chapter === keys[1] ? pageOf(mark.at) : 0;
   }
 
@@ -294,7 +304,7 @@ window.TFS_BOOK = function (o) {
   // `open`: le aperture in vista (due mentre un foglio gira)
   function placeMark(open) {
     var keys = o.current();
-    var mark = marks[keys[0]];
+    var mark = myMarks()[keys[0]];
     var s = open[open.length - 1];
     var seen = false, left = false;
     if (mark && mark.chapter !== keys[1]) {
@@ -321,7 +331,7 @@ window.TFS_BOOK = function (o) {
   }
 
   function goToMark() {
-    var mark = marks[o.current()[0]];
+    var mark = myMarks()[o.current()[0]];
     var number = mark ? pageOf(mark.at) : 0;
     if (number) go(spreadOf(number));
   }
@@ -331,8 +341,8 @@ window.TFS_BOOK = function (o) {
     var part = pages[2 * pos - 3];
     if (busy || !part) return;
     var keys = o.current();
-    pending = { book: keys[0], mark: { chapter: keys[1], at: part[0].at } };
-    if (marks[keys[0]] && ask.showModal) confirm("bk.markAsk", "bk.markYes"); // c'è già altrove: si chiede
+    pending = { lang: markLang(), book: keys[0], mark: { chapter: keys[1], at: part[0].at } };
+    if (myMarks()[keys[0]] && ask.showModal) confirm("bk.markAsk", "bk.markYes"); // c'è già altrove: si chiede
     else putMark(e.detail === 0);
   });
 
@@ -346,8 +356,8 @@ window.TFS_BOOK = function (o) {
     ask.showModal();
   }
 
-  function removeMark(book) {
-    delete marks[book];
+  function removeMark() {
+    delete marks[pending.lang][pending.book];
     saveMarks();
     show(pos);
   }
@@ -355,13 +365,13 @@ window.TFS_BOOK = function (o) {
   // dalla X alla base o dalla punta che sporge
   function askRemove() {
     if (busy) return;
-    pending = { book: o.current()[0], mark: null };
+    pending = { lang: markLang(), book: o.current()[0], mark: null };
     if (ask.showModal) confirm("bk.removeAsk", "bk.removeYes");
-    else removeMark(pending.book);
+    else removeMark();
   }
 
   function putMark(focus) {
-    marks[pending.book] = pending.mark;
+    (marks[pending.lang] || (marks[pending.lang] = {}))[pending.book] = pending.mark;
     saveMarks();
     show(pos);
     if (focus) rightSlot.querySelector(".bk__ribbon").focus();
@@ -370,7 +380,7 @@ window.TFS_BOOK = function (o) {
   ask.addEventListener("close", function () {
     if (ask.returnValue !== "yes") return;
     if (pending.mark) putMark(false);
-    else removeMark(pending.book);
+    else removeMark();
   });
   ask.addEventListener("click", function (e) {
     e.stopPropagation();
@@ -382,7 +392,7 @@ window.TFS_BOOK = function (o) {
     e.stopPropagation();
     if (busy || !o.active()) return;
     var keys = o.current();
-    var mark = marks[keys[0]];
+    var mark = myMarks()[keys[0]];
     if (!mark) return;
     if (mark.chapter !== keys[1]) {
       jump = true;
