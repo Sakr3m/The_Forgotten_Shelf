@@ -80,7 +80,10 @@
         return;
       }
       // si apre sempre verso la mappa: a sinistra se il pulsante sta nella metà destra, e viceversa
-      var x = at.left + at.width / 2 > window.innerWidth / 2 ? at.left - menu.offsetWidth - 5 : at.right + 5;
+      // dal bordo della riga, per non coprire i pulsanti che le stanno accanto
+      var edge = button.closest(".mg__rail .mg__set");
+      edge = edge ? edge.getBoundingClientRect() : at;
+      var x = at.left + at.width / 2 > window.innerWidth / 2 ? edge.left - menu.offsetWidth - 5 : edge.right + 5;
       var y = at.top + at.height / 2 - menu.offsetHeight / 2;
       menu.style.left = Math.round(Math.max(30, Math.min(x, window.innerWidth - 30 - menu.offsetWidth))) + "px";
       menu.style.top = Math.round(Math.max(30, Math.min(y, window.innerHeight - 30 - menu.offsetHeight))) + "px";
@@ -95,10 +98,15 @@
     button.setAttribute("aria-expanded", "false");
     [button, menu].forEach(function (el) {
       // con Informazioni acceso il passaggio del mouse serve alla nuvoletta: il menu si apre col clic
+      var wait = 0;
       var over = function () {
         if (document.body.classList.contains("is-info") && !(open && open.menu === menu)) return;
-        show();
+        // con un altro menu aperto si aspetta un attimo: per raggiungerlo si può passare sopra il pulsante vicino
+        window.clearTimeout(wait);
+        if (open && open.menu !== menu) wait = window.setTimeout(show, 250);
+        else show();
       };
+      el.addEventListener("mouseleave", function () { window.clearTimeout(wait); });
       el.addEventListener("mouseenter", over);
       el.addEventListener("focusin", over);
       el.addEventListener("mouseleave", later);

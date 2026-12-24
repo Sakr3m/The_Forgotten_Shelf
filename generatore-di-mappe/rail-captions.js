@@ -1,0 +1,28 @@
+/* Banco di lavoro: i pulsanti stanno in righe e sotto ogni riga si legge un nome solo,
+   quello del pulsante sotto il mouse, altrimenti quello scelto (come nella pagina base) */
+
+(function () {
+  "use strict";
+  if (window.TFS_DEVICE.isMobile) return;
+
+  Array.prototype.forEach.call(document.querySelectorAll(".mg__rail:not(.mg__rail--info) .mg__set"), function (row) {
+    var cap = row.appendChild(document.createElement("p")), over = null;
+    cap.className = "mg__cap";
+    cap.setAttribute("aria-hidden", "true");
+    function show() {
+      var b = over || row.querySelector('button[aria-expanded="true"], button[aria-checked="true"], button[aria-pressed="true"], button.is-on');
+      var name = b && b.querySelector(".mg__lbl"), text = name ? name.textContent : "";
+      if (cap.textContent !== text) cap.textContent = text;
+    }
+    function point(e) { over = e.target.closest("button"); show(); }
+    function leave() { over = null; show(); }
+    row.addEventListener("mouseover", point);
+    // il fuoco conta solo da tastiera: entrando nel banco "Fine" lo riceve da sé
+    row.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) point(e); });
+    row.addEventListener("mouseleave", leave);
+    row.addEventListener("focusout", leave);
+    // la scelta e la lingua cambiano da altri file: il nome li segue
+    new MutationObserver(show).observe(row, { subtree: true, childList: true, attributes: true, attributeFilter: ["aria-expanded", "aria-checked", "aria-pressed", "class"] });
+    show();
+  });
+})();

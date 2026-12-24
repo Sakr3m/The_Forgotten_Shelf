@@ -37,7 +37,7 @@
     }
     for (i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
     return { app: "tfs-map", v: 1, biomes: 1, gen: world.gen, paint: world.paint ? bytes64(world.paint) : "", water: world.water ? bytes64(world.water) : "", coast: world.coast ? bytes64(world.coast) : "", seed: world.seed, shape: world.shape, type: world.type, content: world.content, style: opts.style, edited: edited,
-      realm: world.realm ? bytes64(world.realm) : "", deco: world.deco || null, art: opts.art, time: world.time || null, layers: world.layers || null, level: world.level || 0, kids: world.kids || null, h: btoa(s), stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels };
+      realm: world.realm ? bytes64(world.realm) : "", deco: world.deco || null, orn: world.orn || null, art: opts.art, time: world.time || null, layers: world.layers || null, level: world.level || 0, kids: world.kids || null, h: btoa(s), stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels };
   }
 
   function bytes64(bytes) {
@@ -49,6 +49,16 @@
   function decoOf(d) {
     d = d || {};
     return { title: !!d.title, name: typeof d.name === "string" ? d.name.slice(0, 40) : "", legend: !!d.legend, scale: !!d.scale, grid: d.grid === 1 || d.grid === 2 ? d.grid : 0 };
+  }
+
+  // di quanto sono stati spostati rosa, cartiglio, legenda e scala
+  function ornOf(d) {
+    var out = {};
+    M.ORNS.forEach(function (n) {
+      var o = d && d[n];
+      if (o && isFinite(o.x) && isFinite(o.y)) out[n] = { orn: n, x: +o.x, y: +o.y };
+    });
+    return out;
   }
 
   function timeOf(d) {
@@ -88,7 +98,7 @@
     function paths(a) {
       return a.filter(function (p) { return Array.isArray(p) && p.every(function (q) { return num(q[0]) && num(q[1]); }) && p.length > 1; });
     }
-    return { realm: realm, deco: decoOf(d.deco), time: timeOf(d.time), layers: layersOf(d.layers), level: d.level === 1 ? 1 : 0, kids: d.kids && typeof d.kids === "object" ? d.kids : null, gen: M.rules(d.gen), seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h, paint: paint, coast: coast, water: water,
+    return { realm: realm, orn: ornOf(d.orn), deco: decoOf(d.deco), time: timeOf(d.time), layers: layersOf(d.layers), level: d.level === 1 ? 1 : 0, kids: d.kids && typeof d.kids === "object" ? d.kids : null, gen: M.rules(d.gen), seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h, paint: paint, coast: coast, water: water,
       stamps: d.stamps.filter(function (x) { return M.STAMPS.indexOf(x.t) >= 0 && num(x.x) && num(x.y) && num(x.s) && num(x.v) && (x.dx === undefined || (num(x.dx) && num(x.dy))); }).map(function (x) {
         if (x.name !== undefined) x.name = String(x.name).slice(0, 40);
         if (x.note !== undefined) x.note = String(x.note).slice(0, 600);
@@ -252,7 +262,7 @@
   // com'è adesso il terreno (e quello che ci sta sopra)
   function capture() {
     return { h: world.h.slice(), paint: world.paint ? world.paint.slice() : null, coast: world.coast ? world.coast.slice() : null, water: world.water ? world.water.slice() : null, edited: edited, realm: world.realm ? world.realm.slice() : null,
-      data: JSON.stringify({ content: world.content, stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels, deco: world.deco, time: world.time }) };
+      data: JSON.stringify({ content: world.content, stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels, deco: world.deco, orn: world.orn, time: world.time }) };
   }
   // un passo nuovo: quello che si era annullato non si può più rifare
   function remember(entry) {
@@ -291,6 +301,7 @@
     world.roads = d.roads;
     world.labels = d.labels;
     world.deco = d.deco;
+    world.orn = d.orn;
     edited = s.edited;
     rev++;
     sync();
@@ -531,9 +542,9 @@
     box.addEventListener("mouseleave", refresh);
   });
 
-  // nel banco di lavoro ogni pallino ha il suo nome scritto sotto, sempre visibile
+  // ogni pallino del banco tiene il suo nome: lo si legge sotto la riga (rail-captions.js) e sotto i menu
   function railNames() {
-    Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__pal, .tfs-corner .mg__pal"), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__pal"), function (b) {
       var name = b.querySelector(".mg__lbl");
       if (!name) {
         name = b.appendChild(document.createElement("span"));
@@ -1201,6 +1212,12 @@
       refresh();
       redraw();
       save();
+    },
+    hideOrnament: function (name) {
+      if (name === "rose") opts.compass = "0";
+      else (world.deco = decoOf(world.deco))[name] = false;
+      decoShow();
+      refresh();
     },
     selecting: function () { return editing && !!world && opts.tool === "select" && !naming; },
     editLabel: function (label, e) { openName({ x: label.x, y: label.y }, e, label); }

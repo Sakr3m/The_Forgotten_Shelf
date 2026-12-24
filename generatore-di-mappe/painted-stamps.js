@@ -231,16 +231,24 @@ window.TFS_MAP = window.TFS_MAP || {};
   }
 
   // campi coltivati attorno ai paesi
-  function fields(g, w, s) {
-    var r = M.rng(s.v + 101), tints = ["rgba(206,178,92,", "rgba(150,160,66,", "rgba(176,140,82,", "rgba(190,190,110,"];
+  function fieldSpots(w, s) {
+    var r = M.rng(s.v + 101), out = [];
     var reach = (s.t === "city" ? 70 : 42) * s.s;
     for (var i = 0; i < (s.t === "city" ? 26 : 12); i++) {
       var a = r() * 6.283, d = reach * (0.55 + r() * 0.6), x = s.x + Math.cos(a) * d, y = s.y + Math.sin(a) * d * 0.65;
-      var fw = 9 + r() * 10, fh = 6 + r() * 7, turn = (r() - 0.5) * 0.7, tint = tints[Math.floor(r() * 4)];
+      var fw = 9 + r() * 10, fh = 6 + r() * 7, turn = (r() - 0.5) * 0.7, tint = Math.floor(r() * 4);
       if (M.heightAt(w, x - fw, y) < M.SEA + 0.02 || M.heightAt(w, x + fw, y) < M.SEA + 0.02 || M.heightAt(w, x, y + fh) < M.SEA + 0.02) continue;
+      out.push({ x: x, y: y, w: fw, h: fh, turn: turn, tint: tint });
+    }
+    return out;
+  }
+  function fields(g, w, s) {
+    var tints = ["rgba(206,178,92,", "rgba(150,160,66,", "rgba(176,140,82,", "rgba(190,190,110,"];
+    fieldSpots(w, s).forEach(function (q) {
+      var fw = q.w, fh = q.h, tint = tints[q.tint];
       g.save();
-      g.translate(x, y);
-      g.rotate(turn);
+      g.translate(q.x, q.y);
+      g.rotate(q.turn);
       g.fillStyle = tint + "0.75)";
       g.fillRect(-fw / 2, -fh / 2, fw, fh);
       g.strokeStyle = "rgba(70,55,20,0.55)";
@@ -248,7 +256,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.strokeRect(-fw / 2, -fh / 2, fw, fh);
       for (var k = -fh / 2 + 2; k < fh / 2; k += 2.2) stroke(g, [[-fw / 2, k], [fw / 2, k]], "rgba(90,70,25,0.28)", 0.6);
       g.restore();
-    }
+    });
   }
 
   function river(g, pts) {
@@ -593,18 +601,35 @@ window.TFS_MAP = window.TFS_MAP || {};
   };
 
   M.PAINTED = P;
+  // i sassi, i pini e i campi fanno parte del monte o del paese: toccandoli si sceglie quello
+  M.partOf = function (w, stamps, p) {
+    for (var i = stamps.length - 1; i >= 0; i--) {
+      var s = stamps[i];
+      if (Math.abs(s.x - p.x) > 140 * s.s || Math.abs(s.y - p.y) > 100 * s.s) continue;
+      if ((s.t === "mountain" || s.t === "volcano") && footSpots(w, s).some(function (q) { return Math.hypot(q.x - p.x, q.y - 6 * q.size - p.y) < 12 * q.size; })) return s;
+      if (farmed(w, s) && fieldSpots(w, s).some(function (q) { return Math.abs(q.x - p.x) < q.w / 2 && Math.abs(q.y - p.y) < q.h / 2; })) return s;
+    }
+    return null;
+  };
   // disegna sopra il terreno dipinto tutto quello che c'è sulla mappa, tranne i nomi
   // attorno a monti e vulcani: massi e piccoli pini, a seconda del terreno
-  function foothills(g, w, s) {
-    var r = M.rng(s.v + 7);
+  // dove cadono: serve a disegnarli e a sapere di quale monte sono quando li si tocca
+  function footSpots(w, s) {
+    var r = M.rng(s.v + 7), out = [];
     for (var i = 0; i < 6; i++) {
       var a = r() * 6.283, d = (30 + r() * 20) * s.s, x = s.x + Math.cos(a) * d, y = s.y + 4 + Math.abs(Math.sin(a)) * d * 0.45, size = (0.3 + r() * 0.3) * s.s;
       var tree = s.t === "mountain" && s.k !== "arid" && r() < (s.k === "cap" ? 0.3 : 0.7);
-      if (M.heightAt(w, x, y) < M.SEA + 0.02) continue;
+      if (M.heightAt(w, x, y) >= M.SEA + 0.02) out.push({ x: x, y: y, size: size, tree: tree });
+    }
+    return out;
+  }
+  function foothills(g, w, s) {
+    footSpots(w, s).forEach(function (q) {
+      var size = q.size;
       g.save();
-      g.translate(x, y);
+      g.translate(q.x, q.y);
       g.scale(size, size);
-      if (tree) leafTree(g, 0, 0, 1.1, true, s.k === "snow" ? 1 : 0);
+      if (q.tree) leafTree(g, 0, 0, 1.1, true, s.k === "snow" ? 1 : 0);
       else {
         var tone = s.t === "volcano" ? ["#5a4a44", "#2c2320"] : s.k === "snow" ? ["#eef2f4", "#8fa0b0"] : s.k === "arid" ? ["#d9955a", "#7e462a"] : ["#b99a74", "#5e452f"];
         oval(g, 2, 1, 9, 3.5, "rgba(40,30,20,0.3)");
@@ -612,7 +637,7 @@ window.TFS_MAP = window.TFS_MAP || {};
         fill(g, [[-8, 1], [-5, -6], [1, -8], [0, 1]], tone[0]);
       }
       g.restore();
-    }
+    });
   }
 
   function farmed(w, s) { // campi solo sul prato

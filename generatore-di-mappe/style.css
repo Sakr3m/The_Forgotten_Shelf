@@ -495,20 +495,21 @@ html:not(.fonts-loading) .mg__r .mg__l {
   transform: translateY(-50%);
   z-index: 51;
   flex-direction: column;
-  gap: calc(50 * var(--v)); /* tra un gruppo e l'altro */
+  gap: calc(65 * var(--v)); /* tra una riga e l'altra: ci sta il nome */
 }
 
-/* la colonna degli strumenti è alta 825: mezzo px in su e restano 25 px di nero sotto la cornice del banco */
-#mg-rail { top: calc(50% - 0.5 * var(--v)); }
+/* le due colonne hanno la stessa altezza di partenza, così le righe di sinistra e di destra stanno alla pari */
+#mg-rail, #mg-rail-right { top: calc(50% - 275 * var(--v)); transform: none; }
 /* 50 px di nero tra la cornice del banco (a 25 px dallo schermo, spessa 2) e i pallini */
 .mg__rail--left { left: calc(27px + 50 * var(--v)); }
 .mg__rail--right { right: calc(27px + 50 * var(--v)); }
 /* la "i" sta da sola nell'angolo in basso a destra, a 50 px di nero dalla cornice come le colonne */
+.mg__rail--info .mg__set { width: calc(50 * var(--v)); }
 .mg__rail--info { top: auto; bottom: calc(27px + 50 * var(--v)); transform: none; }
 .mg__pal .mg__thumb { width: 82%; height: 82%; display: block; pointer-events: none; filter: brightness(1.3) saturate(1.1); }
 .mg__fly .mg__pal[aria-checked="false"], .mg__fly .mg__pal[aria-pressed="false"],
 .mg__vars .mg__pal[aria-checked="false"], .mg__vars .mg__pal[aria-pressed="false"] { opacity: 1; }
-.mg__set { display: flex; flex-direction: column; gap: calc(25 * var(--v)); } /* tra un pulsante e l'altro */
+.mg__set { position: relative; display: flex; justify-content: center; gap: calc(25 * var(--v)); width: calc(200 * var(--v)); height: calc(50 * var(--v)); } /* tre pallini e due spazi */
 
 /* il nome della funzione, sempre visibile: nelle due colonne accanto al pallino, verso l'interno; nei menu sotto */
 .mg__rail .mg__pal { position: relative; flex: none; }
@@ -526,15 +527,11 @@ html:not(.fonts-loading) .mg__r .mg__l {
   color: var(--t-text);
   pointer-events: none;
 }
-.mg__rail--left .mg__set .mg__lbl,
-.mg__rail--right .mg__set .mg__lbl {
-  top: 50%;
-  width: max-content;
-  max-width: calc(140 * var(--v));
-  transform: translateY(-50%);
-}
-.mg__rail--left .mg__set .mg__lbl { left: calc(100% + 10 * var(--v)); text-align: left; }
-.mg__rail--right .mg__set .mg__lbl { left: auto; right: calc(100% + 10 * var(--v)); text-align: right; }
+/* nel banco i pulsanti che vanno insieme stanno in riga; sotto si legge solo il nome di quello toccato o scelto */
+.mg__rail .mg__set .mg__lbl { display: none; }
+.mg__cap { position: absolute; top: calc(100% + 10 * var(--v)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(250 * var(--v)); margin: 0; pointer-events: none;
+  font: 700 italic calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); color: var(--t-bright); text-align: center; }
+:lang(ja) .mg__cap, :lang(ko) .mg__cap, :lang(zh) .mg__cap { font-style: normal; }
 /* gli strumenti non scelti si attenuano nel disegno, il nome resta leggibile */
 .mg__rail .mg__pal[aria-pressed="false"],
 .mg__rail .mg__pal[aria-checked="false"] { opacity: 1; }
@@ -561,11 +558,11 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__fly--grid { grid-template-columns: repeat(4, calc(100 * var(--v))); left: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); }
 .mg__fly--grounds { grid-template-columns: repeat(3, calc(100 * var(--v))); left: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); }
 .mg__vars { z-index: 3; padding-top: calc(15 * var(--v)); padding-bottom: calc(40 * var(--v)); }
-#mg-sizes { right: calc(215 * var(--v)); top: calc(53 * var(--v)); }
+#mg-sizes { right: calc(215 * var(--v)); top: calc(93 * var(--v)); }
 #mg-densities { right: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); grid-template-columns: repeat(4, calc(100 * var(--v))); }
 .mg__dots path { stroke-width: 2.6; }
 /* la colonna per trasformare quello che è scelto: sta tra la mappa e i pulsanti di destra, senza coprire il foglio */
-.mg__xform { position: absolute; right: calc(170 * var(--v)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: calc(40 * var(--v)); }
+.mg__xform { position: absolute; right: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: calc(40 * var(--v)); }
 .mg__xform[hidden] { display: none; }
 /* il cerchio del pennello sotto il mouse */
 .mg__ring { position: absolute; left: 0; top: 0; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45); pointer-events: none; box-sizing: border-box; }
@@ -578,9 +575,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__rail .mg__pal.mg__toggle[aria-pressed="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); }
 .mg__rail .mg__pal.mg__toggle[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
 
-/* la colonna di destra del banco ha più pulsanti: un poco più stretti tra loro */
-.mg__rail--right:not(.mg__rail--info) { gap: calc(30 * var(--v)); }
-.mg__rail--right .mg__set { gap: calc(15 * var(--v)); }
 /* i menu di stili, immagine, livelli e tempo (looks.js) */
 .mg__pop { position: fixed; z-index: 60; column-gap: calc(10 * var(--v)); row-gap: calc(65 * var(--v)); padding-bottom: calc(60 * var(--v)); }
 .mg__pop[hidden] { display: none; }

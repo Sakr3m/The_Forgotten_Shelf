@@ -15,10 +15,12 @@
   function world() { return E.world(); }
   function isLabel(o) { return typeof o.text === "string"; }
   function isPath(o) { return Array.isArray(o); }
+  function isOrn(o) { return !!o.orn; } // rosa dei venti, cartiglio, legenda, scala
+  function ornaments(w) { return M.ornShown(w).map(function (n) { return M.orn(w, n); }); }
   // dopo un annulla, una gomma o una mappa nuova quello che non c'è più esce dalla scelta
   function prune() {
     var w = world();
-    chosen = chosen.filter(function (o) { return (isPath(o) ? w.rivers.indexOf(o) >= 0 || w.roads.indexOf(o) >= 0 : isLabel(o) ? w.labels.indexOf(o) >= 0 : w.stamps.indexOf(o) >= 0); });
+    chosen = chosen.filter(function (o) { return (isOrn(o) ? ornaments(w).indexOf(o) >= 0 : isPath(o) ? w.rivers.indexOf(o) >= 0 || w.roads.indexOf(o) >= 0 : isLabel(o) ? w.labels.indexOf(o) >= 0 : w.stamps.indexOf(o) >= 0); });
   }
 
   // quanto è grande davvero il disegno di un elemento: si disegna una volta da parte e si guardano i pixel
@@ -48,6 +50,7 @@
   }
 
   function bounds(o) {
+    if (isOrn(o)) return M.ornBox(world(), o.orn);
     if (isPath(o)) {
       var xs = o.map(function (p) { return p[0]; }), ys = o.map(function (p) { return p[1]; });
       return { x1: Math.min.apply(null, xs), y1: Math.min.apply(null, ys), x2: Math.max.apply(null, xs), y2: Math.max.apply(null, ys) };
@@ -84,13 +87,16 @@
 
   function at(p) {
     var w = free(world()), i;
+    var top = ornaments(world()).filter(function (o) { return inside(bounds(o), p); })[0]; // stanno sopra a tutto
+    if (top) return top;
     for (i = w.labels.length - 1; i >= 0; i--) if (inside(bounds(w.labels[i]), p)) return w.labels[i];
     var stamps = w.stamps.slice().sort(function (a, b) { return a.y - b.y; });
     for (i = stamps.length - 1; i >= 0; i--) {
       var s = stamps[i]; // un ponte lungo in diagonale si prende toccandolo, non in tutto il suo riquadro
       if (s.dx === undefined ? inside(bounds(s), p) : M.bridgeDist(s, p) < 10 * s.s) return s;
     }
-    return w.roads.concat(w.rivers).filter(function (path) { return nearPath(path, p); })[0] || null;
+    return w.roads.concat(w.rivers).filter(function (path) { return nearPath(path, p); })[0] ||
+      (window.TFS_MAP_ED.opts().style === "color" ? M.partOf(world(), stamps, p) : null);
   }
 
   function inBox(o, r) {
@@ -105,6 +111,18 @@
       if (isPath(o)) o.forEach(function (p) { p[0] += dx; p[1] += dy; });
       else { o.x += dx; o.y += dy; }
     });
+  }
+
+  // cancella la scelta; un ornamento si spegne (la rosa dei venti si riaccende dal suo pallino)
+  function remove() {
+    var w = world(), keep = function (o) { return chosen.indexOf(o) < 0; };
+    var gone = chosen.filter(isOrn);
+    w.stamps = w.stamps.filter(keep);
+    w.labels = w.labels.filter(keep);
+    w.rivers = w.rivers.filter(keep);
+    w.roads = w.roads.filter(keep);
+    gone.forEach(function (o) { E.hideOrnament(o.orn); });
+    chosen = [];
   }
 
   function down(e, p) {
@@ -130,7 +148,7 @@
     if (drag.box) {
       var w = free(world()), r = rect(drag.from, p);
       drag.to = p;
-      chosen = drag.before.concat(w.stamps.concat(w.labels, w.rivers, w.roads).filter(function (o) { return drag.before.indexOf(o) < 0 && inBox(o, r); }));
+      chosen = drag.before.concat(w.stamps.concat(w.labels, w.rivers, w.roads, ornaments(world())).filter(function (o) { return drag.before.indexOf(o) < 0 && inBox(o, r); }));
     } else {
       if (!drag.moved) {
         if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return; // un clic non sposta niente
@@ -170,14 +188,7 @@
     e.preventDefault();
     E.snapshot();
     if (d) move(d[0], d[1]);
-    else {
-      var w = world(), keep = function (o) { return chosen.indexOf(o) < 0; };
-      w.stamps = w.stamps.filter(keep);
-      w.labels = w.labels.filter(keep);
-      w.rivers = w.rivers.filter(keep);
-      w.roads = w.roads.filter(keep);
-      chosen = [];
-    }
+    else remove();
     E.redraw();
     E.save();
   });
@@ -203,7 +214,7 @@
 
   var watcher = function () {};
   window.TFS_MAP_SEL = {
-    down: down, draw: draw, clear: function () { chosen = []; drag = null; }, count: function () { return chosen.length; },
+    down: down, draw: draw, remove: function () { prune(); remove(); }, clear: function () { chosen = []; drag = null; }, count: function () { return chosen.length; },
     list: function () { prune(); return chosen.slice(); },
     set: function (list) { chosen = list; },
     watch: function (fn) { watcher = fn; }

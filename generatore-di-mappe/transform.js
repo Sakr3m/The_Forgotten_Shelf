@@ -66,6 +66,8 @@
     var w = E.world(), chosen = S.list();
     if (!chosen.length) return;
     E.snapshot();
+    if (what === "delete") S.remove();
+    chosen = chosen.filter(function (o) { return !o.orn; }); // gli ornamenti si spostano e si cancellano soltanto
     if (what === "bigger" || what === "smaller") chosen.forEach(function (o) { scale(o, what === "bigger" ? 1.15 : 1 / 1.15); });
     else if (what === "left" || what === "right") chosen.forEach(function (o) { turn(o, what === "left" ? -TURN : TURN); });
     else if (what === "mirror") chosen.forEach(mirror);
@@ -78,12 +80,6 @@
         listOf(w, o).push(c);
         return c;
       }));
-    } else if (what === "delete") {
-      chosen.forEach(function (o) {
-        var list = listOf(w, o), i = list.indexOf(o);
-        if (i >= 0) list.splice(i, 1);
-      });
-      S.clear();
     }
     E.redraw();
     E.save();

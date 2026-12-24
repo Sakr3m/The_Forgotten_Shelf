@@ -138,7 +138,10 @@ window.TFS_MAP = window.TFS_MAP || {};
     });
     if (M.drawDecor) M.drawDecor(g, w);
 
-    if (M.showCompass !== false) compass(g, c, w.W - 92, w.H - 92);
+    if (M.showCompass !== false) {
+      var rose = M.ornShift(w, "rose");
+      compass(g, c, w.W - 92 + rose.x, w.H - 92 + rose.y);
+    }
     if (c.grain) {
       g.fillStyle = g.createPattern(grain(c.grain), "repeat");
       g.fillRect(0, 0, w.W, w.H);
