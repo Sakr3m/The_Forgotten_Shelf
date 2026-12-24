@@ -58,7 +58,12 @@ window.TFS_BOOK = function (o) {
     lang: function () { return markLang(); },
     pageOf: function (mark) { return pageOf(mark); },
     start: function (number) { return pages[number - 1][0].at; },
-    rows: function (number) { return pages[number - 1].rows; }
+    rows: function (number) { return pages[number - 1].rows; },
+    ask: function (then) { // c'è già: la stessa domanda del segnalibro
+      if (!ask.showModal) { then(); return; }
+      pending = { then: then };
+      confirm("bk.featherAsk", "bk.markYes");
+    }
   });
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
@@ -415,7 +420,8 @@ window.TFS_BOOK = function (o) {
 
   ask.addEventListener("close", function () {
     if (ask.returnValue !== "yes") return;
-    if (pending.mark) putMark(false);
+    if (pending.then) pending.then();
+    else if (pending.mark) putMark(false);
     else removeMark();
   });
   ask.addEventListener("click", function (e) {

@@ -18,7 +18,8 @@
   border: 0;
   cursor: pointer;
 }
-.bk__row.is-set { z-index: 3; }
+.bk__row.is-set { z-index: 3; cursor: default; }
+.bk__row.is-set.is-lifting { cursor: pointer; }
 /* il tratteggio sotto tutta la riga */
 .bk__row::before {
   content: "";
@@ -49,8 +50,12 @@
 .is-right > .bk__row svg { left: 0.26042vw; }
 .is-left > .bk__row svg { right: 0.26042vw; transform: scaleX(-1); }
 .bk__row.is-set svg { opacity: 1; visibility: visible; }
-.bk__vane { fill: #e4d3a8; stroke: #7a5c17; stroke-width: 1.2; stroke-linejoin: round; }
-.bk__quill { fill: none; stroke: #7a5c17; stroke-width: 1.2; stroke-linecap: round; }
+.bk__vane { fill: #f3e7c4; stroke: #8a6a1f; stroke-width: 0.5; stroke-linejoin: round; }
+.bk__barbs, .bk__down, .bk__quill, .bk__calamus { fill: none; stroke-linecap: round; }
+.bk__barbs { stroke: #a8863a; stroke-width: 0.45; }
+.bk__down { stroke: #b08f45; stroke-width: 0.5; }
+.bk__quill { stroke: #6b4f12; stroke-width: 0.8; }
+.bk__calamus { stroke: #6b4f12; stroke-width: 1.3; }
 
 /* appena messa: il tratteggio si ritira verso il bordo e diventa la piuma */
 .bk__row.is-new::before { animation: bk-dash 0.35s ease; }
@@ -58,7 +63,7 @@
 @keyframes bk-dash { from { opacity: 0.55; transform: scaleX(1); } to { opacity: 0.55; transform: scaleX(0); } }
 @keyframes bk-quill { from { opacity: 0; translate: 0 -0.52083vw; } to { opacity: 1; translate: 0 0; } }
 /* quando si leva: si alza e svanisce */
-.bk__row.is-lifting svg { opacity: 0; translate: 0 -1.04167vw; transition: opacity 0.6s ease, translate 0.6s ease; }
+.bk__row.is-lifting svg { opacity: 0; translate: 0 -1.04167vw; transition: opacity 1.5s ease, translate 1.5s ease; }
 @media (prefers-reduced-motion: reduce) {
   .bk__row.is-new::before,
   .bk__row.is-new svg { animation: none; }

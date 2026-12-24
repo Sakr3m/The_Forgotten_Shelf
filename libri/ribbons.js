@@ -149,7 +149,7 @@ window.TFS_RIBBONS = function (book) {
     },
     flame: function (n) {
       return head("C-10 44 -12 30 -6 18C-5 27 -1 30 2 29C-3 18 8 12 10 1C19 10 14 19 18 23C22 22 23 17 22 12C32 22 33 42 19 50", n) +
-        line("M10 22C13 30 19 32 17 39C15 46 4 45 3 39C3 32 9 31 10 22Z");
+        metal("M10 22C13 30 19 32 17 39C15 46 4 45 3 39C3 32 9 31 10 22Z");
     },
     portal: function (n) {
       return head("H-10V22C-10 9 -1 1 10 1C21 1 30 9 30 22V50H19", n) + hole(10, 27, 11, 18) + line("M10 16C17 21 16 35 10 38C6 35 6 29 10 27");
