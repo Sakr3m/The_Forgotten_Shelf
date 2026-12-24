@@ -247,7 +247,7 @@ window.TFS_BOOK = function (o) {
   // i pallini piccoli di ogni pagina numerata: disegni nel riquadro 24×24
   var ICONS = {
     add: '<path d="M12 5v14M5 12h14"/>',
-    first: '<path d="M7.500 8L12.500 4V20M8 20h9"/>',
+    first: '<path d="M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/>',
     cover: '<path d="M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2zM5 19a2 2 0 0 1 2-2h12M12 6.500l2.500 3.500-2.500 3.500-2.500-3.500z"/>'
   };
   function dot(className, icon, key) {
