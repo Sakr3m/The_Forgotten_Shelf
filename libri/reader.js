@@ -42,7 +42,7 @@ window.TFS_BOOK = function (o) {
   var pending = null; // segnalibro in attesa di conferma
   var marks = {};
   try { marks = JSON.parse(window.localStorage.getItem(MARK_KEY)) || {}; } catch (e) { marks = {}; }
-  var ribbons = window.TFS_RIBBONS(book); // forme, colori, opacità e i pallini (ribbons.js)
+  var ribbons = window.TFS_RIBBONS(book); // forme, colori, opacità (ribbons.js)
   ribbons.onChange(function () { show(pos); });
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
@@ -234,10 +234,7 @@ window.TFS_BOOK = function (o) {
     if (marked() === number) {
       var left = number % 2 === 1;
       node.appendChild(pageRibbon(number));
-      node.appendChild(ribbons.dot("shape", left));
-      node.appendChild(ribbons.dot("colour", left));
-      node.appendChild(ribbons.dot("opacity", left));
-      node.appendChild(ribbons.dot("remove", left)); // la X alla base
+      node.appendChild(ribbons.removeButton(left)); // la X alla base
     }
     return node;
   }
@@ -358,7 +355,6 @@ window.TFS_BOOK = function (o) {
   // dalla X alla base o dalla punta che sporge
   function askRemove() {
     if (busy) return;
-    ribbons.close();
     pending = { book: o.current()[0], mark: null };
     if (ask.showModal) confirm("bk.removeAsk", "bk.removeYes");
     else removeMark(pending.book);
@@ -399,7 +395,6 @@ window.TFS_BOOK = function (o) {
   /* ---------- sfogliare ---------- */
 
   function show(next) {
-    if (next !== pos) ribbons.close(); // cambiando forma o colore il riquadro resta aperto
     pos = next;
     var back = pos > last();
     var open = pos > 0;
@@ -519,7 +514,6 @@ window.TFS_BOOK = function (o) {
     if (next === pos) return;
     // aprire e chiudere la copertina ha la sua animazione in style.css; dal retro a una pagina lontana si va diretti
     if (!pos || !next || reduceMotion || !book.animate || (pos > last() && next < last())) { show(next); return; }
-    ribbons.close();
     var forward = next > pos;
     heading = next;
     var low = Math.min(pos, next); // apertura da cui parte (o a cui torna) il foglio
@@ -549,12 +543,7 @@ window.TFS_BOOK = function (o) {
 
   book.addEventListener("click", function (e) {
     if (!o.active()) return;
-    var spot = e.target.closest(".bk__knob");
-    if (spot) {
-      if (spot.getAttribute("data-kind") === "remove") askRemove();
-      else if (!busy) ribbons.open(spot);
-      return;
-    }
+    if (e.target.closest(".bk__knob")) { askRemove(); return; } // la X
     if (e.target.closest(".bk__ribbon")) { askRemove(); return; } // si può premere solo la parte che sporge (il resto sta sotto)
     var forward;
     if (!pos) forward = true;

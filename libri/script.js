@@ -271,7 +271,7 @@
     quietKey: "bk.readOn",
     // il libro a schermo: da aperto il piatto girato sporge a sinistra del riquadro di .bk__book
     inReader: function (x, y) {
-      if (document.getElementById("bk-ask").open || document.getElementById("bk-pick").open) return true; // la domanda e la scelta del segnalibro non fanno uscire dalla lettura
+      if (document.getElementById("bk-ask").open) return true; // la domanda sul segnalibro non fa uscire dalla lettura
       return [book, book.querySelector(".bk__flip"), book.querySelector(".bk__rear"), book.querySelector(".bk__mark"), book.querySelector(".bk__tab")].concat(Array.prototype.slice.call(book.querySelectorAll(".bk__ribbon"))).some(function (n) {
         if (getComputedStyle(n).visibility === "hidden") return false;
         var r = n.getBoundingClientRect();

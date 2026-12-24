@@ -306,97 +306,30 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__cord-edge { fill: none; stroke: var(--tool); stroke-width: 8; }
 .bk__cord { fill: none; stroke: var(--bm, var(--cover)); stroke-width: 4; }
 
-/* i tre pallini a metà nastro, a 100 px l'uno dall'altro: in alto (o a destra) le forme, in mezzo i colori, poi l'opacità.
-   Sono fratelli del nastro, con z-index: stanno sopra il pulsante che volta pagina */
+/* la X alla base del nastro: 20 px, a 15 px dalla fine. È sorella del nastro, con z-index: sta sopra il pulsante che volta pagina */
 .bk__knob {
   position: absolute;
   z-index: 1;
+  top: calc(100% - 5.72917vw);
   left: 0.52083vw;
   width: 1.04167vw;
   height: 1.04167vw;
   padding: 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-.bk__knob::before {
-  content: "";
-  position: absolute;
-  inset: 0.26042vw; /* pallino di 10 px in un'area di 20 */
-  background: var(--tool);
+  background: rgba(0, 0, 0, 0.65);
+  border: 2px solid var(--tool);
   border-radius: 50%;
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.bk__knob:hover::before,
-.bk__knob:focus-visible::before { transform: scale(1.5); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 0.52083vw rgb(var(--t-halo-rgb)); }
-.bk__knob--shape { top: calc(50% - 9.24479vw); }
-.bk__knob--colour { top: calc(50% - 4.03646vw); }
-.bk__knob--opacity { top: calc(50% + 1.17188vw); }
-.bk__knob--left { left: auto; right: 1.04167vw; }
-
-/* la X alla base: 20 px, a 15 px dalla fine del nastro */
-.bk__knob--remove { top: calc(100% - 5.72917vw); }
-.bk__knob--remove::before { inset: 0; background: rgba(0, 0, 0, 0.65); border: 2px solid var(--tool); box-sizing: border-box; box-shadow: none; }
-.bk__knob--remove:hover::before,
-.bk__knob--remove:focus-visible::before { transform: none; box-shadow: 0 0 0.52083vw rgb(var(--t-halo-rgb)); }
-.bk__knob--remove svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--tool); stroke-width: 2; stroke-linecap: round; }
-.bk__book.is-zoom .bk__knob { top: 0.78125vw; right: auto; }
-.bk__book.is-zoom .bk__knob--shape { left: 18.75vw; }
-.bk__book.is-zoom .bk__knob--colour { left: 13.54167vw; }
-.bk__book.is-zoom .bk__knob--opacity { left: 8.33333vw; }
-.bk__book.is-zoom .bk__knob--shape.bk__knob--left { left: 13.07292vw; }
-.bk__book.is-zoom .bk__knob--colour.bk__knob--left { left: 7.86458vw; }
-.bk__book.is-zoom .bk__knob--opacity.bk__knob--left { left: 2.65625vw; }
-.bk__book.is-zoom .bk__knob--remove { left: 2.86458vw; }             /* 55 px */
-.bk__book.is-zoom .bk__knob--remove.bk__knob--left { left: 18.54167vw; } /* 356 px: la base è a destra */
-
-/* il ventaglio: il riquadro è solo il perno (grande zero, senza sfondo), le scelte si aprono ad arco */
-.bk__pick {
-  position: fixed;
-  z-index: 60;
-  width: 0;
-  height: 0;
-  margin: 0;
-  padding: 0;
-  right: auto;
-  bottom: auto;
-  overflow: visible;
-  background: none;
-  border: 0;
-}
-.bk__choice {
-  position: absolute;
-  top: -1.30208vw;
-  left: -1.30208vw;
-  width: 2.60417vw;
-  height: 2.60417vw;
   box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  font-family: "Cormorant Garamond", var(--serif);
-  font-weight: 700;
-  font-size: 0.78125vw;
-  color: var(--tool);
-  background: #0f0f13;
-  border: 2px solid var(--t-edge);
-  border-radius: 50%;
   cursor: pointer;
-  transform: translate(var(--x), var(--y));
-  animation: bk-fan 0.25s ease;
 }
-@keyframes bk-fan { from { transform: translate(0, 0) scale(0.4); opacity: 0; } }
-.bk__choice:hover,
-.bk__choice:focus-visible,
-.bk__choice[aria-pressed="true"] { border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
-.bk__choice .bk__shape { width: 1.04167vw; height: 2.08333vw; }
-.bk__chip { width: 1.5625vw; height: 1.5625vw; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35); box-sizing: border-box; }
+.bk__knob:hover,
+.bk__knob:focus-visible { box-shadow: 0 0 0.52083vw rgb(var(--t-halo-rgb)); }
+.bk__knob svg { position: absolute; top: -2px; left: -2px; width: 1.04167vw; height: 1.04167vw; fill: none; stroke: var(--tool); stroke-width: 2; stroke-linecap: round; }
+.bk__knob--left { left: auto; right: 1.04167vw; }
+.bk__book.is-zoom .bk__knob { top: 0.78125vw; left: 2.86458vw; right: auto; } /* 55 px */
+.bk__book.is-zoom .bk__knob--left { left: 18.54167vw; }                        /* 356 px: la base è a destra */
 
 @media (prefers-reduced-motion: reduce) {
   .bk__add { transition: none; }
-  .bk__choice { animation: none; }
 }
 
 /* la domanda prima di spostare il segnalibro: 400 x 210, pulsanti 150 x 50 */

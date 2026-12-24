@@ -1,17 +1,18 @@
-/* Il segnalibro: forme, colori, opacità e il ventaglio per sceglierli (i tre pallini a metà del nastro).
+/* Il segnalibro: forme ("texture"), colori, opacità. Si scelgono nella colonna delle opzioni, che il pallino col segnalibro
+   trasforma temporaneamente nelle opzioni del segnalibro (#bk-mk).
    I disegni sono in px di progetto (schermo di 1920): largo 20, con la punta che sporge in alto (y = 0). */
 
 window.TFS_RIBBONS = function (book) {
   var KEY = "tfs.bk.markStyle";
-  var SHAPES = ["tail", "point", "lines", "cord", "stitch", "clasp", "twin"];
-  var COLOURS = { cover: "var(--cover)", red: "#7a1420", green: "#1f4d34", blue: "#1d3266", purple: "#46245f", gold: "#8a6a1f" };
-  var OPACITIES = ["100", "80", "60", "40"];
+  var SHAPES = ["tail", "point", "lines", "cord", "stitch", "clasp", "twin", "plain"];
+  var COLOURS = { cover: "var(--cover)", red: "#7a1420", green: "#1f4d34", blue: "#1d3266", purple: "#46245f", gold: "#8a6a1f", black: "#101014", teal: "#14525a" };
   var choice = { shape: "tail", colour: "cover", opacity: "100" };
   try {
     var saved = JSON.parse(window.localStorage.getItem(KEY)) || {};
     if (SHAPES.indexOf(saved.shape) >= 0) choice.shape = saved.shape;
     if (COLOURS[saved.colour]) choice.colour = saved.colour;
-    if (OPACITIES.indexOf(saved.opacity) >= 0) choice.opacity = saved.opacity;
+    var op = Math.round(Number(saved.opacity));
+    if (op >= 10 && op <= 100) choice.opacity = String(op);
   } catch (e) { /* restano quelli di partenza */ }
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
@@ -40,6 +41,7 @@ window.TFS_RIBBONS = function (book) {
       return path("M5 45H15V" + (n - 1) + "L10 " + (n - 6) + "L5 " + (n - 1) + "Z") + path("M1 10L10 1L19 10V40L10 49L1 40Z") +
         '<circle class="bk__hole" cx="10" cy="25" r="4"/>' + line("M5 13H15M5 37H15");
     },
+    plain: function (n) { return path("M1 1H19V" + (n - 1) + "H1Z"); },
     twin: function (n) { return path("M1 5L5 10L9 5V" + (n - 1) + "H1Z") + path("M11 1L15 6L19 1V" + (n - 41) + "H11Z"); }
   };
 
@@ -62,115 +64,113 @@ window.TFS_RIBBONS = function (book) {
     tab.innerHTML = svg(60, left ? "left" : "right", true);
   }
 
-  /* ---------- i tre pallini, la X e il ventaglio ---------- */
+  /* ---------- la X alla base ---------- */
 
-  function dot(kind, left) { // kind: "shape", "colour", "opacity" o "remove" (la X)
+  function removeButton(left) {
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "bk__knob bk__knob--" + kind + (left ? " bk__knob--left" : "");
-    var key = { shape: "bk.markShape", colour: "bk.markColour", opacity: "bk.markOpacity", remove: "bk.markRemove" }[kind];
-    b.setAttribute("data-i18n-label", key);
-    b.setAttribute("aria-label", tr(key));
-    b.setAttribute("data-kind", kind);
-    if (kind === "remove") b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg>';
+    b.className = "bk__knob" + (left ? " bk__knob--left" : "");
+    b.setAttribute("data-i18n-label", "bk.markRemove");
+    b.setAttribute("aria-label", tr("bk.markRemove"));
+    b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg>';
     return b;
   }
 
-  var pick = document.createElement("dialog"); // non è modale: si chiude cliccando fuori o con Esc
-  pick.className = "bk__pick";
-  pick.id = "bk-pick";
-  document.body.appendChild(pick);
-  var redraw = function () {};
+  /* ---------- le opzioni del segnalibro nella colonna ---------- */
 
-  function items(kind) {
-    var list = { shape: SHAPES, colour: Object.keys(COLOURS), opacity: OPACITIES }[kind];
-    pick.textContent = "";
-    list.forEach(function (name) {
+  var redraw = function () {};
+  var main = document.getElementById("bk-main"); // le opzioni di sempre
+  var panel = document.getElementById("bk-mk");  // quelle del segnalibro, al loro posto
+  var marker = document.getElementById("bk-marker");
+  var back = document.getElementById("bk-mk-back");
+  var range = document.getElementById("bk-mk-range");
+  var grids = { shape: document.getElementById("bk-mk-shape"), colour: document.getElementById("bk-mk-colour") };
+
+  function save() { try { window.localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) { /* ignora */ } }
+
+  // il nome sotto la griglia: la scelta toccata oppure, a riposo, quella in uso
+  function caption(kind, name) {
+    var node = document.getElementById("bk-mk-" + kind + "-name");
+    var key = "bk." + kind + "." + (name || choice[kind]);
+    node.setAttribute("data-i18n", key);
+    node.textContent = tr(key);
+  }
+
+  function fillGrid(kind) {
+    var grid = grids[kind];
+    (kind === "shape" ? SHAPES : Object.keys(COLOURS)).forEach(function (name) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "bk__choice";
-      var key = "bk." + kind + "." + name;
-      if (kind === "opacity") {
-        b.setAttribute("aria-label", name + "%");
-        b.textContent = name + "%";
-      } else {
-        b.setAttribute("data-i18n-label", key);
-        b.setAttribute("aria-label", tr(key));
-        b.title = tr(key);
-      }
-      b.setAttribute("aria-pressed", String(choice[kind] === name));
-      if (kind === "colour") {
-        b.innerHTML = '<span class="bk__chip"></span>';
-        b.firstChild.style.background = ink(name);
-      } else if (kind === "shape") {
-        // la punta del modello, nel colore scelto
-        var keep = choice.shape;
-        choice.shape = name;
-        b.innerHTML = svg(40, "up", true);
-        choice.shape = keep;
-      }
-      b.addEventListener("click", function (e) {
-        e.stopPropagation();
+      b.className = "bk__pal bk__choice";
+      b.setAttribute("role", "radio");
+      b.setAttribute("data-name", name);
+      b.setAttribute("data-i18n-label", "bk." + kind + "." + name);
+      b.setAttribute("aria-label", tr("bk." + kind + "." + name));
+      if (kind === "colour") b.innerHTML = '<span class="bk__chip"></span>';
+      b.addEventListener("click", function () {
         choice[kind] = name;
-        try { window.localStorage.setItem(KEY, JSON.stringify(choice)); } catch (err) { /* ignora */ }
+        save();
         apply();
-        Array.prototype.forEach.call(pick.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        redraw();
+        redraw(); // le punte e il nastro nella pagina cambiano subito
       });
-      pick.appendChild(b);
+      ["pointerenter", "focus"].forEach(function (type) { b.addEventListener(type, function () { caption(kind, name); }); });
+      ["pointerleave", "blur"].forEach(function (type) { b.addEventListener(type, function () { caption(kind); }); });
+      grid.appendChild(b);
     });
   }
-
-  function close() { if (pick.open) pick.close(); }
-
-  // il ventaglio: le scelte su un arco di 140 px attorno al pallino, una ogni 25 gradi (così non coprono il nastro), verso la pagina
-  // (di lato se il nastro è in piedi, in basso se è sdraiato)
-  function spread(facing) {
-    var count = pick.children.length;
-    Array.prototype.forEach.call(pick.children, function (b, i) {
-      var angle = (facing + 25 * (i - (count - 1) / 2) * (facing === 180 || facing === 90 ? -1 : 1)) * Math.PI / 180;
-      b.style.setProperty("--x", (Math.cos(angle) * 140 / 19.2).toFixed(4) + "vw");
-      b.style.setProperty("--y", (Math.sin(angle) * 140 / 19.2).toFixed(4) + "vw");
-    });
-  }
-
-  function open(from) {
-    var kind = from.getAttribute("data-kind");
-    var same = pick.open && pick.getAttribute("data-kind") === kind;
-    close();
-    if (same) return;
-    pick.setAttribute("data-kind", kind);
-    apply();
-    items(kind);
-    var r = from.getBoundingClientRect();
-    pick.style.left = r.left + r.width / 2 + "px"; // il perno del ventaglio è il centro del pallino
-    pick.style.top = r.top + r.height / 2 + "px";
-    spread(book.classList.contains("is-zoom") ? 90 : from.classList.contains("bk__knob--left") ? 180 : 0);
-    pick.show();
-  }
-
-  // un clic fuori chiude soltanto: non volta pagina e non esce dalla Modalità lettura
-  document.addEventListener("click", function (e) {
-    if (!pick.open || pick.contains(e.target) || (e.target.closest && e.target.closest(".bk__knob"))) return;
-    close();
-    e.stopPropagation();
-  }, true);
-  document.addEventListener("keydown", function (e) {
-    if (!pick.open) return;
-    if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); }
-    else if (e.key === "ArrowLeft" || e.key === "ArrowRight") close(); // si sfoglia
-  }, true);
-  window.addEventListener("resize", close);
 
   // il riquadro sta fuori dal libro: il colore della copertina va letto e passato come valore
   function ink(name) { return name === "cover" ? getComputedStyle(book).getPropertyValue("--cover").trim() : COLOURS[name]; }
+
+  function paintPanel() {
+    ["--cover", "--tool"].forEach(function (v) { panel.style.setProperty(v, getComputedStyle(book).getPropertyValue(v)); });
+    panel.style.setProperty("--bm", ink(choice.colour));
+    Object.keys(grids).forEach(function (kind) {
+      Array.prototype.forEach.call(grids[kind].children, function (b) {
+        var name = b.getAttribute("data-name");
+        b.setAttribute("aria-checked", String(choice[kind] === name));
+        if (kind === "colour") b.firstChild.style.background = ink(name);
+        else {
+          var keep = choice.shape; // la punta di ogni modello, nel colore scelto
+          choice.shape = name;
+          b.innerHTML = svg(40, "up", true);
+          choice.shape = keep;
+        }
+      });
+      caption(kind);
+    });
+    range.value = choice.opacity;
+    range.setAttribute("aria-valuetext", choice.opacity + "%");
+    document.getElementById("bk-mk-value").textContent = choice.opacity + "%";
+  }
+
   function apply() {
     book.style.setProperty("--bm", COLOURS[choice.colour]);
     book.style.setProperty("--bm-op", choice.opacity / 100);
-    pick.style.setProperty("--bm", ink(choice.colour));
-    ["--cover", "--tool"].forEach(function (v) { pick.style.setProperty(v, getComputedStyle(book).getPropertyValue(v)); });
+    if (!panel.hidden) paintPanel();
   }
+
+  function toggle(open) {
+    main.hidden = open;
+    panel.hidden = !open;
+    marker.setAttribute("aria-expanded", String(open));
+    if (open) paintPanel();
+  }
+
+  fillGrid("shape");
+  fillGrid("colour");
+  marker.addEventListener("click", function () { toggle(true); back.focus({ preventScroll: true }); });
+  back.addEventListener("click", function () { toggle(false); marker.focus({ preventScroll: true }); });
+  panel.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); back.click(); }
+    else if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.stopPropagation(); // sulla riga dell'opacità non sfogliano
+  });
+  range.addEventListener("input", function () {
+    choice.opacity = range.value;
+    save();
+    apply();
+  });
   apply();
 
-  return { paint: paint, stubs: stubs, dot: dot, open: open, close: close, onChange: function (fn) { redraw = fn; } };
+  return { paint: paint, stubs: stubs, removeButton: removeButton, onChange: function (fn) { redraw = fn; } };
 };
