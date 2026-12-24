@@ -2,6 +2,7 @@
    Vale l'elemento più interno; tra due selettori dello stesso elemento vale il primo. Terzo valore true: la codina
    punta al centro dell'elemento, non al mouse: in questa pagina vale per tutti, anche per quelli grandi. */
 window.TFS_INFO_TIPS = [
+  ["#bk-home", "bkHome", true],
   // sulle pagine
   [".bk__add.has-mark", "bkMarkAdd", true],          // il "+" quando il segnalibro è già altrove
   [".bk__add", "bkMarkNew", true],                   // il "+" quando non c'è ancora

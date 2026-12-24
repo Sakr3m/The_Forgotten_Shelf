@@ -287,17 +287,4 @@
     updateUI();
   }
   restore();
-
-  // Per le pagine che avessero una playlist propria, o per le prove: sostituisce l'elenco dei brani.
-  window.TFS_MUSIC = {
-    setTracks: function (list) {
-      audio.pause();
-      audio.removeAttribute("src");
-      tracks = (list || []).slice();
-      index = 0;
-      wantPlay = false;
-      setFill(0);
-      restore();
-    }
-  };
 })();

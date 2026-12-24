@@ -6,7 +6,6 @@
   var M = window.TFS_MANGA, store = window.TFS_STORE, V = window.TFS_MANGA_VIEW;
   var KEY = "manga:project", ASSET = "manga:asset:";
   var page = document.getElementById("page");
-  var stage = document.getElementById("im-stage");
   var canvas = document.getElementById("im-canvas");
   var g = canvas.getContext("2d");
   var box = document.getElementById("im-textbox");

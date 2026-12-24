@@ -43,7 +43,7 @@
 .ng__node--fire { color: #e6a064; }
 .ng__mk--i { stroke: #d9b98a; }
 .ng__mk--l { stroke: #8a5a36; }
-.ng__node.is-gone, .ng__path.is-gone, .ng__label.is-gone { display: none; }
+.ng__node.is-gone, .ng__path.is-gone { display: none; }
 .ng__node--fight svg { transition: filter 0.25s ease; }
 .ng__board.is-ready .ng__node--fight.is-next:hover svg, .ng__board.is-ready .ng__node--fight.is-next:focus-visible svg { filter: drop-shadow(0 0 0.6vw rgba(var(--t-glow-rgb), 0.7)); }
 .ng__board.is-ready .ng__node.ng__node--fight.is-next:hover, .ng__board.is-ready .ng__node.ng__node--fight.is-next:focus-visible { box-shadow: none; color: var(--t-bright); }
@@ -52,7 +52,7 @@
 .ng__board.is-ready .ng__node.is-next:hover, .ng__board.is-ready .ng__node.is-next:focus-visible { border-color: var(--t-bright); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
 
 /* C e D (e le strade per arrivarci) non sono ancora raggiungibili: semi invisibili, poi si rivelano */
-.ng__node.is-future, .ng__path.is-future, .ng__label.is-future { opacity: 0.22; }
+.ng__node.is-future, .ng__path.is-future { opacity: 0.22; }
 
 /* sentiero tratteggiato tra un pallino e il successivo: una curva (il disegno lo calcola lo script, in unita' 1000 x 50 come la corsa) */
 .ng__path {
@@ -67,18 +67,6 @@
 }
 .ng__path path { fill: none; stroke: rgba(184, 115, 51, 0.7); stroke-width: 2; stroke-dasharray: 8 7; }
 
-.ng__label {
-  position: absolute;
-  top: calc(var(--node) + 0.5vw);
-  width: var(--node);
-  text-align: center;
-  font-family: "Cormorant Garamond", var(--serif);
-  font-size: 1.04167vw; /* 20 px */
-  font-weight: 700;
-  color: var(--t-text);
-  left: calc(var(--s) * var(--n));
-  transition: opacity 0.8s ease;
-}
 
 /* la pedina sta sul pallino A (stessa larghezza del pallino, così per andare su B basta spostarla di tutta la corsa meno un pallino) */
 .ng__pawn {

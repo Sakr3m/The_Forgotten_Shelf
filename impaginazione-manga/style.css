@@ -133,10 +133,7 @@
   visibility: hidden;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s;
 }
-.im__opt-title:has(+ .im__look) { transition: opacity 0.25s ease; }
-.im__opt-title:has(+ .im__look .im__palette.is-open) { opacity: 0.15; }
 /* lati scambiati: tutte le file si rovesciano, così chi stava all'esterno resta all'esterno */
-.im.is-flipped .im__look,
 .im.is-flipped .im__pals { flex-direction: row-reverse; }
 
 /* ---------- banco di lavoro (Modifica) ---------- */

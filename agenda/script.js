@@ -340,7 +340,6 @@
   var viewName = document.getElementById("ag-view-name");
   var zoomBox = document.getElementById("ag-zoom");
   var lookName = document.getElementById("ag-look-name");
-  var page = document.getElementById("page");
   function zoomText(value) { return "\u00d7" + Number(value).toLocaleString(document.documentElement.lang || "en"); }
 
   function paintOptions() {

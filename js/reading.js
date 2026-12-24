@@ -297,5 +297,5 @@
     };
   }
 
-  window.TFS_READING = { setup: setup, label: label, textLang: textLang, fillText: fillText, quotes: quotes, quoteStyle: quoteStyle };
+  window.TFS_READING = { setup: setup, label: label, fillText: fillText, quotes: quotes, quoteStyle: quoteStyle };
 })();

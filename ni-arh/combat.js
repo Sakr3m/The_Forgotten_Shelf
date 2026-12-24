@@ -105,7 +105,7 @@ var NGB = (function () {
   var turnOrder = [], turnAt = 0;
   function byTurn(list) { return list.filter(alive).sort(function (a, b) { return (b.vel - a.vel) || ((b.side === "h" ? 1 : 0) - (a.side === "h" ? 1 : 0)); }); }
   function renderTurns() {
-    var box = $("turns"), rest = turnOrder.slice(Math.max(0, turnAt)).filter(alive), items = [], n = 0;
+    var box = $("turns"), rest = turnOrder.slice(Math.max(0, turnAt)).filter(alive), n = 0;
     box.innerHTML = "";
     if (!active || !turnOrder.length) return;
     function add(u, now) {
@@ -247,7 +247,7 @@ var NGB = (function () {
     var t = await pick(); if (run !== runId) return;
     var mv = kind === "limit" || kind === "skill" ? lim : null; // mossa scelta nelle finestrelle (Astio o Abilita'/Magie)
     if (kind === "limit") { h.astio = 0; renderAll(); } // usare una mossa Astio svuota tutta la barra
-    var x = await strike(h, t, mv ? mv.pot : 1); if (run !== runId) return;
+    await strike(h, t, mv ? mv.pot : 1); if (run !== runId) return;
     await sleep(600 * SLOW); if (run !== runId) return;
     if (!alive(t)) {
       t.mover.classList.add("ngb__dead"); t.el.classList.add("is-dead"); await sleep(900 * SLOW); if (run !== runId) return;
@@ -257,7 +257,7 @@ var NGB = (function () {
   }
   async function monTurn(m, run) {
     var al = heroes.filter(alive), t = al[rand(0, al.length - 1)];
-    var x = await strike(m, t, 1); if (run !== runId) return "end";
+    await strike(m, t, 1); if (run !== runId) return "end";
     await sleep(700 * SLOW); if (run !== runId) return "end";
     if (!alive(t)) { await sleep(900 * SLOW); if (run !== runId) return "end"; }
     if (!heroes.some(alive)) { await defeat(run); return "end"; }

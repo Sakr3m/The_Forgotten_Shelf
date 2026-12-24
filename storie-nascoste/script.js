@@ -35,7 +35,7 @@
 
   var entered = false;
   var stopped = false;
-  var lens, mag, phrases, W, H, k, cx, cy, vx, vy, target, way, mode, rd, last, raf;
+  var lens, mag, phrases, W, H, cx, cy, vx, vy, target, way, mode, rd, last, raf;
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function T(i) { return window.TFS_T ? window.TFS_T("sn.p" + i) : ""; }
@@ -126,7 +126,6 @@
     cancelAnimationFrame(raf);
     W = window.innerWidth;
     H = window.innerHeight;
-    k = W;
     field.textContent = "";
     var D = LENS * W;
     lens = document.createElement("div");

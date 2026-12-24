@@ -35,6 +35,7 @@
 
   var on = false;
   var cur = null;       // elemento su cui sta fermo il mouse
+  var spot = null;      // il pulsante o campo preciso sotto il mouse, dentro quell'elemento: la codina punta lì
   var dwellTimer = 0;
   var mouse = { x: 0, y: 0 };
   var popTimer = 0;
@@ -117,6 +118,12 @@
     return null;
   }
 
+  // dentro un elemento che si spiega (lettore, modulo, fila di pulsanti) la codina punta al pulsante o al campo sotto il mouse
+  function inner(el, node) {
+    var b = el.closest && el.closest("button, a, input, select, textarea, label");
+    return b && node.contains(b) ? b : node;
+  }
+
   function hideTip() {
     window.clearTimeout(dwellTimer);
     tip.classList.remove("is-on");
@@ -165,7 +172,8 @@
       var h = tip.offsetHeight;
       if (hit.side) {
         var sl = sideRight ? r.right + 12 : r.left - 12 - w;
-        var cy = r.top + r.height / 2;
+        var p = spot.getBoundingClientRect();
+        var cy = p.top + p.height / 2;
         var st = Math.min(Math.max(8, cy - h / 2), window.innerHeight - h - 8);
         tip.classList.remove("is-below");
         tip.classList.add(sideRight ? "is-side-right" : "is-side-left");
@@ -180,7 +188,8 @@
       // Il corpo del fumetto può spostarsi di lato per restare nella pagina, la codina no. Gli elementi grandi (lista, testo del racconto...)
       // tengono il fumetto vicino al mouse.
       var anchored = hit.anchor || (r.width <= 160 && r.height <= 160) || hit.node.matches(".music, .lang, .wall");
-      var ax = anchored ? r.left + r.width / 2 : mouse.x;
+      var q = spot.getBoundingClientRect();
+      var ax = anchored || spot !== hit.node ? q.left + q.width / 2 : mouse.x;
       var left = Math.min(Math.max(8, ax - w / 2), window.innerWidth - w - 8);
       var below, top;
       if (anchored) {
@@ -217,6 +226,7 @@
     var hit = find(el);
     if (!hit) { cur = null; return; }
     cur = hit.node;
+    spot = inner(el, cur);
     if (popBusy || langOpen()) return; // la nuvoletta iniziale è ancora lì: il conto parte quando sparisce
     dwellTimer = window.setTimeout(function () { showTip(hit); }, DWELL_MS);
   }
@@ -225,7 +235,7 @@
     if (!on) return;
     var hit = find(e.target);
     var node = hit ? hit.node : null;
-    if (node === cur) return;
+    if (node === cur && (!node || inner(e.target, node) === spot)) return;
     arm(e.target);
   });
 

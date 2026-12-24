@@ -537,7 +537,6 @@ body[data-theme="parchment"] {
 
 /* ---------- Anta ---------- */
 .ag__door {
-  --dim: 1;
   position: relative;
   height: 90.2778%; /* 650 px dei 720 della scheda centrale */
   display: flex;

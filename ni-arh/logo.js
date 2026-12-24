@@ -70,12 +70,11 @@ function paintHalo(c, img) {
   }
 }
 var needleT0 = -1;  // istante in cui l'ago compare (la prima fascia di luce parte da lì)
-var titleShownAt = 0, spikeImg = null, spikeTried = false, spikeReady = false, spikeShown = false;
+var titleShownAt = 0, spikeReady = false, spikeShown = false;
 
 // L'Ago si prepara appena arriva (decodificato e disegnato sui livelli, ancora invisibili), anche prima del Titolo:
 // così, quando parte la dissolvenza, non c'è nulla da calcolare e l'animazione è fluida.
 function prepareSpike(img) {
-  spikeImg = img; spikeTried = true;
   if (!img) { if (window.console) console.warn("Ni'Arh: file dell'ago non trovato su R2:", LOGO.spike); return; }
   var ready = function () {
     spikeC.getContext("2d").drawImage(img, 0, 0, W, H);

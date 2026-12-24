@@ -285,28 +285,6 @@ body:lang(ko) .tv__phrase {
   color: var(--t-bright);
 }
 
-/* V1 / V2 accanto al titolo nella lettura: più piccola del titolo */
-.tv__rver {
-  margin-left: 0.5em;
-  font-size: 0.58333em; /* 17,5 px */
-  font-variant-numeric: lining-nums;
-  letter-spacing: 0.08em;
-  color: var(--t-text);
-}
-.tv__rver:empty { display: none; }
-
-/* riga del copyright: sottile e discreta, a circa 10 px dal titolo */
-.tv__rights {
-  margin: 0.41667vw 0 2.08333vw; /* circa 10 px dal titolo; 40 px prima del testo */
-  font-family: "Source Sans 3", var(--btn-font, "Source Sans 3"), sans-serif; /* sobrio, "da nota di copyright" */
-  font-size: 0.78125vw; /* 15 px */
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  line-height: 1.25;
-  color: var(--t-text);
-  opacity: 0.6;
-}
-
 .tv__rbody p,
 .tv__placeholder {
   margin: 0 0 1.14583vw;
@@ -388,9 +366,7 @@ body:lang(ko) .tv__phrase {
 .tv__pal:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; opacity: 1; }
 .tv__pal:active { transform: scale(0.95); }
 
-/* le visualizzazioni non scelte restano in ombra; l'interruttore dei lati e' sempre acceso */
-.tv__view[aria-checked="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
-.tv__view[aria-checked="true"],
+/* l'interruttore dei lati e' sempre acceso */
 .tv__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 
 

@@ -442,7 +442,6 @@
         if (on && named) label.textContent = nameOf(b);
       });
     });
-    var tool = opts.tool;
     var ground = document.querySelector('#mg-grounds [data-value="' + opts.tool + '"]');
     groundBtn.innerHTML = ground ? ground.firstElementChild.outerHTML : groundIcon;
     groundBtn.classList.toggle("is-on", !!ground);

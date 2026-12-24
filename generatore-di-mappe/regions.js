@@ -4,7 +4,6 @@
 (function (M) {
   "use strict";
   var TINT = [null, [190, 52, 44], [52, 92, 190], [222, 172, 40], [58, 140, 66], [128, 66, 166], [224, 112, 36], [30, 156, 160], [212, 84, 140], [124, 84, 48], [112, 122, 138]];
-  M.REALM_TINTS = TINT;
   var cache = { world: null, rev: -1, seen: -1, canvas: null };
 
   function ensure(w) { if (!w.realm) w.realm = new Uint8Array(w.h.length); }

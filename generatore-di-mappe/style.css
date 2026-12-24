@@ -584,7 +584,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__pop { position: fixed; z-index: 60; column-gap: calc(10 * var(--v)); row-gap: calc(65 * var(--v)); padding-bottom: calc(60 * var(--v)); }
 .mg__pop[hidden] { display: none; }
 .mg__pop .mg__pal { position: relative; }
-.mg__pop .mg__rowstart { grid-column-start: 1; }
 .mg__pop .mg__layer[data-state="1"] { border-style: dashed; }
 .mg__pop .mg__layer[data-state="2"] svg { opacity: 0.25; }
 .mg__pop .mg__layer[data-state="2"]::after { content: ""; position: absolute; left: 5px; right: 5px; top: 50%; height: 2px; background: currentColor; transform: rotate(-45deg); }

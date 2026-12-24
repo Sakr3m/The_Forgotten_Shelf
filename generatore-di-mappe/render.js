@@ -68,15 +68,6 @@ window.TFS_MAP = window.TFS_MAP || {};
     return path;
   }
 
-  function smooth(g, pts) {
-    g.beginPath();
-    g.moveTo(pts[0][0], pts[0][1]);
-    for (var i = 1; i < pts.length - 1; i++) {
-      g.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2);
-    }
-    g.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
-  }
-
   function compass(g, c, x, y) {
     g.save();
     g.translate(x, y);

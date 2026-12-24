@@ -68,7 +68,6 @@
 
   /* ---------- gli stendardi ---------- */
 
-  var BH = 640; // altezza a 1920 px
 
   function build() {
     els.flags.textContent = "";
