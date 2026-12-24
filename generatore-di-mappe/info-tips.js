@@ -22,6 +22,7 @@ window.TFS_INFO_TIPS = [
   ["#mg-open", "mgOpen", true],
   ["#mg-fancolor", "mgPageColor", true],
   ["#mg-side", "mgSide", true],
+  ["#mg-compass", "mgCompass", true],
   [".mg__rail [data-value=\"select\"]", "mgSelect", true],
   [".mg__rail [data-value=\"move\"]", "mgMove", true],
   [".mg__rail [data-value=\"land\"]", "mgLand", true],

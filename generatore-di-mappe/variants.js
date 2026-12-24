@@ -80,7 +80,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       menu.setAttribute("role", "radiogroup");
       menu.style.gridTemplateColumns = "repeat(" + M.VARIANTS[tool].length + ", calc(100 * var(--v)))";
       var biomes = tool !== "land" ? [] : M.BIOMES.map(function (b) {
-        return [b[0], b[1], document.querySelector('#mg-grounds [data-value="' + b[0] + '"] svg').innerHTML, "biome"];
+        return [b[0], b[1], "", "biome"];
       });
       M.VARIANTS[tool].concat(biomes).forEach(function (v) {
         var set = v[3] || tool; // la forma della costa o il bioma
@@ -92,7 +92,7 @@ window.TFS_MAP = window.TFS_MAP || {};
         b.setAttribute("data-var", set + ":" + v[0]);
         b.setAttribute("data-set", set);
         b.setAttribute("data-i18n-label", "mg." + v[1]);
-        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + v[2] + '</svg><span class="mg__lbl" aria-hidden="true"></span>';
+        b.innerHTML = (M.iconFor(set === tool ? tool : set, v[0]) || '<svg viewBox="0 0 24 24" aria-hidden="true">' + v[2] + '</svg>') + '<span class="mg__lbl" aria-hidden="true"></span>';
         b.addEventListener("click", function (e) {
           e.stopPropagation();
           close();

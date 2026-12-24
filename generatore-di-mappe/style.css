@@ -484,6 +484,9 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__rail--right { right: 75px; }
 /* la "i" sta da sola nell'angolo in basso a destra, a 50 px dalla cornice come le colonne */
 .mg__rail--info { top: auto; bottom: 75px; transform: none; }
+.mg__pal .mg__thumb { width: 82%; height: 82%; display: block; pointer-events: none; filter: brightness(1.3) saturate(1.1); }
+.mg__fly .mg__pal[aria-checked="false"], .mg__fly .mg__pal[aria-pressed="false"],
+.mg__vars .mg__pal[aria-checked="false"], .mg__vars .mg__pal[aria-pressed="false"] { opacity: 1; }
 .mg__set { display: flex; flex-direction: column; gap: calc(25 * var(--v)); } /* tra un pulsante e l'altro */
 
 /* il nome della funzione, sempre visibile: nelle due colonne accanto al pallino, verso l'interno; nei menu sotto */

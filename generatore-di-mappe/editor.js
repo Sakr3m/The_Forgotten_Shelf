@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow" };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1" };
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
@@ -297,7 +297,15 @@
     return t(b.getAttribute("data-i18n-label")) + (size ? " (" + size[0] * 2 + " \u00d7 " + size[1] * 2 + ")" : "");
   }
 
+  var compassBtn = document.getElementById("mg-compass");
+  compassBtn.addEventListener("click", function () {
+    opts.compass = opts.compass === "0" ? "1" : "0";
+    refresh();
+    save();
+  });
   function refresh() {
+    M.showCompass = opts.compass !== "0";
+    compassBtn.setAttribute("aria-pressed", M.showCompass ? "true" : "false");
     groups.forEach(function (box) {
       var key = box.getAttribute("data-opt"), label = box.nextElementSibling;
       var named = label && label.classList.contains("mg__value");
@@ -310,13 +318,13 @@
     });
     // il pallino degli elementi mostra quello scelto
     var chosen = document.querySelector('#mg-fly [data-value="' + opts.tool + '"]');
-    addBtn.innerHTML = chosen ? chosen.querySelector("svg").outerHTML : addIcon;
+    addBtn.innerHTML = chosen ? chosen.firstElementChild.outerHTML : addIcon;
     addBtn.classList.toggle("is-on", !!chosen);
     var ground = document.querySelector('#mg-grounds [data-value="' + opts.tool + '"]');
-    groundBtn.innerHTML = ground ? ground.querySelector("svg").outerHTML : groundIcon;
+    groundBtn.innerHTML = ground ? ground.firstElementChild.outerHTML : groundIcon;
     groundBtn.classList.toggle("is-on", !!ground);
     var water = document.querySelector('#mg-waters [data-value="' + opts.tool + '"]');
-    waterBtn.innerHTML = water ? water.querySelector("svg").outerHTML : waterIcon;
+    waterBtn.innerHTML = water ? water.firstElementChild.outerHTML : waterIcon;
     waterBtn.classList.toggle("is-on", !!water);
     canvas.setAttribute("data-tool", GROUNDS[opts.tool] || WATERS[opts.tool] !== undefined ? "land" : opts.tool);
     if (opts.tool !== "select" && window.TFS_MAP_SEL && window.TFS_MAP_SEL.count()) window.TFS_MAP_SEL.clear();

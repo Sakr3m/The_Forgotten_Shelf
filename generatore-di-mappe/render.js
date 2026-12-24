@@ -137,7 +137,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.fillText(l.text, l.x, l.y);
     });
 
-    compass(g, c, w.W - 92, w.H - 92);
+    if (M.showCompass !== false) compass(g, c, w.W - 92, w.H - 92);
     if (c.grain) {
       g.fillStyle = g.createPattern(grain(c.grain), "repeat");
       g.fillRect(0, 0, w.W, w.H);

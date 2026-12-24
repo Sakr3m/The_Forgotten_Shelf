@@ -306,7 +306,10 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.save();
     g.translate(s.x, s.y);
     var long = s.t === "bridge" && s.dx !== undefined;
-    if (!long) g.scale(s.s, s.s);
+    if (!long) {
+      if (s.r) g.rotate(s.r);
+      g.scale(s.f ? -s.s : s.s, s.s);
+    }
     g.lineWidth = 1.5;
     g.lineJoin = "round";
     g.lineCap = "round";

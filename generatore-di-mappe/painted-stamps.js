@@ -534,7 +534,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     var k = Math.max(0.75, Math.min(2, Math.ceil(g.getTransform().a * 4 - 0.2) / 4));
     var items = new Map();
     w.stamps.forEach(function (s) {
-      var key = [s.t, s.x, s.y, s.s, s.v, s.k, s.dx, s.dy, farmed(w, s), snowy(w, s)].join();
+      var key = [s.t, s.x, s.y, s.s, s.v, s.k, s.dx, s.dy, s.r, s.f, farmed(w, s), snowy(w, s)].join();
       items.set(key, [s.x, s.y, reach(s)]);
     });
     var paths = JSON.stringify([w.rivers, w.roads]);
@@ -594,12 +594,21 @@ window.TFS_MAP = window.TFS_MAP || {};
         M.drawStamp(g, P, s);
         return;
       }
-      g.save();
-      g.translate(s.x, s.y);
-      g.scale(s.s, s.s);
-      fn(g, s.v, snowy(w, s), s.k);
-      g.restore();
+      M.drawThing(g, s, snowy(w, s));
     });
     g.restore();
   }
+
+  // Disegna un elemento con la sua grandezza, l'eventuale rotazione (r) e specchio (f); torna falso se non ha un disegno dipinto
+  M.drawThing = function (g, s, snow) {
+      var fn = DRAW[s.t];
+      if (!fn) return false;
+      g.save();
+      g.translate(s.x, s.y);
+      if (s.r) g.rotate(s.r);
+      g.scale(s.f ? -s.s : s.s, s.s);
+      fn(g, s.v, snow || 0, s.k);
+      g.restore();
+      return true;
+  };
 })(window.TFS_MAP);
