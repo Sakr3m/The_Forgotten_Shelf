@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", v_realm: "r1", realmMode: "smart", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastElem: "mountain", v_realm: "r1", realmMode: "smart", gen: null };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
   ["land", "sea", "water", "ground", "erase", "realm", "other"].forEach(function (k) { opts["size_" + k] = "m"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
@@ -379,15 +379,12 @@
   // ---------- pulsanti ----------
   var groups = Array.prototype.slice.call(document.querySelectorAll("[data-opt]"));
   var note = document.getElementById("mg-note");
-  var addBtn = document.getElementById("mg-add");
-  var addIcon = addBtn.innerHTML;
   var groundBtn = document.getElementById("mg-ground");
   var groundIcon = groundBtn.innerHTML;
   var GROUNDS = { meadow: 1, snow: 2, sand: 3, arid: 4, woodland: 5, beach: 6 }; // i pennelli della terra (come si scrivono in world.paint)
   var WATERS = { w_sea: 0, w_deep: 1, w_clear: 2, w_ice: 3, w_murk: 4 }; // i pennelli dell'acqua (world.water)
   var waterBtn = document.getElementById("mg-water");
   var waterIcon = waterBtn.innerHTML;
-  var flyouts = [[addBtn, document.getElementById("mg-fly")], [document.getElementById("mg-sizebtn"), document.getElementById("mg-sizes")], [document.getElementById("mg-density"), document.getElementById("mg-densities")]];
 
   // le scelte che descrivono la mappa seguono la mappa che si sta guardando
   function sync() {
@@ -429,6 +426,7 @@
   }
   function refresh() {
     opts.size = opts["size_" + sizeGroup(opts.tool)];
+    if (M.STAMPS.indexOf(opts.tool) >= 0) opts.lastElem = opts.tool;
     if (GROUNDS[opts.tool]) opts.lastGround = opts.tool;
     if (WATERS[opts.tool] !== undefined) opts.lastWater = opts.tool;
     M.showCompass = opts.compass !== "0";
@@ -444,17 +442,7 @@
         if (on && named) label.textContent = nameOf(b);
       });
     });
-    // a destra compaiono solo le opzioni che lo strumento in mano usa davvero
-    var tool = opts.tool, stamp = M.STAMPS.indexOf(tool) >= 0;
-    var sized = stamp; // gli altri pennelli hanno le grandezze nel pannello di fronte
-    var seeded = !!(SEEDS && SEEDS[tool]);
-    document.getElementById("mg-sizebtn").hidden = !sized;
-    document.getElementById("mg-density").hidden = !seeded;
-    document.getElementById("mg-brushrow").hidden = !sized && !seeded;
-    // il pallino degli elementi mostra quello scelto
-    var chosen = document.querySelector('#mg-fly [data-value="' + opts.tool + '"]');
-    addBtn.innerHTML = chosen ? chosen.firstElementChild.outerHTML : addIcon;
-    addBtn.classList.toggle("is-on", !!chosen);
+    var tool = opts.tool;
     var ground = document.querySelector('#mg-grounds [data-value="' + opts.tool + '"]');
     groundBtn.innerHTML = ground ? ground.firstElementChild.outerHTML : groundIcon;
     groundBtn.classList.toggle("is-on", !!ground);
@@ -470,24 +458,10 @@
   }
 
   function closeFlyouts(but) {
-    if (closeVariants) closeVariants();
     if (but !== undefined && M.closePops) M.closePops();
-    flyouts.forEach(function (f) {
-      if (f[1] === but) return;
-      f[1].hidden = true;
-      f[0].setAttribute("aria-expanded", "false");
-    });
   }
-  flyouts.forEach(function (f) {
-    f[0].addEventListener("click", function () {
-      var open = f[1].hidden;
-      closeFlyouts(f[1]);
-      f[1].hidden = !open;
-      f[0].setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  });
 
-  var closeVariants = M.variantMenus({
+  M.variantMenus({
     text: t,
     current: function (set) { return set === "biome" ? opts.biome : opts["v_" + set]; },
     choose: function (tool, kind, set) {
@@ -1283,7 +1257,6 @@
     }
     if (e.key !== "Escape") return;
     if (!ask.hidden) ask.hidden = true;
-    else if (flyouts.some(function (f) { return !f[1].hidden; })) closeFlyouts();
     else if (editing) setEditing(false);
   });
 
@@ -1293,7 +1266,7 @@
   window.TFS_MAP_ED = {
     canvas: canvas, point: point, snapshot: snapshot, save: save, redraw: redraw,
     world: function () { return world; },
-    opts: function () { return opts; }, text: t, exportImage: exportImage,
+    opts: function () { return opts; }, text: t, seeded: function (tool) { return !!SEEDS[tool]; }, refresh: refresh, exportImage: exportImage,
     editing: function () { return editing && !!world; }, enter: enter, back: back, flush: flush,
     depth: function () { return trail.length; },
     closeFlyouts: function () { closeFlyouts(); },

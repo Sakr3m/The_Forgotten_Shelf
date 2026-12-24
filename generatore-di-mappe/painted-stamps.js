@@ -411,7 +411,9 @@ window.TFS_MAP = window.TFS_MAP || {};
     house(g, -12, -3, 14, 8, "#a8492f");
     hull(g, 14, 9, 0.55);
   }
-  function serpent(g) {
+  function serpent(g, v, snow, kind) {
+    if (kind === "kraken") return kraken(g);
+    if (kind === "whale") return whale(g);
     var skin = "#5f8a6a", dark = "#1f3a30";
     oval(g, 2, 3, 34, 6, "rgba(215,235,230,0.35)");
     function body(pts, width) {
@@ -430,6 +432,48 @@ window.TFS_MAP = window.TFS_MAP || {};
     oval(g, -4, -25.5, 1.2, 1.2, "#ffe27a");
     stroke(g, [[-1, -23], [4, -21]], "#c9452f", 1);
     for (var i = 0; i < 4; i++) fill(g, [[-20 + i, -8 - i * 5], [-27 + i, -13 - i * 5], [-19 + i, -14 - i * 5]], "#c2a24a");
+  }
+  function kraken(g) {
+    var skin = "#9a4a5c", dark = "#3d1a26";
+    oval(g, 0, 3, 32, 7, "rgba(215,235,230,0.35)");
+    function arm(x0, y0, cx, cy, x1, y1) { // grosso alla base, sottile in punta
+      var pts = [];
+      for (var i = 0; i <= 12; i++) {
+        var t = i / 12, u = 1 - t;
+        pts.push([u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1]);
+      }
+      [[dark, 2], [skin, 0]].forEach(function (c) {
+        for (var k = 0; k < 12; k++) stroke(g, [pts[k], pts[k + 1]], c[0], 6 - k * 0.38 + c[1]);
+      });
+    }
+    arm(-7, -10, -28, -2, -21, -24);
+    arm(7, -10, 28, -2, 22, -26);
+    arm(-5, -1, -16, 12, -31, -3);
+    arm(5, -1, 16, 12, 31, -4);
+    oval(g, 0, -13, 11.5, 15.5, dark);
+    oval(g, 0, -13, 10, 14, skin);
+    oval(g, -3.5, -19, 3.5, 5, "rgba(255,220,215,0.25)");
+    [-4, 4].forEach(function (x) {
+      oval(g, x, -8, 2.4, 2.6, "#ffe27a");
+      oval(g, x, -8, 0.9, 1.8, dark);
+    });
+    stroke(g, [[-14, 4], [-4, 2], [5, 4], [15, 2]], "rgba(235,250,245,0.8)", 1.2);
+  }
+  function whale(g) {
+    var skin = "#3f5f7d", dark = "#16283a";
+    oval(g, 1, 3, 36, 7, "rgba(215,235,230,0.35)");
+    var body = [[-27, 2], [-27, -9], [-21, -17], [-10, -20], [2, -17], [11, -10], [16, -4], [21, -9], [23, -16], [17, -22], [27, -19], [34, -23], [31, -13], [26, -10], [23, -2], [15, 2]];
+    fill(g, body, skin);
+    stroke(g, body.concat([body[0]]), dark, 1.4);
+    fill(g, [[-27, 2], [-26, -4], [-8, -3], [6, 0], [12, 2]], "#b9c9cf");
+    stroke(g, [[-26, -4], [-14, -1], [-6, -4]], dark, 1);
+    for (var x = -23; x <= -11; x += 3) stroke(g, [[x, -3], [x + 0.5, -0.8]], "#f4efdc", 1.6); // i denti
+    oval(g, -16, -9, 1.8, 1.8, "#ffe27a");
+    oval(g, -16, -9, 0.7, 0.7, dark);
+    [[[-10, -20], [-11, -27], [-17, -31]], [[-10, -20], [-9, -28], [-3, -31]], [[-10, -20], [-10, -33]]].forEach(function (s) {
+      stroke(g, s, "rgba(225,245,245,0.9)", 1.6);
+    });
+    stroke(g, [[-33, 4], [-22, 2], [-10, 4], [4, 2], [18, 4], [29, 2]], "rgba(235,250,245,0.8)", 1.2);
   }
   function dunes(g, v) {
     function dune(x, y, w, h) {

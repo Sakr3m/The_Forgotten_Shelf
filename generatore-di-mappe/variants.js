@@ -1,6 +1,6 @@
 /* Generatore di mappe: le varianti di alcuni strumenti (coste della terra e del mare, tipi di montagna, bosco, vulcano...).
-   Passando col mouse sul pulsante si apre il menu con le varianti; il clic sul pulsante usa l'ultima scelta.
-   editor.js tiene la scelta (opts.v_<strumento>), painted.js e painted-stamps.js la disegnano. */
+   Si scelgono nel pannello di fronte allo strumento. editor.js tiene la scelta (opts.v_<strumento>),
+   painted.js e painted-stamps.js la disegnano. */
 
 window.TFS_MAP = window.TFS_MAP || {};
 
@@ -42,7 +42,11 @@ window.TFS_MAP = window.TFS_MAP || {};
       ["rope", "vRope", '<path d="M4 6v13M20 6v13M4 8c5 8 11 8 16 0M4 13c5 7 11 7 16 0M9 14v4M15 14v4"/>']],
     volcano: [
       ["active", "vActive", '<path d="M3 20l6-11h6l6 11zM12 6V2M8 6L6 3M16 6l2-3"/>'],
-      ["dormant", "vDormant", '<path d="M3 20l6-11 3 2 3-2 6 11z"/>']]
+      ["dormant", "vDormant", '<path d="M3 20l6-11 3 2 3-2 6 11z"/>']],
+    serpent: [
+      ["snake", "vSerpent", '<path d="M4 19c0-9 3-14 7-13M12 19a4 4 0 0 1 8 0M11 6l3 1-3 2"/>'],
+      ["kraken", "vKraken", '<path d="M8 11a4 5 0 0 1 8 0v2M8 11v2M9 13c0 5-3 3-5 6M12 13v7M15 13c0 5 3 3 5 6"/>'],
+      ["whale", "vWhale", '<path d="M3 17c0-9 12-9 14-1l4-4v7M3 17h15M8 7V4M8 7L6 5M8 7l2-2"/>']]
   };
 
   // apre e chiude i menu; choose(strumento, valore) e current(strumento) li dà editor.js
@@ -53,56 +57,15 @@ window.TFS_MAP = window.TFS_MAP || {};
   var DOCKED = { land: 1, sea: 1, river: 1 };
   M.docked = []; // chi ridisegna le scelte del pannello
 
+  // costruisce le varianti di terra, mare e fiume nel loro livello del pannello (gli elementi hanno il loro, elements.js)
   M.variantMenus = function (api) {
-    var rail = document.getElementById("mg-rail");
-    var menus = {}, open = "", closing = 0, opening = 0;
-    function close() {
-      window.clearTimeout(closing);
-      window.clearTimeout(opening);
-      if (open) menus[open].hidden = true;
-      open = "";
-    }
-    function later() {
-      window.clearTimeout(opening);
-      window.clearTimeout(closing);
-      closing = window.setTimeout(close, 350);
-    }
-    function show(tool, button) {
-      window.clearTimeout(closing);
-      if (open && open !== tool) menus[open].hidden = true;
-      open = tool;
-      var menu = menus[tool];
-      menu.hidden = false;
-      Array.prototype.forEach.call(menu.children, function (b) {
-        b.setAttribute("aria-checked", b.getAttribute("data-kind") === api.current(b.getAttribute("data-set")) ? "true" : "false");
-        b.querySelector(".mg__lbl").textContent = api.text(b.getAttribute("data-i18n-label"));
-      });
-      var at = button.getBoundingClientRect(), base = menu.parentNode.getBoundingClientRect(), east = at.left + at.width / 2 > window.innerWidth / 2; // si apre sempre verso la mappa
-      var under = !!button.closest("#mg-fly"); // nella griglia degli elementi il menu scende sotto il pulsante, a fianco degli altri strumenti
-      var row = button.closest(".mg__set"), edge = row ? row.getBoundingClientRect() : at;
-      var x = under ? at.left + at.width / 2 - menu.offsetWidth / 2 : east ? edge.left - menu.offsetWidth - 5 : edge.right + 15;
-      var y = under ? at.bottom : at.top + at.height / 2 - menu.offsetHeight / 2;
-      menu.style.left = Math.round(x - base.left) + "px";
-      menu.style.top = Math.round(Math.min(y, window.innerHeight - 30 - menu.offsetHeight) - base.top) + "px";
-    }
-    Object.keys(M.VARIANTS).forEach(function (tool) {
-      var button = document.querySelector('.mg__rail [data-value="' + tool + '"]');
-      var dock = DOCKED[tool] && document.getElementById("mg-v-" + tool);
-      var menu = dock || (menus[tool] = button.closest(".mg__rail").appendChild(document.createElement("div")));
-      if (!dock) {
-        menu.className = "mg__fly mg__vars";
-        menu.hidden = true;
-      }
+    Object.keys(DOCKED).forEach(function (tool) {
+      var menu = document.getElementById("mg-v-" + tool);
       menu.setAttribute("role", "radiogroup");
       var biomes = tool !== "land" ? [] : M.BIOMES.map(function (b) {
         return [b[0], b[1], "", "biome"];
       });
-      var all = M.VARIANTS[tool].concat(biomes);
-      if (!dock) { // mai più di 4 per fila
-        menu.style.gridTemplateColumns = "repeat(" + Math.min(all.length, 4) + ", calc(100 * var(--v)))";
-        if (all.length > 4) menu.setAttribute("data-many", "");
-      }
-      all.forEach(function (v) {
+      M.VARIANTS[tool].concat(biomes).forEach(function (v) {
         var set = v[3] || tool; // la forma della costa o il bioma
         var b = menu.appendChild(document.createElement("button"));
         b.type = "button";
@@ -112,36 +75,18 @@ window.TFS_MAP = window.TFS_MAP || {};
         b.setAttribute("data-var", set + ":" + v[0]);
         b.setAttribute("data-set", set);
         b.setAttribute("data-i18n-label", "mg." + v[1]);
-        b.innerHTML = (M.iconFor(set === tool ? tool : set, v[0]) || '<svg viewBox="0 0 24 24" aria-hidden="true">' + v[2] + '</svg>') + '<span class="mg__lbl" aria-hidden="true"></span>';
+        b.innerHTML = (M.iconFor(set, v[0]) || '<svg viewBox="0 0 24 24" aria-hidden="true">' + v[2] + '</svg>') + '<span class="mg__lbl" aria-hidden="true"></span>';
         b.addEventListener("click", function (e) {
           e.stopPropagation();
-          close();
           api.choose(tool, v[0], set);
         });
       });
-      if (dock) {
-        M.docked.push(function () {
-          Array.prototype.forEach.call(menu.querySelectorAll("[data-kind]"), function (b) {
-            b.setAttribute("aria-checked", b.getAttribute("data-kind") === api.current(b.getAttribute("data-set")) ? "true" : "false");
-            b.querySelector(".mg__lbl").textContent = api.text(b.getAttribute("data-i18n-label"));
-          });
+      M.docked.push(function () {
+        Array.prototype.forEach.call(menu.querySelectorAll("[data-kind]"), function (b) {
+          b.setAttribute("aria-checked", b.getAttribute("data-kind") === api.current(b.getAttribute("data-set")) ? "true" : "false");
+          b.querySelector(".mg__lbl").textContent = api.text(b.getAttribute("data-i18n-label"));
         });
-        return;
-      }
-      [button, menu].forEach(function (el) {
-        // nella griglia il menu aspetta un attimo: passando sopra per andare altrove non si apre
-        el.addEventListener("mouseenter", function () {
-          window.clearTimeout(opening);
-          // nella griglia, o con un altro menu aperto, si aspetta un attimo: per arrivarci si passa sopra i pulsanti vicini
-          var busy = button.closest("#mg-fly") || (open && open !== tool);
-          if (el === menu || !busy) show(tool, button);
-          else opening = window.setTimeout(function () { show(tool, button); }, 250);
-        });
-        el.addEventListener("mouseleave", function () { window.clearTimeout(opening); later(); });
-        el.addEventListener("focusin", function () { show(tool, button); });
-        el.addEventListener("focusout", later);
       });
     });
-    return close;
   };
 })(window.TFS_MAP);

@@ -9,12 +9,13 @@
   var panel = document.getElementById("mg-panel");
   var levels = Array.prototype.slice.call(panel.querySelectorAll(".mg__level"));
   var GROUNDS = ["meadow", "woodland", "snow", "sand", "beach", "arid"];
-  var OPENERS = { "mg-water": "water", "mg-ground": "ground", "mg-decor": "decor", "mg-time": "time", "mg-layers": "layers" };
+  var OPENERS = { "mg-add": "elem", "mg-water": "water", "mg-ground": "ground", "mg-decor": "decor", "mg-time": "time", "mg-layers": "layers" };
   var section = "", shown = "", tool = "", fading = 0;
 
   function sectionOf(t) {
     if (GROUNDS.indexOf(t) >= 0) return "ground";
     if (t.indexOf("w_") === 0) return "water";
+    if (M.STAMPS.indexOf(t) >= 0) return "elem";
     return ["land", "sea", "river", "road", "realm", "erase"].indexOf(t) >= 0 ? t : "";
   }
 
@@ -60,7 +61,10 @@
     var b = e.target.closest(".mg__set > button, .mg__group > button");
     if (!b) return;
     var own = OPENERS[b.id];
-    if (own === "water" || own === "ground") {
+    if (own === "elem") {
+      M.pickElem(); // si riprende l'ultimo elemento usato
+      section = own;
+    } else if (own === "water" || own === "ground") {
       // si riprende l'ultimo colore usato e si è subito pronti a dipingere
       var last = E.opts()[own === "water" ? "lastWater" : "lastGround"];
       document.querySelector('#mg-panel [data-value="' + last + '"]').click();
@@ -89,7 +93,7 @@
     wrap.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) fan(true); });
     wrap.addEventListener("focusout", function (e) { if (!wrap.contains(e.relatedTarget)) fan(false); });
     head.addEventListener("click", function (e) { e.stopPropagation(); fan(true); });
-    petals.forEach(function (b) { b.addEventListener("click", function () { fan(false); }); });
+    petals.forEach(function (b) { b.addEventListener("click", function () { if (!b.hasAttribute("data-more")) fan(false); }); });
   }
   function makeFan(id, level, petals, before, chosen, iconOf, title) {
     title = title || "mg.biome";
@@ -167,6 +171,11 @@
     } else return;
     paintRealm();
     E.save();
+  });
+
+  // gli elementi (elements.js) hanno i loro ventagli nell'HTML: qui si accendono
+  all(document, "#mg-v-elem .mg__bwrap, #mg-psizes .mg__bwrap").forEach(function (w) {
+    opens(w, w.firstElementChild, all(w, ".mg__petal"));
   });
 
   var grid = document.getElementById("mg-grid");

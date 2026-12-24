@@ -562,10 +562,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 }
 
 .mg__fly .mg__lbl { width: calc(100 * var(--v)); }
-.mg__fly--grid { grid-template-columns: repeat(4, calc(100 * var(--v))); left: calc(265 * var(--v)); top: 50%; transform: translateY(-50%); }
 .mg__vars { z-index: 3; padding-top: calc(15 * var(--v)); padding-bottom: calc(40 * var(--v)); }
-#mg-sizes { right: calc(165 * var(--v)); top: calc(25 * var(--v)); transform: translateY(-50%); }
-#mg-densities { right: calc(165 * var(--v)); top: calc(25 * var(--v)); transform: translateY(-50%); grid-template-columns: repeat(4, calc(100 * var(--v))); }
 .mg__dots path { stroke-width: 2.6; }
 /* i comandi per trasformare quello che è scelto: due per riga nella colonna di destra */
 .mg__xform { position: relative; display: grid; grid-template-columns: repeat(2, calc(50 * var(--v))); justify-content: center; gap: calc(50 * var(--v)); width: calc(150 * var(--v)); }
@@ -654,8 +651,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-flipped .mg__rail .mg__set { flex-direction: row-reverse; }
 .mg.is-flipped .mg__xform { direction: rtl; }
 .mg.is-entered.is-editing.is-flipped .mg__stage { padding-left: calc(250 * var(--v)); padding-right: calc(350 * var(--v)); }
-.mg.is-flipped #mg-fly { left: auto; right: calc(265 * var(--v)); }
-.mg.is-flipped :is(#mg-sizes, #mg-densities) { right: auto; left: calc(165 * var(--v)); }
 /* unica eccezione allo specchio: Annulla resta a sinistra e Ripeti a destra */
 .mg.is-flipped .mg__rail--top .mg__set { flex-direction: row; }
 
@@ -672,6 +667,10 @@ html:not(.fonts-loading) .mg__r .mg__l {
 #mg-decos .mg__code { grid-column: 1 / -1; box-sizing: border-box; width: calc(150 * var(--v)); margin: 0; letter-spacing: 0; direction: ltr; }
 #mg-decos .mg__code[hidden] { display: none; }
 .mg.is-flipped .mg__level { direction: rtl; }
+/* un solo pallino nella sua fila: in mezzo alla colonna */
+.mg__level--one > .mg__bwrap { grid-column: 1 / -1; justify-self: center; }
+.mg__bwrap[hidden], .mg__bwrap .mg__petal[hidden] { display: none; }
+.mg__bwrap--seven.is-open::before { top: calc(-85 * var(--v)); height: calc(220 * var(--v)); width: calc(135 * var(--v)); }
 .mg__level .mg__cap { direction: ltr; }
 /* il bioma: cinque pallini a ventaglio che escono dal suo, verso la mappa */
 .mg__bwrap { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); --fan: 0; --dir: -1; }

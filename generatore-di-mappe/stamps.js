@@ -240,7 +240,29 @@ window.TFS_MAP = window.TFS_MAP || {};
       stone(12, 6, 14);
       lines(g, [[-3, -1, 3, -1]]);
     },
-    serpent: function (g, c) {
+    serpent: function (g, c, v, kind) {
+      function eye(x, y) { g.beginPath(); g.arc(x, y, 1.3, 0, Math.PI * 2); g.fillStyle = c.ink; g.fill(); }
+      function body(path) { g.beginPath(); path(); g.closePath(); g.fillStyle = c.fill; g.fill(); g.stroke(); }
+      if (kind === "kraken") {
+        // tentacoli che escono attorno al testone
+        [[-8, -16, -24, -2, -20, -22], [8, -16, 24, -2, 21, -24], [-5, -6, -14, 8, -30, 1], [5, -6, 14, 8, 30, 1]].forEach(function (t) {
+          g.beginPath();
+          g.moveTo(t[0], t[1]);
+          g.quadraticCurveTo(t[2], t[3], t[4], t[5]);
+          g.stroke();
+        });
+        body(function () { g.moveTo(-10, 0); g.bezierCurveTo(-16, -36, 16, -36, 10, 0); });
+        eye(-4, -12);
+        eye(4, -12);
+        lines(g, [[-24, 6, -18, 4, -12, 6], [12, 6, 18, 4, 24, 6]]);
+        return;
+      }
+      if (kind === "whale") {
+        body(function () { g.moveTo(-26, 2); g.bezierCurveTo(-28, -26, 8, -24, 16, -4); g.quadraticCurveTo(22, -6, 24, -16); g.lineTo(30, -20); g.lineTo(29, -10); g.lineTo(34, -5); g.lineTo(26, -6); g.quadraticCurveTo(22, 2, 14, 2); });
+        eye(-17, -8);
+        lines(g, [[-25, -3, -14, -1, -8, -4], [-10, -19, -10, -27], [-10, -27, -16, -31], [-10, -27, -4, -31], [-30, 6, -22, 4, -14, 6], [4, 6, 12, 4, 20, 6]]);
+        return;
+      }
       // mostro marino: testa e due spire che escono dall'acqua
       g.beginPath();
       g.moveTo(-20, 2);
@@ -315,7 +337,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.lineCap = "round";
     g.strokeStyle = c.ink;
     if (long) longBridge(g, c, s);
-    else draw[s.t](g, c, s.v);
+    else draw[s.t](g, c, s.v, s.k);
     g.restore();
   };
 })(window.TFS_MAP);
