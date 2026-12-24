@@ -627,11 +627,11 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__artfan.is-open .mg__pal[aria-pressed="true"], .mg__artfan.is-open .mg__pal:hover, .mg__artfan.is-open .mg__pal:focus-visible { opacity: 1; border-color: #ffffff; }
 .mg__artfan:not(.is-open) .mg__pal { pointer-events: none; }
 .mg__artfan .mg__lbl { display: none; }
-.mg__artfan [data-pick="painted"] { transform: translate(calc(var(--fan) * var(--dir) * 75 * var(--v)), calc(var(--fan) * -90 * var(--v))); }
-.mg__artfan [data-pick="water"] { transform: translate(calc(var(--fan) * var(--dir) * 110 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
-.mg__artfan [data-pick="atlas"] { transform: translate(calc(var(--fan) * var(--dir) * 110 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
-.mg__artfan [data-pick="engrave"] { transform: translate(calc(var(--fan) * var(--dir) * 75 * var(--v)), calc(var(--fan) * 90 * var(--v))); }
+.mg__artfan [data-pick="painted"] { transform: translate(calc(var(--fan) * var(--dir) * 30 * var(--v)), calc(var(--fan) * -70 * var(--v))); }
+.mg__artfan [data-pick="water"] { transform: translate(calc(var(--fan) * var(--dir) * 70 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
+.mg__artfan [data-pick="atlas"] { transform: translate(calc(var(--fan) * var(--dir) * 70 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
+.mg__artfan [data-pick="engrave"] { transform: translate(calc(var(--fan) * var(--dir) * 30 * var(--v)), calc(var(--fan) * 70 * var(--v))); }
 #mg-t-style { transition: opacity 0.25s ease; }
 #mg-t-style.is-back { opacity: 0.15; }
 /* tra il pallino e il ventaglio un appoggio invisibile: il mouse può attraversare il vuoto senza che si richiuda */
-.mg__artfan.is-open::before { content: ""; position: absolute; pointer-events: auto; top: calc(-90 * var(--v)); left: calc((var(--dir) - 1) * 75 * var(--v) + 40 * var(--v)); width: calc(115 * var(--v)); height: calc(230 * var(--v)); }
+.mg__artfan.is-open::before { content: ""; position: absolute; pointer-events: auto; top: calc(-70 * var(--v)); left: calc(var(--dir) * 60 * var(--v) - 15 * var(--v)); width: calc(75 * var(--v)); height: calc(190 * var(--v)); }
