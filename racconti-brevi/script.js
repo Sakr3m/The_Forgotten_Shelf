@@ -227,7 +227,25 @@
     els.bar.addEventListener(type, function () { grab = null; els.bar.classList.remove("is-drag"); });
   });
   els.plist.addEventListener("scroll", updateBar);
-  function refit() { fitLines(); updateBar(); }
+  // Le misure che dipendono dal testo si arrotondano a 5 px (a 1920): larghezza di titolo e tag, altezza delle righe.
+  // Per le righe si ritocca il margine interno in basso, così il contenuto non si sposta
+  function snapSizes() {
+    var step = window.innerWidth * 5 / 1920;
+    function near(v) { return Math.round(v / step) * step; }
+    var texts = [document.getElementById("rb-home")].concat(Array.prototype.slice.call(els.plist.querySelectorAll(".rb__tag")));
+    texts.forEach(function (n) {
+      n.style.width = "";
+      var w = n.getBoundingClientRect().width;
+      if (w) n.style.width = near(w) + "px";
+    });
+    Array.prototype.forEach.call(els.plist.querySelectorAll(".rb__row"), function (row) {
+      row.style.paddingBottom = "";
+      var h = row.getBoundingClientRect().height;
+      if (h) row.style.paddingBottom = parseFloat(getComputedStyle(row).paddingBottom) + near(h) - h + "px";
+    });
+  }
+
+  function refit() { fitLines(); snapSizes(); updateBar(); }
   if (window.ResizeObserver) new ResizeObserver(refit).observe(els.plist);
   window.addEventListener("resize", refit);
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", refit);
@@ -292,8 +310,7 @@
       els.plist.appendChild(row);
     });
     markCurrent();
-    fitLines();
-    updateBar();
+    refit();
   }
 
   /* ----- lettura ----- */

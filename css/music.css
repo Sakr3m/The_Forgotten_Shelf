@@ -9,9 +9,9 @@
   z-index: 10;
   display: flex;
   flex-direction: column;
-  gap: 0.26042vw;   /* 5 px */
+  gap: 0.15625vw;   /* 3 px */
   width: 18.22917vw; /* 350 px */
-  padding: 0.67708vw; /* 13 px (+2 di bordo = 15 px dal bordo esterno) */
+  padding: 0.78125vw; /* 15 px dal bordo */
   color: var(--t-text);
   background: rgba(0, 0, 0, 0.55);
   border: 2px solid var(--t-edge);
@@ -29,7 +29,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  line-height: 1.2;
+  line-height: 1.16667; /* titolo + gioco = 35 px */
 }
 
 .music__title,
@@ -80,6 +80,10 @@
   height: 52%;
   fill: currentColor;
 }
+
+/* icone dei comandi a misura fissa: 10 px, 15 nel play */
+.music__controls .music__btn svg { width: 0.52083vw; height: 0.52083vw; }
+.music__controls .music__play svg { width: 0.78125vw; height: 0.78125vw; }
 
 .music__btn:hover,
 .music__btn:focus-visible {

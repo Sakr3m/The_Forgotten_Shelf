@@ -190,6 +190,7 @@
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   font-weight: 500;
   font-size: 0.52083vw;
+  text-align: center;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--genre-text);
@@ -242,7 +243,7 @@
 
 /* nome del genere: come il nome dell'opzione scelta a destra (20 px corsivo, 9 px sotto i pallini) */
 .rb__genre-name {
-  margin: 0.36458vw 0 1.25vw; /* 7 px sotto i pallini (15 px visibili) e 24 px prima della lista (39 px visibili) */
+  margin: 0.36458vw 0 1.14583vw; /* 7 px sotto i pallini (15 px visibili) e 22 px prima della lista (30 px visibili) */
   text-align: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: 1.04167vw;
@@ -269,6 +270,8 @@
 }
 
 .rb__plist::-webkit-scrollbar { display: none; }
+.rb__listwrap .rb__bar { position: relative; left: 0.13021vw; } /* 2,5 px: il cursore sta a 20 px dai racconti e finisce sul filo della colonna */
+.rb__ui.is-flipped .rb__listwrap .rb__bar { left: -0.13021vw; }
 
 .rb__plist.has-more {
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.08333vw), transparent);
@@ -279,7 +282,7 @@
 .rb__bar {
   flex: none;
   position: relative;
-  width: 0.52083vw; /* 10 px: finisce sul filo destro del lettore */
+  width: 0.52083vw; /* 10 px */
   margin: 0.52083vw 0 0.20833vw; /* il rombo in fondo finisce 50 px sopra i pulsanti */
   cursor: pointer;
   touch-action: none;
@@ -407,6 +410,8 @@
 }
 
 .rb__meta { display: flex; justify-content: space-between; align-items: center; }
+.rb__tags { display: flex; }
+.rb__meta .rb__time { line-height: 1.04167vw; } /* alto quanto le tag, che così stanno a 15 px dal bordo della scheda */
 .rb__ui[data-view="cards"] .rb__row-title { margin: 0.52083vw 0 0.26042vw; font-size: 1.30208vw; }
 
 .rb__card-text {
@@ -464,7 +469,7 @@
 
 /* riga del copyright: sottile e discreta, a circa 10 px dal titolo */
 .rb__rights {
-  margin: 0.41667vw 0 2.08333vw; /* circa 10 px dal titolo; 40 px prima del testo */
+  margin: 0.52083vw 0 2.03125vw; /* 20 px visibili dal titolo, 50 prima del testo */
   font-family: "Source Sans 3", var(--btn-font, "Source Sans 3"), sans-serif; /* sobrio, "da nota di copyright" */
   font-size: 0.78125vw; /* 15 px */
   font-weight: 400;
@@ -534,7 +539,7 @@
 }
 
 .rb__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
-.rb__opt-value { display: flex; justify-content: center; /* se la riga e' piu' larga della colonna esce da entrambi i lati, non solo a destra */ font-variant-numeric: lining-nums; height: 1.51042vw; margin-top: 0.625vw; font-style: italic; color: var(--t-text); }
+.rb__opt-value { display: flex; justify-content: center; /* se la riga e' piu' larga della colonna esce da entrambi i lati, non solo a destra */ font-variant-numeric: lining-nums; height: 1.51042vw; margin-top: 0.72917vw; font-style: italic; color: var(--t-text); }
 
 .rb__pals {
   display: flex;
@@ -731,7 +736,7 @@
 
 /* La firma sta sotto, a destra, in tondo (non corsivo) */
 .rb__sign {
-  margin-top: 1.5625vw; /* 30 px */
+  margin-top: 1.45833vw; /* 28 px: 40 visibili */
   font-size: 1.30208vw; /* 25 px */
   font-style: normal;
   letter-spacing: 0.08em; /* 2 px */
