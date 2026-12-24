@@ -301,10 +301,6 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__book.is-zoom .bk__ribbon .bk__shape--h { display: block; }
 .bk__cloth { fill: var(--bm); stroke: var(--bm-edge); stroke-width: 2; stroke-linejoin: round; }
 .bk__thread { fill: none; stroke: var(--bm-edge); stroke-width: 2; }
-.bk__metal { fill: var(--bm-edge); stroke: var(--bm-edge); stroke-width: 2; }
-.bk__hole { fill: #08080b; stroke: var(--bm-edge); stroke-width: 2; }
-.bk__cord-edge { fill: none; stroke: var(--bm-edge); stroke-width: 8; }
-.bk__cord { fill: none; stroke: var(--bm); stroke-width: 4; }
 
 /* la X alla base del nastro: un segno da 10 px, senza cerchio, che compare solo col mouse sul segnalibro (ribbons.js).
    La zona che si preme resta di 20 px, a 15 px dalla fine. È sorella del nastro, con z-index: sta sopra il pulsante che volta pagina */

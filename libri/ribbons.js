@@ -5,7 +5,7 @@
 window.TFS_RIBBONS = function (book) {
   var KEY = "tfs.bk.markStyle";
   var OPEN_KEY = "tfs.bk.markOpen"; // l'interruttore resta com'era anche ricaricando la pagina
-  var SHAPES = ["tail", "point", "lines", "cord", "stitch", "clasp", "twin", "plain"];
+  var SHAPES = ["plain", "tail", "tip", "waves", "arch", "chamfer", "slant", "battle", "lines", "film", "stitch", "calendar"];
   // "cover" è il colore del libro (quello di partenza), poi le tinte del sito; ogni altro colore si prende dalla barra
   var COLOURS = { cover: "#2b1a4a", gold: "#c9a227", bronze: "#8c5a2b", ivory: "#e4d3a8" };
   // le tappe della barra, dal bianco al nero; ogni tratto è lungo 100
@@ -44,28 +44,32 @@ window.TFS_RIBBONS = function (book) {
 
   function path(d, extra) { return '<path class="bk__cloth" d="' + d + '"' + (extra || "") + "/>"; }
   function line(d, extra) { return '<path class="bk__thread" d="' + d + '"' + (extra || "") + "/>"; }
-  function rhomb(y, r, cls) {
-    var w = Math.round(r * 0.8);
-    return '<path class="' + cls + '" d="M10 ' + (y - r) + "L" + (10 + w) + " " + y + "L10 " + (y + r) + "L" + (10 - w) + " " + y + 'Z"/>';
+  // un nastro a onde: i due lati vanno su e giù insieme, a tratti di 24
+  function waves(n) {
+    var d = "M3 1H17", y, k = 0;
+    for (y = 1; y + 24 <= n - 1; y += 24, k++) d += "Q" + (k % 2 ? 13 : 21) + " " + (y + 12) + " 17 " + (y + 24);
+    d += "V" + (n - 1) + "H3V" + y;
+    for (; k > 0; k--, y -= 24) d += "Q" + (k % 2 ? 7 : -1) + " " + (y - 12) + " 3 " + (y - 24);
+    return path(d + "Z");
   }
+  function thick(d, width, dash) { return line(d, ' style="stroke-width:' + width + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "")); }
+  function band(n) { return path("M2 1H18V" + (n - 1) + "H2Z"); }
 
   var DRAW = {
-    tail: function (n) { return path("M1 1L10 11L19 1V" + (n - 1) + "H1Z"); },
-    point: function (n) { return path("M10 1L19 15V" + (n - 11) + "L10 " + (n - 1) + "L1 " + (n - 11) + "V15Z") + rhomb(30, 9, "bk__metal"); },
-    lines: function (n) { return path("M1 10A9 9 0 0 1 19 10V" + (n - 1) + "H1Z") + line("M6 12V" + (n - 8) + "M14 12V" + (n - 8)); },
-    cord: function (n) {
-      var a = "M10 20", b = "M10 20";
-      for (var y = 20; y < n - 20; y += 20) { a += "Q20 " + (y + 10) + " 10 " + (y + 20); b += "Q0 " + (y + 10) + " 10 " + (y + 20); }
-      return [a, b].map(function (d) { return '<path class="bk__cord-edge" d="' + d + '"/><path class="bk__cord" d="' + d + '"/>'; }).join("") +
-        rhomb(12, 11, "bk__cloth") + rhomb(12, 4, "bk__metal") + rhomb(Math.min(y + 9, n - 10), 8, "bk__cloth");
-    },
-    stitch: function (n) { return path("M1 10L19 1V" + (n - 1) + "H1Z") + line("M6 13L14 9V" + (n - 6) + "H6Z", ' stroke-dasharray="5 5"'); },
-    clasp: function (n) {
-      return path("M5 45H15V" + (n - 1) + "L10 " + (n - 6) + "L5 " + (n - 1) + "Z") + path("M1 10L10 1L19 10V40L10 49L1 40Z") +
-        '<circle class="bk__hole" cx="10" cy="25" r="4"/>' + line("M5 13H15M5 37H15");
-    },
     plain: function (n) { return path("M1 1H19V" + (n - 1) + "H1Z"); },
-    twin: function (n) { return path("M1 5L5 10L9 5V" + (n - 1) + "H1Z") + path("M11 1L15 6L19 1V" + (n - 41) + "H11Z"); }
+    tail: function (n) { return path("M1 1L10 11L19 1V" + (n - 1) + "H1Z"); },
+    tip: function (n) { return path("M10 1L19 14V" + (n - 1) + "H1V14Z"); },
+    waves: waves,
+    arch: function (n) { return path("M1 10A9 9 0 0 1 19 10V" + (n - 1) + "H1Z"); },
+    chamfer: function (n) { return path("M6 1H14L19 7V" + (n - 1) + "H1V7Z"); },
+    slant: function (n) { return path("M1 14L19 1V" + (n - 1) + "H1Z"); },
+    battle: function (n) { return path("M1 1H6V8H8V1H12V8H14V1H19V" + (n - 1) + "H1Z"); },
+    lines: function (n) { return path("M1 10A9 9 0 0 1 19 10V" + (n - 1) + "H1Z") + line("M6 12V" + (n - 8) + "M14 12V" + (n - 8)); },
+    film: function (n) { return band(n) + thick("M6 5V" + (n - 5) + "M14 5V" + (n - 5), 3, "4 5"); },
+    stitch: function (n) { return path("M1 10L19 1V" + (n - 1) + "H1Z") + line("M6 13L14 9V" + (n - 6) + "H6Z", ' stroke-dasharray="5 5"'); },
+    calendar: function (n) {
+      return band(n) + line("M2 13H18M6 4V10M14 4V10") + thick("M5 20H15M5 27H15M5 34H15", 3, "3 1");
+    }
   };
 
   // un nastro lungo `length`; `cut`: se ne vede solo la punta (il resto continua dentro il libro). `dir`: "up", "right", "left"
