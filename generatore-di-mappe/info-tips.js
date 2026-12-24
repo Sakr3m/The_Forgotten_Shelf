@@ -37,6 +37,8 @@ window.TFS_INFO_TIPS = [
   ["#mg-decos [data-deco=\"legend\"]", "mgDLegend", true],
   ["#mg-decos [data-deco=\"scale\"]", "mgDScale", true],
   ["#mg-decos [data-deco=\"grid\"]", "mgDGrid", true],
+  ["#mg-decos [data-grid=\"1\"]", "mgGridSquare", true],
+  ["#mg-decos [data-grid=\"2\"]", "mgGridHex", true],
   ["#mg-bend", "mgBend", true],
   ["[data-var=\"realm:auto\"]", "mgvRealmAuto", true],
   ["[data-var=\"realm:r0\"]", "mgvRealmR0", true],

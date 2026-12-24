@@ -509,20 +509,23 @@
     Array.prototype.forEach.call(decoBox.querySelectorAll("button[data-deco]"), function (b) {
       var k = b.getAttribute("data-deco");
       b.setAttribute("aria-pressed", d[k] ? "true" : "false");
-      if (k === "grid") b.classList.toggle("is-hex", d.grid === 2);
     });
+    // il pallino della griglia mostra la forma scelta
+    var shapes = Array.prototype.slice.call(decoBox.querySelectorAll("[data-grid]"));
+    shapes.forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-grid") === d.grid ? "true" : "false"); });
+    document.querySelector("#mg-grid svg").innerHTML = shapes[d.grid === 2 ? 1 : 0].firstElementChild.innerHTML;
     titleInput.hidden = !d.title;
     if (document.activeElement !== titleInput) titleInput.value = d.name || "";
     titleInput.placeholder = t("mg.titlePrompt");
   }
   M.docked.push(decoShow);
   decoBox.addEventListener("click", function (e) {
-    var b = e.target.closest("button[data-deco]");
+    var b = e.target.closest("button[data-deco], button[data-grid]");
     if (!b) return;
-    var k = b.getAttribute("data-deco");
+    var shape = +b.getAttribute("data-grid"), k = shape ? "grid" : b.getAttribute("data-deco");
     snapshot();
     var d = world.deco = decoOf(world.deco);
-    d[k] = k === "grid" ? (d.grid + 1) % 3 : !d[k];
+    d[k] = shape ? (d.grid === shape ? 0 : shape) : !d[k]; // ripremendo la forma scelta la griglia si toglie
     decoShow();
     if (k === "title" && d.title) titleInput.focus();
     redraw();
