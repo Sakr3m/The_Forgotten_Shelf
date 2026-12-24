@@ -153,6 +153,27 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   var cache = { world: null, rev: -1, path: null };
 
+  // Mentre si dipinge il terreno, nomi, ornamenti, rosa e grana non cambiano: si disegnano una volta su un velo
+  // trasparente e a ogni movimento si ricopia quello
+  var kept = { world: null, key: "", veil: null };
+  function over(g, w, look) {
+    var at = g.getTransform(), key = [at.a, at.e, at.f, g.canvas.width, g.canvas.height, M.art].join();
+    if (kept.world !== w || kept.key !== key) {
+      var veil = kept.veil || (kept.veil = document.createElement("canvas"));
+      veil.width = g.canvas.width;
+      veil.height = g.canvas.height;
+      var pen = veil.getContext("2d");
+      pen.setTransform(at);
+      finish(pen, w, look);
+      kept.world = w;
+      kept.key = key;
+    }
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(kept.veil, 0, 0);
+    g.restore();
+  }
+
   // Disegna tutta la mappa. g è già scalato in unità del mondo; rev cambia quando cambia il terreno.
   M.render = function (g, w, styleName, rev) {
     cache.rev2 = rev;
@@ -171,7 +192,9 @@ window.TFS_MAP = window.TFS_MAP || {};
         g.drawImage(ground, 0, 0, w.W, w.H);
         M.paintThings(g, w);
         // sulla carta chiara la rosa dei venti si disegna scura
-        finish(g, w, M.art === "atlas" || M.art === "engrave" ? Object.assign({}, M.PAINTED, { compass: "#4a3318" }) : M.PAINTED);
+        var look = M.art === "atlas" || M.art === "engrave" ? Object.assign({}, M.PAINTED, { compass: "#4a3318" }) : M.PAINTED;
+        if (M.stroking && !M.exportK) over(g, w, look);
+        else { kept.world = null; finish(g, w, look); }
         g.restore();
         return;
       }

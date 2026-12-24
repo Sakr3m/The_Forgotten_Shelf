@@ -296,6 +296,16 @@ window.TFS_MAP = window.TFS_MAP || {};
     else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
   }
 
+  var part = null;
+  function uploadPart(i, cols, x0, y0, x1, y1, data) {
+    var w = x1 - x0 + 1, h = y1 - y0 + 1;
+    if (!part || part.length < w * h * 4) part = new Uint8Array(data.length);
+    for (var y = 0; y < h; y++) part.set(data.subarray(((y0 + y) * cols + x0) * 4, ((y0 + y) * cols + x1 + 1) * 4), y * w * 4);
+    gl.activeTexture(gl.TEXTURE0 + i);
+    gl.bindTexture(gl.TEXTURE_2D, tex[i < 3 ? i : i - 1]);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, x0, y0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, part);
+  }
+
   // il terreno di base (altezze, costa, zone, anche quelle dipinte a mano): cambia solo con rev
   var dirty = null; // [x0, y0, x1, y1] in unità di mappa: il pezzo da ridipingere
   function touch(x0, y0, x1, y1) {
@@ -321,52 +331,89 @@ window.TFS_MAP = window.TFS_MAP || {};
   }
 
   var sent = null, work = null;
+  var SIGN = [[128, 128], [0, 128], [255, 128], [128, 255], [128, 0]]; // mare, profondo, cristallino, ghiacciato, palude
+  // Mentre si dipinge cambia un angolo di mappa: si rifà solo quello. Oltre REACH celle un cambiamento non si sente più
+  // (la distanza più lunga che conta è di 24 celle).
+  var REACH = 26;
   function sendGround(w, rev) {
     if (sent && sent.world === w && sent.rev === rev) return;
-    var n = w.cols * w.rows, i, o, h = w.h, SEA = M.SEA;
+    var cols = w.cols, rows = w.rows, n = cols * rows, i, x, y, h = w.h, SEA = M.SEA;
+    var paint = w.paint, water = w.water, coast = w.coast;
+    var same = sent && sent.world === w && sent.h.length === n;
+    var ux0 = 0, uy0 = 0, ux1 = cols - 1, uy1 = rows - 1; // le celle da rifare
+    if (same) {
+      var ph = sent.h, pp = sent.paint, pw = sent.water, pc = sent.coast;
+      var x0 = cols, y0 = rows, x1 = -1, y1 = -1;
+      for (i = 0; i < n; i++) {
+        if (h[i] === ph[i] && (paint ? paint[i] : 0) === pp[i] && (water ? water[i] : 0) === pw[i] && (coast ? coast[i] : 0) === pc[i]) continue;
+        x = i % cols; y = (i - x) / cols;
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+      if (x1 < 0) { sent.rev = rev; return; }
+      ux0 = Math.max(0, x0 - REACH); uy0 = Math.max(0, y0 - REACH);
+      ux1 = Math.min(cols - 1, x1 + REACH); uy1 = Math.min(rows - 1, y1 + REACH);
+    }
+    // per le distanze si guarda anche un giro più in là
+    var ox = Math.max(0, ux0 - REACH), oy = Math.max(0, uy0 - REACH);
+    var cw = Math.min(cols, ux1 + REACH + 1) - ox, ch = Math.min(rows, uy1 + REACH + 1) - oy;
     if (!work || work.n !== n) work = { n: n, far: new Int16Array(n), dry: new Int32Array(n), deep: new Int16Array(n), wet: new Int32Array(n) };
     var far = work.far, dry = work.dry, deep = work.deep, wet = work.wet;
-    nearest(w.cols, w.rows, function (j) { return h[j] >= SEA; }, far, dry);
-    nearest(w.cols, w.rows, function (j) { return h[j] < SEA; }, deep, wet);
-    var A = new Uint8Array(n * 4), B = new Uint8Array(n * 4), C = new Uint8Array(n * 4);
-    var paint = w.paint, water = w.water, coast = w.coast;
-    var SIGN = [[128, 128], [0, 128], [255, 128], [128, 255], [128, 0]]; // mare, profondo, cristallino, ghiacciato, palude
-    for (i = 0, o = 0; i < n; i++, o += 4) {
-      var land = h[i] >= SEA, v = Math.round(h[i] * 255);
-      // il bioma e il tipo d'acqua continuano oltre la riva, così sfumando non spunta un altro colore
-      var ground = paint ? paint[land ? i : dry[i]] : 0, sea = SIGN[water ? water[land ? wet[i] : i] : 0];
-      A[o] = land ? Math.max(128, v) : Math.min(127, v);
-      A[o + 1] = far[i] >= 120 ? 255 : far[i] * 255 / 120; // fino a 24 celle
-      A[o + 2] = ground === 5 ? 255 : 0;
-      A[o + 3] = sea[0];
-      B[o] = ground === 2 ? 255 : 0;
-      B[o + 1] = ground === 3 ? 255 : 0;
-      B[o + 2] = ground === 4 ? 255 : 0;
-      B[o + 3] = sea[1];
-      var shore = coast ? coast[i] : 0;
-      C[o] = shore === 1 ? 255 : 0;
-      C[o + 1] = shore === 2 ? 255 : 0;
-      C[o + 2] = shore === 3 ? 255 : 0;
-      C[o + 3] = deep[i] >= 50 ? 255 : deep[i] * 255 / 50; // fino a 10 celle
-    }
-    if (sent && sent.world === w) { // quali celle sono diverse da prima
-      var x0 = w.cols, y0 = w.rows, x1 = -1, y1 = -1;
-      var a = new Uint32Array(A.buffer), b = new Uint32Array(B.buffer), c = new Uint32Array(C.buffer);
-      for (i = 0; i < n; i++) {
-        if (a[i] === sent.a[i] && b[i] === sent.b[i] && c[i] === sent.c[i]) continue;
-        var cx = i % w.cols, cy = (i - cx) / w.cols;
-        if (cx < x0) x0 = cx;
-        if (cx > x1) x1 = cx;
-        if (cy < y0) y0 = cy;
-        if (cy > y1) y1 = cy;
+    function at(l) { var lx = l % cw; return ((l - lx) / cw + oy) * cols + ox + lx; }
+    nearest(cw, ch, function (l) { return h[at(l)] >= SEA; }, far, dry);
+    nearest(cw, ch, function (l) { return h[at(l)] < SEA; }, deep, wet);
+    var A = same ? sent.A : new Uint8Array(n * 4), B = same ? sent.B : new Uint8Array(n * 4), C = same ? sent.C : new Uint8Array(n * 4);
+    var tx0 = cols, ty0 = rows, tx1 = -1, ty1 = -1; // le celle che risultano diverse da prima
+    for (y = uy0; y <= uy1; y++) {
+      for (x = ux0; x <= ux1; x++) {
+        i = y * cols + x;
+        var l = (y - oy) * cw + x - ox, o = i * 4, land = h[i] >= SEA, v = Math.round(h[i] * 255);
+        // il bioma e il tipo d'acqua continuano oltre la riva, così sfumando non spunta un altro colore
+        // (se nel riquadro guardato quella riva non c'è, è lontanissima: resta com'era)
+        var found = !same || land || far[l] < 30000, ground = found && paint ? paint[land ? i : at(dry[l])] : 0;
+        var a0 = land ? Math.max(128, v) : Math.min(127, v);
+        var a1 = far[l] >= 120 ? 255 : far[l] * 255 / 120 | 0; // fino a 24 celle
+        var a2 = found ? (ground === 5 ? 255 : 0) : A[o + 2];
+        var b0 = found ? (ground === 2 ? 255 : 0) : B[o];
+        var b1 = found ? (ground === 3 ? 255 : 0) : B[o + 1];
+        var b2 = found ? (ground === 4 ? 255 : 0) : B[o + 2];
+        var a3 = A[o + 3], b3 = B[o + 3];
+        if (!same || !land || deep[l] < 30000) {
+          var sea = SIGN[water ? water[land ? at(wet[l]) : i] : 0];
+          a3 = sea[0]; b3 = sea[1];
+        }
+        var shore = coast ? coast[i] : 0;
+        var c0 = shore === 1 ? 255 : 0, c1 = shore === 2 ? 255 : 0, c2 = shore === 3 ? 255 : 0;
+        var c3 = deep[l] >= 50 ? 255 : deep[l] * 255 / 50 | 0; // fino a 10 celle
+        if (same && (a0 !== A[o] || a1 !== A[o + 1] || a2 !== A[o + 2] || a3 !== A[o + 3] || b0 !== B[o] || b1 !== B[o + 1] || b2 !== B[o + 2] || b3 !== B[o + 3]
+          || c0 !== C[o] || c1 !== C[o + 1] || c2 !== C[o + 2] || c3 !== C[o + 3])) {
+          if (x < tx0) tx0 = x;
+          if (x > tx1) tx1 = x;
+          if (y < ty0) ty0 = y;
+          if (y > ty1) ty1 = y;
+        }
+        A[o] = a0; A[o + 1] = a1; A[o + 2] = a2; A[o + 3] = a3;
+        B[o] = b0; B[o + 1] = b1; B[o + 2] = b2; B[o + 3] = b3;
+        C[o] = c0; C[o + 1] = c1; C[o + 2] = c2; C[o + 3] = c3;
       }
-      // il margine copre le coste "stortate" e le sfumature (fino a una quarantina di unità)
-      if (x1 >= 0) touch(x0 * M.CELL - 40, y0 * M.CELL - 40, x1 * M.CELL + 40, y1 * M.CELL + 40);
     }
-    upload(0, w.cols, w.rows, A);
-    upload(1, w.cols, w.rows, B);
-    upload(4, w.cols, w.rows, C);
-    sent = { world: w, rev: rev, a: new Uint32Array(A.buffer), b: new Uint32Array(B.buffer), c: new Uint32Array(C.buffer) };
+    if (same) {
+      // il margine copre le coste "stortate" e le sfumature (fino a una quarantina di unità)
+      if (tx1 >= 0) {
+        touch(tx0 * M.CELL - 40, ty0 * M.CELL - 40, tx1 * M.CELL + 40, ty1 * M.CELL + 40);
+        uploadPart(0, cols, tx0, ty0, tx1, ty1, A);
+        uploadPart(1, cols, tx0, ty0, tx1, ty1, B);
+        uploadPart(4, cols, tx0, ty0, tx1, ty1, C);
+      }
+    } else {
+      upload(0, cols, rows, A);
+      upload(1, cols, rows, B);
+      upload(4, cols, rows, C);
+    }
+    function copy(a) { return a ? Uint8Array.from(a) : new Uint8Array(n); }
+    sent = { world: w, rev: rev, A: A, B: B, C: C, h: Float32Array.from(h), paint: copy(paint), water: copy(water), coast: copy(coast) };
   }
 
   // il rilievo segue gli elementi messi sulla mappa: monti (rosso), colline (verde), foreste (blu)

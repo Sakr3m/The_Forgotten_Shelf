@@ -667,18 +667,21 @@ window.TFS_MAP = window.TFS_MAP || {};
       things(pen, w, box, seen, season);
       pen.restore();
       kept = { world: w, k: k, paths: paths, items: items };
+      shadeOf = ""; // il foglio è cambiato: la tinta si rifà
     }
     g.drawImage(tinted(sheet, M.art), 0, 0, sheet.width / k, sheet.height / k);
     // dopo l'immagine grande il foglio si butta: occupa troppa memoria e allo schermo non serve
-    if (M.exportK) { sheet = null; kept = null; shade = null; }
+    if (M.exportK) { sheet = null; kept = null; shade = null; shadeOf = ""; }
   };
 
   // negli stili d'artista anche gli elementi cambiano mano: si scolorano e si tingono come la carta
-  var shade = null;
+  var shade = null, shadeOf = ""; // la tinta si rifà solo quando il foglio o lo stile cambiano
   var TINTS = { water: [0, "#fdf6e8"], atlas: [0.6, "#ecd2a0"], engrave: [1, "#f1e6cc"] };
   function tinted(src, art) {
     var t = TINTS[art];
     if (!t) return src;
+    if (shade && shadeOf === art) return shade;
+    shadeOf = art;
     if (!shade) shade = document.createElement("canvas");
     if (shade.width !== src.width || shade.height !== src.height) { shade.width = src.width; shade.height = src.height; }
     var g = shade.getContext("2d");

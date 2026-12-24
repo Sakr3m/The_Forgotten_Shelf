@@ -1112,7 +1112,7 @@
     var kind = tool === "land" || tool === "sea" ? opts["v_" + tool] : "";
     var smooth = kind === "round" || kind === "beach"; // coste tonde: niente punte
     drag = { id: e.pointerId, tool: tool, line: [], at: p, kind: kind, smooth: smooth, jag: smooth ? 0 : jagged(e) };
-    M.stroking = true;
+    M.stroking = tool === "land" || tool === "sea" || !!GROUNDS[tool] || WATERS[tool] !== undefined; // solo i tratti sul terreno
     apply(p, true, force(e));
   });
   canvas.addEventListener("pointermove", function (e) {
