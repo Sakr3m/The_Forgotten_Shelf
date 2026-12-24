@@ -217,15 +217,15 @@
     var W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var H = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) ;
     var k = Math.min((W - 4) / world.W, (H - 4) / world.H);
-    // il riquadro, bordo compreso, è un multiplo di 10 px (a 1920): stando al centro, anche lati e distanze cadono su multipli di 5
+    // lo spazio libero tra il riquadro della mappa e quello che lo contiene è un multiplo di 5 px (a 1920), uguale dai due lati
     var ten = 10 * window.innerWidth / 1920;
-    function step(size, max) {
-      var n = Math.round((size + 4) / ten);
-      if (n * ten > max + 0.5) n--;
-      return n * ten - 4;
+    function step(size, max, box) {
+      var n = box - Math.round((box - size - 4) / ten) * ten;
+      if (n > max + 0.5) n -= ten;
+      return n - 4;
     }
-    frame.style.width = step(world.W * k, W) + "px";
-    frame.style.height = step(world.H * k, H) + "px";
+    frame.style.width = step(world.W * k, W, stage.clientWidth) + "px";
+    frame.style.height = step(world.H * k, H, stage.clientHeight) + "px";
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.floor(world.W * k * dpr);
     canvas.height = Math.floor(world.H * k * dpr);

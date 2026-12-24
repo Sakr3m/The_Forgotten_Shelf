@@ -474,7 +474,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
   width: auto;
   z-index: 50;
   box-sizing: border-box;
-  padding: calc(10 * var(--v)) calc(250 * var(--v)); /* ai lati ci stanno pallini e nomi */
+  padding: calc(15 * var(--v)) calc(250 * var(--v)); /* sopra e sotto 15 px di nero tra il bordo e la mappa; ai lati ci stanno pallini e nomi */
   background: #08070a;
   border: 2px solid var(--t-edge);
   transition: none;
