@@ -642,17 +642,15 @@
   var fan = document.getElementById("mg-fancolor");
   function openFan(v) {
     if (v) {
-      palette.classList.remove("is-cut");
       document.dispatchEvent(new CustomEvent("mg:fan", { detail: palette }));
     }
     palette.classList.toggle("is-open", v);
     fan.setAttribute("aria-expanded", v ? "true" : "false");
     colors.forEach(function (b) { b.tabIndex = v ? 0 : -1; });
   }
-  // si apre un altro ventaglio: questo sparisce all'istante, senza animazione
+  // si apre un altro ventaglio: questo comincia subito a chiudersi, con la sua animazione
   document.addEventListener("mg:fan", function (e) {
     if (e.detail === palette || !palette.classList.contains("is-open")) return;
-    palette.classList.add("is-cut");
     openFan(false);
   });
   fan.addEventListener("click", function () { openFan(!palette.classList.contains("is-open")); });

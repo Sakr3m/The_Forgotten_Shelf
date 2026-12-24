@@ -88,16 +88,14 @@
     function fan(v) {
       window.clearTimeout(closing);
       if (v) {
-        wrap.classList.remove("is-cut");
         document.dispatchEvent(new CustomEvent("mg:fan", { detail: wrap }));
       }
       wrap.classList.toggle("is-open", v);
       head.setAttribute("aria-expanded", v ? "true" : "false");
     }
-    // si apre un altro ventaglio: questo sparisce all'istante, senza animazione
+    // si apre un altro ventaglio: questo comincia subito a chiudersi, con la sua animazione
     document.addEventListener("mg:fan", function (e) {
       if (e.detail === wrap || !wrap.classList.contains("is-open")) return;
-      wrap.classList.add("is-cut");
       fan(false);
     });
     // con Informazioni acceso il passaggio del mouse serve alla nuvoletta: il ventaglio si apre col clic, come gli altri menu

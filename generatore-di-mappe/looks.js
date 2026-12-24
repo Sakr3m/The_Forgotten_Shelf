@@ -101,12 +101,10 @@
       said.textContent = before;
       gone = window.setTimeout(function () { menu.hidden = true; }, 250);
     }
-    // si apre un altro ventaglio: questo sparisce all'istante, senza animazione
+    // si apre un altro ventaglio: questo comincia subito a chiudersi, con la sua animazione
     if (fan) document.addEventListener("mg:fan", function (e) {
       if (e.detail === menu || !open || open.menu !== menu) return;
       close();
-      window.clearTimeout(gone);
-      menu.hidden = true;
     });
     button.setAttribute("aria-expanded", "false");
     [button, menu].forEach(function (el) {
