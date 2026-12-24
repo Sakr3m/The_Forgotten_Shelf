@@ -84,7 +84,8 @@ window.TFS_MAP = window.TFS_MAP || {};
       });
       var at = button.getBoundingClientRect(), base = menu.parentNode.getBoundingClientRect(), east = !!button.closest("#mg-rail-right");
       var under = !!button.closest("#mg-fly"); // nella griglia degli elementi il menu scende sotto il pulsante, a fianco degli altri strumenti
-      var x = under ? at.left + at.width / 2 - menu.offsetWidth / 2 : east ? at.left - menu.offsetWidth - 5 : at.right + 5;
+      var row = button.closest(".mg__set"), edge = row ? row.getBoundingClientRect() : at;
+      var x = under ? at.left + at.width / 2 - menu.offsetWidth / 2 : east ? edge.left - menu.offsetWidth - 5 : edge.right + 15;
       var y = under ? at.bottom : at.top + at.height / 2 - menu.offsetHeight / 2;
       menu.style.left = Math.round(x - base.left) + "px";
       menu.style.top = Math.round(Math.min(y, window.innerHeight - 30 - menu.offsetHeight) - base.top) + "px";
@@ -123,10 +124,12 @@ window.TFS_MAP = window.TFS_MAP || {};
         // nella griglia il menu aspetta un attimo: passando sopra per andare altrove non si apre
         el.addEventListener("mouseenter", function () {
           window.clearTimeout(opening);
-          if (el === menu || !button.closest("#mg-fly")) show(tool, button);
-          else opening = window.setTimeout(function () { show(tool, button); }, 200);
+          // nella griglia, o con un altro menu aperto, si aspetta un attimo: per arrivarci si passa sopra i pulsanti vicini
+          var busy = button.closest("#mg-fly") || (open && open !== tool);
+          if (el === menu || !busy) show(tool, button);
+          else opening = window.setTimeout(function () { show(tool, button); }, 250);
         });
-        el.addEventListener("mouseleave", later);
+        el.addEventListener("mouseleave", function () { window.clearTimeout(opening); later(); });
         el.addEventListener("focusin", function () { show(tool, button); });
         el.addEventListener("focusout", later);
       });

@@ -5,7 +5,7 @@
   "use strict";
   if (window.TFS_DEVICE.isMobile) return;
 
-  Array.prototype.forEach.call(document.querySelectorAll(".mg__rail:not(.mg__rail--info) .mg__set"), function (row) {
+  Array.prototype.forEach.call(document.querySelectorAll(".mg__rail:not(.mg__rail--info) .mg__set, #mg-xform"), function (row) {
     var cap = row.appendChild(document.createElement("p")), over = null;
     cap.className = "mg__cap";
     cap.setAttribute("aria-hidden", "true");

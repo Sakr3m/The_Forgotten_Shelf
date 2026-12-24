@@ -231,7 +231,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__aa { font-size: calc(25 * var(--v)); line-height: 1; }
 .mg__bendrow { display: flex; flex-direction: column; align-items: center; color: var(--t-bright); font: 700 calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--serif); }
 .mg__bendrow .sizebar__range { width: calc(260 * var(--v)); }
-#mg-decos { right: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); grid-template-columns: repeat(4, calc(100 * var(--v))); }
+#mg-decos { left: calc(265 * var(--v)); top: calc(593 * var(--v)); transform: translateY(-50%); grid-template-columns: repeat(4, calc(100 * var(--v))); }
 #mg-decos .mg__code { grid-column: 1 / -1; width: calc(330 * var(--v)); margin: 0; letter-spacing: 0; }
 #mg-decos .mg__code[hidden] { display: none; }
 .mg__vars[data-many] { row-gap: calc(50 * var(--v)); }
@@ -474,7 +474,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
   width: auto;
   z-index: 50;
   box-sizing: border-box;
-  padding: calc(15 * var(--v)) calc(250 * var(--v)); /* sopra e sotto 15 px di nero tra il bordo e la mappa; ai lati ci stanno pallini e nomi */
+  /* sopra e sotto 15 px di nero tra il bordo e la mappa; ai lati 50 px di nero dai pallini: tre a sinistra, due a destra */
+  padding: calc(15 * var(--v)) calc(250 * var(--v)) calc(15 * var(--v)) calc(350 * var(--v));
   background: #08070a;
   border: 2px solid var(--t-edge);
   transition: none;
@@ -495,21 +496,29 @@ html:not(.fonts-loading) .mg__r .mg__l {
   transform: translateY(-50%);
   z-index: 51;
   flex-direction: column;
-  gap: calc(65 * var(--v)); /* tra una riga e l'altra: ci sta il nome */
+  gap: calc(92 * var(--v)); /* tra una riga e l'altra: il nome, la riga sottile e 25 px di nero sopra e sotto */
 }
 
-/* le due colonne hanno la stessa altezza di partenza, così le righe di sinistra e di destra stanno alla pari */
-#mg-rail, #mg-rail-right { top: calc(50% - 275 * var(--v)); transform: none; }
 /* 50 px di nero tra la cornice del banco (a 25 px dallo schermo, spessa 2) e i pallini */
 .mg__rail--left { left: calc(27px + 50 * var(--v)); }
 .mg__rail--right { right: calc(27px + 50 * var(--v)); }
 /* la "i" sta da sola nell'angolo in basso a destra, a 50 px di nero dalla cornice come le colonne */
 .mg__rail--info .mg__set { width: calc(50 * var(--v)); }
+/* sei righe a sinistra, centrate in altezza; a destra le righe stanno alla pari con la terza e la quarta */
+#mg-rail { top: calc(50% - 388 * var(--v)); transform: none; }
+#mg-rail-right { top: calc(50% - 8 * var(--v)); }
+/* con qualcosa di scelto la colonna è più alta: scende un poco, per non toccare Annulla e Ripeti */
+#mg-rail-right:has(> .mg__xform:not([hidden])) { top: calc(50% + 17 * var(--v)); }
+.mg__rail--top { top: calc(27px + 50 * var(--v)); transform: none; }
+/* una riga sottile tra una fila di pallini e l'altra */
+#mg-rail .mg__set + .mg__set::before, #mg-rail-right .mg__set + .mg__set::before, #mg-xform:not([hidden]) ~ .mg__set::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-27 * var(--v)); height: 2px;
+  background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
 .mg__rail--info { top: auto; bottom: calc(27px + 50 * var(--v)); transform: none; }
 .mg__pal .mg__thumb { width: 82%; height: 82%; display: block; pointer-events: none; filter: brightness(1.3) saturate(1.1); }
 .mg__fly .mg__pal[aria-checked="false"], .mg__fly .mg__pal[aria-pressed="false"],
 .mg__vars .mg__pal[aria-checked="false"], .mg__vars .mg__pal[aria-pressed="false"] { opacity: 1; }
-.mg__set { position: relative; display: flex; justify-content: center; gap: calc(25 * var(--v)); width: calc(200 * var(--v)); height: calc(50 * var(--v)); } /* tre pallini e due spazi */
+.mg__set { position: relative; display: flex; justify-content: center; gap: calc(50 * var(--v)); width: calc(150 * var(--v)); height: calc(50 * var(--v)); } /* 50 px tra un pallino e l'altro; a destra due per riga */
+#mg-rail .mg__set { width: calc(250 * var(--v)); } /* a sinistra tre */
 
 /* il nome della funzione, sempre visibile: nelle due colonne accanto al pallino, verso l'interno; nei menu sotto */
 .mg__rail .mg__pal { position: relative; flex: none; }
@@ -555,15 +564,16 @@ html:not(.fonts-loading) .mg__r .mg__l {
 }
 
 .mg__fly .mg__lbl { width: calc(100 * var(--v)); }
-.mg__fly--grid { grid-template-columns: repeat(4, calc(100 * var(--v))); left: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); }
-.mg__fly--grounds { grid-template-columns: repeat(3, calc(100 * var(--v))); left: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); }
+.mg__fly--grid { grid-template-columns: repeat(4, calc(100 * var(--v))); left: calc(265 * var(--v)); top: 50%; transform: translateY(-50%); }
+.mg__fly--grounds { grid-template-columns: repeat(3, calc(100 * var(--v))); left: calc(265 * var(--v)); top: 50%; transform: translateY(-50%); }
 .mg__vars { z-index: 3; padding-top: calc(15 * var(--v)); padding-bottom: calc(40 * var(--v)); }
-#mg-sizes { right: calc(215 * var(--v)); top: calc(93 * var(--v)); }
-#mg-densities { right: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); grid-template-columns: repeat(4, calc(100 * var(--v))); }
+#mg-sizes { right: calc(165 * var(--v)); top: calc(25 * var(--v)); transform: translateY(-50%); }
+#mg-densities { right: calc(165 * var(--v)); top: calc(25 * var(--v)); transform: translateY(-50%); grid-template-columns: repeat(4, calc(100 * var(--v))); }
 .mg__dots path { stroke-width: 2.6; }
-/* la colonna per trasformare quello che è scelto: sta tra la mappa e i pulsanti di destra, senza coprire il foglio */
-.mg__xform { position: absolute; right: calc(215 * var(--v)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: calc(40 * var(--v)); }
+/* i comandi per trasformare quello che è scelto: due per riga nella colonna di destra, al posto di Grandezza e Semina */
+.mg__xform { position: relative; display: grid; grid-template-columns: repeat(2, calc(50 * var(--v))); justify-content: center; gap: calc(50 * var(--v)); width: calc(150 * var(--v)); }
 .mg__xform[hidden] { display: none; }
+.mg__xform:not([hidden]) + .mg__set { display: none; }
 /* il cerchio del pennello sotto il mouse */
 .mg__ring { position: absolute; left: 0; top: 0; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45); pointer-events: none; box-sizing: border-box; }
 .mg__ring[hidden] { display: none; }
@@ -598,7 +608,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__cardrow { display: flex; justify-content: space-around; }
 .mg__cardrow .mg__pal, .mg__townbar .mg__pal, .mg__xform .mg__pal { position: relative; }
 .mg__cardrow .mg__pal[hidden], .mg__xform .mg__pal[hidden] { display: none; }
-.mg__xform { gap: calc(30 * var(--v)); }
 .mg__xform .mg__lbl { display: none; }
 /* la pianta di un luogo copre la mappa */
 .mg__town { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; background: #0d0c10; }
