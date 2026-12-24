@@ -508,28 +508,62 @@ window.TFS_MAP = window.TFS_MAP || {};
       stroke(g, [[a, b], [a, b - 9]], "#4c6128", 1);
     }
   }
+  // stessa roccia e stessa mano dei monti (due versanti, canaloni, piede sfumato), con la bocca spalancata in cima
   function volcano(g, v, snow, kind) {
     var asleep = kind === "dormant";
+    var tone = asleep ? ["rgba(184,150,112,1)", "rgba(140,108,78,0.95)", "rgba(94,68,48,1)", "rgba(80,60,42,0.95)"]
+      : ["rgba(168,118,88,1)", "rgba(122,80,60,0.95)", "rgba(72,44,34,1)", "rgba(62,40,32,0.95)"];
     var r = M.rng(v + 61);
-    var left = jag(r, [-32, 3], [-9, -38], 3, 8), right = jag(r, [9, -38], [32, 4], 3, 8);
-    shadow(g, 16, 4, 32, 8, 0.28);
-    var grad = g.createLinearGradient(-30, -30, 30, 0);
-    grad.addColorStop(0, asleep ? "#a9a56a" : "#9b7354");
-    grad.addColorStop(1, asleep ? "#4a4a2c" : "#3b2820");
-    fill(g, left.concat(right), grad);
-    stroke(g, left, "rgba(40,22,14,0.85)", 1);
-    stroke(g, right, "rgba(40,22,14,0.85)", 1);
-    oval(g, 0, -38, 9, 3.2, "#2a140c");
-    if (asleep) { // spento: un laghetto nel cratere, niente lava né fumo
-      oval(g, 0, -37.6, 6, 2, "#4d8a9a");
-      stroke(g, jag(r, [-2, -35], [-12, -8], 3, 8), "rgba(60,54,30,0.5)", 1);
-      stroke(g, jag(r, [3, -35], [15, -10], 3, 7), "rgba(40,36,20,0.5)", 1);
+    var lipL = [-10, -40], lipR = [10, -41];
+    var left = jag(r, [-34, 3], lipL, 4, 8), right = jag(r, lipR, [35, 4], 4, 8);
+    var spine = jag(r, [1, -37], [7 + r() * 5, 5], 3, 10);
+    function fade(a, b) {
+      var grad = g.createLinearGradient(0, -40, 0, 7);
+      grad.addColorStop(0, a);
+      grad.addColorStop(0.65, b);
+      grad.addColorStop(1, b.replace(/[\d.]+\)$/, "0)"));
+      return grad;
+    }
+    shadow(g, 17, 3, 32, 7, 0.26);
+    fill(g, left.concat(spine, [[-4, 6]]), fade(tone[0], tone[1]));
+    fill(g, spine.concat(right.slice().reverse()), fade(tone[2], tone[3]));
+    // canaloni che scendono dalla bocca
+    [[-7, -37, -25, -2], [-3, -36, -12, 1], [2, -36, -2, 2], [5, -37, 17, 1], [8, -39, 28, -1]].forEach(function (c, i) {
+      var line = jag(r, [c[0], c[1]], [c[2], c[3]], 3, 8);
+      stroke(g, line, "rgba(48,28,18,0.55)", 1.1);
+      if (i < 3) stroke(g, line.map(function (q) { return [q[0] - 1.4, q[1]]; }), "rgba(238,208,170,0.4)", 0.8);
+    });
+    stroke(g, left.slice(2), "rgba(46,26,16,0.85)", 1.1);
+    stroke(g, right.slice(0, -2), "rgba(46,26,16,0.85)", 1.1);
+    // la bocca: parete di fondo, interno buio, orlo davanti rotto
+    var back = jag(r, lipL, lipR, 3, 6).map(function (q, i, all) { return [q[0], q[1] - Math.sin(Math.PI * i / (all.length - 1)) * 4]; });
+    var front = jag(r, lipL, lipR, 3, 5).map(function (q, i, all) { return [q[0], q[1] + Math.sin(Math.PI * i / (all.length - 1)) * 4]; });
+    fill(g, back.concat(front.slice().reverse()), "#24100a");
+    stroke(g, back, tone[1], 1.6);
+    if (asleep) {
+      oval(g, 0, -40, 6, 1.9, "#4d8a9a");
+      oval(g, -1.5, -40.4, 2.5, 0.7, "rgba(210,240,245,0.6)");
+      stroke(g, front, tone[0], 1.6);
+      [[-22, 3], [-13, 5], [19, 5], [27, 3]].forEach(function (q) { leafTree(g, q[0], q[1], 0.45, true, snow > 0.5 ? 1 : 0); });
       return;
     }
-    oval(g, 0, -37.6, 6, 2, "#ff8a1f");
-    stroke(g, jag(r, [-1, -36], [-11, -6], 3, 9), "#f0661a", 2.4);
-    stroke(g, jag(r, [3, -36], [14, -14], 3, 7), "#d94a14", 1.8);
-    [[2, -48, 7], [8, -58, 10], [18, -66, 12]].forEach(function (c) { oval(g, c[0], c[1], c[2], c[2] * 0.75, "rgba(96,86,82,0.6)"); });
+    oval(g, 0, -40, 8, 5, "rgba(255,140,30,0.35)");
+    oval(g, 0, -40, 6, 2.1, "#ff8a1f");
+    oval(g, 0, -40.2, 3, 1.1, "#ffd35a");
+    stroke(g, front, tone[0], 1.6);
+    // le colate: alone, lava e cuore chiaro, che si assottigliano
+    [[[-2, -37], [-13, -5]], [[4, -37], [16, -13]]].forEach(function (flow, i) {
+      var line = jag(r, flow[0], flow[1], 3, 9);
+      stroke(g, line, "rgba(255,110,20,0.3)", i ? 4 : 5);
+      stroke(g, line, "#e8561a", i ? 1.7 : 2.3);
+      stroke(g, line.slice(0, Math.ceil(line.length * 0.6)), "#ffb43a", 0.8);
+    });
+    [[1, -47, 4, 0.55], [4, -54, 6, 0.5], [9, -62, 8, 0.4], [17, -68, 9, 0.3], [26, -71, 8, 0.2]].forEach(function (c) {
+      oval(g, c[0] + 1, c[1] + 1, c[2], c[2] * 0.8, "rgba(74,66,64," + c[3] + ")");
+      oval(g, c[0] - 1, c[1] - 1, c[2] * 0.7, c[2] * 0.55, "rgba(170,160,156," + c[3] * 0.7 + ")");
+    });
+    stroke(g, [[-5, -42], [-3, -45]], "rgba(255,170,60,0.8)", 1);
+    stroke(g, [[5, -43], [7, -47]], "rgba(255,170,60,0.7)", 1);
   }
   function belltower(g) {
     house(g, 8, 3, 24, 12, "#a8492f");

@@ -216,7 +216,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     }
 
     // insediamenti per primi (il resto si tiene alla larga): città vicino alle coste, poi castelli, villaggi, torri, rovine
-    var coast = function (x, y, d) { return d >= 3 && d <= 9; };
+    var coast = function (x, y, d) { return d >= 7 && d <= 16; };
     var inland = function (x, y, d) { return d >= 8; };
     function some(t, n, test, gap) {
       n = Math.max(gen.town > -2 ? 1 : 0, Math.round(n * town));
@@ -227,32 +227,53 @@ window.TFS_MAP = window.TFS_MAP || {};
     if (built) {
       some("city", 4, coast, 190);
       some("castle", 2, inland, 160);
-      some("village", 7, function (x, y, d) { return d >= 3; }, 95);
+      some("village", 7, function (x, y, d) { return d >= 6; }, 95);
       some("tower", 2, coast, 120);
       some("ruins", 2, inland, 120);
       some("temple", 1, inland, 110);
       some("stones", 1, function (x, y, d) { return d >= 5; }, 100);
-      some("mill", 2, function (x, y, d) { return d >= 4; }, 80);
-      some("belltower", 2, function (x, y, d) { return d >= 4; }, 80);
+      some("belltower", 2, function (x, y, d) { return d >= 6; }, 80);
       some("camp", 2, inland, 80);
-      some("lighthouse", 1, function (x, y, d) { return d >= 1 && d <= 2; }, 70);
+      // il faro guarda il mare aperto, non un laghetto
+      some("lighthouse", 1, function (x, y, d) {
+        var sea = 0;
+        for (var a = 0; a < 8; a++) if (M.heightAt(w, x + Math.cos(a * Math.PI / 4) * 90, y + Math.sin(a * Math.PI / 4) * 90) < SEA) sea++;
+        return d >= 1 && d <= 2 && sea >= 3;
+      }, 70);
+      // i mulini stanno nei campi accanto a un paese
+      var homes = w.stamps.filter(function (s) { return s.t === "village" || s.t === "city"; });
+      for (var m = 0, mills = 0; homes.length && m < 200 && mills < 2; m++) {
+        var home = homes[Math.floor(r() * homes.length)], side = r() * 6.283, far = 70 + r() * 25;
+        var mx = home.x + Math.cos(side) * far, my = home.y + Math.sin(side) * far * 0.7;
+        if (mx < 40 || my < 40 || mx > w.W - 40 || my > w.H - 40 || M.heightAt(w, mx, my) < SEA + 0.015 || cellDist(mx, my) < 6 || !free(mx, my, 60) || climate(mx, my).sand > 0.3) continue;
+        put("mill", mx, my, 1);
+        mills++;
+      }
+    }
+
+    // attorno a paesi ed edifici resta uno spiazzo: monti, colline e boschi non ci si accalcano sopra
+    var HALO = { city: 80, castle: 65, village: 60, temple: 45, mill: 45, belltower: 42, tower: 36, ruins: 45, stones: 40, camp: 40, lighthouse: 36 };
+    var built0 = w.stamps.slice();
+    function clear(x, y, more) {
+      // davanti (sotto) serve più spazio che dietro: quello che sta più in basso si disegna sopra
+      return !built0.some(function (s) { return Math.hypot(x - s.x, (y - s.y) * (y > s.y ? 0.85 : 1.3)) < HALO[s.t] + more; });
     }
 
     if (nature) {
       // catene montuose: dove un rumore "a creste" è alto, lontano dalla costa
       scatter("mountain", Math.round(5200 * Math.max(0.4, mount)), 30, function (x, y, d) {
-        return d >= 7 && Math.abs(fbm(x / 260 + 90, y / 260 + 90, 3) - 0.5) < 0.035 * mount;
+        return d >= 10 && clear(x, y, -10) && Math.abs(fbm(x / 260 + 90, y / 260 + 90, 3) - 0.5) < 0.035 * mount;
       }, function () { return 0.75 + r() * 0.55; });
       scatter("hill", Math.round(1400 * mount), 34, function (x, y, d) {
         var v = Math.abs(fbm(x / 260 + 90, y / 260 + 90, 3) - 0.5);
-        return d >= 5 && v >= 0.035 * mount + 0.005 && v < 0.035 * mount + 0.03;
+        return d >= 7 && clear(x, y, -14) && v >= 0.035 * mount + 0.005 && v < 0.035 * mount + 0.03;
       }, function () { return 0.8 + r() * 0.4; });
       scatter("forest", Math.round(4200 * wood), 27, function (x, y, d) {
-        return d >= 3 && fbm(x / 170 + 210, y / 170 + 210, 4) > 0.615 - gen.wood * 0.04 && climate(x, y).sand < 0.3;
+        return d >= 3 && clear(x, y, -20) && fbm(x / 170 + 210, y / 170 + 210, 4) > 0.615 - gen.wood * 0.04 && climate(x, y).sand < 0.3;
       }, function () { return 0.8 + r() * 0.35; });
       // alberi sparsi, fuori dai boschi
       scatter("tree", Math.round(260 * wood), 40, function (x, y, d) {
-        return d >= 3 && climate(x, y).sand < 0.3;
+        return d >= 3 && clear(x, y, -24) && climate(x, y).sand < 0.3;
       }, function () { return 0.8 + r() * 0.3; });
     }
 
@@ -296,19 +317,6 @@ window.TFS_MAP = window.TFS_MAP || {};
     var longest = w.rivers.slice().sort(function (a, b) { return b.length - a.length; })[0];
     if (longest) M.delta(w, longest).forEach(function (branch) { w.rivers.push(branch); });
 
-    // strade: ogni città o castello si collega al più vicino già collegato, se non c'è mare in mezzo
-    var places = w.stamps.filter(function (s) { return s.t === "city" || s.t === "castle"; });
-    for (var i = 1; i < places.length; i++) {
-      var a = places[i];
-      var near = places.slice(0, i).sort(function (m, n) {
-        return Math.hypot(m.x - a.x, m.y - a.y) - Math.hypot(n.x - a.x, n.y - a.y);
-      });
-      for (var j = 0; j < near.length; j++) {
-        var road = line(w, a, near[j], fbm);
-        if (road) { w.roads.push(road); break; }
-      }
-    }
-
     // porti: sulla riva, se possibile vicino a una città
     function shore(x, y) { var d = cellDist(x, y); return d >= 1 && d <= 2; }
     var cities = w.stamps.filter(function (s) { return s.t === "city"; });
@@ -325,9 +333,32 @@ window.TFS_MAP = window.TFS_MAP || {};
     }
 
     // una miniera tra le montagne e una grotta tra le alture: prendono il posto di un rilievo che non ha nulla davanti
+    // il vulcano: più grande degli altri monti, dentro una catena e con la sua conca di cenere libera tutt'attorno
+    if (nature) volcano();
+    function volcano() {
+      var best = null, score = 0;
+      for (var i = 0; i < 2500; i++) {
+        var x = 100 + r() * (w.W - 200), y = 110 + r() * (w.H - 180);
+        if (M.heightAt(w, x, y) < SEA || cellDist(x, y) < 15 || !clear(x, y, 35)) continue;
+        if (w.rivers.some(function (rv) { return rv.some(function (p) { return Math.hypot(p[0] - x, p[1] - y) < 65; }); })) continue;
+        var near = w.stamps.filter(function (s) { return s.t === "mountain" && Math.hypot(s.x - x, s.y - y) < 170; }).length;
+        var mark = Math.min(near, 12) + r();
+        if (near && mark > score) { score = mark; best = [x, y]; }
+      }
+      if (!best) return;
+      var room = { mountain: 1, hill: 1, forest: 1, tree: 1 };
+      w.stamps = w.stamps.filter(function (s) {
+        var dx = s.x - best[0], dy = s.y - best[1];
+        // davanti (sotto) serve più spazio: quello che sta più in basso si disegna sopra
+        return !room[s.t] || Math.hypot(dx / 72, dy / (dy > 0 ? 82 : 46)) >= 1;
+      });
+      put("volcano", best[0], best[1], 1.55);
+    }
+
     function carve(t, from) {
       var list = w.stamps.filter(function (s) {
         return from.indexOf(s.t) >= 0 && cellDist(s.x, s.y) >= 6 &&
+          !w.stamps.some(function (o) { return o.t === "volcano" && Math.hypot(o.x - s.x, o.y - s.y) < 120; }) &&
           !w.stamps.some(function (o) { return o !== s && o.y > s.y && o.y - s.y < 34 && Math.abs(o.x - s.x) < 36; }) &&
           !w.rivers.some(function (rv) { return Math.hypot(rv[0][0] - s.x, rv[0][1] - s.y) < 60; });
       });
@@ -342,7 +373,6 @@ window.TFS_MAP = window.TFS_MAP || {};
     }
     if (nature) {
       carve("cave", ["hill", "mountain"]);
-      carve("volcano", ["mountain"]);
     }
 
     // paludi: a macchie lungo il tratto basso di un paio di fiumi
@@ -386,23 +416,14 @@ window.TFS_MAP = window.TFS_MAP || {};
     if (nature) atSea("serpent", 1 + (r() < 0.5 ? 1 : 0), 1.1);
     if (built) atSea("ship", 1 + (r() < 0.5 ? 1 : 0), 1);
 
-    // ponti: dove una strada attraversa un fiume
-    var bridges = 0;
-    w.roads.forEach(function (road) {
-      road.forEach(function (p) {
-        if (bridges >= 3 || w.stamps.some(function (s) { return s.t === "bridge" && Math.hypot(s.x - p[0], s.y - p[1]) < 120; })) return;
-        var over = w.rivers.some(function (rv) {
-          for (var i = 1; i < rv.length; i++) if (segDist(p[0], p[1], rv[i - 1], rv[i]) < 16) return true;
-          return false;
-        });
-        if (over) { put("bridge", p[0], p[1] + 5, 1); bridges++; }
-      });
-    });
+    // strade tra i luoghi e ponti dove scavalcano un fiume (roadnet.js)
+    M.roadNetwork(w, dist);
+    M.roadBridges(w, put);
 
     // fiumi e strade restano in vista: si sgombera ciò che li coprirebbe (non gli insediamenti)
     dress(w, climate, r);
 
-    var room = { mountain: 30, hill: 20, forest: 17, swamp: 18, dunes: 22 };
+    var room = { mountain: 24, hill: 18, forest: 17, swamp: 18, dunes: 22 };
     var paths = w.rivers.concat(w.roads);
     w.stamps = w.stamps.filter(function (s) {
       return !room[s.t] || !paths.some(function (p) {
@@ -430,19 +451,5 @@ window.TFS_MAP = window.TFS_MAP || {};
     var dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy;
     var k = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0;
     return Math.hypot(x - a[0] - dx * k, y - a[1] - dy * k);
-  }
-
-  function line(w, a, b, fbm) {
-    var len = Math.hypot(b.x - a.x, b.y - a.y);
-    if (len > 520) return null;
-    var n = Math.max(2, Math.round(len / 34)), pts = [];
-    for (var i = 0; i <= n; i++) {
-      var t = i / n, bend = Math.sin(Math.PI * t);
-      var x = a.x + (b.x - a.x) * t + (fbm(t * 4 + a.x, 1.3, 3) - 0.5) * 90 * bend;
-      var y = a.y + (b.y - a.y) * t + (fbm(t * 4 + a.y, 7.9, 3) - 0.5) * 90 * bend;
-      if (M.heightAt(w, x, y) < SEA) return null;
-      pts.push([Math.round(x), Math.round(y)]);
-    }
-    return pts;
   }
 })(window.TFS_MAP);
