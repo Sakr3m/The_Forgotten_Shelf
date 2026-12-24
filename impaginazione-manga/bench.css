@@ -3,10 +3,10 @@
 .im__col {
   display: none;
   position: fixed;
-  top: calc(25 * var(--v));
-  bottom: calc(25 * var(--v));
+  top: 27px;
+  bottom: 27px;
   z-index: 51;
-  width: calc(350 * var(--v));
+  width: calc(275 * var(--v));
   flex-direction: column;
   justify-content: center;
   gap: calc(15 * var(--v));
@@ -17,11 +17,12 @@
 }
 .im.is-full .im__col { display: flex; }
 .im.is-swapping.is-out .im__col { opacity: 0; }
-.im__col--tools { left: calc(25 * var(--v)); }
-.im__col--opts { right: calc(25 * var(--v)); }
-.im.is-flipped .im__col--tools { left: auto; right: calc(25 * var(--v)); }
-.im.is-flipped .im__col--opts { right: auto; left: calc(25 * var(--v)); }
-.im__col .im__sep { margin: 0 calc(25 * var(--v)); }
+/* 50 px di nero tra il riquadro (25 px + 2 di bordo) e le file da quattro pallini */
+.im__col--tools { left: calc(27px + 50 * var(--v)); }
+.im__col--opts { right: calc(27px + 50 * var(--v)); }
+.im.is-flipped .im__col--tools { left: auto; right: calc(27px + 50 * var(--v)); }
+.im.is-flipped .im__col--opts { right: auto; left: calc(27px + 50 * var(--v)); }
+.im__col .im__sep { margin: 0; }
 .im__row { display: flex; justify-content: center; gap: calc(25 * var(--v)); }
 /* lati scambiati: le file si specchiano; Annulla resta a sinistra e Ripeti a destra */
 .im.is-flipped .im__col .im__row:not(.im__row--history) { flex-direction: row-reverse; }
@@ -30,6 +31,10 @@
 .im__ctx { display: flex; flex-direction: column; align-items: center; gap: calc(15 * var(--v)); }
 .im__ctx[hidden] { display: none; }
 .im__ctx .im__group { display: flex; flex-direction: column; gap: calc(10 * var(--v)); }
+/* la "i" del banco è lo stesso interruttore di quella in basso: spenta finché è spenta quella, accesa insieme (js/info.js) */
+.im__col #im-info[aria-pressed="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); box-shadow: none; }
+.im__col #im-info[aria-pressed="false"] svg { opacity: 0.55; }
+.im__col #im-info[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
 .im__col .im__pal:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
 
 /* ventaglio: i petali escono dal pallino verso il centro dello schermo (--x, --y li mette bench.js) */
