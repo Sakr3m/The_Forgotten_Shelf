@@ -283,7 +283,9 @@ window.TFS_BOOK = function (o) {
       node.appendChild(ribbons.removeButton(left)); // la X alla base
     } else {
       var add = dot("bk__add" + side, "add", "bk.markAdd"); // il "+", in alto verso la costola
+      if (myMarks()[o.current()[0]]) add.classList.add("has-mark"); // c'è già altrove: il fumetto Info lo dice diverso
       add.setAttribute("data-page", String(number));
+      if (myMarks()[o.current()[0]]) add.classList.add("has-mark"); // la nuvoletta Info cambia (info-tips.js)
       node.appendChild(add);
     }
     return node;
@@ -393,7 +395,9 @@ window.TFS_BOOK = function (o) {
       x[0].setAttribute("data-i18n", x[1]);
       x[0].textContent = tr(x[1]);
     });
+    ask.setAttribute("data-kind", question); // per il fumetto Info
     ask.returnValue = "";
+    ask.setAttribute("data-kind", question);
     ask.showModal();
   }
 

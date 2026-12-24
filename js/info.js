@@ -141,7 +141,12 @@
       tip.appendChild(noteEl);
     }
     var go = function () {
+      // dentro una finestra in primo piano (<dialog>) il fumetto va messo lì, se no le resta sotto
+      (hit.node.closest("dialog[open]") || document.body).appendChild(tip);
       if (!on || popBusy || langOpen() || cur !== hit.node) return;
+      // una domanda aperta (dialog) sta sopra tutta la pagina: il fumetto deve starci dentro, se no resta sotto
+      var host = hit.node.closest("dialog[open]") || document.body;
+      if (tip.parentNode !== host) host.appendChild(tip);
       if (hit.node.getAttribute("aria-expanded") === "true") return; // ventaglio aperto: il fumetto lo coprirebbe
       // si misura col fumetto invisibile, poi si mette sopra il mouse (o sotto, se sopra non c'è posto)
       var r = hit.node.getBoundingClientRect();
