@@ -217,12 +217,12 @@
     var W = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var H = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) ;
     var k = Math.min((W - 4) / world.W, (H - 4) / world.H);
-    // il riquadro, bordo compreso, è sempre un multiplo di 5 px (a 1920): così anche le distanze dalle colonne restano pari
-    var five = 5 * window.innerWidth / 1920;
+    // il riquadro, bordo compreso, è un multiplo di 10 px (a 1920): stando al centro, anche lati e distanze cadono su multipli di 5
+    var ten = 10 * window.innerWidth / 1920;
     function step(size, max) {
-      var n = Math.round((size + 4) / five);
-      if (n * five > max + 0.5) n--;
-      return n * five - 4;
+      var n = Math.round((size + 4) / ten);
+      if (n * ten > max + 0.5) n--;
+      return n * ten - 4;
     }
     frame.style.width = step(world.W * k, W) + "px";
     frame.style.height = step(world.H * k, H) + "px";
