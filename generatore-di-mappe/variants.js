@@ -58,6 +58,10 @@ window.TFS_MAP = window.TFS_MAP || {};
   // i biomi tra cui scegliere nel menu di "Aggiungi terra": [bioma, chiave del nome, pennello da cui prendere il disegno]
   M.BIOMES = [["meadow", "meadow"], ["woodland", "woodland"], ["sand", "sand"], ["arid", "arid"], ["snow", "snow"]];
 
+  // queste scelte non stanno in un menu ma nel pannello di fronte allo strumento (rail-panels.js)
+  var DOCKED = { land: 1, sea: 1, river: 1 };
+  M.docked = []; // chi ridisegna le scelte del pannello
+
   M.variantMenus = function (api) {
     var rail = document.getElementById("mg-rail");
     var menus = {}, open = "", closing = 0, opening = 0;
@@ -92,17 +96,21 @@ window.TFS_MAP = window.TFS_MAP || {};
     }
     Object.keys(M.VARIANTS).forEach(function (tool) {
       var button = document.querySelector('.mg__rail [data-value="' + tool + '"]');
-      var menu = menus[tool] = button.closest(".mg__rail").appendChild(document.createElement("div"));
-      menu.className = "mg__fly mg__vars";
-      menu.hidden = true;
+      var dock = DOCKED[tool] && document.getElementById("mg-v-" + tool);
+      var menu = dock || (menus[tool] = button.closest(".mg__rail").appendChild(document.createElement("div")));
+      if (!dock) {
+        menu.className = "mg__fly mg__vars";
+        menu.hidden = true;
+      }
       menu.setAttribute("role", "radiogroup");
       var biomes = tool !== "land" ? [] : M.BIOMES.map(function (b) {
         return [b[0], b[1], "", "biome"];
       });
       var all = M.VARIANTS[tool].concat(biomes);
-      // mai più di 4 per fila
-      menu.style.gridTemplateColumns = "repeat(" + Math.min(all.length, 4) + ", calc(100 * var(--v)))";
-      if (all.length > 4) menu.setAttribute("data-many", "");
+      if (!dock) { // mai più di 4 per fila
+        menu.style.gridTemplateColumns = "repeat(" + Math.min(all.length, 4) + ", calc(100 * var(--v)))";
+        if (all.length > 4) menu.setAttribute("data-many", "");
+      }
       all.forEach(function (v) {
         var set = v[3] || tool; // la forma della costa o il bioma
         var b = menu.appendChild(document.createElement("button"));
@@ -120,6 +128,15 @@ window.TFS_MAP = window.TFS_MAP || {};
           api.choose(tool, v[0], set);
         });
       });
+      if (dock) {
+        M.docked.push(function () {
+          Array.prototype.forEach.call(menu.querySelectorAll("[data-kind]"), function (b) {
+            b.setAttribute("aria-checked", b.getAttribute("data-kind") === api.current(b.getAttribute("data-set")) ? "true" : "false");
+            b.querySelector(".mg__lbl").textContent = api.text(b.getAttribute("data-i18n-label"));
+          });
+        });
+        return;
+      }
       [button, menu].forEach(function (el) {
         // nella griglia il menu aspetta un attimo: passando sopra per andare altrove non si apre
         el.addEventListener("mouseenter", function () {

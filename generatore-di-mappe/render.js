@@ -249,13 +249,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       }
     });
 
-    g.setLineDash([7, 7]);
-    g.lineWidth = 2.4;
-    g.strokeStyle = c.road;
-    seen.roads.forEach(function (pts) {
-      if (pts.length > 1) { smooth(g, pts); g.stroke(); }
-    });
-    g.setLineDash([]);
+    seen.roads.forEach(function (pts) { M.drawRoad(g, pts, c.road, false); });
 
     seen.stamps.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (s) { M.drawStamp(g, c, s); });
 

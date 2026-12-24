@@ -231,9 +231,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__aa { font-size: calc(25 * var(--v)); line-height: 1; }
 .mg__bendrow { display: flex; flex-direction: column; align-items: center; color: var(--t-bright); font: 700 calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--serif); }
 .mg__bendrow .sizebar__range { width: calc(260 * var(--v)); }
-#mg-decos { left: calc(265 * var(--v)); top: calc(593 * var(--v)); transform: translateY(-50%); grid-template-columns: repeat(4, calc(100 * var(--v))); }
-#mg-decos .mg__code { grid-column: 1 / -1; width: calc(330 * var(--v)); margin: 0; letter-spacing: 0; }
-#mg-decos .mg__code[hidden] { display: none; }
 .mg__vars[data-many] { row-gap: calc(50 * var(--v)); }
 .mg__namerow { display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--v)); }
 .mg__ok { color: var(--t-bright); border-color: var(--t-light); }
@@ -565,7 +562,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 
 .mg__fly .mg__lbl { width: calc(100 * var(--v)); }
 .mg__fly--grid { grid-template-columns: repeat(4, calc(100 * var(--v))); left: calc(265 * var(--v)); top: 50%; transform: translateY(-50%); }
-.mg__fly--grounds { grid-template-columns: repeat(3, calc(100 * var(--v))); left: calc(265 * var(--v)); top: 50%; transform: translateY(-50%); }
 .mg__vars { z-index: 3; padding-top: calc(15 * var(--v)); padding-bottom: calc(40 * var(--v)); }
 #mg-sizes { right: calc(165 * var(--v)); top: calc(25 * var(--v)); transform: translateY(-50%); }
 #mg-densities { right: calc(165 * var(--v)); top: calc(25 * var(--v)); transform: translateY(-50%); grid-template-columns: repeat(4, calc(100 * var(--v))); }
@@ -657,7 +653,47 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-flipped .mg__rail .mg__set { flex-direction: row-reverse; }
 .mg.is-flipped .mg__xform { direction: rtl; }
 .mg.is-entered.is-editing.is-flipped .mg__stage { padding-left: calc(250 * var(--v)); padding-right: calc(350 * var(--v)); }
-.mg.is-flipped :is(#mg-fly, #mg-grounds, #mg-waters, #mg-decos) { left: auto; right: calc(265 * var(--v)); }
+.mg.is-flipped #mg-fly { left: auto; right: calc(265 * var(--v)); }
 .mg.is-flipped :is(#mg-sizes, #mg-densities) { right: auto; left: calc(165 * var(--v)); }
 /* unica eccezione allo specchio: Annulla resta a sinistra e Ripeti a destra */
 .mg.is-flipped .mg__rail--top .mg__set { flex-direction: row; }
+
+/* il pannello di fronte allo strumento: livelli di pallini a due a due, il nome sotto ogni livello e una riga sottile tra l'uno e l'altro */
+#mg-panel { top: calc(50% - 55 * var(--v)); transition: opacity 0.25s ease; }
+#mg-panel.is-fading { opacity: 0; pointer-events: none; }
+.mg.has-panel #mg-rail-right { visibility: hidden; }
+.mg__level { position: relative; display: grid; grid-template-columns: repeat(2, calc(50 * var(--v))); justify-content: center; gap: calc(50 * var(--v)); width: calc(150 * var(--v)); }
+.mg__level:not(.is-shown) { display: none; }
+.mg__level .mg__lbl { display: none; }
+.mg__level > .mg__pal:nth-last-child(2):nth-child(odd) { grid-column: 1 / -1; justify-self: center; }
+.mg__level.is-shown ~ .mg__level.is-shown::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-27 * var(--v)); height: 2px;
+  background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
+#mg-decos .mg__code { grid-column: 1 / -1; box-sizing: border-box; width: calc(150 * var(--v)); margin: 0; letter-spacing: 0; direction: ltr; }
+#mg-decos .mg__code[hidden] { display: none; }
+/* le epoche stanno sotto le stagioni, con la loro riga */
+#mg-timepop [data-pick="today"], #mg-timepop [data-pick="war"] { margin-top: calc(40 * var(--v)); }
+#mg-timepop [data-pick="today"]::before { content: ""; position: absolute; left: -2px; width: calc(150 * var(--v)); top: calc(-47 * var(--v)); height: 2px;
+  background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
+.mg.is-flipped .mg__level { direction: rtl; }
+.mg.is-flipped #mg-timepop [data-pick="today"]::before { left: auto; right: -2px; }
+.mg__level .mg__cap { direction: ltr; }
+/* il bioma: cinque pallini a ventaglio che escono dal suo, verso la mappa */
+.mg__bwrap { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); --fan: 0; --dir: -1; }
+.mg__bwrap.is-open { --fan: 1; z-index: 8; }
+.mg.is-flipped .mg__bwrap { --dir: 1; }
+.mg__bwrap .mg__petal { position: absolute; top: 0; left: 0; background: #000; opacity: 0; visibility: hidden;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s 0.25s; }
+.mg__bwrap.is-open .mg__petal { opacity: 1; visibility: visible; transition: transform 0.25s ease, opacity 0.25s ease; }
+.mg__bwrap .mg__petal:nth-of-type(2) { transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * -110 * var(--v))); }
+.mg__bwrap .mg__petal:nth-of-type(3) { transform: translate(calc(var(--fan) * var(--dir) * 100 * var(--v)), calc(var(--fan) * -65 * var(--v))); }
+.mg__bwrap .mg__petal:nth-of-type(4) { transform: translate(calc(var(--fan) * var(--dir) * 120 * var(--v)), 0px); }
+.mg__bwrap .mg__petal:nth-of-type(5) { transform: translate(calc(var(--fan) * var(--dir) * 100 * var(--v)), calc(var(--fan) * 65 * var(--v))); }
+.mg__bwrap .mg__petal:nth-of-type(6) { transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * 110 * var(--v))); }
+/* un appoggio invisibile tra il pallino e il ventaglio, perché il mouse non lo faccia richiudere */
+.mg__bwrap.is-open::before { content: ""; position: absolute; top: calc(-110 * var(--v)); height: calc(270 * var(--v)); width: calc(125 * var(--v)); right: calc(25 * var(--v)); }
+.mg.is-flipped .mg__bwrap.is-open::before { right: auto; left: calc(25 * var(--v)); }
+/* mari e terre dipinte sono i pannelli più alti (cinque scelte e quattro grandezze): si stringono un filo e le due righe fisse si scostano */
+.mg.has-tall #mg-panel { top: calc(50% - 70 * var(--v)); gap: calc(80 * var(--v)); }
+.mg.has-tall .mg__rail--top::after { top: calc(64 * var(--v)); }
+.mg.has-tall .mg__rail--info .mg__set:has(> #mg-done)::before { top: calc(-15 * var(--v)); }
+#mg-decos .mg__code { width: calc(200 * var(--v)); justify-self: center; text-align: center; }

@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", gen: null };
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
@@ -384,7 +384,7 @@
   var WATERS = { w_sea: 0, w_deep: 1, w_clear: 2, w_ice: 3, w_murk: 4 }; // i pennelli dell'acqua (world.water)
   var waterBtn = document.getElementById("mg-water");
   var waterIcon = waterBtn.innerHTML;
-  var flyouts = [[groundBtn, document.getElementById("mg-grounds")], [waterBtn, document.getElementById("mg-waters")], [addBtn, document.getElementById("mg-fly")], [document.getElementById("mg-sizebtn"), document.getElementById("mg-sizes")], [document.getElementById("mg-density"), document.getElementById("mg-densities")], [document.getElementById("mg-decor"), document.getElementById("mg-decos")]];
+  var flyouts = [[addBtn, document.getElementById("mg-fly")], [document.getElementById("mg-sizebtn"), document.getElementById("mg-sizes")], [document.getElementById("mg-density"), document.getElementById("mg-densities")]];
 
   // le scelte che descrivono la mappa seguono la mappa che si sta guardando
   function sync() {
@@ -431,7 +431,7 @@
     });
     // a destra compaiono solo le opzioni che lo strumento in mano usa davvero
     var tool = opts.tool, stamp = M.STAMPS.indexOf(tool) >= 0;
-    var sized = stamp || tool === "erase" || tool === "land" || tool === "sea" || tool === "realm" || !!GROUNDS[tool] || WATERS[tool] !== undefined;
+    var sized = stamp || tool === "realm"; // gli altri pennelli hanno le grandezze nel pannello di fronte
     var seeded = !!(SEEDS && SEEDS[tool]);
     document.getElementById("mg-sizebtn").hidden = !sized;
     document.getElementById("mg-density").hidden = !seeded;
@@ -450,6 +450,7 @@
     if (opts.tool !== "select" && window.TFS_MAP_SEL && window.TFS_MAP_SEL.count()) window.TFS_MAP_SEL.clear();
     if (world) redraw();
     railNames();
+    if (M.railSync) M.railSync(opts);
     caption();
   }
 
@@ -500,7 +501,7 @@
     if (document.activeElement !== titleInput) titleInput.value = d.name || "";
     titleInput.placeholder = t("mg.titlePrompt");
   }
-  document.getElementById("mg-decor").addEventListener("click", decoShow);
+  M.docked.push(decoShow);
   decoBox.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-deco]");
     if (!b) return;
@@ -874,8 +875,8 @@
   nameBox.addEventListener("focusout", function (e) { if (!nameBox.contains(e.relatedTarget)) closeName(true); });
 
   // ---------- strumenti sul canvas ----------
-  var RADIUS = { s: 22, m: 45, l: 85 };
-  var SCALE = { s: 0.75, m: 1.1, l: 1.7 };
+  var RADIUS = { s: 22, m: 45, l: 85, xl: 140 };
+  var SCALE = { s: 0.75, m: 1.1, l: 1.7, xl: 2.4 };
   var SEEDS = { mountain: 28, hill: 28, forest: 24, tree: 16, swamp: 42, dunes: 40 }; // gli elementi che si seminano, e a che distanza
   // quanto è grande il tocco dello strumento in mano, in pixel dello schermo (0: non è un pennello)
   M.brushRing(canvas, frame, function () {
@@ -1087,12 +1088,12 @@
   function cut(paths, p, R, curved) {
     var out = [];
     paths.forEach(function (path) {
-      var pts = walk(path, curved);
+      var pts = walk(path, curved), mark = path[0][2]; // il tipo di strada resta ai pezzi
       function under(q) { return Math.hypot(q[0] - p.x, q[1] - p.y) < R; }
       if (!pts.some(under)) return out.push(path);
       var run = [];
       pts.concat([null]).forEach(function (q) {
-        if (q && !under(q)) return run.push([Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]);
+        if (q && !under(q)) return run.push([Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10].concat(mark ? [mark] : []));
         if (run.length > 4) out.push(run); // i mozziconi spariscono
         run = [];
       });
@@ -1136,6 +1137,7 @@
       if (last && Math.hypot(p.x - last[0], p.y - last[1]) < 4) return;
       raw.push([p.x, p.y]);
       var line = drag.line, soft = M.livePath(raw);
+      if (tool === "road") M.roadMark(soft, opts.road);
       line.length = 0;
       Array.prototype.push.apply(line, soft);
       var list = tool === "river" ? world.rivers : world.roads;
@@ -1219,6 +1221,7 @@
     var list = drag.tool === "river" ? world.rivers : world.roads, i = list.indexOf(drag.line);
     var raw = drag.raw || [], done = M.finishPath(world, raw, drag.tool, drag.line);
     var river = drag.tool === "river", kind = river ? opts.v_river : "";
+    if (!river) M.roadMark(done, opts.road);
     // un clic e basta: il fiume la strada se la trova da sé
     if (river && done.length < 2 && raw.length) done = M.autoRiver(world, raw[0], drag.line);
     if (done.length > 1) {

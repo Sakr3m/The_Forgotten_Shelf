@@ -5,12 +5,13 @@
   "use strict";
   if (window.TFS_DEVICE.isMobile) return;
 
-  Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__set, #mg-xform"), function (row) {
+  Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__set, .mg__rail .mg__level, #mg-xform"), function (row) {
     var cap = row.appendChild(document.createElement("p")), over = null;
     cap.className = "mg__cap";
     cap.setAttribute("aria-hidden", "true");
     function show() {
-      var b = over || !row.closest(".mg__rail--info") && row.querySelector('button[aria-expanded="true"], button[aria-checked="true"], button[aria-pressed="true"], button.is-on');
+      // nelle file di interruttori (ornamenti, livelli) se ne accendono tanti: lì conta solo il mouse
+      var b = over || !row.closest(".mg__rail--info") && !row.hasAttribute("data-toggle") && row.querySelector('button[aria-expanded="true"], button[aria-checked="true"], button[aria-pressed="true"], button.is-on');
       var name = b && b.querySelector(".mg__lbl"), text = name ? name.textContent : "";
       if (cap.textContent !== text) cap.textContent = text;
     }

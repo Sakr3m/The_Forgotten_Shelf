@@ -738,13 +738,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.lineJoin = "round";
     list.forEach(function (s) { if (farmed(w, s)) fields(g, w, s); });
     seen.rivers.forEach(function (pts) { if (pts.length > 1) river(g, pts); });
-    seen.roads.forEach(function (pts) {
-      if (pts.length < 2) return;
-      stroke(g, pts, "rgba(232,210,158,0.75)", 4);
-      g.setLineDash([6, 5]);
-      stroke(g, pts, "#6b4522", 1.8);
-      g.setLineDash([]);
-    });
+    seen.roads.forEach(function (pts) { M.drawRoad(g, pts, "#6b4522", true); });
     list.forEach(function (s) { if (s.t === "mountain" || s.t === "volcano") foothills(g, w, s); });
     list.forEach(function (s) {
       // d'inverno la neve è ovunque; d'autunno le chiome si accendono (dove il browser sa farlo)

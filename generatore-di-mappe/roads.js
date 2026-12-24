@@ -1,0 +1,87 @@
+/* Generatore di mappe: i quattro tipi di strada. Il tipo sta scritto in ogni punto ([x, y, tipo]), così resta attaccato
+   alla strada quando la si sposta, la si taglia con la gomma o la si salva; senza tipo è il sentiero di sempre. */
+
+(function (M) {
+  var KINDS = ["path", "cobble", "setts", "cart"];
+  M.roadMark = function (pts, kind) {
+    var k = KINDS.indexOf(kind);
+    pts.forEach(function (p) { if (k > 0) p[2] = k; else p.length = 2; });
+  };
+
+  function trace(g, pts) {
+    g.beginPath();
+    g.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length - 1; i++) {
+      g.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2);
+    }
+    g.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+  }
+  function line(g, pts, color, width, dash) {
+    g.strokeStyle = color;
+    g.lineWidth = width;
+    g.setLineDash(dash || []);
+    trace(g, pts);
+    g.stroke();
+    g.setLineDash([]);
+  }
+  // passa lungo la strada a passo regolare: fn(x, y, direzione, numero)
+  function along(pts, step, fn) {
+    var left = step / 2, n = 0;
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), at = left;
+      if (!l) continue;
+      var dir = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      for (; at <= l; at += step) fn(a[0] + (b[0] - a[0]) * at / l, a[1] + (b[1] - a[1]) * at / l, dir, n++);
+      left = at - l;
+    }
+  }
+  // la stessa strada spostata di lato di d
+  function aside(pts, d) {
+    return pts.map(function (q, i) {
+      var a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      return [q[0] - (b[1] - a[1]) / l * d, q[1] + (b[0] - a[0]) / l * d];
+    });
+  }
+  function jitter(n, s) { var v = Math.sin(n * 12.9898 + s) * 43758.5453; return v - Math.floor(v) - 0.5; }
+
+  // color: l'inchiostro della tipologia; painted: a colori, con il fondo di terra sotto
+  M.drawRoad = function (g, pts, color, painted) {
+    if (pts.length < 2) return;
+    var kind = KINDS[pts[0][2]] || "path";
+    g.save();
+    g.lineCap = "round";
+    g.lineJoin = "round";
+    if (kind === "cobble") {
+      if (painted) line(g, pts, "rgba(232,210,158,0.85)", 7);
+      along(pts, 3.4, function (x, y, dir, n) {
+        [-1.7, 1.7].forEach(function (side, j) {
+          var d = side + jitter(n, j) * 1.2, r = 1.25 + jitter(n, j + 3) * 0.6, px = x - Math.sin(dir) * d, py = y + Math.cos(dir) * d;
+          g.beginPath();
+          g.arc(px + jitter(n, j + 7), py, r, 0, Math.PI * 2);
+          g.fillStyle = painted ? (jitter(n, j + 5) > 0 ? "#8a6d4b" : "#a9906c") : color;
+          g.fill();
+        });
+      });
+    } else if (kind === "setts") {
+      line(g, pts, painted ? "#3d332b" : color, 9);
+      if (!painted) line(g, pts, "rgba(255,255,255,0.75)", 7);
+      along(pts, 2.9, function (x, y, dir, n) {
+        g.save();
+        g.translate(x, y);
+        g.rotate(dir);
+        for (var j = -1; j <= 1; j++) {
+          g.fillStyle = painted ? (jitter(n * 3 + j, 1) > 0 ? "#b9b0a4" : "#948b80") : color;
+          g.fillRect(-1.1 + (j ? 0 : 1.2), j * 2.7 - 1.1, 2.2, 2.2);
+        }
+        g.restore();
+      });
+    } else if (kind === "cart") {
+      if (painted) line(g, pts, "rgba(196,160,108,0.85)", 7.5);
+      [-2.2, 2.2].forEach(function (d) { line(g, aside(pts, d), color, 1.4, [14, 2]); });
+    } else {
+      if (painted) line(g, pts, "rgba(232,210,158,0.75)", 4);
+      line(g, pts, color, painted ? 1.8 : 2.4, painted ? [6, 5] : [7, 7]);
+    }
+    g.restore();
+  };
+})(window.TFS_MAP);

@@ -23,11 +23,15 @@
   // items: [valore, chiave del testo, disegno, classe in più]
   // fan: { title } e il menu è un ventaglio di pallini che esce da dietro il pulsante (senza, è una griglia accanto)
   function popup(id, button, items, state, choose, fan) {
-    var menu = page.appendChild(document.createElement("div"));
-    menu.id = id;
-    menu.className = fan ? "mg__artfan" : "mg__fly mg__vars mg__pop";
-    menu.hidden = true;
-    if (!fan) menu.style.gridTemplateColumns = "repeat(" + Math.min(4, items.length) + ", calc(100 * var(--v)))";
+    // se nella pagina c'è già il suo posto nel pannello del banco, le scelte stanno lì e non si aprono né si chiudono
+    var dock = document.getElementById(id);
+    var menu = dock || page.appendChild(document.createElement("div"));
+    if (!dock) {
+      menu.id = id;
+      menu.className = fan ? "mg__artfan" : "mg__fly mg__vars mg__pop";
+      menu.hidden = true;
+    }
+    if (!fan && !dock) menu.style.gridTemplateColumns = "repeat(" + Math.min(4, items.length) + ", calc(100 * var(--v)))";
     var said = fan && button.parentNode.nextElementSibling, before = "", gone = 0;
     items.forEach(function (it) {
       var b = menu.appendChild(document.createElement("button"));
@@ -40,7 +44,7 @@
         e.stopPropagation();
         choose(it[0]);
         if (fan) return close();
-        if (open) paint();
+        if (open || dock) paint();
       });
       // nel ventaglio i pallini non hanno scritte: il nome compare sotto la fila, come per i colori della pagina
       if (fan) {
@@ -49,7 +53,7 @@
       }
     });
     function paint() {
-      Array.prototype.forEach.call(menu.children, function (b) {
+      Array.prototype.forEach.call(menu.querySelectorAll("button"), function (b) {
         var s = state(b.getAttribute("data-pick"));
         b.setAttribute("aria-pressed", s.on ? "true" : "false");
         b.setAttribute("data-state", s.level || 0);
@@ -57,6 +61,7 @@
         if (fan) b.setAttribute("aria-label", E.text(b.getAttribute("data-i18n-label")));
       });
     }
+    if (dock) { M.docked.push(paint); return { show: paint, paint: paint }; }
     function show() {
       window.clearTimeout(closing);
       if (open && open.menu !== menu) close();
