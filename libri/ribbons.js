@@ -123,6 +123,10 @@ window.TFS_RIBBONS = function (book) {
   var shapes = document.getElementById("bk-shapes-grid");
   var SLOTS = 28; // posti nella lista (file da 4): quelli senza forma restano vuoti
   var picked = "";  // la forma scelta, mentre il mouse ne fa provare un'altra
+  var shapesOpen = false, shapesFade = []; // lista aperta; le sue dissolvenze in corso
+  var marked = false, step = 0;            // interruttore acceso; a ogni cambio le dissolvenze di prima si fermano
+  var fades = [];
+  var FADE = 250;
   var grids = { colour: document.getElementById("bk-mk-colour") };
 
   function save() { try { window.localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) { /* ignora */ } }
@@ -171,7 +175,7 @@ window.TFS_RIBBONS = function (book) {
       b.addEventListener("click", function () {
         picked = choice.shape = name;
         save();
-        openShapes(false);
+        openShapes(false, true);
         apply();
         redraw();
         preview.focus({ preventScroll: true });
@@ -211,23 +215,57 @@ window.TFS_RIBBONS = function (book) {
   }
 
   function tryShape(name) {
-    if (box.hidden) return;
+    if (!shapesOpen) return;
     choice.shape = name;
     paintPanel();
   }
 
-  function openShapes(open) {
-    if (open === !box.hidden) return;
-    if (open) { picked = choice.shape; paintIcons(); }
-    else choice.shape = picked; // chiusa senza scegliere: torna quella di prima
-    box.hidden = !open;
-    big.hidden = !open;
-    panel.classList.toggle("is-picking", open); // colore e opacità lasciano il posto
-    book.classList.toggle("is-shaping", open);  // il libro si fa da parte
-    book.inert = open;                          // e intanto non si preme
-    preview.setAttribute("aria-expanded", String(open));
-    if (open) paintBig();
-    else paintPanel();
+  // una dissolvenza da 0,25 secondi; senza animazioni (o se chi guarda le ha ridotte) si passa subito alla fine
+  function fade(node, from, to, list) {
+    if (!node.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve();
+    var a = node.animate([{ opacity: from }, { opacity: to }], { duration: FADE, easing: "ease", fill: "forwards" });
+    list.push(a);
+    return new Promise(function (done) { a.onfinish = done; });
+  }
+  function stop(list) { list.splice(0).forEach(function (a) { a.cancel(); }); }
+
+  // chiusa del tutto: tornano colore, opacità e libro
+  function hideShapes() {
+    stop(shapesFade);
+    box.hidden = big.hidden = true;
+    panel.classList.remove("is-picking");
+    book.classList.remove("is-shaping");
+    book.inert = false;
+  }
+
+  // soft: chiusura in dissolvenza (forma scelta, Esc). Senza, sparisce subito (un altro comando del sito)
+  function openShapes(open, soft) {
+    if (open) {
+      if (shapesOpen) return;
+      shapesOpen = true;
+      hideShapes(); // se stava ancora svanendo
+      picked = choice.shape;
+      paintIcons();
+      box.hidden = big.hidden = false;
+      panel.classList.add("is-picking");  // colore e opacità lasciano il posto
+      book.classList.add("is-shaping");   // il libro si fa da parte
+      book.inert = true;                  // e intanto non si preme
+      preview.setAttribute("aria-expanded", "true");
+      paintBig();
+      fade(box, 0, 1, shapesFade);
+      fade(big, 0, choice.opacity / 100, shapesFade).then(function () { if (shapesOpen) stop(shapesFade); });
+      return;
+    }
+    if (!shapesOpen) { if (!soft && !box.hidden) hideShapes(); return; }
+    shapesOpen = false;
+    choice.shape = picked; // chiusa senza scegliere: torna quella di prima
+    preview.setAttribute("aria-expanded", "false");
+    paintPanel();
+    if (!soft) { hideShapes(); return; }
+    stop(shapesFade);
+    Promise.all([fade(box, 1, 0, shapesFade), fade(big, choice.opacity / 100, 0, shapesFade)]).then(function () {
+      if (!shapesOpen) hideShapes();
+    });
   }
 
   // le tinte chiare hanno il filetto scuro, se no sulla carta spariscono
@@ -250,7 +288,7 @@ window.TFS_RIBBONS = function (book) {
     caption("colour");
     caption("shape");
     preview.innerHTML = svg(40, "up", true); // la punta, nel colore scelto
-    if (!big.hidden) paintBig();
+    if (shapesOpen) paintBig();
     var now = ink(choice.colour);
     if (barColour(Number(hue.value)) !== now) hue.value = String(barAt(now));
     hue.setAttribute("aria-valuetext", now.toUpperCase());
@@ -266,13 +304,26 @@ window.TFS_RIBBONS = function (book) {
     if (!panel.hidden) paintPanel();
   }
 
-  function toggle(open) {
-    list.forEach(function (n) { n.hidden = open; });
-    panel.hidden = !open;
+  // la colonna di prima svanisce in 0,25 secondi, poi la nuova compare in 0,25. `now`: senza dissolvenze (pagina appena caricata)
+  function toggle(open, now) {
+    marked = open;
     marker.setAttribute("aria-pressed", String(open));
     try { window.localStorage.setItem(OPEN_KEY, open ? "1" : "0"); } catch (e) { /* ignora */ }
-    if (open) paintPanel();
-    else openShapes(false);
+    if (!open) openShapes(false);
+    var mine = ++step;
+    var next = open ? [panel] : list, prev = open ? list : [panel];
+    function swap() {
+      if (mine !== step) return;
+      stop(fades);
+      prev.forEach(function (n) { n.hidden = true; });
+      next.forEach(function (n) { n.hidden = false; });
+      if (open) paintPanel();
+      if (!now) Promise.all(next.map(function (n) { return fade(n, 0, 1, fades); })).then(function () { if (mine === step) stop(fades); });
+    }
+    stop(fades);
+    var shown = prev.filter(function (n) { return !n.hidden; });
+    if (now || !shown.length) swap();
+    else Promise.all(shown.map(function (n) { return fade(n, 1, 0, fades); })).then(swap);
   }
 
   fillColours();
@@ -282,16 +333,16 @@ window.TFS_RIBBONS = function (book) {
     if (!box.hidden && !box.contains(e.target) && !panel.contains(e.target)) openShapes(false);
   }, true);
   preview.addEventListener("click", function () { openShapes(true); });
-  window.addEventListener("resize", function () { if (!box.hidden) openShapes(false); });
+  window.addEventListener("resize", function () { openShapes(false); });
   document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape" || box.hidden) return;
+    if (e.key !== "Escape" || !shapesOpen) return;
     e.preventDefault();
-    openShapes(false);
+    openShapes(false, true);
     preview.focus({ preventScroll: true });
   });
-  marker.addEventListener("click", function () { toggle(panel.hidden); });
+  marker.addEventListener("click", function () { toggle(!marked); });
   panel.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && box.hidden) { e.preventDefault(); e.stopPropagation(); toggle(false); marker.focus({ preventScroll: true }); }
+    if (e.key === "Escape" && !shapesOpen) { e.preventDefault(); e.stopPropagation(); toggle(false); marker.focus({ preventScroll: true }); }
     else if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.stopPropagation(); // sulla riga dell'opacità non sfogliano
   });
   hue.addEventListener("input", function () {
@@ -306,7 +357,7 @@ window.TFS_RIBBONS = function (book) {
     apply();
   });
   apply();
-  try { if (window.localStorage.getItem(OPEN_KEY) === "1") toggle(true); } catch (e) { /* resta spento */ }
+  try { if (window.localStorage.getItem(OPEN_KEY) === "1") toggle(true, true); } catch (e) { /* resta spento */ }
 
   return { paint: paint, stubs: stubs, removeButton: removeButton, onChange: function (fn) { redraw = fn; } };
 };

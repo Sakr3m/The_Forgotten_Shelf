@@ -743,10 +743,10 @@
   position: absolute;
   top: -1.82292vw;
   bottom: -1.82292vw;
-  right: 100%;
-  width: 3.125vw;
+  right: 50%;       /* parte da metà pallino: senza ritardo nella chiusura, anche in diagonale non ci devono essere buchi */
+  width: 4.16667vw; /* 80 px */
 }
-.bk__ui.is-flipped ~ .bk__opts .bk__paper:hover::before { right: auto; left: 100%; }
+.bk__ui.is-flipped ~ .bk__opts .bk__paper:hover::before { right: auto; left: 50%; }
 
 .bk__sheet {
   position: absolute;
@@ -765,7 +765,7 @@
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 /* a ventaglio verso il centro della pagina: -45/-60, -70/0, -45/+60 px */
 .bk__sheet[data-paper="white"] { transform: translate(calc(var(--fan) * var(--dir) * 2.34375vw), calc(var(--fan) * -3.125vw)); }
@@ -776,7 +776,7 @@
 .bk__paper:has(:focus-visible) .bk__sheet {
   opacity: 1;
   visibility: visible;
-  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .bk__sheet[aria-checked="true"] { border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
@@ -819,10 +819,8 @@
   top: 8.95833vw; /* 172 px, come le opzioni */
   width: 18.22917vw;
   text-align: center;
-  animation: bk-mk-in 0.3s ease;
 }
 .bk__ui.is-flipped .bk__mk { left: 79.16667vw; }
-@keyframes bk-mk-in { from { opacity: 0; } }
 .bk__mk .bk__rule { margin: 0.78125vw 0; }
 .bk__mk .bk__opt-title { margin-bottom: 1.04167vw; }
 .bk__grid { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1.04167vw 2.60417vw; width: 18.22917vw; margin: 0 auto; }
@@ -860,7 +858,6 @@
 /* mentre la lista è aperta il libro si fa da parte e resta il nastro ingrandito sulla costola;
    la lista (file da 4) prende nella colonna il posto di colore e opacità */
 .bk__book.is-shaping { filter: opacity(0); } /* filter e non opacity: così il libro sparisce e torna di colpo, senza la dissolvenza dell'ingresso */
-.bk__shapes { animation: bk-mk-in 0.3s ease; }
 .bk__shapes .bk__grid { row-gap: 0.78125vw; } /* 15 px: sette file stanno sopra i pulsanti in basso */
 .bk__mk.is-picking .bk__rest { display: none; }
 .bk__shapes[hidden], .bk__big[hidden] { display: none; }
@@ -871,7 +868,5 @@
   width: 1.25vw;    /* 24 px: 1,2 volte il nastro */
   opacity: var(--bm-op, 1);
   filter: drop-shadow(0 0 0.625vw rgba(var(--t-glow-rgb), 0.45));
-  animation: bk-mk-in 0.3s ease;
 }
 .bk__ui.is-flipped .bk__big { left: -29.79167vw; }
-@media (prefers-reduced-motion: reduce) { .bk__mk, .bk__shapes, .bk__big { animation: none; } }

@@ -115,7 +115,7 @@
   height: calc(40 * var(--v));
   background: var(--dot);
   border-color: transparent;
-  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 .im__opts .im__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 80 * var(--v)), calc(var(--fan) * -80 * var(--v))); }
 .im__opts .im__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 80 * var(--v)), calc(var(--fan) * 80 * var(--v))); }
@@ -131,9 +131,7 @@
 .im__opts .im__palette:not(.is-open) .im__color {
   opacity: 0;
   visibility: hidden;
-  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s;
 }
-.im__opt-title:has(+ .im__look) { transition: opacity 0.25s ease; }
 .im__opt-title:has(+ .im__look .im__palette.is-open) { opacity: 0.15; }
 /* lati scambiati: tutte le file si rovesciano, così chi stava all'esterno resta all'esterno */
 .im.is-flipped .im__look,
