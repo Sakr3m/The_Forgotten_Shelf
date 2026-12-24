@@ -345,7 +345,6 @@ window.TFS_I18N.strings["ja"] = {
   "mm.zoomIn": "拡大",
   "mm.hand": "用紙を移動",
   "mm.zoomFit": "全体表示",
-  "mm.dlTitle": "画像を保存",
   "mm.dlOne": "このページ",
   "mm.dlAll": "全ページ",
   "mm.dlPick": "ページを選ぶ",
@@ -363,7 +362,6 @@ window.TFS_I18N.strings["ja"] = {
   "mm.reset": "ページをリセット",
   "mm.export": "プロジェクトを保存",
   "mm.import": "プロジェクトを開く",
-  "mm.new": "新規プロジェクト",
   "mm.text": "テキスト",
   "mm.swap": "左右を入れ替える",
   "mm.blank": "白紙ページ",
@@ -1127,7 +1125,7 @@ window.TFS_I18N.strings["ja"] = {
   "info.mmZoomFit": "用紙全体の表示に戻します。",
   "info.mmDlOne": "今見ているページだけ。",
   "info.mmDlAll": "全ページを一つのファイルに。",
-  "info.mmDlPick": "欲しいページ番号を選ぶと一つのファイルで届きます。",
+  "info.mmDlPick": "ページ番号が出るので、欲しいものを選びます。",
   "info.agExport": "すべてのリマインダーを端末のファイルに保存します。控えや別のパソコン用に。",
   "info.agImport": "「書き出し」で保存したファイルからリマインダーを戻します。",
   "info.agMove": "リマインダーを、今ある日の翌日に移します。",
@@ -1135,9 +1133,8 @@ window.TFS_I18N.strings["ja"] = {
   "info.cmQuery": "言葉を吹き出し、グループ、線の文字から探します。大文字・小文字やアクセントは区別しません。",
   "info.cmFindPrev": "前の結果。",
   "info.cmFindNext": "次の結果（Enter でも可）。",
-  "info.mmPng": "PNG、CBZ、PDFで最大600DPI。このページ、全部、一部。",
+  "info.mmPng": "反対側の列が書き出し設定に変わります。",
   "info.mmOpen": "保存したプロジェクトを開き直します。",
-  "info.mmNew": "確認のうえ最初から始めます。",
   "info.mmSelect": "コマと吹き出しを移動し、角で辺を傾けます。吹き出しをクリックして入力します。",
   "info.mmMove": "コマの中で画像をドラッグし、ホイールで拡大します。",
   "info.mmShape": "手で輪郭を描くとコマになります。",
@@ -1304,5 +1301,6 @@ window.TFS_I18N.strings["ja"] = {
   "info.mmxSfx": "音や衝撃の大きな描き文字。",
   "info.mmxDpi": "印刷は通常300、細かい白黒は600。",
   "info.mmxColor": "カラー、グレー、白黒二値で書き出します。",
-  "info.mmxFormat": "PNGは画像、CBZは漫画ビューア用、PDFは一冊。"
+  "info.mmxFormat": "PNGは画像、CBZは漫画ビューア用、PDFは一冊。",
+  "info.mmDlGo": "選んだページが一つのファイルで届きます。"
 };

@@ -345,7 +345,6 @@ window.TFS_I18N.strings["de"] = {
   "mm.zoomIn": "Vergrößern",
   "mm.hand": "Blatt verschieben",
   "mm.zoomFit": "Ganze Seite",
-  "mm.dlTitle": "Bilder herunterladen",
   "mm.dlOne": "Diese Seite",
   "mm.dlAll": "Alle Seiten",
   "mm.dlPick": "Seiten wählen",
@@ -363,7 +362,6 @@ window.TFS_I18N.strings["de"] = {
   "mm.reset": "Seite zurücksetzen",
   "mm.export": "Projekt speichern",
   "mm.import": "Projekt öffnen",
-  "mm.new": "Neues Projekt",
   "mm.text": "Text",
   "mm.swap": "Spalten tauschen",
   "mm.blank": "Leere Seite",
@@ -1127,7 +1125,7 @@ window.TFS_I18N.strings["de"] = {
   "info.mmZoomFit": "Das ganze Blatt ist wieder zu sehen.",
   "info.mmDlOne": "Nur die Seite, die du gerade siehst.",
   "info.mmDlAll": "Alle Seiten zusammen in einer Datei.",
-  "info.mmDlPick": "Markiere die Seitennummern: sie kommen in einer Datei.",
+  "info.mmDlPick": "Die Seitennummern erscheinen: markiere die gewünschten.",
   "info.agExport": "Alle Erinnerungen als Datei auf deinem Gerät, als Kopie oder für einen anderen Computer.",
   "info.agImport": "Holt die Erinnerungen aus einer mit Exportieren gespeicherten Datei zurück.",
   "info.agMove": "Die Erinnerung rückt auf den Tag nach dem, an dem sie steht.",
@@ -1135,9 +1133,8 @@ window.TFS_I18N.strings["de"] = {
   "info.cmQuery": "Das Wort wird in Blasen, Gruppen und Linientexten gesucht. Groß- und Kleinschreibung und Akzente zählen nicht.",
   "info.cmFindPrev": "Das vorherige Ergebnis.",
   "info.cmFindNext": "Das nächste Ergebnis (auch mit Enter).",
-  "info.mmPng": "Die Seiten als PNG, CBZ oder PDF, bis 600 DPI: diese, alle oder einige.",
+  "info.mmPng": "Die gegenüberliegende Spalte wird zum Download-Menü.",
   "info.mmOpen": "Öffnet ein gespeichertes Projekt.",
-  "info.mmNew": "Beginnt nach Bestätigung von vorn.",
   "info.mmSelect": "Panels und Sprechblasen verschieben, Seiten an den Ecken neigen. Klicke auf eine Blase, um zu schreiben.",
   "info.mmMove": "Ziehe ein Bild in seinem Panel und zoome mit dem Mausrad.",
   "info.mmShape": "Zeichne von Hand einen Umriss: Er wird zum Panel.",
@@ -1304,5 +1301,6 @@ window.TFS_I18N.strings["de"] = {
   "info.mmxSfx": "Die großen Schriftzüge für Geräusche und Einschläge.",
   "info.mmxDpi": "Punkte pro Zoll: 300 für normalen Druck, 600 für feines Schwarzweiß.",
   "info.mmxColor": "Die Datei in Farbe, Grau oder reinem Schwarzweiß.",
-  "info.mmxFormat": "PNG als Bilder, CBZ für Comicreader, PDF als ein Buch."
+  "info.mmxFormat": "PNG als Bilder, CBZ für Comicreader, PDF als ein Buch.",
+  "info.mmDlGo": "Die markierten Seiten kommen in einer Datei."
 };

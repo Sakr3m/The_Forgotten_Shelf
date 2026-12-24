@@ -346,7 +346,6 @@ window.TFS_I18N.strings["en-US"] = {
   "mm.zoomIn": "Zoom in",
   "mm.hand": "Move sheet",
   "mm.zoomFit": "Whole page",
-  "mm.dlTitle": "Download images",
   "mm.dlOne": "This page",
   "mm.dlAll": "All pages",
   "mm.dlPick": "Choose pages",
@@ -364,7 +363,6 @@ window.TFS_I18N.strings["en-US"] = {
   "mm.reset": "Reset page",
   "mm.export": "Save project",
   "mm.import": "Open project",
-  "mm.new": "New project",
   "mm.text": "Text",
   "mm.swap": "Swap columns",
   "mm.blank": "Blank page",
@@ -1127,7 +1125,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.mmZoomFit": "Shows the whole sheet again.",
   "info.mmDlOne": "Just the page you are looking at.",
   "info.mmDlAll": "All pages together, in one file.",
-  "info.mmDlPick": "Mark the page numbers you want: they come in one file.",
+  "info.mmDlPick": "The page numbers appear: mark the ones you want.",
   "info.agExport": "All your reminders in a file on your device, to keep as a copy or take to another computer.",
   "info.agImport": "Brings back reminders from a file saved with Export.",
   "info.agMove": "The reminder goes to the day after the one it is on.",
@@ -1135,9 +1133,8 @@ window.TFS_I18N.strings["en-US"] = {
   "info.cmQuery": "Type the word here: bubbles, groups and line captions count. Capitals and accents do not matter.",
   "info.cmFindPrev": "The previous result.",
   "info.cmFindNext": "The next result (Enter works too).",
-  "info.mmPng": "Your pages as PNG, CBZ or PDF, up to 600 DPI: this one, all or some.",
+  "info.mmPng": "The opposite column turns into the download options.",
   "info.mmOpen": "Reopens a previously saved project.",
-  "info.mmNew": "Starts from scratch, after a confirmation.",
   "info.mmSelect": "Move panels and balloons, tilt the sides from the corners. Click a balloon to write in it.",
   "info.mmMove": "Drag an image inside its panel and zoom it with the wheel.",
   "info.mmShape": "Trace an outline by hand: it becomes a panel.",
@@ -1304,5 +1301,6 @@ window.TFS_I18N.strings["en-US"] = {
   "info.mmxSfx": "The big lettering for noises and impacts.",
   "info.mmxDpi": "Dots per inch: 300 for normal print, 600 for fine black and white.",
   "info.mmxColor": "How the file comes out: colour, grey or pure black and white.",
-  "info.mmxFormat": "PNG as images, CBZ for comic readers, PDF as a single book."
+  "info.mmxFormat": "PNG as images, CBZ for comic readers, PDF as a single book.",
+  "info.mmDlGo": "The pages you marked arrive in one file."
 };

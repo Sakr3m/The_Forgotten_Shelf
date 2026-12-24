@@ -93,8 +93,4 @@
       document.getElementById("im-note").textContent = (window.TFS_T && window.TFS_T("mm.badFile")) || "?";
     });
   });
-
-  document.getElementById("im-new").addEventListener("click", function () {
-    if (ED.project()) ED.confirm(function () { ED.replace(ED.blank(), {}); });
-  });
 })();

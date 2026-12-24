@@ -346,7 +346,6 @@ window.TFS_I18N.strings["it"] = {
   "mm.zoomIn": "Ingrandisci foglio",
   "mm.hand": "Sposta foglio",
   "mm.zoomFit": "Tavola intera",
-  "mm.dlTitle": "Scarica immagini",
   "mm.dlOne": "Questa tavola",
   "mm.dlAll": "Tutte le tavole",
   "mm.dlPick": "Scegli le tavole",
@@ -364,7 +363,6 @@ window.TFS_I18N.strings["it"] = {
   "mm.reset": "Azzera tavola",
   "mm.export": "Salva il progetto",
   "mm.import": "Apri un progetto",
-  "mm.new": "Nuovo progetto",
   "mm.text": "Testo",
   "mm.swap": "Scambia le colonne",
   "mm.blank": "Pagina vuota",
@@ -1127,7 +1125,7 @@ window.TFS_I18N.strings["it"] = {
   "info.mmZoomFit": "Il foglio torna a vedersi tutto.",
   "info.mmDlOne": "Solo la tavola che stai guardando.",
   "info.mmDlAll": "Tutte le tavole insieme, in un unico file.",
-  "info.mmDlPick": "Segni i numeri delle tavole che vuoi: arrivano in un unico file.",
+  "info.mmDlPick": "Compaiono i numeri delle tavole: segni quelle che vuoi.",
   "info.agExport": "Tutti i promemoria in un file sul dispositivo, da tenere come copia o portare su un altro computer.",
   "info.agImport": "Riprende i promemoria da un file salvato con Esporta.",
   "info.agMove": "Il promemoria passa al giorno dopo quello in cui si trova.",
@@ -1135,9 +1133,8 @@ window.TFS_I18N.strings["it"] = {
   "info.cmQuery": "Scrivi qui la parola: conta nuvolette, insiemi e scritte sulle linee. Maiuscole e accenti non contano.",
   "info.cmFindPrev": "Il risultato precedente.",
   "info.cmFindNext": "Il risultato successivo (anche con Invio).",
-  "info.mmPng": "Le tavole in PNG, CBZ o PDF, fino a 600 DPI: questa, tutte o alcune.",
+  "info.mmPng": "La colonna di fronte diventa quella per scaricare le tavole.",
   "info.mmOpen": "Riapre un progetto salvato in precedenza.",
-  "info.mmNew": "Ricomincia da zero, dopo una conferma.",
   "info.mmSelect": "Sposta vignette e balloon, inclina i lati dagli angoli. Clicca un balloon per scriverci.",
   "info.mmMove": "Trascina un'immagine dentro la sua vignetta e ingrandiscila con la rotella.",
   "info.mmShape": "Traccia a mano un contorno: diventa una vignetta.",
@@ -1304,5 +1301,6 @@ window.TFS_I18N.strings["it"] = {
   "info.mmxSfx": "Le grandi scritte dei rumori e degli impatti.",
   "info.mmxDpi": "Punti per pollice: 300 per la stampa normale, 600 per il bianco e nero fine.",
   "info.mmxColor": "Come esce il file: a colori, in grigi o in bianco e nero puro.",
-  "info.mmxFormat": "PNG a immagini, CBZ per i lettori di fumetti, PDF in un unico libro."
+  "info.mmxFormat": "PNG a immagini, CBZ per i lettori di fumetti, PDF in un unico libro.",
+  "info.mmDlGo": "Le tavole che hai segnato arrivano in un unico file."
 };

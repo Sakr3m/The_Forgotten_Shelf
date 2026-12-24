@@ -345,7 +345,6 @@ window.TFS_I18N.strings["ko"] = {
   "mm.zoomIn": "확대",
   "mm.hand": "종이 이동",
   "mm.zoomFit": "전체 보기",
-  "mm.dlTitle": "이미지 내려받기",
   "mm.dlOne": "이 페이지",
   "mm.dlAll": "모든 페이지",
   "mm.dlPick": "페이지 선택",
@@ -363,7 +362,6 @@ window.TFS_I18N.strings["ko"] = {
   "mm.reset": "페이지 초기화",
   "mm.export": "프로젝트 저장",
   "mm.import": "프로젝트 열기",
-  "mm.new": "새 프로젝트",
   "mm.text": "글",
   "mm.swap": "좌우 바꾸기",
   "mm.blank": "빈 페이지",
@@ -1127,7 +1125,7 @@ window.TFS_I18N.strings["ko"] = {
   "info.mmZoomFit": "종이 전체가 다시 보입니다.",
   "info.mmDlOne": "지금 보고 있는 페이지만.",
   "info.mmDlAll": "전체 페이지를 파일 하나로.",
-  "info.mmDlPick": "원하는 페이지 번호를 고르면 파일 하나로 받습니다.",
+  "info.mmDlPick": "페이지 번호가 나타나면 원하는 것을 고릅니다.",
   "info.agExport": "모든 메모를 기기의 파일로 저장합니다. 백업이나 다른 컴퓨터용입니다.",
   "info.agImport": "내보내기로 저장한 파일에서 메모를 되살립니다.",
   "info.agMove": "메모가 지금 있는 날의 다음 날로 옮겨집니다.",
@@ -1135,9 +1133,8 @@ window.TFS_I18N.strings["ko"] = {
   "info.cmQuery": "말풍선, 묶음, 선의 글에서 단어를 찾습니다. 대소문자와 악센트는 구분하지 않습니다.",
   "info.cmFindPrev": "이전 결과.",
   "info.cmFindNext": "다음 결과 (Enter도 됩니다).",
-  "info.mmPng": "PNG, CBZ, PDF로 최대 600 DPI. 이 페이지, 전체, 일부.",
+  "info.mmPng": "반대쪽 열이 내려받기 설정으로 바뀝니다.",
   "info.mmOpen": "저장한 프로젝트를 다시 엽니다.",
-  "info.mmNew": "확인 후 처음부터 시작합니다.",
   "info.mmSelect": "칸과 말풍선을 옮기고 모서리로 변을 기울입니다. 말풍선을 눌러 글을 쓰세요.",
   "info.mmMove": "칸 안에서 이미지를 끌고 휠로 확대합니다.",
   "info.mmShape": "손으로 윤곽을 그리면 칸이 됩니다.",
@@ -1304,5 +1301,6 @@ window.TFS_I18N.strings["ko"] = {
   "info.mmxSfx": "소리와 충격을 나타내는 큰 글자.",
   "info.mmxDpi": "일반 인쇄는 300, 정밀 흑백은 600.",
   "info.mmxColor": "컬러, 회색, 순수 흑백으로 저장합니다.",
-  "info.mmxFormat": "PNG는 이미지, CBZ는 만화 뷰어, PDF는 한 권."
+  "info.mmxFormat": "PNG는 이미지, CBZ는 만화 뷰어, PDF는 한 권.",
+  "info.mmDlGo": "표시한 페이지가 파일 하나로 내려옵니다."
 };

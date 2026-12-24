@@ -345,7 +345,6 @@ window.TFS_I18N.strings["tr"] = {
   "mm.zoomIn": "Yakınlaştır",
   "mm.hand": "Sayfayı kaydır",
   "mm.zoomFit": "Tüm sayfa",
-  "mm.dlTitle": "Resimleri indir",
   "mm.dlOne": "Bu sayfa",
   "mm.dlAll": "Tüm sayfalar",
   "mm.dlPick": "Sayfa seç",
@@ -363,7 +362,6 @@ window.TFS_I18N.strings["tr"] = {
   "mm.reset": "Sayfayı sıfırla",
   "mm.export": "Projeyi kaydet",
   "mm.import": "Proje aç",
-  "mm.new": "Yeni proje",
   "mm.text": "Metin",
   "mm.swap": "Sütunların yerini değiştir",
   "mm.blank": "Boş sayfa",
@@ -1127,7 +1125,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.mmZoomFit": "Sayfanın tamamı yeniden görünür.",
   "info.mmDlOne": "Yalnızca baktığınız sayfa.",
   "info.mmDlAll": "Tüm sayfalar tek dosyada.",
-  "info.mmDlPick": "İstediğiniz sayfa numaralarını işaretleyin: tek dosya gelir.",
+  "info.mmDlPick": "Sayfa numaraları görünür: istediklerinizi işaretleyin.",
   "info.agExport": "Tüm hatırlatmalar cihazında bir dosyada: yedek olarak ya da başka bilgisayar için.",
   "info.agImport": "Dışa aktar ile kaydedilen dosyadaki hatırlatmaları geri getirir.",
   "info.agMove": "Hatırlatma, bulunduğu günün ertesine geçer.",
@@ -1135,9 +1133,8 @@ window.TFS_I18N.strings["tr"] = {
   "info.cmQuery": "Sözcük balonlarda, kümelerde ve çizgi yazılarında aranır. Büyük harf ve aksan fark etmez.",
   "info.cmFindPrev": "Önceki sonuç.",
   "info.cmFindNext": "Sonraki sonuç (Enter da olur).",
-  "info.mmPng": "Sayfalar PNG, CBZ veya PDF, 600 DPI'ye kadar: bu, tümü veya bazıları.",
+  "info.mmPng": "Karşıdaki sütun indirme seçeneklerine dönüşür.",
   "info.mmOpen": "Kaydedilmiş bir projeyi açar.",
-  "info.mmNew": "Onaydan sonra sıfırdan başlar.",
   "info.mmSelect": "Kareleri ve balonları taşı, köşelerden kenarları eğ. Yazmak için balona tıkla.",
   "info.mmMove": "Görseli karesi içinde sürükle, tekerlekle yakınlaştır.",
   "info.mmShape": "Elle bir çerçeve çiz: kareye dönüşür.",
@@ -1304,5 +1301,6 @@ window.TFS_I18N.strings["tr"] = {
   "info.mmxSfx": "Gürültü ve darbelerin büyük yazıları.",
   "info.mmxDpi": "İnç başına nokta: normal baskı 300, ince siyah beyaz 600.",
   "info.mmxColor": "Dosya renkli, gri veya saf siyah beyaz çıkar.",
-  "info.mmxFormat": "PNG görsel, CBZ çizgi roman okuyucu, PDF tek kitap."
+  "info.mmxFormat": "PNG görsel, CBZ çizgi roman okuyucu, PDF tek kitap.",
+  "info.mmDlGo": "İşaretlediğiniz sayfalar tek dosyada gelir."
 };

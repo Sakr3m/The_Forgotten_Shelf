@@ -205,15 +205,18 @@
 
 /* ---------- scaricare le immagini ---------- */
 .im__ask[hidden] { display: none; }
-.im__askbox.im__dlbox { width: calc(640 * var(--v)); box-sizing: border-box; }
-.im__dlbox p { margin: 0 0 calc(20 * var(--v)); }
-.im__dlbox p.im__dlsize { font-style: italic; color: var(--t-text); }
-.im__dlchoices { display: flex; flex-direction: column; align-items: center; gap: calc(15 * var(--v)); margin-bottom: calc(30 * var(--v)); }
-.im__dlchoices .im__wide { width: calc(400 * var(--v)); }
-.im__dlchoices .im__wide[aria-expanded="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
-.im__dlpages { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; box-sizing: border-box; width: calc(290 * var(--v)); max-height: calc(260 * var(--v)); overflow-y: auto; gap: calc(20 * var(--v)); padding: calc(10 * var(--v)); margin: 0 auto calc(30 * var(--v)); } /* in file da quattro */
-.im__dlpages[hidden] { display: none; }
+/* la colonna di sinistra diventa quella per scaricare: stessa dissolvenza delle altre pagine, 0,25 s in uscita e 0,25 s in entrata */
+.im.is-entered .im__opts--left { transition: opacity 0.25s ease; }
+.im.is-entered.is-full .im__opts--left { visibility: hidden; }
+.im.is-entered .im__opts--left.is-fading { opacity: 0; }
+.im__opts #im-png[aria-pressed="false"] { opacity: 0.55; }
+.im__export .im__title:first-child, #im-dl-opts > .im__title:first-child { margin-top: calc(20 * var(--v)); }
+#im-dl-opts[hidden] + .im__title { margin-top: calc(20 * var(--v)); }
+.im__export .im__pals { margin-top: calc(15 * var(--v)); }
+.im__export .im__value { margin-top: calc(5 * var(--v)); height: calc(25 * var(--v)); }
+.im__export .im__sep { margin: calc(10 * var(--v)) 0; }
+.im__export .im__pal:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
+.im__dlpages { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: calc(20 * var(--v)) calc(50 * var(--v)); max-height: calc(330 * var(--v)); overflow-y: auto; padding: calc(10 * var(--v)) 0; margin-top: calc(5 * var(--v)); } /* in file da quattro */
 .im__dlpages .im__pal { font-size: calc(20 * var(--v)); }
 .im__dlpages .im__pal[aria-pressed="false"] { opacity: 0.55; }
-.im__askbtns .im__wide:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
-.im__askbtns .im__wide[hidden] { display: none; }
+.im.is-flipped .im__dlpages { flex-direction: row-reverse; }

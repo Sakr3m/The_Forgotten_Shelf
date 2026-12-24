@@ -345,7 +345,6 @@ window.TFS_I18N.strings["es"] = {
   "mm.zoomIn": "Acercar",
   "mm.hand": "Mover hoja",
   "mm.zoomFit": "Página entera",
-  "mm.dlTitle": "Descargar imágenes",
   "mm.dlOne": "Esta página",
   "mm.dlAll": "Todas las páginas",
   "mm.dlPick": "Elegir páginas",
@@ -363,7 +362,6 @@ window.TFS_I18N.strings["es"] = {
   "mm.reset": "Reiniciar página",
   "mm.export": "Guardar proyecto",
   "mm.import": "Abrir proyecto",
-  "mm.new": "Nuevo proyecto",
   "mm.text": "Texto",
   "mm.swap": "Intercambiar columnas",
   "mm.blank": "Página en blanco",
@@ -1127,7 +1125,7 @@ window.TFS_I18N.strings["es"] = {
   "info.mmZoomFit": "La hoja vuelve a verse entera.",
   "info.mmDlOne": "Solo la página que estás viendo.",
   "info.mmDlAll": "Todas las páginas juntas, en un archivo.",
-  "info.mmDlPick": "Marcas los números de página: llegan en un archivo.",
+  "info.mmDlPick": "Aparecen los números de página: marcas los que quieras.",
   "info.agExport": "Todos los recordatorios en un archivo en tu dispositivo, como copia o para llevarlos a otro ordenador.",
   "info.agImport": "Recupera los recordatorios de un archivo guardado con Exportar.",
   "info.agMove": "El recordatorio pasa al día siguiente a aquel en el que está.",
@@ -1135,9 +1133,8 @@ window.TFS_I18N.strings["es"] = {
   "info.cmQuery": "La palabra se busca en nubes, conjuntos y textos de las líneas. Mayúsculas y acentos no importan.",
   "info.cmFindPrev": "El resultado anterior.",
   "info.cmFindNext": "El resultado siguiente (también con Intro).",
-  "info.mmPng": "Las páginas en PNG, CBZ o PDF, hasta 600 DPI: esta, todas o algunas.",
+  "info.mmPng": "La columna de enfrente pasa a ser la de descarga.",
   "info.mmOpen": "Vuelve a abrir un proyecto guardado.",
-  "info.mmNew": "Empieza desde cero, previa confirmación.",
   "info.mmSelect": "Mueve viñetas y bocadillos, inclina los lados desde las esquinas. Haz clic en un bocadillo para escribir.",
   "info.mmMove": "Arrastra una imagen dentro de su viñeta y amplíala con la rueda.",
   "info.mmShape": "Traza un contorno a mano: se convierte en viñeta.",
@@ -1304,5 +1301,6 @@ window.TFS_I18N.strings["es"] = {
   "info.mmxSfx": "Los grandes rótulos de ruidos e impactos.",
   "info.mmxDpi": "Puntos por pulgada: 300 normal, 600 para blanco y negro fino.",
   "info.mmxColor": "Cómo sale el archivo: color, grises o blanco y negro.",
-  "info.mmxFormat": "PNG en imágenes, CBZ para lectores de cómics, PDF en un libro."
+  "info.mmxFormat": "PNG en imágenes, CBZ para lectores de cómics, PDF en un libro.",
+  "info.mmDlGo": "Las páginas marcadas llegan en un archivo."
 };

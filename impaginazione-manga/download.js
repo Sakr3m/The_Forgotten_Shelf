@@ -6,7 +6,9 @@
   var M = window.TFS_MANGA, ED = window.TFS_MANGA_ED;
   function el(id) { return document.getElementById(id); }
   function t(key) { return (window.TFS_T && window.TFS_T(key)) || key; }
-  var box = el("im-dl"), list = el("im-dl-pages"), go = el("im-dl-go"), pick = el("im-dl-pick");
+  var page = el("page"), column = page.querySelector(".im__opts--left"), main = el("im-page-main"), panel = el("im-page-export");
+  var toggle = el("im-png"), options = el("im-dl-opts"), choose = el("im-dl-choose"), list = el("im-dl-pages"), go = el("im-dl-go"), pick = el("im-dl-pick");
+  var size = el("im-val-dpi"), said = el("im-val-dl"), hovered = null, fading = false;
   var chosen = {}, busy = false;
 
   // le scelte dello scaricamento. La tavola è larga 188 mm (un B5 con l'abbondanza)
@@ -45,7 +47,7 @@
     if (busy || !pages.length) return;
     var pdf = set.format === "pdf", type = pdf ? "image/jpeg" : "image/png";
     busy = true;
-    el("im-dl-size").textContent = t("mm.dlWait");
+    said.textContent = t("mm.dlWait");
     var files = [];
     // una alla volta, per non riempire la memoria di tele
     pages.reduce(function (before, n) {
@@ -60,48 +62,66 @@
       else if (files.length === 1) window.TFS_MANGA_SAVEAS(new Blob([files[0].data], { type: type }), "manga-" + (pages[0] + 1) + ".png");
       else window.TFS_MANGA_SAVEAS(window.TFS_ZIP(files), "manga.zip");
       busy = false;
-      close();
+      said.textContent = "";
     }, function () {
       busy = false;
-      el("im-dl-size").textContent = t("mm.full");
+      said.textContent = t("mm.full");
     });
   }
-  Array.prototype.forEach.call(box.querySelectorAll("[data-dl]"), function (b) {
-    b.addEventListener("click", function () {
-      var q = b.getAttribute("data-dl").split(":");
-      set[q[0]] = q[1];
-      marks();
-    });
-  });
+  function each(q, fn) { Array.prototype.forEach.call(panel.querySelectorAll(q), fn); }
+  // quanto viene grande l'immagine della tavola che si sta guardando (la tavola doppia è larga il doppio)
+  function pixels(dpi) {
+    var pr = ED.project(), pg = pr.pages[pr.page], k = dpi * 188 / 25.4 / M.W;
+    return Math.round(M.width(pg) * k) + " \u00d7 " + Math.round(M.H * k) + " px";
+  }
   function marks() {
-    Array.prototype.forEach.call(box.querySelectorAll("[data-dl]"), function (b) {
+    if (!ED.project()) return;
+    each("[data-dl]", function (b) {
       var q = b.getAttribute("data-dl").split(":");
-      b.setAttribute("aria-pressed", set[q[0]] === q[1]);
+      b.setAttribute("aria-checked", set[q[0]] === q[1]);
     });
-    var k = +set.dpi * 188 / 25.4 / M.W, pg = ED.project().pages[ED.project().page];
-    el("im-dl-size").textContent = Math.round(M.width(pg) * k) + " × " + Math.round(M.H * k) + " px";
+    size.textContent = pixels(+(hovered || set.dpi));
   }
+  each("[data-dl]", function (b) {
+    var q = b.getAttribute("data-dl").split(":"), line = b.parentNode.nextElementSibling;
+    b.addEventListener("click", function () { set[q[0]] = q[1]; marks(); });
+    // la risoluzione è sempre scritta in pixel; per colore e formato il nome compare al passaggio
+    function over(on) {
+      if (!ED.project()) return;
+      if (q[0] === "dpi") { hovered = on ? q[1] : null; marks(); }
+      else line.textContent = on ? b.getAttribute("aria-label") || "" : "";
+    }
+    b.addEventListener("mouseenter", function () { over(true); });
+    b.addEventListener("focus", function () { over(true); });
+    b.addEventListener("mouseleave", function () { over(false); });
+    b.addEventListener("blur", function () { over(false); });
+  });
+  [el("im-dl-one"), el("im-dl-all"), pick, go].forEach(function (b) {
+    var line = b.parentNode.nextElementSibling;
+    function name() { if (!busy) line.textContent = b.getAttribute("aria-label") || ""; }
+    function hush() { if (!busy) line.textContent = ""; }
+    b.addEventListener("mouseenter", name);
+    b.addEventListener("focus", name);
+    b.addEventListener("mouseleave", hush);
+    b.addEventListener("blur", hush);
+  });
 
   function picked() {
     return ED.project().pages.map(function (pg, n) { return n; }).filter(function (n) { return chosen[n]; });
   }
 
-  function close() {
-    if (busy) return;
-    box.hidden = true;
-    el("im-png").focus({ preventScroll: true });
-  }
-
-  function open() {
-    window.setTimeout(marks, 0);
+  // scegliendo le tavole, i loro numeri prendono il posto di risoluzione, colore e formato
+  function showPick(on) {
     var p = ED.project();
-    if (!p) return;
-    if (p.pages.length === 1) return save([0]); // con una tavola sola non c'è niente da scegliere
+    pick.setAttribute("aria-pressed", on);
+    options.hidden = on;
+    choose.hidden = !on;
+    if (!on) return;
     chosen = {};
     chosen[p.page] = true;
     list.textContent = "";
     p.pages.forEach(function (pg, n) {
-      var b = document.createElement("button");
+      var b = list.appendChild(document.createElement("button"));
       b.type = "button";
       b.className = "im__pal";
       b.textContent = n + 1;
@@ -111,25 +131,32 @@
         b.setAttribute("aria-pressed", !!chosen[n]);
         go.disabled = !picked().length;
       });
-      list.appendChild(b);
     });
-    list.hidden = go.hidden = true;
     go.disabled = false;
-    pick.setAttribute("aria-expanded", "false");
-    el("im-dl-size").textContent = "PNG " + M.W * 2 + " \u00d7 " + M.H * 2;
-    box.hidden = false;
-    el("im-dl-one").focus({ preventScroll: true });
   }
 
-  el("im-png").addEventListener("click", open);
+  // l'interruttore: la colonna di sinistra passa dagli esempi allo scaricamento, con una dissolvenza
+  toggle.addEventListener("click", function () {
+    if (!ED.project() || fading) return;
+    var on = panel.hidden;
+    fading = true;
+    toggle.setAttribute("aria-pressed", on);
+    column.classList.add("is-fading");
+    window.setTimeout(function () {
+      main.hidden = on;
+      panel.hidden = !on;
+      showPick(false);
+      marks();
+      void column.offsetWidth;
+      column.classList.remove("is-fading");
+      fading = false;
+    }, 250);
+  });
+  // cambiando tavola o passando alla doppia, la grandezza in pixel si aggiorna
+  ED.onSync(function () { if (!panel.hidden) marks(); });
+
   el("im-dl-one").addEventListener("click", function () { save([ED.project().page]); });
   el("im-dl-all").addEventListener("click", function () { save(ED.project().pages.map(function (pg, n) { return n; })); });
-  pick.addEventListener("click", function () {
-    var show = list.hidden;
-    list.hidden = go.hidden = !show;
-    pick.setAttribute("aria-expanded", show);
-  });
+  pick.addEventListener("click", function () { showPick(choose.hidden); });
   go.addEventListener("click", function () { save(picked()); });
-  el("im-dl-close").addEventListener("click", close);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
 })();

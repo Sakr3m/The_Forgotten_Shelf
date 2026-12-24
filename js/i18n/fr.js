@@ -345,7 +345,6 @@ window.TFS_I18N.strings["fr"] = {
   "mm.zoomIn": "Agrandir",
   "mm.hand": "Déplacer la feuille",
   "mm.zoomFit": "Page entière",
-  "mm.dlTitle": "Télécharger les images",
   "mm.dlOne": "Cette page",
   "mm.dlAll": "Toutes les pages",
   "mm.dlPick": "Choisir les pages",
@@ -363,7 +362,6 @@ window.TFS_I18N.strings["fr"] = {
   "mm.reset": "Réinitialiser la planche",
   "mm.export": "Enregistrer le projet",
   "mm.import": "Ouvrir un projet",
-  "mm.new": "Nouveau projet",
   "mm.text": "Texte",
   "mm.swap": "Inverser les colonnes",
   "mm.blank": "Page vierge",
@@ -1127,7 +1125,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.mmZoomFit": "Toute la feuille redevient visible.",
   "info.mmDlOne": "Uniquement la planche affichée.",
   "info.mmDlAll": "Toutes les planches, dans un seul fichier.",
-  "info.mmDlPick": "Cochez les planches voulues : elles arrivent en un fichier.",
+  "info.mmDlPick": "Les numéros des planches apparaissent : cochez celles voulues.",
   "info.agExport": "Tous les rappels dans un fichier sur votre appareil, en copie ou pour un autre ordinateur.",
   "info.agImport": "Reprend les rappels d’un fichier enregistré avec Exporter.",
   "info.agMove": "Le rappel passe au lendemain du jour où il se trouve.",
@@ -1135,9 +1133,8 @@ window.TFS_I18N.strings["fr"] = {
   "info.cmQuery": "Le mot est cherché dans les bulles, les ensembles et les textes des lignes. Majuscules et accents sont ignorés.",
   "info.cmFindPrev": "Le résultat précédent.",
   "info.cmFindNext": "Le résultat suivant (Entrée aussi).",
-  "info.mmPng": "Les planches en PNG, CBZ ou PDF, jusqu'à 600 DPI : celle-ci, toutes ou certaines.",
+  "info.mmPng": "La colonne d'en face devient celle du téléchargement.",
   "info.mmOpen": "Rouvre un projet enregistré.",
-  "info.mmNew": "Recommence à zéro, après confirmation.",
   "info.mmSelect": "Déplacez cases et bulles, inclinez les côtés par les angles. Cliquez sur une bulle pour y écrire.",
   "info.mmMove": "Faites glisser une image dans sa case et agrandissez-la avec la molette.",
   "info.mmShape": "Tracez un contour à la main : il devient une case.",
@@ -1304,5 +1301,6 @@ window.TFS_I18N.strings["fr"] = {
   "info.mmxSfx": "Les grands lettrages de bruits et d'impacts.",
   "info.mmxDpi": "Points par pouce : 300 en général, 600 pour un noir et blanc fin.",
   "info.mmxColor": "Le fichier en couleur, en gris ou en noir et blanc pur.",
-  "info.mmxFormat": "PNG en images, CBZ pour lecteurs de BD, PDF en un seul livre."
+  "info.mmxFormat": "PNG en images, CBZ pour lecteurs de BD, PDF en un seul livre.",
+  "info.mmDlGo": "Les planches cochées arrivent en un fichier."
 };

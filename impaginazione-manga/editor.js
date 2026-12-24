@@ -843,7 +843,7 @@
     // Annulla e Ripeti valgono anche dalla schermata di base (una pagina tolta per sbaglio torna)
     var k = e.key.toLowerCase();
     if ((e.ctrlKey || e.metaKey) && (k === "z" || k === "y")) {
-      if (!ask.hidden || !document.getElementById("im-dl").hidden) return;
+      if (!ask.hidden) return;
       e.preventDefault();
       document.getElementById(k === "y" || e.shiftKey ? "im-redo" : "im-undo").click();
     }
@@ -922,7 +922,7 @@
     confirm: confirm,
     emptyPage: emptyPage,
     place: place,
-    blank: blank,
+   
     run: run,
     snapshot: snapshot,
     onSync: function (fn) { listeners.push(fn); },

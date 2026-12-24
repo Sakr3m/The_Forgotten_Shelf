@@ -345,7 +345,6 @@ window.TFS_I18N.strings["pl"] = {
   "mm.zoomIn": "Powiększ",
   "mm.hand": "Przesuń kartkę",
   "mm.zoomFit": "Cała strona",
-  "mm.dlTitle": "Pobierz obrazy",
   "mm.dlOne": "Ta strona",
   "mm.dlAll": "Wszystkie strony",
   "mm.dlPick": "Wybierz strony",
@@ -363,7 +362,6 @@ window.TFS_I18N.strings["pl"] = {
   "mm.reset": "Resetuj planszę",
   "mm.export": "Zapisz projekt",
   "mm.import": "Otwórz projekt",
-  "mm.new": "Nowy projekt",
   "mm.text": "Tekst",
   "mm.swap": "Zamień kolumny",
   "mm.blank": "Pusta strona",
@@ -1127,7 +1125,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.mmZoomFit": "Znów widać całą kartkę.",
   "info.mmDlOne": "Tylko plansza, którą widzisz.",
   "info.mmDlAll": "Wszystkie plansze w jednym pliku.",
-  "info.mmDlPick": "Zaznacz numery plansz: trafią do jednego pliku.",
+  "info.mmDlPick": "Pojawią się numery plansz: zaznacz wybrane.",
   "info.agExport": "Wszystkie przypomnienia w pliku na urządzeniu, jako kopia lub na inny komputer.",
   "info.agImport": "Przywraca przypomnienia z pliku zapisanego przez Eksportuj.",
   "info.agMove": "Przypomnienie przechodzi na dzień po tym, w którym jest.",
@@ -1135,9 +1133,8 @@ window.TFS_I18N.strings["pl"] = {
   "info.cmQuery": "Słowo jest szukane w dymkach, zbiorach i podpisach linii. Wielkość liter i akcenty nie mają znaczenia.",
   "info.cmFindPrev": "Poprzedni wynik.",
   "info.cmFindNext": "Następny wynik (także Enter).",
-  "info.mmPng": "Plansze jako PNG, CBZ lub PDF, do 600 DPI: ta, wszystkie lub wybrane.",
+  "info.mmPng": "Kolumna naprzeciwko zmienia się w opcje pobierania.",
   "info.mmOpen": "Otwiera zapisany projekt.",
-  "info.mmNew": "Zaczyna od zera po potwierdzeniu.",
   "info.mmSelect": "Przesuwaj kadry i dymki, pochylaj boki za rogi. Kliknij dymek, aby pisać.",
   "info.mmMove": "Przeciągnij obraz w kadrze i powiększaj go kółkiem.",
   "info.mmShape": "Narysuj ręcznie kontur: stanie się kadrem.",
@@ -1304,5 +1301,6 @@ window.TFS_I18N.strings["pl"] = {
   "info.mmxSfx": "Duże napisy odgłosów i uderzeń.",
   "info.mmxDpi": "Punkty na cal: 300 do zwykłego druku, 600 do precyzyjnej czerni.",
   "info.mmxColor": "Plik w kolorze, szarościach lub czystej czerni i bieli.",
-  "info.mmxFormat": "PNG jako obrazy, CBZ dla czytników, PDF jako jedna książka."
+  "info.mmxFormat": "PNG jako obrazy, CBZ dla czytników, PDF jako jedna książka.",
+  "info.mmDlGo": "Zaznaczone plansze trafią do jednego pliku."
 };

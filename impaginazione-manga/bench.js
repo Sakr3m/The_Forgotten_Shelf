@@ -107,8 +107,18 @@
     "im-s-rot": { get: function () { return balloon() ? balloon().r || 0 : null; }, set: function (v) { balloon().r = v; } },
     "im-s-lead": { get: function () { return balloon() ? Math.round((balloon().lh || 1.15) * 100) : null; }, set: function (v) { balloon().lh = v / 100; } },
     "im-s-out": { get: function () { var b = balloon(); return b ? (b.out !== undefined ? b.out : b.type === "sfx" ? 7 : 0) : null; }, set: function (v) { balloon().out = v; } },
-    "im-s-gx": { project: "gx", base: 16 }, "im-s-gy": { project: "gy", base: 16 }, "im-s-bw": { project: "bw", base: 5 }
+    // spazi e bordo vanno per livelli, con le stesse parole delle regole di Genera: da "minimo" a "massimo", al centro "normale"
+    "im-s-gx": { project: "gx", levels: [0, 4, 8, 12, 16, 22, 30, 42, 60] },
+    "im-s-gy": { project: "gy", levels: [0, 4, 8, 12, 16, 22, 30, 42, 60] },
+    "im-s-bw": { project: "bw", levels: [0, 1, 2, 3, 5, 7, 10, 14, 20] }
   };
+  // il livello più vicino a una misura (i progetti di prima possono averne di intermedie)
+  function level(s) {
+    var v = ED.project()[s.project], best = 4;
+    if (v === undefined) return best;
+    s.levels.forEach(function (x, i) { if (Math.abs(x - v) < Math.abs(s.levels[best] - v)) best = i; });
+    return best;
+  }
   // cambiando gli spazi, le impaginazioni pronte non ritoccate a mano si ricompongono
   function relay() {
     var p = ED.project();
@@ -124,7 +134,7 @@
     input.addEventListener("input", function () {
       if (!ED.project()) return;
       if (s.project) {
-        ED.project()[s.project] = +input.value;
+        ED.project()[s.project] = s.levels[+input.value + 4];
         if (s.project !== "bw") relay();
       } else {
         if (s.get() === null) return;
@@ -153,8 +163,10 @@
     });
     Object.keys(sliders).forEach(function (id) {
       var s = sliders[id], input = el(id), v;
-      if (s.project) v = ED.project()[s.project] === undefined ? s.base : ED.project()[s.project];
-      else v = s.get();
+      if (s.project) {
+        v = level(s) - 4;
+        input.parentNode.querySelector(".im__rulev").textContent = (window.TFS_T && window.TFS_T("mg.level." + (v + 4))) || "";
+      } else v = s.get();
       input.closest(".im__slide").hidden = v === null;
       if (v !== null && +input.value !== v) input.value = v;
     });
@@ -169,6 +181,7 @@
     });
   }
   ED.onSync(paint);
+  document.addEventListener("tfs:lang", paint);
 
   // ---------- ventagli ----------
   // raggio e angoli secondo il numero di petali: pochi stanno vicini, tanti su due giri

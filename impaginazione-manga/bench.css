@@ -42,18 +42,14 @@
 
 .im__slide { display: flex; flex-direction: column; align-items: center; gap: calc(5 * var(--v)); font-size: calc(20 * var(--v)); line-height: calc(20 * var(--v)); font-style: italic; color: var(--t-text); }
 .im__slide[hidden] { display: none; }
+.im__slide .sizebar__range { width: calc(260 * var(--v)); }
+.im__rulet { margin: 0; font-style: normal; line-height: calc(30 * var(--v)); color: var(--t-bright); }
+.im__rulet .im__rulev { font-style: italic; color: var(--t-text); margin-left: calc(10 * var(--v)); }
+.im__rulet .im__rulev:lang(ja), .im__rulet .im__rulev:lang(zh), .im__rulet .im__rulev:lang(ko) { font-style: normal; }
 
 .im__pager { display: flex; justify-content: center; align-items: center; gap: calc(25 * var(--v)); }
 .im__pager.is-single, .im__col .im__sep:has(+ .im__pager.is-single) { display: none; }
 .im__count { width: calc(100 * var(--v)); margin: 0; font-size: calc(25 * var(--v)); color: var(--t-bright); white-space: nowrap; }
-
-/* scaricamento */
-.im__dlbox p.im__dlhead { margin: 0 0 calc(10 * var(--v)); font-style: italic; }
-.im__dlrow { display: flex; justify-content: center; gap: calc(10 * var(--v)); margin-bottom: calc(15 * var(--v)); }
-.im__dlrow .im__wide { width: calc(180 * var(--v)); min-width: 0; height: calc(40 * var(--v)); }
-.im__dlrow .im__wide[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
-.im__dlrow .im__wide[aria-pressed="false"] { opacity: 0.55; }
-.im__askbox.im__dlbox { max-height: calc(100vh - 20px); overflow-y: auto; }
 
 /* panoramica e anteprima sfogliabile */
 .im__askbox.im__bookbox { max-width: calc(1420 * var(--v)); width: calc(1420 * var(--v)); box-sizing: border-box; }
@@ -63,6 +59,3 @@
 .im__thumbs.is-reading { gap: 0; flex-wrap: nowrap; }
 .im__thumbs canvas { display: block; }
 #im-book [hidden] { display: none; }
-/* i riquadri sono misurati sulla lingua più lunga: il testo resta grande uguale in tutte */
-.im__askbox.im__dlbox { width: calc(820 * var(--v)); max-width: none; box-sizing: border-box; }
-.im__dlrow .im__wide { width: calc(250 * var(--v)); padding: 0; white-space: nowrap; }

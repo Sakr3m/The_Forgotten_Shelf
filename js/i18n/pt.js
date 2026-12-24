@@ -345,7 +345,6 @@ window.TFS_I18N.strings["pt"] = {
   "mm.zoomIn": "Aproximar",
   "mm.hand": "Mover folha",
   "mm.zoomFit": "Página inteira",
-  "mm.dlTitle": "Baixar imagens",
   "mm.dlOne": "Esta página",
   "mm.dlAll": "Todas as páginas",
   "mm.dlPick": "Escolher páginas",
@@ -363,7 +362,6 @@ window.TFS_I18N.strings["pt"] = {
   "mm.reset": "Repor página",
   "mm.export": "Salvar projeto",
   "mm.import": "Abrir projeto",
-  "mm.new": "Novo projeto",
   "mm.text": "Texto",
   "mm.swap": "Trocar as colunas",
   "mm.blank": "Página em branco",
@@ -1127,7 +1125,7 @@ window.TFS_I18N.strings["pt"] = {
   "info.mmZoomFit": "A folha volta a aparecer inteira.",
   "info.mmDlOne": "Só a página que você está vendo.",
   "info.mmDlAll": "Todas as páginas juntas, num arquivo.",
-  "info.mmDlPick": "Marque os números das páginas: chegam num arquivo.",
+  "info.mmDlPick": "Aparecem os números das páginas: marque as que quiser.",
   "info.agExport": "Todos os lembretes em um arquivo no seu dispositivo, como cópia ou para outro computador.",
   "info.agImport": "Recupera os lembretes de um arquivo salvo com Exportar.",
   "info.agMove": "O lembrete vai para o dia seguinte ao dia em que está.",
@@ -1135,9 +1133,8 @@ window.TFS_I18N.strings["pt"] = {
   "info.cmQuery": "A palavra é procurada em balões, conjuntos e textos das linhas. Maiúsculas e acentos não contam.",
   "info.cmFindPrev": "O resultado anterior.",
   "info.cmFindNext": "O próximo resultado (Enter também).",
-  "info.mmPng": "As páginas em PNG, CBZ ou PDF, até 600 DPI: esta, todas ou algumas.",
+  "info.mmPng": "A coluna oposta vira a de download.",
   "info.mmOpen": "Reabre um projeto salvo.",
-  "info.mmNew": "Recomeça do zero, após confirmação.",
   "info.mmSelect": "Mova quadros e balões, incline os lados pelos cantos. Clique em um balão para escrever.",
   "info.mmMove": "Arraste uma imagem dentro do quadro e amplie com a roda.",
   "info.mmShape": "Trace um contorno à mão: ele vira um quadro.",
@@ -1304,5 +1301,6 @@ window.TFS_I18N.strings["pt"] = {
   "info.mmxSfx": "As letras grandes de ruídos e impactos.",
   "info.mmxDpi": "Pontos por polegada: 300 normal, 600 para preto e branco fino.",
   "info.mmxColor": "Como sai o arquivo: cor, cinza ou preto e branco.",
-  "info.mmxFormat": "PNG em imagens, CBZ para leitores de HQ, PDF num só livro."
+  "info.mmxFormat": "PNG em imagens, CBZ para leitores de HQ, PDF num só livro.",
+  "info.mmDlGo": "As páginas marcadas chegam num arquivo."
 };

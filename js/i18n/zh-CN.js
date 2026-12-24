@@ -345,7 +345,6 @@ window.TFS_I18N.strings["zh-CN"] = {
   "mm.zoomIn": "放大",
   "mm.hand": "移动画纸",
   "mm.zoomFit": "整页",
-  "mm.dlTitle": "下载图片",
   "mm.dlOne": "本页",
   "mm.dlAll": "全部页面",
   "mm.dlPick": "选择页面",
@@ -363,7 +362,6 @@ window.TFS_I18N.strings["zh-CN"] = {
   "mm.reset": "重置页面",
   "mm.export": "保存项目",
   "mm.import": "打开项目",
-  "mm.new": "新建项目",
   "mm.text": "文字",
   "mm.swap": "交换两栏",
   "mm.blank": "空白页",
@@ -1127,7 +1125,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.mmZoomFit": "重新显示整张画纸。",
   "info.mmDlOne": "只下载当前页面。",
   "info.mmDlAll": "全部页面打包成一个文件。",
-  "info.mmDlPick": "勾选想要的页码，打包成一个文件。",
+  "info.mmDlPick": "出现页码后勾选需要的页面。",
   "info.agExport": "把所有提醒存成设备上的一个文件，用来备份或换电脑。",
   "info.agImport": "从用“导出”保存的文件中恢复提醒。",
   "info.agMove": "把提醒移到它所在日期的下一天。",
@@ -1135,9 +1133,8 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.cmQuery": "在气泡、分组和连线文字中查找这个词。不区分大小写和重音符号。",
   "info.cmFindPrev": "上一个结果。",
   "info.cmFindNext": "下一个结果（也可按回车）。",
-  "info.mmPng": "页面可存为PNG、CBZ或PDF，最高600 DPI：本页、全部或部分。",
+  "info.mmPng": "对面一栏变为下载选项。",
   "info.mmOpen": "打开之前保存的项目。",
-  "info.mmNew": "确认后从头开始。",
   "info.mmSelect": "移动分格和对话框，拖角点让边线倾斜。点击对话框即可输入文字。",
   "info.mmMove": "在分格内拖动图片，用滚轮缩放。",
   "info.mmShape": "手绘一个轮廓，它就变成分格。",
@@ -1304,5 +1301,6 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.mmxSfx": "表现声音和冲击的大字。",
   "info.mmxDpi": "每英寸点数：普通印刷300，精细黑白600。",
   "info.mmxColor": "导出为彩色、灰度或纯黑白。",
-  "info.mmxFormat": "PNG为图片，CBZ用于漫画阅读器，PDF合成一本。"
+  "info.mmxFormat": "PNG为图片，CBZ用于漫画阅读器，PDF合成一本。",
+  "info.mmDlGo": "勾选的页面打包成一个文件。"
 };
