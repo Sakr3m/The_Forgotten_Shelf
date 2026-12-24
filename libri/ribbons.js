@@ -1,4 +1,4 @@
-/* Il segnalibro: forme ("texture"), colori, opacità. Il pallino col segnalibro è un interruttore: acceso, mostra le scelte
+/* Il segnalibro: forme, colori, opacità. Il pallino col segnalibro è un interruttore: acceso, mostra le scelte
    dalla parte opposta, al posto della lista dei libri (#bk-mk).
    I disegni sono in px di progetto (schermo di 1920): largo 20, con la punta che sporge in alto (y = 0). */
 
@@ -107,7 +107,8 @@ window.TFS_RIBBONS = function (book) {
   var marker = document.getElementById("bk-marker");
   var range = document.getElementById("bk-mk-range");
   var hue = document.getElementById("bk-mk-hue");
-  var grids = { shape: document.getElementById("bk-mk-shape"), colour: document.getElementById("bk-mk-colour") };
+  var shapeBar = document.getElementById("bk-mk-shape"); // una tacca per forma
+  var grids = { colour: document.getElementById("bk-mk-colour") };
 
   function save() { try { window.localStorage.setItem(KEY, JSON.stringify(choice)); } catch (e) { /* ignora */ } }
 
@@ -120,27 +121,25 @@ window.TFS_RIBBONS = function (book) {
     node.textContent = tr(key);
   }
 
-  function fillGrid(kind) {
-    var grid = grids[kind];
-    (kind === "shape" ? SHAPES : Object.keys(COLOURS)).forEach(function (name) {
+  function fillColours() {
+    Object.keys(COLOURS).forEach(function (name) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "bk__pal bk__choice";
       b.setAttribute("role", "radio");
       b.setAttribute("data-name", name);
-      var key = kind === "colour" ? colourKey(name) : "bk." + kind + "." + name;
-      b.setAttribute("data-i18n-label", key);
-      b.setAttribute("aria-label", tr(key));
-      if (kind === "colour") b.innerHTML = '<span class="bk__chip"></span>';
+      b.setAttribute("data-i18n-label", colourKey(name));
+      b.setAttribute("aria-label", tr(colourKey(name)));
+      b.innerHTML = '<span class="bk__chip"></span>';
       b.addEventListener("click", function () {
-        choice[kind] = name;
+        choice.colour = name;
         save();
         apply();
         redraw(); // le punte e il nastro nella pagina cambiano subito
       });
-      ["pointerenter", "focus"].forEach(function (type) { b.addEventListener(type, function () { caption(kind, name); }); });
-      ["pointerleave", "blur"].forEach(function (type) { b.addEventListener(type, function () { caption(kind); }); });
-      grid.appendChild(b);
+      ["pointerenter", "focus"].forEach(function (type) { b.addEventListener(type, function () { caption("colour", name); }); });
+      ["pointerleave", "blur"].forEach(function (type) { b.addEventListener(type, function () { caption("colour"); }); });
+      grids.colour.appendChild(b);
     });
   }
 
@@ -155,20 +154,15 @@ window.TFS_RIBBONS = function (book) {
     panel.style.setProperty("--tool", getComputedStyle(book).getPropertyValue("--tool"));
     panel.style.setProperty("--bm", ink(choice.colour));
     panel.style.setProperty("--bm-edge", edge(choice.colour));
-    Object.keys(grids).forEach(function (kind) {
-      Array.prototype.forEach.call(grids[kind].children, function (b) {
-        var name = b.getAttribute("data-name");
-        b.setAttribute("aria-checked", String(choice[kind] === name));
-        if (kind === "colour") b.firstChild.style.background = COLOURS[name];
-        else {
-          var keep = choice.shape; // la punta di ogni modello, nel colore scelto
-          choice.shape = name;
-          b.innerHTML = svg(40, "up", true);
-          choice.shape = keep;
-        }
-      });
-      caption(kind);
+    Array.prototype.forEach.call(grids.colour.children, function (b) {
+      var name = b.getAttribute("data-name");
+      b.setAttribute("aria-checked", String(choice.colour === name));
+      b.firstChild.style.background = COLOURS[name];
     });
+    caption("colour");
+    caption("shape");
+    shapeBar.value = String(SHAPES.indexOf(choice.shape));
+    shapeBar.setAttribute("aria-valuetext", tr("bk.shape." + choice.shape));
     var now = ink(choice.colour);
     if (barColour(Number(hue.value)) !== now) hue.value = String(barAt(now));
     hue.setAttribute("aria-valuetext", now.toUpperCase());
@@ -192,8 +186,13 @@ window.TFS_RIBBONS = function (book) {
     if (open) paintPanel();
   }
 
-  fillGrid("shape");
-  fillGrid("colour");
+  fillColours();
+  shapeBar.addEventListener("input", function () {
+    choice.shape = SHAPES[Number(shapeBar.value)];
+    save();
+    apply();
+    redraw();
+  });
   marker.addEventListener("click", function () { toggle(panel.hidden); });
   panel.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); toggle(false); marker.focus({ preventScroll: true }); }

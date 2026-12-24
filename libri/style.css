@@ -828,7 +828,6 @@
 .bk__grid { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1.04167vw 2.60417vw; width: 18.22917vw; margin: 0 auto; }
 .bk__ui.is-flipped .bk__grid { flex-direction: row-reverse; } /* chi è verso il centro resta verso il centro */
 .bk__choice[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
-.bk__choice .bk__shape { width: 1.04167vw; height: 2.08333vw; }
 .bk__chip { width: 1.5625vw; height: 1.5625vw; box-sizing: border-box; border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 50%; }
 
 /* opacità: una riga orizzontale larga quanto la colonna, 10 a sinistra e 100 a destra */
