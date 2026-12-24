@@ -296,7 +296,6 @@
       range.selectNodeContents(title);
       var rects = Array.prototype.slice.call(range.getClientRects());
       var wrapped = rects.some(function (r) { return r.top > rects[0].top + 2; });
-      line.classList.toggle("is-wrapped", wrapped);
       if (wrapped) title.style.width = Math.ceil(Math.max.apply(null, rects.map(function (r) { return r.width; }))) + 1 + "px";
     });
   }
