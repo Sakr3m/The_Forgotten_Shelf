@@ -685,7 +685,9 @@ html:not(.fonts-loading) .mg__r .mg__l {
 /* un appoggio invisibile tra il pallino e il ventaglio, perché il mouse non lo faccia richiudere */
 .mg__bwrap.is-open::before { content: ""; position: absolute; top: calc(-85 * var(--v)); height: calc(220 * var(--v)); width: calc(80 * var(--v)); right: calc(25 * var(--v)); }
 .mg.is-flipped .mg__bwrap.is-open::before { right: auto; left: calc(25 * var(--v)); }
+.mg__bwrap--ten.is-open::before { top: calc(-125 * var(--v)); height: calc(300 * var(--v)); width: calc(135 * var(--v)); }
 .mg__bwrap--two.is-open::before { top: calc(-35 * var(--v)); height: calc(120 * var(--v)); }
 #mg-decos .mg__code { width: calc(200 * var(--v)); justify-self: center; text-align: center; }
 /* il pallino del bioma sta sopra i petali: mentre il ventaglio esce non gli rubano il mouse */
-.mg__bwrap > #mg-biome, .mg__bwrap > #mg-grid { z-index: 1; }
+.mg__bwrap > .mg__pal:first-child { z-index: 1; }
+.mg__petal.is-chosen { border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }

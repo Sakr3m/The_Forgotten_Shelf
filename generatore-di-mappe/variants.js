@@ -32,15 +32,6 @@ window.TFS_MAP = window.TFS_MAP || {};
       ["broad", "vBroad", '<path d="M12 3a6.500 6.500 0 1 0 .1 0M12 16v5"/>'],
       ["pine", "vPine", '<path d="M12 3l6 13H6zM12 16v5"/>'],
       ["palm", "vPalm", '<path d="M11 21c2-5 2-9 0-12M11 9c-3-3-6-2-8 1M11 9c3-4 7-3 9 1M11 9c-1-4 1-6 4-6"/>']],
-    realm: [
-      ["auto", "vAuto", '<path d="M4 20L15 9M17 3v4M15 5h4M20 11v3M18.500 12.500h3M9 4v3M7.500 5.500h3"/>'],
-      ["r1", "vRed", '<circle cx="12" cy="12" r="8" fill="#be342c" stroke="none"/>'],
-      ["r2", "vBlue", '<circle cx="12" cy="12" r="8" fill="#345cbe" stroke="none"/>'],
-      ["r3", "vGold", '<circle cx="12" cy="12" r="8" fill="#deac28" stroke="none"/>'],
-      ["r4", "vGreen", '<circle cx="12" cy="12" r="8" fill="#3a8c42" stroke="none"/>'],
-      ["r5", "vPurple", '<circle cx="12" cy="12" r="8" fill="#8042a6" stroke="none"/>'],
-      ["r6", "vOrange", '<circle cx="12" cy="12" r="8" fill="#e07024" stroke="none"/>'],
-      ["r0", "vNoRealm", '<circle cx="12" cy="12" r="8"/><path d="M6 18L18 6"/>']],
     river: [
       ["plain", "vRiver", '<path d="M14 3c-6 4 4 6-2 10s-1 6-3 8"/>'],
       ["delta", "vDelta", '<path d="M12 3c-4 4 3 6 0 10M12 13l-6 8M12 13v8M12 13l6 8"/>'],

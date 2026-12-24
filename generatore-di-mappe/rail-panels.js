@@ -15,7 +15,7 @@
   function sectionOf(t) {
     if (GROUNDS.indexOf(t) >= 0) return "ground";
     if (t.indexOf("w_") === 0) return "water";
-    return ["land", "sea", "river", "road", "erase"].indexOf(t) >= 0 ? t : "";
+    return ["land", "sea", "river", "road", "realm", "erase"].indexOf(t) >= 0 ? t : "";
   }
 
   function swap() {
@@ -75,7 +75,7 @@
 
   // ---------- il bioma: un pallino che apre a ventaglio le colorazioni (terra nuova, terra dipinta, acqua dipinta) ----------
   // dove si fermano i petali (px a 1920), dall'alto in basso; x cresce verso la mappa. Stretti come gli altri ventagli del sito
-  var SPOTS = { 5: [[0, -75], [55, -55], [75, 0], [55, 55], [0, 75]], 6: [[-15, -85], [45, -75], [80, -30], [80, 30], [45, 75], [-15, 85]] };
+  var SPOTS = { 10: [[60, -125], [20, -75], [110, -85], [70, -30], [135, -30], [135, 30], [70, 30], [110, 85], [20, 75], [60, 125]], 5: [[0, -75], [55, -55], [75, 0], [55, 55], [0, 75]], 6: [[-15, -85], [45, -75], [80, -30], [80, 30], [45, 75], [-15, 85]] };
   function opens(wrap, head, petals) {
     var closing = 0;
     function fan(v) {
@@ -91,14 +91,15 @@
     head.addEventListener("click", function (e) { e.stopPropagation(); fan(true); });
     petals.forEach(function (b) { b.addEventListener("click", function () { fan(false); }); });
   }
-  function makeFan(id, level, petals, before, chosen, iconOf) {
+  function makeFan(id, level, petals, before, chosen, iconOf, title) {
+    title = title || "mg.biome";
     var wrap = document.createElement("div");
     wrap.className = "mg__bwrap";
     var head = wrap.appendChild(document.createElement("button"));
     head.type = "button";
     head.className = "mg__pal";
     head.id = id;
-    head.setAttribute("data-i18n-label", "mg.biome");
+    head.setAttribute("data-i18n-label", title);
     head.setAttribute("aria-expanded", "false");
     level.insertBefore(wrap, before);
     petals.forEach(function (b, i) {
@@ -120,7 +121,7 @@
         had = iconOf(one);
         head.innerHTML = one.firstElementChild.outerHTML + '<span class="mg__lbl" aria-hidden="true"></span>';
       }
-      head.querySelector(".mg__lbl").textContent = window.TFS_T("mg.biome");
+      head.querySelector(".mg__lbl").textContent = window.TFS_T(title);
     });
   }
   function all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
@@ -133,6 +134,40 @@
   var grounds = document.getElementById("mg-grounds"), waters = document.getElementById("mg-waters");
   makeFan("mg-biome-ground", grounds, all(grounds, "[data-value]"), null, function () { return E.opts().lastGround; }, value);
   makeFan("mg-biome-water", waters, all(waters, "[data-value]"), null, function () { return E.opts().lastWater; }, value);
+
+  // il colore del regno: dieci, su due archi
+  var realm = document.getElementById("mg-v-realm"), box = realm.querySelector(".mg__realmcolors");
+  var colors = all(box, "[data-realm]");
+  makeFan("mg-realm-color", realm, colors, box, function () { return E.opts().v_realm.slice(1); },
+    function (b) { return b.getAttribute("data-realm"); }, "mg.realmColor");
+  colors[0].parentNode.classList.add("mg__bwrap--ten");
+  box.remove();
+  var smart = document.getElementById("mg-realm-smart"), off = document.getElementById("mg-realm-off");
+  function paintRealm() {
+    var o = E.opts();
+    smart.setAttribute("aria-pressed", o.realmMode === "smart" ? "true" : "false");
+    off.setAttribute("aria-pressed", o.realmMode === "remove" ? "true" : "false");
+    colors.forEach(function (b) { b.classList.toggle("is-chosen", "r" + b.getAttribute("data-realm") === o.v_realm); });
+  }
+  M.docked.unshift(paintRealm);
+  realm.addEventListener("click", function (e) {
+    var b = e.target.closest("button"), o = E.opts(), w = E.world();
+    if (!b || !w) return;
+    if (b.id === "mg-realm-auto") {
+      if (!M.can(w, "realms")) return M.say("mg.layerStop");
+      E.snapshot();
+      M.autoRealms(w);
+      E.redraw();
+    } else if (b === smart) o.realmMode = o.realmMode === "smart" ? "free" : "smart";
+    else if (b === off) o.realmMode = o.realmMode === "remove" ? "smart" : "remove";
+    else if (b.hasAttribute("data-realm")) {
+      o.v_realm = "r" + b.getAttribute("data-realm");
+      if (o.realmMode === "remove") o.realmMode = "smart";
+      M.docked.forEach(function (paint) { paint(); });
+    } else return;
+    paintRealm();
+    E.save();
+  });
 
   var grid = document.getElementById("mg-grid");
   opens(grid.parentNode, grid, all(grid.parentNode, "[data-grid]"));

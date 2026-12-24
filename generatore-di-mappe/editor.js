@@ -16,9 +16,9 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", v_realm: "r1", realmMode: "smart", gen: null };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
-  ["land", "sea", "water", "ground", "erase", "other"].forEach(function (k) { opts["size_" + k] = "m"; });
+  ["land", "sea", "water", "ground", "erase", "realm", "other"].forEach(function (k) { opts["size_" + k] = "m"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
@@ -89,7 +89,7 @@
       for (var j = 0; j < q.length; j++) out[j] = Math.min(max, q.charCodeAt(j));
       return out;
     }
-    var paint = cells(d.paint, 6), coast = cells(d.coast, 3), water = cells(d.water, 4), realm = cells(d.realm, 6);
+    var paint = cells(d.paint, 6), coast = cells(d.coast, 3), water = cells(d.water, 4), realm = cells(d.realm, 10);
     // le mappe salvate prima avevano i colori del clima: si scrivono adesso, così restano come erano
     if (!d.biomes) {
       var baked = M.bakeBiomes({ seed: d.seed | 0, H: H, cols: cols, rows: rows });
@@ -189,6 +189,7 @@
       if (+opts.textSize >= 200) opts.textSize = "250"; // le vecchie tacche 200 e 400
       if (window.TFS_SIZEBAR.STEPS.indexOf(+opts.textSize) < 0) opts.textSize = "25"; // prima erano tre lettere
       if (!F.valid(opts.font)) opts.font = F.DEFAULT;
+      if (!/^r([1-9]|10)$/.test(opts.v_realm)) opts.v_realm = "r1"; // prima il pallino teneva anche "da soli" e "togli"
       if (M.CONTENTS.indexOf(opts.content) < 0) opts.content = "full";
     } catch (e) { /* niente */ }
     function use(d) {
@@ -424,7 +425,7 @@
   function sizeGroup(tool) {
     if (WATERS[tool] !== undefined) return "water";
     if (GROUNDS[tool]) return "ground";
-    return tool === "land" || tool === "sea" || tool === "erase" ? tool : "other";
+    return tool === "land" || tool === "sea" || tool === "erase" || tool === "realm" ? tool : "other";
   }
   function refresh() {
     opts.size = opts["size_" + sizeGroup(opts.tool)];
@@ -445,7 +446,7 @@
     });
     // a destra compaiono solo le opzioni che lo strumento in mano usa davvero
     var tool = opts.tool, stamp = M.STAMPS.indexOf(tool) >= 0;
-    var sized = stamp || tool === "realm"; // gli altri pennelli hanno le grandezze nel pannello di fronte
+    var sized = stamp; // gli altri pennelli hanno le grandezze nel pannello di fronte
     var seeded = !!(SEEDS && SEEDS[tool]);
     document.getElementById("mg-sizebtn").hidden = !sized;
     document.getElementById("mg-density").hidden = !seeded;
@@ -908,8 +909,7 @@
     if (!editing || !world) return 0;
     if (t === "erase") R *= 0.7;
     else if (SEEDS[t]) R = opts.density === "one" ? 0 : R * 1.5;
-    else if (t === "realm") R = opts.v_realm === "auto" ? 0 : R;
-    else if (t !== "land" && t !== "sea" && !GROUNDS[t] && WATERS[t] === undefined) return 0;
+    else if (t !== "realm" && t !== "land" && t !== "sea" && !GROUNDS[t] && WATERS[t] === undefined) return 0;
     return R * view.z * canvas.getBoundingClientRect().width / world.W;
   });
   var drag = null;
@@ -1152,9 +1152,7 @@
     else if (GROUNDS[tool]) ground(p, GROUNDS[tool], f);
     else if (WATERS[tool] !== undefined) water(p, WATERS[tool], f);
     else if (tool === "realm") {
-      var k = opts.v_realm;
-      if (k !== "auto") M.realmDab(world, p, RADIUS[opts.size] * f, +k.slice(1), roughAt);
-      else if (first) M.autoRealms(world);
+      M.realmDab(world, p, RADIUS[opts.size] * f, opts.realmMode === "remove" ? 0 : +opts.v_realm.slice(1), roughAt);
     } else if (tool === "bridge") bridge(p, first);
     else if (tool === "river" || tool === "road") {
       var raw = drag.raw || (drag.raw = []), last = raw[raw.length - 1];
@@ -1215,6 +1213,7 @@
     var smooth = kind === "round" || kind === "beach"; // coste tonde: niente punte
     drag = { id: e.pointerId, tool: tool, line: [], at: p, kind: kind, smooth: smooth, jag: smooth ? 0 : jagged(e) };
     M.stroking = tool === "land" || tool === "sea" || !!GROUNDS[tool] || WATERS[tool] !== undefined; // solo i tratti sul terreno
+    if (tool === "realm" && opts.realmMode === "smart") drag.before = world.realm ? world.realm.slice() : new Uint8Array(world.h.length);
     apply(p, true, force(e));
   });
   canvas.addEventListener("pointermove", function (e) {
@@ -1236,6 +1235,7 @@
   function end(e) {
     if (!drag || e.pointerId !== drag.id) return;
     if (drag.tool === "river" || drag.tool === "road") finishLine();
+    if (drag.before) { M.realmSmart(world, drag.before, +opts.v_realm.slice(1)); redraw(); } // il confine vero si cerca a pennello alzato
     if (!drag.pan) save();
     drag = null;
     if (M.stroking) { M.stroking = false; redraw(); } // quello che si era rimandato durante il tratto si rifà adesso
