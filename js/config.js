@@ -49,6 +49,11 @@ window.TFS_CONFIG = {
     endpoint: "https://the-forgotten-shelf.sl-eternal-lux.workers.dev/steam-top"
   },
 
+  // Mi piace (Worker Cloudflare): un ID per opera, uguale in tutte le lingue. Gli ID accettati stanno nel Worker (LIKE_IDS)
+  likes: {
+    endpoint: "https://the-forgotten-shelf.sl-eternal-lux.workers.dev/like"
+  },
+
   // Lettore musicale. I brani stanno su Cloudflare R2: per aggiungerne uno basta una riga qui sotto
   // (src = percorso del file nel bucket, es. "musica/brano.mp3", oppure indirizzo completo; title = nome del brano;
   // game = gioco o album, facoltativo).

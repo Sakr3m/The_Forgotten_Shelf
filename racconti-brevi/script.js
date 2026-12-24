@@ -322,16 +322,33 @@
     return null;
   }
 
-  /* ----- mi piace (per ora solo nel browser) e spazio in fondo al racconto ----- */
-  var LIKES_KEY = "tfs.rb.likes";
+  /* ----- mi piace e spazio in fondo al racconto -----
+     ID del mi piace = "rb-" + id del racconto: non dipende dalla lingua. Il conteggio sta su Cloudflare;
+     nel browser si ricorda solo a cosa si è messo, per poterlo togliere */
+  var LIKES_KEY = "tfs.likes";
   var likes = {};
+  var sending = {}; // richieste ancora in viaggio: un clic alla volta per racconto
   try { likes = JSON.parse(window.localStorage.getItem(LIKES_KEY)) || {}; } catch (e) { /* ignora */ }
 
-  els.like.addEventListener("click", function () {
-    if (likes[current]) delete likes[current];
-    else likes[current] = 1;
-    els.like.setAttribute("aria-pressed", likes[current] ? "true" : "false");
+  function likeId(id) { return "rb-" + id; }
+  function paintLike() { els.like.setAttribute("aria-pressed", likes[likeId(current)] ? "true" : "false"); }
+  function setLike(key, on) {
+    if (on) likes[key] = 1;
+    else delete likes[key];
     try { window.localStorage.setItem(LIKES_KEY, JSON.stringify(likes)); } catch (e) { /* ignora */ }
+    paintLike();
+  }
+
+  els.like.addEventListener("click", function () {
+    var key = likeId(current);
+    if (sending[key]) return;
+    var on = !likes[key];
+    sending[key] = true;
+    setLike(key, on); // il cuore cambia subito; se l'invio fallisce torna com'era
+    window.fetch(cfg.likes.endpoint, { method: "POST", body: JSON.stringify({ id: key, liked: on }), keepalive: true })
+      .then(function (res) { if (!res.ok) throw new Error(res.status); })
+      .catch(function () { setLike(key, !on); })
+      .then(function () { delete sending[key]; });
   });
 
   // 50 px sotto il "Mi piace" solo se il racconto già scorre: se ci sta tutto, niente spazio in più e niente barra.
@@ -362,7 +379,7 @@
     els.rtitle.textContent = tr(titleKey(s));
     els.rbody.textContent = "";
     els.end.hidden = true; // compare quando il testo è arrivato
-    els.like.setAttribute("aria-pressed", likes[id] ? "true" : "false");
+    paintLike();
     // il testo sta nel file indicato da s.testo; finché non c'è, un avviso
     if (s.testo) loadText(s);
     else els.rbody.appendChild(make("p", "rb__placeholder", "rb.placeholder"));

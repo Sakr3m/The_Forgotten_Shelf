@@ -1,5 +1,5 @@
 {
-  "_nota": "Un racconto per voce. id = nome corto senza spazi (il titolo tradotto sta in js/i18n/ alla chiave rb.story.<id>); genere = psychological, romance, horror, elegy, thriller o surreal (la tag principale: colore e sottolineatura); tags = tag in più facoltative, es. legend; minuti = durata di lettura (null = non mostrarla); breve descrizione per le schede = chiave rb.desc.<id> in js/i18n/; testo = null finché non c'è (poi: il file da aprire, es. testi/cinere.json).",
+  "_nota": "Un racconto per voce. id = nome corto senza spazi (il titolo tradotto sta in js/i18n/ alla chiave rb.story.<id>); genere = psychological, romance, horror, elegy, thriller o surreal (la tag principale: colore e sottolineatura); tags = tag in più facoltative, es. legend; minuti = durata di lettura (null = non mostrarla); breve descrizione per le schede = chiave rb.desc.<id> in js/i18n/; testo = null finché non c'è (poi: il file da aprire, es. testi/cinere.json). Un racconto nuovo va aggiunto anche a LIKE_IDS nel Worker (rb-<id>), o il suo mi piace viene rifiutato.",
   "racconti": [
     {
       "id": "witness",
