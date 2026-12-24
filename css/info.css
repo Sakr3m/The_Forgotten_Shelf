@@ -170,4 +170,5 @@ body:lang(ko) .info-tip, body:lang(ko) .info-pop {
   font-family: var(--btn-font), var(--serif);
   font-style: normal;
   font-weight: 600;
+  font-size: 1.04167vw; /* 20 px: i font di queste lingue sono al 75%, così si vedono 15 px come nelle altre */
 }

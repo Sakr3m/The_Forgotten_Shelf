@@ -326,7 +326,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__rulebox .sizebar__range { width: calc(260 * var(--v)); margin: calc(5 * var(--v)) auto 0; }
 .mg__rulet { margin: 0; font-size: calc(20 * var(--v)); line-height: calc(30 * var(--v)); color: var(--t-bright); }
 .mg__rulet .mg__rulev { font-style: italic; color: var(--t-text); margin-left: calc(10 * var(--v)); }
-.mg__code { display: block; box-sizing: border-box; width: calc(260 * var(--v)); height: calc(50 * var(--v)); margin: calc(15 * var(--v)) auto 0; border: 2px solid var(--t-edge); background: transparent; color: var(--t-bright); font: 700 calc(20 * var(--v)) / 1 "Cormorant Garamond", var(--serif); letter-spacing: 0.1em; text-align: center; }
+.mg__code { display: block; box-sizing: border-box; width: calc(300 * var(--v)); height: calc(50 * var(--v)); margin: calc(15 * var(--v)) auto 0; border: 2px solid var(--t-edge); background: transparent; color: var(--t-bright); font: 700 calc(20 * var(--v)) / 1 "Cormorant Garamond", var(--serif); letter-spacing: 0.1em; text-align: center; }
 .mg__code:focus-visible { outline: none; border-color: var(--t-light); }
 .mg__opts .mg__rulesbtn[aria-pressed="false"] { opacity: 0.55; }
 .mg__opt-title:has(+ .mg__look) { transition: opacity 0.25s ease; }
@@ -635,3 +635,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
 #mg-t-style.is-back { opacity: 0.15; }
 /* tra il pallino e il ventaglio un appoggio invisibile: il mouse può attraversare il vuoto senza che si richiuda */
 .mg__artfan.is-open::before { content: ""; position: absolute; pointer-events: auto; top: calc(-70 * var(--v)); left: calc(var(--dir) * 60 * var(--v) - 15 * var(--v)); width: calc(75 * var(--v)); height: calc(190 * var(--v)); }
+
+/* giapponese, cinese e coreano non hanno un vero corsivo: restano dritti, come nelle altre pagine */
+.mg__value:lang(ja), .mg__value:lang(zh), .mg__value:lang(ko),
+.mg__rulet .mg__rulev:lang(ja), .mg__rulet .mg__rulev:lang(zh), .mg__rulet .mg__rulev:lang(ko) { font-style: normal; }
+.mg__note:lang(ja), .mg__note:lang(zh), .mg__note:lang(ko) { font-style: normal; }
