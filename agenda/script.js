@@ -368,7 +368,7 @@
     zBtn.setAttribute("aria-pressed", prefs.zm ? "true" : "false");
     zBtn.setAttribute("aria-label", t(prefs.zm ? "ag.zoomOn" : "ag.zoomOff"));
     zName.textContent = t(prefs.zm ? "ag.zoomOn" : "ag.zoomOff");
-    lookName.textContent = t("rb.textSize") + " " + zoomText(prefs.zoom) + " - " + t(prefs.flip ? "ag.styleToLeft" : "ag.styleToRight"); // come in Racconti brevi: dove andrà premendo la freccia
+    lookName.textContent = t(prefs.zoom === "1" ? "rb.fontSmall" : "rb.fontBig") + " - " + t(prefs.flip ? "ag.styleToLeft" : "ag.styleToRight"); // come in Racconti brevi: dove andrà premendo la freccia
   }
 
   // ---------- Modalità zoom ----------

@@ -677,13 +677,14 @@
   width: 3.125vw;
 }
 
-/* le tre scelte: pallini da 40 px nascosti dietro a quello grande */
+/* le tre scelte: pallini da 50 px nascosti dietro a quello grande */
 .rb__size {
   position: absolute;
-  top: 0.26042vw;
-  left: 0.26042vw;
-  width: 2.08333vw;
-  height: 2.08333vw;
+  top: 0;
+  left: 0;
+  width: 2.60417vw;
+  height: 2.60417vw;
+  box-sizing: border-box;
   padding: 0;
   display: flex;
   align-items: center;

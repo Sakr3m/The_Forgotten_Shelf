@@ -20,7 +20,7 @@ window.TFS_I18N.strings["es-419"] = {
   "rb.intro": "Siempre pensé que la grandeza de una historia no se mide en páginas. Ninguna de estas historias me pidió un libro entero para ser contada: llegaron pequeñas, ocuparon el espacio de una respiración y ahí dentro pusieron todo.",
   "rb.viewCards": "Tarjetas",
   "rb.placeholder": "El texto de este cuento llegará pronto.",
-  "rb.listToRight": "Lista de cuentos a la derecha",
-  "rb.listToLeft": "Lista de cuentos a la izquierda",
+  "rb.listToRight": "Lista a la derecha",
+  "rb.listToLeft": "Lista a la izquierda",
   "mm.balloons": "Globos",
 };

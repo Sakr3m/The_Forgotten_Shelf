@@ -490,10 +490,11 @@ body[data-theme="parchment"] {
 
 .ag__size {
   position: absolute;
-  top: calc(5 * var(--v));
-  left: calc(5 * var(--v));
-  width: calc(40 * var(--v));
-  height: calc(40 * var(--v));
+  top: 0;
+  left: 0;
+  width: calc(50 * var(--v));
+  height: calc(50 * var(--v));
+  box-sizing: border-box;
   padding: 0;
   display: flex;
   align-items: center;

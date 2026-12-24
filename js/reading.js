@@ -133,7 +133,7 @@
       var name = id("look-name");
       if (name) {
         name.removeAttribute("data-i18n");
-        name.textContent = (o.look ? o.look() : tr("rb.textSize") + " " + zoomText(zoom)) + " - " + (o.extra ? o.extra() + " - " : "") +
+        name.textContent = (o.look ? o.look() : tr(zoom === "1" ? "rb.fontSmall" : "rb.fontBig")) + " - " + (o.extra ? o.extra() + " - " : "") +
           tr(o.ui.classList.contains("is-flipped") ? o.sideKeys.toLeft : o.sideKeys.toRight);
       }
       // sotto la modalità di lettura: lo stato dell'interruttore
