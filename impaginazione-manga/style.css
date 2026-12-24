@@ -55,7 +55,7 @@
 .im__title, .im__value { margin: 0; font-size: 1.04167vw; line-height: 1.5625vw; white-space: nowrap; color: var(--t-bright); }
 .im__title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
 .im__value { display: flex; justify-content: center; font-style: italic; color: var(--t-text); height: 1.51042vw; margin-top: 0.625vw; }
-.im__big + .im__title { margin-top: 1.14583vw; }
+.im__big + .im__title, #im-page-main > .im__title:first-child { margin-top: 1.14583vw; }
 .im__pals { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.60417vw; margin-top: 1.35417vw; }
 /* "Pagina X / X" con le freccette ai lati: ‹ › cambiano tavola, « » (più esterne) la spostano.
    La fila non si specchia con lo scambio dei lati: "indietro" resta sempre a sinistra */
