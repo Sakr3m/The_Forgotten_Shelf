@@ -36,7 +36,6 @@ window.TFS_BOOK = function (o) {
   var heading = 0;    // apertura verso cui sta andando il foglio
   var jump = false;   // si sta andando al segnalibro di un altro capitolo
   var ribbon = document.getElementById("bk-mark");
-  var add = document.getElementById("bk-add");
   var ask = document.getElementById("bk-ask"); // "sposto il segnalibro?"
   var pending = null; // segnalibro in attesa di conferma
   var marks = {};
@@ -231,20 +230,46 @@ window.TFS_BOOK = function (o) {
 
   /* ---------- contenuto delle pagine ---------- */
 
-  function textPage(number) { // numero da 1
+  // i pallini piccoli di ogni pagina numerata: disegni nel riquadro 24×24
+  var ICONS = {
+    add: '<path d="M12 5v14M5 12h14"/>',
+    first: '<path d="M7.500 8L12.500 4V20M8 20h9"/>',
+    cover: '<path d="M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2zM5 19a2 2 0 0 1 2-2h12M12 6.500l2.500 3.500-2.500 3.500-2.500-3.500z"/>'
+  };
+  function dot(className, icon, key) {
+    var b = el("button", className);
+    b.type = "button";
+    b.setAttribute("data-i18n-label", key);
+    b.setAttribute("aria-label", tr(key));
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[icon] + "</svg>";
+    return b;
+  }
+
+  // numero da 1. Dopo l'ultima pagina scritta ce n'è una bianca, se serve a chiudere il foglio: ha numero e pallini anche lei
+  function textPage(number) {
+    var left = number % 2 === 1;
+    var side = left ? " is-left" : " is-right";
     var node = el("div", "bk__page");
     var part = pages[number - 1];
-    if (!part) return node; // pagina bianca in fondo
-    var lang = textLang();
-    var text = el("div", "bk__text");
-    text.lang = lang;
-    part.forEach(function (p) { text.appendChild(piece(p, lang)); });
-    node.appendChild(text);
+    if (!pages.length) return node;
+    if (part) {
+      var lang = textLang();
+      var text = el("div", "bk__text");
+      text.lang = lang;
+      part.forEach(function (p) { text.appendChild(piece(p, lang)); });
+      node.appendChild(text);
+    }
     node.appendChild(el("p", "bk__folio", String(number)));
+    // ai lati del numero: verso la costola si torna al frontespizio, verso il bordo alla copertina
+    node.appendChild(dot("bk__nav bk__nav--first" + side, "first", "bk.first"));
+    node.appendChild(dot("bk__nav bk__nav--cover" + side, "cover", "bk.cover"));
     if (marked() === number) {
-      var left = number % 2 === 1;
       node.appendChild(pageRibbon(number));
       node.appendChild(ribbons.removeButton(left)); // la X alla base
+    } else {
+      var add = dot("bk__add" + side, "add", "bk.markAdd"); // il "+", in alto verso la costola
+      add.setAttribute("data-page", String(number));
+      node.appendChild(add);
     }
     return node;
   }
@@ -277,10 +302,12 @@ window.TFS_BOOK = function (o) {
   /* ---------- segnalibro ---------- */
 
   function spreadOf(number) { return Math.floor((number + 1) / 2) + 1; } // apertura in cui sta la pagina
-  // la pagina che contiene il punto segnato (con la lingua e la finestra di adesso)
-  function pageOf(at) {
+  // la pagina che contiene il punto segnato (con la lingua e la finestra di adesso). `blank`: è la pagina bianca in
+  // fondo; se con questa finestra non c'è, vale l'ultima scritta
+  function pageOf(mark) {
+    if (mark.blank && pages.length % 2) return pages.length + 1;
     for (var n = pages.length - 1; n >= 0; n--) {
-      if (pages[n][0] && pages[n][0].at <= at + 1e-6) return n + 1;
+      if (pages[n][0] && pages[n][0].at <= mark.at + 1e-6) return n + 1;
     }
     return pages.length ? 1 : 0;
   }
@@ -288,7 +315,7 @@ window.TFS_BOOK = function (o) {
   // la pagina segnata, se è di questo capitolo (0 = nessuna)
   function marked() {
     var keys = o.current(), mark = myMarks()[keys[0]];
-    return mark && mark.chapter === keys[1] ? pageOf(mark.at) : 0;
+    return mark && mark.chapter === keys[1] ? pageOf(mark) : 0;
   }
 
   // il segnalibro fa parte della pagina, come le scritte: c'è già quando la pagina compare, e gira con lei
@@ -312,7 +339,7 @@ window.TFS_BOOK = function (o) {
       var order = Object.keys(FILES[keys[0]] || {});
       left = s > 0 && order.indexOf(mark.chapter) < order.indexOf(keys[1]);
     } else if (mark && s > 0) {
-      var number = pageOf(mark.at);
+      var number = pageOf(mark);
       if (number) {
         seen = s <= last() && open.indexOf(spreadOf(number)) >= 0;
         left = s > spreadOf(number);
@@ -321,8 +348,6 @@ window.TFS_BOOK = function (o) {
     ribbon.hidden = !mark || seen;
     ribbon.classList.toggle("is-left", left);
     ribbons.stubs(ribbon);
-    // il "+" sta su ogni pagina di destra col testo, tranne quella che ha già il segnalibro
-    add.hidden = !(s > 1 && s <= last() && pages[2 * s - 3] && marked() !== 2 * s - 2);
   }
 
   function saveMarks() {
@@ -331,19 +356,21 @@ window.TFS_BOOK = function (o) {
 
   function goToMark() {
     var mark = myMarks()[o.current()[0]];
-    var number = mark ? pageOf(mark.at) : 0;
+    var number = mark ? pageOf(mark) : 0;
     if (number) go(spreadOf(number));
   }
 
-  add.addEventListener("click", function (e) {
-    e.stopPropagation(); // non deve voltare pagina
-    var part = pages[2 * pos - 3];
-    if (busy || !part) return;
+  // il "+" di una pagina
+  function placeHere(number, focus) {
+    var part = pages[number - 1];
+    if (busy) return;
     var keys = o.current();
-    pending = { lang: markLang(), book: keys[0], mark: { chapter: keys[1], at: part[0].at } };
+    var mark = { chapter: keys[1], at: part ? part[0].at : 1e9 };
+    if (!part) mark.blank = true;
+    pending = { lang: markLang(), book: keys[0], mark: mark };
     if (myMarks()[keys[0]] && ask.showModal) confirm("bk.markAsk", "bk.markYes"); // c'è già altrove: si chiede
-    else putMark(e.detail === 0);
-  });
+    else putMark(focus);
+  }
 
   // la stessa domanda per spostare il segnalibro e per toglierlo: cambiano le parole
   function confirm(question, yes) {
@@ -373,7 +400,7 @@ window.TFS_BOOK = function (o) {
     (marks[pending.lang] || (marks[pending.lang] = {}))[pending.book] = pending.mark;
     saveMarks();
     show(pos);
-    if (focus) rightSlot.querySelector(".bk__ribbon").focus();
+    if (focus) book.querySelector("#bk-left .bk__ribbon, #bk-right .bk__ribbon").focus();
   }
 
   ask.addEventListener("close", function () {
@@ -489,7 +516,6 @@ window.TFS_BOOK = function (o) {
     }
 
     busy = true;
-    add.hidden = true;
     var chapter = loaded;
     turning = anims;
     // si parte quando il foglio è già disegnato, se no i primi istanti saltano
@@ -530,7 +556,7 @@ window.TFS_BOOK = function (o) {
     if (high > last() && !board) { show(next); return; }
     var front = rightOf(low);
     var behind = board ? rearBoard.cloneNode(true) : leftOf(high);
-    if (behind.querySelector) Array.prototype.forEach.call(behind.querySelectorAll("button:not(.bk__ribbon):not(.bk__knob), [id]"), function (n) { n.remove(); });
+    if (behind.querySelector) Array.prototype.forEach.call(behind.querySelectorAll("button:not(.bk__ribbon):not(.bk__knob):not(.bk__add):not(.bk__nav), [id]"), function (n) { n.remove(); });
 
     if (board) {
       // l'ultima pagina gira insieme al piatto posteriore
@@ -553,6 +579,12 @@ window.TFS_BOOK = function (o) {
     if (!o.active() || e.target.closest(".bk__tools")) return;
     if (e.target.closest(".bk__knob")) { askRemove(); return; } // la X
     if (e.target.closest(".bk__ribbon")) { askRemove(); return; } // si può premere solo la parte che sporge (il resto sta sotto)
+    var dotted = e.target.closest(".bk__add, .bk__nav");
+    if (dotted) {
+      if (dotted.classList.contains("bk__add")) placeHere(Number(dotted.getAttribute("data-page")), e.detail === 0);
+      else go(dotted.classList.contains("bk__nav--first") ? 1 : 0);
+      return;
+    }
     var forward;
     if (!pos) forward = true;
     else if (pos > last()) forward = false;

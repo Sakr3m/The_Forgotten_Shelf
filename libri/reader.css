@@ -205,13 +205,14 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__shade--right { background: linear-gradient(270deg, rgba(0, 0, 0, 0.22), transparent); }
 
 /* ---------- segnalibro ---------- */
-/* il "+" nel margine alto della pagina di destra (il testo comincia 40 px sotto il bordo) */
-.bk__add {
+/* I pallini piccoli di ogni pagina: il "+" del segnalibro in alto verso la costola, a 10 px da tutti e due i lati, e ai
+   lati del numero quelli che tornano al frontespizio e alla copertina. Si vedono appena, per non disturbare */
+.bk__add,
+.bk__nav {
   position: absolute;
-  top: 0.26042vw;   /* 5 px */
-  left: 0.52083vw;  /* 10 px a destra della costola */
-  width: 1.5625vw;  /* 30 px */
-  height: 1.5625vw;
+  z-index: 2;        /* sopra il pulsante che volta pagina */
+  width: 1.30208vw;  /* 25 px */
+  height: 1.30208vw;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -221,14 +222,25 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   background: none;
   border: 2px solid currentColor;
   border-radius: 50%;
-  opacity: 0.45;
+  opacity: 0.3;
   cursor: pointer;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: opacity 0.25s ease;
 }
-.bk__add[hidden][hidden] { display: none; }
 .bk__add:hover,
-.bk__add:focus-visible { opacity: 1; transform: scale(1.08); }
-.bk__add svg { width: 0.78125vw; height: 0.78125vw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.bk__add:focus-visible,
+.bk__nav:hover,
+.bk__nav:focus-visible { opacity: 1; }
+.bk__add svg,
+.bk__nav svg { width: 0.78125vw; height: 0.78125vw; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.bk__add { top: 0.52083vw; }
+.bk__add.is-left { right: 0.52083vw; }
+.bk__add.is-right { left: 0.52083vw; }
+.bk__nav { bottom: 1.17188vw; }
+/* 20 px dal centro della pagina; verso la costola "prima pagina", verso il bordo "copertina" */
+.bk__nav--first.is-left,
+.bk__nav--cover.is-right { left: calc(50% + 1.04167vw); }
+.bk__nav--cover.is-left,
+.bk__nav--first.is-right { right: calc(50% + 1.04167vw); }
 
 /* Il nastro: del colore della copertina, con il filetto dei fregi in forma e colore a scelta (ribbons.js).
    .bk__ribbon sta dentro la pagina segnata (come le scritte, gira con lei); .bk__mark è la sola punta che sporge quando
