@@ -157,6 +157,11 @@
   --edge-dark: #25252c;
 }
 
+/* carta già fusa con la sua grana (reader.js): stesso aspetto, senza rifare il conto mentre il foglio gira */
+.bk__book.is-baked { --grain: var(--tile-white); --paper-blend: normal; }
+.bk__book.is-baked[data-paper="old"] { --grain: var(--tile-old); --paper-blend: multiply, soft-light, normal, multiply, normal; }
+.bk__book.is-baked[data-paper="dark"] { --grain: linear-gradient(transparent, transparent); }
+
 /* Estetica di ogni libro: basta ridefinire i colori (e, se serve, fregio e angoli) con il suo data-cover.
    "custode" per ora usa quella di base: la sua copertina è ancora da decidere. */
 
@@ -381,7 +386,7 @@
 .bk__leaf {
   color: var(--ink);
   background: var(--stain), var(--grain), var(--paper);
-  background-blend-mode: multiply, soft-light, normal;
+  background-blend-mode: var(--paper-blend, multiply, soft-light, normal);
 }
 
 .bk__inside {

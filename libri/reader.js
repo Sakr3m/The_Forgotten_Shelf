@@ -447,14 +447,15 @@ window.TFS_BOOK = function (o) {
 
   /* ---------- sfogliare ---------- */
 
-  function show(next) {
+  // a giro finito una delle due pagine c'è già (messa sotto il foglio prima di partire): non si ridisegna
+  function show(next, keep) {
     pos = next;
     var back = pos > last();
     var open = pos > 0;
     if (open) {
       var s = Math.min(pos, last());
-      fill(leftSlot, leftOf(s));
-      fill(rightSlot, rightOf(s));
+      if (keep !== leftSlot) fill(leftSlot, leftOf(s));
+      if (keep !== rightSlot) fill(rightSlot, rightOf(s));
     }
     book.classList.toggle("is-open", open);
     book.classList.toggle("is-back", back);
@@ -467,7 +468,7 @@ window.TFS_BOOK = function (o) {
     buttons.rear.tabIndex = back ? 0 : -1;
   }
 
-  var STRIPS = 12;  // il foglio è fatto di strisce incernierate, così girando si piega
+  var STRIPS = 8;   // il foglio è fatto di strisce incernierate, così girando si piega (ognuna è una copia delle due pagine: poche = più fluido)
   var BEND = 55;    // gradi di cui il bordo resta indietro a metà giro
   var SAMPLES = 36;
 
@@ -562,7 +563,9 @@ window.TFS_BOOK = function (o) {
     if (next < 0 || next > last() + 1) return;
     if (busy) { // clic ravvicinati: il foglio in volo si affretta e il prossimo parte subito dopo
       queued = next;
-      (turning || []).forEach(function (x) { x.playbackRate = 2.5; });
+      (turning || []).forEach(function (x) {
+        if (x.updatePlaybackRate) x.updatePlaybackRate(2.5); else x.playbackRate = 2.5; // accelera senza fare uno scatto
+      });
       return;
     }
     if (next === pos) return;
@@ -591,7 +594,7 @@ window.TFS_BOOK = function (o) {
       if (forward) fill(rightSlot, rightOf(next)); // sotto il foglio c'è già la pagina nuova
       else fill(leftSlot, leftOf(next));
       placeMark(forward ? [low, high] : [high, low]);
-      sheet(front, behind, false, forward, function () { show(next); });
+      sheet(front, behind, false, forward, function () { show(next, forward ? rightSlot : leftSlot); });
     }
   }
 
@@ -709,10 +712,30 @@ window.TFS_BOOK = function (o) {
       try {
         canvas.getContext("2d").drawImage(img, 0, 0, 240, 240);
         book.style.setProperty("--leather", 'url("' + canvas.toDataURL("image/png") + '")');
+        bakePaper(canvas);
       } catch (e) { /* resta il disegno */ }
     };
     img.src = source;
   })();
+
+  // anche la fusione tra grana e colore della carta si rifarebbe su ogni copia del foglio che gira:
+  // si fonde una volta sola, un'immagine per tipo di carta (quella nera non ha grana)
+  function bakePaper(grain) {
+    var was = book.getAttribute("data-paper");
+    ["white", "old"].forEach(function (name) {
+      var tile = document.createElement("canvas");
+      tile.width = tile.height = 240;
+      var pen = tile.getContext("2d");
+      book.setAttribute("data-paper", name);
+      pen.fillStyle = getComputedStyle(book).getPropertyValue("--paper").trim();
+      pen.fillRect(0, 0, 240, 240);
+      pen.globalCompositeOperation = "soft-light";
+      pen.drawImage(grain, 0, 0);
+      book.style.setProperty("--tile-" + name, 'url("' + tile.toDataURL("image/png") + '")');
+    });
+    if (was) book.setAttribute("data-paper", was); else book.removeAttribute("data-paper");
+    book.classList.add("is-baked");
+  }
 
   refresh();
 

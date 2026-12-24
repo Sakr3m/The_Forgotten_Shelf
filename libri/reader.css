@@ -177,7 +177,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   width: 100%;
   color: var(--ink);
   background: var(--stain), var(--grain), var(--paper);
-  background-blend-mode: multiply, soft-light, normal;
+  background-blend-mode: var(--paper-blend, multiply, soft-light, normal);
   box-shadow: inset 2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45);
 }
 .bk__face--back .bk__wrap { box-shadow: inset -2.08333vw 0 2.60417vw -1.04167vw rgba(0, 0, 0, 0.45); }
