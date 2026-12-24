@@ -1,12 +1,21 @@
 /* Il segnalibro: forme, colori, opacità. Il pallino col segnalibro è un interruttore: acceso, mostra le scelte
    dalla parte opposta, al posto della lista dei libri (#bk-mk).
-   I disegni sono in px di progetto (schermo di 1920): largo 20, con la punta che sporge in alto (y = 0). */
+   I disegni sono in px di progetto (schermo di 1920): largo 20, con la cima in alto (y = 0); il bordo del libro sta a y = 50. */
 
 window.TFS_RIBBONS = function (book) {
   var KEY = "tfs.bk.markStyle";
   var OPEN_KEY = "tfs.bk.markOpen"; // l'interruttore resta com'era anche ricaricando la pagina
-  var SHAPES = ["plain", "tail", "tip", "waves", "arch", "chamfer", "slant", "battle", "lines", "film", "stitch", "calendar",
-    "flame", "three", "corner", "studs", "eye", "portal", "fold", "point", "pen", "cross", "voidstar", "heart", "twin", "chain", "blade", "cord"];
+  // in ordine di lista, a file di quattro: essenziali, tagli, nastri lavorati, motivi, bottega, oggetti, fantasia
+  var SHAPES = ["plain", "tip", "tail", "arch",
+    "chamfer", "slant", "three", "battle",
+    "twin", "lines", "stitch", "waves",
+    "fold", "calendar", "film", "eye",
+    "point", "corner", "studs", "cord",
+    "pen", "chain", "blade", "cross",
+    "heart", "flame", "portal", "voidstar"];
+  // quanto sporge dal libro ogni forma: solo il suo fregio (chi ha solo un taglio in cima sporge di 20)
+  var OUT = { waves: 25, cord: 25, flame: 30, eye: 35, portal: 35, fold: 35, calendar: 40, point: 40, heart: 40,
+    pen: 45, cross: 45, voidstar: 50, blade: 50 };
   // "cover" è il colore del libro (quello di partenza), poi le tinte del sito; ogni altro colore si prende dalla barra
   var COLOURS = { cover: "#2b1a4a", gold: "#c9a227", bronze: "#8c5a2b", ivory: "#e4d3a8" };
   // le tappe della barra, dal bianco al nero; ogni tratto è lungo 100
@@ -132,18 +141,22 @@ window.TFS_RIBBONS = function (book) {
     }
   };
 
-  // un nastro lungo `length`; `cut`: se ne vede solo la punta (il resto continua dentro il libro)
-  function svg(length, cut) {
-    return '<svg class="bk__shape" viewBox="0 0 20 ' + length + '" aria-hidden="true">' + DRAW[choice.shape](cut ? length + 60 : length) + "</svg>";
+  // un nastro lungo `length`; `cut`: se ne vede solo la punta (il resto continua dentro il libro).
+  // `seated`: è nel libro, quindi scende finché fuori resta solo il fregio (il fondo, con la X, non si muove)
+  function svg(length, cut, seated) {
+    var down = seated ? 50 - (OUT[choice.shape] || 20) : 0;
+    var art = DRAW[choice.shape]((cut ? length + 60 : length) - down);
+    if (down) art = '<g transform="translate(0 ' + down + ')">' + art + "</g>";
+    return '<svg class="bk__shape" viewBox="0 0 20 ' + length + '" aria-hidden="true">' + art + "</svg>";
   }
 
   // il segnalibro dentro la pagina
   function paint(button) {
     var tall = Math.round(book.offsetHeight * 1920 / window.innerWidth) - 32.5; // 737,5 px col libro alto 770
-    button.innerHTML = svg(Math.max(200, tall));
+    button.innerHTML = svg(Math.max(200, tall), false, true);
   }
   // la punta che sporge quando la pagina è altrove
-  function stubs(mark) { mark.innerHTML = svg(60, true); }
+  function stubs(mark) { mark.innerHTML = svg(60, true, true); }
 
   /* ---------- la X alla base: si vede solo col mouse sopra il nastro ---------- */
 
