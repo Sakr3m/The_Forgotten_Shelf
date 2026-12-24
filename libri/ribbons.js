@@ -29,7 +29,7 @@ window.TFS_RIBBONS = function (book) {
     }
     return best;
   }
-  var choice = { shape: "tail", colour: "cover", opacity: "100" };
+  var choice = { shape: "plain", colour: "cover", opacity: "100" };
   try {
     var saved = JSON.parse(window.localStorage.getItem(KEY)) || {};
     if (SHAPES.indexOf(saved.shape) >= 0) choice.shape = saved.shape;
