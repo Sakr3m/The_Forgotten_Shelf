@@ -12,22 +12,22 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261229zlabf">
-  <link rel="stylesheet" href="../css/base.css?v=20261229zlabf">
-  <link rel="stylesheet" href="../css/home.css?v=20261229zlabf">
-  <link rel="stylesheet" href="../css/lang.css?v=20261229zlabf">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261229zlabf">
-  <link rel="stylesheet" href="../css/info.css?v=20261229zlabf">
-  <link rel="stylesheet" href="../css/footer.css?v=20261229zlabf">
-  <link rel="stylesheet" href="../css/music.css?v=20261229zlabf">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261229zlabf">
-  <link rel="stylesheet" href="../css/steam.css?v=20261229zlabf">
-  <link rel="stylesheet" href="../css/page.css?v=20261229zlabf">
-  <link rel="stylesheet" href="style.css?v=20261229zlabf">
-  <link rel="stylesheet" href="reader.css?v=20261229zlabf">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261229zlabg">
+  <link rel="stylesheet" href="../css/base.css?v=20261229zlabg">
+  <link rel="stylesheet" href="../css/home.css?v=20261229zlabg">
+  <link rel="stylesheet" href="../css/lang.css?v=20261229zlabg">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261229zlabg">
+  <link rel="stylesheet" href="../css/info.css?v=20261229zlabg">
+  <link rel="stylesheet" href="../css/footer.css?v=20261229zlabg">
+  <link rel="stylesheet" href="../css/music.css?v=20261229zlabg">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261229zlabg">
+  <link rel="stylesheet" href="../css/steam.css?v=20261229zlabg">
+  <link rel="stylesheet" href="../css/page.css?v=20261229zlabg">
+  <link rel="stylesheet" href="style.css?v=20261229zlabg">
+  <link rel="stylesheet" href="reader.css?v=20261229zlabg">
 </head>
 <body data-shell="game" data-theme="white">
-  <script src="../js/shell.js?v=20261229zlabf"></script>
+  <script src="../js/shell.js?v=20261229zlabg"></script>
 
   <main class="scene page bk" id="page">
     <!-- Titolo solo per i lettori di schermo e per la scheda del browser (js/page.js): sulla pagina non si vede -->
@@ -49,6 +49,20 @@
       <aside class="bk__panel" id="bk-panel">
         <div class="bk__plist" id="bk-plist"></div>
       </aside>
+      <!-- Opzioni del segnalibro: al posto della lista dei libri finché il pallino col segnalibro è acceso (ribbons.js) -->
+      <div class="bk__mk" id="bk-mk" hidden>
+        <p class="bk__opt-title" id="bk-mk-shape-title" data-i18n="bk.titleTexture">Texture</p>
+        <div class="bk__grid" id="bk-mk-shape" role="radiogroup" aria-labelledby="bk-mk-shape-title"></div>
+        <p class="bk__opt-value" id="bk-mk-shape-name"></p>
+        <div class="bk__rule"></div>
+        <p class="bk__opt-title" id="bk-mk-colour-title" data-i18n="bk.titleColour">Color</p>
+        <div class="bk__grid" id="bk-mk-colour" role="radiogroup" aria-labelledby="bk-mk-colour-title"></div>
+        <p class="bk__opt-value" id="bk-mk-colour-name"></p>
+        <div class="bk__rule"></div>
+        <p class="bk__opt-title" data-i18n="bk.titleOpacity">Opacity</p>
+        <input class="bk__range" id="bk-mk-range" type="range" min="10" max="100" step="1" data-i18n-label="bk.markOpacity" aria-label="Bookmark opacity">
+        <p class="bk__opt-value" id="bk-mk-value"></p>
+      </div>
     </div>
 
     <!-- Il libro: compare dopo "Clicca per entrare" al posto della scritta. Si sfoglia cliccandolo (reader.js);
@@ -123,7 +137,6 @@
     <!-- Modalità lettura, sotto il selettore della lingua (come in Racconti brevi): per ora nasconde quello che sta attorno al libro,
          poi ingrandirà anche il libro -->
     <div class="bk__opts" id="bk-opts">
-      <div id="bk-main">
       <!-- Visualizzazione della lista dei libri: compatta (prima, la più vicina al libro) o completa. Si ricorda nel browser -->
       <p class="bk__opt-title" id="bk-views-title" data-i18n="rb.views">View</p>
       <div class="bk__pals bk__views" id="bk-views" role="radiogroup" aria-labelledby="bk-views-title">
@@ -143,8 +156,8 @@
             <button class="bk__sheet" type="button" role="radio" data-paper="dark" data-i18n-label="bk.paperDark"><span class="bk__swatch" data-paper="dark"></span></button>
           </div>
         </div>
-        <!-- segnalibro: trasforma la colonna nelle opzioni del segnalibro (#bk-mk, ribbons.js) -->
-        <button class="bk__pal bk__marker" type="button" id="bk-marker" aria-expanded="false" data-i18n-label="bk.markMenu" aria-label="Bookmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-5-4-5 4z"/></svg></button>
+        <!-- segnalibro: interruttore; acceso apre le opzioni del segnalibro al posto della lista (#bk-mk, ribbons.js) -->
+        <button class="bk__pal bk__marker" type="button" id="bk-marker" aria-pressed="false" data-i18n-label="bk.markMenu" aria-label="Bookmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-5-4-5 4z"/></svg></button>
         <!-- virgolette dei dialoghi: doppie linguette o caporali (in italiano di base i caporali); il pallino mostra quelle in uso -->
         <button class="bk__pal bk__quotes" type="button" id="bk-quotes" aria-pressed="false" data-i18n-label="bk.quotes"><svg class="bk__curly" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="5" cy="13.500" r="2.200"/><circle cx="10" cy="13.500" r="2.200"/><circle cx="14" cy="10.500" r="2.200"/><circle cx="19" cy="10.500" r="2.200"/></g><path d="M2.900 13.500C2.900 10.500 4 8.500 6.500 7.500M7.900 13.500C7.900 10.500 9 8.500 11.500 7.500M16.100 10.500c0 3-1.100 5-3.600 6M21.100 10.500c0 3-1.100 5-3.600 6"/></svg><svg class="bk__angle" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8l-3 4 3 4M10 8l-3 4 3 4M14 8l3 4-3 4M18 8l3 4-3 4"/></svg></button>
         <button class="bk__pal bk__side" type="button" id="bk-side" aria-describedby="bk-side-name"><svg class="bk__to-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="bk__to-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -157,26 +170,6 @@
       </div>
       <p class="bk__opt-value" id="bk-quiet-name"></p>
       <p class="bk__opt-value" id="bk-side-name" hidden></p>
-      </div>
-
-      <!-- Opzioni del segnalibro: al posto di quelle sopra finché non si ripreme il pallino (ribbons.js) -->
-      <div id="bk-mk" hidden>
-        <div class="bk__pals">
-          <button class="bk__pal bk__marker" type="button" id="bk-mk-back" aria-expanded="true" data-i18n-label="bk.markMenu" aria-label="Bookmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18l-5-4-5 4z"/></svg></button>
-        </div>
-        <div class="bk__rule"></div>
-        <p class="bk__opt-title" id="bk-mk-shape-title" data-i18n="bk.titleTexture">Texture</p>
-        <div class="bk__grid" id="bk-mk-shape" role="radiogroup" aria-labelledby="bk-mk-shape-title"></div>
-        <p class="bk__opt-value" id="bk-mk-shape-name"></p>
-        <div class="bk__rule"></div>
-        <p class="bk__opt-title" id="bk-mk-colour-title" data-i18n="bk.titleColour">Color</p>
-        <div class="bk__grid" id="bk-mk-colour" role="radiogroup" aria-labelledby="bk-mk-colour-title"></div>
-        <p class="bk__opt-value" id="bk-mk-colour-name"></p>
-        <div class="bk__rule"></div>
-        <p class="bk__opt-title" data-i18n="bk.titleOpacity">Opacity</p>
-        <input class="bk__range" id="bk-mk-range" type="range" min="10" max="100" step="1" data-i18n-label="bk.markOpacity" aria-label="Bookmark opacity">
-        <p class="bk__opt-value" id="bk-mk-value"></p>
-      </div>
     </div>
     <!-- Il segnalibro c'è già da un'altra parte: si chiede prima di spostarlo -->
     <dialog class="bk__ask" id="bk-ask" aria-labelledby="bk-ask-text">
@@ -190,21 +183,21 @@
     </dialog>
   </main>
 
-  <script src="../js/fonts.js?v=20261229zlabf"></script>
-  <script src="../js/transition.js?v=20261229zlabf"></script>
-  <script src="../js/i18n.js?v=20261229zlabf"></script>
-  <script src="../js/lang.js?v=20261229zlabf"></script>
-  <script src="../js/config.js?v=20261229zlabf"></script>
-  <script src="../js/device.js?v=20261229zlabf"></script>
-  <script src="../js/page.js?v=20261229zlabf"></script>
-  <script src="../js/round-links.js?v=20261229zlabf"></script>
-  <script src="../js/music.js?v=20261229zlabf"></script>
-  <script src="../js/overlay.js?v=20261229zlabf"></script>
-  <script src="../js/timeline.js?v=20261229zlabf"></script>
-  <script src="../js/steam.js?v=20261229zlabf"></script>
-  <script src="../js/reading.js?v=20261229zlabf"></script>
-  <script src="ribbons.js?v=20261229zlabf"></script>
-  <script src="reader.js?v=20261229zlabf"></script>
-  <script src="script.js?v=20261229zlabf"></script>
+  <script src="../js/fonts.js?v=20261229zlabg"></script>
+  <script src="../js/transition.js?v=20261229zlabg"></script>
+  <script src="../js/i18n.js?v=20261229zlabg"></script>
+  <script src="../js/lang.js?v=20261229zlabg"></script>
+  <script src="../js/config.js?v=20261229zlabg"></script>
+  <script src="../js/device.js?v=20261229zlabg"></script>
+  <script src="../js/page.js?v=20261229zlabg"></script>
+  <script src="../js/round-links.js?v=20261229zlabg"></script>
+  <script src="../js/music.js?v=20261229zlabg"></script>
+  <script src="../js/overlay.js?v=20261229zlabg"></script>
+  <script src="../js/timeline.js?v=20261229zlabg"></script>
+  <script src="../js/steam.js?v=20261229zlabg"></script>
+  <script src="../js/reading.js?v=20261229zlabg"></script>
+  <script src="ribbons.js?v=20261229zlabg"></script>
+  <script src="reader.js?v=20261229zlabg"></script>
+  <script src="script.js?v=20261229zlabg"></script>
 </body>
 </html>

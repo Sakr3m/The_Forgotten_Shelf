@@ -509,6 +509,7 @@
 .bk__pal:active { transform: scale(0.95); }
 
 .bk__quiet[aria-pressed="false"]:not(:hover):not(:focus-visible),
+.bk__marker[aria-pressed="false"]:not(:hover):not(:focus-visible),
 .bk__view[aria-checked="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
 .bk__view[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 /* Compatta e Completa vanno sempre dal centro verso il bordo, da entrambi i lati */
@@ -782,7 +783,7 @@
 .bk__sheet:hover, .bk__sheet:focus-visible { border-color: var(--t-light); outline: none; }
 
 /* l'interruttore dei lati è sempre acceso; l'ordine dei pallini va sempre dal centro verso il bordo */
-.bk__marker,
+.bk__marker[aria-pressed="true"],
 .bk__quotes,
 .bk__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 .bk__ui.is-flipped ~ .bk__opts .bk__look { flex-direction: row-reverse; }
@@ -810,16 +811,22 @@
 .bk__ui.is-flipped .bk__card { background: linear-gradient(to left, var(--genre-soft), rgba(0, 0, 0, 0) 92%); }
 .bk__ui.is-flipped .bk__card.is-on { background: linear-gradient(to left, var(--genre-soft), rgba(0, 0, 0, 0.15) 96%); box-shadow: inset -0.20833vw 0 0 var(--genre-text); }
 
-/* ---------- Opzioni del segnalibro: prendono il posto delle opzioni (pallino col segnalibro) ----------
-   File da 4 pallini da 50 px (350 px, quanto la colonna). Tutto finisce 50 px sopra i pulsanti in basso */
-#bk-mk { animation: bk-mk-in 0.3s ease; }
-#bk-main { animation: bk-mk-in 0.3s ease; }
+/* ---------- Opzioni del segnalibro: al posto della lista dei libri (pallino col segnalibro acceso) ----------
+   Colonna da 350 px come la lista, file da 4 pallini da 50 px */
+.bk__mk {
+  position: absolute;
+  left: 2.60417vw;
+  top: 8.95833vw; /* 172 px, come le opzioni */
+  width: 18.22917vw;
+  text-align: center;
+  animation: bk-mk-in 0.3s ease;
+}
+.bk__ui.is-flipped .bk__mk { left: 79.16667vw; }
 @keyframes bk-mk-in { from { opacity: 0; } }
-#bk-mk .bk__pals { margin-top: 0; }
-#bk-mk .bk__rule { margin: 0.78125vw 0; }
-#bk-mk .bk__opt-title { margin-bottom: 1.04167vw; }
+.bk__mk .bk__rule { margin: 0.78125vw 0; }
+.bk__mk .bk__opt-title { margin-bottom: 1.04167vw; }
 .bk__grid { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1.04167vw 2.60417vw; width: 18.22917vw; margin: 0 auto; }
-.bk__ui.is-flipped ~ .bk__opts .bk__grid { flex-direction: row-reverse; } /* chi è verso il centro resta verso il centro */
+.bk__ui.is-flipped .bk__grid { flex-direction: row-reverse; } /* chi è verso il centro resta verso il centro */
 .bk__choice[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 .bk__choice .bk__shape { width: 1.04167vw; height: 2.08333vw; }
 .bk__chip { width: 1.5625vw; height: 1.5625vw; box-sizing: border-box; border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 50%; }
@@ -832,7 +839,7 @@
   writing-mode: vertical-lr;
   direction: ltr;
   width: 1.04167vw;
-  height: 5.98958vw; /* 115 px */
+  height: 9.375vw; /* 180 px */
   margin: 0 auto;
   background: transparent;
   cursor: pointer;
@@ -842,4 +849,4 @@
 .bk__range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1.04167vw; height: 1.04167vw; margin-left: calc(1px - 0.52083vw); border: 2px solid var(--t-light); border-radius: 50%; background: #0d0c10; box-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.6); }
 .bk__range::-moz-range-thumb { box-sizing: border-box; width: 1.04167vw; height: 1.04167vw; border: 2px solid var(--t-light); border-radius: 50%; background: #0d0c10; box-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.6); }
 .bk__range:focus-visible { outline: 1px dashed var(--t-light); }
-@media (prefers-reduced-motion: reduce) { #bk-mk, #bk-main { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bk__mk { animation: none; } }

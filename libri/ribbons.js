@@ -1,5 +1,5 @@
-/* Il segnalibro: forme ("texture"), colori, opacità. Si scelgono nella colonna delle opzioni, che il pallino col segnalibro
-   trasforma temporaneamente nelle opzioni del segnalibro (#bk-mk).
+/* Il segnalibro: forme ("texture"), colori, opacità. Il pallino col segnalibro è un interruttore: acceso, mostra le scelte
+   dalla parte opposta, al posto della lista dei libri (#bk-mk).
    I disegni sono in px di progetto (schermo di 1920): largo 20, con la punta che sporge in alto (y = 0). */
 
 window.TFS_RIBBONS = function (book) {
@@ -76,13 +76,12 @@ window.TFS_RIBBONS = function (book) {
     return b;
   }
 
-  /* ---------- le opzioni del segnalibro nella colonna ---------- */
+  /* ---------- le opzioni del segnalibro al posto della lista ---------- */
 
   var redraw = function () {};
-  var main = document.getElementById("bk-main"); // le opzioni di sempre
-  var panel = document.getElementById("bk-mk");  // quelle del segnalibro, al loro posto
+  var list = [document.getElementById("bk-head"), document.getElementById("bk-panel")]; // titolo "Libri" e lista
+  var panel = document.getElementById("bk-mk");  // le opzioni del segnalibro, al loro posto
   var marker = document.getElementById("bk-marker");
-  var back = document.getElementById("bk-mk-back");
   var range = document.getElementById("bk-mk-range");
   var grids = { shape: document.getElementById("bk-mk-shape"), colour: document.getElementById("bk-mk-colour") };
 
@@ -151,18 +150,17 @@ window.TFS_RIBBONS = function (book) {
   }
 
   function toggle(open) {
-    main.hidden = open;
+    list.forEach(function (n) { n.hidden = open; });
     panel.hidden = !open;
-    marker.setAttribute("aria-expanded", String(open));
+    marker.setAttribute("aria-pressed", String(open));
     if (open) paintPanel();
   }
 
   fillGrid("shape");
   fillGrid("colour");
-  marker.addEventListener("click", function () { toggle(true); back.focus({ preventScroll: true }); });
-  back.addEventListener("click", function () { toggle(false); marker.focus({ preventScroll: true }); });
+  marker.addEventListener("click", function () { toggle(panel.hidden); });
   panel.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); back.click(); }
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); toggle(false); marker.focus({ preventScroll: true }); }
     else if (e.key === "ArrowLeft" || e.key === "ArrowRight") e.stopPropagation(); // sulla riga dell'opacità non sfogliano
   });
   range.addEventListener("input", function () {
