@@ -61,7 +61,6 @@ window.TFS_INFO_TIPS = [
   ["#mg-xform [data-do=\"right\"]", "mgxRight", true],
   ["#mg-xform [data-do=\"mirror\"]", "mgxMirror", true],
   ["#mg-xform [data-do=\"copy\"]", "mgxCopy", true],
-  ["#mg-xform [data-do=\"again\"]", "mgxAgain", true],
   ["#mg-xform [data-do=\"delete\"]", "mgxDelete", true],
   [".mg__rail [data-value=\"select\"]", "mgSelect", true],
   [".mg__rail [data-value=\"move\"]", "mgMove", true],

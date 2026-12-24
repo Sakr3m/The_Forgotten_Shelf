@@ -505,13 +505,13 @@ html:not(.fonts-loading) .mg__r .mg__l {
 /* la "i" sta da sola nell'angolo in basso a destra, a 50 px di nero dalla cornice come le colonne */
 /* sei righe a sinistra, centrate in altezza; a destra le righe stanno alla pari con la terza e la quarta */
 #mg-rail { top: calc(50% - 388 * var(--v)); transform: none; }
-#mg-rail-right { top: calc(50% - 104 * var(--v)); transform: none; gap: calc(85 * var(--v)); }
-/* con Seleziona la sua scheda parte 50 px sotto Annulla e Ripeti; Grandezza, Semina e i loro menu scendono sotto */
-#mg-rail-right:has(> .mg__xform:not([hidden])) { top: calc(50% - 288 * var(--v)); }
-#mg-rail-right:has(> .mg__xform:not([hidden])) :is(#mg-sizes, #mg-densities) { top: calc(460 * var(--v)); }
+/* a destra la sezione delle opzioni sta tra due righe, sotto Annulla e Ripeti e sopra Fine, centrata */
+#mg-rail-right { top: calc(50% - 55 * var(--v)); transform: none; }
+#mg-rail-right:has(> .mg__xform:not([hidden])) { top: calc(50% - 205 * var(--v)); } /* la scheda di Seleziona è di quattro righe */
 .mg__rail--top { top: calc(27px + 50 * var(--v)); transform: none; }
 /* una riga sottile tra una fila di pallini e l'altra */
-#mg-rail .mg__set + .mg__set::before, #mg-rail-right .mg__set + .mg__set::before, #mg-xform:not([hidden]) ~ .mg__set::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-27 * var(--v)); height: 2px;
+.mg__rail--top::after { content: ""; position: absolute; left: 0; right: 0; top: calc(115 * var(--v)); height: 2px; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
+#mg-rail .mg__set + .mg__set::before, .mg__rail--info .mg__set:has(> #mg-done)::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-27 * var(--v)); height: 2px;
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
 .mg__rail--info { gap: calc(50 * var(--v)); top: auto; bottom: calc(27px + 50 * var(--v)); transform: none; }
 .mg__pal .mg__thumb { width: 82%; height: 82%; display: block; pointer-events: none; filter: brightness(1.3) saturate(1.1); }
@@ -570,11 +570,10 @@ html:not(.fonts-loading) .mg__r .mg__l {
 #mg-sizes { right: calc(165 * var(--v)); top: calc(25 * var(--v)); transform: translateY(-50%); }
 #mg-densities { right: calc(165 * var(--v)); top: calc(25 * var(--v)); transform: translateY(-50%); grid-template-columns: repeat(4, calc(100 * var(--v))); }
 .mg__dots path { stroke-width: 2.6; }
-/* i comandi per trasformare quello che è scelto: due per riga nella colonna di destra, al posto di Grandezza e Semina */
+/* i comandi per trasformare quello che è scelto: due per riga nella colonna di destra */
 .mg__xform { position: relative; display: grid; grid-template-columns: repeat(2, calc(50 * var(--v))); justify-content: center; gap: calc(50 * var(--v)); width: calc(150 * var(--v)); }
 .mg__xform[hidden] { display: none; }
-/* con la scheda del luogo le righe sono cinque: il pennello lascia il posto */
-.mg__xform:has(> #mg-cardbtn:not([hidden])) + .mg__set { display: none; }
+.mg__set[hidden] { display: none; }
 .mg__xform .mg__pal:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
 /* il cerchio del pennello sotto il mouse */
 .mg__ring { position: absolute; left: 0; top: 0; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45); pointer-events: none; box-sizing: border-box; }
@@ -647,3 +646,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__value:lang(ja), .mg__value:lang(zh), .mg__value:lang(ko),
 .mg__rulet .mg__rulev:lang(ja), .mg__rulet .mg__rulev:lang(zh), .mg__rulet .mg__rulev:lang(ko) { font-style: normal; }
 .mg__note:lang(ja), .mg__note:lang(zh), .mg__note:lang(ko) { font-style: normal; }
+
+/* la rosa dei venti spenta è spenta davvero, anche col mouse sopra */
+#mg-rose[aria-pressed="false"], #mg-compass[aria-pressed="false"] { opacity: 0.35; color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); box-shadow: none; }
+#mg-rose[aria-pressed="false"] svg { opacity: 1; }

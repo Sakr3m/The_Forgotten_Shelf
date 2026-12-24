@@ -429,6 +429,13 @@
         if (on && named) label.textContent = nameOf(b);
       });
     });
+    // a destra compaiono solo le opzioni che lo strumento in mano usa davvero
+    var tool = opts.tool, stamp = M.STAMPS.indexOf(tool) >= 0;
+    var sized = stamp || tool === "erase" || tool === "land" || tool === "sea" || tool === "realm" || !!GROUNDS[tool] || WATERS[tool] !== undefined;
+    var seeded = !!(SEEDS && SEEDS[tool]);
+    document.getElementById("mg-sizebtn").hidden = !sized;
+    document.getElementById("mg-density").hidden = !seeded;
+    document.getElementById("mg-brushrow").hidden = !sized && !seeded;
     // il pallino degli elementi mostra quello scelto
     var chosen = document.querySelector('#mg-fly [data-value="' + opts.tool + '"]');
     addBtn.innerHTML = chosen ? chosen.firstElementChild.outerHTML : addIcon;

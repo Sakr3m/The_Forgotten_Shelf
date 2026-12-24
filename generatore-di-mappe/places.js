@@ -101,17 +101,18 @@
     var s = find(E.point(e));
     if (s) open(s);
   });
-  // nella colonna di chi è scelto, il pulsante della scheda compare se si è scelto un luogo solo
+  // nella scheda di Seleziona: il pulsante del luogo si accende quando si è scelto un luogo solo
   var panel = document.getElementById("mg-xform");
   var cardBtn = button(panel, "mg.card", '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>', function () {
     var list = S.list();
     if (list.length === 1 && isPlace(list[0])) open(list[0]);
   });
   cardBtn.id = "mg-cardbtn";
-  cardBtn.hidden = true;
+  cardBtn.disabled = true;
+  panel.insertBefore(cardBtn, panel.querySelector('[data-do="delete"]')); // Cancella resta per ultimo
   document.addEventListener("mg:picked", function () {
     var list = S.list();
-    cardBtn.hidden = !(list.length === 1 && isPlace(list[0]));
+    cardBtn.disabled = !(list.length === 1 && isPlace(list[0]));
     labels(panel);
   });
 

@@ -1,4 +1,4 @@
-/* Generatore di mappe: ridimensiona, ruota, specchia, duplica, ridisegna o cancella quello che è stato scelto con Seleziona.
+/* Generatore di mappe: ridimensiona, ruota, specchia, duplica o cancella quello che è stato scelto con Seleziona.
    La scheda dei comandi compare prendendo Seleziona. */
 
 (function () {
@@ -71,9 +71,6 @@
     if (what === "bigger" || what === "smaller") chosen.forEach(function (o) { scale(o, what === "bigger" ? 1.15 : 1 / 1.15); });
     else if (what === "left" || what === "right") chosen.forEach(function (o) { turn(o, what === "left" ? -TURN : TURN); });
     else if (what === "mirror") chosen.forEach(mirror);
-    else if (what === "again") chosen.forEach(function (o) { // un altro disegno dello stesso elemento
-      if (!isPath(o) && !isLabel(o) && o.dx === undefined) o.v = (o.v + 1 + Math.floor(Math.random() * 3)) % 1000;
-    });
     else if (what === "copy") {
       S.set(chosen.map(function (o) {
         var c = copy(o);
@@ -87,7 +84,7 @@
 
   panel.addEventListener("click", function (e) {
     var b = e.target.closest("button");
-    if (b) run(b.getAttribute("data-do"));
+    if (b && b.getAttribute("data-do")) run(b.getAttribute("data-do")); // la scheda del luogo la apre places.js
   });
   // le stesse cose da tastiera: + e - grandezza, R ruota (con Maiusc all'indietro), M specchia, Ctrl+D duplica
   document.addEventListener("keydown", function (e) {
