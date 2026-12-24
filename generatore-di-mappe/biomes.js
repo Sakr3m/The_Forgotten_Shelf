@@ -12,19 +12,21 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   // per un punto della mappa, quanto è innevato, desertico, arido e boscoso (0..1)
   var last = null;
-  M.climate = function (seed, H) {
-    if (last && last.seed === seed && last.H === H) return last.at;
+  M.climate = function (seed, H, warm, wooded) {
+    warm = warm || 0;
+    wooded = wooded || 0;
+    if (last && last.seed === seed && last.H === H && last.warm === warm && last.wooded === wooded) return last.at;
     var fbm = M.noiseMaker(seed);
     function at(x, y) {
-      var u = y / H + (fbm(x / 210 + 300, y / 210 + 300, 4) - 0.5) * 0.35;
+      var u = y / H + (fbm(x / 210 + 300, y / 210 + 300, 4) - 0.5) * 0.35 + warm * 0.15;
       return {
         snow: ramp((0.28 - u) / 0.08),
         sand: ramp((u - 0.71) / 0.08),
-        arid: ramp((fbm(x / 200 + 500, y / 200 + 500, 4) - 0.54) / 0.06) * ramp((u - 0.42) / 0.14),
-        wood: ramp((fbm(x / 170 + 210, y / 170 + 210, 4) - 0.56) / 0.06) // lo stesso disegno con cui nascono le foreste
+        arid: ramp((fbm(x / 200 + 500, y / 200 + 500, 4) - 0.54 + warm * 0.035) / 0.06) * ramp((u - 0.42) / 0.14),
+        wood: ramp((fbm(x / 170 + 210, y / 170 + 210, 4) - 0.56 + wooded * 0.04) / 0.06) // lo stesso disegno con cui nascono le foreste
       };
     }
-    last = { seed: seed, H: H, at: at };
+    last = { seed: seed, H: H, warm: warm, wooded: wooded, at: at };
     return at;
   };
 

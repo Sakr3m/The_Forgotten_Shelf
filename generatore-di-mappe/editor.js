@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", density: "one" };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "parch", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", density: "one", gen: null };
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
@@ -36,7 +36,7 @@
       bytes[i] = world.h[i] >= M.SEA ? Math.max(128, v) : Math.min(127, v);
     }
     for (i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
-    return { app: "tfs-map", v: 1, biomes: 1, paint: world.paint ? bytes64(world.paint) : "", water: world.water ? bytes64(world.water) : "", coast: world.coast ? bytes64(world.coast) : "", seed: world.seed, shape: world.shape, type: world.type, content: world.content, style: opts.style, edited: edited,
+    return { app: "tfs-map", v: 1, biomes: 1, gen: world.gen, paint: world.paint ? bytes64(world.paint) : "", water: world.water ? bytes64(world.water) : "", coast: world.coast ? bytes64(world.coast) : "", seed: world.seed, shape: world.shape, type: world.type, content: world.content, style: opts.style, edited: edited,
       h: btoa(s), stamps: world.stamps, rivers: world.rivers, roads: world.roads, labels: world.labels };
   }
 
@@ -73,7 +73,7 @@
     function paths(a) {
       return a.filter(function (p) { return Array.isArray(p) && p.every(function (q) { return num(q[0]) && num(q[1]); }) && p.length > 1; });
     }
-    return { seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h, paint: paint, coast: coast, water: water,
+    return { gen: M.rules(d.gen), seed: d.seed | 0, shape: d.shape, type: d.type, content: M.CONTENTS.indexOf(d.content) >= 0 ? d.content : "full", W: W, H: H, cols: cols, rows: rows, h: h, paint: paint, coast: coast, water: water,
       stamps: d.stamps.filter(function (x) { return M.STAMPS.indexOf(x.t) >= 0 && num(x.x) && num(x.y) && num(x.s) && num(x.v) && (x.dx === undefined || (num(x.dx) && num(x.dy))); }),
       rivers: paths(d.rivers), roads: paths(d.roads),
       labels: d.labels.filter(function (l) { return typeof l.text === "string" && num(l.x) && num(l.y) && num(l.s); }) };
@@ -175,6 +175,7 @@
     closeName(false);
     fit();
     save();
+    document.dispatchEvent(new Event("mg:map"));
   }
 
   // ---------- annulla e ripeti ----------
@@ -240,10 +241,30 @@
       // la mappa di prima si può sempre recuperare con "Annulla"
       if (world) remember({ world: world, edited: edited });
       edited = false;
-      setWorld(M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content));
+      setWorld(M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content, opts.gen));
       sync();
     });
   }
+
+  // La stessa mappa (stesso seme) con altre regole, oppure quella descritta da un codice
+  function regenerate(seed, change, done) {
+    confirmLoss(function () {
+      Object.keys(change || {}).forEach(function (k) { opts[k] = change[k]; });
+      if (world) remember({ world: world, edited: edited });
+      edited = false;
+      setWorld(M.generate(seed, opts.shape, opts.type, opts.content, opts.gen));
+      sync();
+      save();
+      if (done) done();
+    });
+  }
+  M.rulesApi = {
+    seed: function () { return world && world.seed; },
+    opts: function () { return opts; },
+    keep: function () { save(); },
+    regenerate: regenerate,
+    text: t
+  };
 
   // Stesso terreno, con un altro insieme di elementi (o senza)
   function setContent(value) {
@@ -970,10 +991,19 @@
   // il tratto provvisorio diventa quello definitivo
   function finishLine() {
     var list = drag.tool === "river" ? world.rivers : world.roads, i = list.indexOf(drag.line);
-    var done = M.finishPath(world, drag.raw || [], drag.tool, drag.line);
+    var raw = drag.raw || [], done = M.finishPath(world, raw, drag.tool, drag.line);
+    var river = drag.tool === "river", kind = river ? opts.v_river : "";
+    // un clic e basta: il fiume la strada se la trova da sé
+    if (river && done.length < 2 && raw.length) done = M.autoRiver(world, raw[0], drag.line);
     if (done.length > 1) {
       if (i < 0) list.push(done);
       else list[i] = done;
+      if (kind === "delta") M.delta(world, done).forEach(function (branch) { world.rivers.push(branch); });
+      if (kind === "lake") {
+        M.lake(world, done[0], RADIUS[opts.size] * 0.9);
+        world.stamps = world.stamps.filter(function (s) { return M.AFLOAT[s.t] || M.heightAt(world, s.x, s.y) >= M.SEA; });
+        rev++;
+      }
     } else if (i >= 0) list.splice(i, 1);
     redraw();
   }
@@ -1020,7 +1050,7 @@
     if (started) return;
     started = true;
     load().then(function () {
-      if (!world) world = M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content);
+      if (!world) world = M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content, opts.gen);
       opts.tool = "move";
       setWorld(world);
       sync();

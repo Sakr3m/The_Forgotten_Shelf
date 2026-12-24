@@ -97,7 +97,17 @@ window.TFS_MAP = window.TFS_MAP || {};
   // gli insiemi di elementi: nessuno, solo naturali, solo artificiali, tutti
   M.CONTENTS = ["bare", "nature", "built", "full"];
 
-  M.generate = function (seed, shape, type, content) {
+  // le regole di Genera: mare, monti, boschi, paesi e clima, ognuna da -2 a 2 (0 = come sempre)
+  M.RULES = ["sea", "mount", "wood", "town", "clim"];
+  M.rules = function (g) {
+    var out = {};
+    M.RULES.forEach(function (k) { out[k] = Math.max(-2, Math.min(2, Math.round((g && +g[k]) || 0))); });
+    return out;
+  };
+  var MORE = [0.2, 0.55, 1, 1.7, 2.7]; // quanto di più o di meno
+
+  M.generate = function (seed, shape, type, content, rules) {
+    var gen = M.rules(rules);
     var W = M.SHAPES[shape][0], H = M.SHAPES[shape][1];
     var cols = W / CELL + 1, rows = H / CELL + 1;
     var h = new Float32Array(cols * rows);
@@ -120,7 +130,7 @@ window.TFS_MAP = window.TFS_MAP || {};
           if (v > best) best = v;
         }
         var n = fbm(px / 95 + 7, py / 95 + 7, 5) - 0.5;
-        var val = 0.33 + best * 0.5 + n * (type === "archipelago" ? 0.62 : 0.55);
+        var val = 0.33 - gen.sea * 0.038 + best * 0.5 + n * (type === "archipelago" ? 0.62 : 0.55);
         // il bordo del riquadro resta sempre mare (nella penisola tranne il lato da cui entra la terra)
         var side = pen ? pen.side : -1;
         var edge = Math.min(side === 0 ? Infinity : px, side === 1 ? Infinity : W - px,
@@ -129,7 +139,7 @@ window.TFS_MAP = window.TFS_MAP || {};
         h[y * cols + x] = Math.max(0, Math.min(1, val));
       }
     }
-    var world = { seed: seed, shape: shape, type: type, W: W, H: H, cols: cols, rows: rows, h: h,
+    var world = { gen: gen, seed: seed, shape: shape, type: type, W: W, H: H, cols: cols, rows: rows, h: h,
       content: "bare", stamps: [], rivers: [], roads: [], labels: [] };
     world.paint = M.bakeBiomes(world);
     if (content !== "bare") M.populate(world, content);
@@ -148,7 +158,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   // I biomi di ogni cella: 1 prato, 2 neve, 3 sabbia, 4 terra arida, 5 bosco. Li scrive "Genera" secondo il clima;
   // la terra disegnata a mano ha invece solo il bioma scelto
   M.bakeBiomes = function (w) {
-    var at = M.climate(w.seed, w.H), out = new Uint8Array(w.cols * w.rows);
+    var gen = M.rules(w.gen), at = M.climate(w.seed, w.H, gen.clim, gen.wood), out = new Uint8Array(w.cols * w.rows);
     for (var i = 0; i < out.length; i++) {
       var z = at((i % w.cols) * CELL, Math.floor(i / w.cols) * CELL);
       out[i] = z.snow > 0.5 ? 2 : z.sand > 0.5 ? 3 : z.arid > 0.5 ? 4 : z.wood > 0.5 ? 5 : 1;
@@ -181,7 +191,8 @@ window.TFS_MAP = window.TFS_MAP || {};
   function decorate(w, fbm, r) {
     var dist = seaDistance(w);
     var nature = w.content !== "built", built = w.content !== "nature"; // quali elementi vanno messi
-    var climate = M.climate(w.seed, w.H); // le zone di neve e deserto (biomes.js): niente boschi sulla sabbia, le dune stanno lì
+    var gen = M.rules(w.gen), mount = MORE[gen.mount + 2], wood = MORE[gen.wood + 2], town = MORE[gen.town + 2];
+    var climate = M.climate(w.seed, w.H, gen.clim, gen.wood); // le zone di neve e deserto (biomes.js): niente boschi sulla sabbia, le dune stanno lì
     function cellDist(px, py) { return dist[Math.round(py / CELL) * w.cols + Math.round(px / CELL)]; }
     function free(px, py, gap) {
       for (var i = 0; i < w.stamps.length; i++) {
@@ -204,6 +215,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     var coast = function (x, y, d) { return d >= 3 && d <= 9; };
     var inland = function (x, y, d) { return d >= 8; };
     function some(t, n, test, gap) {
+      n = Math.max(gen.town > -2 ? 1 : 0, Math.round(n * town));
+      gap /= Math.sqrt(Math.max(1, town));
       var before = w.stamps.length;
       for (var i = 0; i < 600 && w.stamps.length - before < n; i++) scatter(t, 1, gap, test, function () { return 1; });
     }
@@ -223,18 +236,18 @@ window.TFS_MAP = window.TFS_MAP || {};
 
     if (nature) {
       // catene montuose: dove un rumore "a creste" è alto, lontano dalla costa
-      scatter("mountain", 5200, 30, function (x, y, d) {
-        return d >= 7 && Math.abs(fbm(x / 260 + 90, y / 260 + 90, 3) - 0.5) < 0.035;
+      scatter("mountain", Math.round(5200 * Math.max(0.4, mount)), 30, function (x, y, d) {
+        return d >= 7 && Math.abs(fbm(x / 260 + 90, y / 260 + 90, 3) - 0.5) < 0.035 * mount;
       }, function () { return 0.75 + r() * 0.55; });
-      scatter("hill", 1400, 34, function (x, y, d) {
+      scatter("hill", Math.round(1400 * mount), 34, function (x, y, d) {
         var v = Math.abs(fbm(x / 260 + 90, y / 260 + 90, 3) - 0.5);
-        return d >= 5 && v >= 0.04 && v < 0.065;
+        return d >= 5 && v >= 0.035 * mount + 0.005 && v < 0.035 * mount + 0.03;
       }, function () { return 0.8 + r() * 0.4; });
-      scatter("forest", 4200, 27, function (x, y, d) {
-        return d >= 3 && fbm(x / 170 + 210, y / 170 + 210, 4) > 0.615 && climate(x, y).sand < 0.3;
+      scatter("forest", Math.round(4200 * wood), 27, function (x, y, d) {
+        return d >= 3 && fbm(x / 170 + 210, y / 170 + 210, 4) > 0.615 - gen.wood * 0.04 && climate(x, y).sand < 0.3;
       }, function () { return 0.8 + r() * 0.35; });
       // alberi sparsi, fuori dai boschi
-      scatter("tree", 260, 40, function (x, y, d) {
+      scatter("tree", Math.round(260 * wood), 40, function (x, y, d) {
         return d >= 3 && climate(x, y).sand < 0.3;
       }, function () { return 0.8 + r() * 0.3; });
     }
@@ -274,6 +287,10 @@ window.TFS_MAP = window.TFS_MAP || {};
         }));
       }
     }
+
+    // il fiume più lungo finisce in un delta
+    var longest = w.rivers.slice().sort(function (a, b) { return b.length - a.length; })[0];
+    if (longest) M.delta(w, longest).forEach(function (branch) { w.rivers.push(branch); });
 
     // strade: ogni città o castello si collega al più vicino già collegato, se non c'è mare in mezzo
     var places = w.stamps.filter(function (s) { return s.t === "city" || s.t === "castle"; });

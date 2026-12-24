@@ -310,6 +310,19 @@ html:not(.fonts-loading) .mg__r .mg__l {
   visibility: hidden;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s;
 }
+/* le due schede della colonna di Genera (le scelte e le regole) */
+.mg__page { display: contents; }
+.mg__page[hidden] { display: none; }
+.mg__opts--left .mg__page > * { transition: opacity 0.25s ease; }
+.mg__opts--left.is-fading .mg__page > * { opacity: 0; }
+.mg__rulebox { margin-top: calc(10 * var(--v)); }
+#mg-page-rules > .mg__opt-title:first-child { margin-top: calc(25 * var(--v)); }
+.mg__rulebox .sizebar__range { width: calc(260 * var(--v)); margin: calc(5 * var(--v)) auto 0; }
+.mg__rulet { margin: 0; font-size: calc(20 * var(--v)); line-height: calc(30 * var(--v)); color: var(--t-bright); }
+.mg__rulet .mg__rulev { font-style: italic; color: var(--t-text); margin-left: calc(10 * var(--v)); }
+.mg__code { display: block; box-sizing: border-box; width: calc(260 * var(--v)); height: calc(50 * var(--v)); margin: calc(15 * var(--v)) auto 0; border: 2px solid var(--t-edge); background: transparent; color: var(--t-bright); font: 700 calc(20 * var(--v)) / 1 "Cormorant Garamond", var(--serif); letter-spacing: 0.1em; text-align: center; }
+.mg__code:focus-visible { outline: none; border-color: var(--t-light); }
+.mg__opts .mg__rulesbtn[aria-pressed="false"] { opacity: 0.55; }
 .mg__opt-title:has(+ .mg__look) { transition: opacity 0.25s ease; }
 .mg__opt-title:has(+ .mg__look .mg__palette.is-open) { opacity: 0.15; }
 /* lati scambiati: tutte le file si rovesciano, così chi stava all'esterno resta all'esterno */

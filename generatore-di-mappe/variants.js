@@ -32,6 +32,10 @@ window.TFS_MAP = window.TFS_MAP || {};
       ["broad", "vBroad", '<path d="M12 3a6.500 6.500 0 1 0 .1 0M12 16v5"/>'],
       ["pine", "vPine", '<path d="M12 3l6 13H6zM12 16v5"/>'],
       ["palm", "vPalm", '<path d="M11 21c2-5 2-9 0-12M11 9c-3-3-6-2-8 1M11 9c3-4 7-3 9 1M11 9c-1-4 1-6 4-6"/>']],
+    river: [
+      ["plain", "vRiver", '<path d="M14 3c-6 4 4 6-2 10s-1 6-3 8"/>'],
+      ["delta", "vDelta", '<path d="M12 3c-4 4 3 6 0 10M12 13l-6 8M12 13v8M12 13l6 8"/>'],
+      ["lake", "vLake", '<ellipse cx="12" cy="7" rx="7" ry="4"/><path d="M12 11c-4 4 3 5-1 10"/>']],
     bridge: [
       ["stone", "vStone", '<path d="M2 17c4-11 16-11 20 0M7 17c2-5 8-5 10 0M2 10h20"/>'],
       ["wood", "vWood", '<path d="M2 11h20M2 15h20M6 11v10M12 11v10M18 11v10"/>'],
