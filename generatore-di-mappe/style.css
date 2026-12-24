@@ -319,7 +319,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__opts--left .mg__page > * { transition: opacity 0.25s ease; }
 .mg__opts--left.is-fading .mg__page > * { opacity: 0; }
 .mg__rulebox { margin-top: calc(10 * var(--v)); }
-#mg-page-rules > .mg__opt-title:first-child { margin-top: calc(25 * var(--v)); }
 .mg__rulebox .sizebar__range { width: calc(260 * var(--v)); margin: calc(5 * var(--v)) auto 0; }
 .mg__rulet { margin: 0; font-size: calc(20 * var(--v)); line-height: calc(30 * var(--v)); color: var(--t-bright); }
 .mg__rulet .mg__rulev { font-style: italic; color: var(--t-text); margin-left: calc(10 * var(--v)); }
@@ -427,7 +426,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
 }
 
 /* sotto Genera e Modifica il primo titolo, senza riga */
-.mg__gen + .mg__opt-title { margin-top: calc(20 * var(--v)); }
+/* il primo titolo di ogni colonna sta alla stessa distanza dal pulsante in alto (a sinistra è dentro la sua "pagina") */
+.mg__gen + .mg__opt-title, #mg-page-main > .mg__opt-title:first-child, #mg-page-rules > .mg__opt-title:first-child { margin-top: calc(20 * var(--v)); }
 
 /* domanda prima di buttare via i ritocchi */
 .mg__ask {
