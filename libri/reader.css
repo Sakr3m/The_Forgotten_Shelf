@@ -485,7 +485,11 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__tool svg { width: 1.30208vw; height: 1.30208vw; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .bk__tool:hover,
 .bk__tool:focus-visible { opacity: 1; }
-.bk__tool[aria-pressed="true"] { opacity: 1; border-color: rgb(196, 160, 72); box-shadow: 0 0 0.78125vw rgba(196, 160, 72, 0.8); }
+/* acceso: pallino pieno del colore che stacca di più dalla carta scelta, con il disegno nel colore della carta */
+.bk__tool { --lit: #7d2a22; --lit-rgb: 125, 42, 34; }
+.bk__book[data-paper="old"] .bk__tool { --lit: #2e4a2c; --lit-rgb: 46, 74, 44; }
+.bk__book[data-paper="dark"] .bk__tool { --lit: #d9b75a; --lit-rgb: 217, 183, 90; }
+.bk__tool[aria-pressed="true"] { opacity: 1; color: var(--paper); background: var(--lit); border-color: var(--lit); box-shadow: 0 0 0.52083vw rgba(var(--lit-rgb), 0.4); }
 
 /* "sposta" acceso, in lettura: il libro si prende e si trascina */
 .bk__book.is-zoom.is-moving,

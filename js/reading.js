@@ -5,7 +5,10 @@
    <page>-side-name, <page>-look-name, <page>-quiet-name, .<page>__size, .<page>__fan, .<page>-calm, --<page>-zoom, tfs.<page>.* */
 
 (function () {
-  var ZOOMS = ["1", "1.33"]; // 15 o 20 px
+  var ZOOMS = ["1", "1.33", "1.67"]; // 15, 20 o 25 px
+  var ZOOM_START = "1.33"; // per chi non ha mai scelto: 20 px
+  var ZOOM_EXACT = { "1.33": "calc(4 / 3)", "1.67": "calc(5 / 3)" };
+  var ZOOM_NAMES = { "1": "rb.fontSmall", "1.33": "rb.fontMid", "1.67": "rb.fontBig" };
   var OLD_ZOOMS = { "0.75": "1", "1.25": "1.33", "1.5": "1.33" }; // scelte salvate quando le grandezze erano altre
 
   // Parti del guscio del sito che in lettura tranquilla spariscono (la pagina aggiunge le sue)
@@ -113,7 +116,7 @@
     var quietBtn = id("quiet");
     var fan = id("zoom");
     var sideBtn = id("side");
-    var zoom = "1";
+    var zoom = ZOOM_START;
     var quiet = false;
     var relaxed = false; // solo con inReader: interruttore acceso ma vista normale, dopo un clic sul vuoto
     var mouse = null; // ultima posizione del mouse
@@ -133,7 +136,7 @@
       var name = id("look-name");
       if (name) {
         name.removeAttribute("data-i18n");
-        name.textContent = (o.look ? o.look() : tr(zoom === "1" ? "rb.fontSmall" : "rb.fontBig")) + " - " + (o.extra ? o.extra() + " - " : "") +
+        name.textContent = (o.look ? o.look() : tr(ZOOM_NAMES[zoom])) + " - " + (o.extra ? o.extra() + " - " : "") +
           tr(o.ui.classList.contains("is-flipped") ? o.sideKeys.toLeft : o.sideKeys.toRight);
       }
       // sotto la modalità di lettura: lo stato dell'interruttore
@@ -175,8 +178,8 @@
     function setZoom(value, save) {
       if (!fan) return;
       if (OLD_ZOOMS[value]) value = OLD_ZOOMS[value];
-      zoom = ZOOMS.indexOf(value) < 0 ? "1" : value;
-      o.reader.style.setProperty("--" + o.page + "-zoom", zoom === "1.33" ? "calc(4 / 3)" : zoom); // 4/3 esatto: 20 px
+      zoom = ZOOMS.indexOf(value) < 0 ? ZOOM_START : value;
+      o.reader.style.setProperty("--" + o.page + "-zoom", ZOOM_EXACT[zoom] || zoom); // terzi esatti: 20 e 25 px
       Array.prototype.forEach.call(fan.querySelectorAll("." + o.page + "__size"), function (b) {
         var z = b.getAttribute("data-zoom");
         b.setAttribute("aria-label", zoomText(z));

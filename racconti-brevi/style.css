@@ -484,7 +484,7 @@
   font-family: "Newsreader", "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); /* solo il testo; senza cirillico, per il russo ripiega su EB Garamond */
   font-weight: 400;
   font-variant-numeric: lining-nums;
-  font-size: calc(0.78125vw * var(--rb-zoom, 1)); /* 15 px, o 20 con ×1,33: la grandezza scelta in "Aspetto" */
+  font-size: calc(0.78125vw * var(--rb-zoom, 1)); /* 15, 20 o 25 px: la grandezza scelta in "Aspetto" */
   line-height: 1.75;
   color: var(--t-text);
 }
@@ -495,7 +495,7 @@
 .rb__rbody p.rb__date {
   margin-bottom: 0.52083vw;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: calc(0.78125vw * var(--rb-zoom, 1)); /* come il testo: 15 px, o 20 con ×1,33 */
+  font-size: calc(0.78125vw * var(--rb-zoom, 1)); /* come il testo: 15, 20 o 25 px */
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -648,8 +648,9 @@
   font-size: 1.04167vw; /* 20 px */
   font-weight: 700;
 }
-/* il pallino chiuso mostra una A della grandezza scelta (15 px, o 20 con ×1,33) */
+/* il pallino chiuso mostra una A della grandezza scelta (15, 20 o 25 px) */
 .rb__fan[data-zoom="1.33"] { font-size: 1.30208vw; }
+.rb__fan[data-zoom="1.67"] { font-size: 1.5625vw; }
 
 /* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
 .rb__zoom:hover::before {
@@ -661,7 +662,7 @@
   width: 3.125vw;
 }
 
-/* le due scelte: pallini da 50 px nascosti dietro a quello grande */
+/* le tre scelte: pallini da 50 px nascosti dietro a quello grande */
 .rb__size {
   position: absolute;
   top: 0;
@@ -688,6 +689,7 @@
 
 .rb__size[data-zoom="1"]    { font-size: 1.04167vw; }
 .rb__size[data-zoom="1.33"] { font-size: 1.30208vw; }
+.rb__size[data-zoom="1.67"] { font-size: 1.5625vw; }
 
 .rb__zoom:hover .rb__size,
 .rb__zoom:has(:focus-visible) .rb__size {
@@ -701,8 +703,9 @@
 .rb__zoom { --fan: 0; --dir: -1; }
 .rb__ui.is-flipped ~ .rb__opts .rb__zoom { --dir: 1; }
 .rb__ui.is-flipped ~ .rb__opts .rb__zoom:hover::before { right: auto; left: 100%; }
-.rb__size[data-zoom="1"]    { transform: translate(calc(var(--fan) * var(--dir) * 2.86458vw), calc(var(--fan) * 1.5625vw)); }
-.rb__size[data-zoom="1.33"] { transform: translate(calc(var(--fan) * var(--dir) * 2.86458vw), calc(var(--fan) * -1.5625vw)); }
+.rb__size[data-zoom="1"]    { transform: translate(calc(var(--fan) * var(--dir) * 1.82292vw), calc(var(--fan) * 2.86458vw)); }
+.rb__size[data-zoom="1.33"] { transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), 0); }
+.rb__size[data-zoom="1.67"] { transform: translate(calc(var(--fan) * var(--dir) * 1.82292vw), calc(var(--fan) * -2.86458vw)); }
 
 .rb__size[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 .rb__size:hover, .rb__size:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
