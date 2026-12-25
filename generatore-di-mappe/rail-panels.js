@@ -9,14 +9,15 @@
   var panel = document.getElementById("mg-panel");
   var levels = Array.prototype.slice.call(panel.querySelectorAll(".mg__level"));
   var GROUNDS = ["meadow", "woodland", "snow", "sand", "beach", "arid"];
-  var OPENERS = { "mg-add": "elem", "mg-water": "water", "mg-ground": "ground", "mg-decor": "decor", "mg-time": "time", "mg-layers": "layers" };
+  var OPENERS = { "mg-add": "elem", "mg-water": "water", "mg-ground": "ground", "mg-decor": "decor", "mg-links": "links", "mg-time": "time", "mg-layers": "layers" };
   var section = "", shown = "", tool = "", fading = 0;
 
   function sectionOf(t) {
     if (GROUNDS.indexOf(t) >= 0) return "ground";
     if (t.indexOf("w_") === 0) return "water";
     if (M.STAMPS.indexOf(t) >= 0) return "elem";
-    return ["land", "sea", "river", "road", "realm", "erase"].indexOf(t) >= 0 ? t : "";
+    if (t === "river" || t === "road") return "links";
+    return ["land", "sea", "realm", "erase"].indexOf(t) >= 0 ? t : "";
   }
 
   function swap() {
@@ -68,12 +69,21 @@
     show();
   };
 
+  function takeLine(t) {
+    E.opts().tool = t;
+    E.refresh();
+    E.save();
+  }
+
   // il clic sulla colonna degli strumenti apre il pannello di quel pulsante (anche se lo strumento era già in mano)
   document.getElementById("mg-rail").addEventListener("click", function (e) {
     var b = e.target.closest(".mg__set > button, .mg__group > button");
     if (!b) return;
     var own = OPENERS[b.id];
-    if (own === "elem") {
+    if (own === "links") {
+      takeLine(E.opts().lastLink); // si riprende l'ultima usata, fiume o strada
+      section = own;
+    } else if (own === "elem") {
       M.pickElem(); // si riprende l'ultimo elemento usato
       section = own;
     } else if (own === "water" || own === "ground") {
@@ -194,6 +204,30 @@
   // gli elementi (elements.js) hanno i loro ventagli nell'HTML: qui si accendono
   all(document, "#mg-v-elem .mg__bwrap, #mg-psizes .mg__bwrap").forEach(function (w) {
     opens(w, w.firstElementChild, all(w, ".mg__petal"));
+  });
+
+  // fiume e strada: il pallino prende lo strumento e apre le sue versioni
+  var links = document.getElementById("mg-links");
+  var lines = ["river", "road"].map(function (t) {
+    var head = document.getElementById("mg-link-" + t), wrap = head.parentNode;
+    var petals = all(wrap, "[role='radio']");
+    if (t === "river") petals.forEach(function (b, i) { // tre versioni: stesso arco degli altri ventagli da tre
+      var at = [[35, -55], [65, 0], [35, 55]][i];
+      b.classList.add("mg__petal");
+      b.style.setProperty("--x", at[0]);
+      b.style.setProperty("--y", at[1]);
+    });
+    head.addEventListener("click", function () { takeLine(t); });
+    opens(wrap, head, petals);
+    return { tool: t, head: head };
+  });
+  M.docked.push(function () {
+    var tool = E.opts().tool;
+    lines.forEach(function (l) {
+      l.head.classList.toggle("is-on", l.tool === tool);
+      l.head.setAttribute("aria-pressed", l.tool === tool ? "true" : "false");
+    });
+    links.classList.toggle("is-on", tool === "river" || tool === "road");
   });
 
   var grid = document.getElementById("mg-grid");

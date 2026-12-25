@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "s", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastElem: "mountain", v_realm: "r1", realmMode: "smart", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "s", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastElem: "mountain", lastLink: "river", v_realm: "r1", realmMode: "smart", gen: null };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
   ["land", "sea", "water", "ground", "erase", "realm", "other"].forEach(function (k) { opts["size_" + k] = "s"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
@@ -428,6 +428,7 @@
     opts.size = opts["size_" + sizeGroup(opts.tool)];
     if (M.STAMPS.indexOf(opts.tool) >= 0) opts.lastElem = opts.tool;
     if (GROUNDS[opts.tool]) opts.lastGround = opts.tool;
+    if (opts.tool === "river" || opts.tool === "road") opts.lastLink = opts.tool;
     if (WATERS[opts.tool] !== undefined) opts.lastWater = opts.tool;
     M.showCompass = opts.compass !== "0";
     M.art = M.ARTS.indexOf(opts.art) >= 0 ? opts.art : "painted";

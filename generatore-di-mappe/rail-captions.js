@@ -14,6 +14,8 @@
       // con Ornamenti, Stagione o Livelli aperti il nome dello strumento in mano tace, come il suo pallino
       var chosen = row.closest("#mg-rail.has-menu") ? 'button[aria-expanded="true"]'
         : 'button[aria-expanded="true"], button[aria-checked="true"], button[aria-pressed="true"], button.is-on:not(#mg-layers)';
+      // fiume e strada (data-heads): conta solo il loro pallino, non la versione scelta dentro il ventaglio
+      if (row.hasAttribute("data-heads")) chosen = ".mg__bwrap > .mg__pal.is-on";
       var b = over || !row.closest(".mg__rail--info") && !row.hasAttribute("data-toggle") && row.querySelector(chosen);
       var name = b && b.querySelector(".mg__lbl"), text = name ? name.textContent : "";
       if (cap.textContent !== text) cap.textContent = text;
