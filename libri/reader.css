@@ -224,14 +224,20 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   background: none;
   border: 2px solid currentColor;
   border-radius: 50%;
-  opacity: 0.3;
+  opacity: 0;        /* si vedono solo sulla pagina dove c'è il mouse (sotto) */
   cursor: pointer;
   transition: opacity 0.25s ease;
 }
-.bk__add:hover,
-.bk__add:focus-visible,
-.bk__nav:hover,
-.bk__nav:focus-visible { opacity: 1; }
+/* il mouse è sopra una pagina (di destra: .bk__leaf, di sinistra: .bk__inside), anche sul pulsante che la volta */
+.bk__leaf:hover .bk__add,
+.bk__leaf:hover .bk__nav,
+.bk__inside:hover .bk__add,
+.bk__inside:hover .bk__nav { opacity: 0.3; }
+.bk__slot .bk__add:hover,
+.bk__slot .bk__add:focus-visible,
+.bk__slot .bk__nav:hover,
+.bk__slot .bk__nav:focus-visible { opacity: 1; }
+@media (hover: none) { .bk__slot .bk__add, .bk__slot .bk__nav { opacity: 0.3; } } /* senza mouse restano visibili */
 .bk__add svg,
 .bk__nav svg { width: 0.78125vw; height: 0.78125vw; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .bk__add { top: 0.52083vw; }

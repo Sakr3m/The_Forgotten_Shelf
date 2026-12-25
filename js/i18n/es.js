@@ -1033,7 +1033,7 @@ window.TFS_I18N.strings["es"] = {
   "steam.error": "Steam no responde. Inténtalo de nuevo en unos minutos.",
   "info.wall": "Escribe aquí lo que buscas y el sitio te lo encuentra.",
   "info.rbHome": "Vuelve al texto de introducción.",
-  "info.rbDots": "Muestra solo los cuentos de un género. El punto marfil los muestra todos.",
+  "info.rbDots": "Muestra solo los cuentos de un género. El punto marfil los muestra todos. Junto al nombre se ve cuántos son.",
   "info.rbRow": "Un cuento. La línea de color de la izquierda indica su género.",
   "info.rbList": "La lista de relatos, en orden alfabético. Los puntos de color de arriba la filtran por género.",
   "info.rbReader": "Aquí se lee el relato elegido. Desplázate con la rueda del ratón.",

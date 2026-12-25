@@ -163,12 +163,17 @@
   /* ----- generi: una fila di pallini colorati; sotto, il nome del genere scelto (o di quello toccato) ----- */
 
   var genreName = document.getElementById("rb-genre-name");
+  var genreLabel = document.getElementById("rb-genre-label");
+  var genreCount = document.getElementById("rb-genre-n");
 
   function genreKey(g) { return g === "all" ? "rb.all" : GENRE_KEY[g]; }
 
   // riga sotto i pallini: a riposo il genere scelto, al passaggio del mouse quello che si sta toccando
   function showGenre(g) {
-    label(genreName, genreKey(g));
+    label(genreLabel, genreKey(g));
+    // quanti racconti ci sono (contano tutte le tag, come il filtro); finché l'elenco non è arrivato, niente numero
+    var n = stories.filter(function (s) { return g === "all" || allTags(s).indexOf(g) >= 0; }).length;
+    genreCount.textContent = stories.length ? " \u00b7 " + n : "";
     if (g === "all") genreName.removeAttribute("data-genre");
     else genreName.setAttribute("data-genre", g);
   }

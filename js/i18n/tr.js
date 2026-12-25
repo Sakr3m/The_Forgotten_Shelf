@@ -1033,7 +1033,7 @@ window.TFS_I18N.strings["tr"] = {
   "steam.error": "Steam yanıt vermiyor. Birkaç dakika sonra tekrar dene.",
   "info.wall": "Aradığını buraya yaz, site senin için bulsun.",
   "info.rbHome": "Giriş metnine dönüş.",
-  "info.rbDots": "Yalnızca tek türdeki öyküleri gösterir. Fildişi nokta hepsini gösterir.",
+  "info.rbDots": "Yalnızca tek türdeki öyküleri gösterir. Fildişi nokta hepsini gösterir. Adın yanında kaç tane olduğu yazar.",
   "info.rbRow": "Bir öykü. Soldaki renkli çizgi türünü gösterir.",
   "info.rbList": "Alfabetik sıraya dizilmiş öykü listesi. Üstteki renkli noktalar listeyi türe göre süzer.",
   "info.rbReader": "Seçilen öykü burada okunur. Fare tekerleğiyle kaydır.",

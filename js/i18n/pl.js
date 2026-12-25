@@ -1033,7 +1033,7 @@ window.TFS_I18N.strings["pl"] = {
   "steam.error": "Steam nie odpowiada. Spróbuj ponownie za kilka minut.",
   "info.wall": "Wpisz tutaj, czego szukasz, a strona ci to znajdzie.",
   "info.rbHome": "Powrót do wstępu.",
-  "info.rbDots": "Pokazuje tylko opowiadania z jednego gatunku. Kropka w kolorze kości słoniowej pokazuje wszystkie.",
+  "info.rbDots": "Pokazuje tylko opowiadania z jednego gatunku. Kropka w kolorze kości słoniowej pokazuje wszystkie. Obok nazwy widać, ile ich jest.",
   "info.rbRow": "Opowiadanie. Kolorowa kreska po lewej oznacza gatunek.",
   "info.rbList": "Lista opowiadań w kolejności alfabetycznej. Kolorowe kropki u góry filtrują ją według gatunku.",
   "info.rbReader": "Tu czyta się wybrane opowiadanie. Przewijaj kółkiem myszy.",

@@ -1033,7 +1033,7 @@ window.TFS_I18N.strings["fr"] = {
   "steam.error": "Steam ne répond pas. Réessaie dans quelques minutes.",
   "info.wall": "Écris ici ce que tu cherches et le site te le trouve.",
   "info.rbHome": "Retour au texte d'introduction.",
-  "info.rbDots": "N'affiche que les nouvelles d'un genre. La pastille ivoire les affiche toutes.",
+  "info.rbDots": "N'affiche que les nouvelles d'un genre. La pastille ivoire les affiche toutes. Leur nombre est indiqué à côté du nom.",
   "info.rbRow": "Une nouvelle. Le trait coloré à gauche indique son genre.",
   "info.rbList": "La liste des nouvelles, par ordre alphabétique. Les points colorés en haut la filtrent par genre.",
   "info.rbReader": "La nouvelle choisie se lit ici. Fais défiler avec la molette de la souris.",

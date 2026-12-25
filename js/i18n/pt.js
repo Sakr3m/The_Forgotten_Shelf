@@ -1033,7 +1033,7 @@ window.TFS_I18N.strings["pt"] = {
   "steam.error": "O Steam não responde. Tenta novamente daqui a uns minutos.",
   "info.wall": "Escreve aqui o que procuras e o site encontra-o para ti.",
   "info.rbHome": "Volta ao texto de introdução.",
-  "info.rbDots": "Mostra só os contos de um gênero. O ponto marfim mostra todos.",
+  "info.rbDots": "Mostra só os contos de um gênero. O ponto marfim mostra todos. Ao lado do nome aparece quantos são.",
   "info.rbRow": "Um conto. A linha colorida à esquerda indica o gênero.",
   "info.rbList": "A lista de contos, por ordem alfabética. Os pontos coloridos no topo filtram-na por género.",
   "info.rbReader": "Aqui lê-se o conto escolhido. Desloca com a roda do rato.",

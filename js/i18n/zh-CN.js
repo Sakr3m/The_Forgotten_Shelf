@@ -1033,7 +1033,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "steam.error": "Steam 没有响应，请过几分钟再试。",
   "info.wall": "在这里输入你想找的内容，网站会帮你找到。",
   "info.rbHome": "返回引言。",
-  "info.rbDots": "只显示某一类型的故事。象牙色圆点显示全部。",
+  "info.rbDots": "只显示某一类型的故事。象牙色圆点显示全部。名称旁的数字是故事数量。",
   "info.rbRow": "一篇故事。左侧的彩色线条表示类型。",
   "info.rbList": "故事列表按标题顺序排列。上方的彩色圆点可按类型筛选。",
   "info.rbReader": "所选的故事在这里阅读。用鼠标滚轮滚动。",

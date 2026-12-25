@@ -1033,7 +1033,7 @@ window.TFS_I18N.strings["en-US"] = {
   "steam.error": "Steam isn't responding. Try again in a few minutes.",
   "info.wall": "Type here what you're looking for and the site will find it for you.",
   "info.rbHome": "Back to the introduction.",
-  "info.rbDots": "Shows only one genre of stories. The ivory dot shows them all.",
+  "info.rbDots": "Shows only one genre of stories. The ivory dot shows them all. The number next to the name is how many there are.",
   "info.rbRow": "A story. The colored line on the left shows its genre.",
   "info.rbList": "The list of stories, in alphabetical order. The colored dots above filter it by genre.",
   "info.rbReader": "The chosen story is read here. Scroll with the mouse wheel.",
