@@ -85,6 +85,8 @@ window.TFS_I18N.strings["pl"] = {
   "info.bkResetPos": "Gdy włączone, książka zawsze zaczyna od środka i nie pamięta, gdzie ją przesunięto.",
   "info.bkOpen": "Książka czeka na otwarcie.",
   "info.bkNext": "Następna strona.",
+  "info.bkLike": "Twoje polubienie tego rozdziału. Możesz je też cofnąć. Liczba obejmuje polubienia wszystkich.",
+  "info.bkNextChapter": "Historia toczy się dalej w następnym rozdziale, od jego strony tytułowej.",
   "info.bkPrev": "Poprzednia strona.",
   "info.bkRear": "Stąd można otworzyć historię na nowo.",
   "info.bkRibbon": "Znak miejsca, w którym jesteś. Może opuścić książkę po potwierdzeniu.",

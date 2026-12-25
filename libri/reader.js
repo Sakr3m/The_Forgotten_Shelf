@@ -67,6 +67,9 @@ window.TFS_BOOK = function (o) {
     }
   });
 
+  var finish = window.TFS_CHAPTER_END(book); // fine capitolo: mi piace e capitolo successivo (chapter-end.js)
+  var openNext = false; // si è passati al capitolo successivo: il libro si apre sul frontespizio
+
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
   function mirrored() { return book.classList.contains("is-mirrored"); } // il libro al contrario
   function el(tag, className, text) {
@@ -164,6 +167,25 @@ window.TFS_BOOK = function (o) {
     }
     function fits(part) { return height(page.concat(part)) <= limit; }
 
+    function prepared(testo) { return words(noRunt(window.TFS_READING.quotes(testo, lang, o.quotes())), lang); }
+    // passaggi che non si spezzano ("blocchi": [primo, ultimo] paragrafo): se non stanno in quel che resta, pagina nuova
+    function blockFits(from, scene, index) {
+      var block = (data.blocchi || []).filter(function (b) { return b[0] === from; })[0];
+      if (!block) return true;
+      return fits(scene.slice(index, index + block[1] - block[0] + 1).map(function (testo, i) {
+        return { first: index + i === 0, text: prepared(testo).join("").trim() };
+      }));
+    }
+
+    // nessun blocco diviso tra due di queste pagine (i ritocchi qui sotto accorciano una pagina e non devono romperne)
+    function whole(list) {
+      return (data.blocchi || []).every(function (b) {
+        return list.filter(function (parts) {
+          return parts.some(function (x) { return !x.end && Math.floor(x.at + 1e-9) >= b[0] && Math.floor(x.at + 1e-9) <= b[1]; });
+        }).length < 2;
+      });
+    }
+
     // le pagine di una scena. La pagina numero `shortAt` (da 0) si ferma `less` righe prima
     function lay(scene, end, shortAt, less) {
       var done = [];
@@ -176,7 +198,8 @@ window.TFS_BOOK = function (o) {
       }
       room4();
       scene.forEach(function (testo, index) {
-        var list = words(noRunt(window.TFS_READING.quotes(testo, lang, o.quotes())), lang);
+        if (page.length && !blockFits(scene.base + index, scene, index)) turn();
+        var list = prepared(testo);
         var total = list.length || 1;
         function at() { return scene.base + index + (total - list.length) / total; } // punto del testo da cui parte il pezzo
         var rest = false;
@@ -225,9 +248,26 @@ window.TFS_BOOK = function (o) {
       var missing = done.length > 1 ? 5 - filled(done[done.length - 1]) : 0;
       for (var less = missing; missing > 0 && less < missing + 5; less++) {
         var again = lay(scene, end, done.length - 2, less);
-        if (again.length === done.length && filled(again[again.length - 1]) >= 5) { done = again; break; }
+        if (again.length === done.length && filled(again[again.length - 1]) >= 5 && whole(again)) { done = again; break; }
       }
+      // il capitolo finisce su una pagina pari: sotto il testo vanno i due pulsanti, quindi non oltre metà pagina
+      if (!end && (pages.length + done.length) % 2 === 0) done = makeRoom(scene, done);
       pages = pages.concat(done);
+    }
+
+    // se l'ultima pagina è troppo piena, qualche riga passa alla pagina dopo (e i pulsanti vanno in quella di fronte)
+    function makeRoom(scene, done) {
+      var px = window.innerWidth / 1920;
+      var most = Math.min(room / 2 + 12 * px, room - 240 * px); // metà pagina, e comunque il posto per i pulsanti
+      if (height(done[done.length - 1]) <= most) return done;
+      var spare = null;
+      for (var less = 1; less < room / line; less++) {
+        var again = lay(scene, false, done.length - 1, less);
+        if (again.length !== done.length + 1 || !whole(again)) continue;
+        if (filled(again[again.length - 1]) >= 5) return again;
+        spare = spare || again;
+      }
+      return spare || done;
     }
 
     var scene = [];
@@ -267,14 +307,17 @@ window.TFS_BOOK = function (o) {
     var node = el("div", "bk__page");
     var part = pages[number - 1];
     if (!pages.length) return node;
+    // fine capitolo: testo che finisce a pagina pari -> sotto il testo; a pagina dispari -> nella pagina di fronte
+    var ending = number === pages.length + pages.length % 2;
     if (part) {
       var lang = textLang();
       var text = el("div", "bk__text");
       text.lang = lang;
       part.forEach(function (p) { text.appendChild(piece(p, lang)); });
+      if (ending) text.appendChild(chapterEnd(false));
       node.appendChild(text);
       feathers.render(node, number, left);
-    }
+    } else if (ending) node.appendChild(chapterEnd(true));
     node.appendChild(el("p", "bk__folio", String(number)));
     // ai lati del numero: verso la costola si torna al frontespizio, verso il bordo alla copertina
     node.appendChild(dot("bk__nav bk__nav--first" + side, "first", "bk.first"));
@@ -289,6 +332,14 @@ window.TFS_BOOK = function (o) {
       node.appendChild(add);
     }
     return node;
+  }
+
+  // ID del mi piace: "ch-<libro>-<numero>", accettato dal Worker (LIKE_IDS)
+  function chapterEnd(alone) {
+    var keys = o.current();
+    var order = Object.keys(FILES[keys[0]] || {});
+    var at = order.indexOf(keys[1]);
+    return finish.build("ch-" + keys[0].split(".")[1] + "-" + (at + 1), order[at + 1] || "", alone);
   }
 
   // frontespizio: titolo, capitolo e, sotto, il copyright come in Racconti brevi
@@ -605,7 +656,7 @@ window.TFS_BOOK = function (o) {
     if (high > last() && !board) { show(next); return; }
     var front = rightOf(low);
     var behind = board ? rearBoard.cloneNode(true) : leftOf(high);
-    if (behind.querySelector) Array.prototype.forEach.call(behind.querySelectorAll("button:not(.bk__ribbon):not(.bk__knob):not(.bk__add):not(.bk__nav):not(.bk__row), [id]"), function (n) { n.remove(); });
+    if (behind.querySelector) Array.prototype.forEach.call(behind.querySelectorAll("button:not(.bk__like):not(.bk__goto):not(.bk__ribbon):not(.bk__knob):not(.bk__add):not(.bk__nav):not(.bk__row), [id]"), function (n) { n.remove(); });
 
     if (board) {
       // l'ultima pagina gira insieme al piatto posteriore
@@ -628,6 +679,13 @@ window.TFS_BOOK = function (o) {
     if (!o.active() || e.target.closest(".bk__tools")) return;
     // la X, oppure la parte del nastro che sporge (il resto sta sotto)
     if (e.target.closest(".bk__knob, .bk__ribbon")) { askRemove(); return; }
+    var heart = e.target.closest(".bk__like");
+    if (heart) { finish.toggle(heart); return; }
+    var onward = e.target.closest(".bk__goto");
+    if (onward) {
+      if (!busy) { openNext = true; o.chapter(onward.getAttribute("data-chapter")); }
+      return;
+    }
     var row = e.target.closest(".bk__row");
     if (row) { if (!busy) feathers.press(row); return; }
     var dotted = e.target.closest(".bk__add, .bk__nav");
@@ -683,6 +741,8 @@ window.TFS_BOOK = function (o) {
     show(next);
     o.painted();
     if (jump) { jump = false; goToMark(); }
+    else if (openNext) show(1);
+    openNext = false;
   }
 
   // il carattere arrivato davvero, anche per gli alfabeti che Newsreader non ha (il cirillico lo dà EB Garamond):
@@ -703,6 +763,7 @@ window.TFS_BOOK = function (o) {
     data = null;
     pages = [];
     show(0);
+    finish.load();
     if (!file) return;
     fetch(file)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })

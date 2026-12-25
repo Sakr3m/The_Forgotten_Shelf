@@ -85,6 +85,8 @@ window.TFS_I18N.strings["ko"] = {
   "info.bkResetPos": "켜면 옮겨 둔 위치를 기억하지 않고 책이 항상 가운데에서 시작합니다.",
   "info.bkOpen": "책이 펼쳐지기를 기다립니다.",
   "info.bkNext": "다음 페이지.",
+  "info.bkLike": "이 장에 보내는 좋아요예요. 취소할 수도 있어요. 숫자는 모두의 좋아요를 합친 것이에요.",
+  "info.bkNextChapter": "이야기는 다음 장의 속표지에서 이어져요.",
   "info.bkPrev": "이전 페이지.",
   "info.bkRear": "여기서 이야기를 다시 펼칠 수 있습니다.",
   "info.bkRibbon": "지금 있는 곳의 표시입니다. 확인 후 책에서 뺄 수 있습니다.",

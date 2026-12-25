@@ -85,6 +85,8 @@ window.TFS_I18N.strings["ja"] = {
   "info.bkResetPos": "オンにすると、動かした場所を覚えず、本はいつも中央から始まります。",
   "info.bkOpen": "本は開かれるのを待っています。",
   "info.bkNext": "次のページ。",
+  "info.bkLike": "この章へのあなたの「いいね」。取り消すこともできます。数はみんなの合計です。",
+  "info.bkNextChapter": "物語は次の章の扉ページから続きます。",
   "info.bkPrev": "前のページ。",
   "info.bkRear": "ここから物語をもう一度開けます。",
   "info.bkRibbon": "今いる場所のしるし。確認のうえで本から外せます。",

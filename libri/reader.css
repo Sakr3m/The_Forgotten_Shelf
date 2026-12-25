@@ -540,3 +540,85 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__book.is-zoom.is-marking * { cursor: text; }
 .bk__book.is-zoom.is-marking button { pointer-events: none; } /* i pulsanti che voltano pagina coprono le parole */
 .bk__text ::selection { background: rgba(196, 160, 72, 0.4); }
+
+/* ---------- fine capitolo (chapter-end.js): cuore tra due righe e capitolo successivo ----------
+   Sotto il testo: cima del cerchio a 50 px dall'ultima riga. Su una pagina sua: al centro */
+.bk__finish {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2.34375vw; /* 45 px: con lo spazio sotto l'ultima riga sono 50 visibili */
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  text-align: center;
+  text-indent: 0;
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+.bk__finish--page {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 18.75vw; /* 360 px, quanto il testo */
+  margin: 0 0 0 -9.375vw;
+  justify-content: center;
+  pointer-events: none; /* fuori dai due pulsanti il clic volta pagina */
+}
+.bk__likebox { position: relative; display: flex; flex-direction: column; align-items: center; align-self: stretch; }
+.bk__likeline { display: flex; align-items: center; gap: 1.04167vw; /* 20 px */ align-self: stretch; }
+.bk__likeline::before,
+.bk__likeline::after { content: ""; flex: 1; height: 2px; background: linear-gradient(to right, transparent, currentColor); opacity: 0.55; }
+.bk__likeline::after { transform: scaleX(-1); }
+
+.bk__like,
+.bk__goto {
+  position: relative;
+  z-index: 2; /* sopra il pulsante che volta pagina */
+  flex: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.60417vw; /* 50 px */
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 2px solid currentColor;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: box-shadow 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+.bk__like { width: 2.60417vw; border-radius: 50%; }
+.bk__like svg { width: 1.30208vw; height: 1.30208vw; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; transition: fill 0.25s ease, stroke 0.25s ease; }
+.bk__like[aria-pressed="true"] svg { fill: #d0353c; stroke: #d0353c; }
+.bk__like:hover,
+.bk__like:focus-visible { box-shadow: 0 0 0.78125vw rgba(var(--ink-rgb), 0.45); outline: none; }
+.bk__like:active,
+.bk__goto:active { transform: scale(0.95); }
+
+.bk__like-name {
+  margin-top: 0.26042vw; /* 5 px */
+  font-size: 1.04167vw;  /* 20 px */
+  line-height: 1.5625vw;
+  font-style: italic;
+  white-space: nowrap;
+}
+.bk__like-name:lang(ja), .bk__like-name:lang(zh), .bk__like-name:lang(ko) { font-style: normal; letter-spacing: 0.1em; }
+/* nell'ultimo capitolo, sulla pagina sua, al centro sta il cerchio: la scritta non lo sposta */
+.bk__finish--page.bk__finish--last .bk__like-name { position: absolute; top: 100%; }
+
+.bk__goto {
+  gap: 0.52083vw; /* 10 px */
+  width: 10.41667vw; /* 200 px */
+  margin-top: 2.60417vw; /* 50 px */
+  border-radius: 1.30208vw;
+  font-family: inherit;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  font-size: 1.04167vw; /* 20 px */
+  font-style: italic;
+}
+.bk__goto:lang(ja), .bk__goto:lang(zh), .bk__goto:lang(ko) { font-style: normal; }
+.bk__goto:hover,
+.bk__goto:focus-visible { color: var(--paper); background: var(--ink); outline: none; }

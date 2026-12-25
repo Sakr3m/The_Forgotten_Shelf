@@ -85,6 +85,8 @@ window.TFS_I18N.strings["de"] = {
   "info.bkResetPos": "Eingeschaltet beginnt das Buch immer in der Mitte, ohne sich zu merken, wohin du es geschoben hattest.",
   "info.bkOpen": "Das Buch wartet darauf, geöffnet zu werden.",
   "info.bkNext": "Die nächste Seite.",
+  "info.bkLike": "Dein Gefällt mir für dieses Kapitel. Du kannst es auch zurücknehmen. Die Zahl zählt die von allen.",
+  "info.bkNextChapter": "Die Geschichte geht im nächsten Kapitel weiter, ab seiner Titelseite.",
   "info.bkPrev": "Die vorige Seite.",
   "info.bkRear": "Von hier lässt sich die Geschichte wieder öffnen.",
   "info.bkRibbon": "Das Zeichen, wo du bist. Es kann das Buch verlassen, nach Bestätigung.",

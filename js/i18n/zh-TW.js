@@ -85,6 +85,8 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.bkResetPos": "開啟後，書本總是從中央開始，不記住你移動過的位置。",
   "info.bkOpen": "這本書等待被打開。",
   "info.bkNext": "下一頁。",
+  "info.bkLike": "你給這一章的讚，也可以取消。數字是所有人按讚的總數。",
+  "info.bkNextChapter": "故事在下一章繼續，從它的扉頁開始。",
   "info.bkPrev": "上一頁。",
   "info.bkRear": "故事可以從這裡重新打開。",
   "info.bkRibbon": "你所在位置的記號。確認後可從書中取出。",

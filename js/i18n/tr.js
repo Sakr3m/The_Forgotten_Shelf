@@ -85,6 +85,8 @@ window.TFS_I18N.strings["tr"] = {
   "info.bkResetPos": "Açıkken kitap, nereye taşıdığınızı hatırlamadan hep ortadan başlar.",
   "info.bkOpen": "Kitap açılmayı bekliyor.",
   "info.bkNext": "Sonraki sayfa.",
+  "info.bkLike": "Bu bölüm için beğenin. İstersen geri de alabilirsin. Sayı herkesin beğenilerini gösterir.",
+  "info.bkNextChapter": "Hikâye sonraki bölümde, onun başlık sayfasından sürüyor.",
   "info.bkPrev": "Önceki sayfa.",
   "info.bkRear": "Hikâye buradan yeniden açılabilir.",
   "info.bkRibbon": "Nerede olduğunun işareti. Onayla kitaptan çıkabilir.",

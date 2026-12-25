@@ -14,6 +14,8 @@ window.TFS_INFO_TIPS = [
   ['.bk__tool[data-tool="move"]', "bkMove"],
   ['.bk__tool[data-tool="centre"]', "bkResetPos"],
   // il libro
+  [".bk__like", "bkLike"],
+  [".bk__goto", "bkNextChapter"],
   [".bk__open", "bkOpen"],
   [".bk__next", "bkNext"],
   [".bk__close", "bkPrev"],
