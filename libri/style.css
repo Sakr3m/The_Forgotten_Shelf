@@ -708,8 +708,23 @@
 [data-genre="surrealhorror"] { --genre: #38c9b9; --genre-text: #38c9b9; --genre-soft: rgba(56, 201, 185, 0.24); } /* stesso turchese del surreale di Racconti brevi */
 [data-genre="darkfantasy"]   { --genre: #8e5bd9; --genre-text: #a77cf0; --genre-soft: rgba(142, 91, 217, 0.30); }
 
-/* libri in arrivo: senza capitoli, ma il riquadro è alto come gli altri */
-.bk__card.is-soon .bk__dots { min-height: 1.82292vw; } /* 35 px */
+/* libri in arrivo: capitoli molto più spenti di quelli veri, misure uguali */
+.bk__off {
+  width: 1.5625vw;   /* 30 x 35, come .bk__dot */
+  height: 1.82292vw;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.30208vw;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  line-height: 1.2;
+  color: var(--t-dim);
+  opacity: 0.3;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+}
+/* tanti capitoli: file da 5 (i 15 del Chiamato: tre atti) */
+.bk__dots--many { width: 13.02083vw; margin-left: auto; margin-right: auto; } /* 5 x 30 + 4 x 25 = 250 px */
 
 /* La frase torna al posto del libro (pulsante "Libri"): prima il libro svanisce (1 s), poi compare la frase (1 s) */
 .bk.is-entered.is-intro .bk__intro {

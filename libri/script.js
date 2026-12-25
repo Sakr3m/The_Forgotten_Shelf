@@ -84,7 +84,7 @@
 
   function showBook() { page.classList.remove("is-intro"); } // dalla frase si torna al libro scegliendo un capitolo
 
-  // Una scheda per libro: titolo, genere e un numero romano per capitolo (nei libri in arrivo la riga dei capitoli resta vuota)
+  // Una scheda per libro: titolo, genere e un numero romano per capitolo (nei libri in arrivo sono scritte spente, non pulsanti)
   function buildList() {
     plist.textContent = "";
     // in ordine alfabetico (secondo la lingua del sito)
@@ -122,6 +122,13 @@
         dots.appendChild(d);
         card.bkDots.push(d);
       });
+      if (soon) {
+        var list = opt.getAttribute("data-soon");
+        var names = /^\d+$/.test(list) ? Array.apply(null, Array(Number(list))).map(function (x, i) { return roman(i + 1); }) : list.split(" ");
+        dots.removeAttribute("role");
+        dots.classList.toggle("bk__dots--many", names.length > 10);
+        names.forEach(function (n) { dots.appendChild(make("span", "bk__off")).textContent = n; });
+      }
       card.appendChild(dots);
       card.appendChild(name);
       card.bkOption = opt;
