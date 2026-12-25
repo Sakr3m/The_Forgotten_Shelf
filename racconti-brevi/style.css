@@ -408,6 +408,16 @@
   border-right: 1px solid #2c2c36;
 }
 
+/* spunta dei racconti letti: in alto a destra della riga; nelle schede accanto al tempo */
+.rb__row { position: relative; }
+.rb__ok { display: none; position: absolute; top: 0.52083vw; right: 0.78125vw; width: 1.04167vw; height: 1.04167vw; fill: none; stroke: var(--t-bright); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rb__row.is-read .rb__ok { display: block; }
+.rb__row.is-read > .rb__row-title { padding-right: 1.82292vw; } /* il titolo non finisce sotto la spunta */
+.rb__ui.is-flipped .rb__ok { right: 0.9375vw; }
+.rb__meta-right { display: flex; align-items: center; gap: 0.52083vw; }
+.rb__meta-right .rb__ok,
+.rb__ui.is-flipped .rb__meta-right .rb__ok { position: static; }
+
 .rb__meta { display: flex; justify-content: space-between; align-items: center; }
 .rb__tags { display: flex; }
 .rb__meta .rb__time { line-height: 1.04167vw; } /* alto quanto le tag, che così stanno a 15 px dal bordo della scheda */
@@ -460,6 +470,35 @@
 @supports not selector(::-webkit-scrollbar) {
   .rb__reader { scrollbar-width: thin; scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent; }
 }
+
+/* ---------- "L'ho letto" ----------
+   Il riquadro è alto zero (non sposta nulla) e largo quanto il testo, anche stretto: il pallino finisce dove finisce il testo
+   e comincia all'altezza della cima delle maiuscole del titolo. Spento è tenue, acceso è pieno */
+.rb__donebox { position: relative; height: 0; }
+.rb__done {
+  position: absolute;
+  top: 1.5625vw; /* 30 px */
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.60417vw; /* 50 px */
+  height: 2.60417vw;
+  padding: 0;
+  color: var(--t-bright);
+  background: #000;
+  border: 2px solid var(--t-bright);
+  border-radius: 50%;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.rb__done[hidden] { display: none; }
+.rb__done svg { width: 1.30208vw; height: 1.30208vw; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.rb__done:hover,
+.rb__done:focus-visible { opacity: 1; box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
+.rb__done:active { transform: scale(0.95); }
+.rb__done[aria-pressed="true"] { opacity: 1; color: #000; background: var(--t-bright); box-shadow: 0 0 0.78125vw rgba(var(--t-glow-rgb), 0.45); }
 
 .rb__rtitle {
   margin: 1.04167vw 0 0; /* centro del titolo alla stessa altezza di "Racconti brevi" */

@@ -77,6 +77,7 @@
     like: document.getElementById("rb-like"),
     likeN: document.getElementById("rb-like-n"),
     reader: document.getElementById("rb-reader"),
+    done: document.getElementById("rb-done"),
     views: document.getElementById("rb-views")
   };
 
@@ -280,13 +281,50 @@
     var tags = make("span", "rb__tags");
     allTags(s).forEach(function (g) { tags.appendChild(make("span", "rb__tag", GENRE_KEY[g], g)); });
     meta.appendChild(tags);
-    meta.appendChild(time(s, "rb__time"));
+    var right = make("span", "rb__meta-right");
+    right.appendChild(readMark());
+    right.appendChild(time(s, "rb__time"));
+    meta.appendChild(right);
     row.appendChild(meta);
     row.appendChild(make("span", "rb__row-title", titleKey(s)));
     // breve descrizione: chiave rb.desc.<id> in js/i18n/; finché non c'è, "in arrivo"
     var text = make("span", "rb__card-text", tr("rb.desc." + s.id) ? "rb.desc." + s.id : "rb.descSoon");
     row.appendChild(text);
   }
+
+  /* ----- letti: li segna il visitatore col pallino accanto al titolo; si ricordano nel browser (per id, non per lingua) ----- */
+  var READ_KEY = "tfs.rb.read";
+  var read = {};
+  try { read = JSON.parse(window.localStorage.getItem(READ_KEY)) || {}; } catch (e) { /* ignora */ }
+
+  // spunta di una riga dell'elenco: c'è sempre, si vede solo se la riga è "is-read" (style.css)
+  function readMark() {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");
+    svg.setAttribute("class", "rb__ok");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("data-i18n-label", "rb.read");
+    svg.setAttribute("aria-label", tr("rb.read"));
+    path.setAttribute("d", "M5 12.5l4.5 4.5L19 7.5");
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function paintRead() {
+    els.done.setAttribute("aria-pressed", String(!!read[current]));
+    Array.prototype.forEach.call(els.plist.children, function (row) {
+      row.classList.toggle("is-read", !!read[row.getAttribute("data-id")]);
+    });
+  }
+
+  els.done.addEventListener("click", function () {
+    if (read[current]) delete read[current];
+    else read[current] = 1;
+    try { window.localStorage.setItem(READ_KEY, JSON.stringify(read)); } catch (e) { /* ignora */ }
+    paintRead();
+    refit();
+  });
 
   function renderList() {
     els.plist.textContent = "";
@@ -297,9 +335,11 @@
       row.type = "button";
       row.setAttribute("data-id", s.id);
       fill(s, row);
+      if (view !== "cards") row.appendChild(readMark());
       els.plist.appendChild(row);
     });
     markCurrent();
+    paintRead();
     refit();
   }
 
@@ -389,6 +429,8 @@
     els.rtitle.textContent = tr(titleKey(s));
     els.rbody.textContent = "";
     els.end.hidden = true; // compare quando il testo è arrivato
+    els.done.hidden = true;
+    paintRead();
     paintLike();
     loadTotals();
     // il testo sta nel file indicato da s.testo; finché non c'è, un avviso
@@ -408,12 +450,14 @@
         window.TFS_READING.fillText(els.rbody, data, "rb__date", quotes); // "## " = riga di data o titoletto (es. diario)
         paintQuotes();
         els.end.hidden = false;
+        els.done.hidden = false;
         fitEnd();
       })
       .catch(function () {
         if (current !== s.id) return;
         els.rbody.textContent = "";
         els.end.hidden = true;
+        els.done.hidden = true;
         els.rbody.appendChild(make("p", "rb__placeholder", "rb.placeholder"));
       });
   }
