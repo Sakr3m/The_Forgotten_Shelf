@@ -110,7 +110,7 @@
       if (e.detail === wrap || !wrap.classList.contains("is-open")) return;
       fan(false);
     });
-    head.addEventListener("click", function (e) { e.stopPropagation(); fan(!wrap.classList.contains("is-open")); });
+    head.addEventListener("click", function (e) { e.stopPropagation(); if (head.getAttribute("aria-disabled") === "true") return; fan(!wrap.classList.contains("is-open")); });
     petals.forEach(function (b) { b.addEventListener("click", function () { if (!b.hasAttribute("data-more")) fan(false); }); });
   }
   function makeFan(id, level, petals, before, chosen, iconOf, title) {

@@ -16,9 +16,9 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "m", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastElem: "mountain", v_realm: "r1", realmMode: "smart", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "s", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastElem: "mountain", v_realm: "r1", realmMode: "smart", gen: null };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
-  ["land", "sea", "water", "ground", "erase", "realm", "other"].forEach(function (k) { opts["size_" + k] = "m"; });
+  ["land", "sea", "water", "ground", "erase", "realm", "other"].forEach(function (k) { opts["size_" + k] = "s"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;

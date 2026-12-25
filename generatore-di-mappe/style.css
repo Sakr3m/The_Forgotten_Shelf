@@ -588,6 +588,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__xform[hidden] { display: none; }
 .mg__set[hidden] { display: none; }
 .mg__xform .mg__pal:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
+.mg__rail .mg__bwrap > .mg__pal[aria-disabled="true"] { opacity: 0.25; cursor: default; box-shadow: none; }
 /* il cerchio del pennello sotto il mouse */
 .mg__ring { position: absolute; left: 0; top: 0; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45); pointer-events: none; box-sizing: border-box; }
 .mg__ring[hidden] { display: none; }

@@ -42,7 +42,8 @@
     });
     put(add, current ? current.firstElementChild.outerHTML : addIcon, E.text("mg.add"));
     add.classList.toggle("is-on", !!current);
-    scatter.parentNode.hidden = !E.seeded(o.tool);
+    // la densità resta sempre al suo posto: spenta (e non si apre) con gli elementi che si piazzano uno alla volta
+    scatter.setAttribute("aria-disabled", E.seeded(o.tool) ? "false" : "true");
     [size, scatter, psize].forEach(function (head) {
       var on = head.parentNode.querySelector('[aria-checked="true"]');
       put(head, on ? on.firstElementChild.outerHTML : plain[head.id], E.text(head.getAttribute("data-i18n-label")));
