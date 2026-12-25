@@ -8,7 +8,7 @@
 (function () {
   "use strict";
 
-  var MS = 250, DIM = "brightness(0.06)";
+  var MS = 250, DIM = "brightness(0.25)";
   var COLUMN = ".rb__opts, .tv__opts, .ag__opts, .bk__opts, .bk__ui, .cm__opts, .mg__opts, .im__opts, .im__col";
   var cur = null; // il velo steso: { head, keep, close, parts }
   var held = false, waiting = []; // tasto del mouse premuto: i pezzi tornano attivi solo al rilascio

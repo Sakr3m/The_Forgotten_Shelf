@@ -364,7 +364,7 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   overflow: hidden;
   cursor: default;
 }
-.bk__ask::backdrop { background: rgba(0, 0, 0, 0.6); }
+.bk__ask::backdrop { background: rgba(0, 0, 0, 0.5); }
 .bk__ask-box { height: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
 .bk__ask-text {
   margin: 0;

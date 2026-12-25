@@ -1069,7 +1069,7 @@ body[data-theme="parchment"] {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(0, 0, 0, 0.94); /* niente backdrop-filter: lo sfocato si ricalcolava a ogni fotogramma (60 -> 12 fps), quindi il velo è più scuro */
+  background: rgba(0, 0, 0, 0.75); /* niente backdrop-filter: lo sfocato si ricalcolava a ogni fotogramma (60 -> 12 fps) */
   opacity: 0;
   visibility: hidden;
   pointer-events: none; /* appena l'agenda torna piccola il velo non intercetta più i clic (altrimenti per mezzo secondo bloccherebbe i pulsanti) */
@@ -1098,7 +1098,7 @@ body[data-theme="parchment"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.5);
 }
 .ag__ask[hidden] { display: none; }
 .ag__askbox {

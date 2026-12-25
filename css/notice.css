@@ -11,7 +11,7 @@
   justify-content: center;
   /* il bordo basso del riquadro passa per il centro dei pallini Coffee e Avviso (55 px dal fondo), a ogni altezza della finestra */
   padding-bottom: 2.86458vw;
-  background: rgba(0, 0, 0, 0.94);
+  background: rgba(0, 0, 0, 0.9);
 }
 
 .nt__box {
