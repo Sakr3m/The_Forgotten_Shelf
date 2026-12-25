@@ -279,6 +279,21 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 }
 .bk__mark.is-left { left: -1.5625vw; }
 
+/* il numero di pagina: da 40 a 10 px sopra il libro, all'altezza della punta. Il margine è la distanza dal nastro */
+.bk__mark-page {
+  position: absolute;
+  top: -2.08333vw;
+  margin: 0 0 0 0.78125vw; /* 15 px */
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-size: 1.04167vw; /* 20 px */
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.05em;
+  line-height: 1.5625vw;
+  white-space: nowrap;
+  color: var(--t-bright);
+}
+
 .bk__ribbon:hover,
 .bk__mark:hover { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
 .bk__ribbon:focus-visible,
@@ -504,7 +519,8 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__book.is-mirrored .bk__page > :not(.bk__ribbon):not(.bk__knob):not(.bk__rows),
 .bk__book.is-mirrored .bk__plate,
 .bk__book.is-mirrored .bk__rear-board > *,
-.bk__book.is-mirrored .bk__shape { scale: -1 1; }
+.bk__book.is-mirrored .bk__shape,
+.bk__book.is-mirrored .bk__mark-page { scale: -1 1; }
 /* la freccia di "prima pagina" invece segue il libro: al contrario punta a destra */
 .bk__book.is-mirrored .bk__nav--first svg { scale: -1 1; }
 

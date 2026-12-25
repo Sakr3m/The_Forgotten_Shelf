@@ -36,6 +36,7 @@ window.TFS_BOOK = function (o) {
   var heading = 0;    // apertura verso cui sta andando il foglio
   var jump = false;   // si sta andando al segnalibro di un altro capitolo
   var ribbon = document.getElementById("bk-mark");
+  var tag = document.getElementById("bk-mark-page"); // il numero di pagina accanto alla punta
   var ask = document.getElementById("bk-ask"); // "sposto il segnalibro?"
   var pending = null; // segnalibro in attesa di conferma
   var marks = {};
@@ -368,6 +369,25 @@ window.TFS_BOOK = function (o) {
     ribbon.hidden = !mark || seen;
     ribbon.classList.toggle("is-left", left);
     ribbons.stubs(ribbon);
+    nameMark(mark);
+  }
+
+  // Accanto alla punta: «Pagina 6», o «Capitolo 2, pagina 6» se il segno è in un altro capitolo. Il numero di quelli di
+  // un altro capitolo è quello tenuto col segnalibro (i più vecchi non ce l'hanno: si dice solo il capitolo).
+  // La scritta sta sempre a 15 px dal punto più largo della punta, a destra (a libro specchiato si vede a sinistra)
+  function nameMark(mark) {
+    tag.hidden = true;
+    if (!mark || ribbon.hidden) return;
+    var here = mark.chapter === o.current()[1];
+    var number = here ? pageOf(mark) : mark.page;
+    if (here && !number) return; // il capitolo non è ancora impaginato
+    if (here && mark.page !== number) { mark.page = number; saveMarks(); }
+    var text = here ? tr("bk.page") : number ? tr("bk.chapterPage") : tr(mark.chapter);
+    tag.textContent = text.replace("{c}", tr(mark.chapter)).replace("{n}", number);
+    tag.hidden = false;
+    var art = ribbon.querySelector("svg").getBBox(); // in px di progetto: il nastro è largo 20
+    var edge = mirrored() ? 20 - art.x : art.x + art.width;
+    tag.style.left = ribbon.offsetLeft + (edge + 1) * ribbon.offsetWidth / 20 + "px"; // +1: il filetto
   }
 
   function saveMarks() {
@@ -385,7 +405,7 @@ window.TFS_BOOK = function (o) {
     var part = pages[number - 1];
     if (busy) return;
     var keys = o.current();
-    var mark = { chapter: keys[1], at: part ? part[0].at : 1e9 };
+    var mark = { chapter: keys[1], at: part ? part[0].at : 1e9, page: number };
     if (!part) mark.blank = true;
     pending = { lang: markLang(), book: keys[0], mark: mark };
     if (myMarks()[keys[0]] && ask.showModal) confirm("bk.markAsk", "bk.markYes"); // c'è già altrove: si chiede

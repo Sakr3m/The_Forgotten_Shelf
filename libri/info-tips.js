@@ -22,6 +22,7 @@ window.TFS_INFO_TIPS = [
   [".bk__ribbon", "bkRibbon", true],
   [".bk__knob", "bkMarkRemove", true],
   [".bk__mark", "bkMark", true],
+  [".bk__mark-page", "bkMarkPage", true],
   // le domande di conferma
   ['#bk-ask[data-kind="bk.removeAsk"] #bk-ask-yes', "bkRemoveYes", true],
   ["#bk-ask-yes", "bkMarkYes", true],
