@@ -51,6 +51,7 @@
     }
     return out;
   }
+  M.curve = curve;
   // il letto dell'estuario: l'ultimo tratto del fiume (seguendo le anse) e un poco oltre la riva
   function bed(m, back, ahead) {
     var line = curve(m.river), k = 0;

@@ -401,31 +401,14 @@ window.TFS_MAP = window.TFS_MAP || {};
       }
     }
 
-    // mostri marini: uno o due, in mare aperto, lontani dalle coste e dalla rosa dei venti
-    function atSea(t, n, size) {
-      for (var m2 = 0, found = 0; m2 < 900 && found < n; m2++) {
-        var sx = 70 + r() * (w.W - 140), sy = 70 + r() * (w.H - 140);
-        if (sx > w.W - 190 && sy > w.H - 190) continue;
-        var open = free(sx, sy, 220);
-        for (var a2 = 0; a2 < 8 && open; a2++) open = M.heightAt(w, sx + Math.cos(a2 * Math.PI / 4) * 65, sy + Math.sin(a2 * Math.PI / 4) * 65) < SEA;
-        if (!open || M.heightAt(w, sx, sy) >= SEA) continue;
-        put(t, sx, sy, size);
-        found++;
-      }
-    }
-    if (nature) atSea("serpent", 1 + (r() < 0.5 ? 1 : 0), 1.1);
-    if (nature && r() < 0.6) atSea("seavolcano", 1, 1.1);
-    if (built) atSea("ship", 1 + (r() < 0.5 ? 1 : 0), 1);
-
-    // strade tra i luoghi e ponti dove scavalcano un fiume (roadnet.js)
-    M.roadNetwork(w, dist);
-    M.roadBridges(w, put);
-
-    // fiumi e strade restano in vista: si sgombera ciò che li coprirebbe (non gli insediamenti)
+    // si riordina (niente edifici sui fiumi né disegni accavallati), poi il mare: barche e mostri
+    M.clearRivers(w);
+    M.tidyStamps(w);
+    M.seaLife(w, r, nature, built);
     dress(w, climate, r);
-
+    // i fiumi restano in vista: si sgombera ciò che li coprirebbe (non gli insediamenti)
     var room = { mountain: 24, hill: 18, forest: 17, swamp: 18, dunes: 22 };
-    var paths = w.rivers.concat(w.roads);
+    var paths = w.rivers;
     w.stamps = w.stamps.filter(function (s) {
       return !room[s.t] || !paths.some(function (p) {
         for (var i = 1; i < p.length; i++) {
@@ -434,6 +417,9 @@ window.TFS_MAP = window.TFS_MAP || {};
         return false;
       });
     });
+    // le strade tra i luoghi abitati, con i loro ponti (roadnet.js): per ultime, così girano attorno a tutto il resto
+    M.roadNetwork(w);
+
   }
 
   // la variante di monti, colline, boschi e vulcani secondo il clima del punto in cui stanno

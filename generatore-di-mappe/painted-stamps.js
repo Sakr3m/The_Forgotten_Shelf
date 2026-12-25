@@ -779,6 +779,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     }
     return out;
   }
+  M.footSpots = footSpots;
   function foothills(g, w, s) {
     footSpots(w, s).forEach(function (q) {
       var size = q.size;
