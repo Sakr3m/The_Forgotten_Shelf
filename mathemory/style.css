@@ -1,9 +1,10 @@
-/* Mathemory: la lavagna. Misure a 1920 di larghezza, scritte in vw (px / 19,2).
-   La parte centrale sta a 50 px sotto il lettore (che finisce a 130) e usa solo multipli di 5. */
+/* Mathemory: la lavagna. Misure a 1920x1080, tutte multiple di 5 (bordi da 2 px esclusi). Qui sfondo, titolo e benvenuto. */
 
 .ma {
-  /* 1 px a 1920x960. Sugli schermi più bassi si stringe: sotto restano sempre i pulsanti (80 px) e l'aria attorno al contenuto */
-  --p: min(0.0520833vw, calc((100vh - 4.1667vw) / 880));
+  /* --u = 1 px a 1920 di larghezza. --p è uguale, ma sugli schermi più bassi si stringe:
+     il corpo centrale (770) sta sempre 50 sotto il lettore e 50 sopra i pulsanti in basso */
+  --u: 0.0520833vw;
+  --p: min(var(--u), calc((100vh - 310 * var(--u)) / 770));
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -44,7 +45,7 @@
   margin: 0;
   font-family: "Kalam", cursive;
   font-weight: 700;
-  font-size: calc(170 * var(--p));
+  font-size: calc(170 * var(--u));
   line-height: 1.2;
   text-transform: uppercase;
   white-space: nowrap;
@@ -89,139 +90,3 @@
   transition: opacity var(--fade-ms) ease, visibility 0s linear var(--fade-ms);
 }
 
-/* ---------- Home dei giochi: entra quando il titolo è uscito (1 s + 1 s) ---------- */
-.ma__hub {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 4.1667vw; /* 80 px: la fascia dei pulsanti in basso. Il contenuto sta al centro di quello che resta */
-  justify-content: center;
-  display: flex;
-  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  flex-direction: column;
-  align-items: center;
-  opacity: 0;
-  visibility: hidden;
-}
-
-.ma.is-entered .ma__hub {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity var(--fade-ms) ease var(--fade-ms), visibility 0s linear var(--fade-ms);
-}
-
-.ma__mark--small {
-  font-size: calc(90 * var(--p));
-  line-height: calc(110 * var(--p));
-}
-
-.ma__intro {
-  margin: calc(10 * var(--p)) 0 calc(35 * var(--p));
-  font-size: calc(20 * var(--p));
-  line-height: calc(30 * var(--p));
-  text-align: center;
-  color: var(--t-dim);
-}
-
-.ma__cards {
-  display: flex;
-  align-items: stretch;
-  gap: calc(50 * var(--p));
-}
-
-.ma__card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: calc(430 * var(--p));
-  padding: calc(15 * var(--p)) calc(25 * var(--p)) calc(20 * var(--p));
-  background: #2e4636;
-  border: 2px solid rgba(243, 239, 228, 0.15);
-  border-radius: calc(10 * var(--p));
-  text-align: center;
-}
-
-.ma__name {
-  margin: 0;
-  font-family: "Kalam", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-weight: 700;
-  font-size: calc(40 * var(--p));
-  line-height: calc(55 * var(--p));
-  color: #f3efe4;
-}
-
-.ma__kind {
-  margin: 0;
-  font-size: calc(15 * var(--p));
-  line-height: calc(20 * var(--p));
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #e8c468;
-}
-
-.ma__preview {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: calc(10 * var(--p));
-  width: 100%;
-  height: calc(200 * var(--p));
-  margin: calc(15 * var(--p)) 0;
-  background: #263a2c;
-  border-radius: calc(10 * var(--p));
-  font-family: "Space Mono", monospace;
-  font-weight: 700;
-  font-size: calc(20 * var(--p));
-  color: #f3efe4;
-}
-
-.ma__sieve {
-  display: grid;
-  grid-template-columns: repeat(5, calc(55 * var(--p)));
-  grid-auto-rows: calc(35 * var(--p));
-  place-items: center;
-}
-
-/* i primi si accendono uno dopo l'altro */
-.ma__sieve .is-prime { animation: ma-prime 10s ease-in-out infinite; }
-.ma__sieve .p1 { animation-delay: 2s; }
-.ma__sieve .p2 { animation-delay: 4s; }
-.ma__sieve .p3 { animation-delay: 6s; }
-.ma__sieve .p4 { animation-delay: 8s; }
-
-@keyframes ma-prime {
-  0%, 20%, 100% { color: #f3efe4; }
-  10% { color: #e8c468; }
-}
-
-.ma__triangle {
-  width: calc(150 * var(--p));
-  height: calc(130 * var(--p));
-}
-
-.ma__triangle polygon { fill: rgba(232, 196, 104, 0.14); stroke: #e8c468; stroke-width: 2; }
-.ma__triangle rect { fill: none; stroke: #9fb0a2; stroke-width: 1.5; }
-
-.ma__expr { line-height: calc(35 * var(--p)); }
-
-.ma__desc {
-  margin: 0;
-  font-size: calc(20 * var(--p));
-  line-height: calc(25 * var(--p));
-  color: var(--t-dim);
-}
-
-.ma__soon {
-  margin: auto 0 0;
-  padding-top: calc(15 * var(--p));
-  font-size: calc(15 * var(--p));
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: rgba(243, 239, 228, 0.45);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ma__sieve .is-prime { animation: none; }
-}

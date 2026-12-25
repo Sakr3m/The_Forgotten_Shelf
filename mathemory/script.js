@@ -1,4 +1,4 @@
-/* Mathemory: dalla schermata iniziale alla home dei giochi (click, Invio o Spazio) */
+/* Mathemory: dalla schermata iniziale alla home dei giochi (click, Invio o Spazio), passando dalla password */
 
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
@@ -10,12 +10,16 @@
     document.body.classList.add("is-entered"); // compaiono anche lettore, pallini e barra
   }
 
-  page.addEventListener("click", enter);
+  function ask() {
+    if (!page.classList.contains("is-entered")) window.TFS_MA_GATE(enter);
+  }
+
+  page.addEventListener("click", ask);
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " ") return;
     if (e.target.closest && e.target.closest(".lang, .music, .round-link, button, a, input, [role=slider]")) return;
     if (page.classList.contains("is-entered")) return;
     e.preventDefault();
-    enter();
+    ask();
   });
 })();

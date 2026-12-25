@@ -1,0 +1,326 @@
+/* Mathemory: la home dei giochi. A 1920x1080 --p = 1 px: tutte le misure sono multiple di 5 (bordi da 2 px esclusi).
+   Il titolo sta in alto tra lettore e lingue; il corpo (1390 x 770) va da 180 a 950. */
+
+.ma__hub {
+  position: absolute;
+  inset: 0;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ma.is-entered .ma__hub {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms) ease var(--fade-ms), visibility 0s linear var(--fade-ms);
+}
+
+.ma__mark--small {
+  position: absolute;
+  top: calc(30 * var(--u));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: calc(75 * var(--u));
+  line-height: calc(100 * var(--u));
+}
+
+.ma__stage {
+  position: absolute;
+  top: calc(180 * var(--u));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(1390 * var(--p));
+}
+
+.ma__stage button {
+  font-family: inherit;
+  color: #f3efe4;
+  background: none;
+  border: 2px solid rgba(243, 239, 228, 0.25);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, opacity 0.2s;
+}
+
+.ma__stage button:hover:not(:disabled) { border-color: rgba(232, 196, 104, 0.8); }
+
+/* ---------- Le tre schede ---------- */
+.ma__games { display: flex; gap: calc(50 * var(--p)); }
+
+.ma__stage .ma-game {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--p));
+  width: calc(430 * var(--p));
+  height: calc(200 * var(--p));
+  padding: 0 calc(20 * var(--p));
+  background: #1c2a21;
+  border-radius: calc(10 * var(--p));
+  text-align: left;
+  opacity: 0.6;
+}
+
+.ma__stage .ma-game:hover { opacity: 0.9; }
+
+.ma__stage .ma-game.is-on {
+  opacity: 1;
+  background: #2e4636;
+  border-color: #e8c468;
+  box-shadow: 0 0 calc(25 * var(--p)) rgba(232, 196, 104, 0.25);
+}
+
+.ma-game__preview {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--p));
+  width: calc(150 * var(--p));
+  height: calc(155 * var(--p));
+  background: #263a2c;
+  border-radius: calc(10 * var(--p));
+  font: 700 calc(15 * var(--p)) / calc(20 * var(--p)) "Space Mono", monospace;
+}
+
+.ma-sieve {
+  display: grid;
+  grid-template-columns: repeat(4, calc(30 * var(--p)));
+  grid-auto-rows: calc(30 * var(--p));
+  place-items: center;
+}
+
+.ma-sieve b { color: #e8c468; }
+
+.ma-triangle { width: calc(120 * var(--p)); height: calc(90 * var(--p)); }
+.ma-triangle polygon { fill: rgba(232, 196, 104, 0.14); stroke: #e8c468; stroke-width: 2; }
+.ma-triangle rect { fill: none; stroke: #9fb0a2; stroke-width: 2; }
+
+.ma-game__text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+
+.ma-game__name {
+  font: 700 calc(30 * var(--p)) / calc(45 * var(--p)) "Kalam", var(--btn-font, "EB Garamond"), var(--serif);
+}
+
+.ma-game__kind {
+  margin: calc(5 * var(--p)) 0 calc(15 * var(--p));
+  font-size: calc(15 * var(--p));
+  line-height: calc(20 * var(--p));
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e8c468;
+}
+
+.ma-game__count { font-size: calc(20 * var(--p)); line-height: calc(25 * var(--p)); color: #9fb0a2; }
+
+/* ---------- Riquadro: come si gioca e classifica ---------- */
+.ma__panel {
+  display: flex;
+  gap: calc(30 * var(--p));
+  box-sizing: border-box;
+  height: calc(540 * var(--p));
+  margin-top: calc(30 * var(--p));
+  padding: calc(20 * var(--p)) calc(30 * var(--p));
+  background: rgba(16, 22, 19, 0.85);
+  border: 2px solid rgba(243, 239, 228, 0.25);
+  border-radius: calc(10 * var(--p));
+}
+
+.ma__how {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: calc(784 * var(--p)); /* così la classifica a fianco è larga 480 tondi */
+}
+
+.ma__rank {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding-left: calc(30 * var(--p));
+  border-left: 2px solid rgba(243, 239, 228, 0.12);
+}
+
+.ma__panel p, .ma__panel h2, .ma-rows { margin: 0; padding: 0; }
+
+.ma-head {
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: calc(25 * var(--p));
+  line-height: calc(35 * var(--p));
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.ma__panel .ma-how__game {
+  height: calc(60 * var(--p));
+  margin-top: calc(10 * var(--p));
+  font-size: calc(20 * var(--p));
+  line-height: calc(30 * var(--p));
+  color: #c9d2c9;
+}
+
+.ma-modes { display: flex; gap: calc(20 * var(--p)); margin-top: calc(20 * var(--p)); }
+
+.ma__stage .ma-mode {
+  width: calc(180 * var(--p));
+  height: calc(85 * var(--p));
+  padding: 0;
+  border-radius: calc(10 * var(--p));
+}
+
+.ma-mode__name {
+  display: block;
+  white-space: nowrap;
+  font: 700 calc(20 * var(--p)) / calc(30 * var(--p)) "Kalam", cursive;
+}
+
+.ma-mode__name.is-long { font-size: calc(15 * var(--p)); }
+
+.ma-mode__stars {
+  display: block;
+  font-size: calc(20 * var(--p));
+  line-height: calc(20 * var(--p));
+  letter-spacing: 0.1em;
+  color: #e8c468;
+}
+
+.ma-mode__stars em { font-style: normal; color: rgba(243, 239, 228, 0.2); }
+
+.ma__stage .ma-mode.is-on,
+.ma__stage .ma-pill.is-on { background: #2e4636; border-color: #e8c468; }
+
+.ma__panel .ma-how__mode {
+  height: calc(60 * var(--p));
+  margin-top: calc(20 * var(--p));
+  font-size: calc(20 * var(--p));
+  line-height: calc(30 * var(--p));
+}
+
+.ma-tags { display: flex; gap: calc(10 * var(--p)); margin-top: calc(10 * var(--p)); }
+
+.ma-tag {
+  box-sizing: border-box;
+  height: calc(30 * var(--p));
+  width: calc(180 * var(--p));
+  text-align: center;
+  border: 2px solid rgba(243, 239, 228, 0.2);
+  border-radius: calc(15 * var(--p));
+  font-size: calc(15 * var(--p));
+  line-height: calc(25 * var(--p));
+  color: #9fb0a2;
+}
+
+.ma-how__bottom { margin-top: auto; }
+
+.ma__panel .ma-lock {
+  height: calc(20 * var(--p));
+  margin-bottom: calc(5 * var(--p));
+  font-size: calc(15 * var(--p));
+  line-height: calc(20 * var(--p));
+  color: #9fb0a2;
+}
+
+.ma-path {
+  display: flex;
+  align-items: center;
+  gap: calc(15 * var(--p));
+  margin-bottom: calc(15 * var(--p));
+  font-size: calc(20 * var(--p));
+  color: #9fb0a2;
+}
+
+.ma__stage .ma-pill {
+  box-sizing: border-box;
+  height: calc(40 * var(--p));
+  padding: 0;
+  border-radius: calc(20 * var(--p));
+  font-size: calc(15 * var(--p));
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.ma-path .ma-pill { width: calc(180 * var(--p)); }
+
+.ma-actions { display: flex; gap: calc(20 * var(--p)); }
+.ma-actions .ma-btn { width: calc(380 * var(--p)); }
+
+/* ---------- Classifica ---------- */
+.ma-rank__head { display: flex; align-items: center; justify-content: space-between; height: calc(35 * var(--p)); }
+.ma-tabs { display: flex; gap: calc(10 * var(--p)); }
+.ma-tabs .ma-pill { width: calc(120 * var(--p)); }
+
+.ma__panel .ma-rank__mode {
+  margin-top: calc(5 * var(--p));
+  font-size: calc(20 * var(--p));
+  line-height: calc(30 * var(--p));
+  color: #9fb0a2;
+}
+
+.ma-rows { list-style: none; }
+
+.ma-row,
+.ma-best {
+  display: flex;
+  align-items: center;
+  height: calc(35 * var(--p));
+  font-size: calc(20 * var(--p));
+}
+
+.ma-row b, .ma-best b { width: calc(70 * var(--p)); text-align: center; font-family: "Space Mono", monospace; }
+.ma-row span, .ma-best span { flex: 1; }
+.ma-row i, .ma-best i { padding-right: calc(15 * var(--p)); font-style: normal; font-family: "Space Mono", monospace; }
+.ma-rows .ma-row:nth-child(even) { background: rgba(243, 239, 228, 0.04); }
+.ma-row.is-podium { color: #e8c468; }
+
+.ma-row--head {
+  box-sizing: border-box;
+  margin-top: calc(15 * var(--p));
+  border-bottom: 2px solid rgba(243, 239, 228, 0.15);
+  font-size: calc(15 * var(--p));
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #9fb0a2;
+}
+
+.ma-row--head i { font-family: inherit; }
+
+.ma__panel .ma-rank__soon {
+  margin-top: auto;
+  padding-bottom: calc(5 * var(--p));
+  text-align: center;
+  font-size: calc(15 * var(--p));
+  line-height: calc(20 * var(--p));
+  color: rgba(243, 239, 228, 0.45);
+}
+
+.ma-best {
+  box-sizing: border-box;
+  flex: none;
+  height: calc(45 * var(--p));
+  border: 2px solid #e8c468;
+  border-radius: calc(10 * var(--p));
+}
+
+.ma-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(15 * var(--p));
+  margin-top: calc(20 * var(--p));
+  padding: 0 calc(20 * var(--p));
+  border: 2px dashed rgba(243, 239, 228, 0.2);
+  border-radius: calc(10 * var(--p));
+  text-align: center;
+  font-size: calc(20 * var(--p));
+  line-height: calc(30 * var(--p));
+  color: #9fb0a2;
+}
+
+.ma-empty strong {
+  font: 700 calc(45 * var(--p)) / calc(55 * var(--p)) "Kalam", var(--btn-font, "EB Garamond"), var(--serif);
+  color: #f3efe4;
+}
