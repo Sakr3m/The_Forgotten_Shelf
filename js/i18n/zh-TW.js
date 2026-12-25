@@ -146,7 +146,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "bk.shape.lines": "雙線",
   "bk.shape.stitch": "縫線",
   "bk.shape.plain": "素面",
-  "bk.titleShape": "書籤",
+  "bk.titleShape": "形狀與紋飾",
   "bk.titleColour": "顏色",
   "bk.titleOpacity": "不透明度",
   "bk.colour.void": "虛空之色",

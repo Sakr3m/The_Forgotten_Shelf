@@ -146,7 +146,7 @@ window.TFS_I18N.strings["ko"] = {
   "bk.shape.lines": "이중 선",
   "bk.shape.stitch": "바느질",
   "bk.shape.plain": "민무늬",
-  "bk.titleShape": "책갈피",
+  "bk.titleShape": "모양과 장식",
   "bk.titleColour": "색상",
   "bk.titleOpacity": "불투명도",
   "bk.colour.void": "공허의 색",

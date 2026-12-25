@@ -859,10 +859,13 @@
 .bk__range--hue::-moz-range-thumb { background: var(--bm); }
 /* il pallino con la forma in uso: apre la casella delle forme */
 .bk__mk .bk__preview { display: flex; margin: 0 auto 1.04167vw; }
-/* accanto alla forma, verso il libro, il ventaglio del numero di pagina (come quello delle grandezze nei racconti) */
+/* forma e numero di pagina: due pallini centrati, 50 px l'uno dall'altro, come quelli di Visualizzazione. Il secondo sta
+   verso il libro e si apre a ventaglio (come quello delle grandezze nei racconti) */
 .bk__shaperow { position: relative; }
-.bk__pn { position: absolute; z-index: 3; top: 0; left: 13.02083vw; width: 2.60417vw; height: 2.60417vw; --fan: 0; --dir: 1; } /* 50 px dalla forma */
-.bk__ui.is-flipped .bk__pn { left: 2.60417vw; --dir: -1; }
+.bk__shaperow .bk__preview { position: relative; left: -2.60417vw; }
+.bk__ui.is-flipped .bk__shaperow .bk__preview { left: 2.60417vw; }
+.bk__pn { position: absolute; z-index: 3; top: 0; left: 10.41667vw; width: 2.60417vw; height: 2.60417vw; --fan: 0; --dir: 1; }
+.bk__ui.is-flipped .bk__pn { left: 5.20833vw; --dir: -1; }
 .bk__pn:hover, .bk__pn:has(:focus-visible) { --fan: 1; }
 .bk__pn-fan { position: relative; z-index: 2; color: var(--t-bright); border-color: var(--t-light); }
 .bk__pn svg { width: 1.30208vw; height: 1.30208vw; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

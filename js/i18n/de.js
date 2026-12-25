@@ -146,7 +146,7 @@ window.TFS_I18N.strings["de"] = {
   "bk.shape.lines": "Doppelte Zierlinie",
   "bk.shape.stitch": "Genäht",
   "bk.shape.plain": "Glatt",
-  "bk.titleShape": "Lesezeichen",
+  "bk.titleShape": "Form und Zierde",
   "bk.titleColour": "Farbe",
   "bk.titleOpacity": "Deckkraft",
   "bk.colour.void": "Farbe der Leere",

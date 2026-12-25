@@ -146,7 +146,7 @@ window.TFS_I18N.strings["pt"] = {
   "bk.shape.lines": "Filete duplo",
   "bk.shape.stitch": "Costurado",
   "bk.shape.plain": "Liso",
-  "bk.titleShape": "Marcador",
+  "bk.titleShape": "Forma e adorno",
   "bk.titleColour": "Cor",
   "bk.titleOpacity": "Opacidade",
   "bk.colour.void": "Cor do Vazio",

@@ -146,7 +146,7 @@ window.TFS_I18N.strings["pl"] = {
   "bk.shape.lines": "Podwójny filet",
   "bk.shape.stitch": "Przeszywana",
   "bk.shape.plain": "Gładka",
-  "bk.titleShape": "Zakładka",
+  "bk.titleShape": "Kształt i ozdoba",
   "bk.titleColour": "Kolor",
   "bk.titleOpacity": "Krycie",
   "bk.colour.void": "Kolor Pustki",

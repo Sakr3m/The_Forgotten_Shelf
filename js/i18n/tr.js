@@ -146,7 +146,7 @@ window.TFS_I18N.strings["tr"] = {
   "bk.shape.lines": "Çift çizgi",
   "bk.shape.stitch": "Dikişli",
   "bk.shape.plain": "Düz",
-  "bk.titleShape": "Ayraç",
+  "bk.titleShape": "Biçim ve süs",
   "bk.titleColour": "Renk",
   "bk.titleOpacity": "Opaklık",
   "bk.colour.void": "Boşluğun rengi",

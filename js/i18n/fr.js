@@ -146,7 +146,7 @@ window.TFS_I18N.strings["fr"] = {
   "bk.shape.lines": "Double filet",
   "bk.shape.stitch": "Cousu",
   "bk.shape.plain": "Uni",
-  "bk.titleShape": "Marque-page",
+  "bk.titleShape": "Forme et ornement",
   "bk.titleColour": "Couleur",
   "bk.titleOpacity": "Opacité",
   "bk.colour.void": "Couleur du Vide",

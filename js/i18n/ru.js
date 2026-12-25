@@ -146,7 +146,7 @@ window.TFS_I18N.strings["ru"] = {
   "bk.shape.lines": "Двойная кайма",
   "bk.shape.stitch": "Прошитая",
   "bk.shape.plain": "Гладкий",
-  "bk.titleShape": "Закладка",
+  "bk.titleShape": "Форма и узор",
   "bk.titleColour": "Цвет",
   "bk.titleOpacity": "Непрозрачность",
   "bk.colour.void": "Цвет Пустоты",

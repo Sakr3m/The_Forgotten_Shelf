@@ -146,7 +146,7 @@ window.TFS_I18N.strings["en-US"] = {
   "bk.shape.lines": "Double fillet",
   "bk.shape.stitch": "Stitched",
   "bk.shape.plain": "Plain",
-  "bk.titleShape": "Bookmark",
+  "bk.titleShape": "Shape and ornament",
   "bk.titleColour": "Color",
   "bk.titleOpacity": "Opacity",
   "bk.colour.void": "Color of the Void",

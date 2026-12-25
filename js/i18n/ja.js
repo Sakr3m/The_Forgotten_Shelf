@@ -146,7 +146,7 @@ window.TFS_I18N.strings["ja"] = {
   "bk.shape.lines": "二本線",
   "bk.shape.stitch": "ステッチ",
   "bk.shape.plain": "無地",
-  "bk.titleShape": "しおり",
+  "bk.titleShape": "形と飾り",
   "bk.titleColour": "色",
   "bk.titleOpacity": "不透明度",
   "bk.colour.void": "虚無の色",
