@@ -61,7 +61,8 @@
   var chapterPicker = pickers[1];
   var GENRES = {
     psychological: "rb.genrePsychological", romance: "rb.genreRomance", horror: "rb.genreHorror", legend: "rb.genreLegend",
-    elegy: "rb.genreElegy", thriller: "rb.genreThriller", surreal: "rb.genreSurreal", psyhorror: "bk.genrePsyHorror"
+    elegy: "rb.genreElegy", thriller: "rb.genreThriller", surreal: "rb.genreSurreal", psyhorror: "bk.genrePsyHorror",
+    surrealhorror: "bk.genreSurrealHorror", darkfantasy: "bk.genreDarkFantasy"
   };
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
@@ -83,7 +84,7 @@
 
   function showBook() { page.classList.remove("is-intro"); } // dalla frase si torna al libro scegliendo un capitolo
 
-  // Una scheda per libro: titolo, genere e un numero romano per capitolo
+  // Una scheda per libro: titolo, genere e un numero romano per capitolo (nei libri in arrivo la riga dei capitoli resta vuota)
   function buildList() {
     plist.textContent = "";
     // in ordine alfabetico (secondo la lingua del sito)
@@ -105,7 +106,9 @@
       var name = make("p", "bk__dot-name");
       card.bkName = name;
       card.bkDots = [];
-      Array.prototype.forEach.call(chapterPicker.menu.querySelectorAll(".bk__option"), function (ch, i) {
+      var soon = opt.hasAttribute("data-soon");
+      card.classList.toggle("is-soon", soon);
+      Array.prototype.forEach.call(soon ? [] : chapterPicker.menu.querySelectorAll(".bk__option"), function (ch, i) {
         var d = make("button", "bk__dot");
         d.type = "button";
         d.setAttribute("role", "radio");

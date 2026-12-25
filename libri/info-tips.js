@@ -30,6 +30,7 @@ window.TFS_INFO_TIPS = [
   ["#bk-ask-no", "bkMarkNo"],
   // la lista dei libri
   [".bk__dot", "bkChapters"],
+  [".bk__card.is-soon", "bkSoon"],
   [".bk__card", "bkTitle"],
   // le opzioni
   ['.bk__view[data-view="compact"]', "bkViewCompact"],
