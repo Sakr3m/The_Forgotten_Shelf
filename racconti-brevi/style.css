@@ -449,6 +449,10 @@
   mask-repeat: no-repeat;
 }
 
+/* Colonna stretta (pallino in "Aspetto"): 650, 750 o 850 px con il testo da 15, 20 o 25 px (350 + 300 × grandezza),
+   sempre centrata. Di base la colonna è quella piena */
+.rb__ui.is-narrow .rb__reader > * { width: calc(18.22917vw + 15.625vw * var(--rb-zoom, 1)); margin-left: auto; margin-right: auto; }
+
 /* Barra di scorrimento: 5 px; la corsa parte dall'altezza delle barrette (il lettore comincia 50 px sopra) */
 .rb__reader::-webkit-scrollbar { width: 0.26042vw; }
 .rb__reader::-webkit-scrollbar-track { background: transparent; margin-top: 2.60417vw; }
@@ -636,8 +640,10 @@
 .rb__ui.is-flipped ~ .rb__opts #rb-views,
 .rb__ui.is-flipped ~ .rb__opts .rb__look { flex-direction: row-reverse; }
 
-.rb__quiet[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
-.rb__quiet[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+.rb__quiet[aria-pressed="false"]:not(:hover):not(:focus-visible),
+.rb__narrow[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
+.rb__quiet[aria-pressed="true"],
+.rb__narrow[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 
 .rb__zoom { position: relative; width: 2.60417vw; height: 2.60417vw; }
 

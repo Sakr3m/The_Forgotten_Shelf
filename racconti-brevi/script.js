@@ -493,6 +493,28 @@
   });
   document.addEventListener("tfs:lang", paintQuotes);
 
+  /* ----- Colonna stretta: di base spenta, si ricorda nel browser. Sotto i pallini il nome si legge solo toccandolo ----- */
+  var NARROW_KEY = "tfs.rb.narrow";
+  var narrowBtn = document.getElementById("rb-narrow");
+  function setNarrow(on) {
+    ui.classList.toggle("is-narrow", on);
+    narrowBtn.setAttribute("aria-pressed", String(on));
+  }
+  function nameNarrow() {
+    if (!narrowBtn.matches(":hover, :focus-visible")) { if (reading) reading.refresh(); return; }
+    window.TFS_READING.label(document.getElementById("rb-look-name"), ui.classList.contains("is-narrow") ? "rb.narrow" : "rb.wide");
+  }
+  try { setNarrow(window.localStorage.getItem(NARROW_KEY) === "1"); } catch (e) { setNarrow(false); }
+  narrowBtn.addEventListener("click", function () {
+    var on = !ui.classList.contains("is-narrow");
+    setNarrow(on);
+    nameNarrow();
+    try { window.localStorage.setItem(NARROW_KEY, on ? "1" : "0"); } catch (e) { /* ignora */ }
+  });
+  ["pointerenter", "pointerleave", "focus", "blur"].forEach(function (type) {
+    narrowBtn.addEventListener(type, function () { window.setTimeout(nameNarrow, 0); });
+  });
+
   // lato della lista, grandezza del testo e lettura tranquilla: ../js/reading.js
   reading = window.TFS_READING.setup({
     page: "rb",
