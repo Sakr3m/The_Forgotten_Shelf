@@ -501,6 +501,8 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__book.is-mirrored .bk__plate,
 .bk__book.is-mirrored .bk__rear-board > *,
 .bk__book.is-mirrored .bk__shape { scale: -1 1; }
+/* la freccia di "prima pagina" invece segue il libro: al contrario punta a destra */
+.bk__book.is-mirrored .bk__nav--first svg { scale: -1 1; }
 
 /* le pagine non si evidenziano, né trascinando né cliccando */
 .bk .bk__book { -webkit-user-select: none; user-select: none; }
