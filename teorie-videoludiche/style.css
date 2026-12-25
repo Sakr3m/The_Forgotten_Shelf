@@ -395,14 +395,6 @@ body:lang(ko) .tv__phrase {
 .tv__fan[data-zoom="1.67"] { font-size: 1.5625vw; }
 
 /* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
-.tv__zoom:hover::before {
-  content: "";
-  position: absolute;
-  top: -1.82292vw;
-  bottom: -1.82292vw;
-  right: 100%;
-  width: 3.125vw;
-}
 
 /* le tre scelte: pallini da 50 px nascosti dietro a quello grande */
 .tv__size {
@@ -433,18 +425,16 @@ body:lang(ko) .tv__phrase {
 .tv__size[data-zoom="1.33"] { font-size: 1.30208vw; }
 .tv__size[data-zoom="1.67"] { font-size: 1.5625vw; }
 
-.tv__zoom:hover .tv__size,
-.tv__zoom:has(:focus-visible) .tv__size {
+.tv__zoom.is-open .tv__size {
   opacity: 1;
   visibility: visible;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* aperto: a ventaglio verso il centro della pagina (a sinistra se le opzioni sono a destra, e viceversa) */
-.tv__zoom:hover, .tv__zoom:has(:focus-visible) { --fan: 1; }
+.tv__zoom.is-open { --fan: 1; }
 .tv__zoom { --fan: 0; --dir: -1; }
 .tv__ui.is-flipped ~ .tv__opts .tv__zoom { --dir: 1; }
-.tv__ui.is-flipped ~ .tv__opts .tv__zoom:hover::before { right: auto; left: 100%; }
 .tv__size[data-zoom="1"]    { transform: translate(calc(var(--fan) * var(--dir) * 1.82292vw), calc(var(--fan) * 2.86458vw)); }
 .tv__size[data-zoom="1.33"] { transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), 0); }
 .tv__size[data-zoom="1.67"] { transform: translate(calc(var(--fan) * var(--dir) * 1.82292vw), calc(var(--fan) * -2.86458vw)); }

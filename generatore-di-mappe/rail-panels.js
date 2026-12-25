@@ -93,26 +93,22 @@
   // dove si fermano i petali (px a 1920), dall'alto in basso; x cresce verso la mappa. Stretti come gli altri ventagli del sito
   var SPOTS = { 10: [[60, -125], [20, -75], [110, -85], [70, -30], [135, -30], [135, 30], [70, 30], [110, 85], [20, 75], [60, 125]], 5: [[0, -75], [55, -55], [75, 0], [55, 55], [0, 75]], 6: [[-15, -85], [45, -75], [80, -30], [80, 30], [45, 75], [-15, 85]] };
   function opens(wrap, head, petals) {
-    var closing = 0;
     function fan(v) {
-      window.clearTimeout(closing);
       if (v) {
         document.dispatchEvent(new CustomEvent("mg:fan", { detail: wrap }));
       }
       wrap.classList.toggle("is-open", v);
       head.setAttribute("aria-expanded", v ? "true" : "false");
+      // il resto della colonna si scurisce finché il ventaglio è aperto (js/fan-veil.js)
+      if (v) window.TFS_VEIL.open(head, { keep: [wrap], close: function () { fan(false); } });
+      else window.TFS_VEIL.close(head);
     }
     // si apre un altro ventaglio: questo comincia subito a chiudersi, con la sua animazione
     document.addEventListener("mg:fan", function (e) {
       if (e.detail === wrap || !wrap.classList.contains("is-open")) return;
       fan(false);
     });
-    // con Informazioni acceso il passaggio del mouse serve alla nuvoletta: il ventaglio si apre col clic, come gli altri menu
-    wrap.addEventListener("mouseenter", function () { if (!document.body.classList.contains("is-info") || wrap.classList.contains("is-open")) fan(true); });
-    wrap.addEventListener("mouseleave", function () { closing = window.setTimeout(function () { fan(false); }, 350); });
-    wrap.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) fan(true); });
-    wrap.addEventListener("focusout", function (e) { if (!wrap.contains(e.relatedTarget)) fan(false); });
-    head.addEventListener("click", function (e) { e.stopPropagation(); fan(true); });
+    head.addEventListener("click", function (e) { e.stopPropagation(); fan(!wrap.classList.contains("is-open")); });
     petals.forEach(function (b) { b.addEventListener("click", function () { if (!b.hasAttribute("data-more")) fan(false); }); });
   }
   function makeFan(id, level, petals, before, chosen, iconOf, title) {

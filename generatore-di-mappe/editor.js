@@ -647,6 +647,8 @@
     palette.classList.toggle("is-open", v);
     fan.setAttribute("aria-expanded", v ? "true" : "false");
     colors.forEach(function (b) { b.tabIndex = v ? 0 : -1; });
+    if (v) window.TFS_VEIL.open(fan, { keep: [palette], close: function () { openFan(false); } });
+    else window.TFS_VEIL.close(fan);
   }
   // si apre un altro ventaglio: questo comincia subito a chiudersi, con la sua animazione
   document.addEventListener("mg:fan", function (e) {

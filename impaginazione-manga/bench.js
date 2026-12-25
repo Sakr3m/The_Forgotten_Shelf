@@ -209,7 +209,6 @@
     return arc(5, 80, -90, 90).concat(arc(n - 5, 145, -90, 90));
   }
   function open(f, v) {
-    window.clearTimeout(f.timer);
     var head = f.firstElementChild;
     if (v) {
       all(".im__fanw.is-open").forEach(function (o) { if (o !== f) open(o, false); });
@@ -224,18 +223,14 @@
     }
     f.classList.toggle("is-open", v);
     head.setAttribute("aria-expanded", v);
+    // il resto della colonna si scurisce finché il ventaglio è aperto (js/fan-veil.js)
+    if (v) window.TFS_VEIL.open(head, { keep: [f], close: function () { open(f, false); } });
+    else window.TFS_VEIL.close(head);
   }
   all(".im__fanw").forEach(function (f) {
     var head = f.firstElementChild;
-    f.addEventListener("mouseenter", function () {
-      if (!head.disabled && (!document.body.classList.contains("is-info") || f.classList.contains("is-open"))) open(f, true);
-    });
-    f.addEventListener("mouseleave", function () { f.timer = window.setTimeout(function () { open(f, false); }, 300); });
-    head.addEventListener("click", function () { open(f, true); });
+    head.addEventListener("click", function () { open(f, !f.classList.contains("is-open")); });
     all(".im__petal", f).forEach(function (b) { b.addEventListener("click", function () { open(f, false); }); });
-  });
-  document.addEventListener("pointerdown", function (e) {
-    all(".im__fanw.is-open").forEach(function (f) { if (!f.contains(e.target)) open(f, false); });
   });
 
   // ---------- pulsanti ----------

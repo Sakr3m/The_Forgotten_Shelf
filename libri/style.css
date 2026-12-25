@@ -727,7 +727,7 @@
 }
 
 .bk__paper { position: relative; width: 2.60417vw; height: 2.60417vw; --fan: 0; --dir: -1; }
-.bk__paper:hover, .bk__paper:has(:focus-visible) { --fan: 1; }
+.bk__paper.is-open { --fan: 1; }
 .bk__ui.is-flipped ~ .bk__opts .bk__paper { --dir: 1; }
 .bk__fan { position: relative; z-index: 2; }
 
@@ -744,15 +744,6 @@
 .bk__swatch[data-paper="dark"] { background: #0f0f13; }
 
 /* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
-.bk__paper:hover::before {
-  content: "";
-  position: absolute;
-  top: -1.82292vw;
-  bottom: -1.82292vw;
-  right: 100%;
-  width: 3.125vw;
-}
-.bk__ui.is-flipped ~ .bk__opts .bk__paper:hover::before { right: auto; left: 100%; }
 
 .bk__sheet {
   position: absolute;
@@ -778,8 +769,7 @@
 .bk__sheet[data-paper="old"]   { transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), 0); }
 .bk__sheet[data-paper="dark"]  { transform: translate(calc(var(--fan) * var(--dir) * 1.82292vw), calc(var(--fan) * 2.86458vw)); }
 
-.bk__paper:hover .bk__sheet,
-.bk__paper:has(:focus-visible) .bk__sheet {
+.bk__paper.is-open .bk__sheet {
   opacity: 1;
   visibility: visible;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -866,12 +856,10 @@
 .bk__ui.is-flipped .bk__shaperow .bk__preview { left: 2.60417vw; }
 .bk__pn { position: absolute; z-index: 3; top: 0; left: 10.41667vw; width: 2.60417vw; height: 2.60417vw; --fan: 0; --dir: 1; }
 .bk__ui.is-flipped .bk__pn { left: 5.20833vw; --dir: -1; }
-.bk__pn:hover, .bk__pn:has(:focus-visible) { --fan: 1; }
+.bk__pn.is-open { --fan: 1; }
 .bk__pn-fan { position: relative; z-index: 2; color: var(--t-bright); border-color: var(--t-light); }
 .bk__pn svg { width: 1.30208vw; height: 1.30208vw; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 /* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
-.bk__pn:hover::before { content: ""; position: absolute; top: -1.82292vw; bottom: -1.82292vw; left: 100%; width: 3.125vw; }
-.bk__ui.is-flipped .bk__pn:hover::before { left: auto; right: 100%; }
 .bk__pn-item {
   position: absolute;
   top: 0;
@@ -895,8 +883,7 @@
 .bk__pn-item[data-mode="never"]  { transform: translate(calc(var(--fan) * var(--dir) * 1.82292vw), calc(var(--fan) * 2.86458vw)); }
 .bk__pn-item[data-mode="hover"]  { transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), 0); }
 .bk__pn-item[data-mode="always"] { transform: translate(calc(var(--fan) * var(--dir) * 1.82292vw), calc(var(--fan) * -2.86458vw)); }
-.bk__pn:hover .bk__pn-item,
-.bk__pn:has(:focus-visible) .bk__pn-item {
+.bk__pn.is-open .bk__pn-item {
   opacity: 1;
   visibility: visible;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;

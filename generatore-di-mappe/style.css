@@ -290,6 +290,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 /* i quattro colori: pallini pieni da 40 px nascosti dietro quello grande; bianco e avorio da scelti diventano neri, così si vede il cerchietto */
 .mg__opts .mg__color {
   position: absolute;
+  z-index: 1; /* il ventaglio passa sopra il riquadro della mappa, che gli arriva sotto */
   top: calc(5 * var(--v));
   left: calc(5 * var(--v));
   width: calc(40 * var(--v));
@@ -650,7 +651,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 #mg-t-style { transition: opacity 0.25s ease; }
 #mg-t-style.is-back { opacity: 0.15; }
 /* tra il pallino e il ventaglio un appoggio invisibile: il mouse può attraversare il vuoto senza che si richiuda */
-.mg__artfan.is-open::before { content: ""; position: absolute; pointer-events: auto; top: calc(-70 * var(--v)); left: calc(var(--dir) * 60 * var(--v) - 15 * var(--v)); width: calc(75 * var(--v)); height: calc(190 * var(--v)); }
 
 /* giapponese, cinese e coreano non hanno un vero corsivo: restano dritti, come nelle altre pagine */
 .mg__value:lang(ja), .mg__value:lang(zh), .mg__value:lang(ko),
@@ -686,7 +686,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 /* un solo pallino nella sua fila: in mezzo alla colonna */
 .mg__level--one > .mg__bwrap { grid-column: 1 / -1; justify-self: center; }
 .mg__bwrap[hidden], .mg__bwrap .mg__petal[hidden] { display: none; }
-.mg__bwrap--seven.is-open::before { top: calc(-85 * var(--v)); height: calc(220 * var(--v)); width: calc(135 * var(--v)); }
 .mg__level .mg__cap { direction: ltr; }
 /* il bioma: cinque pallini a ventaglio che escono dal suo, verso la mappa */
 .mg__bwrap { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); --fan: 0; --dir: -1; }
@@ -698,10 +697,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__bwrap.is-open .mg__petal { z-index: 8; opacity: 1; visibility: visible; transition: transform 0.25s ease, opacity 0.25s ease; }
 .mg__bwrap.is-open .mg__petal, .mg__bwrap .mg__petal { transform: translate(calc(var(--fan) * var(--dir) * var(--x) * var(--v)), calc(var(--fan) * var(--y) * var(--v))); }
 /* un appoggio invisibile tra il pallino e il ventaglio, perché il mouse non lo faccia richiudere */
-.mg__bwrap.is-open::before { content: ""; position: absolute; top: calc(-85 * var(--v)); height: calc(220 * var(--v)); width: calc(80 * var(--v)); right: calc(25 * var(--v)); }
-.mg.is-flipped .mg__bwrap.is-open::before { right: auto; left: calc(25 * var(--v)); }
-.mg__bwrap--ten.is-open::before { top: calc(-125 * var(--v)); height: calc(300 * var(--v)); width: calc(135 * var(--v)); }
-.mg__bwrap--two.is-open::before { top: calc(-35 * var(--v)); height: calc(120 * var(--v)); }
 #mg-decos .mg__code { width: calc(200 * var(--v)); justify-self: center; text-align: center; }
 /* il pallino del bioma sta sopra i petali: mentre il ventaglio esce non gli rubano il mouse */
 .mg__bwrap > .mg__pal:first-child { z-index: 1; }

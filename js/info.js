@@ -130,6 +130,11 @@
   }
 
   // menu delle lingue aperto: nessun fumetto (darebbe fastidio sopra l'elenco)
+  // ventaglio aperto: sui pezzi scuriti della sua colonna non si spiega niente (js/fan-veil.js)
+  function veiled() {
+    return !!window.TFS_VEIL && window.TFS_VEIL.covers(mouse.x, mouse.y);
+  }
+
   function langOpen() {
     return !!document.querySelector('.lang [aria-expanded="true"]');
   }
@@ -148,7 +153,7 @@
       tip.appendChild(noteEl);
     }
     var go = function () {
-      if (!on || popBusy || langOpen() || cur !== hit.node) return;
+      if (!on || popBusy || langOpen() || veiled() || cur !== hit.node) return;
       // una domanda aperta (dialog) sta sopra tutta la pagina: il fumetto deve starci dentro, se no resta sotto
       var host = hit.node.closest("dialog[open]") || document.body;
       if (tip.parentNode !== host) host.appendChild(tip);
@@ -244,6 +249,7 @@
   document.addEventListener("mousemove", function (e) {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
+    if (on && tip.classList.contains("is-on") && veiled()) hideTip();
   });
   // un clic fa sparire il fumetto: se il mouse resta fermo ricomincia il conto
   document.addEventListener("mousedown", function () {

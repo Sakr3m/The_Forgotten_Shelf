@@ -144,6 +144,8 @@
     palette.classList.toggle("is-open", v);
     fan.setAttribute("aria-expanded", v ? "true" : "false");
     colors.forEach(function (b) { b.tabIndex = v ? 0 : -1; });
+    if (v) window.TFS_VEIL.open(fan, { keep: [palette], close: function () { openFan(false); } });
+    else window.TFS_VEIL.close(fan);
   }
   function setTheme(id) {
     if (id === "gold") document.body.removeAttribute("data-theme");

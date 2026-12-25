@@ -30,6 +30,8 @@
     palette.classList.toggle("is-open", v);
     fan.setAttribute("aria-expanded", v ? "true" : "false");
     colors.forEach(function (b) { b.tabIndex = v ? 0 : -1; });
+    if (v) window.TFS_VEIL.open(fan, { keep: [palette], close: function () { openFan(false); } });
+    else window.TFS_VEIL.close(fan);
   }
   fan.addEventListener("click", function () { openFan(!palette.classList.contains("is-open")); });
   document.addEventListener("click", function (e) { if (!palette.contains(e.target)) openFan(false); });

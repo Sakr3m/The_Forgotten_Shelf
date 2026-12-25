@@ -83,6 +83,7 @@
         void menu.offsetWidth; // così l'apertura si vede muovere
         menu.classList.add("is-open");
         fan.title.classList.add("is-back");
+        window.TFS_VEIL.open(button, { keep: [menu], close: close });
         return;
       }
       // si apre sempre verso la mappa: a sinistra se il pulsante sta nella metà destra, e viceversa
@@ -97,6 +98,7 @@
     function shut() {
       if (!fan) { menu.hidden = true; return; }
       menu.classList.remove("is-open");
+      window.TFS_VEIL.close(button);
       fan.title.classList.remove("is-back");
       said.textContent = before;
       gone = window.setTimeout(function () { menu.hidden = true; }, 250);
@@ -107,7 +109,8 @@
       close();
     });
     button.setAttribute("aria-expanded", "false");
-    [button, menu].forEach(function (el) {
+    // il ventaglio si apre e si richiude solo col clic; i menu a griglia anche al passaggio
+    if (!fan) [button, menu].forEach(function (el) {
       // con Informazioni acceso il passaggio del mouse serve alla nuvoletta: il menu si apre col clic
       var wait = 0;
       var over = function () {
@@ -123,7 +126,10 @@
       el.addEventListener("mouseleave", later);
       el.addEventListener("focusout", later);
     });
-    button.addEventListener("click", function () { window.setTimeout(show, 0); });
+    button.addEventListener("click", function () {
+      if (fan && open && open.menu === menu) return close();
+      window.setTimeout(show, 0);
+    });
     return { show: show, paint: paint };
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });

@@ -466,7 +466,7 @@ body[data-theme="parchment"] {
 /* ---------- Personalizzazione: grandezza del testo e scambio dei lati (come in Racconti brevi) ---------- */
 .ag__zoom { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); --fan: 0; --dir: -1; }
 .ag.is-flipped .ag__zoom { --dir: 1; }
-.ag__zoom:hover, .ag__zoom:has(:focus-visible) { --fan: 1; }
+.ag__zoom.is-open { --fan: 1; }
 
 .ag__fan {
   position: relative;
@@ -478,15 +478,6 @@ body[data-theme="parchment"] {
 .ag__fan[data-zoom="1.33"] { font-size: calc(30 * var(--v)); }
 
 /* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
-.ag__zoom:hover::before {
-  content: "";
-  position: absolute;
-  top: calc(-35 * var(--v));
-  bottom: calc(-35 * var(--v));
-  right: 100%;
-  width: calc(60 * var(--v));
-}
-.ag.is-flipped .ag__zoom:hover::before { right: auto; left: 100%; }
 
 .ag__size {
   position: absolute;
@@ -513,8 +504,7 @@ body[data-theme="parchment"] {
 }
 .ag__size[data-zoom="1"]   { font-size: calc(20 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
 .ag__size[data-zoom="1.33"] { font-size: calc(30 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
-.ag__zoom:hover .ag__size,
-.ag__zoom:has(:focus-visible) .ag__size {
+.ag__zoom.is-open .ag__size {
   opacity: 1;
   visibility: visible;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;

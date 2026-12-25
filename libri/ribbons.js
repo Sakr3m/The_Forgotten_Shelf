@@ -316,6 +316,7 @@ window.TFS_RIBBONS = function (book) {
     panel.classList.remove("is-picking");
     book.classList.remove("is-shaping");
     book.inert = false;
+    window.TFS_VEIL.close(preview);
   }
 
   // soft: chiusura in dissolvenza (forma scelta, Esc). Senza, sparisce subito (un altro comando del sito)
@@ -334,12 +335,15 @@ window.TFS_RIBBONS = function (book) {
       paintBig();
       fade(box, 0, 1, shapesFade);
       fade(big, 0, choice.opacity / 100, shapesFade).then(function () { if (shapesOpen) stop(shapesFade); });
+      // come per i ventagli: il resto della colonna si scurisce (js/fan-veil.js)
+      window.TFS_VEIL.open(preview, { keep: [box, big], close: function () { openShapes(false, true); } });
       return;
     }
     if (!shapesOpen) { if (!soft && !box.hidden) hideShapes(); return; }
     shapesOpen = false;
     choice.shape = picked; // chiusa senza scegliere: torna quella di prima
     preview.setAttribute("aria-expanded", "false");
+    window.TFS_VEIL.close(preview);
     paintPanel();
     if (!soft) { hideShapes(); return; }
     stop(shapesFade);
