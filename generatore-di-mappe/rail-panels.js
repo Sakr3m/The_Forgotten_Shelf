@@ -15,8 +15,8 @@
   function sectionOf(t) {
     if (GROUNDS.indexOf(t) >= 0) return "ground";
     if (t.indexOf("w_") === 0) return "water";
+    if (t === "river" || t === "road" || t === "bridge") return "links";
     if (M.STAMPS.indexOf(t) >= 0) return "elem";
-    if (t === "river" || t === "road") return "links";
     return ["land", "sea", "realm", "erase"].indexOf(t) >= 0 ? t : "";
   }
 
@@ -81,7 +81,7 @@
     if (!b) return;
     var own = OPENERS[b.id];
     if (own === "links") {
-      takeLine(E.opts().lastLink); // si riprende l'ultima usata, fiume o strada
+      takeLine(E.opts().lastLink); // si riprende l'ultima usata: fiume, strada o ponte
       section = own;
     } else if (own === "elem") {
       M.pickElem(); // si riprende l'ultimo elemento usato
@@ -202,15 +202,18 @@
   });
 
   // gli elementi (elements.js) hanno i loro ventagli nell'HTML: qui si accendono
-  all(document, "#mg-v-elem .mg__bwrap, #mg-psizes .mg__bwrap").forEach(function (w) {
+  all(document, "#mg-v-elem .mg__bwrap, #mg-psizes .mg__bwrap, #mg-lsizes .mg__bwrap").forEach(function (w) {
     opens(w, w.firstElementChild, all(w, ".mg__petal"));
   });
 
-  // fiume e strada: il pallino prende lo strumento e apre le sue versioni
+  // fiume, strada e ponte: il pallino prende lo strumento e apre le sue versioni
   var links = document.getElementById("mg-links");
-  var lines = ["river", "road"].map(function (t) {
+  var lines = ["river", "road", "bridge"].map(function (t) {
     var head = document.getElementById("mg-link-" + t), wrap = head.parentNode;
-    var petals = all(wrap, "[role='radio']");
+    var petals = all(wrap, "button").slice(1);
+    if (t === "bridge") petals.forEach(function (b) { // il tipo va segnato prima che il pannello prenda lo strumento
+      b.addEventListener("click", function () { E.opts().v_bridge = b.getAttribute("data-kind"); });
+    });
     if (t === "river") petals.forEach(function (b, i) { // tre versioni: stesso arco degli altri ventagli da tre
       var at = [[35, -55], [65, 0], [35, 55]][i];
       b.classList.add("mg__petal");
@@ -227,7 +230,10 @@
       l.head.classList.toggle("is-on", l.tool === tool);
       l.head.setAttribute("aria-pressed", l.tool === tool ? "true" : "false");
     });
-    links.classList.toggle("is-on", tool === "river" || tool === "road");
+    links.classList.toggle("is-on", tool === "river" || tool === "road" || tool === "bridge");
+    all(lines[2].head.parentNode, "[data-kind]").forEach(function (b) {
+      b.setAttribute("aria-pressed", tool === "bridge" && b.getAttribute("data-kind") === E.opts().v_bridge ? "true" : "false");
+    });
   });
 
   var grid = document.getElementById("mg-grid");

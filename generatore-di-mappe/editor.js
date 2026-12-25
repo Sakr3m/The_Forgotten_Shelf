@@ -18,7 +18,7 @@
   var F = window.TFS_MAP_FONTS;
   var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "s", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastElem: "mountain", lastLink: "river", v_realm: "r1", realmMode: "smart", gen: null };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
-  ["land", "sea", "water", "ground", "erase", "realm", "other"].forEach(function (k) { opts["size_" + k] = "s"; });
+  ["land", "sea", "water", "ground", "erase", "realm", "links", "other"].forEach(function (k) { opts["size_" + k] = "s"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
@@ -420,15 +420,16 @@
     });
   });
   function sizeGroup(tool) {
+    if (tool === "river" || tool === "road" || tool === "bridge") return "links"; // fiumi, strade e ponti: una misura loro
     if (WATERS[tool] !== undefined) return "water";
     if (GROUNDS[tool]) return "ground";
     return tool === "land" || tool === "sea" || tool === "erase" || tool === "realm" ? tool : "other";
   }
   function refresh() {
     opts.size = opts["size_" + sizeGroup(opts.tool)];
-    if (M.STAMPS.indexOf(opts.tool) >= 0) opts.lastElem = opts.tool;
+    if (M.STAMPS.indexOf(opts.tool) >= 0 && opts.tool !== "bridge") opts.lastElem = opts.tool;
     if (GROUNDS[opts.tool]) opts.lastGround = opts.tool;
-    if (opts.tool === "river" || opts.tool === "road") opts.lastLink = opts.tool;
+    if (opts.tool === "river" || opts.tool === "road" || opts.tool === "bridge") opts.lastLink = opts.tool;
     if (WATERS[opts.tool] !== undefined) opts.lastWater = opts.tool;
     M.showCompass = opts.compass !== "0";
     M.art = M.ARTS.indexOf(opts.art) >= 0 ? opts.art : "painted";
@@ -885,6 +886,7 @@
 
   // ---------- strumenti sul canvas ----------
   var RADIUS = { s: 22, m: 45, l: 85, xl: 140 };
+  var WIDTH = { s: 1, m: 1.5, l: 2.1, xl: 2.8 }; // quanto si ingrossano fiumi e strade
   var SCALE = { s: 0.75, m: 1.1, l: 1.7, xl: 2.4 };
   var SEEDS = { mountain: 28, hill: 28, forest: 24, tree: 16, swamp: 42, dunes: 40 }; // gli elementi che si seminano, e a che distanza
   // quanto è grande il tocco dello strumento in mano, in pixel dello schermo (0: non è un pennello)
@@ -1096,12 +1098,12 @@
   function cut(paths, p, R, curved) {
     var out = [];
     paths.forEach(function (path) {
-      var pts = walk(path, curved), mark = path[0][2]; // il tipo di strada resta ai pezzi
+      var pts = walk(path, curved), mark = path[0].slice(2); // il tipo di strada e lo spessore restano ai pezzi
       function under(q) { return Math.hypot(q[0] - p.x, q[1] - p.y) < R; }
       if (!pts.some(under)) return out.push(path);
       var run = [];
       pts.concat([null]).forEach(function (q) {
-        if (q && !under(q)) return run.push([Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10].concat(mark ? [mark] : []));
+        if (q && !under(q)) return run.push([Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10].concat(mark));
         if (run.length > 4) out.push(run); // i mozziconi spariscono
         run = [];
       });
@@ -1144,6 +1146,7 @@
       raw.push([p.x, p.y]);
       var line = drag.line, soft = M.livePath(raw);
       if (tool === "road") M.roadMark(soft, opts.road);
+      M.widthMark(soft, WIDTH[opts.size]);
       line.length = 0;
       Array.prototype.push.apply(line, soft);
       var list = tool === "river" ? world.rivers : world.roads;
@@ -1232,10 +1235,11 @@
     if (!river) M.roadMark(done, opts.road);
     // un clic e basta: il fiume la strada se la trova da sé
     if (river && done.length < 2 && raw.length) done = M.autoRiver(world, raw[0], drag.line);
+    M.widthMark(done, WIDTH[opts.size]);
     if (done.length > 1) {
       if (i < 0) list.push(done);
       else list[i] = done;
-      if (kind === "delta") M.delta(world, done).forEach(function (branch) { world.rivers.push(branch); });
+      if (kind === "delta") M.delta(world, done).forEach(function (branch) { M.widthMark(branch, WIDTH[opts.size]); world.rivers.push(branch); });
       if (kind === "lake") {
         M.lake(world, done[0], RADIUS[opts.size] * 0.9);
         world.stamps = world.stamps.filter(function (s) { return M.AFLOAT[s.t] || M.heightAt(world, s.x, s.y) >= M.SEA; });

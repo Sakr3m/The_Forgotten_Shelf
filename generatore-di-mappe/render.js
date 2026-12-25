@@ -234,7 +234,7 @@ window.TFS_MAP = window.TFS_MAP || {};
         }
         var last = i === pts.length - 2;
         g.quadraticCurveTo(b[0], b[1], last ? d[0] : (b[0] + d[0]) / 2, last ? d[1] : (b[1] + d[1]) / 2);
-        g.lineWidth = 1.2 + 3.8 * (i / pts.length);
+        g.lineWidth = (1.2 + 3.8 * (i / pts.length)) * M.widthOf(pts);
         g.strokeStyle = c.river;
         g.stroke();
       }

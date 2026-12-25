@@ -271,7 +271,7 @@ window.TFS_MAP = window.TFS_MAP || {};
         if (i === 0) g.moveTo(b[0], b[1]);
         else g.moveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
         g.quadraticCurveTo(b[0], b[1], last ? d[0] : (b[0] + d[0]) / 2, last ? d[1] : (b[1] + d[1]) / 2);
-        g.lineWidth = extra + grow * (i / pts.length);
+        g.lineWidth = (extra + grow * (i / pts.length)) * M.widthOf(pts);
         g.stroke();
       }
     }

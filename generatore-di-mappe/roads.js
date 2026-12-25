@@ -8,6 +8,13 @@
     pts.forEach(function (p) { if (k > 0) p[2] = k; else p.length = 2; });
   };
 
+  // lo spessore di un fiume o di una strada: quarto valore di ogni punto ([x, y, tipo, spessore]); 1 non si scrive.
+  // I punti si copiano: quelli presi da un altro percorso non devono cambiare
+  M.widthMark = function (pts, k) {
+    pts.forEach(function (p, i) { if (k > 1) pts[i] = [p[0], p[1], p[2] || 0, k]; });
+  };
+  M.widthOf = function (pts) { return Math.min(4, Math.max(1, +(pts[0] && pts[0][3]) || 1)); };
+
   function trace(g, pts) {
     g.beginPath();
     g.moveTo(pts[0][0], pts[0][1]);
@@ -49,6 +56,11 @@
     if (pts.length < 2) return;
     var kind = KINDS[pts[0][2]] || "path";
     g.save();
+    var w = M.widthOf(pts);
+    if (w > 1) { // si disegna in piccolo e si ingrandisce tutto: tratto, sassi e solchi insieme
+      g.scale(w, w);
+      pts = pts.map(function (q) { return [q[0] / w, q[1] / w, q[2]]; });
+    }
     g.lineCap = "round";
     g.lineJoin = "round";
     if (kind === "cobble") {

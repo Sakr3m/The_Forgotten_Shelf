@@ -98,8 +98,8 @@
       return out;
     }
     function seen(a) { return a.some(function (q) { return q[0] > -50 && q[1] > -50 && q[0] < W + 50 && q[1] < H + 50; }); }
-    p.rivers.forEach(function (a) { var q = path(a, 60); if (seen(q)) w.rivers.push(q); });
-    p.roads.forEach(function (a) { var q = path(a, 40); if (a[0][2]) q.forEach(function (o) { o[2] = a[0][2]; }); if (seen(q)) w.roads.push(q); });
+    p.rivers.forEach(function (a) { var q = path(a, 60); M.widthMark(q, M.widthOf(a)); if (seen(q)) w.rivers.push(q); });
+    p.roads.forEach(function (a) { var q = path(a, 40); if (a[0][2]) q.forEach(function (o) { o[2] = a[0][2]; }); M.widthMark(q, M.widthOf(a)); if (seen(q)) w.roads.push(q); });
     p.labels.forEach(function (l) {
       var q = move(l.x, l.y);
       if (q[0] < 0 || q[1] < 0 || q[0] > W || q[1] > H) return;

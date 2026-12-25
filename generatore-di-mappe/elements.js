@@ -1,4 +1,4 @@
-/* Banco di lavoro, "Aggiungi elementi": sei famiglie (ognuna un ventaglio), grandezza e semina. Gli elementi con più
+/* Banco di lavoro, "Aggiungi elementi": cinque famiglie (ognuna un ventaglio), grandezza e semina. Gli elementi con più
    versioni (collina, vulcano, bosco, albero) al clic le mostrano nello stesso ventaglio. I ventagli li accende rail-panels.js. */
 
 (function () {
@@ -14,7 +14,8 @@
   });
   var size = document.getElementById("mg-esize"), scatter = document.getElementById("mg-escatter");
   var psize = document.getElementById("mg-psize"); // la grandezza delle altre sezioni: stesso ventaglio
-  var plain = { "mg-esize": size.innerHTML, "mg-escatter": scatter.innerHTML, "mg-psize": psize.innerHTML };
+  var lsize = document.getElementById("mg-lsize"); // e quella delle reti di collegamento, con la sua misura a parte
+  var plain = { "mg-esize": size.innerHTML, "mg-escatter": scatter.innerHTML, "mg-psize": psize.innerHTML, "mg-lsize": lsize.innerHTML };
 
   function put(head, icon, text) {
     head.innerHTML = icon + '<span class="mg__lbl" aria-hidden="true">' + text + "</span>";
@@ -44,7 +45,7 @@
     add.classList.toggle("is-on", !!current);
     // la densità resta sempre al suo posto: spenta (e non si apre) con gli elementi che si piazzano uno alla volta
     scatter.setAttribute("aria-disabled", E.seeded(o.tool) ? "false" : "true");
-    [size, scatter, psize].forEach(function (head) {
+    [size, scatter, psize, lsize].forEach(function (head) {
       var on = head.parentNode.querySelector('[aria-checked="true"]');
       put(head, on ? on.firstElementChild.outerHTML : plain[head.id], E.text(head.getAttribute("data-i18n-label")));
     });
@@ -68,10 +69,10 @@
   // aprendo "Aggiungi elementi" si riprende l'ultimo usato
   M.pickElem = function () {
     var o = E.opts();
-    if (M.STAMPS.indexOf(o.tool) >= 0) return;
+    if (M.STAMPS.indexOf(o.tool) >= 0 && o.tool !== "bridge") return;
     var mine = all(level, '[data-opt="tool"] .mg__petal[data-value="' + o.lastElem + '"]');
     var one = mine.filter(function (b) { var k = b.getAttribute("data-kind"); return !k || k === o["v_" + o.lastElem]; })[0] || mine[0];
-    if (!one) return;
+    if (!one) { o.lastElem = "mountain"; one = level.querySelector('.mg__petal[data-value="mountain"]'); } // i ponti ora stanno nelle reti
     o.tool = o.lastElem;
     E.refresh();
     E.save();
