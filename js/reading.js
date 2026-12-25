@@ -132,12 +132,14 @@
 
     // riga sotto i due pallini: dice cosa si sta toccando, a riposo lo stato
     function lookName() {
-      // sotto Aspetto: sempre la grandezza del testo (o quello che dice la pagina) e dove andrà la lista premendo la freccia
+      // sotto Aspetto: a riposo la grandezza del testo (o quello che dice la pagina); dove andrà la lista si legge
+      // solo col mouse (o la tastiera) sulla freccia
       var name = id("look-name");
       if (name) {
         name.removeAttribute("data-i18n");
-        name.textContent = (o.look ? o.look() : tr(ZOOM_NAMES[zoom])) + " - " + (o.extra ? o.extra() + " - " : "") +
-          tr(o.ui.classList.contains("is-flipped") ? o.sideKeys.toLeft : o.sideKeys.toRight);
+        name.textContent = sideBtn && sideBtn.matches(":hover, :focus-visible")
+          ? tr(o.ui.classList.contains("is-flipped") ? o.sideKeys.toLeft : o.sideKeys.toRight)
+          : (o.look ? o.look() : tr(ZOOM_NAMES[zoom])) + (o.extra ? " - " + o.extra() : "");
       }
       // sotto la modalità di lettura: lo stato dell'interruttore
       label(id("quiet-name"), quiet || quietBtn.matches(":hover, :focus-visible") ? (o.quietKey || "rb.quiet") : "rb.allVisible");

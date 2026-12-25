@@ -367,8 +367,18 @@
     zBtn.setAttribute("aria-pressed", prefs.zm ? "true" : "false");
     zBtn.setAttribute("aria-label", t(prefs.zm ? "ag.zoomOn" : "ag.zoomOff"));
     zName.textContent = t(prefs.zm ? "ag.zoomOn" : "ag.zoomOff");
-    lookName.textContent = t(prefs.zoom === "1" ? "rb.fontSmall" : "rb.fontBig") + " - " + t(prefs.flip ? "ag.styleToLeft" : "ag.styleToRight"); // come in Racconti brevi: dove andrà premendo la freccia
+    paintLookName();
   }
+  // come in Racconti brevi: a riposo la grandezza del testo; dove andrà la colonna si legge solo sulla freccia
+  var sideBtn = document.getElementById("ag-side");
+  function paintLookName() {
+    lookName.textContent = sideBtn.matches(":hover, :focus-visible")
+      ? t(prefs.flip ? "ag.styleToLeft" : "ag.styleToRight")
+      : t(prefs.zoom === "1" ? "rb.fontSmall" : "rb.fontBig");
+  }
+  ["pointerenter", "pointerleave", "focus", "blur"].forEach(function (type) {
+    sideBtn.addEventListener(type, function () { window.setTimeout(paintLookName, 0); });
+  });
 
   // ---------- Modalità zoom ----------
   // La Z (accesa o spenta) si ricorda per utente, ma l'agenda parte sempre piccola, anche con la Z accesa: la Z è solo l'interruttore che
