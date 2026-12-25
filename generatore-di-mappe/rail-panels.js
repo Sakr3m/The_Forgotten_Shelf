@@ -9,15 +9,20 @@
   var panel = document.getElementById("mg-panel");
   var levels = Array.prototype.slice.call(panel.querySelectorAll(".mg__level"));
   var GROUNDS = ["meadow", "woodland", "snow", "sand", "beach", "arid"];
-  var OPENERS = { "mg-build": "built", "mg-nature": "nature", "mg-water": "water", "mg-ground": "ground", "mg-decor": "decor", "mg-links": "links", "mg-time": "time", "mg-layers": "layers" };
+  var THREE = [[35, -55], [65, 0], [35, 55]]; // l'arco dei ventagli da tre
+  var SHAPE_ICONS = {
+    land: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l5-5 8 2 3 7-6 7-8-2zM12 9v6M9 12h6"/></svg>',
+    sea: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 4-3 6 0s3 3 6 0 3-3 6 0M3 15c3-3 4-3 6 0s3 3 6 0 3-3 6 0"/></svg>'
+  };
+  var OPENERS = { "mg-build": "built", "mg-nature": "nature", "mg-paint": "paint", "mg-shape": "shape", "mg-decor": "decor", "mg-links": "links", "mg-time": "time", "mg-layers": "layers" };
   var section = "", shown = "", tool = "", fading = 0;
 
   function sectionOf(t) {
-    if (GROUNDS.indexOf(t) >= 0) return "ground";
-    if (t.indexOf("w_") === 0) return "water";
+    if (GROUNDS.indexOf(t) >= 0 || t.indexOf("w_") === 0) return "paint"; // terra e mare nello stesso pannello, terra sopra
+    if (t === "land" || t === "sea") return "shape";
     if (t === "river" || t === "road" || t === "bridge") return "links";
     if (M.STAMPS.indexOf(t) >= 0) return M.NATURAL[t] ? "nature" : "built";
-    return ["land", "sea", "realm", "erase"].indexOf(t) >= 0 ? t : "";
+    return t === "realm" || t === "erase" ? t : "";
   }
 
   function swap() {
@@ -86,10 +91,12 @@
     } else if (own === "built" || own === "nature") {
       M.pickElem(own); // si riprende l'ultimo elemento usato
       section = own;
-    } else if (own === "water" || own === "ground") {
-      // si riprende l'ultimo colore usato e si è subito pronti a dipingere
-      var last = E.opts()[own === "water" ? "lastWater" : "lastGround"];
-      document.querySelector('#mg-panel [data-value="' + last + '"]').click();
+    } else if (own === "paint") {
+      // si riprende l'ultimo colore usato (di terra o di mare) e si è subito pronti a dipingere
+      pickPaint(E.opts().lastPaint);
+      section = own;
+    } else if (own === "shape") {
+      takeLine(E.opts().lastShape);
       section = own;
     } else if (own) section = own;
     else section = sectionOf(b.getAttribute("data-value") || "");
@@ -162,10 +169,91 @@
 
   var land = document.getElementById("mg-v-land");
   // sta nella colonna verso la mappa, così il ventaglio non copre gli altri pallini
-  makeFan("mg-biome", land, all(land, '[data-set="biome"]'), land.querySelector('[data-kind="rocks"]'), function () { return E.opts().biome; }, kind);
+  var sea = document.getElementById("mg-v-sea");
+  // "Aggiungi terra" e "Aggiungi mare": un pallino che prende lo strumento e apre le sue coste, poi il bioma e la grandezza
+  var shapes = ["land", "sea"].map(function (t) {
+    var level = t === "land" ? land : sea, icon = document.createElement("template");
+    icon.innerHTML = SHAPE_ICONS[t];
+    var petals = all(level, '[data-set="' + t + '"]');
+    var wrap = level.insertBefore(document.createElement("div"), level.firstChild), head = wrap.appendChild(document.createElement("button"));
+    wrap.className = "mg__bwrap";
+    head.type = "button";
+    head.className = "mg__pal";
+    head.id = "mg-add-" + t;
+    head.setAttribute("data-i18n-label", "mg." + t);
+    head.setAttribute("aria-expanded", "false");
+    head.appendChild(icon.content);
+    petals.forEach(function (b, i) {
+      var at = THREE[i];
+      b.classList.add("mg__petal");
+      b.style.setProperty("--x", at[0]);
+      b.style.setProperty("--y", at[1]);
+      wrap.appendChild(b);
+    });
+    head.addEventListener("click", function () { takeLine(t); });
+    opens(wrap, head, petals);
+    return { tool: t, head: head };
+  });
+  makeFan("mg-biome", land, all(land, '[data-set="biome"]'), null, function () { return E.opts().biome; }, kind);
   var grounds = document.getElementById("mg-grounds"), waters = document.getElementById("mg-waters");
   makeFan("mg-biome-ground", grounds, all(grounds, "[data-value]"), null, function () { return E.opts().lastGround; }, value);
   makeFan("mg-biome-water", waters, all(waters, "[data-value]"), null, function () { return E.opts().lastWater; }, value);
+
+  // le grandezze delle quattro metà: ognuna la sua; sceglierla prende in mano il suo strumento
+  function pickPaint(half) {
+    var o = E.opts(), last = o[half === "water" ? "lastWater" : "lastGround"];
+    document.querySelector('#mg-panel [data-value="' + last + '"]').click();
+  }
+  var model = all(document.getElementById("mg-psizes"), "button");
+  var sizes = [["ground", grounds, function () { pickPaint("ground"); }], ["water", waters, function () { pickPaint("water"); }],
+    ["land", land, function () { takeLine("land"); }], ["sea", sea, function () { takeLine("sea"); }]].map(function (q) {
+    var group = q[0], wrap = q[1].appendChild(document.createElement("div"));
+    wrap.className = "mg__bwrap";
+    wrap.setAttribute("role", "radiogroup");
+    var parts = model.map(function (m) { return wrap.appendChild(m.cloneNode(true)); });
+    var head = parts[0], petals = parts.slice(1), plain = head.firstElementChild.outerHTML;
+    head.id = "mg-size-" + group;
+    petals.forEach(function (b) {
+      b.setAttribute("data-px", b.getAttribute("data-value"));
+      b.removeAttribute("data-value");
+      b.addEventListener("click", function (e) {
+        e.stopPropagation(); // non è una scelta del colore: la griglia degli strumenti non deve leggerla
+        q[2]();
+        var o = E.opts();
+        o["size_" + group] = o.size = b.getAttribute("data-px");
+        E.refresh();
+        E.save();
+      });
+    });
+    opens(wrap, head, petals);
+    var had = "";
+    M.docked.push(function () {
+      var size = E.opts()["size_" + group];
+      petals.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-px") === size ? "true" : "false"); });
+      var on = petals.filter(function (b) { return b.getAttribute("data-px") === size; })[0];
+      var icon = on ? on.firstElementChild.outerHTML : plain;
+      if (had !== icon) {
+        had = icon;
+        head.innerHTML = icon + '<span class="mg__lbl" aria-hidden="true"></span>';
+      }
+      head.querySelector(".mg__lbl").textContent = window.TFS_T("mg.size");
+    });
+    return wrap;
+  });
+
+  // acceso solo quello che si ha in mano: l'altra metà resta spenta
+  var paintButton = document.getElementById("mg-paint"), shapeButton = document.getElementById("mg-shape");
+  M.docked.push(function () {
+    var tool = E.opts().tool;
+    shapes.forEach(function (l) {
+      l.head.classList.toggle("is-on", l.tool === tool);
+      l.head.setAttribute("aria-pressed", l.tool === tool ? "true" : "false");
+    });
+    var half = GROUNDS.indexOf(tool) >= 0 ? "ground" : tool.indexOf("w_") === 0 ? "water" : "";
+    document.getElementById("mg-biome-ground").classList.toggle("is-on", half === "ground");
+    document.getElementById("mg-biome-water").classList.toggle("is-on", half === "water");
+    shapeButton.classList.toggle("is-on", tool === "land" || tool === "sea");
+  });
 
   // il colore del regno: dieci, su due archi
   var realm = document.getElementById("mg-v-realm"), box = realm.querySelector(".mg__realmcolors");
@@ -215,7 +303,7 @@
       b.addEventListener("click", function () { E.opts().v_bridge = b.getAttribute("data-kind"); });
     });
     if (t === "river") petals.forEach(function (b, i) { // tre versioni: stesso arco degli altri ventagli da tre
-      var at = [[35, -55], [65, 0], [35, 55]][i];
+      var at = THREE[i];
       b.classList.add("mg__petal");
       b.style.setProperty("--x", at[0]);
       b.style.setProperty("--y", at[1]);

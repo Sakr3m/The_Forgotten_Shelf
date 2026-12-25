@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "s", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "mountain", lastBuilt: "village", lastLink: "river", v_realm: "r1", realmMode: "smart", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "s", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "mountain", lastBuilt: "village", lastLink: "river", lastPaint: "ground", lastShape: "land", v_realm: "r1", realmMode: "smart", gen: null };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
   ["land", "sea", "water", "ground", "erase", "realm", "links", "built", "other"].forEach(function (k) { opts["size_" + k] = "s"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
@@ -186,7 +186,8 @@
   function load() {
     try {
       var o = JSON.parse(localStorage.getItem(KEY + "-opts"));
-      Object.keys(opts).forEach(function (k) { if (o && typeof o[k] === "string") opts[k] = o[k]; });
+      // le grandezze ripartono sempre dalla piccola: si ricordano solo finché la pagina è aperta
+      Object.keys(opts).forEach(function (k) { if (o && typeof o[k] === "string" && !/^size(_|$)/.test(k)) opts[k] = o[k]; });
       if (!opts.styleSet) opts.style = "color"; // chi non ha mai scelto la tipologia parte da quella di base
       if (+opts.textSize >= 200) opts.textSize = "250"; // le vecchie tacche 200 e 400
       if (window.TFS_SIZEBAR.STEPS.indexOf(+opts.textSize) < 0) opts.textSize = "25"; // prima erano tre lettere
@@ -381,12 +382,10 @@
   // ---------- pulsanti ----------
   var groups = Array.prototype.slice.call(document.querySelectorAll("[data-opt]"));
   var note = document.getElementById("mg-note");
-  var groundBtn = document.getElementById("mg-ground");
-  var groundIcon = groundBtn.innerHTML;
+  var paintBtn = document.getElementById("mg-paint");
+  var paintIcon = paintBtn.innerHTML;
   var GROUNDS = { meadow: 1, snow: 2, sand: 3, arid: 4, woodland: 5, beach: 6 }; // i pennelli della terra (come si scrivono in world.paint)
   var WATERS = { w_sea: 0, w_deep: 1, w_clear: 2, w_ice: 3, w_murk: 4 }; // i pennelli dell'acqua (world.water)
-  var waterBtn = document.getElementById("mg-water");
-  var waterIcon = waterBtn.innerHTML;
 
   // le scelte che descrivono la mappa seguono la mappa che si sta guardando
   function sync() {
@@ -431,9 +430,10 @@
   function refresh() {
     opts.size = opts["size_" + sizeGroup(opts.tool)];
     if (M.STAMPS.indexOf(opts.tool) >= 0 && opts.tool !== "bridge") opts[M.NATURAL[opts.tool] ? "lastNature" : "lastBuilt"] = opts.tool;
-    if (GROUNDS[opts.tool]) opts.lastGround = opts.tool;
+    if (GROUNDS[opts.tool]) { opts.lastGround = opts.tool; opts.lastPaint = "ground"; }
     if (opts.tool === "river" || opts.tool === "road" || opts.tool === "bridge") opts.lastLink = opts.tool;
-    if (WATERS[opts.tool] !== undefined) opts.lastWater = opts.tool;
+    if (WATERS[opts.tool] !== undefined) { opts.lastWater = opts.tool; opts.lastPaint = "water"; }
+    if (opts.tool === "land" || opts.tool === "sea") opts.lastShape = opts.tool;
     M.showCompass = opts.compass !== "0";
     M.art = M.ARTS.indexOf(opts.art) >= 0 ? opts.art : "painted";
     [compassBtn, roseBtn].forEach(function (b) { b.setAttribute("aria-pressed", M.showCompass ? "true" : "false"); });
@@ -447,12 +447,9 @@
         if (on && named) label.textContent = nameOf(b);
       });
     });
-    var ground = document.querySelector('#mg-grounds [data-value="' + opts.tool + '"]');
-    groundBtn.innerHTML = ground ? ground.firstElementChild.outerHTML : groundIcon;
-    groundBtn.classList.toggle("is-on", !!ground);
-    var water = document.querySelector('#mg-waters [data-value="' + opts.tool + '"]');
-    waterBtn.innerHTML = water ? water.firstElementChild.outerHTML : waterIcon;
-    waterBtn.classList.toggle("is-on", !!water);
+    var paint = document.querySelector('#mg-grounds [data-value="' + opts.tool + '"], #mg-waters [data-value="' + opts.tool + '"]');
+    paintBtn.innerHTML = paint ? paint.firstElementChild.outerHTML : paintIcon;
+    paintBtn.classList.toggle("is-on", !!paint);
     canvas.setAttribute("data-tool", GROUNDS[opts.tool] || WATERS[opts.tool] !== undefined ? "land" : opts.tool);
     if (opts.tool !== "select" && window.TFS_MAP_SEL && window.TFS_MAP_SEL.count()) window.TFS_MAP_SEL.clear();
     if (world) redraw();

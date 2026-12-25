@@ -16,6 +16,8 @@
         : 'button[aria-expanded="true"], button[aria-checked="true"], button[aria-pressed="true"], button.is-on:not(#mg-layers)';
       // fiume e strada (data-heads): conta solo il loro pallino, non la versione scelta dentro il ventaglio
       if (row.hasAttribute("data-heads")) chosen = ".mg__bwrap > .mg__pal.is-on";
+      // dipingi terra e mare: sotto ogni metà il nome del colore in mano
+      if (row.hasAttribute("data-picked")) chosen = 'button[data-value][aria-pressed="true"]';
       var b = over || !row.closest(".mg__rail--info") && !row.hasAttribute("data-toggle") && row.querySelector(chosen);
       var name = b && b.querySelector(".mg__lbl"), text = name ? name.textContent : "";
       if (cap.textContent !== text) cap.textContent = text;
