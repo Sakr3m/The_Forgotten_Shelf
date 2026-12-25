@@ -112,10 +112,65 @@
   function find(el) {
     for (var n = el; n && n !== document; n = n.parentElement) {
       for (var i = 0; i < tips.length; i++) {
-        if (n.matches && n.matches(tips[i][0])) return { node: n, key: tips[i][1], anchor: !!tips[i][2], side: tips[i][2] === "side" };
+        if (n.matches && n.matches(tips[i][0])) return { node: n, key: tips[i][1] };
       }
     }
     return null;
+  }
+
+  // ventagli: il pallino e i suoi petali. Il fumetto sta dalla parte opposta a quella in cui si aprono (tutti si aprono
+  // verso il centro della pagina), così si legge anche a ventaglio aperto senza coprirlo
+  var FANS = ".rb__zoom, .tv__zoom, .ag__zoom, .bk__paper, .bk__pn, .cm__palette, .mg__palette, .im__palette, .mg__bwrap, .im__fanw, .mg__artfan";
+  var ART = '[data-opt="style"] [data-value="color"]'; // "A colori": il suo ventaglio (#mg-arts) sta a parte, in fondo alla pagina
+
+  function fanOf(el) {
+    var box = el.matches(ART) ? document.getElementById("mg-arts") : el.closest(FANS);
+    if (el.matches(ART) && !box) return { head: el, parts: [el] };
+    if (!box) return null;
+    var head = box.id === "mg-arts" ? document.querySelector(ART) : box.querySelector("[aria-expanded]") || box.firstElementChild;
+    var petals = Array.prototype.filter.call(box.querySelectorAll("button"), function (b) {
+      var s = window.getComputedStyle(b);
+      return b !== head && s.visibility !== "hidden" && s.display !== "none" && +s.opacity > 0;
+    });
+    return { head: head, parts: [head].concat(petals) };
+  }
+
+  // fumetto di un ventaglio: di fianco, oltre il pallino, con la codina all'altezza del centro di ciò che si indica.
+  // Se tra ventaglio e bordo non c'è posto (i binari esterni dei banchi), va sotto (o sopra) il ventaglio, codina al centro
+  function placeFan(fan) {
+    var W = window.innerWidth, H = window.innerHeight;
+    var h = fan.head.getBoundingClientRect();
+    var p = spot.getBoundingClientRect();
+    var cx = p.left + p.width / 2, cy = p.top + p.height / 2;
+    var right = h.left + h.width / 2 >= W / 2;
+    var all = fan.parts.map(function (b) { return b.getBoundingClientRect(); });
+    function most(side, f) { return f.apply(Math, all.map(function (r) { return r[side]; })); }
+    var edge = right ? most("right", Math.max) : most("left", Math.min);
+    var room = (right ? W - edge : edge) - 12 - 8;
+    var beside = room >= 120;
+    tip.style.maxWidth = beside ? Math.min(W * 0.15625, room) + "px" : "";
+    tip.classList.remove("is-side-left", "is-side-right", "is-below");
+    tip.style.left = "0px";
+    tip.style.top = "0px";
+    var w = tip.offsetWidth, th = tip.offsetHeight, left, top;
+    if (beside) {
+      left = right ? edge + 12 : edge - 12 - w;
+      top = Math.min(Math.max(8, cy - th / 2), H - th - 8);
+      tip.classList.add(right ? "is-side-right" : "is-side-left");
+      tip.style.setProperty("--ay", Math.min(Math.max(14, cy - top), th - 14) + "px");
+    } else {
+      left = right ? W - 8 - w : 8;
+      // la codina deve poter arrivare al centro del pulsante
+      left = Math.max(8, Math.min(W - 8 - w, Math.max(cx + 14 - w, Math.min(left, cx - 14))));
+      top = most("bottom", Math.max) + 12;
+      var below = top + th <= H - 8;
+      if (!below) top = most("top", Math.min) - th - 12;
+      tip.classList.toggle("is-below", below);
+      tip.style.setProperty("--ax", (cx - left) + "px");
+    }
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+    tip.classList.add("is-on");
   }
 
   // dentro un elemento che si spiega (lettore, modulo, fila di pulsanti) la codina punta al pulsante o al campo sotto il mouse
@@ -157,56 +212,28 @@
       // una domanda aperta (dialog) sta sopra tutta la pagina: il fumetto deve starci dentro, se no resta sotto
       var host = hit.node.closest("dialog[open]") || document.body;
       if (tip.parentNode !== host) host.appendChild(tip);
-      if (hit.node.getAttribute("aria-expanded") === "true") return; // ventaglio aperto: il fumetto lo coprirebbe
+      var fan = fanOf(spot);
+      if (fan) return placeFan(fan);
+      if (hit.node.getAttribute("aria-expanded") === "true") return; // menu o lista aperti: il fumetto li coprirebbe
       // si misura col fumetto invisibile, poi si mette sopra il mouse (o sotto, se sopra non c'è posto)
       var r = hit.node.getBoundingClientRect();
-      // Fumetto "di lato" (es. grandezze del testo): sta accanto all'elemento, dalla parte del bordo della pagina, e non lo copre;
-      // si restringe se serve per starci. La codina punta al centro dell'elemento.
-      var sideRight = r.left + r.width / 2 >= window.innerWidth / 2;
       tip.style.maxWidth = "";
-      if (hit.side) {
-        var room = sideRight ? window.innerWidth - r.right - 12 - 8 : r.left - 12 - 8;
-        tip.style.maxWidth = Math.min(window.innerWidth * 0.15625, Math.max(120, room)) + "px";
-      }
       tip.classList.remove("is-side-left", "is-side-right");
       tip.style.left = "0px";
       tip.style.top = "0px";
       var w = tip.offsetWidth;
       var h = tip.offsetHeight;
-      if (hit.side) {
-        var sl = sideRight ? r.right + 12 : r.left - 12 - w;
-        var p = spot.getBoundingClientRect();
-        var cy = p.top + p.height / 2;
-        var st = Math.min(Math.max(8, cy - h / 2), window.innerHeight - h - 8);
-        tip.classList.remove("is-below");
-        tip.classList.add(sideRight ? "is-side-right" : "is-side-left");
-        tip.style.setProperty("--ay", Math.min(Math.max(14, cy - st), h - 14) + "px");
-        tip.style.left = sl + "px";
-        tip.style.top = st + "px";
-        tip.classList.add("is-on");
-        return;
-      }
-      // Elementi piccoli (pallini, pulsanti), lettore, lingua e Muro: il fumetto sta sopra l'elemento (o sotto, se sopra non c'è posto),
-      // con la codina al centro dell'elemento e poco fuori dal bordo (come la nuvoletta iniziale della "i").
-      // Il corpo del fumetto può spostarsi di lato per restare nella pagina, la codina no. Gli elementi grandi (lista, testo del racconto...)
-      // tengono il fumetto vicino al mouse.
-      var anchored = hit.anchor || (r.width <= 160 && r.height <= 160) || hit.node.matches(".music, .lang, .wall");
+      // Il fumetto sta sopra l'elemento (o sotto, se sopra non c'è posto) e la codina punta sempre al suo centro,
+      // ovunque sia fermo il mouse. Il corpo può spostarsi di lato per restare nella pagina, la codina no.
       var q = spot.getBoundingClientRect();
-      var ax = anchored || spot !== hit.node ? q.left + q.width / 2 : mouse.x;
+      var ax = q.left + q.width / 2;
       var left = Math.min(Math.max(8, ax - w / 2), window.innerWidth - w - 8);
-      var below, top;
-      if (anchored) {
-        below = r.top - h - 12 < 8;
-        top = below ? r.bottom + 12 : r.top - h - 12;
-        // elemento alto quasi quanto la finestra (le pagine in Modalità lettura): né sopra né sotto, si punta al suo centro
-        if (below && r.bottom + 12 + h > window.innerHeight - 8) {
-          below = false;
-          top = r.top + r.height / 2 - h - 12;
-        }
-      } else {
-        var gap = 22;
-        below = mouse.y - h - gap < 8;
-        top = below ? mouse.y + gap + 6 : mouse.y - h - gap;
+      var below = r.top - h - 12 < 8;
+      var top = below ? r.bottom + 12 : r.top - h - 12;
+      // elemento alto quasi quanto la finestra (le pagine in Modalità lettura): né sopra né sotto, si punta al suo centro
+      if (below && r.bottom + 12 + h > window.innerHeight - 8) {
+        below = false;
+        top = r.top + r.height / 2 - h - 12;
       }
       tip.classList.toggle("is-below", below);
       tip.style.setProperty("--ax", Math.min(Math.max(14, ax - left), w - 14) + "px");
