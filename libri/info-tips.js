@@ -41,6 +41,10 @@ window.TFS_INFO_TIPS = [
   ["#bk-quiet", "bkReadMode", true],
   // le opzioni del segnalibro
   ["#bk-mk-preview", "bkMarkPreview", true],
+  ['.bk__pn-item[data-mode="always"]', "bkPnAlways", "side"],
+  ['.bk__pn-item[data-mode="hover"]', "bkPnHover", "side"],
+  ['.bk__pn-item[data-mode="never"]', "bkPnNever", "side"],
+  ["#bk-pn", "bkPn", "side"],
   ["#bk-shapes-grid .bk__choice", "bkShapeItem", true],
   ["#bk-shapes", "bkShapeBox", true],
   ["#bk-mk-colour .bk__choice", "bkColourItem", true],

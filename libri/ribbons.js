@@ -406,6 +406,47 @@ window.TFS_RIBBONS = function (book) {
     else Promise.all(shown.map(function (n) { return fade(n, 1, 0, fades); })).then(swap);
   }
 
+  /* ----- numero di pagina accanto al segnalibro: sempre, solo al passaggio (di base) o mai; si ricorda nel browser.
+     Il modo sta sul libro (data-page-number) e lo applica reader.css ----- */
+  var PN_KEY = "tfs.bk.pageNumber";
+  var PN_MODES = ["always", "hover", "never"];
+  var pn = document.getElementById("bk-pn");
+  var pnFan = document.getElementById("bk-pn-fan");
+  var pnItems = Array.prototype.slice.call(pn.querySelectorAll(".bk__pn-item"));
+  var pnMode = "hover";
+  try { var kept = window.localStorage.getItem(PN_KEY); if (PN_MODES.indexOf(kept) >= 0) pnMode = kept; } catch (e) { /* ignora */ }
+
+  function paintPageNumber() {
+    book.setAttribute("data-page-number", pnMode);
+    pnItems.forEach(function (b) {
+      var on = b.getAttribute("data-mode") === pnMode;
+      b.setAttribute("aria-checked", String(on));
+      if (on) pnFan.innerHTML = b.innerHTML; // il pallino mostra il modo in uso
+    });
+  }
+  // sotto la forma: il nome del modo toccato; poi torna quello della forma
+  pnItems.forEach(function (b) {
+    ["pointerenter", "focus"].forEach(function (type) {
+      b.addEventListener(type, function () {
+        var node = document.getElementById("bk-mk-shape-name");
+        var key = "bk.pn." + b.getAttribute("data-mode");
+        node.setAttribute("data-i18n", key);
+        node.textContent = tr(key);
+      });
+    });
+    ["pointerleave", "blur"].forEach(function (type) { b.addEventListener(type, function () { caption("shape"); }); });
+  });
+  // premuto, il ventaglio chiude anche la lista delle forme, come un clic sul nero
+  pn.addEventListener("click", function (e) {
+    openShapes(false);
+    var item = e.target.closest(".bk__pn-item");
+    if (!item) return;
+    pnMode = item.getAttribute("data-mode");
+    paintPageNumber();
+    try { window.localStorage.setItem(PN_KEY, pnMode); } catch (err) { /* ignora */ }
+  });
+  paintPageNumber();
+
   fillColours();
   fillShapes();
   // qualunque altro comando (modalità lettura, lingua, pallini a destra...) chiude subito la lista, prima di fare il suo

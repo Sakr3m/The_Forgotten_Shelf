@@ -859,6 +859,47 @@
 .bk__range--hue::-moz-range-thumb { background: var(--bm); }
 /* il pallino con la forma in uso: apre la casella delle forme */
 .bk__mk .bk__preview { display: flex; margin: 0 auto 1.04167vw; }
+/* accanto alla forma, verso il libro, il ventaglio del numero di pagina (come quello delle grandezze nei racconti) */
+.bk__shaperow { position: relative; }
+.bk__pn { position: absolute; z-index: 3; top: 0; left: 13.02083vw; width: 2.60417vw; height: 2.60417vw; --fan: 0; --dir: 1; } /* 50 px dalla forma */
+.bk__ui.is-flipped .bk__pn { left: 2.60417vw; --dir: -1; }
+.bk__pn:hover, .bk__pn:has(:focus-visible) { --fan: 1; }
+.bk__pn-fan { position: relative; z-index: 2; color: var(--t-bright); border-color: var(--t-light); }
+.bk__pn svg { width: 1.30208vw; height: 1.30208vw; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
+.bk__pn:hover::before { content: ""; position: absolute; top: -1.82292vw; bottom: -1.82292vw; left: 100%; width: 3.125vw; }
+.bk__ui.is-flipped .bk__pn:hover::before { left: auto; right: 100%; }
+.bk__pn-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.60417vw;
+  height: 2.60417vw;
+  box-sizing: border-box;
+  padding: 0;
+  color: var(--t-text);
+  background: #000;
+  border: 2px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.bk__pn-item[data-mode="never"]  { transform: translate(calc(var(--fan) * var(--dir) * 1.82292vw), calc(var(--fan) * 2.86458vw)); }
+.bk__pn-item[data-mode="hover"]  { transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), 0); }
+.bk__pn-item[data-mode="always"] { transform: translate(calc(var(--fan) * var(--dir) * 1.82292vw), calc(var(--fan) * -2.86458vw)); }
+.bk__pn:hover .bk__pn-item,
+.bk__pn:has(:focus-visible) .bk__pn-item {
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.bk__pn-item[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+.bk__pn-item:hover, .bk__pn-item:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
 .bk__preview[aria-expanded="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
 .bk__preview .bk__shape,
 .bk__shapes .bk__choice .bk__shape { width: 1.04167vw; height: 2.08333vw; } /* stessa misura in tutti i pallini */

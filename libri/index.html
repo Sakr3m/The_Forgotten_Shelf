@@ -12,22 +12,22 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261231info1">
-  <link rel="stylesheet" href="../css/base.css?v=20261231info1">
-  <link rel="stylesheet" href="../css/home.css?v=20261231info1">
-  <link rel="stylesheet" href="../css/lang.css?v=20261231info1">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261231info1">
-  <link rel="stylesheet" href="../css/info.css?v=20261231info1">
-  <link rel="stylesheet" href="../css/footer.css?v=20261231info1">
-  <link rel="stylesheet" href="../css/music.css?v=20261231info1">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261231info1">
-  <link rel="stylesheet" href="../css/steam.css?v=20261231info1">
-  <link rel="stylesheet" href="style.css?v=20261231info1">
-  <link rel="stylesheet" href="reader.css?v=20261231info1">
-  <link rel="stylesheet" href="feather.css?v=20261231info1">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261231numero1">
+  <link rel="stylesheet" href="../css/base.css?v=20261231numero1">
+  <link rel="stylesheet" href="../css/home.css?v=20261231numero1">
+  <link rel="stylesheet" href="../css/lang.css?v=20261231numero1">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261231numero1">
+  <link rel="stylesheet" href="../css/info.css?v=20261231numero1">
+  <link rel="stylesheet" href="../css/footer.css?v=20261231numero1">
+  <link rel="stylesheet" href="../css/music.css?v=20261231numero1">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261231numero1">
+  <link rel="stylesheet" href="../css/steam.css?v=20261231numero1">
+  <link rel="stylesheet" href="style.css?v=20261231numero1">
+  <link rel="stylesheet" href="reader.css?v=20261231numero1">
+  <link rel="stylesheet" href="feather.css?v=20261231numero1">
 </head>
 <body data-shell="game" data-theme="white">
-  <script src="../js/shell.js?v=20261231info1"></script>
+  <script src="../js/shell.js?v=20261231numero1"></script>
 
   <main class="scene page bk" id="page">
     <!-- Titolo solo per i lettori di schermo e per la scheda del browser (js/page.js): sulla pagina non si vede -->
@@ -53,7 +53,18 @@
       <div class="bk__mk" id="bk-mk" hidden>
         <p class="bk__opt-title" id="bk-mk-shape-title" data-i18n="bk.titleShape">Shape</p>
         <!-- la forma in uso: premuta, apre la casella con tutte le forme e il nastro ingrandito al posto del libro -->
-        <button class="bk__pal bk__preview" id="bk-mk-preview" type="button" aria-expanded="false" aria-controls="bk-shapes" data-i18n-label="bk.shapeAll" aria-label="All shapes"></button>
+        <div class="bk__shaperow">
+          <button class="bk__pal bk__preview" id="bk-mk-preview" type="button" aria-expanded="false" aria-controls="bk-shapes" data-i18n-label="bk.shapeAll" aria-label="All shapes"></button>
+          <!-- quando compare il numero di pagina accanto al segnalibro: ventaglio verso il libro (Mai, Al passaggio, Sempre) -->
+          <div class="bk__pn" id="bk-pn">
+            <button class="bk__pal bk__pn-fan" id="bk-pn-fan" type="button" data-i18n-label="bk.pageNumber" aria-label="Page number"></button>
+            <div class="bk__pn-petals" role="radiogroup" data-i18n-label="bk.pageNumber">
+              <button class="bk__pn-item" type="button" role="radio" data-mode="never" data-i18n-label="bk.pn.never" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/><path d="M4 4l16 16"/></svg></button>
+              <button class="bk__pn-item" type="button" role="radio" data-mode="hover" data-i18n-label="bk.pn.hover" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 9-5.5 1 3 6.5-3 1.5-3-6.5L6 18z"/></svg></button>
+              <button class="bk__pn-item" type="button" role="radio" data-mode="always" data-i18n-label="bk.pn.always" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+            </div>
+          </div>
+        </div>
         <p class="bk__opt-value" id="bk-mk-shape-name"></p>
         <div class="bk__rule"></div>
         <!-- tutte le forme: finché è aperta prende il posto di colore e opacità -->
@@ -193,25 +204,25 @@
     </dialog>
   </main>
 
-  <script src="../js/fonts.js?v=20261231info1"></script>
-  <script src="../js/transition.js?v=20261231info1"></script>
-  <script src="../js/i18n.js?v=20261231info1"></script>
-  <script src="../js/lang.js?v=20261231info1"></script>
-  <script src="../js/config.js?v=20261231info1"></script>
-  <script src="../js/device.js?v=20261231info1"></script>
-  <script src="../js/page.js?v=20261231info1"></script>
-  <script src="../js/round-links.js?v=20261231info1"></script>
-  <script src="../js/music.js?v=20261231info1"></script>
-  <script src="../js/overlay.js?v=20261231info1"></script>
-  <script src="../js/timeline.js?v=20261231info1"></script>
-  <script src="../js/steam.js?v=20261231info1"></script>
-  <script src="../js/reading.js?v=20261231info1"></script>
-  <script src="feather.js?v=20261231info1"></script>
-  <script src="ribbons.js?v=20261231info1"></script>
-  <script src="reader.js?v=20261231info1"></script>
-  <script src="handling.js?v=20261231info1"></script>
-  <script src="script.js?v=20261231info1"></script>
-  <script src="info-tips.js?v=20261231info1"></script>
-  <script src="../js/info.js?v=20261231info1"></script>
+  <script src="../js/fonts.js?v=20261231numero1"></script>
+  <script src="../js/transition.js?v=20261231numero1"></script>
+  <script src="../js/i18n.js?v=20261231numero1"></script>
+  <script src="../js/lang.js?v=20261231numero1"></script>
+  <script src="../js/config.js?v=20261231numero1"></script>
+  <script src="../js/device.js?v=20261231numero1"></script>
+  <script src="../js/page.js?v=20261231numero1"></script>
+  <script src="../js/round-links.js?v=20261231numero1"></script>
+  <script src="../js/music.js?v=20261231numero1"></script>
+  <script src="../js/overlay.js?v=20261231numero1"></script>
+  <script src="../js/timeline.js?v=20261231numero1"></script>
+  <script src="../js/steam.js?v=20261231numero1"></script>
+  <script src="../js/reading.js?v=20261231numero1"></script>
+  <script src="feather.js?v=20261231numero1"></script>
+  <script src="ribbons.js?v=20261231numero1"></script>
+  <script src="reader.js?v=20261231numero1"></script>
+  <script src="handling.js?v=20261231numero1"></script>
+  <script src="script.js?v=20261231numero1"></script>
+  <script src="info-tips.js?v=20261231numero1"></script>
+  <script src="../js/info.js?v=20261231numero1"></script>
 </body>
 </html>

@@ -294,6 +294,12 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
   color: var(--t-bright);
 }
 
+/* quando si vede il numero (pallino accanto alla forma del segnalibro): al passaggio sulla punta, sempre o mai */
+.bk__book[data-page-number="hover"] .bk__mark-page { opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+.bk__book[data-page-number="hover"] .bk__mark:hover ~ .bk__mark-page,
+.bk__book[data-page-number="hover"] .bk__mark:focus-visible ~ .bk__mark-page { opacity: 1; }
+.bk__book[data-page-number="never"] .bk__mark-page { display: none; }
+
 .bk__ribbon:hover,
 .bk__mark:hover { filter: drop-shadow(0 0 0.625vw rgba(var(--t-halo-rgb), 0.75)); }
 .bk__ribbon:focus-visible,
