@@ -10,6 +10,9 @@
     {
       "id": "blindMirror",
       "genere": "psychological",
+      "tags": [
+        "surreal"
+      ],
       "minuti": 4,
       "testo": "testi/lo-specchio-cieco.json"
     },
