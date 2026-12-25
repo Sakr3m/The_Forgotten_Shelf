@@ -28,6 +28,7 @@ window.TFS_BOOK = function (o) {
 
   var pos = 0;
   var pages = []; // ogni pagina: elenco di pezzi { text, first: apre una scena, rest: continua dalla pagina prima, cut: continua dopo } o { end: fregio }
+  var endPage = 0; // pagina di mi piace e capitolo successivo
   var data = null;
   var loaded = null; // file del capitolo aperto
   var busy = false;
@@ -122,6 +123,7 @@ window.TFS_BOOK = function (o) {
      una riga da sola in fondo o in cima. A ogni stacco "---" la pagina finisce, con un fregio. */
   function paginate() {
     pages = [];
+    endPage = 0;
     if (!data) return;
     var lang = textLang();
     var box = el("div", "bk__text bk__text--measure");
@@ -250,24 +252,7 @@ window.TFS_BOOK = function (o) {
         var again = lay(scene, end, done.length - 2, less);
         if (again.length === done.length && filled(again[again.length - 1]) >= 5 && whole(again)) { done = again; break; }
       }
-      // il capitolo finisce su una pagina pari: sotto il testo vanno i due pulsanti, quindi non oltre metà pagina
-      if (!end && (pages.length + done.length) % 2 === 0) done = makeRoom(scene, done);
       pages = pages.concat(done);
-    }
-
-    // se l'ultima pagina è troppo piena, qualche riga passa alla pagina dopo (e i pulsanti vanno in quella di fronte)
-    function makeRoom(scene, done) {
-      var px = window.innerWidth / 1920;
-      var most = Math.min(room / 2 + 12 * px, room - 240 * px); // metà pagina, e comunque il posto per i pulsanti
-      if (height(done[done.length - 1]) <= most) return done;
-      var spare = null;
-      for (var less = 1; less < room / line; less++) {
-        var again = lay(scene, false, done.length - 1, less);
-        if (again.length !== done.length + 1 || !whole(again)) continue;
-        if (filled(again[again.length - 1]) >= 5) return again;
-        spare = spare || again;
-      }
-      return spare || done;
     }
 
     var scene = [];
@@ -277,11 +262,17 @@ window.TFS_BOOK = function (o) {
       scene = [];
     });
     set(scene, false);
+    // dove vanno mi piace e capitolo successivo. Il testo non si tocca: se finisce su una pagina dispari, in quella di
+    // fronte; se finisce su una pari, sotto il testo quando sta entro metà pagina, se no da soli nella pagina dopo
+    var px = window.innerWidth / 1920;
+    var most = Math.min(room / 2 + 12 * px, room - 240 * px); // metà pagina, e comunque il posto per i pulsanti
+    endPage = pages.length + pages.length % 2;
+    if (pages.length && endPage === pages.length && height(pages[pages.length - 1]) > most) endPage++;
     pages.forEach(function (p) { p.rows = filled(p); }); // per la piuma, una per riga
     book.removeChild(box);
   }
 
-  function last() { return 1 + Math.ceil(pages.length / 2); } // ultima apertura
+  function last() { return 1 + Math.ceil(Math.max(pages.length, endPage) / 2); } // ultima apertura
 
   /* ---------- contenuto delle pagine ---------- */
 
@@ -307,8 +298,7 @@ window.TFS_BOOK = function (o) {
     var node = el("div", "bk__page");
     var part = pages[number - 1];
     if (!pages.length) return node;
-    // fine capitolo: testo che finisce a pagina pari -> sotto il testo; a pagina dispari -> nella pagina di fronte
-    var ending = number === pages.length + pages.length % 2;
+    var ending = number === endPage; // fine capitolo (paginate decide quale pagina)
     if (part) {
       var lang = textLang();
       var text = el("div", "bk__text");
@@ -377,7 +367,7 @@ window.TFS_BOOK = function (o) {
   // la pagina che contiene il punto segnato (con la lingua e la finestra di adesso). `blank`: è la pagina bianca in
   // fondo; se con questa finestra non c'è, vale l'ultima scritta
   function pageOf(mark) {
-    if (mark.blank && pages.length % 2) return pages.length + 1;
+    if (mark.blank && (pages.length % 2 || endPage > pages.length)) return pages.length + 1;
     for (var n = pages.length - 1; n >= 0; n--) {
       if (pages[n][0] && pages[n][0].at <= mark.at + 1e-6) return n + 1;
     }
