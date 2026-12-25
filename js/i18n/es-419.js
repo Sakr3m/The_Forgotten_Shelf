@@ -1,6 +1,7 @@
 /* Spagnolo latinoamericano: solo le differenze rispetto allo spagnolo di Spagna (es.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["es-419"] = {
+  "info.bkColourNote": "Aquí cada libro tiene su propio color; en los Cuentos cortos, en cambio, marca el género.",
   "rb.desc.breathlessWords": "Un simple «te amo».",
   "home.hint": "Haz clic para ingresar",
   "menu.loadExternal": "Cargar desde un guardado externo",

@@ -533,7 +533,7 @@
 
 
 /* ---------- Colonna sinistra: "Libri" e la lista dei libri con i capitoli (come in Racconti brevi, senza i pallini dei generi) ----------
-   Misure a 1920 px in vw (px / 19,2). Ogni libro ha il suo genere (data-genre) e il suo colore */
+   Misure a 1920 px in vw (px / 19,2). Ogni libro ha il suo colore (data-book), che non dice il genere: quello è scritto sotto il titolo */
 .bk__ui {
   position: absolute;
   inset: 0;
@@ -551,13 +551,24 @@
 
 .bk__ui > * { pointer-events: auto; }
 
-[data-genre="psychological"] { --genre: #3f78c0; --genre-text: #3f78c0; --genre-soft: rgba(63, 120, 192, 0.30); }
-[data-genre="romance"]       { --genre: #f291b5; --genre-text: #f291b5; --genre-soft: rgba(242, 145, 181, 0.24); }
-[data-genre="horror"]        { --genre: #8f0f1a; --genre-text: #d0353c; --genre-soft: rgba(143, 15, 26, 0.40); }
-[data-genre="legend"]        { --genre: #d9a441; --genre-text: #d9a441; --genre-soft: rgba(217, 164, 65, 0.24); }
-[data-genre="elegy"]         { --genre: #d63f9e; --genre-text: #d63f9e; --genre-soft: rgba(214, 63, 158, 0.26); }
-[data-genre="thriller"]      { --genre: #ec7a2c; --genre-text: #ec7a2c; --genre-soft: rgba(236, 122, 44, 0.24); }
-[data-genre="surreal"]       { --genre: #38c9b9; --genre-text: #38c9b9; --genre-soft: rgba(56, 201, 185, 0.24); }
+
+[data-book="custode"]  { --book: #9fb4c7; --book-soft: rgba(159, 180, 199, 0.28); } /* grigio ghiaccio */
+[data-book="chiamato"] { --book: #c0486a; --book-soft: rgba(192, 72, 106, 0.28); } /* bordeaux */
+[data-book="piano"]    { --book: #e0a93b; --book-soft: rgba(224, 169, 59, 0.28); } /* ambra */
+
+/* la riga sotto "Libri" che lo spiega */
+.bk__note {
+  margin: 0 0 1.04167vw; /* 20 px */
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 0.9375vw; /* 18 px */
+  line-height: 1.30208vw; /* 25 px */
+  font-style: italic;
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--t-dim);
+}
+.bk__note:lang(ja), .bk__note:lang(zh), .bk__note:lang(ko) { font-style: normal; }
 
 /* Titolo: il pulsante "Libri" (riporta la frase al posto del libro) */
 .bk__head {
@@ -602,7 +613,7 @@
 .bk__panel {
   position: absolute;
   left: 2.60417vw;
-  top: 12.23958vw; /* 235 px */
+  top: 11.19792vw; /* 215 px */
   bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso */
   width: 18.22917vw; /* 350 px: come il lettore musicale */
   display: flex;
@@ -625,11 +636,11 @@
   margin: 0 0 1.04167vw;
   padding: 0.78125vw 1.04167vw 0.78125vw;
   text-align: center;
-  background: linear-gradient(to right, var(--genre-soft), rgba(0, 0, 0, 0) 92%);
+  background: linear-gradient(to right, var(--book-soft), rgba(0, 0, 0, 0) 92%);
   transition: box-shadow 0.25s ease, background 0.25s ease;
 }
 
-.bk__card.is-on { background: linear-gradient(to right, var(--genre-soft), rgba(0, 0, 0, 0.15) 96%); box-shadow: inset 0.20833vw 0 0 var(--genre-text); }
+.bk__card.is-on { background: linear-gradient(to right, var(--book-soft), rgba(0, 0, 0, 0.15) 96%); box-shadow: inset 0.20833vw 0 0 var(--book); }
 
 .bk__card-title {
   margin: 0;
@@ -655,7 +666,7 @@
   font-size: 0.78125vw;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--genre-text);
+  color: var(--book);
 }
 
 /* i capitoli: numeri romani senza cerchi, a capo se sono tanti; quello scelto è chiaro e sottolineato */
@@ -688,7 +699,7 @@
 .bk__dot:hover,
 .bk__dot:focus-visible { color: var(--t-bright); text-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
 .bk__dot:active { transform: scale(0.95); }
-.bk__dot.is-on { color: var(--t-bright); border-bottom-color: var(--genre-text); }
+.bk__dot.is-on { color: var(--t-bright); border-bottom-color: var(--book); }
 
 /* nome del capitolo sotto i pallini: quello scelto, o quello su cui passa il mouse */
 .bk__dot-name {
@@ -703,10 +714,7 @@
 }
 .bk__dot-name:lang(ja), .bk__dot-name:lang(zh), .bk__dot-name:lang(ko) { font-style: normal; letter-spacing: 0.1em; }
 
-[data-genre="psyhorror"] { --genre: #8f0f1a; --genre-text: #d0353c; --genre-soft: rgba(143, 15, 26, 0.40); } /* horror psicologico: stesso rosso dell'horror di Racconti brevi */
 
-[data-genre="surrealhorror"] { --genre: #38c9b9; --genre-text: #38c9b9; --genre-soft: rgba(56, 201, 185, 0.24); } /* stesso turchese del surreale di Racconti brevi */
-[data-genre="darkfantasy"]   { --genre: #8e5bd9; --genre-text: #a77cf0; --genre-soft: rgba(142, 91, 217, 0.30); }
 
 /* libri in arrivo: capitoli molto più spenti di quelli veri, misure uguali */
 .bk__off {
@@ -825,8 +833,8 @@
 .bk__ui[data-view="compact"] .bk__dots { margin-top: 0.26042vw; }
 
 /* Lista a destra: la striscia colorata sta a destra e l'aura sfuma verso l'interno, cioè verso sinistra */
-.bk__ui.is-flipped .bk__card { background: linear-gradient(to left, var(--genre-soft), rgba(0, 0, 0, 0) 92%); }
-.bk__ui.is-flipped .bk__card.is-on { background: linear-gradient(to left, var(--genre-soft), rgba(0, 0, 0, 0.15) 96%); box-shadow: inset -0.20833vw 0 0 var(--genre-text); }
+.bk__ui.is-flipped .bk__card { background: linear-gradient(to left, var(--book-soft), rgba(0, 0, 0, 0) 92%); }
+.bk__ui.is-flipped .bk__card.is-on { background: linear-gradient(to left, var(--book-soft), rgba(0, 0, 0, 0.15) 96%); box-shadow: inset -0.20833vw 0 0 var(--book); }
 
 /* ---------- Opzioni del segnalibro: al posto della lista dei libri (pallino col segnalibro acceso) ----------
    Colonna da 350 px come la lista, file da 4 pallini da 50 px */

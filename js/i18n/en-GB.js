@@ -1,6 +1,8 @@
 /* Inglese britannico (di Londra): qui vanno solo le differenze rispetto all'americano (en-US.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["en-GB"] = {
+  "bk.colourNote": "The colour tells the book apart, not the genre",
+  "info.bkColourNote": "Here every book has a colour of its own; in Short stories it marks the genre instead.",
   "rb.desc.breathlessWords": "A simple ‘I love you.’",
   "ng.story1": "It appeared, tearing through the ground at an unnatural speed. A colossal pillar, motionless, risen in the heart of our region's most populous lands.",
   "ng.story2a": "The earthquakes that followed its appearance razed cities and villages for hundreds of miles around,",

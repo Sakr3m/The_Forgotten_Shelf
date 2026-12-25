@@ -59,11 +59,7 @@
   var plist = document.getElementById("bk-plist");
   var bookPicker = pickers[0];
   var chapterPicker = pickers[1];
-  var GENRES = {
-    psychological: "rb.genrePsychological", romance: "rb.genreRomance", horror: "rb.genreHorror", legend: "rb.genreLegend",
-    elegy: "rb.genreElegy", thriller: "rb.genreThriller", surreal: "rb.genreSurreal", psyhorror: "bk.genrePsyHorror",
-    surrealhorror: "bk.genreSurrealHorror", darkfantasy: "bk.genreDarkFantasy"
-  };
+  var GENRES = { psyhorror: "bk.genrePsyHorror", surrealhorror: "bk.genreSurrealHorror", darkfantasy: "bk.genreDarkFantasy" };
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
   function label(el, key) { el.setAttribute("data-i18n", key); el.textContent = tr(key); }
@@ -93,12 +89,12 @@
       return tr(a.getAttribute("data-key")).localeCompare(tr(b.getAttribute("data-key")), lang, { sensitivity: "base", numeric: true });
     });
     books.forEach(function (opt) {
-      var genre = opt.getAttribute("data-genre") || "horror";
+      var genre = opt.getAttribute("data-genre");
       var card = make("div", "bk__card");
-      card.setAttribute("data-genre", genre);
+      card.setAttribute("data-book", opt.getAttribute("data-cover")); // il colore è del libro (style.css)
       card.appendChild(make("h3", "bk__card-title", opt.getAttribute("data-key")));
       var meta = make("p", "bk__card-meta");
-      meta.appendChild(make("span", "bk__tag", GENRES[genre] || GENRES.horror));
+      meta.appendChild(make("span", "bk__tag", GENRES[genre]));
       card.appendChild(meta);
 
       var dots = make("div", "bk__dots");
