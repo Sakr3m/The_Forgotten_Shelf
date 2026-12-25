@@ -43,6 +43,11 @@ window.TFS_MAP = window.TFS_MAP || {};
     volcano: [
       ["active", "vActive", '<path d="M3 20l6-11h6l6 11zM12 6V2M8 6L6 3M16 6l2-3"/>'],
       ["dormant", "vDormant", '<path d="M3 20l6-11 3 2 3-2 6 11z"/>']],
+    ship: [
+      ["sail", "vSail", '<path d="M3 15h18l-3 5H6zM12 15V3M13 4l6 8h-6M11 6l-5 7h5"/>'],
+      ["galley", "vGalley", '<path d="M2 13h18l2-3v5l-3 3H5zM11 13V4h7v6h-7"/>'],
+      ["fishing", "vFishing", '<path d="M3 15h18l-3 5H6zM7 15V9h6v6M15 15V4l6 7"/>'],
+      ["row", "vRow", '<path d="M3 12c2 8 16 8 18 0zM8 12l-5 8M16 12l5 8"/>']],
     serpent: [
       ["snake", "vSerpent", '<path d="M4 19c0-9 3-14 7-13M12 19a4 4 0 0 1 8 0M11 6l3 1-3 2"/>'],
       ["kraken", "vKraken", '<path d="M8 11a4 5 0 0 1 8 0v2M8 11v2M9 13c0 5-3 3-5 6M12 13v7M15 13c0 5 3 3 5 6"/>'],

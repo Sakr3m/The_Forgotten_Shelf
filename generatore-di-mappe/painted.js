@@ -336,9 +336,10 @@ window.TFS_MAP = window.TFS_MAP || {};
   // (la distanza più lunga che conta è di 24 celle).
   var REACH = 26;
   function sendGround(w, rev) {
-    if (sent && sent.world === w && sent.rev === rev) return;
-    var cols = w.cols, rows = w.rows, n = cols * rows, i, x, y, h = w.h, SEA = M.SEA;
-    var paint = w.paint, water = w.water, coast = w.coast;
+    var view = M.visualGround(w, rev); // con gli estuari alle foci (water.js)
+    if (sent && sent.world === w && sent.rev === rev && sent.mouths === view.key) return;
+    var cols = w.cols, rows = w.rows, n = cols * rows, i, x, y, h = view.h, SEA = M.SEA;
+    var paint = w.paint, water = view.water, coast = w.coast;
     var same = sent && sent.world === w && sent.h.length === n;
     var ux0 = 0, uy0 = 0, ux1 = cols - 1, uy1 = rows - 1; // le celle da rifare
     if (same) {
@@ -352,7 +353,7 @@ window.TFS_MAP = window.TFS_MAP || {};
         if (y < y0) y0 = y;
         if (y > y1) y1 = y;
       }
-      if (x1 < 0) { sent.rev = rev; return; }
+      if (x1 < 0) { sent.rev = rev; sent.mouths = view.key; return; }
       ux0 = Math.max(0, x0 - REACH); uy0 = Math.max(0, y0 - REACH);
       ux1 = Math.min(cols - 1, x1 + REACH); uy1 = Math.min(rows - 1, y1 + REACH);
     }
@@ -413,7 +414,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       upload(4, cols, rows, C);
     }
     function copy(a) { return a ? Uint8Array.from(a) : new Uint8Array(n); }
-    sent = { world: w, rev: rev, A: A, B: B, C: C, h: Float32Array.from(h), paint: copy(paint), water: copy(water), coast: copy(coast) };
+    sent = { world: w, rev: rev, mouths: view.key, A: A, B: B, C: C, h: Float32Array.from(h), paint: copy(paint), water: copy(water), coast: copy(coast) };
   }
 
   // il rilievo segue gli elementi messi sulla mappa: monti (rosso), colline (verde), foreste (blu)

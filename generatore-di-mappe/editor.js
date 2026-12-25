@@ -16,9 +16,9 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "s", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastElem: "mountain", lastLink: "river", v_realm: "r1", realmMode: "smart", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "s", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "mountain", lastBuilt: "village", lastLink: "river", v_realm: "r1", realmMode: "smart", gen: null };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
-  ["land", "sea", "water", "ground", "erase", "realm", "links", "other"].forEach(function (k) { opts["size_" + k] = "s"; });
+  ["land", "sea", "water", "ground", "erase", "realm", "links", "built", "other"].forEach(function (k) { opts["size_" + k] = "s"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
@@ -163,6 +163,8 @@
 
   var saveTimer = 0;
   function save() {
+    // dopo ogni ritocco: dove è arrivato il mare, la strada si ferma
+    if (world && !drag && M.dryRoads(world)) redraw();
     window.clearTimeout(saveTimer);
     saveTimer = window.setTimeout(flush, 200);
   }
@@ -421,13 +423,14 @@
   });
   function sizeGroup(tool) {
     if (tool === "river" || tool === "road" || tool === "bridge") return "links"; // fiumi, strade e ponti: una misura loro
+    if (M.STAMPS.indexOf(tool) >= 0 && !M.NATURAL[tool]) return "built";
     if (WATERS[tool] !== undefined) return "water";
     if (GROUNDS[tool]) return "ground";
     return tool === "land" || tool === "sea" || tool === "erase" || tool === "realm" ? tool : "other";
   }
   function refresh() {
     opts.size = opts["size_" + sizeGroup(opts.tool)];
-    if (M.STAMPS.indexOf(opts.tool) >= 0 && opts.tool !== "bridge") opts.lastElem = opts.tool;
+    if (M.STAMPS.indexOf(opts.tool) >= 0 && opts.tool !== "bridge") opts[M.NATURAL[opts.tool] ? "lastNature" : "lastBuilt"] = opts.tool;
     if (GROUNDS[opts.tool]) opts.lastGround = opts.tool;
     if (opts.tool === "river" || opts.tool === "road" || opts.tool === "bridge") opts.lastLink = opts.tool;
     if (WATERS[opts.tool] !== undefined) opts.lastWater = opts.tool;
@@ -888,13 +891,14 @@
   var RADIUS = { s: 22, m: 45, l: 85, xl: 140 };
   var WIDTH = { s: 1, m: 1.5, l: 2.1, xl: 2.8 }; // quanto si ingrossano fiumi e strade
   var SCALE = { s: 0.75, m: 1.1, l: 1.7, xl: 2.4 };
-  var SEEDS = { mountain: 28, hill: 28, forest: 24, tree: 16, swamp: 42, dunes: 40 }; // gli elementi che si seminano, e a che distanza
+  var SEEDS = { mountain: 28, hill: 28, forest: 24, tree: 16, swamp: 42, dunes: 40 }; // gli elementi che si ripetono trascinando, e a che distanza
+  var SCATTER = { forest: true, tree: true, swamp: true }; // quelli con la densità: tanti insieme
   // quanto è grande il tocco dello strumento in mano, in pixel dello schermo (0: non è un pennello)
   M.brushRing(canvas, frame, function () {
     var t = opts.tool, R = RADIUS[opts.size];
     if (!editing || !world || M.toolOff) return 0;
     if (t === "erase") R *= 0.7;
-    else if (SEEDS[t]) R = opts.density === "one" ? 0 : R * 1.5;
+    else if (SEEDS[t]) R = !SCATTER[t] || opts.density === "one" ? 0 : R * 1.5;
     else if (t !== "realm" && t !== "land" && t !== "sea" && !GROUNDS[t] && WATERS[t] === undefined) return 0;
     return R * view.z * canvas.getBoundingClientRect().width / world.W;
   });
@@ -1005,23 +1009,51 @@
     rev++;
   }
 
-  // il ponte si tira: parte dove si preme e arriva dove si lascia, nella direzione del trascinamento. Un clic mette quello ad arco
+  // il ponte si tira: parte dove si preme e arriva dove si lascia. Un clic da solo non mette niente
   function bridge(p, first) {
-    if (first) {
-      drag.stamp = { t: "bridge", x: Math.round(p.x), y: Math.round(p.y), s: SCALE[opts.size], v: 0, k: opts.v_bridge };
-      world.stamps.push(drag.stamp);
+    if (first) return;
+    var a = drag.at, long = Math.hypot(p.x - a.x, p.y - a.y) >= 6;
+    if (!long) {
+      if (drag.stamp) {
+        world.stamps = world.stamps.filter(function (s) { return s !== drag.stamp; });
+        drag.stamp = null;
+      }
       return;
     }
-    var s = drag.stamp, a = drag.at, long = Math.hypot(p.x - a.x, p.y - a.y) > 20;
-    s.x = Math.round(long ? (a.x + p.x) / 2 : a.x);
-    s.y = Math.round(long ? (a.y + p.y) / 2 : a.y);
-    if (long) {
-      s.dx = Math.round((p.x - a.x) / 2);
-      s.dy = Math.round((p.y - a.y) / 2);
-    } else {
-      delete s.dx;
-      delete s.dy;
+    if (!drag.stamp) {
+      drag.stamp = { t: "bridge", s: SCALE[opts.size], v: 0, k: opts.v_bridge };
+      world.stamps.push(drag.stamp);
     }
+    place(drag.stamp, a, p);
+  }
+  function place(s, a, b) {
+    s.x = Math.round((a.x + b.x) / 2);
+    s.y = Math.round((a.y + b.y) / 2);
+    s.dx = Math.round((b.x - a.x) / 2);
+    s.dy = Math.round((b.y - a.y) / 2);
+  }
+  // lasciato il ponte, le testate finite in acqua a un passo dalla riva si allungano fino all'asciutto
+  function moor() {
+    var s = drag.stamp;
+    if (!s) { undo.pop(); M.say("mg.bridgeDrag"); return; }
+    var l = Math.hypot(s.dx, s.dy) || 1, ux = s.dx / l, uy = s.dy / l;
+    var stops = [];
+    world.roads.forEach(function (r) { stops.push(r[0], r[r.length - 1]); });
+    var ends = [-1, 1].map(function (side) {
+      var x = s.x + s.dx * side, y = s.y + s.dy * side;
+      // una strada interrotta lì vicino: il ponte si aggancia al suo capo
+      var road = stops.filter(function (q) { return Math.hypot(q[0] - x, q[1] - y) < 18; })
+        .sort(function (a, b) { return Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y); })[0];
+      if (road) return { x: road[0], y: road[1] };
+      if (M.heightAt(world, x, y) >= M.SEA) return { x: x, y: y };
+      for (var d = 2; d <= 30; d += 2) {
+        var q = { x: x + ux * side * d, y: y + uy * side * d };
+        if (M.heightAt(world, q.x, q.y) >= M.SEA) return { x: q.x + ux * side * 4, y: q.y + uy * side * 4 };
+      }
+      return { x: x, y: y };
+    });
+    place(s, ends[0], ends[1]);
+    redraw();
   }
 
   function stampAt(p) {
@@ -1147,14 +1179,15 @@
       var line = drag.line, soft = M.livePath(raw);
       if (tool === "road") M.roadMark(soft, opts.road);
       M.widthMark(soft, WIDTH[opts.size]);
+      if (tool === "road") { layRoad(soft); redraw(); return; }
       line.length = 0;
       Array.prototype.push.apply(line, soft);
-      var list = tool === "river" ? world.rivers : world.roads;
+      var list = world.rivers;
       if (line.length > 1 && list.indexOf(line) < 0) list.push(line);
     } else {
       var gap = SEEDS[tool];
       // montagne, colline, foreste, paludi e dune si "seminano" trascinando; gli edifici uno per clic
-      if (gap && opts.density !== "one") { // la semina: tanti insieme, sparsi nel cerchio del pennello
+      if (gap && SCATTER[tool] && opts.density !== "one") { // la semina: tanti insieme, sparsi nel cerchio del pennello
         var R = RADIUS[opts.size] * 1.5;
         if (first || Math.hypot(p.x - drag.at.x, p.y - drag.at.y) > R * 0.45) {
           M.scatter(world.stamps, tool, p, R, gap * SCALE[opts.size], opts.density, stampAt);
@@ -1222,19 +1255,44 @@
   function end(e) {
     if (!drag || e.pointerId !== drag.id) return;
     if (drag.tool === "river" || drag.tool === "road") finishLine();
+    if (drag.tool === "bridge") moor();
     if (drag.before) { M.realmSmart(world, drag.before, +opts.v_realm.slice(1)); redraw(); } // il confine vero si cerca a pennello alzato
-    if (!drag.pan) save();
+    var touched = !drag.pan;
     drag = null;
+    if (touched) save();
     if (M.stroking) { M.stroking = false; redraw(); } // quello che si era rimandato durante il tratto si rifà adesso
+  }
+  // la strada che si sta disegnando: solo i pezzi all'asciutto (water.js), al posto di quelli di prima
+  function lift() {
+    var old = drag.pieces || [];
+    world.roads = world.roads.filter(function (r) { return old.indexOf(r) < 0; });
+    drag.pieces = [];
+  }
+  function layRoad(soft) {
+    lift();
+    drag.pieces = soft.length > 1 ? M.dryPath(world, soft, true) : [];
+    Array.prototype.push.apply(world.roads, drag.pieces);
   }
   // il tratto provvisorio diventa quello definitivo
   function finishLine() {
-    var list = drag.tool === "river" ? world.rivers : world.roads, i = list.indexOf(drag.line);
+    if (drag.tool === "road") {
+      lift();
+      var road = M.finishPath(world, drag.raw || [], "road", null);
+      M.roadMark(road, opts.road);
+      M.widthMark(road, WIDTH[opts.size]);
+      layRoad(road);
+      if (!drag.pieces.length) {
+        undo.pop(); // non è nata nessuna strada: niente da annullare
+        if (road.length > 1) M.say("mg.roadWet");
+      }
+      redraw();
+      return;
+    }
+    var list = world.rivers, i = list.indexOf(drag.line);
     var raw = drag.raw || [], done = M.finishPath(world, raw, drag.tool, drag.line);
-    var river = drag.tool === "river", kind = river ? opts.v_river : "";
-    if (!river) M.roadMark(done, opts.road);
+    var kind = opts.v_river;
     // un clic e basta: il fiume la strada se la trova da sé
-    if (river && done.length < 2 && raw.length) done = M.autoRiver(world, raw[0], drag.line);
+    if (done.length < 2 && raw.length) done = M.autoRiver(world, raw[0], drag.line);
     M.widthMark(done, WIDTH[opts.size]);
     if (done.length > 1) {
       if (i < 0) list.push(done);
@@ -1280,7 +1338,7 @@
   window.TFS_MAP_ED = {
     canvas: canvas, point: point, snapshot: snapshot, save: save, redraw: redraw,
     world: function () { return world; },
-    opts: function () { return opts; }, text: t, seeded: function (tool) { return !!SEEDS[tool]; }, refresh: refresh, exportImage: exportImage,
+    opts: function () { return opts; }, text: t, seeded: function (tool) { return !!SCATTER[tool]; }, refresh: refresh, exportImage: exportImage,
     editing: function () { return editing && !!world; }, enter: enter, back: back, flush: flush,
     depth: function () { return trail.length; },
     closeFlyouts: function () { closeFlyouts(); },

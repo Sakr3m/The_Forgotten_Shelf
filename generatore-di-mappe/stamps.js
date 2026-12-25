@@ -161,7 +161,26 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.stroke();
       lines(g, [[-24, -2, -12, -13, 0, -16, 12, -13, 24, -2], [-12, -13, -12, -6], [0, -16, 0, -8], [12, -13, 12, -6]]);
     },
-    ship: function (g, c) {
+    ship: function (g, c, v, kind) {
+      var wake = [[-22, 8, -16, 6, -10, 8], [6, 8, 12, 6, 18, 8]];
+      if (kind === "row") { // barca a remi
+        poly(g, [-14, -6, 14, -6, 9, 2, -9, 2], c.roof, c.ink);
+        lines(g, [[-6, -5, -20, 6], [6, -5, 20, 6], [-23, 8, -18, 5], [23, 8, 18, 5]]);
+        return;
+      }
+      if (kind === "fishing") { // peschereccio: cabina e albero con la rete
+        poly(g, [-18, -6, 18, -6, 12, 4, -12, 4], c.roof, c.ink);
+        poly(g, [-12, -6, -12, -17, 0, -17, 0, -6], c.fill, c.ink);
+        lines(g, [[9, -6, 9, -30, 21, -10], [-6, -17, -6, -23]].concat(wake));
+        return;
+      }
+      if (kind === "galley") { // galea: scafo lungo, remi e vela quadra
+        poly(g, [-28, -7, 22, -7, 30, -13, 24, 0, -20, 3], c.roof, c.ink);
+        lines(g, [[0, -7, 0, -33]]);
+        poly(g, [-13, -30, 13, -30, 11, -13, -11, -13], c.fill, c.ink);
+        lines(g, [[-18, 0, -24, 9], [-9, 0, -15, 9], [0, 0, -6, 9], [9, 0, 3, 9], [18, 0, 12, 9]]);
+        return;
+      }
       poly(g, [-20, -6, 20, -6, 13, 4, -12, 4], c.roof, c.ink);
       lines(g, [[0, -6, 0, -36]]);
       poly(g, [2, -34, 17, -12, 2, -12], c.fill, c.ink);
@@ -300,6 +319,8 @@ window.TFS_MAP = window.TFS_MAP || {};
   };
 
   M.STAMPS = Object.keys(draw);
+  // gli elementi naturali stanno in un pannello, quelli fatti dall'uomo nell'altro (i ponti stanno nelle reti di collegamento)
+  M.NATURAL = { mountain: true, hill: true, volcano: true, seavolcano: true, forest: true, tree: true, swamp: true, serpent: true, cave: true, mine: true, dunes: true };
   M.AFLOAT = { ship: true, bridge: true, port: true, serpent: true, seavolcano: true }; // possono stare sull'acqua
   M.SEA_ONLY = { ship: true, serpent: true, seavolcano: true };   // stanno solo in mare: se sotto arriva la terra spariscono
   M.COASTAL = { bridge: true, port: true };     // restano dove sono anche se la costa cambia

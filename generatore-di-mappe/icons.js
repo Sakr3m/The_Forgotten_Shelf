@@ -65,7 +65,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     return (cache[key] = out);
   };
 
-  Array.prototype.forEach.call(document.querySelectorAll("#mg-v-elem .mg__petal[data-value], #mg-grounds [data-value], #mg-waters [data-value]"), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll("#mg-v-nature .mg__petal[data-value], #mg-v-built .mg__petal[data-value], #mg-grounds [data-value], #mg-waters [data-value]"), function (b) {
     var value = b.getAttribute("data-value"), first = M.VARIANTS[value];
     var html = M.iconFor(value, b.getAttribute("data-kind") || (first ? first[0][0] : ""));
     if (html) b.innerHTML = html;

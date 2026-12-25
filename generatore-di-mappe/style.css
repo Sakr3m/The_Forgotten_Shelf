@@ -680,9 +680,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__level { position: relative; display: grid; grid-template-columns: repeat(2, calc(50 * var(--v))); justify-content: center; gap: calc(50 * var(--v)); width: calc(150 * var(--v)); }
 .mg__level:not(.is-shown) { display: none; }
 .mg__level .mg__lbl { display: none; }
-/* elementi: la quinta famiglia sta da sola in mezzo, grandezza e densità restano affiancate sotto */
-.mg__level > .mg__bwrap--solo { grid-column: 1 / -1; justify-self: center; }
-#mg-v-elem > .mg__bwrap:nth-child(7) { grid-column: auto; justify-self: auto; }
 .mg__level > .mg__pal:nth-last-child(2):nth-child(odd), .mg__level > .mg__bwrap:nth-last-child(2):nth-child(odd) { grid-column: 1 / -1; justify-self: center; }
 .mg__level.is-shown ~ .mg__level.is-shown::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-27 * var(--v)); height: 2px;
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }

@@ -9,14 +9,14 @@
   var panel = document.getElementById("mg-panel");
   var levels = Array.prototype.slice.call(panel.querySelectorAll(".mg__level"));
   var GROUNDS = ["meadow", "woodland", "snow", "sand", "beach", "arid"];
-  var OPENERS = { "mg-add": "elem", "mg-water": "water", "mg-ground": "ground", "mg-decor": "decor", "mg-links": "links", "mg-time": "time", "mg-layers": "layers" };
+  var OPENERS = { "mg-build": "built", "mg-nature": "nature", "mg-water": "water", "mg-ground": "ground", "mg-decor": "decor", "mg-links": "links", "mg-time": "time", "mg-layers": "layers" };
   var section = "", shown = "", tool = "", fading = 0;
 
   function sectionOf(t) {
     if (GROUNDS.indexOf(t) >= 0) return "ground";
     if (t.indexOf("w_") === 0) return "water";
     if (t === "river" || t === "road" || t === "bridge") return "links";
-    if (M.STAMPS.indexOf(t) >= 0) return "elem";
+    if (M.STAMPS.indexOf(t) >= 0) return M.NATURAL[t] ? "nature" : "built";
     return ["land", "sea", "realm", "erase"].indexOf(t) >= 0 ? t : "";
   }
 
@@ -83,8 +83,8 @@
     if (own === "links") {
       takeLine(E.opts().lastLink); // si riprende l'ultima usata: fiume, strada o ponte
       section = own;
-    } else if (own === "elem") {
-      M.pickElem(); // si riprende l'ultimo elemento usato
+    } else if (own === "built" || own === "nature") {
+      M.pickElem(own); // si riprende l'ultimo elemento usato
       section = own;
     } else if (own === "water" || own === "ground") {
       // si riprende l'ultimo colore usato e si è subito pronti a dipingere
@@ -202,7 +202,7 @@
   });
 
   // gli elementi (elements.js) hanno i loro ventagli nell'HTML: qui si accendono
-  all(document, "#mg-v-elem .mg__bwrap, #mg-psizes .mg__bwrap, #mg-lsizes .mg__bwrap").forEach(function (w) {
+  all(document, "#mg-v-nature .mg__bwrap, #mg-v-built .mg__bwrap, #mg-psizes .mg__bwrap, #mg-lsizes .mg__bwrap").forEach(function (w) {
     opens(w, w.firstElementChild, all(w, ".mg__petal"));
   });
 

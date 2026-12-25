@@ -280,6 +280,20 @@ window.TFS_MAP = window.TFS_MAP || {};
     run("rgba(176,214,214,0.55)", 0.5, 1.4);
   }
 
+  // il fiume si cancella a poco a poco prima della riva: sotto resta l'acqua dell'estuario, dipinta come il mare
+  function melt(g, m) {
+    var x = m.at[0], y = m.at[1], dx = m.dir[0], dy = m.dir[1], back = 14 + m.width * 2, side = m.width + 6, far = 60;
+    var grad = g.createLinearGradient(x - dx * back, y - dy * back, x, y);
+    grad.addColorStop(0, "rgba(0,0,0,0)");
+    grad.addColorStop(0.55, "rgba(0,0,0,0.6)");
+    grad.addColorStop(1, "rgba(0,0,0,1)");
+    g.save();
+    g.globalCompositeOperation = "destination-out";
+    fill(g, [[x - dx * back - dy * side, y - dy * back + dx * side], [x + dx * far - dy * side, y + dy * far + dx * side],
+      [x + dx * far + dy * side, y + dy * far - dx * side], [x - dx * back + dy * side, y - dy * back - dx * side]], grad);
+    g.restore();
+  }
+
   function oval(g, x, y, rx, ry, color) {
     g.fillStyle = color;
     g.beginPath();
@@ -403,7 +417,42 @@ window.TFS_MAP = window.TFS_MAP || {};
     });
     fill(g, [[x, y - 34 * k], [x + 9 * k, y - 32 * k], [x, y - 30 * k]], "#a8432d");
   }
-  function ship(g) { hull(g, 0, 0, 1); }
+  function oar(g, a, b) { stroke(g, [a, b], "#8a5a2b", 1.4); oval(g, b[0], b[1] + 1, 3.5, 1.2, "rgba(225,238,232,0.6)"); }
+  function ship(g, v, snow, kind) {
+    if (kind === "row") {
+      oval(g, 0, 3, 18, 3.5, "rgba(225,238,232,0.45)");
+      fill(g, [[-14, -5], [14, -5], [9, 2], [-9, 2]], "#7d5030");
+      fill(g, [[-11, -4], [11, -4], [9, -2], [-9, -2]], "#4a2e1a");
+      stroke(g, [[-14, -5], [14, -5]], "#d6a96a", 1.6);
+      oar(g, [-5, -4], [-20, 5]);
+      oar(g, [5, -4], [20, 5]);
+      return;
+    }
+    if (kind === "fishing") {
+      oval(g, 0, 5, 22, 4, "rgba(225,238,232,0.45)");
+      fill(g, [[-18, -6], [18, -6], [12, 4], [-12, 4]], "#35617a");
+      stroke(g, [[-18, -6], [18, -6]], "#f2e7cc", 1.8);
+      fill(g, [[-12, -6], [-12, -17], [0, -17], [0, -6]], "#f2e7cc");
+      fill(g, [[-13, -17], [1, -17], [1, -20], [-13, -20]], "#a8432d");
+      fill(g, [[-9, -14], [-3, -14], [-3, -10], [-9, -10]], "#4a3a2a");
+      stroke(g, [[9, -6], [9, -31]], "#3a2413", 1.6);
+      stroke(g, [[9, -30], [21, -9]], "#3a2413", 0.8);
+      [13, 17, 21].forEach(function (x, i) { stroke(g, [[x, -9], [15 + i * 2, 1]], "rgba(58,36,19,0.7)", 0.6); });
+      return;
+    }
+    if (kind === "galley") {
+      oval(g, 0, 4, 32, 4.5, "rgba(225,238,232,0.45)");
+      [-18, -9, 0, 9, 18].forEach(function (x) { oar(g, [x, -2], [x - 7, 8]); });
+      fill(g, [[-28, -7], [22, -7], [30, -14], [24, 0], [-20, 3]], "#6d4426");
+      stroke(g, [[-28, -7], [22, -7], [30, -14]], "#d6a96a", 1.6);
+      stroke(g, [[0, -7], [0, -35]], "#3a2413", 1.8);
+      fill(g, [[-13, -31], [13, -31], [11, -13], [-11, -13]], "#f2e7cc");
+      [-6, 3].forEach(function (x) { fill(g, [[x, -31], [x + 4, -31], [x + 4, -13], [x, -13]], "#a8432d"); });
+      stroke(g, [[-14, -31], [14, -31]], "#3a2413", 1.6);
+      return;
+    }
+    hull(g, 0, 0, 1);
+  }
   function port(g) {
     fill(g, [[-22, -2], [22, -2], [22, 3], [-22, 3]], "#a47a4b");
     for (var x = -20; x <= 20; x += 5) stroke(g, [[x, -2], [x, 3]], "#5a3b20", 0.7);
@@ -631,7 +680,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     var pieces = Math.max(2, Math.round(half * 2 / T.step)), n = pieces * 4;
     function at(t, side, up) { // t da 0 a 1 lungo il ponte; side da -1 (dietro) a 1 (davanti); up = quanto si alza
       var u = (t - 0.5) * 2 * half;
-      return [cos * u + nx * side * T.w, sin * u + ny * side * T.w - (up || 0) - Math.sin(Math.PI * t) * T.rise];
+      return [cos * u + nx * side * T.w, sin * u + ny * side * T.w - (up || 0) - Math.sin(Math.PI * t) * T.rise * Math.min(1, half / 24)]; // i ponti corti si inarcano meno
     }
     function edge(side, up, from, to) {
       var out = [];
@@ -768,7 +817,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       var key = [s.t, s.x, s.y, s.s, s.v, s.k, s.dx, s.dy, s.r, s.f, farmed(w, s), snowy(w, s)].join();
       items.set(key, [s.x, s.y, reach(s)]);
     });
-    var paths = JSON.stringify([seen.rivers, seen.roads, season]);
+    var paths = JSON.stringify([seen.rivers, seen.roads, season, M.mouths(w).map(function (m) { return [m.at, m.dir]; })]);
     var whole = !kept || kept.world !== w || kept.k !== k || kept.paths !== paths;
     var box = null;
     function grow(q) {
@@ -845,6 +894,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.lineJoin = "round";
     list.forEach(function (s) { if (farmed(w, s)) fields(g, w, s); });
     seen.rivers.forEach(function (pts) { if (pts.length > 1) river(g, pts); });
+    M.mouths(w).forEach(function (m) { melt(g, m); }); // alle foci il colore del fiume si scioglie in quello del mare
     seen.roads.forEach(function (pts) { M.drawRoad(g, pts, "#6b4522", true); });
     list.forEach(function (s) { if (s.t === "mountain" || s.t === "volcano") foothills(g, w, s); });
     list.forEach(function (s) {

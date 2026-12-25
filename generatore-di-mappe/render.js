@@ -193,7 +193,10 @@ window.TFS_MAP = window.TFS_MAP || {};
         return;
       }
     }
-    if (cache.world !== w || cache.rev !== rev) cache = { world: w, rev: rev, path: coast(w) };
+    var view = M.visualGround(w, rev); // con gli estuari alle foci (water.js)
+    if (cache.world !== w || cache.rev !== rev || cache.mouths !== view.key) {
+      cache = { world: w, rev: rev, mouths: view.key, path: coast(Object.assign({}, w, { h: view.h })) };
+    }
     var land = cache.path;
 
     g.save();
@@ -222,7 +225,12 @@ window.TFS_MAP = window.TFS_MAP || {};
 
     g.lineCap = "round";
     var seen = M.shown(w);
-    seen.rivers.forEach(function (pts) {
+    seen.rivers.forEach(function (whole) {
+      // il fiume si ferma alla riva, dentro il suo estuario
+      var pts = whole;
+      view.mouths.forEach(function (m) {
+        if (m.river === whole && m.end) pts = whole.slice(0, m.i + 1).concat([[m.at[0] + m.dir[0] * 3, m.at[1] + m.dir[1] * 3]]);
+      });
       if (pts.length < 2) return;
       // il fiume si allarga scendendo
       for (var i = 0; i < pts.length - 1; i++) {
@@ -234,7 +242,7 @@ window.TFS_MAP = window.TFS_MAP || {};
         }
         var last = i === pts.length - 2;
         g.quadraticCurveTo(b[0], b[1], last ? d[0] : (b[0] + d[0]) / 2, last ? d[1] : (b[1] + d[1]) / 2);
-        g.lineWidth = (1.2 + 3.8 * (i / pts.length)) * M.widthOf(pts);
+        g.lineWidth = (1.2 + 3.8 * (i / pts.length)) * M.widthOf(whole);
         g.strokeStyle = c.river;
         g.stroke();
       }
