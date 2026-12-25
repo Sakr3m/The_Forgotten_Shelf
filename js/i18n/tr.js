@@ -984,7 +984,7 @@ window.TFS_I18N.strings["tr"] = {
   "mg.cat.green": "Bitki örtüsü",
   "mg.cat.build": "Yapılar",
   "mg.cat.places": "Yerler",
-  "mg.cat.sea": "Deniz",
+  "mg.cat.sea": "Denizde",
   "mg.seavolcano": "Sualtı volkanı",
   "opt.creator": "Yaratıcı modu",
   "menu.hiddenStories": "Gizli Hikâyeler",

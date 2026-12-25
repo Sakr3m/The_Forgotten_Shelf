@@ -984,7 +984,7 @@ window.TFS_I18N.strings["ja"] = {
   "mg.cat.green": "自然",
   "mg.cat.build": "建物",
   "mg.cat.places": "場所",
-  "mg.cat.sea": "海",
+  "mg.cat.sea": "海上",
   "mg.seavolcano": "海底火山",
   "opt.creator": "クリエイターモード",
   "menu.hiddenStories": "隠された物語",

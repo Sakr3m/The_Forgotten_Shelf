@@ -984,7 +984,7 @@ window.TFS_I18N.strings["ru"] = {
   "mg.cat.green": "Природа",
   "mg.cat.build": "Постройки",
   "mg.cat.places": "Места",
-  "mg.cat.sea": "Море",
+  "mg.cat.sea": "В море",
   "mg.seavolcano": "Подводный вулкан",
   "opt.creator": "Режим автора",
   "menu.hiddenStories": "Скрытые истории",

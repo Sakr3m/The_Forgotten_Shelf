@@ -12,19 +12,19 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261231libro2">
-  <link rel="stylesheet" href="../css/base.css?v=20261231libro2">
-  <link rel="stylesheet" href="../css/home.css?v=20261231libro2">
-  <link rel="stylesheet" href="../css/lang.css?v=20261231libro2">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261231libro2">
-  <link rel="stylesheet" href="../css/info.css?v=20261231libro2">
-  <link rel="stylesheet" href="../css/size-bar.css?v=20261231libro2">
-  <link rel="stylesheet" href="../css/footer.css?v=20261231libro2">
-  <link rel="stylesheet" href="../css/music.css?v=20261231libro2">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261231libro2">
-  <link rel="stylesheet" href="../css/steam.css?v=20261231libro2">
-  <link rel="stylesheet" href="../css/bench.css?v=20261231libro2">
-  <link rel="stylesheet" href="style.css?v=20261231libro2">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261231libro2a">
+  <link rel="stylesheet" href="../css/base.css?v=20261231libro2a">
+  <link rel="stylesheet" href="../css/home.css?v=20261231libro2a">
+  <link rel="stylesheet" href="../css/lang.css?v=20261231libro2a">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261231libro2a">
+  <link rel="stylesheet" href="../css/info.css?v=20261231libro2a">
+  <link rel="stylesheet" href="../css/size-bar.css?v=20261231libro2a">
+  <link rel="stylesheet" href="../css/footer.css?v=20261231libro2a">
+  <link rel="stylesheet" href="../css/music.css?v=20261231libro2a">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261231libro2a">
+  <link rel="stylesheet" href="../css/steam.css?v=20261231libro2a">
+  <link rel="stylesheet" href="../css/bench.css?v=20261231libro2a">
+  <link rel="stylesheet" href="style.css?v=20261231libro2a">
 </head>
 <body data-shell="game" data-theme="pure">
   <!-- il colore scelto in Personalizzazione, subito, prima che la pagina si disegni (senza data-theme vale l'oro) -->
@@ -36,7 +36,7 @@
       else if (tfsColor === "ivory") document.body.setAttribute("data-theme", "white");
     } catch (e) { /* niente */ }
   </script>
-  <script src="../js/shell.js?v=20261231libro2"></script>
+  <script src="../js/shell.js?v=20261231libro2a"></script>
 
   <main class="scene page mg" id="page">
     <!-- Benvenuto: il titolo della pagina (anche titolo della scheda del browser, js/page.js; sulla pagina si vede scritto dalle rune) e il solito "Clicca per entrare" -->
@@ -252,8 +252,8 @@
         <!-- la griglia apre a ventaglio la forma: quadretti o esagoni -->
         <div class="mg__bwrap mg__bwrap--two">
           <button class="mg__pal" type="button" data-deco="grid" id="mg-grid" data-i18n-label="mg.dGrid" aria-expanded="false" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.300h16M4 14.600h16M9.300 4v16M14.600 4v16"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-grid="1" data-i18n-label="mg.gridSquare" aria-pressed="false" style="--x:65;--y:-35"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.300h16M4 14.600h16M9.300 4v16M14.600 4v16"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-grid="2" data-i18n-label="mg.gridHex" aria-pressed="false" style="--x:65;--y:35"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 3L12 5.500v5L7.500 13 3 10.500v-5zM16.500 3L21 5.500v5L16.500 13 12 10.500v-5zM12 10.500l4.500 2.500v5L12 20.500 7.500 18v-5z"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-grid="1" data-i18n-label="mg.gridSquare" aria-pressed="false" style="--x:55;--y:-35"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.300h16M4 14.600h16M9.300 4v16M14.600 4v16"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-grid="2" data-i18n-label="mg.gridHex" aria-pressed="false" style="--x:55;--y:35"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 3L12 5.500v5L7.500 13 3 10.500v-5zM16.500 3L21 5.500v5L16.500 13 12 10.500v-5zM12 10.500l4.500 2.500v5L12 20.500 7.500 18v-5z"/></svg></button>
         </div>
         <button class="mg__pal" type="button" data-deco="scale" data-i18n-label="mg.dScale" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v5H3zM7.500 10v5M12 10v5M16.500 10v5"/></svg></button>
         <input class="mg__code" id="mg-decotitle" type="text" maxlength="40" autocomplete="off" spellcheck="false" data-i18n-label="mg.dTitle" hidden>
@@ -280,78 +280,78 @@
       <div class="mg__level" id="mg-v-elem" data-for="elem">
         <div class="mg__bwrap" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-cat-mountain" data-i18n-label="mg.mountain" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19L9 6l4 7 3-4 6 10z"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="mountain" data-kind="green" data-var="mountain:green" data-i18n-label="mg.vPlain" style="--x:30;--y:-80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20L12 4l10 16z"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="mountain" data-kind="cap" data-var="mountain:cap" data-i18n-label="mg.vCap" style="--x:70;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19L12 5l10 14zM9.5 8.5l2.5 2 2.5-2"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="mountain" data-kind="snow" data-var="mountain:snow" data-i18n-label="mg.vSnowy" style="--x:70;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20L12 4l10 16z"/><path d="M9 9l2 2 2-2 2 2"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="mountain" data-kind="arid" data-var="mountain:arid" data-i18n-label="mg.vArid" style="--x:30;--y:80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l6-12h3l2 4 2-3 7 11zM9 13l1 4"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="mountain" data-kind="green" data-var="mountain:green" data-i18n-label="mg.vPlain" style="--x:5;--y:-65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20L12 4l10 16z"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="mountain" data-kind="cap" data-var="mountain:cap" data-i18n-label="mg.vCap" style="--x:55;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19L12 5l10 14zM9.5 8.5l2.5 2 2.5-2"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="mountain" data-kind="snow" data-var="mountain:snow" data-i18n-label="mg.vSnowy" style="--x:55;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20L12 4l10 16z"/><path d="M9 9l2 2 2-2 2 2"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="mountain" data-kind="arid" data-var="mountain:arid" data-i18n-label="mg.vArid" style="--x:5;--y:65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l6-12h3l2 4 2-3 7 11zM9 13l1 4"/></svg></button>
         </div>
         <div class="mg__bwrap" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-cat-green" data-i18n-label="mg.cat.green" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14c-6 0-8-4-7-9 5-1 7 2 7 9zM12 14c0-5 2-8 7-8 1 5-1 8-7 8z"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="hill" data-more="hill" data-i18n-label="mg.hill" style="--x:0;--y:-75"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2-6 7-8 10-3 2-4 8-4 10 3z"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="volcano" data-more="volcano" data-i18n-label="mg.volcano" style="--x:55;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 2 2 2-2 2 0 6 11zM11 6L9 3M14 6l2-3"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="forest" data-more="forest" data-i18n-label="mg.forest" style="--x:75;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="tree" data-more="tree" data-i18n-label="mg.tree" style="--x:55;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 12H6zM12 15v6"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="swamp" data-i18n-label="mg.swamp" style="--x:0;--y:75"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6M15 18h6M7 21h10M12 17V6M12 17l-4-6M12 17l4-6M12 4v3"/></svg></button>
-          <button hidden data-of="hill" class="mg__pal mg__petal" type="button" data-value="hill" data-kind="green" data-var="hill:green" data-i18n-label="mg.vPlain" style="--x:105;--y:-100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19c3-12 17-12 20 0z"/></svg></button>
-          <button hidden data-of="hill" class="mg__pal mg__petal" type="button" data-value="hill" data-kind="snow" data-var="hill:snow" data-i18n-label="mg.vSnowy" style="--x:135;--y:-50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19c3-12 17-12 20 0zM7 13l3 2 2-2 2 2 3-2"/></svg></button>
-          <button hidden data-of="hill" class="mg__pal mg__petal" type="button" data-value="hill" data-kind="arid" data-var="hill:arid" data-i18n-label="mg.vArid" style="--x:145;--y:10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19c3-12 17-12 20 0zM12 11l-2 4 2 3"/></svg></button>
-          <button hidden data-of="volcano" class="mg__pal mg__petal" type="button" data-value="volcano" data-kind="active" data-var="volcano:active" data-i18n-label="mg.vActive" style="--x:105;--y:-100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11h6l6 11zM12 6V2M8 6L6 3M16 6l2-3"/></svg></button>
-          <button hidden data-of="volcano" class="mg__pal mg__petal" type="button" data-value="volcano" data-kind="dormant" data-var="volcano:dormant" data-i18n-label="mg.vDormant" style="--x:135;--y:-50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 3 2 3-2 6 11z"/></svg></button>
-          <button hidden data-of="volcano" class="mg__pal mg__petal" type="button" data-value="seavolcano" data-i18n-label="mg.seavolcano" style="--x:145;--y:10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c0-3 20-3 20 0s-20 3-20 0M8 17c0-1 8-1 8 0M10 12l-1-3 1-3M14 12l1-3-1-4"/></svg></button>
-          <button hidden data-of="forest" class="mg__pal mg__petal" type="button" data-value="forest" data-kind="broad" data-var="forest:broad" data-i18n-label="mg.vBroad" style="--x:130;--y:-60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4a5 5 0 1 0 .1 0M8 14v6M17 8a4 4 0 1 0 .1 0M17 16v4"/></svg></button>
-          <button hidden data-of="forest" class="mg__pal mg__petal" type="button" data-value="forest" data-kind="pine" data-var="forest:pine" data-i18n-label="mg.vPine" style="--x:145;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3"/></svg></button>
-          <button hidden data-of="forest" class="mg__pal mg__petal" type="button" data-value="forest" data-kind="snow" data-var="forest:snow" data-i18n-label="mg.vSnowy" style="--x:130;--y:60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3M5.500 8.500l2.500 2 2.500-2"/></svg></button>
-          <button hidden data-of="tree" class="mg__pal mg__petal" type="button" data-value="tree" data-kind="broad" data-var="tree:broad" data-i18n-label="mg.vBroad" style="--x:135;--y:50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6.500 6.500 0 1 0 .1 0M12 16v5"/></svg></button>
-          <button hidden data-of="tree" class="mg__pal mg__petal" type="button" data-value="tree" data-kind="pine" data-var="tree:pine" data-i18n-label="mg.vPine" style="--x:105;--y:105"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 13H6zM12 16v5"/></svg></button>
-          <button hidden data-of="tree" class="mg__pal mg__petal" type="button" data-value="tree" data-kind="palm" data-var="tree:palm" data-i18n-label="mg.vPalm" style="--x:50;--y:135"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21c2-5 2-9 0-12M11 9c-3-3-6-2-8 1M11 9c3-4 7-3 9 1M11 9c-1-4 1-6 4-6"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="hill" data-more="hill" data-i18n-label="mg.hill" style="--x:-15;--y:-65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2-6 7-8 10-3 2-4 8-4 10 3z"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="volcano" data-more="volcano" data-i18n-label="mg.volcano" style="--x:40;--y:-50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 2 2 2-2 2 0 6 11zM11 6L9 3M14 6l2-3"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="forest" data-more="forest" data-i18n-label="mg.forest" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="tree" data-more="tree" data-i18n-label="mg.tree" style="--x:40;--y:50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 12H6zM12 15v6"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="swamp" data-i18n-label="mg.swamp" style="--x:-15;--y:65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6M15 18h6M7 21h10M12 17V6M12 17l-4-6M12 17l4-6M12 4v3"/></svg></button>
+          <button hidden data-of="hill" class="mg__pal mg__petal" type="button" data-value="hill" data-kind="green" data-var="hill:green" data-i18n-label="mg.vPlain" style="--x:20;--y:-125"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19c3-12 17-12 20 0z"/></svg></button>
+          <button hidden data-of="hill" class="mg__pal mg__petal" type="button" data-value="hill" data-kind="snow" data-var="hill:snow" data-i18n-label="mg.vSnowy" style="--x:75;--y:-100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19c3-12 17-12 20 0zM7 13l3 2 2-2 2 2 3-2"/></svg></button>
+          <button hidden data-of="hill" class="mg__pal mg__petal" type="button" data-value="hill" data-kind="arid" data-var="hill:arid" data-i18n-label="mg.vArid" style="--x:115;--y:-50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19c3-12 17-12 20 0zM12 11l-2 4 2 3"/></svg></button>
+          <button hidden data-of="volcano" class="mg__pal mg__petal" type="button" data-value="volcano" data-kind="active" data-var="volcano:active" data-i18n-label="mg.vActive" style="--x:20;--y:-125"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11h6l6 11zM12 6V2M8 6L6 3M16 6l2-3"/></svg></button>
+          <button hidden data-of="volcano" class="mg__pal mg__petal" type="button" data-value="volcano" data-kind="dormant" data-var="volcano:dormant" data-i18n-label="mg.vDormant" style="--x:75;--y:-100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 3 2 3-2 6 11z"/></svg></button>
+          <button hidden data-of="volcano" class="mg__pal mg__petal" type="button" data-value="seavolcano" data-i18n-label="mg.seavolcano" style="--x:115;--y:-50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c0-3 20-3 20 0s-20 3-20 0M8 17c0-1 8-1 8 0M10 12l-1-3 1-3M14 12l1-3-1-4"/></svg></button>
+          <button hidden data-of="forest" class="mg__pal mg__petal" type="button" data-value="forest" data-kind="broad" data-var="forest:broad" data-i18n-label="mg.vBroad" style="--x:110;--y:-60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4a5 5 0 1 0 .1 0M8 14v6M17 8a4 4 0 1 0 .1 0M17 16v4"/></svg></button>
+          <button hidden data-of="forest" class="mg__pal mg__petal" type="button" data-value="forest" data-kind="pine" data-var="forest:pine" data-i18n-label="mg.vPine" style="--x:125;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3"/></svg></button>
+          <button hidden data-of="forest" class="mg__pal mg__petal" type="button" data-value="forest" data-kind="snow" data-var="forest:snow" data-i18n-label="mg.vSnowy" style="--x:110;--y:60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3M5.500 8.500l2.500 2 2.500-2"/></svg></button>
+          <button hidden data-of="tree" class="mg__pal mg__petal" type="button" data-value="tree" data-kind="broad" data-var="tree:broad" data-i18n-label="mg.vBroad" style="--x:115;--y:50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6.500 6.500 0 1 0 .1 0M12 16v5"/></svg></button>
+          <button hidden data-of="tree" class="mg__pal mg__petal" type="button" data-value="tree" data-kind="pine" data-var="tree:pine" data-i18n-label="mg.vPine" style="--x:75;--y:100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 13H6zM12 16v5"/></svg></button>
+          <button hidden data-of="tree" class="mg__pal mg__petal" type="button" data-value="tree" data-kind="palm" data-var="tree:palm" data-i18n-label="mg.vPalm" style="--x:20;--y:125"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21c2-5 2-9 0-12M11 9c-3-3-6-2-8 1M11 9c3-4 7-3 9 1M11 9c-1-4 1-6 4-6"/></svg></button>
         </div>
         <div class="mg__bwrap mg__bwrap--seven" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-cat-build" data-i18n-label="mg.cat.build" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h3v3h3V5h4v3h3V5h3v15zM10 20v-5a2 2 0 0 1 4 0v5"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="village" data-i18n-label="mg.village" style="--x:105;--y:-85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-7l5-5 5 5v7zM13 14l4-3 4 3v6h-8"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="city" data-i18n-label="mg.city" style="--x:50;--y:-60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-8h4V7l5-4 5 4v5h4v8zM10 20v-5h4v5"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="castle" data-i18n-label="mg.castle" style="--x:135;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h3v3h3V5h4v3h3V5h3v15zM10 20v-5a2 2 0 0 1 4 0v5"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="tower" data-i18n-label="mg.tower" style="--x:75;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V9h8v11M6 9l6-6 6 6zM4 20h16"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="belltower" data-i18n-label="mg.belltower" style="--x:135;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V10l4-4 4 4v11zM10 6V2M8 4h4M14 21v-7h6v7"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="mill" data-i18n-label="mg.mill" style="--x:50;--y:60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l1-10h4l1 10zM5 4l14 12M19 4L5 16"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="lighthouse" data-i18n-label="mg.lighthouse" style="--x:105;--y:85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l1-12h4l1 12zM10 9V6l2-2 2 2v3M6 6H3M18 6h3"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="village" data-i18n-label="mg.village" style="--x:90;--y:-85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-7l5-5 5 5v7zM13 14l4-3 4 3v6h-8"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="city" data-i18n-label="mg.city" style="--x:35;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-8h4V7l5-4 5 4v5h4v8zM10 20v-5h4v5"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="castle" data-i18n-label="mg.castle" style="--x:120;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h3v3h3V5h4v3h3V5h3v15zM10 20v-5a2 2 0 0 1 4 0v5"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="tower" data-i18n-label="mg.tower" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V9h8v11M6 9l6-6 6 6zM4 20h16"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="belltower" data-i18n-label="mg.belltower" style="--x:120;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V10l4-4 4 4v11zM10 6V2M8 4h4M14 21v-7h6v7"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="mill" data-i18n-label="mg.mill" style="--x:35;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l1-10h4l1 10zM5 4l14 12M19 4L5 16"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="lighthouse" data-i18n-label="mg.lighthouse" style="--x:90;--y:85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l1-12h4l1 12zM10 9V6l2-2 2 2v3M6 6H3M18 6h3"/></svg></button>
         </div>
         <div class="mg__bwrap mg__bwrap--seven" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-cat-places" data-i18n-label="mg.cat.places" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM12 7a2 2 0 1 0 .1 0"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="temple" data-i18n-label="mg.temple" style="--x:105;--y:-85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20v-9M10 20v-9M14 20v-9M19 20v-9M3 11h18L12 4z"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="ruins" data-i18n-label="mg.ruins" style="--x:50;--y:-60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V7l2 2 2-3v14M15 20V5h4v15M13 5h8M3 20h18"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="stones" data-i18n-label="mg.stones" style="--x:135;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19v-7l2-2 2 2v7zM10 15V7l2-2 2 2v8zM17 19v-7l2-2 2 2v7z"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="camp" data-i18n-label="mg.camp" style="--x:75;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19L12 5l9 14zM12 19v-6M2 19h20"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="cave" data-i18n-label="mg.cave" style="--x:135;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l3-10 6-6 6 2 5 14zM9 20v-3a3 3 0 0 1 6 0v3"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="mine" data-i18n-label="mg.mine" style="--x:50;--y:60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4c5-2 11 0 16 6M13 6L4 20M2 20h20M15 20v-6h6v6"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="dunes" data-i18n-label="mg.dunes" style="--x:105;--y:85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c4-1 7-7 9-7s3 5 7 7M7 20c4-1 6-6 9-6s4 5 6 6"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="temple" data-i18n-label="mg.temple" style="--x:90;--y:-85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20v-9M10 20v-9M14 20v-9M19 20v-9M3 11h18L12 4z"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="ruins" data-i18n-label="mg.ruins" style="--x:35;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V7l2 2 2-3v14M15 20V5h4v15M13 5h8M3 20h18"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="stones" data-i18n-label="mg.stones" style="--x:120;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19v-7l2-2 2 2v7zM10 15V7l2-2 2 2v8zM17 19v-7l2-2 2 2v7z"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="camp" data-i18n-label="mg.camp" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19L12 5l9 14zM12 19v-6M2 19h20"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="cave" data-i18n-label="mg.cave" style="--x:120;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l3-10 6-6 6 2 5 14zM9 20v-3a3 3 0 0 1 6 0v3"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="mine" data-i18n-label="mg.mine" style="--x:35;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4c5-2 11 0 16 6M13 6L4 20M2 20h20M15 20v-6h6v6"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="dunes" data-i18n-label="mg.dunes" style="--x:90;--y:85"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c4-1 7-7 9-7s3 5 7 7M7 20c4-1 6-6 9-6s4 5 6 6"/></svg></button>
         </div>
         <div class="mg__bwrap" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-cat-bridge" data-i18n-label="mg.bridge" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c4-12 16-12 20 0M7 18c2-6 8-6 10 0M2 11h20"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="bridge" data-kind="stone" data-var="bridge:stone" data-i18n-label="mg.vStone" style="--x:50;--y:-60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c4-11 16-11 20 0M7 17c2-5 8-5 10 0M2 10h20"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="bridge" data-kind="wood" data-var="bridge:wood" data-i18n-label="mg.vWood" style="--x:75;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11h20M2 15h20M6 11v10M12 11v10M18 11v10"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="bridge" data-kind="rope" data-var="bridge:rope" data-i18n-label="mg.vRope" style="--x:50;--y:60"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v13M20 6v13M4 8c5 8 11 8 16 0M4 13c5 7 11 7 16 0M9 14v4M15 14v4"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="bridge" data-kind="stone" data-var="bridge:stone" data-i18n-label="mg.vStone" style="--x:35;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c4-11 16-11 20 0M7 17c2-5 8-5 10 0M2 10h20"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="bridge" data-kind="wood" data-var="bridge:wood" data-i18n-label="mg.vWood" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11h20M2 15h20M6 11v10M12 11v10M18 11v10"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="bridge" data-kind="rope" data-var="bridge:rope" data-i18n-label="mg.vRope" style="--x:35;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v13M20 6v13M4 8c5 8 11 8 16 0M4 13c5 7 11 7 16 0M9 14v4M15 14v4"/></svg></button>
         </div>
         <div class="mg__bwrap" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-cat-sea" data-i18n-label="mg.cat.sea" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c0-9 2-14 7-13l-3 3c-1 2-1 6 0 10M10 18a3 3.500 0 0 1 6 0M18 18a2 2.500 0 0 1 4 0M2 21c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="port" data-i18n-label="mg.port" style="--x:0;--y:-75"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14h20M5 14v6M12 14v6M19 14v6M13 11h8l-2 3h-4zM16 11V3l4 6h-4"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="ship" data-i18n-label="mg.ship" style="--x:55;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-3 5H6zM12 15V3l7 10h-7M12 6l-5 7h5"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="serpent" data-kind="snake" data-var="serpent:snake" data-i18n-label="mg.vSerpent" style="--x:75;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c0-9 3-14 7-13M12 19a4 4 0 0 1 8 0M11 6l3 1-3 2"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="serpent" data-kind="kraken" data-var="serpent:kraken" data-i18n-label="mg.vKraken" style="--x:55;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a4 5 0 0 1 8 0v2M8 11v2M9 13c0 5-3 3-5 6M12 13v7M15 13c0 5 3 3 5 6"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="serpent" data-kind="whale" data-var="serpent:whale" data-i18n-label="mg.vWhale" style="--x:0;--y:75"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c0-9 12-9 14-1l4-4v7M3 17h15M8 7V4M8 7L6 5M8 7l2-2"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="port" data-i18n-label="mg.port" style="--x:-15;--y:-65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14h20M5 14v6M12 14v6M19 14v6M13 11h8l-2 3h-4zM16 11V3l4 6h-4"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="ship" data-i18n-label="mg.ship" style="--x:40;--y:-50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-3 5H6zM12 15V3l7 10h-7M12 6l-5 7h5"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="serpent" data-kind="snake" data-var="serpent:snake" data-i18n-label="mg.vSerpent" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c0-9 3-14 7-13M12 19a4 4 0 0 1 8 0M11 6l3 1-3 2"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="serpent" data-kind="kraken" data-var="serpent:kraken" data-i18n-label="mg.vKraken" style="--x:40;--y:50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a4 5 0 0 1 8 0v2M8 11v2M9 13c0 5-3 3-5 6M12 13v7M15 13c0 5 3 3 5 6"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="serpent" data-kind="whale" data-var="serpent:whale" data-i18n-label="mg.vWhale" style="--x:-15;--y:65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c0-9 12-9 14-1l4-4v7M3 17h15M8 7V4M8 7L6 5M8 7l2-2"/></svg></button>
         </div>
         <div class="mg__bwrap" data-opt="size" role="radiogroup">
           <button class="mg__pal" type="button" id="mg-esize" data-i18n-label="mg.size" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="2"/><circle cx="14" cy="10" r="6"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" role="radio" data-value="s" data-i18n-label="mg.size.s" style="--x:30;--y:-80"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" role="radio" data-value="m" data-i18n-label="mg.size.m" style="--x:70;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="currentColor" stroke="none"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" role="radio" data-value="l" data-i18n-label="mg.size.l" style="--x:70;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="currentColor" stroke="none"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" role="radio" data-value="xl" data-i18n-label="mg.size.xl" style="--x:30;--y:80"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" role="radio" data-value="s" data-i18n-label="mg.size.s" style="--x:5;--y:-65"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" role="radio" data-value="m" data-i18n-label="mg.size.m" style="--x:55;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="currentColor" stroke="none"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" role="radio" data-value="l" data-i18n-label="mg.size.l" style="--x:55;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="currentColor" stroke="none"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" role="radio" data-value="xl" data-i18n-label="mg.size.xl" style="--x:5;--y:65"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/></svg></button>
         </div>
         <div class="mg__bwrap" data-opt="density" role="radiogroup">
           <button class="mg__pal" type="button" id="mg-escatter" data-i18n-label="mg.scatter" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l3-5 3 5zM14 8l3-5 3 5zM9 15l3-5 3 5zM3 20l3-5 3 5zM15 20l3-5 3 5z"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" role="radio" data-value="one" data-i18n-label="mg.scatter.one" style="--x:30;--y:-80"><svg class="mg__dots" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" role="radio" data-value="low" data-i18n-label="mg.scatter.low" style="--x:70;--y:-30"><svg class="mg__dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h.01M17 6h.01M12 17h.01"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" role="radio" data-value="mid" data-i18n-label="mg.scatter.mid" style="--x:70;--y:30"><svg class="mg__dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h.01M13 5h.01M18 10h.01M8 14h.01M15 16h.01M6 19h.01"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" role="radio" data-value="high" data-i18n-label="mg.scatter.high" style="--x:30;--y:80"><svg class="mg__dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h.01M10 4h.01M16 5h.01M8 9h.01M13 10h.01M19 10h.01M5 13h.01M11 15h.01M16 14h.01M7 19h.01M14 20h.01M19 18h.01"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" role="radio" data-value="one" data-i18n-label="mg.scatter.one" style="--x:5;--y:-65"><svg class="mg__dots" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" role="radio" data-value="low" data-i18n-label="mg.scatter.low" style="--x:55;--y:-30"><svg class="mg__dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h.01M17 6h.01M12 17h.01"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" role="radio" data-value="mid" data-i18n-label="mg.scatter.mid" style="--x:55;--y:30"><svg class="mg__dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h.01M13 5h.01M18 10h.01M8 14h.01M15 16h.01M6 19h.01"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" role="radio" data-value="high" data-i18n-label="mg.scatter.high" style="--x:5;--y:65"><svg class="mg__dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h.01M10 4h.01M16 5h.01M8 9h.01M13 10h.01M19 10h.01M5 13h.01M11 15h.01M16 14h.01M7 19h.01M14 20h.01M19 18h.01"/></svg></button>
         </div>
       </div>
       <div class="mg__level" id="mg-timepop" data-for="time"></div>
@@ -359,10 +359,10 @@
       <div class="mg__level mg__level--one" id="mg-psizes" data-for="land sea water ground realm erase">
         <div class="mg__bwrap" data-opt="size" role="radiogroup">
           <button class="mg__pal" type="button" id="mg-psize" data-i18n-label="mg.size" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="2"/><circle cx="14" cy="10" r="6"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" role="radio" data-value="s" data-i18n-label="mg.size.s" style="--x:30;--y:-80"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" role="radio" data-value="m" data-i18n-label="mg.size.m" style="--x:70;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" role="radio" data-value="l" data-i18n-label="mg.size.l" style="--x:70;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="currentColor" stroke="none"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" role="radio" data-value="xl" data-i18n-label="mg.size.xl" style="--x:30;--y:80"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" role="radio" data-value="s" data-i18n-label="mg.size.s" style="--x:5;--y:-65"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" role="radio" data-value="m" data-i18n-label="mg.size.m" style="--x:55;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" role="radio" data-value="l" data-i18n-label="mg.size.l" style="--x:55;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="currentColor" stroke="none"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" role="radio" data-value="xl" data-i18n-label="mg.size.xl" style="--x:5;--y:65"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor" stroke="none"/></svg></button>
         </div>
       </div>
     </div>
@@ -374,15 +374,15 @@
       </div>
     </div>
     <div class="mg__rail mg__rail--right mg__rail--info">
-      <!-- rosa dei venti e Fine; sotto, lo scambio dei lati e la "i" -->
+      <!-- rosa dei venti e Fine; sotto, la "i" e lo scambio dei lati -->
       <div class="mg__set">
         <button class="mg__pal" type="button" id="mg-rose" data-i18n-label="mg.compass" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2l2.500 7.500L22 12l-7.500 2.500L12 22l-2.500-7.500L2 12l7.500-2.500z"/></svg></button>
         <button class="mg__pal" type="button" id="mg-done" data-i18n-label="mg.done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 7"/></svg></button>
       </div>
       <!-- accende e spegne le spiegazioni: stesso interruttore della "i" in basso, che qui è coperta (js/info.js) -->
       <div class="mg__set">
-        <button class="mg__pal" type="button" id="mg-swap" data-i18n-label="mg.swap"><svg class="mg__to-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="mg__to-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button class="mg__pal mg__toggle" type="button" id="mg-info" data-info-toggle data-i18n-label="info.label" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="1.9" fill="currentColor" stroke="none"/><path d="M9 10.4h3v9.6M8.5 20h7"/></svg></button>
+        <button class="mg__pal" type="button" id="mg-swap" data-i18n-label="mg.swap"><svg class="mg__to-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="mg__to-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       </div>
     </div>
     <div class="mg__stage" id="mg-stage">
@@ -422,53 +422,53 @@
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261231libro2"></script>
-  <script src="../js/transition.js?v=20261231libro2"></script>
-  <script src="../js/i18n.js?v=20261231libro2"></script>
-  <script src="../js/lang.js?v=20261231libro2"></script>
-  <script src="../js/config.js?v=20261231libro2"></script>
-  <script src="../js/device.js?v=20261231libro2"></script>
-  <script src="../js/page.js?v=20261231libro2"></script>
-  <script src="../js/fan-veil.js?v=20261231libro2"></script>
-  <script src="../js/round-links.js?v=20261231libro2"></script>
-  <script src="../js/music.js?v=20261231libro2"></script>
-  <script src="../js/overlay.js?v=20261231libro2"></script>
-  <script src="../js/timeline.js?v=20261231libro2"></script>
-  <script src="../js/steam.js?v=20261231libro2"></script>
-  <script src="../js/size-bar.js?v=20261231libro2"></script>
-  <script src="../js/store.js?v=20261231libro2"></script>
-  <script src="biomes.js?v=20261231libro2"></script>
-  <script src="terrain.js?v=20261231libro2"></script>
-  <script src="stamps.js?v=20261231libro2"></script>
-  <script src="layers.js?v=20261231libro2"></script>
-  <script src="region.js?v=20261231libro2"></script>
-  <script src="town.js?v=20261231libro2"></script>
-  <script src="fonts.js?v=20261231libro2"></script>
-  <script src="render.js?v=20261231libro2"></script>
-  <script src="painted.js?v=20261231libro2"></script>
-  <script src="painted-stamps.js?v=20261231libro2"></script>
-  <script src="brush.js?v=20261231libro2"></script>
-  <script src="rivers.js?v=20261231libro2"></script>
-  <script src="regions.js?v=20261231libro2"></script>
-  <script src="lettering.js?v=20261231libro2"></script>
-  <script src="decor.js?v=20261231libro2"></script>
-  <script src="paths.js?v=20261231libro2"></script>
-  <script src="roads.js?v=20261231libro2"></script>
-  <script src="roadnet.js?v=20261231libro2"></script>
-  <script src="variants.js?v=20261231libro2"></script>
-  <script src="icons.js?v=20261231libro2"></script>
-  <script src="editor.js?v=20261231libro2"></script>
-  <script src="select.js?v=20261231libro2"></script>
-  <script src="transform.js?v=20261231libro2"></script>
-  <script src="looks.js?v=20261231libro2"></script>
-  <script src="places.js?v=20261231libro2"></script>
-  <script src="pages.js?v=20261231libro2"></script>
-  <script src="rules.js?v=20261231libro2"></script>
-  <script src="rail-panels.js?v=20261231libro2"></script>
-  <script src="elements.js?v=20261231libro2"></script>
-  <script src="rail-captions.js?v=20261231libro2"></script>
-  <script src="intro.js?v=20261231libro2"></script>
-  <script src="info-tips.js?v=20261231libro2"></script>
-  <script src="../js/info.js?v=20261231libro2"></script>
+  <script src="../js/fonts.js?v=20261231libro2a"></script>
+  <script src="../js/transition.js?v=20261231libro2a"></script>
+  <script src="../js/i18n.js?v=20261231libro2a"></script>
+  <script src="../js/lang.js?v=20261231libro2a"></script>
+  <script src="../js/config.js?v=20261231libro2a"></script>
+  <script src="../js/device.js?v=20261231libro2a"></script>
+  <script src="../js/page.js?v=20261231libro2a"></script>
+  <script src="../js/fan-veil.js?v=20261231libro2a"></script>
+  <script src="../js/round-links.js?v=20261231libro2a"></script>
+  <script src="../js/music.js?v=20261231libro2a"></script>
+  <script src="../js/overlay.js?v=20261231libro2a"></script>
+  <script src="../js/timeline.js?v=20261231libro2a"></script>
+  <script src="../js/steam.js?v=20261231libro2a"></script>
+  <script src="../js/size-bar.js?v=20261231libro2a"></script>
+  <script src="../js/store.js?v=20261231libro2a"></script>
+  <script src="biomes.js?v=20261231libro2a"></script>
+  <script src="terrain.js?v=20261231libro2a"></script>
+  <script src="stamps.js?v=20261231libro2a"></script>
+  <script src="layers.js?v=20261231libro2a"></script>
+  <script src="region.js?v=20261231libro2a"></script>
+  <script src="town.js?v=20261231libro2a"></script>
+  <script src="fonts.js?v=20261231libro2a"></script>
+  <script src="render.js?v=20261231libro2a"></script>
+  <script src="painted.js?v=20261231libro2a"></script>
+  <script src="painted-stamps.js?v=20261231libro2a"></script>
+  <script src="brush.js?v=20261231libro2a"></script>
+  <script src="rivers.js?v=20261231libro2a"></script>
+  <script src="regions.js?v=20261231libro2a"></script>
+  <script src="lettering.js?v=20261231libro2a"></script>
+  <script src="decor.js?v=20261231libro2a"></script>
+  <script src="paths.js?v=20261231libro2a"></script>
+  <script src="roads.js?v=20261231libro2a"></script>
+  <script src="roadnet.js?v=20261231libro2a"></script>
+  <script src="variants.js?v=20261231libro2a"></script>
+  <script src="icons.js?v=20261231libro2a"></script>
+  <script src="editor.js?v=20261231libro2a"></script>
+  <script src="select.js?v=20261231libro2a"></script>
+  <script src="transform.js?v=20261231libro2a"></script>
+  <script src="looks.js?v=20261231libro2a"></script>
+  <script src="places.js?v=20261231libro2a"></script>
+  <script src="pages.js?v=20261231libro2a"></script>
+  <script src="rules.js?v=20261231libro2a"></script>
+  <script src="rail-panels.js?v=20261231libro2a"></script>
+  <script src="elements.js?v=20261231libro2a"></script>
+  <script src="rail-captions.js?v=20261231libro2a"></script>
+  <script src="intro.js?v=20261231libro2a"></script>
+  <script src="info-tips.js?v=20261231libro2a"></script>
+  <script src="../js/info.js?v=20261231libro2a"></script>
 </body>
 </html>

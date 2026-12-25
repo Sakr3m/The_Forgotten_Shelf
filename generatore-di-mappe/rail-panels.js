@@ -90,8 +90,10 @@
   });
 
   // ---------- il bioma: un pallino che apre a ventaglio le colorazioni (terra nuova, terra dipinta, acqua dipinta) ----------
-  // dove si fermano i petali (px a 1920), dall'alto in basso; x cresce verso la mappa. Stretti come gli altri ventagli del sito
-  var SPOTS = { 10: [[60, -125], [20, -75], [110, -85], [70, -30], [135, -30], [135, 30], [70, 30], [110, 85], [20, 75], [60, 125]], 5: [[0, -75], [55, -55], [75, 0], [55, 55], [0, 75]], 6: [[-15, -85], [45, -75], [80, -30], [80, 30], [45, 75], [-15, 85]] };
+  // dove si fermano i petali (px a 1920), dall'alto in basso; x cresce verso la mappa. Come in Racconti brevi e Libri il primo
+  // giro sta a 65 px dal centro (15 di nero); con più petali si allarga quanto basta perché non si tocchino
+  var SPOTS = { 5: [[-15, -65], [40, -50], [65, 0], [40, 50], [-15, 65]], 6: [[-25, -70], [30, -70], [70, -30], [70, 30], [30, 70], [-25, 70]],
+    10: [[45, -115], [5, -65], [95, -85], [55, -30], [120, -30], [120, 30], [55, 30], [95, 85], [5, 65], [45, 115]] };
   function opens(wrap, head, petals) {
     function fan(v) {
       if (v) {

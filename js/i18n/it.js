@@ -985,7 +985,7 @@ window.TFS_I18N.strings["it"] = {
   "mg.cat.green": "Vegetazione",
   "mg.cat.build": "Edifici",
   "mg.cat.places": "Luoghi",
-  "mg.cat.sea": "Mare",
+  "mg.cat.sea": "In mare",
   "mg.seavolcano": "Vulcano sottomarino",
   "menu.hiddenStories": "Storie Nascoste",
   "menu.keeper": "Il Custode del Vuoto",

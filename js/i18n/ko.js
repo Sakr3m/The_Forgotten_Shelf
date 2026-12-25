@@ -984,7 +984,7 @@ window.TFS_I18N.strings["ko"] = {
   "mg.cat.green": "자연",
   "mg.cat.build": "건물",
   "mg.cat.places": "장소",
-  "mg.cat.sea": "바다",
+  "mg.cat.sea": "해상",
   "mg.seavolcano": "해저 화산",
   "opt.creator": "제작자 모드",
   "menu.hiddenStories": "숨겨진 이야기",

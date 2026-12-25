@@ -984,7 +984,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "mg.cat.green": "植被",
   "mg.cat.build": "建筑",
   "mg.cat.places": "地点",
-  "mg.cat.sea": "海洋",
+  "mg.cat.sea": "海上",
   "mg.seavolcano": "海底火山",
   "opt.creator": "创作者模式",
   "menu.hiddenStories": "隐藏的故事",

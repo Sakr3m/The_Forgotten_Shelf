@@ -287,22 +287,23 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__opts .mg__fan[data-color="ivory"] svg circle { fill: rgb(234, 226, 206); }
 .mg__opts .mg__fan[data-color="gold"] svg circle { fill: rgb(217, 197, 138); }
 .mg__opts .mg__fan[data-color="bronze"] svg circle { fill: rgb(191, 159, 122); }
-/* i quattro colori: pallini pieni da 40 px nascosti dietro quello grande; bianco e avorio da scelti diventano neri, così si vede il cerchietto */
+/* i quattro colori: pallini pieni da 50 px nascosti dietro quello grande, a 65 px come i ventagli di Racconti brevi e Libri;
+   bianco e avorio da scelti diventano neri, così si vede il cerchietto */
 .mg__opts .mg__color {
   position: absolute;
   z-index: 1; /* il ventaglio passa sopra il riquadro della mappa, che gli arriva sotto */
-  top: calc(5 * var(--v));
-  left: calc(5 * var(--v));
-  width: calc(40 * var(--v));
-  height: calc(40 * var(--v));
+  top: 0;
+  left: 0;
+  width: calc(50 * var(--v));
+  height: calc(50 * var(--v));
   background: var(--dot);
   border-color: transparent;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
-.mg__opts .mg__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 80 * var(--v)), calc(var(--fan) * -80 * var(--v))); }
-.mg__opts .mg__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 80 * var(--v)), calc(var(--fan) * 80 * var(--v))); }
-.mg__opts .mg__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 105 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
-.mg__opts .mg__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 105 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
+.mg__opts .mg__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 5 * var(--v)), calc(var(--fan) * -65 * var(--v))); }
+.mg__opts .mg__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 5 * var(--v)), calc(var(--fan) * 65 * var(--v))); }
+.mg__opts .mg__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
+.mg__opts .mg__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
 .mg__opts .mg__color[aria-checked="false"] { opacity: 0.8; }
 .mg__opts .mg__color:hover,
 .mg__opts .mg__color:focus-visible { border-color: #ffffff; opacity: 1; }
@@ -644,10 +645,10 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__artfan.is-open .mg__pal[aria-pressed="true"], .mg__artfan.is-open .mg__pal:hover, .mg__artfan.is-open .mg__pal:focus-visible { opacity: 1; border-color: #ffffff; }
 .mg__artfan:not(.is-open) .mg__pal { pointer-events: none; }
 .mg__artfan .mg__lbl { display: none; }
-.mg__artfan [data-pick="painted"] { transform: translate(calc(var(--fan) * var(--dir) * 30 * var(--v)), calc(var(--fan) * -70 * var(--v))); }
-.mg__artfan [data-pick="water"] { transform: translate(calc(var(--fan) * var(--dir) * 70 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
-.mg__artfan [data-pick="atlas"] { transform: translate(calc(var(--fan) * var(--dir) * 70 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
-.mg__artfan [data-pick="engrave"] { transform: translate(calc(var(--fan) * var(--dir) * 30 * var(--v)), calc(var(--fan) * 70 * var(--v))); }
+.mg__artfan [data-pick="painted"] { transform: translate(calc(var(--fan) * var(--dir) * 5 * var(--v)), calc(var(--fan) * -65 * var(--v))); }
+.mg__artfan [data-pick="water"] { transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
+.mg__artfan [data-pick="atlas"] { transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
+.mg__artfan [data-pick="engrave"] { transform: translate(calc(var(--fan) * var(--dir) * 5 * var(--v)), calc(var(--fan) * 65 * var(--v))); }
 #mg-t-style { transition: opacity 0.25s ease; }
 #mg-t-style.is-back { opacity: 0.15; }
 /* tra il pallino e il ventaglio un appoggio invisibile: il mouse può attraversare il vuoto senza che si richiuda */
@@ -671,7 +672,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-flipped .mg__rail--top .mg__set { flex-direction: row; }
 
 /* il pannello di fronte allo strumento: livelli di pallini a due a due, il nome sotto ogni livello e una riga sottile tra l'uno e l'altro */
-#mg-panel { top: calc(50% - 55 * var(--v)); transition: opacity 0.25s ease; }
+/* al centro esatto dello spazio tra le due righe sottili (sotto Annulla e Ripeti, sopra Fine), come la scheda di Seleziona */
+#mg-panel { top: calc(50% - 30 * var(--v)); transition: opacity 0.25s ease; }
 #mg-panel.is-fading { opacity: 0; pointer-events: none; }
 .mg.has-panel #mg-rail-right { visibility: hidden; }
 .mg__level { position: relative; display: grid; grid-template-columns: repeat(2, calc(50 * var(--v))); justify-content: center; gap: calc(50 * var(--v)); width: calc(150 * var(--v)); }

@@ -985,7 +985,7 @@ window.TFS_I18N.strings["en-US"] = {
   "mg.cat.green": "Vegetation",
   "mg.cat.build": "Buildings",
   "mg.cat.places": "Places",
-  "mg.cat.sea": "Sea",
+  "mg.cat.sea": "At sea",
   "mg.seavolcano": "Undersea volcano",
   "menu.hiddenStories": "Hidden Stories",
   "menu.keeper": "The Keeper of the Void",

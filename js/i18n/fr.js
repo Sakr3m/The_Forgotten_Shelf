@@ -984,7 +984,7 @@ window.TFS_I18N.strings["fr"] = {
   "mg.cat.green": "Végétation",
   "mg.cat.build": "Bâtiments",
   "mg.cat.places": "Lieux",
-  "mg.cat.sea": "Mer",
+  "mg.cat.sea": "En mer",
   "mg.seavolcano": "Volcan sous-marin",
   "opt.creator": "Mode créateur",
   "menu.hiddenStories": "Histoires cachées",
