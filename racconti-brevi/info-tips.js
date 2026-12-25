@@ -12,6 +12,9 @@ window.TFS_INFO_TIPS = [
   ['.rb__view[data-view="list"]', "rbViewList"],     // aspetto "elenco": titoli e generi
   ['.rb__view[data-view="index"]', "rbViewIndex"],   // aspetto "sommario": titolo, genere e durata
   ['.rb__view[data-view="cards"]', "rbViewCards"],   // aspetto "schede": scheda completa
+  ['.rb__size[data-zoom="1"]', "rbSizeS", "side"],    // le tre grandezze del ventaglio, una per una
+  ['.rb__size[data-zoom="1.33"]', "rbSizeM", "side"],
+  ['.rb__size[data-zoom="1.67"]', "rbSizeL", "side"],
   [".rb__zoom", "rbSize", "side"], // grandezza del testo: il fumetto sta di lato, dalla parte del bordo, per non coprire le tre A del ventaglio
   [".rb__narrow", "rbNarrow", true], // colonna stretta
   [".rb__quotes", "quotes", true], // virgolette dei dialoghi

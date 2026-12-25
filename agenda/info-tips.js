@@ -9,6 +9,8 @@ window.TFS_INFO_TIPS = [
   ['.ag__pal[data-view="orari"]', "agViewHours", true],    // pallini della Organizzazione
   ['.ag__pal[data-view="obiettivi"]', "agViewGoals", true],
   ['.ag__pal[data-view="fasce"]', "agViewParts", true],
+  ['.ag__size[data-zoom="1"]', "agSizeS", "side"],  // le due grandezze del ventaglio, una per una
+  ['.ag__size[data-zoom="1.33"]', "agSizeL", "side"],
   [".ag__zoom", "agSize", "side"],                   // grandezza del testo: fumetto di lato, come in Racconti brevi
   ["#ag-side", "agSide", true],                            // freccia che sposta la colonna dello Stile
   ["#ag-z", "agZ", true],                                  // modalità zoom
