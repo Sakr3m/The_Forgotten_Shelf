@@ -232,7 +232,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__aa { font-size: calc(25 * var(--v)); line-height: 1; }
 .mg__bendrow { display: flex; flex-direction: column; align-items: center; color: var(--t-bright); font: 700 calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--serif); }
 .mg__bendrow .sizebar__range { width: calc(260 * var(--v)); }
-.mg__vars[data-many] { row-gap: calc(50 * var(--v)); }
 .mg__namerow { display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--v)); }
 .mg__ok { color: var(--t-bright); border-color: var(--t-light); }
 
@@ -515,8 +514,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
 .mg__rail--info { gap: calc(50 * var(--v)); top: auto; bottom: calc(27px + 50 * var(--v)); transform: none; }
 .mg__pal .mg__thumb { width: 82%; height: 82%; display: block; pointer-events: none; filter: brightness(1.3) saturate(1.1); }
-.mg__fly .mg__pal[aria-checked="false"], .mg__fly .mg__pal[aria-pressed="false"],
-.mg__vars .mg__pal[aria-checked="false"], .mg__vars .mg__pal[aria-pressed="false"] { opacity: 1; }
 .mg__set { position: relative; display: flex; justify-content: center; gap: calc(50 * var(--v)); width: calc(150 * var(--v)); height: calc(50 * var(--v)); } /* 50 px tra un pallino e l'altro; a destra due per riga */
 #mg-rail .mg__set { width: calc(250 * var(--v)); } /* a sinistra tre */
 
@@ -567,21 +564,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-editing .mg__rail { display: flex; }
 .mg__group { display: contents; }
 
-/* i menu che si aprono accanto alla colonna degli strumenti */
-.mg__fly {
-  position: absolute;
-  display: grid;
-  grid-template-columns: repeat(3, calc(100 * var(--v)));
-  justify-items: center;
-  gap: calc(50 * var(--v)) calc(10 * var(--v));
-  padding: calc(20 * var(--v)) calc(15 * var(--v) - 2px) calc(46 * var(--v));
-  background: #0d0c10;
-  border: 2px solid var(--t-edge);
-  box-shadow: 0 0 calc(40 * var(--v)) rgba(0, 0, 0, 0.8);
-}
-
-.mg__fly .mg__lbl { width: calc(100 * var(--v)); }
-.mg__vars { z-index: 3; padding-top: calc(15 * var(--v)); padding-bottom: calc(40 * var(--v)); }
 .mg__dots path { stroke-width: 2.6; }
 /* i comandi per trasformare quello che è scelto: due per riga nella colonna di destra */
 .mg__xform { position: relative; display: grid; grid-template-columns: repeat(2, calc(50 * var(--v))); justify-content: center; gap: calc(50 * var(--v)); width: calc(150 * var(--v)); }
@@ -600,18 +582,14 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__rail .mg__pal.mg__toggle[aria-pressed="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); }
 .mg__rail .mg__pal.mg__toggle[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
 
-/* i menu di stili, immagine, livelli e tempo (looks.js) */
-.mg__pop { position: fixed; z-index: 60; column-gap: calc(10 * var(--v)); row-gap: calc(65 * var(--v)); padding-bottom: calc(60 * var(--v)); }
-.mg__pop[hidden] { display: none; }
-.mg__pop .mg__pal { position: relative; }
-.mg__pop .mg__layer[data-state="1"] { border-style: dashed; }
-.mg__pop .mg__layer[data-state="2"] svg { opacity: 0.25; }
-.mg__pop .mg__layer[data-state="2"]::after { content: ""; position: absolute; left: 5px; right: 5px; top: 50%; height: 2px; background: currentColor; transform: rotate(-45deg); }
+/* i livelli (looks.js): bloccato ha il bordo tratteggiato, nascosto è sbarrato */
+#mg-layerpop .mg__layer[data-state="1"] { border-style: dashed; }
+#mg-layerpop .mg__layer[data-state="2"] svg { opacity: 0.25; }
+#mg-layerpop .mg__layer[data-state="2"]::after { content: ""; position: absolute; left: 5px; right: 5px; top: 50%; height: 2px; background: currentColor; transform: rotate(-45deg); }
 /* l'avviso sopra la mappa */
 .mg__toast { position: absolute; left: 50%; bottom: 15px; transform: translateX(-50%); margin: 0; padding: calc(5 * var(--v)) calc(20 * var(--v)); z-index: 6; white-space: nowrap; pointer-events: none;
   background: #0d0c10; border: 2px solid var(--t-edge); color: var(--t-bright); font: 700 calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--serif); }
 .mg__toast[hidden] { display: none; }
-.mg__pop .mg__lbl { white-space: pre-line; }
 
 /* la scheda di un luogo (places.js) */
 .mg__card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 7; display: flex; flex-direction: column; gap: calc(15 * var(--v));

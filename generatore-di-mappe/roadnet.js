@@ -103,7 +103,7 @@
     }
 
     // ---------- dove si può mettere un ponte ----------
-    lines.forEach(function (line, r) {
+    lines.forEach(function (line) {
       var run = [0], k;
       for (k = 1; k < line.length; k++) run.push(run[k - 1] + dist(line[k - 1], line[k]));
       var total = run[run.length - 1];

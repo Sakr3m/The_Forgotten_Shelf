@@ -119,7 +119,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       lines(g, [[-3, -29, -6, -17, -2, -10], [3, -28, 6, -18]]);
       lines(g, [[-1, -40, -5, -46, -1, -52, -5, -58], [6, -40, 10, -47, 6, -54]]);
     },
-    seavolcano: function (g, c) {
+    seavolcano: function (g) {
       [[24, 10], [14, 5.5], [5, 2]].forEach(function (q) {
         g.beginPath();
         g.ellipse(0, 0, q[0], q[1], 0, 0, Math.PI * 2);

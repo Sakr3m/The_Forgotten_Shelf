@@ -6,131 +6,98 @@
   if (window.TFS_DEVICE.isMobile) return;
 
   var M = window.TFS_MAP, E = window.TFS_MAP_ED, page = document.querySelector(".mg");
-  var open = null, closing = 0;
+  var open = null;
 
   function icon(paths) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + paths + '</svg>'; }
   var DOT = function (fill, edge) { return icon('<circle cx="12" cy="12" r="8" fill="' + fill + '" stroke="' + (edge || "none") + '" stroke-width="2"/>'); };
 
   function close() {
-    window.clearTimeout(closing);
     if (!open) return;
     open.button.setAttribute("aria-expanded", "false");
     open.shut();
     open = null;
   }
-  function later() { window.clearTimeout(closing); closing = window.setTimeout(close, 300); }
 
-  // items: [valore, chiave del testo, disegno, classe in più]
-  // fan: { title } e il menu è un ventaglio di pallini che esce da dietro il pulsante (senza, è una griglia accanto)
-  function popup(id, button, items, state, choose, fan) {
-    // se nella pagina c'è già il suo posto nel pannello del banco, le scelte stanno lì e non si aprono né si chiudono
-    var dock = document.getElementById(id);
-    var menu = dock || page.appendChild(document.createElement("div"));
-    if (!dock) {
-      menu.id = id;
-      menu.className = fan ? "mg__artfan" : "mg__fly mg__vars mg__pop";
-      menu.hidden = true;
-    }
-    if (!fan && !dock) menu.style.gridTemplateColumns = "repeat(" + Math.min(4, items.length) + ", calc(100 * var(--v)))";
-    var said = fan && button.parentNode.nextElementSibling, before = "", gone = 0;
-    items.forEach(function (it) {
+  // un pallino per scelta; items: [valore, chiave del testo, disegno, classe in più]
+  function fill(menu, items, choose) {
+    return items.map(function (it) {
       var b = menu.appendChild(document.createElement("button"));
       b.type = "button";
       b.className = "mg__pal" + (it[3] ? " " + it[3] : "");
       b.setAttribute("data-pick", it[0]);
       b.setAttribute("data-i18n-label", it[1]);
       b.innerHTML = it[2] + '<span class="mg__lbl" aria-hidden="true"></span>';
-      b.addEventListener("click", function (e) {
-        e.stopPropagation();
-        choose(it[0]);
-        if (fan) return close();
-        if (open || dock) paint();
-      });
-      // nel ventaglio i pallini non hanno scritte: il nome compare sotto la fila, come per i colori della pagina
-      if (fan) {
-        b.addEventListener("mouseenter", function () { said.textContent = E.text(it[1]); });
-        b.addEventListener("mouseleave", function () { said.textContent = before; });
-      }
+      b.addEventListener("click", function (e) { e.stopPropagation(); choose(it[0]); });
+      return b;
     });
-    function paint() {
-      Array.prototype.forEach.call(menu.querySelectorAll("button"), function (b) {
+  }
+
+  function painter(buttons, state) {
+    return function () {
+      buttons.forEach(function (b) {
         var s = state(b.getAttribute("data-pick"));
         b.setAttribute("aria-pressed", s.on ? "true" : "false");
         b.setAttribute("data-state", s.level || 0);
         b.querySelector(".mg__lbl").textContent = s.name || E.text(b.getAttribute("data-i18n-label"));
-        if (fan) b.setAttribute("aria-label", E.text(b.getAttribute("data-i18n-label")));
       });
-    }
-    if (dock) { M.docked.push(paint); return { show: paint, paint: paint }; }
+    };
+  }
+
+  // le scelte che stanno già nel pannello del banco: non si aprono né si chiudono
+  function docked(id, items, state, choose) {
+    var paint = painter(fill(document.getElementById(id), items, function (v) { choose(v); paint(); }), state);
+    M.docked.push(paint);
+  }
+
+  // ventaglio di pallini che esce da dietro il pulsante, solo col clic
+  function fanMenu(id, button, items, state, choose, title) {
+    var menu = page.appendChild(document.createElement("div"));
+    menu.id = id;
+    menu.className = "mg__artfan";
+    menu.hidden = true;
+    // i pallini non hanno scritte: il nome compare sotto la fila, come per i colori della pagina
+    var said = button.parentNode.nextElementSibling, before = "", gone = 0;
+    var buttons = fill(menu, items, function (v) { choose(v); close(); });
+    buttons.forEach(function (b) {
+      b.addEventListener("mouseenter", function () { said.textContent = E.text(b.getAttribute("data-i18n-label")); });
+      b.addEventListener("mouseleave", function () { said.textContent = before; });
+    });
+    var names = painter(buttons, state);
     function show() {
-      window.clearTimeout(closing);
-      if (open && open.menu !== menu) close();
       var was = open;
-      E.closeFlyouts();
-      open = { menu: menu, button: button, shut: shut };
+      if (was && was.menu !== menu) close();
       window.clearTimeout(gone);
-      if (fan && !was) before = said.textContent;
+      if (!was) before = said.textContent;
       menu.hidden = false;
+      open = { menu: menu, button: button, shut: shut };
       button.setAttribute("aria-expanded", "true");
-      paint();
+      names();
+      buttons.forEach(function (b) { b.setAttribute("aria-label", E.text(b.getAttribute("data-i18n-label"))); });
       var at = button.getBoundingClientRect();
-      if (fan) {
-        document.dispatchEvent(new CustomEvent("mg:fan", { detail: menu }));
-        menu.style.left = at.left + "px";
-        menu.style.top = at.top + "px";
-        // si apre verso il centro della pagina
-        menu.style.setProperty("--dir", at.left + at.width / 2 > window.innerWidth / 2 ? "-1" : "1");
-        void menu.offsetWidth; // così l'apertura si vede muovere
-        menu.classList.add("is-open");
-        fan.title.classList.add("is-back");
-        window.TFS_VEIL.open(button, { keep: [menu], close: close });
-        return;
-      }
-      // si apre sempre verso la mappa: a sinistra se il pulsante sta nella metà destra, e viceversa
-      // dal bordo della riga, per non coprire i pulsanti che le stanno accanto
-      var edge = button.closest(".mg__rail .mg__set");
-      edge = edge ? edge.getBoundingClientRect() : at;
-      var x = at.left + at.width / 2 > window.innerWidth / 2 ? edge.left - menu.offsetWidth - 5 : edge.right + 5;
-      var y = at.top + at.height / 2 - menu.offsetHeight / 2;
-      menu.style.left = Math.round(Math.max(30, Math.min(x, window.innerWidth - 30 - menu.offsetWidth))) + "px";
-      menu.style.top = Math.round(Math.max(30, Math.min(y, window.innerHeight - 30 - menu.offsetHeight))) + "px";
+      document.dispatchEvent(new CustomEvent("mg:fan", { detail: menu }));
+      menu.style.left = at.left + "px";
+      menu.style.top = at.top + "px";
+      // si apre verso il centro della pagina
+      menu.style.setProperty("--dir", at.left + at.width / 2 > window.innerWidth / 2 ? "-1" : "1");
+      void menu.offsetWidth; // così l'apertura si vede muovere
+      menu.classList.add("is-open");
+      title.classList.add("is-back");
+      window.TFS_VEIL.open(button, { keep: [menu], close: close });
     }
     function shut() {
-      if (!fan) { menu.hidden = true; return; }
       menu.classList.remove("is-open");
       window.TFS_VEIL.close(button);
-      fan.title.classList.remove("is-back");
+      title.classList.remove("is-back");
       said.textContent = before;
       gone = window.setTimeout(function () { menu.hidden = true; }, 250);
     }
     // si apre un altro ventaglio: questo comincia subito a chiudersi, con la sua animazione
-    if (fan) document.addEventListener("mg:fan", function (e) {
-      if (e.detail === menu || !open || open.menu !== menu) return;
-      close();
-    });
+    document.addEventListener("mg:fan", function (e) { if (e.detail !== menu) close(); });
     button.setAttribute("aria-expanded", "false");
-    // il ventaglio si apre e si richiude solo col clic; i menu a griglia anche al passaggio
-    if (!fan) [button, menu].forEach(function (el) {
-      // con Informazioni acceso il passaggio del mouse serve alla nuvoletta: il menu si apre col clic
-      var wait = 0;
-      var over = function () {
-        if (document.body.classList.contains("is-info") && !(open && open.menu === menu)) return;
-        // con un altro menu aperto si aspetta un attimo: per raggiungerlo si può passare sopra il pulsante vicino
-        window.clearTimeout(wait);
-        if (open && open.menu !== menu) wait = window.setTimeout(show, 250);
-        else show();
-      };
-      el.addEventListener("mouseleave", function () { window.clearTimeout(wait); });
-      el.addEventListener("mouseenter", over);
-      el.addEventListener("focusin", over);
-      el.addEventListener("mouseleave", later);
-      el.addEventListener("focusout", later);
-    });
     button.addEventListener("click", function () {
-      if (fan && open && open.menu === menu) return close();
+      if (open) return close();
       window.setTimeout(show, 0);
     });
-    return { show: show, paint: paint };
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   document.addEventListener("pointerdown", function (e) { if (open && !open.menu.contains(e.target) && !open.button.contains(e.target)) close(); });
@@ -151,13 +118,13 @@
 
   // gli stili d'artista escono a ventaglio dal pallino "A colori"
   var color = document.querySelector('[data-opt="style"] [data-value="color"]');
-  popup("mg-arts", color, [
+  fanMenu("mg-arts", color, [
     ["painted", "mg.artPainted", DOT("#8fb06a")],
     ["water", "mg.artWater", DOT("#cfe0d2", "#8fb0c0")],
     ["atlas", "mg.artAtlas", DOT("#c9a566", "#7a5a2c")],
     ["engrave", "mg.artEngrave", DOT("#f1e6cc", "#2a2018")]
   ], function (v) { return { on: E.opts().style === "color" && E.opts().art === v }; }, function (v) { E.setArt(v); },
-    { title: document.getElementById("mg-t-style") });
+    document.getElementById("mg-t-style"));
 
   // i livelli: ogni pallino gira tra libero, bloccato e nascosto (il terreno non si nasconde)
   var LAYER_ICONS = {
@@ -166,7 +133,7 @@
     names: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>', realms: '<path d="M6 21V4M6 5h12l-3 4 3 4H6"/>'
   };
   var layersBtn = document.getElementById("mg-layers");
-  popup("mg-layerpop", layersBtn, M.LAYERS.map(function (k) {
+  docked("mg-layerpop", M.LAYERS.map(function (k) {
     return [k, "mg.layer." + k, icon(LAYER_ICONS[k]), "mg__layer"];
   }), function (k) {
     var s = M.state(E.world(), k);
@@ -186,7 +153,7 @@
 
   // le quattro stagioni
   var leaf = '<path d="M5 19C5 9 11 5 20 4c0 10-5 16-15 15zM5 19l8-8"/>';
-  popup("mg-timepop", document.getElementById("mg-time"), [
+  docked("mg-timepop", [
     ["spring", "mg.spring", icon('<path d="M12 12v9M12 12a3 3 0 1 1 0-6 3 3 0 1 1 6 3 3 3 0 1 1-3 5M12 12a3 3 0 1 1-6-3 3 3 0 1 1 3-5"/>')],
     ["summer", "mg.summer", icon('<circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/>')],
     ["autumn", "mg.autumn", icon(leaf)],

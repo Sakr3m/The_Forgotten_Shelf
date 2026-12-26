@@ -458,10 +458,6 @@
     caption();
   }
 
-  function closeFlyouts(but) {
-    if (but !== undefined && M.closePops) M.closePops();
-  }
-
   M.variantMenus({
     text: t,
     current: function (set) { return set === "biome" ? opts.biome : opts["v_" + set]; },
@@ -471,7 +467,6 @@
       // le coste particolari si vedono solo a colori
       if ((COASTS_SEEN[kind] || set === "biome") && opts.style !== "color") { opts.style = "color"; opts.styleSet = "1"; }
       closeName(true);
-      closeFlyouts();
       refresh();
       save();
     }
@@ -533,7 +528,6 @@
       // i terreni si vedono solo a colori: prendendo il loro pennello la tipologia cambia da sé
       if ((GROUNDS[value] || WATERS[value] !== undefined) && opts.style !== "color") { opts.style = "color"; opts.styleSet = "1"; }
       closeName(true);
-      closeFlyouts();
       refresh();
       redraw();
       save();
@@ -568,7 +562,6 @@
     if (swapping) return;
     swapping = true;
     closeName(true);
-    closeFlyouts();
     page.classList.add("is-swapping", "is-out");
     window.setTimeout(function () {
       applyEditing(on);
@@ -580,7 +573,6 @@
 
   function applyEditing(on) {
     closeName(true);
-    closeFlyouts();
     editing = on;
     drag = null;
     opts.tool = "move";
@@ -596,7 +588,6 @@
   document.getElementById("mg-redo").addEventListener("click", redoLast);
   // foglio bianco: tutto mare, per disegnare il proprio mondo da zero
   document.getElementById("mg-blank").addEventListener("click", function () {
-    closeFlyouts();
     confirmLoss(function () {
       snapshot();
       world.h.fill(0.3);
@@ -692,7 +683,6 @@
     var flipped = !page.classList.contains("is-flipped");
     try { localStorage.setItem(SIDE_KEY, flipped ? "1" : "0"); } catch (e) { /* niente */ }
     var cols = Array.prototype.slice.call(document.querySelectorAll(editing ? ".mg__rail, #mg-frame" : ".mg__opts"));
-    closeFlyouts();
     if (M.closePops) M.closePops();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !cols[0].animate) return setSide(flipped);
     flipping = true;
@@ -1201,7 +1191,6 @@
   var penSeen = 0; // ultimo segnale del pennino: intanto il palmo appoggiato sullo schermo non disegna
 
   canvas.addEventListener("pointerdown", function (e) {
-    closeFlyouts();
     if (e.pointerType === "pen") penSeen = Date.now();
     if (!editing || !world || drag) return;
     if (e.pointerType === "touch" && Date.now() - penSeen < 1500) return;
@@ -1338,7 +1327,6 @@
     opts: function () { return opts; }, text: t, seeded: function (tool) { return !!SCATTER[tool]; }, refresh: refresh, exportImage: exportImage,
     editing: function () { return editing && !!world; }, enter: enter, back: back, flush: flush,
     depth: function () { return trail.length; },
-    closeFlyouts: function () { closeFlyouts(); },
     setArt: function (art) {
       opts.art = art;
       opts.style = "color";

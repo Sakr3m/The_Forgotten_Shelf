@@ -205,8 +205,8 @@
     document.querySelector('#mg-panel [data-value="' + last + '"]').click();
   }
   var model = all(document.getElementById("mg-psizes"), "button");
-  var sizes = [["ground", grounds, function () { pickPaint("ground"); }], ["water", waters, function () { pickPaint("water"); }],
-    ["land", land, function () { takeLine("land"); }], ["sea", sea, function () { takeLine("sea"); }]].map(function (q) {
+  [["ground", grounds, function () { pickPaint("ground"); }], ["water", waters, function () { pickPaint("water"); }],
+    ["land", land, function () { takeLine("land"); }], ["sea", sea, function () { takeLine("sea"); }]].forEach(function (q) {
     var group = q[0], wrap = q[1].appendChild(document.createElement("div"));
     wrap.className = "mg__bwrap";
     wrap.setAttribute("role", "radiogroup");
@@ -238,11 +238,10 @@
       }
       head.querySelector(".mg__lbl").textContent = window.TFS_T("mg.size");
     });
-    return wrap;
   });
 
   // acceso solo quello che si ha in mano: l'altra metà resta spenta
-  var paintButton = document.getElementById("mg-paint"), shapeButton = document.getElementById("mg-shape");
+  var shapeButton = document.getElementById("mg-shape");
   M.docked.push(function () {
     var tool = E.opts().tool;
     shapes.forEach(function (l) {
