@@ -12,21 +12,22 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261231banchi2">
-  <link rel="stylesheet" href="../css/base.css?v=20261231banchi2">
-  <link rel="stylesheet" href="../css/home.css?v=20261231banchi2">
-  <link rel="stylesheet" href="../css/lang.css?v=20261231banchi2">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261231banchi2">
-  <link rel="stylesheet" href="../css/info.css?v=20261231banchi2">
-  <link rel="stylesheet" href="../css/footer.css?v=20261231banchi2">
-  <link rel="stylesheet" href="../css/music.css?v=20261231banchi2">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261231banchi2">
-  <link rel="stylesheet" href="../css/steam.css?v=20261231banchi2">
-  <link rel="stylesheet" href="style.css?v=20261231banchi2">
-  <link rel="stylesheet" href="doors.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261231agenda4">
+  <link rel="stylesheet" href="../css/base.css?v=20261231agenda4">
+  <link rel="stylesheet" href="../css/home.css?v=20261231agenda4">
+  <link rel="stylesheet" href="../css/lang.css?v=20261231agenda4">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261231agenda4">
+  <link rel="stylesheet" href="../css/info.css?v=20261231agenda4">
+  <link rel="stylesheet" href="../css/footer.css?v=20261231agenda4">
+  <link rel="stylesheet" href="../css/music.css?v=20261231agenda4">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261231agenda4">
+  <link rel="stylesheet" href="../css/steam.css?v=20261231agenda4">
+  <link rel="stylesheet" href="style.css?v=20261231agenda4">
+  <link rel="stylesheet" href="carry.css?v=20261231agenda4">
+  <link rel="stylesheet" href="doors.css?v=20261231agenda4">
 </head>
 <body data-shell="game" data-theme="pure">
-  <script src="../js/shell.js?v=20261231banchi2"></script>
+  <script src="../js/shell.js?v=20261231agenda4"></script>
 
   <main class="scene page ag" id="page">
     <!-- Titolo solo per i lettori di schermo e per la scheda del browser (js/page.js): sulla pagina non si vede -->
@@ -76,6 +77,14 @@
             <button class="ag__size" type="button" role="radio" data-zoom="1.33">A</button>
           </div>
         </div>
+        <!-- task saltate: interruttore con ventaglio, si accende solo dopo aver scelto l'angolo del pulsante in Oggi (carry.js) -->
+        <div class="ag__late" id="ag-late">
+          <button class="ag__pal" type="button" id="ag-late-btn" aria-pressed="false" data-i18n-label="ag.late"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 3.500V8h4.500M12 8v4.500l3 2"/></svg></button>
+          <div class="ag__petals" role="radiogroup" data-i18n-label="ag.late">
+            <button class="ag__corner" type="button" role="radio" data-late="right" data-i18n-label="ag.lateRight"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="15.500" cy="8.500" r="2"/></svg></button>
+            <button class="ag__corner" type="button" role="radio" data-late="left" data-i18n-label="ag.lateLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="8.500" cy="8.500" r="2"/></svg></button>
+          </div>
+        </div>
         <button class="ag__pal ag__side" type="button" id="ag-side" data-i18n-label="ag.swap"><svg class="ag__to-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="ag__to-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
       </div>
       <p class="ag__opt-value" id="ag-look-name"></p>
@@ -121,25 +130,35 @@
         </div>
       </div>
     </div>
+    <!-- Finestra grande con la lista che scorre: task di un'altra organizzazione da portare qui, oppure task saltate (carry.js) -->
+    <div class="ag__win" id="ag-win" hidden>
+      <div class="ag__winbox" role="dialog" aria-modal="true" aria-labelledby="ag-win-title">
+        <p class="ag__win-title" id="ag-win-title"></p>
+        <p class="ag__win-note" id="ag-win-note"></p>
+        <ul class="ag__win-list" id="ag-win-list"></ul>
+        <div class="ag__ask-btns" id="ag-win-btns"></div>
+      </div>
+    </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261231banchi2"></script>
-  <script src="../js/transition.js?v=20261231banchi2"></script>
-  <script src="../js/i18n.js?v=20261231banchi2"></script>
-  <script src="../js/lang.js?v=20261231banchi2"></script>
-  <script src="../js/config.js?v=20261231banchi2"></script>
-  <script src="../js/device.js?v=20261231banchi2"></script>
-  <script src="../js/page.js?v=20261231banchi2"></script>
-  <script src="../js/fan-veil.js?v=20261231banchi2"></script>
-  <script src="../js/round-links.js?v=20261231banchi2"></script>
-  <script src="../js/music.js?v=20261231banchi2"></script>
-  <script src="../js/overlay.js?v=20261231banchi2"></script>
-  <script src="../js/timeline.js?v=20261231banchi2"></script>
-  <script src="../js/steam.js?v=20261231banchi2"></script>
-  <script src="script.js?v=20261231banchi2"></script>
-  <script src="file.js?v=20261231banchi2"></script>
-  <script src="touch.js?v=20261231banchi2"></script>
-  <script src="info-tips.js?v=20261231banchi2"></script>
-  <script src="../js/info.js?v=20261231banchi2"></script>
+  <script src="../js/fonts.js?v=20261231agenda4"></script>
+  <script src="../js/transition.js?v=20261231agenda4"></script>
+  <script src="../js/i18n.js?v=20261231agenda4"></script>
+  <script src="../js/lang.js?v=20261231agenda4"></script>
+  <script src="../js/config.js?v=20261231agenda4"></script>
+  <script src="../js/device.js?v=20261231agenda4"></script>
+  <script src="../js/page.js?v=20261231agenda4"></script>
+  <script src="../js/fan-veil.js?v=20261231agenda4"></script>
+  <script src="../js/round-links.js?v=20261231agenda4"></script>
+  <script src="../js/music.js?v=20261231agenda4"></script>
+  <script src="../js/overlay.js?v=20261231agenda4"></script>
+  <script src="../js/timeline.js?v=20261231agenda4"></script>
+  <script src="../js/steam.js?v=20261231agenda4"></script>
+  <script src="script.js?v=20261231agenda4"></script>
+  <script src="carry.js?v=20261231agenda4"></script>
+  <script src="file.js?v=20261231agenda4"></script>
+  <script src="touch.js?v=20261231agenda4"></script>
+  <script src="info-tips.js?v=20261231agenda4"></script>
+  <script src="../js/info.js?v=20261231agenda4"></script>
 </body>
 </html>

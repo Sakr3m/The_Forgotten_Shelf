@@ -16,9 +16,20 @@ window.TFS_INFO_TIPS = [
   [".ag__del", "agDel"],                             // X di un promemoria
   [".ag__mv", "agMove"],                             // sposta al giorno dopo
   [".ag__when", "agWhen"],                           // cambia la fase di un promemoria
+  [".ag__every", "agEvery"],                         // ogni quanti giorni
   [".ag__pick", "agPick"],                           // le tre fasi da scegliere
   [".ag__tm", "agTm"],                               // orario di un promemoria (si corregge sul posto)
   [".ag__tmin", "agTm"],
+  ['.ag__corner[data-late="left"]', "agLateLeft"],    // task saltate: interruttore, angoli, pulsante in Oggi e finestra
+  ['.ag__corner[data-late="right"]', "agLateRight"],
+  ["#ag-late-btn", "agLate"],
+  [".ag__lost", "agLost"],
+  [".ag__w-day", "agWinDay"],
+  [".ag__w-move", "agWinMove"],
+  [".ag__w-del", "agWinDel"],
+  [".ag__w-time", "agTime"],
+  [".ag__w-part", "agPart"],
+  [".ag__w-skip", "agWinSkip"],
   ["#ag-export", "agExport"],                        // salva e ricarica i promemoria
   ["#ag-import", "agImport"],
   [".ag__rep", "agRep"],                             // frecce della ripetizione

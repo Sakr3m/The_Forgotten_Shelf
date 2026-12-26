@@ -40,8 +40,10 @@
         done: it.done === true
       };
       if (["obiettivi", "orari", "fasce"].indexOf(it.view) >= 0) out.view = it.view;
+      if (/^[a-z0-9]+$/.test(it.g)) out.g = it.g;
       if (it.rep === true) {
         out.rep = true;
+        if ([2, 3, 4, 5, 6, 7].indexOf(it.every) >= 0) out.every = it.every;
         out.until = DAY.test(it.until) ? it.until : null;
         out.dd = {};
         Object.keys(it.dd || {}).forEach(function (k) { if (DAY.test(k) && it.dd[k] === true) out.dd[k] = true; });

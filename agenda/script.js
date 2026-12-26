@@ -17,7 +17,8 @@
   // ---------- Dati ----------
   // I promemoria stanno solo nel browser dell'utente (localStorage, chiave STORE_KEY), mai sul sito, come
   // { "v": 1, "items": [ { "id": "...", "text": "...", "date": "AAAA-MM-GG", "time": "HH:MM" oppure "", "part": "m", "p", "s" oppure "", "done": false,
-  //   e se si ripete ogni giorno: "rep": true, "until": "AAAA-MM-GG" (ultimo giorno in cui compare) oppure null, "dd": { "AAAA-MM-GG": true } (fatto, giorno per giorno) } ] }
+  //   "g": lo stesso promemoria portato in un'altra organizzazione (le copie vanno insieme: fatto, giorno e testo), "seen": domanda già risposta,
+  //   e se si ripete: "rep": true, "every": ogni quanti giorni (2-7, assente = tutti i giorni), "until": "AAAA-MM-GG" (ultimo giorno in cui compare) oppure null, "dd": { "AAAA-MM-GG": true } (fatto, giorno per giorno) } ] }
   // (part è la fascia scelta nell'organizzazione mattina, pomeriggio, sera)
   var STORE_KEY = "tfs.agenda";
   var memory = null; // se il browser non permette di salvare, si resta in memoria finché la pagina è aperta
@@ -48,14 +49,21 @@
   // Quelli salvati prima di questa regola la deducono da cosa hanno: fascia -> fasce, orario -> orari, niente -> obiettivi.
   function viewOf(it) { return it.view || (it.part ? "fasce" : it.time ? "orari" : "obiettivi"); }
 
-  // Un promemoria compare nel suo giorno e, se si ripete ogni giorno (rep), in tutti i giorni dopo, fino all'ultimo (until) se c'è
+  // Un promemoria compare nel suo giorno e, se si ripete (rep), ogni "every" giorni dopo, fino all'ultimo (until) se c'è
   function itemsOf(d) {
     var k = keyOf(d);
     return data.items.filter(function (it) {
       if (!it || viewOf(it) !== prefs.view) return false; // ogni organizzazione ha i suoi promemoria
       if (it.date === k) return true;
-      return it.rep === true && k > it.date && (!it.until || k <= it.until);
+      if (it.rep !== true || k <= it.date || (it.until && k > it.until)) return false;
+      return dayDiff(d, dayOf(it.date)) % (it.every || 1) === 0;
     });
+  }
+  function dayOf(k) { var p = k.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); }
+  // il promemoria e le sue copie nelle altre organizzazioni
+  function family(it) {
+    var g = it.g || it.id;
+    return data.items.filter(function (x) { return (x.g || x.id) === g; });
   }
   // fatto o no, in quel giorno (un promemoria che si ripete si spunta giorno per giorno)
   function doneOn(it, k) { return it.rep ? !!(it.dd && it.dd[k]) : !!it.done; }
@@ -110,7 +118,7 @@
   ];
 
   var PREFS_KEY = "tfs.agenda.prefs";
-  var prefs = { aspect: "base", view: "obiettivi", zoom: "1", flip: false, zm: false };
+  var prefs = { aspect: "base", view: "obiettivi", zoom: "1", flip: false, zm: false, late: "" }; // late: task saltate, "" spente, "left" o "right"
   var ZOOMS = ["1", "1.33"];
   try {
     var saved = JSON.parse(window.localStorage.getItem(PREFS_KEY) || "null");
@@ -122,6 +130,7 @@
       if (ZOOMS.indexOf(saved.zoom) >= 0) prefs.zoom = saved.zoom;
       prefs.flip = saved.flip === true;
       prefs.zm = saved.zm === true;
+      if (saved.late === "left" || saved.late === "right") prefs.late = saved.late;
     }
     // prima visita con la scelta di prima (mai salvata) e promemoria già scritti: si resta nella loro organizzazione, così non "spariscono"
     else if (data.items.length) prefs.view = viewOf(data.items[data.items.length - 1]);
@@ -267,6 +276,8 @@
       rep.setAttribute("data-rep", it.id);
       rep.setAttribute("aria-pressed", on ? "true" : "false");
       rep.setAttribute("aria-label", t("ag.repeat"));
+      rep.setAttribute("aria-expanded", "false");
+      if (on && it.every > 1) rep.textContent = it.every;
       li.appendChild(rep);
       var del = document.createElement("button");
       del.type = "button";
@@ -388,13 +399,15 @@
   }
   // come in Racconti brevi: a riposo la grandezza del testo; dove andrà la colonna si legge solo sulla freccia
   var sideBtn = document.getElementById("ag-side");
+  var lateBtn = document.getElementById("ag-late-btn");
   function paintLookName() {
     lookName.textContent = sideBtn.matches(":hover, :focus-visible")
       ? t(prefs.flip ? "ag.styleToLeft" : "ag.styleToRight")
+      : lateBtn.matches(":hover, :focus-visible") ? t("ag.late")
       : t(prefs.zoom === "1" ? "rb.fontSmall" : "rb.fontBig");
   }
   ["pointerenter", "pointerleave", "focus", "blur"].forEach(function (type) {
-    sideBtn.addEventListener(type, function () { window.setTimeout(paintLookName, 0); });
+    [sideBtn, lateBtn].forEach(function (b) { b.addEventListener(type, function () { window.setTimeout(paintLookName, 0); }); });
   });
 
   // ---------- Modalità zoom ----------
@@ -435,7 +448,7 @@
   });
   veil.addEventListener("click", relaxZoom);
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && document.getElementById("ag-ask").hidden) relaxZoom();
+    if (e.key === "Escape" && document.getElementById("ag-ask").hidden && !document.querySelector(".ag__win:not([hidden])")) relaxZoom();
   });
 
   // L'agenda = il rettangolo che racchiude le tre ante (con l'ingrandimento già applicato, perché getBoundingClientRect lo include)
@@ -450,7 +463,7 @@
   }
   // Fuori dall'agenda, "non vuoto" = pulsanti, link, campi e tutta l'area delle colonne delle opzioni (con le loro scritte), lingua, lettore, barra dei desideri,
   // piè di pagina, nota sotto le ante e conferma di eliminazione. Tutto il nero che resta è vuoto.
-  var NOT_EMPTY = "button, a, input, select, textarea, label, form, .ag__opts, .ag__note, .ag__ask, .lang, .music, .round-link, .wall, .site-footer, [role=radio], [role=slider]";
+  var NOT_EMPTY = "button, a, input, select, textarea, label, form, .ag__opts, .ag__note, .ag__ask, .ag__win, .lang, .music, .round-link, .wall, .site-footer, [role=radio], [role=slider]";
   // In fase di cattura (prima di tutti gli altri gestori), così un clic non fa due cose
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest(".tl, .st")) return; // finestre Timeline e Steam
@@ -460,7 +473,8 @@
       return;
     }
     if (!page.classList.contains("is-entered")) return;
-    if (!document.getElementById("ag-ask").hidden) return;
+    if (!document.getElementById("ag-ask").hidden || document.querySelector(".ag__win:not([hidden])")) return;
+    if (e.target.closest && e.target.closest(".ag__win")) return; // la finestra si è appena chiusa con questo clic
     if (zoomed) { // ingrandita: tutto ciò che sta fuori dalle ante la riporta piccola (i pulsanti sotto sono comunque coperti dal velo)
       if (!inAgenda(e.clientX, e.clientY)) relaxZoom();
       return;
@@ -515,6 +529,7 @@
       savePrefs();
       paintOptions();
       render();
+      tell("ag:view");
     });
   });
 
@@ -528,7 +543,9 @@
     doors.next.querySelector(".ag__rst").disabled = ahead === 1;
     ROLES.forEach(updateAdd);
     window.requestAnimationFrame(measurePh);
+    tell("ag:render");
   }
+  function tell(name) { window.dispatchEvent(new CustomEvent(name)); } // per carry.js
 
   // "Aggiungi un promemoria": se non sta nella riga resta a sinistra e scorre solo quando ci passa il mouse
   function measurePh() {
@@ -696,11 +713,12 @@
       var it = find(id);
       var text = el.textContent.replace(/\s+/g, " ").trim();
       if (cancelled || !text || !it) { el.textContent = before; return; }
-      it.text = text;
+      family(it).forEach(function (x) { x.text = text; });
       save(data);
       // un promemoria ripetuto compare in più ante: il testo nuovo va in tutte
       Array.prototype.forEach.call(stage.querySelectorAll(".ag__txt"), function (other) {
-        if (other.getAttribute("data-id") === id) other.textContent = text;
+        var o = find(other.getAttribute("data-id"));
+        if (o && (o.g || o.id) === (it.g || it.id)) other.textContent = text;
       });
     }
     el.addEventListener("keydown", keys);
@@ -761,14 +779,63 @@
 
   function closePick() {
     Array.prototype.forEach.call(stage.querySelectorAll(".ag__pick"), function (p) { p.parentNode.removeChild(p); });
-    Array.prototype.forEach.call(stage.querySelectorAll(".ag__when"), function (b) { b.setAttribute("aria-expanded", "false"); });
+    Array.prototype.forEach.call(stage.querySelectorAll(".ag__when, .ag__rep"), function (b) { b.setAttribute("aria-expanded", "false"); });
+  }
+  // il riquadro delle scelte va sotto la riga del promemoria, e si mette in vista
+  function openPick(btn, box) {
+    btn.setAttribute("aria-expanded", "true");
+    var row = btn.parentNode;
+    row.parentNode.insertBefore(box, row.nextSibling);
+    var a = box.getBoundingClientRect(), b = row.parentNode.getBoundingClientRect();
+    if (a.bottom > b.bottom) row.parentNode.scrollTop += a.bottom - b.bottom;
+  }
+  // ogni quanti giorni: da 1 a 7, oppure mai (in file da 4)
+  function toggleEvery(btn, k) {
+    var open = btn.getAttribute("aria-expanded") === "true";
+    closePick();
+    var it = find(btn.getAttribute("data-rep"));
+    if (open || !it) return;
+    var li = document.createElement("li"), title = document.createElement("p"), cur = repOn(it, k) ? it.every || 1 : 0;
+    li.className = "ag__pick ag__every";
+    title.textContent = t("ag.every");
+    li.appendChild(title);
+    [1, 2, 3, 4, 5, 6, 7, 0].forEach(function (n) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("data-every", n);
+      b.setAttribute("data-for", it.id);
+      b.setAttribute("aria-pressed", cur === n ? "true" : "false");
+      b.textContent = n || t("ag.never");
+      li.appendChild(b);
+    });
+    openPick(btn, li);
+  }
+  function setEvery(it, n, k) {
+    if (!n) { // mai più: questo è l'ultimo giorno
+      if (repOn(it, k)) it.until = k;
+      return;
+    }
+    if (it.rep && k > it.date && n !== (it.every || 1)) { // cambia il passo da qui in avanti: i giorni prima restano com'erano
+      var next = JSON.parse(JSON.stringify(it));
+      next.id = uid();
+      delete next.g;
+      next.date = k;
+      it.until = keyOf(addDays(dayOf(k), -1));
+      data.items.splice(data.items.indexOf(it) + 1, 0, next);
+      it = next;
+    } else if (!it.rep) {
+      it.dd = {};
+      if (it.done) it.dd[it.date] = true;
+    }
+    it.rep = true;
+    it.until = null;
+    if (n > 1) it.every = n; else delete it.every;
   }
   function togglePick(btn) {
     var open = btn.getAttribute("aria-expanded") === "true";
     closePick();
     var it = find(btn.getAttribute("data-when"));
     if (open || !it) return;
-    btn.setAttribute("aria-expanded", "true");
     var li = document.createElement("li");
     li.className = "ag__pick";
     PARTS.slice(1).forEach(function (pt) {
@@ -780,13 +847,10 @@
       b.textContent = t(pt.key);
       li.appendChild(b);
     });
-    var row = btn.parentNode;
-    row.parentNode.insertBefore(li, row.nextSibling);
-    var a = li.getBoundingClientRect(), box = row.parentNode.getBoundingClientRect();
-    if (a.bottom > box.bottom) row.parentNode.scrollTop += a.bottom - box.bottom;
+    openPick(btn, li);
   }
   document.addEventListener("click", function (e) {
-    if (!e.target.closest(".ag__when, .ag__pick")) closePick();
+    if (!e.target.closest(".ag__when, .ag__rep, .ag__pick")) closePick();
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePick(); });
 
@@ -807,30 +871,27 @@
       if (mv) { // al giorno dopo quello in cui sta
         var m = find(mv.getAttribute("data-move"));
         if (!m) return;
-        m.date = keyOf(addDays(days[role], 1));
-        m.done = false;
-        delete m.rep;
-        delete m.until;
-        delete m.dd;
+        var to = keyOf(addDays(days[role], 1));
+        family(m).forEach(function (x) {
+          x.date = to;
+          x.done = false;
+          delete x.rep;
+          delete x.every;
+          delete x.until;
+          delete x.dd;
+        });
         save(data);
         render();
         return;
       }
       var rp = e.target.closest("[data-rep]");
-      if (rp) {
-        // acceso: da questo giorno in poi si ripete. Spento: l'ultimo giorno è questo, dal giorno dopo non compare più
-        var r = find(rp.getAttribute("data-rep"));
+      if (rp) { toggleEvery(rp, k); return; }
+      var ev = e.target.closest("[data-every]");
+      if (ev) {
+        var r = find(ev.getAttribute("data-for"));
         if (!r) return;
-        if (repOn(r, k)) {
-          r.rep = true;
-          r.until = k;
-        } else if (r.rep) {
-          r.until = null;
-        } else {
-          r.rep = true;
-          r.until = null;
-          r.dd = r.done ? (function () { var m = {}; m[r.date] = true; return m; })() : {};
-        }
+        e.stopPropagation();
+        setEvery(r, +ev.getAttribute("data-every"), k);
         save(data);
         render();
         return;
@@ -860,7 +921,8 @@
         it.dd = it.dd || {};
         if (it.dd[k]) delete it.dd[k]; else it.dd[k] = true;
       } else {
-        it.done = !it.done;
+        var done = !it.done;
+        family(it).forEach(function (x) { if (!x.rep) x.done = done; });
       }
       save(data);
       render();
@@ -901,7 +963,7 @@
     });
   });
 
-  // quello che serve a file.js (salva e ricarica)
+  // quello che serve a file.js (salva e ricarica) e a carry.js (task di altre organizzazioni e task saltate)
   window.TFS_AGENDA = {
     items: function () { return data.items; },
     confirm: askConfirm,
@@ -909,7 +971,11 @@
       data = { v: 1, items: items };
       save(data);
       renderAll();
-    }
+    },
+    prefs: prefs, savePrefs: savePrefs, paintOptions: paintOptions,
+    save: function () { save(data); renderAll(); },
+    viewOf: viewOf, partOf: partOf, family: family, keyOf: keyOf, dayOf: dayOf, format: format, uid: uid,
+    today: function () { return doors.center; }
   };
 
   // ---------- Ingresso ----------
@@ -922,6 +988,9 @@
     leafEl.classList.add(new Date().getDate() % 2 === 0 ? "tear-left" : "tear-right");
     page.classList.add("is-entered");
     document.body.classList.add("is-entered");
+    // il foglio caduto resta spostato in basso: tolto, la pagina non può più scorrere sotto il bordo
+    leafEl.addEventListener("animationend", function () { leafEl.hidden = true; });
+    tell("ag:enter");
   }
 
   // Vale tutta la pagina (come nella home e in Racconti brevi). Lingua, lettore, pallini e barra stanno fuori da #page.
