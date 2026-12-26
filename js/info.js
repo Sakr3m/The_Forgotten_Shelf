@@ -162,9 +162,10 @@
       left = right ? W - 8 - w : 8;
       // la codina deve poter arrivare al centro del pulsante
       left = Math.max(8, Math.min(W - 8 - w, Math.max(cx + 14 - w, Math.min(left, cx - 14))));
-      top = most("bottom", Math.max) + 12;
-      var below = top + th <= H - 8;
-      if (!below) top = most("top", Math.min) - th - 12;
+      // un petalo nella metà alta si spiega da sopra: da sotto la codina sembrerebbe indicare il petalo più in basso
+      var hi = most("top", Math.min), lo = most("bottom", Math.max);
+      var below = lo + 12 + th <= H - 8 && !(cy < (hi + lo) / 2 - 5 && hi - th - 12 >= 8);
+      top = below ? lo + 12 : hi - th - 12;
       tip.classList.toggle("is-below", below);
       tip.style.setProperty("--ax", (cx - left) + "px");
     }

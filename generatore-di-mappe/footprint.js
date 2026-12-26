@@ -11,6 +11,7 @@
     tower: [-9, -41, 9, 2], mill: [-19, -42, 17, 2], lighthouse: [-16, -47, 15, 7], port: [-22, -19, 24, 12],
     temple: [-22, -32, 22, 4], belltower: [-16, -50, 19, 4], ruins: [-24, -24, 23, 10], stones: [-23, -27, 24, 9],
     tumulus: [-28, -20, 28, 8], obelisk: [-11, -43, 16, 5], colossus: [-19, -63, 20, 6], sacredtree: [-31, -50, 30, 8], dragon: [-35, -35, 36, 9], crater: [-36, -22, 36, 15],
+    drake: [-42, -46, 34, 8], flydrake: [-42, -62, 42, 8], sandworm: [-32, -46, 32, 11],
     cave: [-24, -24, 24, 4], mine: [-24, -24, 24, 11], ship: [-31, -36, 30, 9], serpent: [-34, -33, 34, 8]
   };
   M.footBox = function (s, grow) {
@@ -20,7 +21,7 @@
 
   // chi ha la precedenza quando due disegni si pestano i piedi
   var RANK = { city: 10, port: 9, castle: 9, volcano: 8.5, village: 8, seavolcano: 8, lighthouse: 7, mill: 7, temple: 7, belltower: 7,
-    tower: 7, ruins: 7, stones: 7, tumulus: 7, obelisk: 7, colossus: 7, sacredtree: 7, dragon: 7, crater: 7, camp: 7, mine: 6, cave: 6, serpent: 5, ship: 4, mountain: 3, hill: 2.5, swamp: 2, dunes: 2, forest: 1.5, tree: 1 };
+    tower: 7, ruins: 7, stones: 7, tumulus: 7, obelisk: 7, colossus: 7, sacredtree: 7, dragon: 7, crater: 7, camp: 7, mine: 6, cave: 6, serpent: 5, drake: 5, flydrake: 5, sandworm: 5, ship: 4, mountain: 3, hill: 2.5, swamp: 2, dunes: 2, forest: 1.5, tree: 1 };
   // quelli che si accavallano per natura: catene di monti, macchie di bosco
   var FAMILY = { mountain: "rock", hill: "rock", cave: "rock", mine: "rock", forest: "wood", tree: "wood", swamp: "swamp", dunes: "dunes" };
   var BUILT = { city: 1, port: 1, castle: 1, village: 1, lighthouse: 1, mill: 1, temple: 1, belltower: 1, tower: 1, ruins: 1, stones: 1, camp: 1, tumulus: 1, obelisk: 1, colossus: 1, sacredtree: 1, dragon: 1, crater: 1 };

@@ -440,6 +440,73 @@ window.TFS_MAP = window.TFS_MAP || {};
     stroke(g, [[-2, -11], [1, -6], [5, -5]], "#8ff5e0", 1);
     [[-32, 4, 2.4], [31, -12, 2], [27, 9, 1.8], [-26, -15, 1.6], [13, 13, 2.2]].forEach(function (q) { oval(g, q[0], q[1], q[2], q[2] * 0.75, "#7d6a50"); });
   }
+  var HIDE = "rgba(40,10,6,0.85)";
+  function shape(g, pts, color) { fill(g, pts, color); stroke(g, pts.concat([pts[0]]), HIDE, 0.8); }
+  function drake(g) {
+    shadow(g, 2, 6, 34, 9, 0.32);
+    shape(g, [[-11, -14], [-24, -40], [-15, -33], [-9, -43], [-3, -32], [7, -38], [7, -15]], "#6e1f17");
+    shape(g, [[-14, -3], [-30, 1], [-43, -7], [-40, -13], [-35, -6], [-28, -6], [-14, -13]], "#9c2f20");
+    var grad = g.createLinearGradient(-14, -18, 8, 2);
+    grad.addColorStop(0, "#d4553a");
+    grad.addColorStop(1, "#7c2418");
+    g.fillStyle = grad;
+    g.beginPath();
+    g.ellipse(-3, -9, 17, 10, 0, 0, Math.PI * 2);
+    g.fill();
+    stroke(g, [[-14, -3], [-3, 0], [9, -4]], "#e9b25a", 3);
+    shape(g, [[5, -14], [12, -30], [19, -38], [27, -37], [34, -31], [32, -27], [22, -29], [15, -9]], "#b63a27");
+    shape(g, [[18, -37], [14, -47], [23, -39]], "#f1e3c2");
+    shape(g, [[24, -37], [23, -46], [28, -36]], "#f1e3c2");
+    oval(g, 24, -33, 1.6, 1.4, "#ffe36a");
+    [[-12, -2], [5, -3]].forEach(function (p) { shape(g, [[p[0], p[1]], [p[0] - 3, p[1] + 10], [p[0] + 6, p[1] + 9], [p[0] + 6, p[1] + 2]], "#9c2f20"); });
+  }
+  function flydrake(g) {
+    shadow(g, 6, 3, 24, 6, 0.28);
+    [-1, 1].forEach(function (k) {
+      shape(g, [[k * 4, -36], [k * 21, -60], [k * 43, -56], [k * 35, -48], [k * 33, -38], [k * 24, -44], [k * 18, -32], [k * 6, -29]], k < 0 ? "#3f7a4a" : "#2c5a37");
+      stroke(g, [[k * 4, -37], [k * 21, -60], [k * 33, -38]], "#9fcf8a", 1);
+      stroke(g, [[k * 21, -60], [k * 18, -32]], "#9fcf8a", 0.8);
+    });
+    shape(g, [[-5, -39], [5, -39], [4, -24], [0, -19], [-7, -11], [-18, -10], [-20, -15], [-15, -13], [-9, -17], [-3, -26]], "#4f9158");
+    stroke(g, [[0, -36], [0, -25]], "#e9c86a", 3);
+    shape(g, [[-5, -38], [-7, -47], [0, -54], [7, -47], [5, -38]], "#63a866");
+    shape(g, [[-5, -50], [-11, -59], [-2, -52]], "#f1e3c2");
+    shape(g, [[5, -50], [11, -59], [2, -52]], "#f1e3c2");
+    oval(g, -2.6, -46, 1.3, 1.5, "#ffe36a");
+    oval(g, 2.6, -46, 1.3, 1.5, "#ffe36a");
+  }
+  function sandworm(g) {
+    oval(g, 0, 3, 32, 9, "rgba(122,88,40,0.55)");
+    oval(g, 0, 2, 22, 5.5, "#8d6a36");
+    var grad = g.createLinearGradient(-16, -30, 14, -10);
+    grad.addColorStop(0, "#e8b77a");
+    grad.addColorStop(1, "#8a4f2c");
+    g.fillStyle = grad;
+    g.beginPath();
+    g.moveTo(-14, 3);
+    g.bezierCurveTo(-19, -23, -13, -41, 8, -46);
+    g.lineTo(21, -28);
+    g.bezierCurveTo(9, -29, 9, -12, 12, 3);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = HIDE;
+    g.lineWidth = 0.9;
+    g.stroke();
+    [[-16, -8, 10, -6], [-16, -19, 10, -17], [-12, -30, 12, -26], [-4, -39, 15, -29]].forEach(function (l) {
+      stroke(g, [[l[0], l[1]], [(l[0] + l[2]) / 2, (l[1] + l[3]) / 2 + 3], [l[2], l[3]]], "rgba(70,30,14,0.6)", 1.3);
+    });
+    g.save();
+    g.translate(15, -37);
+    g.rotate(-0.65);
+    oval(g, 0, 0, 8, 12, "#6e2a20");
+    oval(g, 0, 0, 5, 8.5, "#240c08");
+    for (var i = 0; i < 9; i++) {
+      var a = i / 9 * Math.PI * 2, x = Math.cos(a) * 7, y = Math.sin(a) * 11;
+      fill(g, [[x - 1.3, y], [x + 1.3, y], [x * 0.45, y * 0.45]], "#f4ecd8");
+    }
+    g.restore();
+    [[-27, -3, 3], [-19, 6, 2], [23, 5, 2.6], [29, -3, 1.8]].forEach(function (q) { oval(g, q[0], q[1], q[2], q[2] * 0.6, "#d9bc7e"); });
+  }
   function camp(g) {
     shadow(g, 6, 4, 26, 8, 0.25);
     [[-13, 0, 1], [11, 3, 0.9], [0, -8, 0.8]].forEach(function (p, i) {
@@ -849,7 +916,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   }
 
   var DRAW = { bridge: span, hill: hill, temple: temple, ruins: ruins, stones: stones, tumulus: tumulus, obelisk: obelisk, colossus: colossus,
-    sacredtree: sacredtree, dragon: dragon, crater: crater, camp: camp, cave: cave, mine: mine, mill: mill,
+    sacredtree: sacredtree, dragon: dragon, crater: crater, drake: drake, flydrake: flydrake, sandworm: sandworm, camp: camp, cave: cave, mine: mine, mill: mill,
     lighthouse: lighthouse, ship: ship, port: port, serpent: serpent, dunes: dunes, swamp: swamp, volcano: volcano, seavolcano: seavolcano, belltower: belltower, village: village, city: city, castle: castle,
     mountain: range, forest: forest,
     tree: function (g, v, snow, kind) {

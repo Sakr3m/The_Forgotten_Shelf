@@ -994,8 +994,7 @@
     // quello che finisce sott'acqua sparisce
     world.stamps = world.stamps.filter(function (s) {
       // navi e mostri marini spariscono se sotto arriva la terra, ponti e porti restano dove sono
-      if (M.COASTAL[s.t]) return true;
-      return (M.heightAt(world, s.x, s.y) >= M.SEA) !== !!M.SEA_ONLY[s.t];
+      return !!M.COASTAL[s.t] || M.fits(world, s.t, s.x, s.y);
     });
     rev++;
   }
@@ -1048,8 +1047,10 @@
   }
 
   function stampAt(p) {
-    var wet = M.heightAt(world, p.x, p.y) < M.SEA;
-    if (M.SEA_ONLY[opts.tool] ? !wet : wet && !M.AFLOAT[opts.tool]) return;
+    if (!M.fits(world, opts.tool, p.x, p.y)) {
+      if (opts.tool === "sandworm") M.say("mg.onlySand");
+      return;
+    }
     var s = { t: opts.tool, x: Math.round(p.x), y: Math.round(p.y), s: SCALE[opts.size], v: Math.floor(Math.random() * 1000) };
     if (M.VARIANTS[opts.tool]) s.k = opts["v_" + opts.tool];
     if (SEEDS[opts.tool]) {
@@ -1069,6 +1070,8 @@
         if (world.h[i] >= M.SEA && Math.hypot(x * C - p.x, y * C - p.y) < R * (1 + roughAt(x, y, i) * 0.6)) world.paint[i] = kind;
       }
     }
+    // il verme rimasto senza sabbia se ne va
+    world.stamps = world.stamps.filter(function (s) { return s.t !== "sandworm" || M.fits(world, s.t, s.x, s.y); });
     // monti, colline e boschi sotto il pennello si adeguano al terreno nuovo
     var as = [null, "green", "snow", "arid", "arid", "green", "arid"][kind];
     world.stamps.forEach(function (s) {
@@ -1293,7 +1296,7 @@
       if (kind === "delta") M.delta(world, done).forEach(function (branch) { M.widthMark(branch, WIDTH[opts.size]); world.rivers.push(branch); });
       if (kind === "lake") {
         M.lake(world, done[0], RADIUS[opts.size] * 0.9);
-        world.stamps = world.stamps.filter(function (s) { return M.AFLOAT[s.t] || M.heightAt(world, s.x, s.y) >= M.SEA; });
+        world.stamps = world.stamps.filter(function (s) { return M.AFLOAT[s.t] || M.fits(world, s.t, s.x, s.y); });
         rev++;
       }
     } else if (i >= 0) list.splice(i, 1);

@@ -339,6 +339,57 @@ window.TFS_MAP = window.TFS_MAP || {};
       poly(g, [-7, -3, -4, -11, 3, -12, 8, -6, 4, -2], c.ink, c.ink);
       lines(g, [[-35, -6, -29, -5], [35, -6, 29, -5], [-24, 8, -20, 5], [24, 8, 20, 5], [-2, -16, -5, -24], [6, -15, 10, -22]]);
     },
+    drake: function (g, c) {
+      // il drago posato: corpo, ali raccolte, collo e coda
+      poly(g, [-12, -14, -22, -36, -13, -31, -8, -38, -2, -30, 6, -34, 6, -16], c.shade, c.ink);
+      poly(g, [-16, -4, -34, -2, -40, -10, -33, -6, -16, -12], c.fill, c.ink);
+      g.beginPath();
+      g.ellipse(-3, -9, 16, 9, 0, 0, Math.PI * 2);
+      g.fillStyle = c.fill;
+      g.fill();
+      g.stroke();
+      poly(g, [6, -14, 14, -30, 20, -36, 31, -31, 30, -27, 21, -28, 14, -8], c.fill, c.ink);
+      lines(g, [[-10, -2, -13, 6, -8, 6], [6, -3, 8, 6, 13, 6], [20, -36, 16, -43], [24, -35, 23, -42]]);
+      g.beginPath();
+      g.arc(22, -32, 1.4, 0, Math.PI * 2);
+      g.fillStyle = c.ink;
+      g.fill();
+    },
+    flydrake: function (g, c) {
+      // in volo, con l'ombra a terra
+      g.beginPath();
+      g.ellipse(0, 3, 18, 4, 0, 0, Math.PI * 2);
+      g.fillStyle = c.shade;
+      g.fill();
+      [-1, 1].forEach(function (k) {
+        poly(g, [k * 4, -36, k * 20, -58, k * 40, -54, k * 33, -46, k * 30, -38, k * 22, -43, k * 17, -33, k * 6, -30], c.shade, c.ink);
+      });
+      poly(g, [-5, -38, 5, -38, 3, -24, 0, -20, -7, -12, -16, -12, -9, -17, -3, -26], c.fill, c.ink);
+      poly(g, [-5, -38, -6, -46, 0, -52, 6, -46, 5, -38], c.fill, c.ink);
+      lines(g, [[-4, -49, -8, -55], [4, -49, 8, -55], [-2, -45, -2, -44], [2, -45, 2, -44]]);
+    },
+    sandworm: function (g, c) {
+      // il verme che esce dalla sabbia a bocca spalancata
+      g.beginPath();
+      g.ellipse(0, 2, 30, 8, 0, 0, Math.PI * 2);
+      g.fillStyle = c.shade;
+      g.fill();
+      g.stroke();
+      g.beginPath();
+      g.moveTo(-13, 3);
+      g.bezierCurveTo(-18, -22, -12, -40, 8, -44);
+      g.lineTo(20, -28);
+      g.bezierCurveTo(8, -28, 9, -12, 11, 3);
+      g.closePath();
+      g.fillStyle = c.fill;
+      g.fill();
+      g.stroke();
+      g.beginPath();
+      g.ellipse(14, -36, 7, 11, -0.65, 0, Math.PI * 2);
+      g.fillStyle = c.ink;
+      g.fill();
+      lines(g, [[-15, -9, 10, -7], [-15, -20, 10, -18], [-11, -30, 12, -26], [11, -43, 13, -39], [20, -35, 16, -35], [19, -29, 16, -32], [-27, -5, -20, -8], [25, -6, 31, -10]]);
+    },
     serpent: function (g, c, v, kind) {
       function eye(x, y) { g.beginPath(); g.arc(x, y, 1.3, 0, Math.PI * 2); g.fillStyle = c.ink; g.fill(); }
       function body(path) { g.beginPath(); path(); g.closePath(); g.fillStyle = c.fill; g.fill(); g.stroke(); }
@@ -392,9 +443,17 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   M.STAMPS = Object.keys(draw);
   // gli elementi naturali stanno in un pannello, quelli fatti dall'uomo nell'altro (i ponti stanno nelle reti di collegamento)
-  M.NATURAL = { mountain: true, hill: true, volcano: true, seavolcano: true, forest: true, tree: true, swamp: true, serpent: true, cave: true, mine: true, dunes: true, sacredtree: true, dragon: true, crater: true };
-  M.AFLOAT = { ship: true, bridge: true, port: true, serpent: true, seavolcano: true }; // possono stare sull'acqua
+  M.NATURAL = { mountain: true, hill: true, volcano: true, seavolcano: true, forest: true, tree: true, swamp: true, serpent: true, cave: true, mine: true, dunes: true, sacredtree: true, dragon: true, crater: true, drake: true, flydrake: true, sandworm: true };
+  M.AFLOAT = { ship: true, bridge: true, port: true, serpent: true, seavolcano: true, flydrake: true }; // possono stare sull'acqua
   M.SEA_ONLY = { ship: true, serpent: true, seavolcano: true };   // stanno solo in mare: se sotto arriva la terra spariscono
+  M.DRY_ONLY = { drake: true, sandworm: true }; // creature di terra: non si lasciano spostare dove non possono stare
+  // si può posare lì? il verme solo sulla sabbia (bioma 3), il drago in volo dappertutto
+  M.fits = function (w, t, x, y) {
+    var wet = M.heightAt(w, x, y) < M.SEA;
+    if (M.SEA_ONLY[t]) return wet;
+    if (t === "sandworm") return !wet && !!w.paint && w.paint[Math.round(y / M.CELL) * w.cols + Math.round(x / M.CELL)] === 3;
+    return !wet || !!M.AFLOAT[t];
+  };
   M.COASTAL = { bridge: true, port: true };     // restano dove sono anche se la costa cambia
 
   // Ponte tirato a mano: (x, y) è il centro, (dx, dy) mezzo percorso. Un impalcato con le assi, i parapetti e i quattro pilastrini

@@ -114,6 +114,13 @@
     });
   }
 
+  // draghi e vermi spostati dove non possono stare tornano indietro
+  function misplaced() {
+    var bad = chosen.some(function (o) { return M.DRY_ONLY[o.t] && !M.fits(world(), o.t, o.x, o.y); });
+    if (bad) M.say(chosen.some(function (o) { return o.t === "sandworm"; }) ? "mg.onlySand" : "mg.onlyLand");
+    return bad;
+  }
+
   // cancella la scelta; un ornamento si spegne (la rosa dei venti si riaccende dal suo pallino)
   function remove() {
     var w = world(), keep = function (o) { return chosen.indexOf(o) < 0; };
@@ -138,7 +145,7 @@
       chosen.splice(chosen.indexOf(hit), 1);
     } else {
       if (chosen.indexOf(hit) < 0) chosen = add ? chosen.concat([hit]) : [hit];
-      drag = { id: e.pointerId, at: p, x: e.clientX, y: e.clientY, moved: false };
+      drag = { id: e.pointerId, at: p, from: p, x: e.clientX, y: e.clientY, moved: false };
     }
     E.redraw();
   }
@@ -164,6 +171,7 @@
   });
   function end(e) {
     if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved && misplaced()) move(Math.round(drag.from.x - drag.at.x), Math.round(drag.from.y - drag.at.y));
     if (drag.moved) E.save();
     drag = null;
     E.redraw();
@@ -188,8 +196,10 @@
     if (!d && e.key !== "Delete" && e.key !== "Backspace") return;
     e.preventDefault();
     E.snapshot();
-    if (d) move(d[0], d[1]);
-    else remove();
+    if (d) {
+      move(d[0], d[1]);
+      if (misplaced()) move(-d[0], -d[1]);
+    } else remove();
     E.redraw();
     E.save();
   });
