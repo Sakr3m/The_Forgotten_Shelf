@@ -141,7 +141,10 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 /* gli esempi: pallini staccati, tre per riga, e sotto il nome di quello scelto (come gli stili dell'Agenda) */
 .cm__pals--wrap { flex-wrap: wrap; row-gap: calc(50 * var(--v)); max-width: calc(250 * var(--v)); margin-left: auto; margin-right: auto; }
 .cm__sep { height: 2px; margin: calc(22 * var(--v)) 0; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
-.cm__big + .cm__opt-title { margin-top: calc(22 * var(--v)); }
+.cm__big + div > .cm__opt-title:first-child { margin-top: calc(22 * var(--v)); }
+/* la colonna di sinistra diventa quella per scaricare: 0,25 s in uscita e 0,25 s in entrata */
+.cm.is-entered:not(.is-swapping) .cm__opts--left { transition: opacity 0.25s ease; }
+.cm.is-entered .cm__opts--left.is-fading { opacity: 0; }
 
 .cm__pal,
 .cm__big,
@@ -194,10 +197,10 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
   border-color: transparent;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
-.cm__opts .cm__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 30 * var(--v)), calc(var(--fan) * -75 * var(--v))); }
-.cm__opts .cm__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 30 * var(--v)), calc(var(--fan) * 75 * var(--v))); }
-.cm__opts .cm__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 75 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
-.cm__opts .cm__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 75 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
+.cm__opts .cm__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 5 * var(--v)), calc(var(--fan) * -65 * var(--v))); }
+.cm__opts .cm__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 5 * var(--v)), calc(var(--fan) * 65 * var(--v))); }
+.cm__opts .cm__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
+.cm__opts .cm__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
 .cm__opts .cm__color[aria-checked="false"] { opacity: 0.8; }
 .cm__opts .cm__color:hover,
 .cm__opts .cm__color:focus-visible { border-color: #ffffff; opacity: 1; }

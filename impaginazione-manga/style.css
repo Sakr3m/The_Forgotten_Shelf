@@ -118,10 +118,10 @@
   border-color: transparent;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
-.im__opts .im__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 30 * var(--v)), calc(var(--fan) * -75 * var(--v))); }
-.im__opts .im__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 30 * var(--v)), calc(var(--fan) * 75 * var(--v))); }
-.im__opts .im__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 75 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
-.im__opts .im__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 75 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
+.im__opts .im__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 5 * var(--v)), calc(var(--fan) * -65 * var(--v))); }
+.im__opts .im__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 5 * var(--v)), calc(var(--fan) * 65 * var(--v))); }
+.im__opts .im__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
+.im__opts .im__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
 .im__opts .im__color[aria-checked="false"] { opacity: 0.8; }
 .im__opts .im__color:hover,
 .im__opts .im__color:focus-visible { border-color: #ffffff; opacity: 1; }

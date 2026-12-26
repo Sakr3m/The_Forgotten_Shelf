@@ -99,28 +99,9 @@
     a.href = URL.createObjectURL(blob);
     a.download = name;
     a.click();
-    window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
   }
-  // quanto verrà grande l'immagine: il doppio della mappa, ma con il lato lungo di almeno 3000 pixel (entro i limiti del browser)
-  function exportSize() {
-    var r = E.bounds(), pad = 60;
-    var w = r.x2 - r.x1 + pad * 2, h = r.y2 - r.y1 + pad * 2;
-    var k = Math.min(Math.max(2, 3000 / Math.max(w, h)), 12000 / w, 12000 / h, Math.sqrt(60e6 / (w * h)));
-    return { r: r, pad: pad, k: k, w: Math.round(w * k), h: Math.round(h * k) };
-  }
-  function exportPng() {
-    var size = exportSize(), r = size.r, pad = size.pad, k = size.k;
-    var c = document.createElement("canvas");
-    c.width = size.w;
-    c.height = size.h;
-    var cg = c.getContext("2d");
-    cg.fillStyle = D.BG;
-    cg.fillRect(0, 0, c.width, c.height);
-    cg.setTransform(k, 0, 0, k, (pad - r.x1) * k, (pad - r.y1) * k);
-    E.paint(cg, false, null);
-    c.toBlob(function (blob) { if (blob) download(blob, E.state.mode === "mind" ? "mind-map.png" : "concept-map.png"); });
-  }
-
+  E.download = download;
   var ACTIONS = {
     "tool-select": function () { E.setTool("select"); },
     "tool-move": function () { E.setTool("move"); },
@@ -144,7 +125,7 @@
     save: function () {
       download(new Blob([JSON.stringify({ app: "tfs-cm", v: 2, mode: E.state.mode, doc: E.doc })], { type: "application/json" }), E.state.mode === "mind" ? "mind-map.json" : "concept-map.json");
     },
-    png: exportPng,
+    png: function () { E.toggleExport(); },
     open: function () { fileInput.click(); },
     done: function () { setFull(false); }
   };
@@ -162,6 +143,7 @@
       var act = b.getAttribute("data-act");
       ACTIONS[act]();
       E.refresh();
+      nameRows();
     });
   });
 
@@ -170,10 +152,8 @@
   function nameRow(row, over) {
     var b = over || row.querySelector('[aria-checked="true"]');
     var text = b ? E.t(b.getAttribute("data-i18n-label")) || b.getAttribute("aria-label") : "";
-    if (b && b.getAttribute("data-act") === "png") {
-      var size = exportSize();
-      text += " (" + size.w + " \u00d7 " + size.h + ")";
-    }
+    // per la risoluzione si legge la grandezza in pixel; dove non c'è niente da dire resta l'avviso di export.js
+    if (b && E.exportLabel) text = E.exportLabel(b) || text;
     row.nextElementSibling.textContent = text;
   }
   E.nameRow = nameRow;
@@ -245,6 +225,7 @@
     E.hoverNode = E.hoverGroup = 0;
     E.refresh();
     E.center();
+    nameRows();
   }
   function setFull(v) {
     if (swapping || v === page.classList.contains("is-full")) return;

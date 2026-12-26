@@ -1,4 +1,4 @@
-/* Impaginazione manga: un PDF con una tavola per pagina (ogni tavola è un'immagine JPEG alla misura scelta). */
+/* Un PDF con un'immagine JPEG per pagina, alla misura scelta (tavole dell'Impaginatore Manga, Mappe concettuali). */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
 

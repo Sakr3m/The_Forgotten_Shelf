@@ -12,22 +12,22 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261231orologio4">
-  <link rel="stylesheet" href="../css/base.css?v=20261231orologio4">
-  <link rel="stylesheet" href="../css/home.css?v=20261231orologio4">
-  <link rel="stylesheet" href="../css/lang.css?v=20261231orologio4">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261231orologio4">
-  <link rel="stylesheet" href="../css/info.css?v=20261231orologio4">
-  <link rel="stylesheet" href="../css/size-bar.css?v=20261231orologio4">
-  <link rel="stylesheet" href="../css/footer.css?v=20261231orologio4">
-  <link rel="stylesheet" href="../css/music.css?v=20261231orologio4">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261231orologio4">
-  <link rel="stylesheet" href="../css/steam.css?v=20261231orologio4">
-  <link rel="stylesheet" href="style.css?v=20261231orologio4">
-  <link rel="stylesheet" href="bench.css?v=20261231orologio4">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261231scarica1">
+  <link rel="stylesheet" href="../css/base.css?v=20261231scarica1">
+  <link rel="stylesheet" href="../css/home.css?v=20261231scarica1">
+  <link rel="stylesheet" href="../css/lang.css?v=20261231scarica1">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261231scarica1">
+  <link rel="stylesheet" href="../css/info.css?v=20261231scarica1">
+  <link rel="stylesheet" href="../css/size-bar.css?v=20261231scarica1">
+  <link rel="stylesheet" href="../css/footer.css?v=20261231scarica1">
+  <link rel="stylesheet" href="../css/music.css?v=20261231scarica1">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261231scarica1">
+  <link rel="stylesheet" href="../css/steam.css?v=20261231scarica1">
+  <link rel="stylesheet" href="style.css?v=20261231scarica1">
+  <link rel="stylesheet" href="bench.css?v=20261231scarica1">
 </head>
 <body data-shell="game" data-font-ebg>
-  <script src="../js/shell.js?v=20261231orologio4"></script>
+  <script src="../js/shell.js?v=20261231scarica1"></script>
 
   <main class="scene page cm" id="page">
     <h1 class="cm__title" id="page-title" data-i18n="menu.conceptMaps">Concept Maps</h1>
@@ -100,6 +100,7 @@
     </div>
     <div class="cm__opts cm__opts--left">
       <button class="cm__big" type="button" id="cm-blank" data-i18n="cm.blank">Blank sheet</button>
+      <div id="cm-page-main">
       <p class="cm__opt-title" data-i18n="cm.map"></p>
       <div class="cm__pals">
         <button class="cm__pal" type="button" role="radio" data-mode="mind" data-i18n-label="cm.mindMap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M9 11C6 10 7 5 3 5M9 13c-3 1-2 6-6 6M15 11c3-1 2-6 6-6M15 13c3 1 2 6 6 6"/></svg></button>
@@ -110,6 +111,31 @@
       <p class="cm__opt-title" id="cm-extitle"></p>
       <div class="cm__pals cm__pals--wrap" id="cm-examples" role="radiogroup" aria-labelledby="cm-extitle"></div>
       <p class="cm__value"></p>
+      </div>
+      <!-- l'immagine da scaricare, come nel Generatore di mappe: risoluzione, formato, poi il pulsante che la prepara (js: export.js) -->
+      <div id="cm-page-export" hidden>
+        <p class="cm__opt-title" id="cm-t-res" data-i18n="mg.resolution"></p>
+        <div class="cm__pals" role="radiogroup" aria-labelledby="cm-t-res">
+          <button class="cm__pal" type="button" role="radio" data-res="2560" aria-label="2K" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">2K</text></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-res="3840" aria-label="4K" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">4K</text></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-res="7680" aria-label="8K" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14"/><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none">8K</text></svg></button>
+        </div>
+        <p class="cm__value"></p>
+        <div class="cm__sep"></div>
+        <p class="cm__opt-title" id="cm-t-type" data-i18n="mg.format"></p>
+        <div class="cm__pals" role="radiogroup" aria-labelledby="cm-t-type">
+          <button class="cm__pal" type="button" role="radio" data-type="jpeg" aria-label="JPEG" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14"/><text x="12" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" stroke="none">JPG</text></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-type="png" aria-label="PNG" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14"/><text x="12" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" stroke="none">PNG</text></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-type="pdf" aria-label="PDF" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14"/><text x="12" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor" stroke="none">PDF</text></svg></button>
+        </div>
+        <p class="cm__value"></p>
+        <div class="cm__sep"></div>
+        <p class="cm__opt-title" data-i18n="mg.exportTitle"></p>
+        <div class="cm__pals">
+          <button class="cm__pal" type="button" id="cm-export-go" data-i18n-label="mg.exportGo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button>
+        </div>
+        <p class="cm__value" aria-live="polite"></p>
+      </div>
     </div>
     <div class="cm__opts cm__opts--right">
       <button class="cm__big" type="button" id="cm-full" data-i18n="mg.edit">Edit</button>
@@ -139,7 +165,7 @@
       <div class="cm__sep"></div>
       <p class="cm__opt-title" data-i18n="mg.file"></p>
       <div class="cm__pals">
-        <button class="cm__pal" type="button" data-act="png" data-i18n-label="mg.export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01"/></svg></button>
+        <button class="cm__pal" type="button" data-act="png" data-i18n-label="mg.export" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01"/></svg></button>
         <button class="cm__pal" type="button" data-act="save" data-i18n-label="mg.save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button>
         <button class="cm__pal" type="button" data-act="open" data-i18n-label="mg.open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button>
       </div>
@@ -348,36 +374,38 @@
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261231orologio4"></script>
-  <script src="../js/transition.js?v=20261231orologio4"></script>
-  <script src="../js/i18n.js?v=20261231orologio4"></script>
-  <script src="../js/lang.js?v=20261231orologio4"></script>
-  <script src="../js/config.js?v=20261231orologio4"></script>
-  <script src="../js/device.js?v=20261231orologio4"></script>
-  <script src="../js/page.js?v=20261231orologio4"></script>
-  <script src="../js/fan-veil.js?v=20261231orologio4"></script>
-  <script src="../js/round-links.js?v=20261231orologio4"></script>
-  <script src="../js/music.js?v=20261231orologio4"></script>
-  <script src="../js/overlay.js?v=20261231orologio4"></script>
-  <script src="../js/timeline.js?v=20261231orologio4"></script>
-  <script src="../js/steam.js?v=20261231orologio4"></script>
-  <script src="../js/size-bar.js?v=20261231orologio4"></script>
-  <script src="script.js?v=20261231orologio4"></script>
-  <script src="examples.js?v=20261231orologio4"></script>
-  <script src="fonts.js?v=20261231orologio4"></script>
-  <script src="draw.js?v=20261231orologio4"></script>
-  <script src="look.js?v=20261231orologio4"></script>
-  <script src="core.js?v=20261231orologio4"></script>
-  <script src="actions.js?v=20261231orologio4"></script>
-  <script src="layout.js?v=20261231orologio4"></script>
-  <script src="write.js?v=20261231orologio4"></script>
-  <script src="view.js?v=20261231orologio4"></script>
-  <script src="input.js?v=20261231orologio4"></script>
-  <script src="panel.js?v=20261231orologio4"></script>
-  <script src="gallery.js?v=20261231orologio4"></script>
-  <script src="search.js?v=20261231orologio4"></script>
-  <script src="editor.js?v=20261231orologio4"></script>
-  <script src="info-tips.js?v=20261231orologio4"></script>
-  <script src="../js/info.js?v=20261231orologio4"></script>
+  <script src="../js/fonts.js?v=20261231scarica1"></script>
+  <script src="../js/transition.js?v=20261231scarica1"></script>
+  <script src="../js/i18n.js?v=20261231scarica1"></script>
+  <script src="../js/lang.js?v=20261231scarica1"></script>
+  <script src="../js/config.js?v=20261231scarica1"></script>
+  <script src="../js/device.js?v=20261231scarica1"></script>
+  <script src="../js/page.js?v=20261231scarica1"></script>
+  <script src="../js/fan-veil.js?v=20261231scarica1"></script>
+  <script src="../js/round-links.js?v=20261231scarica1"></script>
+  <script src="../js/music.js?v=20261231scarica1"></script>
+  <script src="../js/overlay.js?v=20261231scarica1"></script>
+  <script src="../js/timeline.js?v=20261231scarica1"></script>
+  <script src="../js/steam.js?v=20261231scarica1"></script>
+  <script src="../js/size-bar.js?v=20261231scarica1"></script>
+  <script src="script.js?v=20261231scarica1"></script>
+  <script src="examples.js?v=20261231scarica1"></script>
+  <script src="fonts.js?v=20261231scarica1"></script>
+  <script src="draw.js?v=20261231scarica1"></script>
+  <script src="look.js?v=20261231scarica1"></script>
+  <script src="core.js?v=20261231scarica1"></script>
+  <script src="actions.js?v=20261231scarica1"></script>
+  <script src="layout.js?v=20261231scarica1"></script>
+  <script src="write.js?v=20261231scarica1"></script>
+  <script src="view.js?v=20261231scarica1"></script>
+  <script src="input.js?v=20261231scarica1"></script>
+  <script src="panel.js?v=20261231scarica1"></script>
+  <script src="gallery.js?v=20261231scarica1"></script>
+  <script src="../js/pdf.js?v=20261231scarica1"></script>
+  <script src="export.js?v=20261231scarica1"></script>
+  <script src="search.js?v=20261231scarica1"></script>
+  <script src="editor.js?v=20261231scarica1"></script>
+  <script src="info-tips.js?v=20261231scarica1"></script>
+  <script src="../js/info.js?v=20261231scarica1"></script>
 </body>
 </html>
