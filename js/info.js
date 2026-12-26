@@ -174,7 +174,9 @@
   }
 
   // dentro un elemento che si spiega (lettore, modulo, fila di pulsanti) la codina punta al pulsante o al campo sotto il mouse
+  // Con data-tip-whole l'elemento conta tutto intero (es. una barra con le sue tacche): la codina sta al suo centro
   function inner(el, node) {
+    if (node.hasAttribute("data-tip-whole")) return node;
     var b = el.closest && el.closest("button, a, input, select, textarea, label");
     return b && node.contains(b) ? b : node;
   }
