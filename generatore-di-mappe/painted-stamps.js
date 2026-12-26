@@ -808,8 +808,40 @@ window.TFS_MAP = window.TFS_MAP || {};
   function reach(s) { return 140 * s.s + Math.max(Math.abs(s.dx || 0), Math.abs(s.dy || 0)); }
 
   // Gli elementi stanno su un foglio trasparente tenuto da parte: mentre si dipinge il terreno si ricopia e basta,
-  // e quando cambia un elemento si ridisegna solo il pezzo attorno a lui
+  // e quando cambia un elemento, un fiume o una strada si ridisegnano solo i riquadri attorno a lui
   var sheet = null, kept = null;
+
+  // i riquadri [x1, y1, x2, y2] lungo un percorso, a pezzi di pochi punti: con il margine per la sua larghezza
+  function along(boxes, pts, pad) {
+    for (var i = 0; i < pts.length; i += 4) {
+      var x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+      for (var j = Math.max(0, i - 1); j < Math.min(pts.length, i + 6); j++) {
+        x1 = Math.min(x1, pts[j][0]); y1 = Math.min(y1, pts[j][1]); x2 = Math.max(x2, pts[j][0]); y2 = Math.max(y2, pts[j][1]);
+      }
+      boxes.push([x1 - pad, y1 - pad, x2 + pad, y2 + pad]);
+    }
+  }
+  // fiumi, strade e foci com'erano disegnati: la firma di ognuno e i riquadri che occupa
+  function traces(seen, mouths) {
+    var out = new Map();
+    // i riquadri si calcolano subito: il percorso si allunga sul posto mentre lo si disegna
+    function path(tag, pts) { var key = tag + JSON.stringify(pts) + M.widthOf(pts), boxes = []; along(boxes, pts, 14 + 10 * M.widthOf(pts)); out.set(key, boxes); }
+    seen.rivers.forEach(function (pts) { path("r", pts); });
+    seen.roads.forEach(function (pts) { path("s", pts); });
+    mouths.forEach(function (m) {
+      var r = 70 + m.width * 2;
+      out.set("m" + [m.at, m.dir, m.width].join(), [[m.at[0] - r, m.at[1] - r, m.at[0] + r, m.at[1] + r]]);
+    });
+    return out;
+  }
+  function touches(boxes, x1, y1, x2, y2) {
+    for (var i = 0; i < boxes.length; i++) {
+      var b = boxes[i];
+      if (x2 > b[0] && x1 < b[2] && y2 > b[1] && y1 < b[3]) return true;
+    }
+    return false;
+  }
+
   M.paintThings = function (g, w) {
     var k = M.exportK || Math.max(0.75, Math.min(2, Math.ceil(g.getTransform().a * 4 - 0.2) / 4));
     var seen = M.shown(w), season = M.season(w);
@@ -818,18 +850,17 @@ window.TFS_MAP = window.TFS_MAP || {};
       var key = [s.t, s.x, s.y, s.s, s.v, s.k, s.dx, s.dy, s.r, s.f, farmed(w, s), snowy(w, s)].join();
       items.set(key, [s.x, s.y, reach(s)]);
     });
-    var paths = JSON.stringify([seen.rivers, seen.roads, season, M.mouths(w).map(function (m) { return [m.at, m.dir]; })]);
-    var whole = !kept || kept.world !== w || kept.k !== k || kept.paths !== paths;
-    var box = null;
-    function grow(q) {
-      box = box ? [Math.min(box[0], q[0] - q[2]), Math.min(box[1], q[1] - q[2]), Math.max(box[2], q[0] + q[2]), Math.max(box[3], q[1] + q[2])]
-        : [q[0] - q[2], q[1] - q[2], q[0] + q[2], q[1] + q[2]];
-    }
+    var mouths = M.mouths(w), paths = traces(seen, mouths);
+    var whole = !kept || kept.world !== w || kept.k !== k || kept.season !== season;
+    var boxes = [];
+    function grow(q) { boxes.push([q[0] - q[2], q[1] - q[2], q[0] + q[2], q[1] + q[2]]); }
     if (!whole) {
       items.forEach(function (q, key) { if (!kept.items.has(key)) grow(q); });
       kept.items.forEach(function (q, key) { if (!items.has(key)) grow(q); });
+      paths.forEach(function (cover, key) { if (!kept.paths.has(key)) Array.prototype.push.apply(boxes, cover); });
+      kept.paths.forEach(function (cover, key) { if (!paths.has(key)) Array.prototype.push.apply(boxes, cover); });
     }
-    if (whole || box) {
+    if (whole || boxes.length) {
       if (!sheet) sheet = document.createElement("canvas");
       if (whole) {
         sheet.width = Math.round(w.W * k);
@@ -838,17 +869,17 @@ window.TFS_MAP = window.TFS_MAP || {};
       var pen = sheet.getContext("2d");
       pen.save();
       pen.scale(k, k);
-      if (box) {
+      if (!whole) {
         // ai pixel interi, per non lasciare righe tra il pezzo nuovo e il resto
-        box = [Math.floor(box[0] * k) / k, Math.floor(box[1] * k) / k, Math.ceil(box[2] * k) / k, Math.ceil(box[3] * k) / k];
+        boxes = boxes.map(function (b) { return [Math.floor(b[0] * k) / k, Math.floor(b[1] * k) / k, Math.ceil(b[2] * k) / k, Math.ceil(b[3] * k) / k]; });
         pen.beginPath();
-        pen.rect(box[0], box[1], box[2] - box[0], box[3] - box[1]);
+        boxes.forEach(function (b) { pen.rect(b[0], b[1], b[2] - b[0], b[3] - b[1]); });
         pen.clip();
-        pen.clearRect(box[0], box[1], box[2] - box[0], box[3] - box[1]);
+        pen.clearRect(0, 0, w.W, w.H);
       }
-      things(pen, w, box, seen, season);
+      things(pen, w, whole ? null : boxes, seen, season, mouths);
       pen.restore();
-      kept = { world: w, k: k, paths: paths, items: items };
+      kept = { world: w, k: k, season: season, items: items, paths: paths };
       shadeOf = ""; // il foglio è cambiato: la tinta si rifà
     }
     g.drawImage(tinted(sheet, M.art), 0, 0, sheet.width / k, sheet.height / k);
@@ -887,15 +918,15 @@ window.TFS_MAP = window.TFS_MAP || {};
     return shade;
   }
 
-  function things(g, w, box, seen, season) {
-    function inside(s) { var r = reach(s); return !box || (s.x + r > box[0] && s.x - r < box[2] && s.y + r > box[1] && s.y - r < box[3]); }
+  function things(g, w, boxes, seen, season, mouths) {
+    function inside(s) { var r = reach(s); return !boxes || touches(boxes, s.x - r, s.y - r, s.x + r, s.y + r); }
     var list = seen.stamps.filter(inside).sort(function (a, b) { return a.y - b.y; });
     g.save();
     g.lineCap = "round";
     g.lineJoin = "round";
     list.forEach(function (s) { if (farmed(w, s)) fields(g, w, s); });
     seen.rivers.forEach(function (pts) { if (pts.length > 1) river(g, pts); });
-    M.mouths(w).forEach(function (m) { melt(g, m); }); // alle foci il colore del fiume si scioglie in quello del mare
+    mouths.forEach(function (m) { melt(g, m); }); // alle foci il colore del fiume si scioglie in quello del mare
     seen.roads.forEach(function (pts) { M.drawRoad(g, pts, "#6b4522", true); });
     list.forEach(function (s) { if (s.t === "mountain" || s.t === "volcano") foothills(g, w, s); });
     list.forEach(function (s) {

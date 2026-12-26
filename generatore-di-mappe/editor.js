@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "s", textSize: "25", font: F.DEFAULT, biome: "meadow", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "mountain", lastBuilt: "village", lastLink: "river", lastPaint: "ground", lastShape: "land", v_realm: "r1", realmMode: "smart", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "s", textSize: "25", font: F.DEFAULT, biome: "meadow", seaBiome: "w_sea", compass: "1", art: "painted", density: "one", road: "path", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "mountain", lastBuilt: "village", lastLink: "river", lastPaint: "ground", lastShape: "land", v_realm: "r1", realmMode: "smart", gen: null };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
   ["land", "sea", "water", "ground", "erase", "realm", "links", "built", "other"].forEach(function (k) { opts["size_" + k] = "s"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
@@ -460,12 +460,12 @@
 
   M.variantMenus({
     text: t,
-    current: function (set) { return set === "biome" ? opts.biome : opts["v_" + set]; },
+    current: function (set) { return set === "biome" ? opts.biome : set === "water" ? opts.seaBiome : opts["v_" + set]; },
     choose: function (tool, kind, set) {
-      opts[set === "biome" ? "biome" : "v_" + tool] = kind;
+      opts[set === "biome" ? "biome" : set === "water" ? "seaBiome" : "v_" + tool] = kind;
       opts.tool = tool;
       // le coste particolari si vedono solo a colori
-      if ((COASTS_SEEN[kind] || set === "biome") && opts.style !== "color") { opts.style = "color"; opts.styleSet = "1"; }
+      if ((COASTS_SEEN[kind] || set === "biome" || set === "water") && opts.style !== "color") { opts.style = "color"; opts.styleSet = "1"; }
       closeName(true);
       refresh();
       save();
@@ -959,6 +959,8 @@
     var C = M.CELL;
     shore(p, R);
     if (dir > 0 && !world.paint) world.paint = new Uint8Array(world.h.length);
+    var sea = WATERS[opts.seaBiome] || 0;
+    if (dir < 0 && sea && !world.water) world.water = new Uint8Array(world.h.length);
     // le punte allargano e stringono il pennello cella per cella (la terra più del mare)
     var amp = drag.jag * (dir > 0 ? 0.8 : 0.5), reach = R * (1 + amp);
     for (var y = Math.max(1, Math.floor((p.y - reach) / C)); y <= Math.min(world.rows - 2, Math.ceil((p.y + reach) / C)); y++) {
@@ -970,6 +972,8 @@
         if (d >= 1) continue;
         // il mare che diventa terra prende il bioma scelto (e solo lui: la terra che c'era resta com'è)
         if (dir > 0 && world.h[i] < M.SEA) world.paint[i] = GROUNDS[opts.biome] || 1;
+        // e la terra che diventa mare prende l'acqua scelta
+        if (dir < 0 && world.water && world.h[i] >= M.SEA) world.water[i] = sea;
         world.h[i] = Math.max(0, Math.min(1, world.h[i] + dir * (1 - d * d) * (0.09 + (drag.smooth ? 0 : roughAt(x, y, i) * 0.07))));
       }
     }
@@ -1135,7 +1139,8 @@
     if (M.can(world, "stamps")) world.stamps = world.stamps.filter(function (s) {
       if (s.dx !== undefined) return M.bridgeDist(s, p) >= R + 6 * s.s;
       if (GROVE[s.t] && Math.hypot(s.x - p.x, s.y - p.y) < R + GROVE[s.t] * s.s) return false;
-      return fromBox(p, box(s), 0.15) >= R;
+      // i lontani si tengono senza nemmeno misurarne il disegno
+      return Math.abs(s.x - p.x) > R + 140 * s.s || Math.abs(s.y - p.y) > R + 140 * s.s || fromBox(p, box(s), 0.15) >= R;
     });
     if (M.can(world, "names")) world.labels = world.labels.filter(function (l) { return fromBox(p, box(l), 0) >= R * 0.4; });
     if (M.can(world, "rivers")) world.rivers = cut(world.rivers, p, R + 3, true);
@@ -1219,6 +1224,7 @@
     var smooth = kind === "round" || kind === "beach"; // coste tonde: niente punte
     drag = { id: e.pointerId, tool: tool, line: [], at: p, kind: kind, smooth: smooth, jag: smooth ? 0 : jagged(e) };
     M.stroking = tool === "land" || tool === "sea" || !!GROUNDS[tool] || WATERS[tool] !== undefined; // solo i tratti sul terreno
+    M.steady = !M.stroking && tool !== "erase" && tool !== "realm"; // nomi e ornamenti fermi (render.js)
     if (tool === "realm" && opts.realmMode === "smart") drag.before = world.realm ? world.realm.slice() : new Uint8Array(world.h.length);
     apply(p, true, force(e));
   });
@@ -1246,6 +1252,7 @@
     var touched = !drag.pan;
     drag = null;
     if (touched) save();
+    if (M.steady) { M.steady = false; redraw(); }
     if (M.stroking) { M.stroking = false; redraw(); } // quello che si era rimandato durante il tratto si rifà adesso
   }
   // la strada che si sta disegnando: solo i pezzi all'asciutto (water.js), al posto di quelli di prima

@@ -147,7 +147,7 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   var cache = { world: null, rev: -1, path: null };
 
-  // Mentre si dipinge il terreno, nomi, ornamenti, rosa e grana non cambiano: si disegnano una volta su un velo
+  // Mentre si dipinge il terreno o si tira un fiume, una strada o una fila di elementi, nomi, ornamenti, rosa e grana non cambiano: si disegnano una volta su un velo
   // trasparente e a ogni movimento si ricopia quello
   var kept = { world: null, key: "", veil: null };
   function over(g, w, look) {
@@ -187,7 +187,7 @@ window.TFS_MAP = window.TFS_MAP || {};
         M.paintThings(g, w);
         // sulla carta chiara la rosa dei venti si disegna scura
         var look = M.art === "atlas" || M.art === "engrave" ? Object.assign({}, M.PAINTED, { compass: "#4a3318" }) : M.PAINTED;
-        if (M.stroking && !M.exportK) over(g, w, look);
+        if ((M.stroking || M.steady) && !M.exportK) over(g, w, look);
         else { kept.world = null; finish(g, w, look); }
         g.restore();
         return;

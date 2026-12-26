@@ -690,6 +690,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.mgRoadCart": "壓實的土路，留著車轍。",
   "info.mgBiomeGround": "用什麼塗抹陸地：草地、林地、雪原、沙地、海灘或旱地。",
   "info.mgBiomeWater": "用什麼塗抹水面：海水、深海、清水、冰面或沼澤。",
+  "info.mgBiomeSea": "新海域的水色：海水、深海、清澈、冰面或沼澤。",
   "info.mgBeach": "淺色的岸邊細沙。",
   "info.mgbBeach": "新陸地以海灘出現，適合海岸。",
   "info.mgOutJpeg": "檔案更小，細節略有損失。",

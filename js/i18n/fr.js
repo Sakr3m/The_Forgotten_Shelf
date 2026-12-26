@@ -690,6 +690,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.mgRoadCart": "De la terre battue marquée par les ornières des charrettes.",
   "info.mgBiomeGround": "De quoi peindre la terre : prairie, forêt, neige, sable, plage ou terre aride.",
   "info.mgBiomeWater": "De quoi peindre l’eau : mer, profonde, cristalline, glace ou marais.",
+  "info.mgBiomeSea": "L’eau de la nouvelle mer : mer, profonde, cristalline, glace ou marais.",
   "info.mgBeach": "Sable clair de rivage.",
   "info.mgbBeach": "La nouvelle terre naît en plage : pratique le long des côtes.",
   "info.mgOutJpeg": "Fichier plus léger, avec une légère perte de détail.",

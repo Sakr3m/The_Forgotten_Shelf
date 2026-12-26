@@ -690,6 +690,7 @@ window.TFS_I18N.strings["ko"] = {
   "info.mgRoadCart": "수레바퀴 자국이 남은 흙길.",
   "info.mgBiomeGround": "땅에 칠할 종류: 초원, 숲, 눈, 모래, 해변, 황무지.",
   "info.mgBiomeWater": "물에 칠할 종류: 바다, 깊은 바다, 맑은 물, 얼음, 늪.",
+  "info.mgBiomeSea": "새 바다의 물: 바다, 심해, 맑은 물, 얼음, 늪.",
   "info.mgBeach": "밝은 물가의 모래.",
   "info.mgbBeach": "새 땅이 해변으로 생깁니다. 해안에 유용합니다.",
   "info.mgOutJpeg": "더 가벼운 파일. 세부가 약간 줄어듭니다.",

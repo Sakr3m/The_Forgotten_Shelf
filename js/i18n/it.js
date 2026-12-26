@@ -691,6 +691,7 @@ window.TFS_I18N.strings["it"] = {
   "info.mgRoadCart": "Terra battuta con i solchi lasciati dai carri.",
   "info.mgBiomeGround": "Con che cosa dipingere la terra: prato, bosco, neve, sabbia, spiaggia o terra arida.",
   "info.mgBiomeWater": "Con che cosa dipingere l’acqua: mare, profondo, cristallino, ghiaccio o palude.",
+  "info.mgBiomeSea": "L’acqua del mare nuovo: mare, profondo, cristallino, ghiaccio o palude.",
   "info.mgBeach": "Sabbia chiara, da riva.",
   "info.mgbBeach": "La terra nuova nasce come spiaggia: utile attorno alle coste.",
   "info.mgOutJpeg": "File più leggero, con una lieve perdita di dettaglio.",

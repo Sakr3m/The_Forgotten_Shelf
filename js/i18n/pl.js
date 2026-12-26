@@ -690,6 +690,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.mgRoadCart": "Ubita ziemia z koleinami po wozach.",
   "info.mgBiomeGround": "Czym malować ląd: łąka, las, śnieg, piasek, plaża albo jałowa ziemia.",
   "info.mgBiomeWater": "Czym malować wodę: morze, głębina, czysta woda, lód albo bagno.",
+  "info.mgBiomeSea": "Woda nowego morza: morze, głębina, krystaliczna, lód lub bagno.",
   "info.mgBeach": "Jasny nadbrzeżny piasek.",
   "info.mgbBeach": "Nowy ląd powstaje jako plaża: przydatne przy brzegach.",
   "info.mgOutJpeg": "Lżejszy plik z niewielką utratą szczegółów.",

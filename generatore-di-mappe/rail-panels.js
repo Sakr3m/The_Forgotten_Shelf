@@ -175,7 +175,7 @@
     var level = t === "land" ? land : sea, icon = document.createElement("template");
     icon.innerHTML = SHAPE_ICONS[t];
     var petals = all(level, '[data-set="' + t + '"]');
-    var wrap = level.insertBefore(document.createElement("div"), level.firstChild), head = wrap.appendChild(document.createElement("button"));
+    var wrap = level.appendChild(document.createElement("div")), head = wrap.appendChild(document.createElement("button"));
     wrap.className = "mg__bwrap";
     head.type = "button";
     head.className = "mg__pal";
@@ -194,7 +194,9 @@
     opens(wrap, head, petals);
     return { tool: t, head: head };
   });
-  makeFan("mg-biome", land, all(land, '[data-set="biome"]'), null, function () { return E.opts().biome; }, kind);
+  // in ogni metà, in ordine: bioma, forma, grandezza
+  makeFan("mg-biome", land, all(land, '[data-set="biome"]'), land.firstChild, function () { return E.opts().biome; }, kind);
+  makeFan("mg-biome-sea", sea, all(sea, '[data-set="water"]'), sea.firstChild, function () { return E.opts().seaBiome; }, kind);
   var grounds = document.getElementById("mg-grounds"), waters = document.getElementById("mg-waters");
   makeFan("mg-biome-ground", grounds, all(grounds, "[data-value]"), null, function () { return E.opts().lastGround; }, value);
   makeFan("mg-biome-water", waters, all(waters, "[data-value]"), null, function () { return E.opts().lastWater; }, value);

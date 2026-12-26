@@ -690,6 +690,7 @@ window.TFS_I18N.strings["ja"] = {
   "info.mgRoadCart": "荷車の轍が残る踏み固めた土の道。",
   "info.mgBiomeGround": "陸地を塗る種類：草原、森、雪、砂、浜辺、荒れ地。",
   "info.mgBiomeWater": "水を塗る種類：海、深海、澄んだ水、氷、沼。",
+  "info.mgBiomeSea": "新しい海の水：海、深海、澄んだ水、氷、沼。",
   "info.mgBeach": "波打ち際の明るい砂。",
   "info.mgbBeach": "新しい陸地が浜辺になります。海岸づくりに便利です。",
   "info.mgOutJpeg": "軽いファイル。細部がわずかに失われます。",

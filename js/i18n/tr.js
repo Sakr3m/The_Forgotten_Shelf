@@ -690,6 +690,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.mgRoadCart": "Araba izleriyle sıkışmış toprak yol.",
   "info.mgBiomeGround": "Karayı neyle boyayacağın: çayır, orman, kar, kum, plaj veya kurak toprak.",
   "info.mgBiomeWater": "Suyu neyle boyayacağın: deniz, derin, berrak, buz veya bataklık.",
+  "info.mgBiomeSea": "Yeni denizin suyu: deniz, derin, berrak, buz veya bataklık.",
   "info.mgBeach": "Açık renkli kıyı kumu.",
   "info.mgbBeach": "Yeni kara plaj olarak doğar: kıyılarda işe yarar.",
   "info.mgOutJpeg": "Daha hafif dosya, ayrıntıda hafif kayıp.",

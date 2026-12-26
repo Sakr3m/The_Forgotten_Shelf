@@ -503,10 +503,9 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__rail--right { right: calc(27px + 50 * var(--v)); }
 /* la "i" sta da sola nell'angolo in basso a destra, a 50 px di nero dalla cornice come le colonne */
 /* sei righe a sinistra, centrate in altezza; a destra le righe stanno alla pari con la terza e la quarta */
-#mg-rail { top: calc(50% - 388 * var(--v)); transform: none; }
 /* a destra la sezione delle opzioni sta tra due righe, sotto Annulla e Ripeti e sopra Fine, centrata */
 #mg-rail-right { top: calc(50% - 55 * var(--v)); transform: none; }
-#mg-rail-right:has(> .mg__xform:not([hidden])) { top: calc(50% - 205 * var(--v)); } /* la scheda di Seleziona è di quattro righe */
+#mg-rail-right:has(> .mg__xform:not([hidden])) { top: calc(50% - 225 * var(--v)); } /* la scheda di Seleziona è di quattro righe */
 .mg__rail--top { top: calc(27px + 50 * var(--v)); transform: none; }
 /* una riga sottile tra una fila di pallini e l'altra */
 .mg__rail--top::after { content: ""; position: absolute; left: 0; right: 0; top: calc(115 * var(--v)); height: 2px; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
@@ -652,14 +651,19 @@ html:not(.fonts-loading) .mg__r .mg__l {
 
 /* il pannello di fronte allo strumento: livelli di pallini a due a due, il nome sotto ogni livello e una riga sottile tra l'uno e l'altro */
 /* al centro esatto dello spazio tra le due righe sottili (sotto Annulla e Ripeti, sopra Fine), come la scheda di Seleziona */
-#mg-panel { top: calc(50% - 30 * var(--v)); transition: opacity 0.25s ease; }
+#mg-panel { top: calc(29px + 165 * var(--v)); bottom: calc(27px + 227 * var(--v)); transform: none; gap: 0; transition: opacity 0.25s ease; }
 #mg-panel.is-fading { opacity: 0; pointer-events: none; }
 .mg.has-panel #mg-rail-right { visibility: hidden; }
-.mg__level { position: relative; display: grid; grid-template-columns: repeat(2, calc(50 * var(--v))); justify-content: center; gap: calc(50 * var(--v)); width: calc(150 * var(--v)); }
+.mg__level { position: relative; flex: 1 0 auto; align-content: center; display: grid; grid-template-columns: repeat(2, calc(50 * var(--v))); justify-content: center; column-gap: calc(50 * var(--v)); width: calc(150 * var(--v)); }
 .mg__level:not(.is-shown) { display: none; }
 .mg__level .mg__lbl { display: none; }
 .mg__level > .mg__pal:nth-last-child(2):nth-child(odd), .mg__level > .mg__bwrap:nth-last-child(2):nth-child(odd) { grid-column: 1 / -1; justify-self: center; }
-.mg__level.is-shown ~ .mg__level.is-shown::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-27 * var(--v)); height: 2px;
+/* il nome sta nella griglia: ogni gruppo comprende i pallini e il posto del nome (10 + 30), e sta al centro del suo spazio
+   tra le righe sottili, con lo stesso nero sopra e sotto. Con tre pallini per metà sono i 25 px della colonna degli strumenti */
+.mg__level > :nth-child(n + 3) { margin-top: calc(50 * var(--v)); } /* dalla seconda fila in poi: 50 px tra una fila e l'altra */
+.mg__level > .mg__cap { position: static; transform: none; grid-column: 1 / -1; justify-self: center; height: calc(30 * var(--v)); margin-top: calc(10 * var(--v)); }
+.mg__level.is-shown ~ .mg__level.is-shown { margin-top: 2px; }
+.mg__level.is-shown ~ .mg__level.is-shown::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px;
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
 #mg-decos .mg__code { grid-column: 1 / -1; box-sizing: border-box; width: calc(150 * var(--v)); margin: 0; letter-spacing: 0; direction: ltr; }
 #mg-decos .mg__code[hidden] { display: none; }

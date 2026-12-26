@@ -690,6 +690,7 @@ window.TFS_I18N.strings["de"] = {
   "info.mgRoadCart": "Gestampfte Erde mit den Spuren der Karren.",
   "info.mgBiomeGround": "Womit das Land bemalt wird: Wiese, Wald, Schnee, Sand, Strand oder karge Erde.",
   "info.mgBiomeWater": "Womit das Wasser bemalt wird: Meer, Tiefe, klar, Eis oder Sumpf.",
+  "info.mgBiomeSea": "Das Wasser des neuen Meeres: Meer, Tiefsee, klar, Eis oder Sumpf.",
   "info.mgBeach": "Heller Ufersand.",
   "info.mgbBeach": "Neues Land entsteht als Strand: praktisch an den Küsten.",
   "info.mgOutJpeg": "Kleinere Datei mit leichtem Detailverlust.",

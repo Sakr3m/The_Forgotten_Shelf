@@ -56,6 +56,8 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   // apre e chiude i menu; choose(strumento, valore) e current(strumento) li dà editor.js
   // i biomi tra cui scegliere nel menu di "Aggiungi terra": [bioma, chiave del nome, pennello da cui prendere il disegno]
+  // e l'acqua tra cui scegliere in "Aggiungi mare" (gli stessi colori del suo pennello)
+  M.SEAS = ["w_sea", "w_deep", "w_clear", "w_ice", "w_murk"];
   M.BIOMES = [["meadow", "meadow"], ["woodland", "woodland"], ["sand", "sand"], ["beach", "beach"], ["arid", "arid"], ["snow", "snow"]];
 
   // queste scelte non stanno in un menu ma nel pannello di fronte allo strumento (rail-panels.js)
@@ -67,11 +69,10 @@ window.TFS_MAP = window.TFS_MAP || {};
     Object.keys(DOCKED).forEach(function (tool) {
       var menu = document.getElementById("mg-v-" + tool);
       menu.setAttribute("role", "radiogroup");
-      var biomes = tool !== "land" ? [] : M.BIOMES.map(function (b) {
-        return [b[0], b[1], "", "biome"];
-      });
+      var biomes = tool === "land" ? M.BIOMES.map(function (b) { return [b[0], b[1], "", "biome"]; })
+        : tool === "sea" ? M.SEAS.map(function (k) { return [k, k, "", "water"]; }) : [];
       M.VARIANTS[tool].concat(biomes).forEach(function (v) {
-        var set = v[3] || tool; // la forma della costa o il bioma
+        var set = v[3] || tool; // la forma della costa, il bioma della terra o l'acqua del mare
         var b = menu.appendChild(document.createElement("button"));
         b.type = "button";
         b.className = "mg__pal";
@@ -80,7 +81,7 @@ window.TFS_MAP = window.TFS_MAP || {};
         b.setAttribute("data-var", set + ":" + v[0]);
         b.setAttribute("data-set", set);
         b.setAttribute("data-i18n-label", "mg." + v[1]);
-        b.innerHTML = (M.iconFor(set, v[0]) || '<svg viewBox="0 0 24 24" aria-hidden="true">' + v[2] + '</svg>') + '<span class="mg__lbl" aria-hidden="true"></span>';
+        b.innerHTML = ((set === "water" ? M.iconFor(v[0], "") : M.iconFor(set, v[0])) || '<svg viewBox="0 0 24 24" aria-hidden="true">' + v[2] + '</svg>') + '<span class="mg__lbl" aria-hidden="true"></span>';
         b.addEventListener("click", function (e) {
           e.stopPropagation();
           api.choose(tool, v[0], set);

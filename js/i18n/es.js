@@ -690,6 +690,7 @@ window.TFS_I18N.strings["es"] = {
   "info.mgRoadCart": "Tierra batida con los surcos de los carros.",
   "info.mgBiomeGround": "Con qué pintar la tierra: prado, bosque, nieve, arena, playa o tierra árida.",
   "info.mgBiomeWater": "Con qué pintar el agua: mar, profundo, cristalino, hielo o pantano.",
+  "info.mgBiomeSea": "El agua del mar nuevo: mar, profunda, cristalina, hielo o pantano.",
   "info.mgBeach": "Arena clara de orilla.",
   "info.mgbBeach": "La tierra nueva nace como playa: útil en las costas.",
   "info.mgOutJpeg": "Archivo más ligero, con una ligera pérdida de detalle.",

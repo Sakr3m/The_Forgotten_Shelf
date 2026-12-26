@@ -23,13 +23,14 @@
     chosen = chosen.filter(function (o) { return (isOrn(o) ? ornaments(w).indexOf(o) >= 0 : isPath(o) ? w.rivers.indexOf(o) >= 0 || w.roads.indexOf(o) >= 0 : isLabel(o) ? w.labels.indexOf(o) >= 0 : w.stamps.indexOf(o) >= 0); });
   }
 
+  var probe = null;
   // quanto è grande davvero il disegno di un elemento: si disegna una volta da parte e si guardano i pixel
   function shape(s) {
     var key = s.t + ":" + (s.k || "") + ":" + s.v % 15;
     if (sizes[key]) return sizes[key];
-    var c = document.createElement("canvas");
-    c.width = c.height = 200;
-    var g = c.getContext("2d");
+    if (!probe) { probe = document.createElement("canvas"); probe.width = probe.height = 200; }
+    var g = probe.getContext("2d", { willReadFrequently: true }); // si legge subito: resta in memoria, senza passare dalla scheda grafica
+    g.clearRect(0, 0, 200, 200);
     var one = { t: s.t, x: 100, y: 120, s: 1, v: s.v, k: s.k };
     if (!M.drawThing(g, one)) M.drawStamp(g, M.STYLES.ink, one);
     var d = g.getImageData(0, 0, 200, 200).data, x1 = 200, y1 = 200, x2 = 0, y2 = 0;

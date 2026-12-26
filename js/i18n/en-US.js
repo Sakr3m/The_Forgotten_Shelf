@@ -691,6 +691,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.mgRoadCart": "Beaten earth with the ruts left by carts.",
   "info.mgBiomeGround": "What to paint the land with: meadow, woodland, snow, sand, beach or dry earth.",
   "info.mgBiomeWater": "What to paint the water with: sea, deep, clear, ice or swamp.",
+  "info.mgBiomeSea": "The water of the new sea: sea, deep, clear, ice or swamp.",
   "info.mgBeach": "Pale shore sand.",
   "info.mgbBeach": "New land starts as beach: handy along the shores.",
   "info.mgOutJpeg": "A lighter file, with a slight loss of detail.",

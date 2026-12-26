@@ -4,7 +4,7 @@
 (function (M) {
   "use strict";
   var TINT = [null, [190, 52, 44], [52, 92, 190], [222, 172, 40], [58, 140, 66], [128, 66, 166], [224, 112, 36], [30, 156, 160], [212, 84, 140], [124, 84, 48], [112, 122, 138]];
-  var cache = { world: null, rev: -1, seen: -1, canvas: null };
+  var cache = { world: null, rev: -1, seen: -1, canvas: null }, pad = null;
 
   function ensure(w) { if (!w.realm) w.realm = new Uint8Array(w.h.length); }
   function touched(w) { w.realmRev = (w.realmRev || 0) + 1; }
@@ -181,60 +181,70 @@
     if (M.stroking && cache.world === w && cache.seen === seen && cache.canvas) return g.drawImage(cache.canvas, 0, 0);
     if (cache.world !== w || cache.rev !== rev || cache.seen !== seen) {
       cache.world = w; cache.rev = rev; cache.seen = seen;
-      var C = M.CELL, cols = w.cols, rows = w.rows;
-      var small = document.createElement("canvas");
-      small.width = cols; small.height = rows;
-      var sg = small.getContext("2d"), img = sg.createImageData(cols, rows), any = false;
-      function at(i) { return w.h[i] >= M.SEA ? w.realm[i] : 0; }
+      var C = M.CELL, cols = w.cols, rows = w.rows, W = cols + 1;
+      // gli appunti si tengono da un giro all'altro (stessa griglia): mentre si dipinge si ricalcola a ogni movimento
+      if (!pad || pad.n !== cols * rows) {
+        var small = document.createElement("canvas");
+        small.width = cols; small.height = rows;
+        var V = W * rows;
+        pad = { n: cols * rows, small: small, img: small.getContext("2d").createImageData(cols, rows), deg: new Uint8Array(V), near: new Int32Array(V * 4),
+          x: new Float32Array(V), y: new Float32Array(V), nx: new Float32Array(V), ny: new Float32Array(V) };
+      }
+      var img = pad.img, data = img.data, any = false, land = w.h, SEA = M.SEA, realm = w.realm;
+      data.fill(0);
+      function at(i) { return land[i] >= SEA ? realm[i] : 0; }
       for (var i = 0; i < cols * rows; i++) {
         var v = at(i);
         if (!v) continue;
         any = true;
-        img.data.set([TINT[v][0], TINT[v][1], TINT[v][2], 78], i * 4);
+        var o = i * 4, tint = TINT[v];
+        data[o] = tint[0]; data[o + 1] = tint[1]; data[o + 2] = tint[2]; data[o + 3] = 78;
       }
       if (!any) { cache.canvas = null; return; }
-      sg.putImageData(img, 0, 0);
+      pad.small.getContext("2d").putImageData(img, 0, 0);
       var out = cache.canvas || document.createElement("canvas");
-      out.width = w.W; out.height = w.H;
+      if (out.width !== w.W || out.height !== w.H) { out.width = w.W; out.height = w.H; }
       var og = out.getContext("2d");
+      og.clearRect(0, 0, w.W, w.H);
       og.imageSmoothingEnabled = true;
-      og.drawImage(small, -C / 2, -C / 2, cols * C, rows * C);
+      og.drawImage(pad.small, -C / 2, -C / 2, cols * C, rows * C);
       // i tratti di confine tra una cella e l'altra, raccolti con i loro estremi
-      var edges = [], near = new Map(), W = cols + 1;
+      var edges = [], points = [], deg = pad.deg, near = pad.near;
+      deg.fill(0);
       function link(a1, b1) {
-        if (!near.has(a1)) near.set(a1, []);
-        near.get(a1).push(b1);
+        if (!deg[a1]) points.push(a1);
+        near[a1 * 4 + deg[a1]++] = b1;
       }
-      function edge(v1, v2, n) { edges.push([v1, v2, n]); link(v1, v2); link(v2, v1); }
+      function edge(v1, v2, n) { edges.push(v1, v2, n); link(v1, v2); link(v2, v1); }
       for (var y = 0; y < rows - 1; y++) {
         for (var x = 0; x < cols - 1; x++) {
           i = y * cols + x;
           var a = at(i), right = at(i + 1), down = at(i + cols);
           // si traccia solo dove si toccano due terre (la costa fa già da confine)
-          if (a !== right && w.h[i] >= M.SEA && w.h[i + 1] >= M.SEA) edge(y * W + x + 1, (y + 1) * W + x + 1, a || right);
-          if (a !== down && w.h[i] >= M.SEA && w.h[i + cols] >= M.SEA) edge((y + 1) * W + x, (y + 1) * W + x + 1, a || down);
+          if (a !== right && land[i] >= SEA && land[i + 1] >= SEA) edge(y * W + x + 1, (y + 1) * W + x + 1, a || right);
+          if (a !== down && land[i] >= SEA && land[i + cols] >= SEA) edge((y + 1) * W + x, (y + 1) * W + x + 1, a || down);
         }
       }
       // le scalette si addolciscono: ogni spigolo va verso la media dei suoi vicini, più volte
-      var spot = new Map();
-      near.forEach(function (_, v) { spot.set(v, [(v % W - 0.5) * C, (Math.floor(v / W) - 0.5) * C]); });
+      var px = pad.x, py = pad.y, nx = pad.nx, ny = pad.ny, j, p;
+      for (j = 0; j < points.length; j++) { p = points[j]; px[p] = (p % W - 0.5) * C; py[p] = (Math.floor(p / W) - 0.5) * C; }
       for (var round = 0; round < 6; round++) {
-        var next = new Map();
-        near.forEach(function (list, v) {
-          var p = spot.get(v);
-          if (list.length < 2) return next.set(v, p);
+        for (j = 0; j < points.length; j++) {
+          p = points[j];
+          var d = deg[p];
+          if (d < 2) { nx[p] = px[p]; ny[p] = py[p]; continue; }
           var sx = 0, sy = 0;
-          list.forEach(function (n) { var q = spot.get(n); sx += q[0]; sy += q[1]; });
-          next.set(v, [p[0] * 0.4 + sx / list.length * 0.6, p[1] * 0.4 + sy / list.length * 0.6]);
-        });
-        spot = next;
+          for (var m = 0; m < d; m++) { var q = near[p * 4 + m]; sx += px[q]; sy += py[q]; }
+          nx[p] = px[p] * 0.4 + sx / d * 0.6;
+          ny[p] = py[p] * 0.4 + sy / d * 0.6;
+        }
+        var tx = px, ty = py; px = nx; py = ny; nx = tx; ny = ty;
       }
       var borders = TINT.map(function (t) { return t && new Path2D(); });
-      edges.forEach(function (e) {
-        var p = spot.get(e[0]), q = spot.get(e[1]);
-        borders[e[2]].moveTo(p[0], p[1]);
-        borders[e[2]].lineTo(q[0], q[1]);
-      });
+      for (j = 0; j < edges.length; j += 3) {
+        borders[edges[j + 2]].moveTo(px[edges[j]], py[edges[j]]);
+        borders[edges[j + 2]].lineTo(px[edges[j + 1]], py[edges[j + 1]]);
+      }
       og.lineCap = "round";
       og.lineJoin = "round";
       og.strokeStyle = "rgba(40,20,10,0.75)";
