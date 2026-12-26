@@ -695,6 +695,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
   /* il pallino rimasto da solo nella fila di due qui ha posto accanto agli altri; al centro resta solo chi è davvero l'unico */
   .mg__level > .mg__pal:nth-last-child(2):nth-child(odd), .mg__level > .mg__bwrap:nth-last-child(2):nth-child(odd) { grid-column: auto; }
   .mg__level > .mg__bwrap:nth-last-child(2):first-child { grid-column: 1 / -1; }
+  .mg__level > .mg__bwrap:nth-last-child(2):nth-child(3n + 1):not(:first-child) { grid-column: 2; }
   /* le colonne della prima schermata sono più alte della finestra: sul banco non devono spuntare sotto la cornice */
   .mg.is-entered.is-editing .mg__opts { visibility: hidden; }
   /* anche la scheda di Seleziona: tre per riga, così resta tra le due righe sottili */

@@ -218,6 +218,33 @@
         var tx = cx + (r() - 0.5) * 330, ty = cy + (r() - 0.5) * 250;
         poly([[tx - 18, ty + 12], [tx, ty - 18], [tx + 18, ty + 12]], r() < 0.3 ? "#8a3a28" : "#e6d5ac", "#4a3018");
       }
+    } else if (type === "tumulus") {
+      disc(cx, cy, 135, "#6f8a3c"); disc(cx - 14, cy - 14, 92, "#8aa24c");
+      g.fillStyle = "#c4af88"; g.fillRect(cx - 26, cy + 80, 52, 70);
+      g.fillStyle = "#231a10"; g.fillRect(cx - 14, cy + 96, 28, 54);
+    } else if (type === "obelisk" || type === "colossus") {
+      disc(cx, cy, 120, "#d9cba6"); disc(cx, cy, 84, "#cbbb95");
+      if (type === "obelisk") {
+        poly([[cx - 30, cy], [cx, cy - 30], [cx + 30, cy], [cx, cy + 30]], "#efe4c8", "#4a3a24", 4);
+      } else {
+        g.fillStyle = "#8d7a5c"; g.fillRect(cx - 46, cy - 38, 92, 76);
+        disc(cx, cy, 30, "#d8cba8");
+        g.fillStyle = "#f4ecd8"; g.fillRect(cx - 5, cy, 10, 70);
+      }
+    } else if (type === "sacredtree") {
+      disc(cx, cy, 125, "#cbbb95");
+      for (n = 0; n < 30; n++) { a = r() * 6.283; disc(cx + Math.cos(a) * r() * 80, cy + Math.sin(a) * r() * 70, 22 + r() * 24, ["#2c4a1c", "#486b24", "#668730"][n % 3]); }
+      disc(cx, cy, 14, "#ffe9a0");
+    } else if (type === "dragon") {
+      g.strokeStyle = "#efe6cc"; g.lineCap = "round";
+      g.lineWidth = 9;
+      for (n = 0; n < 7; n++) { g.beginPath(); g.ellipse(cx - 120 + n * 32, cy, 12, 66 - Math.abs(n - 3) * 9, 0, 0, 7); g.stroke(); }
+      g.lineWidth = 14; g.beginPath(); g.moveTo(cx - 175, cy + 30); g.quadraticCurveTo(cx - 130, cy - 8, cx - 90, cy); g.lineTo(cx + 105, cy); g.stroke();
+      poly([[cx + 100, cy - 34], [cx + 188, cy], [cx + 100, cy + 34]], "#efe6cc", "#4a3a24", 4);
+      disc(cx + 128, cy - 12, 8, "#2a1c10"); disc(cx + 128, cy + 12, 8, "#2a1c10");
+    } else if (type === "crater") {
+      disc(cx, cy, 145, "#a98f66"); disc(cx, cy, 118, "#6b5336"); disc(cx, cy, 86, "#2a1c10");
+      disc(cx, cy, 40, "#4fbfb0"); disc(cx, cy, 24, "#33303a");
     } else if (type === "stones") {
       for (n = 0; n < 12; n++) disc(cx + Math.cos(n / 12 * 6.283) * 110, cy + Math.sin(n / 12 * 6.283) * 100, 15, "#8f8a80");
     } else {

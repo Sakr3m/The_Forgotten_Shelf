@@ -3,7 +3,7 @@
 
 (function (M) {
   "use strict";
-  var ORDER = ["city", "castle", "village", "port", "tower", "temple", "ruins", "lighthouse", "mine", "cave", "camp", "mill", "mountain", "volcano", "seavolcano", "forest", "swamp", "bridge", "stones"];
+  var ORDER = ["city", "castle", "village", "port", "tower", "temple", "ruins", "lighthouse", "mine", "cave", "camp", "mill", "mountain", "volcano", "seavolcano", "forest", "swamp", "bridge", "stones", "tumulus", "obelisk", "colossus", "sacredtree", "dragon", "crater"];
 
   function text(key) { return (window.TFS_T && window.TFS_T(key)) || key; }
   function font(s, w) { return (w || 700) + " " + s + "px 'Cormorant Garamond', serif"; }

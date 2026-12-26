@@ -267,6 +267,78 @@ window.TFS_MAP = window.TFS_MAP || {};
       stone(12, 6, 14);
       lines(g, [[-3, -1, 3, -1]]);
     },
+    tumulus: function (g, c) {
+      g.beginPath();
+      g.moveTo(-27, 4);
+      g.bezierCurveTo(-20, -26, 20, -26, 27, 4);
+      g.closePath();
+      g.fillStyle = c.leaf;
+      g.fill();
+      g.stroke();
+      poly(g, [-9, 4, -9, -9, 9, -9, 9, 4], c.fill, c.ink);
+      poly(g, [-5, 4, -5, -5, 5, -5, 5, 4], c.ink, null);
+      poly(g, [-11, -9, 11, -9, 11, -12, -11, -12], c.fill, c.ink);
+    },
+    obelisk: function (g, c) {
+      poly(g, [-11, 4, -11, 0, 11, 0, 11, 4], c.fill, c.ink);
+      poly(g, [-6, 0, -3.5, -34, 0, -41, 3.5, -34, 6, 0], c.fill, c.ink);
+      poly(g, [0, -41, 3.5, -34, 6, 0, 0, 0], c.shade, null);
+      lines(g, [[-3.5, -34, 3.5, -34], [0, -28, 0, -23], [-2, -18, 2, -18], [0, -13, 0, -8]]);
+    },
+    colossus: function (g, c) {
+      poly(g, [-14, 4, -14, -4, 14, -4, 14, 4], c.fill, c.ink);
+      poly(g, [-7, -4, -6, -22, -9, -35, 9, -35, 6, -22, 7, -4, 2, -4, 0, -16, -2, -4], c.fill, c.ink);
+      poly(g, [2, -35, 9, -35, 6, -22, 7, -4, 2, -4], c.shade, null);
+      g.beginPath();
+      g.arc(0, -41, 5, 0, Math.PI * 2);
+      g.fillStyle = c.fill;
+      g.fill();
+      g.stroke();
+      poly(g, [-1, -46, -4, -53, 4, -52, 7, -44], c.roof, c.ink);
+      // lancia in pugno e scudo al braccio
+      lines(g, [[-15, -4, -15, -55], [-9, -33, -15, -28]]);
+      poly(g, [-18, -53, -15, -62, -12, -53], c.fill, c.ink);
+      g.beginPath();
+      g.ellipse(11, -24, 7, 9, 0, 0, Math.PI * 2);
+      g.fillStyle = c.fill;
+      g.fill();
+      g.stroke();
+    },
+    sacredtree: function (g, c) {
+      poly(g, [-14, 4, -6, 0, -5, -18, 5, -18, 6, 0, 14, 4, 4, 2, 0, 5, -4, 2], c.fill, c.ink);
+      [[-17, -23, 12], [17, -23, 12], [-9, -37, 13], [10, -37, 13], [0, -27, 15]].forEach(function (q) {
+        g.beginPath();
+        g.arc(q[0], q[1], q[2], 0, Math.PI * 2);
+        g.fillStyle = c.leaf;
+        g.fill();
+        g.stroke();
+      });
+      lines(g, [[0, -10, 0, -24], [0, -18, -7, -26], [0, -18, 7, -26]]);
+    },
+    dragon: function (g, c) {
+      // costole, colonna e cranio con le corna
+      lines(g, [[-30, -2, -18, -14, -4, -17, 8, -12], [-24, -8, -28, 5], [-17, -14, -20, 7], [-9, -16, -11, 8], [-1, -16, -2, 7], [-13, -15, -5, 5]]);
+      poly(g, [8, -12, 14, -20, 23, -19, 33, -6, 30, -2, 20, -4, 12, -3], c.fill, c.ink);
+      poly(g, [14, 0, 30, 2, 24, 6, 15, 4], c.fill, c.ink);
+      lines(g, [[14, -20, 6, -30], [20, -20, 17, -33], [23, -4, 23, 0], [27, -3, 27, 1]]);
+      g.beginPath();
+      g.arc(18, -12, 2.6, 0, Math.PI * 2);
+      g.fillStyle = c.ink;
+      g.fill();
+    },
+    crater: function (g, c) {
+      function ring(rx, ry, y, fill) {
+        g.beginPath();
+        g.ellipse(0, y, rx, ry, 0, 0, Math.PI * 2);
+        g.fillStyle = fill;
+        g.fill();
+        g.stroke();
+      }
+      ring(29, 14, -4, c.fill);
+      ring(20, 9, -5, c.shade);
+      poly(g, [-7, -3, -4, -11, 3, -12, 8, -6, 4, -2], c.ink, c.ink);
+      lines(g, [[-35, -6, -29, -5], [35, -6, 29, -5], [-24, 8, -20, 5], [24, 8, 20, 5], [-2, -16, -5, -24], [6, -15, 10, -22]]);
+    },
     serpent: function (g, c, v, kind) {
       function eye(x, y) { g.beginPath(); g.arc(x, y, 1.3, 0, Math.PI * 2); g.fillStyle = c.ink; g.fill(); }
       function body(path) { g.beginPath(); path(); g.closePath(); g.fillStyle = c.fill; g.fill(); g.stroke(); }
@@ -320,7 +392,7 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   M.STAMPS = Object.keys(draw);
   // gli elementi naturali stanno in un pannello, quelli fatti dall'uomo nell'altro (i ponti stanno nelle reti di collegamento)
-  M.NATURAL = { mountain: true, hill: true, volcano: true, seavolcano: true, forest: true, tree: true, swamp: true, serpent: true, cave: true, mine: true, dunes: true };
+  M.NATURAL = { mountain: true, hill: true, volcano: true, seavolcano: true, forest: true, tree: true, swamp: true, serpent: true, cave: true, mine: true, dunes: true, sacredtree: true, dragon: true, crater: true };
   M.AFLOAT = { ship: true, bridge: true, port: true, serpent: true, seavolcano: true }; // possono stare sull'acqua
   M.SEA_ONLY = { ship: true, serpent: true, seavolcano: true };   // stanno solo in mare: se sotto arriva la terra spariscono
   M.COASTAL = { bridge: true, port: true };     // restano dove sono anche se la costa cambia

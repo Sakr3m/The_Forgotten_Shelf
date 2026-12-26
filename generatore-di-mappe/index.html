@@ -12,19 +12,19 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261231mappe12">
-  <link rel="stylesheet" href="../css/base.css?v=20261231mappe12">
-  <link rel="stylesheet" href="../css/home.css?v=20261231mappe12">
-  <link rel="stylesheet" href="../css/lang.css?v=20261231mappe12">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261231mappe12">
-  <link rel="stylesheet" href="../css/info.css?v=20261231mappe12">
-  <link rel="stylesheet" href="../css/size-bar.css?v=20261231mappe12">
-  <link rel="stylesheet" href="../css/footer.css?v=20261231mappe12">
-  <link rel="stylesheet" href="../css/music.css?v=20261231mappe12">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261231mappe12">
-  <link rel="stylesheet" href="../css/steam.css?v=20261231mappe12">
-  <link rel="stylesheet" href="../css/bench.css?v=20261231mappe12">
-  <link rel="stylesheet" href="style.css?v=20261231mappe12">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261231mappe13">
+  <link rel="stylesheet" href="../css/base.css?v=20261231mappe13">
+  <link rel="stylesheet" href="../css/home.css?v=20261231mappe13">
+  <link rel="stylesheet" href="../css/lang.css?v=20261231mappe13">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261231mappe13">
+  <link rel="stylesheet" href="../css/info.css?v=20261231mappe13">
+  <link rel="stylesheet" href="../css/size-bar.css?v=20261231mappe13">
+  <link rel="stylesheet" href="../css/footer.css?v=20261231mappe13">
+  <link rel="stylesheet" href="../css/music.css?v=20261231mappe13">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261231mappe13">
+  <link rel="stylesheet" href="../css/steam.css?v=20261231mappe13">
+  <link rel="stylesheet" href="../css/bench.css?v=20261231mappe13">
+  <link rel="stylesheet" href="style.css?v=20261231mappe13">
 </head>
 <body data-shell="game" data-theme="pure">
   <!-- il colore scelto in Personalizzazione, subito, prima che la pagina si disegni (senza data-theme vale l'oro) -->
@@ -36,7 +36,7 @@
       else if (tfsColor === "ivory") document.body.setAttribute("data-theme", "white");
     } catch (e) { /* niente */ }
   </script>
-  <script src="../js/shell.js?v=20261231mappe12"></script>
+  <script src="../js/shell.js?v=20261231mappe13"></script>
 
   <main class="scene page mg" id="page">
     <!-- Benvenuto: il titolo della pagina (anche titolo della scheda del browser, js/page.js; sulla pagina si vede scritto dalle rune) e il solito "Clicca per entrare" -->
@@ -323,6 +323,12 @@
           <button class="mg__pal mg__petal" type="button" data-value="mine" data-i18n-label="mg.mine" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4c5-2 11 0 16 6M13 6L4 20M2 20h20M15 20v-6h6v6"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="dunes" data-i18n-label="mg.dunes" style="--x:35;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c4-1 7-7 9-7s3 5 7 7M7 20c4-1 6-6 9-6s4 5 6 6"/></svg></button>
         </div>
+        <div class="mg__bwrap" data-opt="tool" role="group">
+          <button class="mg__pal" type="button" id="mg-cat-wonders" data-i18n-label="mg.cat.places" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM12 7a2 2 0 1 0 .1 0"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="sacredtree" data-i18n-label="mg.sacredtree" style="--x:35;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 1 5 4 4 4 0 0 1-1 8H8a4 4 0 0 1-1-8 5 5 0 0 1 5-4M12 9v12M12 14l-3-3M12 14l3-3M8 21l4-3 4 3"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="crater" data-i18n-label="mg.crater" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14c0-3 4.500-5 10-5s10 2 10 5-4.500 5-10 5-10-2-10-5zM8 14l2-3 4 .5 2 3zM12 6V3M7 7L5 4M17 7l2-3"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="dragon" data-i18n-label="mg.dragon" style="--x:35;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-6 8-8 12-6l2-4 4 4v4l-5 1M6 14v6M9.500 12v7M13 11v7M16 7l-2-4M19 9l1-5"/></svg></button>
+        </div>
         <div class="mg__bwrap" data-opt="size" role="radiogroup">
           <button class="mg__pal" type="button" id="mg-esize" data-i18n-label="mg.size" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="2"/><circle cx="14" cy="10" r="6"/></svg></button>
           <button class="mg__pal mg__petal" type="button" role="radio" data-value="s" data-i18n-label="mg.size.s" style="--x:5;--y:65"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></button>
@@ -349,16 +355,19 @@
         </div>
         <div class="mg__bwrap" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-cat-works" data-i18n-label="mg.cat.works" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l1-9h4l1 9M7 21h10M12 10L5 3M12 10l7-7M12 10l-5 5M12 10l5 5"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="tower" data-i18n-label="mg.tower" style="--x:55;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V9h8v11M6 9l6-6 6 6zM4 20h16"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="tower" data-i18n-label="mg.tower" style="--x:55;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V9h8v11M6 9l6-6 6 6zM4 20h16"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="mill" data-i18n-label="mg.mill" style="--x:5;--y:65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l1-10h4l1 10zM5 4l14 12M19 4L5 16"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="lighthouse" data-i18n-label="mg.lighthouse" style="--x:5;--y:-65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l1-12h4l1 12zM10 9V6l2-2 2 2v3M6 6H3M18 6h3"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="belltower" data-i18n-label="mg.belltower" style="--x:55;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V10l4-4 4 4v11zM10 6V2M8 4h4M14 21v-7h6v7"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="lighthouse" data-i18n-label="mg.lighthouse" style="--x:55;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l1-12h4l1 12zM10 9V6l2-2 2 2v3M6 6H3M18 6h3"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="belltower" data-i18n-label="mg.belltower" style="--x:5;--y:-65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V10l4-4 4 4v11zM10 6V2M8 4h4M14 21v-7h6v7"/></svg></button>
         </div>
         <div class="mg__bwrap" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-cat-places" data-i18n-label="mg.cat.places" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM12 7a2 2 0 1 0 .1 0"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="temple" data-i18n-label="mg.temple" style="--x:35;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20v-9M10 20v-9M14 20v-9M19 20v-9M3 11h18L12 4z"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="ruins" data-i18n-label="mg.ruins" style="--x:35;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V7l2 2 2-3v14M15 20V5h4v15M13 5h8M3 20h18"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="stones" data-i18n-label="mg.stones" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19v-7l2-2 2 2v7zM10 15V7l2-2 2 2v8zM17 19v-7l2-2 2 2v7z"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="temple" data-i18n-label="mg.temple" style="--x:70;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20v-9M10 20v-9M14 20v-9M19 20v-9M3 11h18L12 4z"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="ruins" data-i18n-label="mg.ruins" style="--x:-25;--y:70"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V7l2 2 2-3v14M15 20V5h4v15M13 5h8M3 20h18"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="stones" data-i18n-label="mg.stones" style="--x:70;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19v-7l2-2 2 2v7zM10 15V7l2-2 2 2v8zM17 19v-7l2-2 2 2v7z"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="tumulus" data-i18n-label="mg.tumulus" style="--x:30;--y:70"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19c2-9 6-13 10-13s8 4 10 13zM9 19v-5h6v5"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="obelisk" data-i18n-label="mg.obelisk" style="--x:30;--y:-70"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19l1.500-13L12 3l1.500 3L15 19zM6 21h12M6 19h12"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="colossus" data-i18n-label="mg.colossus" style="--x:-25;--y:-70"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21h12M8 21l1-7-1-5h6l-1 5 1 7M11 6.500a2 2 0 1 0-.1 0M11 2.500V2M4 21V3M2.500 5L4 2l1.500 3M17 9.500a3 4 0 1 0 .1 0"/></svg></button>
         </div>
         <div class="mg__bwrap" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-cat-boats" data-i18n-label="mg.cat.boats" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-3 5H6zM12 15V3M13 4l6 8h-6M11 6l-5 7h5"/></svg></button>
@@ -452,55 +461,55 @@
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261231mappe12"></script>
-  <script src="../js/transition.js?v=20261231mappe12"></script>
-  <script src="../js/i18n.js?v=20261231mappe12"></script>
-  <script src="../js/lang.js?v=20261231mappe12"></script>
-  <script src="../js/config.js?v=20261231mappe12"></script>
-  <script src="../js/device.js?v=20261231mappe12"></script>
-  <script src="../js/page.js?v=20261231mappe12"></script>
-  <script src="../js/fan-veil.js?v=20261231mappe12"></script>
-  <script src="../js/round-links.js?v=20261231mappe12"></script>
-  <script src="../js/music.js?v=20261231mappe12"></script>
-  <script src="../js/overlay.js?v=20261231mappe12"></script>
-  <script src="../js/timeline.js?v=20261231mappe12"></script>
-  <script src="../js/steam.js?v=20261231mappe12"></script>
-  <script src="../js/size-bar.js?v=20261231mappe12"></script>
-  <script src="../js/store.js?v=20261231mappe12"></script>
-  <script src="biomes.js?v=20261231mappe12"></script>
-  <script src="terrain.js?v=20261231mappe12"></script>
-  <script src="stamps.js?v=20261231mappe12"></script>
-  <script src="layers.js?v=20261231mappe12"></script>
-  <script src="region.js?v=20261231mappe12"></script>
-  <script src="town.js?v=20261231mappe12"></script>
-  <script src="fonts.js?v=20261231mappe12"></script>
-  <script src="render.js?v=20261231mappe12"></script>
-  <script src="painted.js?v=20261231mappe12"></script>
-  <script src="painted-stamps.js?v=20261231mappe12"></script>
-  <script src="brush.js?v=20261231mappe12"></script>
-  <script src="rivers.js?v=20261231mappe12"></script>
-  <script src="regions.js?v=20261231mappe12"></script>
-  <script src="lettering.js?v=20261231mappe12"></script>
-  <script src="decor.js?v=20261231mappe12"></script>
-  <script src="paths.js?v=20261231mappe12"></script>
-  <script src="roads.js?v=20261231mappe12"></script>
-  <script src="water.js?v=20261231mappe12"></script>
-  <script src="footprint.js?v=20261231mappe12"></script>
-  <script src="roadnet.js?v=20261231mappe12"></script>
-  <script src="variants.js?v=20261231mappe12"></script>
-  <script src="icons.js?v=20261231mappe12"></script>
-  <script src="editor.js?v=20261231mappe12"></script>
-  <script src="select.js?v=20261231mappe12"></script>
-  <script src="transform.js?v=20261231mappe12"></script>
-  <script src="looks.js?v=20261231mappe12"></script>
-  <script src="places.js?v=20261231mappe12"></script>
-  <script src="pages.js?v=20261231mappe12"></script>
-  <script src="rules.js?v=20261231mappe12"></script>
-  <script src="rail-panels.js?v=20261231mappe12"></script>
-  <script src="elements.js?v=20261231mappe12"></script>
-  <script src="rail-captions.js?v=20261231mappe12"></script>
-  <script src="intro.js?v=20261231mappe12"></script>
-  <script src="info-tips.js?v=20261231mappe12"></script>
-  <script src="../js/info.js?v=20261231mappe12"></script>
+  <script src="../js/fonts.js?v=20261231mappe13"></script>
+  <script src="../js/transition.js?v=20261231mappe13"></script>
+  <script src="../js/i18n.js?v=20261231mappe13"></script>
+  <script src="../js/lang.js?v=20261231mappe13"></script>
+  <script src="../js/config.js?v=20261231mappe13"></script>
+  <script src="../js/device.js?v=20261231mappe13"></script>
+  <script src="../js/page.js?v=20261231mappe13"></script>
+  <script src="../js/fan-veil.js?v=20261231mappe13"></script>
+  <script src="../js/round-links.js?v=20261231mappe13"></script>
+  <script src="../js/music.js?v=20261231mappe13"></script>
+  <script src="../js/overlay.js?v=20261231mappe13"></script>
+  <script src="../js/timeline.js?v=20261231mappe13"></script>
+  <script src="../js/steam.js?v=20261231mappe13"></script>
+  <script src="../js/size-bar.js?v=20261231mappe13"></script>
+  <script src="../js/store.js?v=20261231mappe13"></script>
+  <script src="biomes.js?v=20261231mappe13"></script>
+  <script src="terrain.js?v=20261231mappe13"></script>
+  <script src="stamps.js?v=20261231mappe13"></script>
+  <script src="layers.js?v=20261231mappe13"></script>
+  <script src="region.js?v=20261231mappe13"></script>
+  <script src="town.js?v=20261231mappe13"></script>
+  <script src="fonts.js?v=20261231mappe13"></script>
+  <script src="render.js?v=20261231mappe13"></script>
+  <script src="painted.js?v=20261231mappe13"></script>
+  <script src="painted-stamps.js?v=20261231mappe13"></script>
+  <script src="brush.js?v=20261231mappe13"></script>
+  <script src="rivers.js?v=20261231mappe13"></script>
+  <script src="regions.js?v=20261231mappe13"></script>
+  <script src="lettering.js?v=20261231mappe13"></script>
+  <script src="decor.js?v=20261231mappe13"></script>
+  <script src="paths.js?v=20261231mappe13"></script>
+  <script src="roads.js?v=20261231mappe13"></script>
+  <script src="water.js?v=20261231mappe13"></script>
+  <script src="footprint.js?v=20261231mappe13"></script>
+  <script src="roadnet.js?v=20261231mappe13"></script>
+  <script src="variants.js?v=20261231mappe13"></script>
+  <script src="icons.js?v=20261231mappe13"></script>
+  <script src="editor.js?v=20261231mappe13"></script>
+  <script src="select.js?v=20261231mappe13"></script>
+  <script src="transform.js?v=20261231mappe13"></script>
+  <script src="looks.js?v=20261231mappe13"></script>
+  <script src="places.js?v=20261231mappe13"></script>
+  <script src="pages.js?v=20261231mappe13"></script>
+  <script src="rules.js?v=20261231mappe13"></script>
+  <script src="rail-panels.js?v=20261231mappe13"></script>
+  <script src="elements.js?v=20261231mappe13"></script>
+  <script src="rail-captions.js?v=20261231mappe13"></script>
+  <script src="intro.js?v=20261231mappe13"></script>
+  <script src="info-tips.js?v=20261231mappe13"></script>
+  <script src="../js/info.js?v=20261231mappe13"></script>
 </body>
 </html>

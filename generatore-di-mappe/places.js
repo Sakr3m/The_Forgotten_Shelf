@@ -7,7 +7,7 @@
 
   var M = window.TFS_MAP, E = window.TFS_MAP_ED, S = window.TFS_MAP_SEL;
   var frame = document.getElementById("mg-frame"), canvas = E.canvas;
-  M.PLACES = ["city", "village", "castle", "tower", "belltower", "port", "temple", "lighthouse", "ruins", "cave", "mine", "camp", "stones", "mill"];
+  M.PLACES = ["city", "village", "castle", "tower", "belltower", "port", "temple", "lighthouse", "ruins", "cave", "mine", "camp", "stones", "mill", "tumulus", "obelisk", "colossus", "sacredtree", "dragon", "crater"];
   function isPlace(o) { return o && typeof o.t === "string" && M.PLACES.indexOf(o.t) >= 0; }
 
   function el(tag, cls, parent) {
