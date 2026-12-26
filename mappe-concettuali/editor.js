@@ -66,6 +66,10 @@
     else if (key === "h") E.setTool("move");
     else if (key === "n") E.setTool("shape");
     else if (key === "l") E.setTool("line");
+    else if (key === "r" && one.length) { E.selectBranch(); E.refresh(); }
+    else if (key === "0") E.center();
+    else if (key === "+") E.zoomBy(1.25);
+    else if (key === "-") E.zoomBy(1 / 1.25);
   });
   document.addEventListener("keyup", function (e) { if (e.key === " ") E.space = false; });
   window.addEventListener("blur", function () { E.space = false; E.pointers = {}; E.penDown = false; E.pinch = null; });

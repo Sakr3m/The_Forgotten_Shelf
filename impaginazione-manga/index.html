@@ -12,22 +12,22 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261231agenda4">
-  <link rel="stylesheet" href="../css/base.css?v=20261231agenda4">
-  <link rel="stylesheet" href="../css/home.css?v=20261231agenda4">
-  <link rel="stylesheet" href="../css/lang.css?v=20261231agenda4">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261231agenda4">
-  <link rel="stylesheet" href="../css/info.css?v=20261231agenda4">
-  <link rel="stylesheet" href="../css/footer.css?v=20261231agenda4">
-  <link rel="stylesheet" href="../css/music.css?v=20261231agenda4">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261231agenda4">
-  <link rel="stylesheet" href="../css/steam.css?v=20261231agenda4">
-  <link rel="stylesheet" href="style.css?v=20261231agenda4">
-  <link rel="stylesheet" href="../css/size-bar.css?v=20261231agenda4">
-  <link rel="stylesheet" href="bench.css?v=20261231agenda4">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261231banchi4">
+  <link rel="stylesheet" href="../css/base.css?v=20261231banchi4">
+  <link rel="stylesheet" href="../css/home.css?v=20261231banchi4">
+  <link rel="stylesheet" href="../css/lang.css?v=20261231banchi4">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261231banchi4">
+  <link rel="stylesheet" href="../css/info.css?v=20261231banchi4">
+  <link rel="stylesheet" href="../css/footer.css?v=20261231banchi4">
+  <link rel="stylesheet" href="../css/music.css?v=20261231banchi4">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261231banchi4">
+  <link rel="stylesheet" href="../css/steam.css?v=20261231banchi4">
+  <link rel="stylesheet" href="style.css?v=20261231banchi4">
+  <link rel="stylesheet" href="../css/size-bar.css?v=20261231banchi4">
+  <link rel="stylesheet" href="bench.css?v=20261231banchi4">
 </head>
 <body data-shell="game" data-theme="pure">
-  <script src="../js/shell.js?v=20261231agenda4"></script>
+  <script src="../js/shell.js?v=20261231banchi4"></script>
 
   <main class="scene page im" id="page">
     <!-- Benvenuto: titolo dentro una vignetta, si entra con un clic -->
@@ -228,6 +228,8 @@
       <div class="im__group">
         <div class="im__row"><button class="im__pal" type="button" data-act="addtail" data-i18n-label="mm.addTail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 2 9 6s-4 6-9 6l-6 5 1-6c-3-1-4-3-4-5 0-4 4-6 9-6zM12 7v6M9 10h6"/></svg></button><button class="im__pal" type="button" data-act="deltail" data-i18n-label="mm.delTail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 2 9 6s-4 6-9 6l-6 5 1-6c-3-1-4-3-4-5 0-4 4-6 9-6zM9 10h6"/></svg></button><button class="im__pal" type="button" data-act="join" data-i18n-label="mm.join"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a6 6 0 1 0 4 10.500A6 6 0 1 0 13 8.500 6 6 0 0 0 9 4z"/></svg></button><button class="im__pal" type="button" data-act="vert" data-i18n-label="mm.vertical"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v10M5 17l3 3 3-3"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
+        <div class="im__row"><button class="im__pal" type="button" data-act="front" data-i18n-label="mm.front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 9V4H4v11h5"/><path d="M9 9h11v11H9z" fill="currentColor"/></svg></button><button class="im__pal" type="button" data-act="back" data-i18n-label="mm.back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 9h5v11H9v-5"/><path d="M4 4h11v11H4z" fill="currentColor"/></svg></button></div>
+        <p class="im__name" aria-hidden="true"></p>
       </div>
 <label class="im__slide" data-slide="im-s-rot"><span class="im__slidename" data-i18n="mm.rotate"></span><input class="sizebar__range" id="im-s-rot" type="range" min="-180" max="180" step="5" value="0" data-i18n-label="mm.rotate"></label>
 <label class="im__slide" data-slide="im-s-lead"><span class="im__slidename" data-i18n="mm.lead"></span><input class="sizebar__range" id="im-s-lead" type="range" min="90" max="180" step="5" value="115" data-i18n-label="mm.lead"></label>
@@ -243,7 +245,7 @@
       <div class="im__ctx" data-ctx="page" hidden>
       <p class="im__title" data-i18n="mm.page"></p>
       <div class="im__group">
-        <div class="im__row"><button class="im__pal" type="button" data-act="wide" data-i18n-label="mm.spread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h9v14H2zM13 5h9v14h-9z"/></svg></button><button class="im__pal" type="button" data-act="guides" data-i18n-label="mm.guides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg></button><button class="im__pal" type="button" data-act="snap" data-i18n-label="mm.snap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/></svg></button></div>
+        <div class="im__row"><button class="im__pal" type="button" data-act="wide" data-i18n-label="mm.spread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h9v14H2zM13 5h9v14h-9z"/></svg></button><button class="im__pal" type="button" data-act="guides" data-i18n-label="mm.guides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg></button><button class="im__pal" type="button" data-act="snap" data-i18n-label="mm.snap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/></svg></button><button class="im__pal" type="button" data-act="mirror" data-i18n-label="mm.mirrorPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M9 5H4v14h5M15 5h5v14h-5M4 11h5M15 11h5"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
 <div class="im__slide" data-slide="im-s-gx"><p class="im__rulet"><label for="im-s-gx" data-i18n="mm.gutterX"></label> <span class="im__rulev"></span></p><input class="sizebar__range" id="im-s-gx" type="range" min="-4" max="4" step="1" value="0" data-i18n-label="mm.gutterX"></div>
@@ -318,34 +320,34 @@
     <!-- scaricare le immagini: questa tavola, tutte o a scelta (download.js) -->
   </main>
 
-  <script src="../js/fonts.js?v=20261231agenda4"></script>
-  <script src="../js/transition.js?v=20261231agenda4"></script>
-  <script src="../js/i18n.js?v=20261231agenda4"></script>
-  <script src="../js/lang.js?v=20261231agenda4"></script>
-  <script src="../js/config.js?v=20261231agenda4"></script>
-  <script src="../js/device.js?v=20261231agenda4"></script>
-  <script src="../js/page.js?v=20261231agenda4"></script>
-  <script src="../js/fan-veil.js?v=20261231agenda4"></script>
-  <script src="../js/round-links.js?v=20261231agenda4"></script>
-  <script src="../js/music.js?v=20261231agenda4"></script>
-  <script src="../js/overlay.js?v=20261231agenda4"></script>
-  <script src="../js/timeline.js?v=20261231agenda4"></script>
-  <script src="../js/steam.js?v=20261231agenda4"></script>
-  <script src="../js/store.js?v=20261231agenda4"></script>
-  <script src="fonts.js?v=20261231agenda4"></script>
-  <script src="pro-render.js?v=20261231agenda4"></script>
-  <script src="render.js?v=20261231agenda4"></script>
-  <script src="view.js?v=20261231agenda4"></script>
-  <script src="editor.js?v=20261231agenda4"></script>
-  <script src="gallery.js?v=20261231agenda4"></script>
-  <script src="files.js?v=20261231agenda4"></script>
-  <script src="zip.js?v=20261231agenda4"></script>
-  <script src="pdf.js?v=20261231agenda4"></script>
-  <script src="download.js?v=20261231agenda4"></script>
-  <script src="bench.js?v=20261231agenda4"></script>
-  <script src="overview.js?v=20261231agenda4"></script>
-  <script src="intro.js?v=20261231agenda4"></script>
-  <script src="info-tips.js?v=20261231agenda4"></script>
-  <script src="../js/info.js?v=20261231agenda4"></script>
+  <script src="../js/fonts.js?v=20261231banchi4"></script>
+  <script src="../js/transition.js?v=20261231banchi4"></script>
+  <script src="../js/i18n.js?v=20261231banchi4"></script>
+  <script src="../js/lang.js?v=20261231banchi4"></script>
+  <script src="../js/config.js?v=20261231banchi4"></script>
+  <script src="../js/device.js?v=20261231banchi4"></script>
+  <script src="../js/page.js?v=20261231banchi4"></script>
+  <script src="../js/fan-veil.js?v=20261231banchi4"></script>
+  <script src="../js/round-links.js?v=20261231banchi4"></script>
+  <script src="../js/music.js?v=20261231banchi4"></script>
+  <script src="../js/overlay.js?v=20261231banchi4"></script>
+  <script src="../js/timeline.js?v=20261231banchi4"></script>
+  <script src="../js/steam.js?v=20261231banchi4"></script>
+  <script src="../js/store.js?v=20261231banchi4"></script>
+  <script src="fonts.js?v=20261231banchi4"></script>
+  <script src="pro-render.js?v=20261231banchi4"></script>
+  <script src="render.js?v=20261231banchi4"></script>
+  <script src="view.js?v=20261231banchi4"></script>
+  <script src="editor.js?v=20261231banchi4"></script>
+  <script src="gallery.js?v=20261231banchi4"></script>
+  <script src="files.js?v=20261231banchi4"></script>
+  <script src="zip.js?v=20261231banchi4"></script>
+  <script src="pdf.js?v=20261231banchi4"></script>
+  <script src="download.js?v=20261231banchi4"></script>
+  <script src="bench.js?v=20261231banchi4"></script>
+  <script src="overview.js?v=20261231banchi4"></script>
+  <script src="intro.js?v=20261231banchi4"></script>
+  <script src="info-tips.js?v=20261231banchi4"></script>
+  <script src="../js/info.js?v=20261231banchi4"></script>
 </body>
 </html>

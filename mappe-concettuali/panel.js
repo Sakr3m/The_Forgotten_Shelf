@@ -132,7 +132,7 @@
       if (act === "undo") off = !E.history[E.state.mode].length;
       if (act === "redo") off = !E.future[E.state.mode].length;
       if (act === "delete") off = !edges.length && !nodes.length && !groups.length;
-      if (act === "dup" || act === "group") off = !nodes.length;
+      if (act === "dup" || act === "group" || act === "branch") off = !nodes.length;
       if (act === "ungroup" || act === "fold" || act === "rename") off = !groups.length;
       b.disabled = off;
     });

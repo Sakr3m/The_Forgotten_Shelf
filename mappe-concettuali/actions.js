@@ -27,6 +27,21 @@
   }
   E.addEdge = addEdge;
 
+  // allarga la selezione a tutto ciò che parte dalle forme scelte, seguendo le linee
+  function selectBranch() {
+    var todo = E.selectedNodes().map(function (n) { return n.id; }), isNode = {};
+    E.doc.nodes.forEach(function (n) { isNode[n.id] = true; });
+    while (todo.length) {
+      var id = todo.shift();
+      E.doc.edges.forEach(function (e) {
+        if (e.a === id && isNode[e.b] && !E.sel.nodes[e.b]) { E.sel.nodes[e.b] = true; todo.push(e.b); }
+      });
+    }
+    E.sel.edge = null;
+    E.redraw();
+  }
+  E.selectBranch = selectBranch;
+
   // un punto libero vicino a quello chiesto
   function freeSpot(x, y) {
     for (var i = 0; i < 60; i++) {

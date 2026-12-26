@@ -135,6 +135,9 @@
     rename: function () { var id = E.ids(E.sel.groups)[0]; if (id) E.edit({ group: id }); },
     tidy: E.tidy,
     center: E.center,
+    zoomin: function () { zoomBy(1.25); },
+    zoomout: function () { zoomBy(1 / 1.25); },
+    branch: E.selectBranch,
     move: function () { E.panning = !E.panning; canvas.style.cursor = "default"; E.refresh(); },
     undo: function () { E.travel(E.history, E.future); },
     redo: function () { E.travel(E.future, E.history); },
@@ -145,6 +148,10 @@
     open: function () { fileInput.click(); },
     done: function () { setFull(false); }
   };
+
+  // lo zoom dei pulsanti tiene fermo il centro della lavagna
+  function zoomBy(k) { var s = E.size(); E.zoom(k, s.w / 2, s.h / 2); }
+  E.zoomBy = zoomBy;
 
   E.buttons.forEach(function (b) {
     // premendo un pulsante il riquadro di testo aperto si chiude e tiene quello che c'è scritto

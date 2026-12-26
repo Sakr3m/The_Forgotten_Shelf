@@ -232,7 +232,9 @@
   function snapshot() { push(record()); }
   function mirror() { // verso di lettura: si specchiano tutte le tavole
     project.rtl = !project.rtl;
-    project.pages.forEach(function (pg) {
+    project.pages.forEach(mirrorOne);
+  }
+  function mirrorOne(pg) {
       var w = M.width(pg);
       function flip(q) { return [w - q[0], q[1]]; }
       pg.panels.forEach(function (p) {
@@ -242,7 +244,22 @@
       });
       pg.balloons.forEach(function (b) { b.x = w - b.x; if (b.tail) b.tail = flip(b.tail); if (b.tails) b.tails = b.tails.map(flip); if (b.r) b.r = -b.r; });
       pg.strokes.forEach(function (st) { st.p.forEach(function (q) { q[0] = w - q[0]; }); });
-    });
+  }
+  // solo la tavola aperta, da destra a sinistra; "custom" perché cambiando gli spazi non torni com'era
+  function mirrorPage() {
+    snapshot();
+    mirrorOne(cur());
+    cur().custom = true;
+    save(); redraw(); sync();
+  }
+  // il balloon scelto sopra (front) o sotto tutti gli altri
+  function order(front) {
+    var list = cur().balloons, i = sel && sel.balloon ? list.indexOf(sel.balloon) : -1;
+    if (i < 0 || i === (front ? list.length - 1 : 0)) return;
+    snapshot();
+    var b = list.splice(i, 1)[0];
+    if (front) list.push(b); else list.unshift(b);
+    save(); redraw(); sync();
   }
   function apply(u) {
     var list = project.pages, was = project.page;
@@ -322,7 +339,7 @@
   });
   text.addEventListener("input", function () { if (sel && sel.balloon) { sel.balloon.text = text.value; save(); redraw(); } });
   textSize.addEventListener("input", function () { if (sel && sel.balloon) { sel.balloon.size = +textSize.value; save(); redraw(); } });
-  document.getElementById("im-textok").addEventListener("click", function () { closeText(); sel = null; redraw(); });
+  document.getElementById("im-textok").addEventListener("click", function () { closeText(); sel = null; redraw(); sync(); });
 
   // ---------- puntatore ----------
   function point(e) { // con un decimale: a foglio ingrandito i tratti restano morbidi
@@ -951,6 +968,8 @@
    
     run: run,
     snapshot: snapshot,
+    mirrorPage: mirrorPage,
+    order: order,
     onSync: function (fn) { listeners.push(fn); },
     opts: opts,
     selection: function () { return sel; },

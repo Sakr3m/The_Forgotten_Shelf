@@ -96,6 +96,9 @@
       case "steady": return [o.steady === +value, true, function () { o.steady = +value; ED.sync(); }];
       case "vis": return [layer(value) !== 1, true, function () { setLayer(value, 1); }];
       case "lock": return [layer(value) === 2, true, function () { setLayer(value, 2); }];
+      case "mirror": return [null, !!(cur().panels.length || cur().balloons.length || cur().strokes.length), ED.mirrorPage];
+      case "front": return [null, !!b && cur().balloons.indexOf(b) < cur().balloons.length - 1, function () { ED.order(true); }];
+      case "back": return [null, !!b && cur().balloons.indexOf(b) > 0, function () { ED.order(false); }];
       case "copy": return [null, !!ED.selection(), ED.copy];
       case "paste": return [null, ED.clipboard(), ED.paste];
     }
