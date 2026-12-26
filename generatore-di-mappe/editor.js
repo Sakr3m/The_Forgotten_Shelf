@@ -402,10 +402,27 @@
   var NOTES = ["mg.note", "mg.noteUse"], noteAt = 0;
   function caption() {
     note.classList.remove("is-alert");
+    note.style.width = "";
     note.textContent = t(NOTES[noteAt]);
   }
-  note.addEventListener("animationiteration", function () {
+  // al cambio di frase il riquadro si allarga o si restringe piano (style.css), così rombi e righe non saltano
+  function nextNote() {
+    var from = window.getComputedStyle(note).width;
     noteAt = (noteAt + 1) % NOTES.length;
+    caption();
+    var to = window.getComputedStyle(note).width;
+    if (from === "auto" || from === to) return;
+    note.style.transition = "none";
+    note.style.width = from;
+    void note.offsetWidth; // fissa il punto di partenza
+    note.style.transition = "";
+    note.style.width = to;
+  }
+  note.addEventListener("transitionend", function () { note.style.width = ""; }); // poi torna libero (finestra ridimensionata, altra lingua)
+  note.addEventListener("animationiteration", nextNote);
+  // l'alternanza (ri)comincia sempre dalla frase sul dispositivo
+  note.addEventListener("animationstart", function () {
+    noteAt = 0;
     caption();
   });
 
