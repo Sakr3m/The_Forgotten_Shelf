@@ -186,8 +186,10 @@
   function load() {
     try {
       var o = JSON.parse(localStorage.getItem(KEY + "-opts"));
-      // le grandezze ripartono sempre dalla piccola: si ricordano solo finché la pagina è aperta
-      Object.keys(opts).forEach(function (k) { if (o && typeof o[k] === "string" && !/^size(_|$)/.test(k)) opts[k] = o[k]; });
+      // si parte dalla voce più semplice; grandezze e densità scelte si ritrovano anche alla visita dopo
+      Object.keys(opts).forEach(function (k) {
+        if (o && typeof o[k] === "string" && (!/^size(_|$)/.test(k) || /^(s|m|l|xl)$/.test(o[k]))) opts[k] = o[k];
+      });
       if (!opts.styleSet) opts.style = "color"; // chi non ha mai scelto la tipologia parte da quella di base
       if (+opts.textSize >= 200) opts.textSize = "250"; // le vecchie tacche 200 e 400
       if (window.TFS_SIZEBAR.STEPS.indexOf(+opts.textSize) < 0) opts.textSize = "25"; // prima erano tre lettere
