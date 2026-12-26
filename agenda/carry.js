@@ -16,10 +16,14 @@
   }
   function button(cls, text, fn) {
     var b = node("button", cls, text);
+    if (text === null) cross(b);
     b.type = "button";
     b.addEventListener("click", fn);
     return b;
   }
+
+  // la crocetta è un disegno: il carattere "×" non sta mai al centro del pallino
+  function cross(b) { b.innerHTML = '<svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>'; return b; }
 
   // ---------- La finestra ----------
   var win = el("ag-win"), title = el("ag-win-title"), note = el("ag-win-note"), list = el("ag-win-list"), btns = el("ag-win-btns");
@@ -121,7 +125,7 @@
       var li = node("li", "ag__w-row");
       li.appendChild(node("span", "ag__w-text", it.text));
       li.appendChild(row.field);
-      var skip = button("ag__w-btn ag__w-skip", "×", function () {
+      var skip = button("ag__w-btn ag__w-skip", null, function () {
         row.out = !row.out;
         li.classList.toggle("is-out", row.out);
         row.field.disabled = row.out;
@@ -157,7 +161,8 @@
     return A.items().filter(function (it) {
       var g = it.g || it.id;
       if (it.date >= day || it.rep || got[g]) return false;
-      if (A.family(it).some(function (x) { return x.done; })) return false;
+      // già fatta in un'altra organizzazione, o diventata una che si ripete: non è saltata
+      if (A.family(it).some(function (x) { return x.done || x.rep; })) return false;
       return (got[g] = true);
     }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   }
@@ -191,7 +196,7 @@
       day.addEventListener("input", ready);
       if (field) field.addEventListener("input", ready);
       ready();
-      var del = button("ag__w-btn ag__w-del", "×", function () {
+      var del = button("ag__w-btn ag__w-del", null, function () {
         A.confirm({ question: t("ag.delAsk"), item: it.text, yesText: t("ag.delYes"), yes: function () {
           var all = A.family(it), items = A.items();
           all.forEach(function (x) { items.splice(items.indexOf(x), 1); });

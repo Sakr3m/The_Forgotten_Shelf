@@ -284,7 +284,7 @@
       del.className = "ag__del";
       del.setAttribute("data-del", it.id);
       del.setAttribute("aria-label", t("ag.delete"));
-      del.textContent = "×";
+      del.innerHTML = '<svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>';
       li.appendChild(del);
       ul.appendChild(li);
     }
@@ -917,13 +917,14 @@
       if (!hit) return;
       var it = find(hit.getAttribute("data-id"));
       if (!it) return;
-      if (it.rep) {
-        it.dd = it.dd || {};
-        if (it.dd[k]) delete it.dd[k]; else it.dd[k] = true;
-      } else {
-        var done = !it.done;
-        family(it).forEach(function (x) { if (!x.rep) x.done = done; });
-      }
+      // la spunta vale per tutte le copie, anche se una sola si ripete
+      var done = !doneOn(it, k);
+      family(it).forEach(function (x) {
+        if (x.rep) {
+          x.dd = x.dd || {};
+          if (done) x.dd[k] = true; else delete x.dd[k];
+        } else if (x === it || x.date === k) x.done = done;
+      });
       save(data);
       render();
     });

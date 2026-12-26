@@ -42,7 +42,8 @@
     var head = make("header", "tl__head", undefined, box);
     els.title = make("h2", "tl__title", undefined, head);
     els.title.id = "tl-title";
-    els.close = make("button", "tl__close", "\u00d7", head);
+    els.close = make("button", "tl__close", "", head);
+    els.close.innerHTML = '<svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>';
     els.close.type = "button";
 
     var cols = make("div", "tl__cols", undefined, box);
