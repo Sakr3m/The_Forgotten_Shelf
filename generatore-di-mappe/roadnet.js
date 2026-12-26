@@ -1,11 +1,14 @@
-/* Generatore di mappe: la rete di strade che "Genera" traccia tra i luoghi abitati (città, castelli, porti, villaggi).
-   Una strada non va mai in acqua e non attraversa boschi, monti, paludi o altri luoghi: li aggira. I fiumi si passano solo
+/* Generatore di mappe: la rete di strade che "Genera" traccia tra i luoghi abitati (città, castelli, porti, villaggi),
+   e i sentierini che da lì portano a fari, chiese, mulini, torri, templi e rovine. Meglio un collegamento in meno che uno
+   fatto male: un percorso troppo tortuoso non si traccia. Una strada non va mai in acqua e non attraversa boschi, monti, paludi o altri luoghi: li aggira. I fiumi si passano solo
    su un ponte, messo dove il fiume corre dritto, di traverso, con le due teste all'asciutto e libere. */
 
 (function (M) {
   "use strict";
   var STEP = 8;
   var ORDER = { city: 0, castle: 1, port: 2, village: 3 };
+  var AWAY = { temple: 0, belltower: 1, mill: 2, lighthouse: 3, tower: 4, ruins: 5 }; // qui nessuno abita: ci arriva un sentiero
+  var TRAIL_MAX = 300; // oltre, il sentiero non vale la strada che fa
   function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
 
   M.roadNetwork = function (w) {
@@ -263,7 +266,7 @@
       return true;
     }
     // le porte di un luogo: sotto, ai lati, sopra, appena fuori dal suo disegno
-    places.forEach(function (s) {
+    function gates(s) {
       var q = M.footBox(s, 3);
       s.gates = [];
       var doors = [];
@@ -275,12 +278,13 @@
         var cell = dock(p), extra = p[1] > s.y && p[0] === s.x ? 0 : p[1] === s.y ? 6 : p[1] > s.y ? 9 : 14;
         if (cell >= 0 && walk(s, p) && !s.gates.some(function (g) { return g.cell === cell; })) s.gates.push({ cell: cell, p: p, extra: extra });
       });
-    });
+    }
+    places.forEach(gates);
     var nets = 0;
     function register(c, p, net) { if (!joint[c]) joint[c] = { p: p, net: net }; }
 
     // la strada lungo un percorso; head e tail: da dove comincia e finisce (la base di un luogo, un punto di un'altra strada)
-    function lay(path, head, tail, net) {
+    function lay(path, head, tail, net, mark) {
       var pieces = [[]], crossings = [];
       path.forEach(function (step) {
         if (step.via) {
@@ -319,7 +323,9 @@
           }
         }
       }
-      w.roads.push(out.map(function (p) { return [Math.round(p[0]), Math.round(p[1])]; }));
+      var road = out.map(function (p) { return [Math.round(p[0]), Math.round(p[1])]; });
+      if (mark) M.roadMark(road, mark);
+      w.roads.push(road);
     }
     function home(s, net) { s.gates.forEach(function (g) { joint[g.cell] = joint[g.cell] || { p: g.p, net: net, place: s }; }); }
     function gateAt(s, c) { return s.gates.filter(function (g) { return g.cell === c; })[0]; }
@@ -327,13 +333,19 @@
     function door(s) { return dry(s.x, s.y) ? [[s.x, s.y]] : []; } // un porto può stare proprio sulla riva
     function arrive(j) { return j.place ? [j.p].concat(door(j.place)) : [j.p]; } // fino dentro il luogo: la strada non si ferma alla porta
 
+    // un percorso fatto bene: non gira troppo rispetto alla linea dritta
+    function neat(path) {
+      var long = 0;
+      for (var i = 1; i < path.length; i++) long += dist(spot(path[i - 1].c), spot(path[i].c));
+      return long <= dist(spot(path[0].c), spot(path[path.length - 1].c)) * 1.5 + 90;
+    }
     var forced = false;
     function join(s) {
       if (!s.gates.length || s.joined) return;
       // c'è già una strada alla porta?
       if (s.gates.some(function (g) { return joint[g.cell] && joint[g.cell].place === s; })) return;
       var path = route(s.gates, function (c) { return joint[c] && joint[c].place !== s && !(forced && joint[c].net === s.net); }, forced);
-      if (!path) { if (!forced) home(s, s.net = nets++); return; }
+      if (!path || !neat(path)) { if (!forced) home(s, s.net = nets++); return; }
       var end = joint[path[path.length - 1].c], gate = gateAt(s, path[0].c);
       lay(path, door(s).concat([gate.p]), arrive(end), end.net);
       s.joined = true;
@@ -351,14 +363,25 @@
       if (!mine.length) continue;
       var want = function (c) { return joint[c] && joint[c].net !== net; };
       var path = route(mine, want) || route(mine, want, true);
-      if (!path) continue;
+      if (!path || !neat(path)) continue;
       var a = joint[path[0].c], b = joint[path[path.length - 1].c];
       lay(path, a.place ? door(a.place).concat([a.p]) : [a.p], arrive(b), b.net);
       if (a.place) a.place.joined = true;
       if (b.place) b.place.joined = true;
       joint.forEach(function (j) { if (j && j.net === net) j.net = b.net; });
     }
-    places.forEach(function (s) { delete s.gates; delete s.joined; delete s.net; });
+    // i sentierini, dalla strada o dal paese più vicino; chi è troppo lontano resta senza
+    var away = stamps.filter(function (s) { return AWAY[s.t] !== undefined; }).sort(function (a, b) { return AWAY[a.t] - AWAY[b.t]; });
+    forced = false;
+    away.forEach(function (s) {
+      gates(s);
+      if (!s.gates.length || s.gates.some(function (g) { return joint[g.cell]; })) return;
+      var path = route(s.gates, function (c) { return !!joint[c]; });
+      if (!path || !neat(path) || path.length * STEP > TRAIL_MAX) return;
+      var end = joint[path[path.length - 1].c];
+      lay(path, door(s).concat([gateAt(s, path[0].c).p]), arrive(end), end.net, "trail");
+    });
+    places.concat(away).forEach(function (s) { delete s.gates; delete s.joined; delete s.net; });
     // dove la strada si è aperta il varco non resta niente sopra
     var drawn = w.roads.map(function (road) { return M.curve(road); });
     w.stamps = w.stamps.filter(function (s) {

@@ -686,3 +686,19 @@ html:not(.fonts-loading) .mg__r .mg__l {
 /* il pallino del bioma sta sopra i petali: mentre il ventaglio esce non gli rubano il mouse */
 .mg__bwrap > .mg__pal:first-child { z-index: 1; }
 .mg__petal.is-chosen { border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
+
+/* finestre molto larghe e basse (es. 2560×960): in altezza non ci sta, quindi ogni gruppo del pannello sta su tre per riga */
+@media (min-aspect-ratio: 9/4) {
+  .mg__level { grid-template-columns: repeat(3, calc(50 * var(--v))); column-gap: calc(25 * var(--v)); width: calc(200 * var(--v)); }
+  .mg__level > :nth-child(n + 3) { margin-top: 0; }
+  .mg__level > :nth-child(n + 4) { margin-top: calc(25 * var(--v)); }
+  /* il pallino rimasto da solo nella fila di due qui ha posto accanto agli altri; al centro resta solo chi è davvero l'unico */
+  .mg__level > .mg__pal:nth-last-child(2):nth-child(odd), .mg__level > .mg__bwrap:nth-last-child(2):nth-child(odd) { grid-column: auto; }
+  .mg__level > .mg__bwrap:nth-last-child(2):first-child { grid-column: 1 / -1; }
+  /* le colonne della prima schermata sono più alte della finestra: sul banco non devono spuntare sotto la cornice */
+  .mg.is-entered.is-editing .mg__opts { visibility: hidden; }
+  /* anche la scheda di Seleziona: tre per riga, così resta tra le due righe sottili */
+  #mg-rail-right:has(> .mg__xform:not([hidden])) { top: calc(50% - 100 * var(--v)); }
+  .mg__xform { grid-template-columns: repeat(3, calc(50 * var(--v))); gap: calc(25 * var(--v)); width: calc(200 * var(--v)); }
+  .mg__level > .mg__cap { margin-top: calc(5 * var(--v)); }
+}

@@ -222,6 +222,7 @@ window.TFS_INFO_TIPS = [
   ["#mg-roads [data-value=\"cobble\"]", "mgRoadCobble"],
   ["#mg-roads [data-value=\"setts\"]", "mgRoadSetts"],
   ["#mg-roads [data-value=\"cart\"]", "mgRoadCart"],
+  ["#mg-roads [data-value=\"trail\"]", "mgRoadTrail"],
   ["#mg-v-nature [data-opt=\"size\"] [data-value=\"s\"]", "mgSizeS"],
   ["#mg-v-nature [data-opt=\"size\"] [data-value=\"m\"]", "mgSizeM"],
   ["#mg-v-nature [data-opt=\"size\"] [data-value=\"l\"]", "mgSizeL"],

@@ -1,8 +1,8 @@
-/* Generatore di mappe: i quattro tipi di strada. Il tipo sta scritto in ogni punto ([x, y, tipo]), così resta attaccato
+/* Generatore di mappe: i cinque tipi di strada. Il tipo sta scritto in ogni punto ([x, y, tipo]), così resta attaccato
    alla strada quando la si sposta, la si taglia con la gomma o la si salva; senza tipo è il sentiero di sempre. */
 
 (function (M) {
-  var KINDS = ["path", "cobble", "setts", "cart"];
+  var KINDS = ["path", "cobble", "setts", "cart", "trail"];
   M.roadMark = function (pts, kind) {
     var k = KINDS.indexOf(kind);
     pts.forEach(function (p) { if (k > 0) p[2] = k; else p.length = 2; });
@@ -90,6 +90,18 @@
     } else if (kind === "cart") {
       if (painted) line(g, pts, "rgba(196,160,108,0.85)", 7.5);
       [-2.2, 2.2].forEach(function (d) { line(g, aside(pts, d), color, 1.4, [14, 2]); });
+    } else if (kind === "trail") { // il sentierino: terra battuta al centro, sassolini sui due bordi
+      line(g, pts, painted ? "rgba(122,88,52,0.9)" : color, painted ? 4.2 : 1.2);
+      if (painted) line(g, pts, "rgba(176,138,90,0.9)", 2.2);
+      along(pts, 3.8, function (x, y, dir, n) {
+        [-3, 3].forEach(function (side, j) {
+          var d = side + jitter(n, j) * 0.9, px = x - Math.sin(dir) * d + jitter(n, j + 7), py = y + Math.cos(dir) * d;
+          g.beginPath();
+          g.arc(px, py, 0.95 + jitter(n, j + 3) * 0.6, 0, Math.PI * 2);
+          g.fillStyle = painted ? (jitter(n, j + 5) > 0 ? "#c9c0b0" : "#8d8272") : color;
+          g.fill();
+        });
+      });
     } else {
       if (painted) line(g, pts, "rgba(232,210,158,0.75)", 4);
       line(g, pts, color, painted ? 1.8 : 2.4, painted ? [6, 5] : [7, 7]);
