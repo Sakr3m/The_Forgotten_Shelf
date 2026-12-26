@@ -184,7 +184,9 @@ html:not(.fonts-loading) .mg__r .mg__l {
   border: 2px solid rgba(var(--t-main-rgb), 0.75);
   box-sizing: content-box;
   box-shadow: 0 0 calc(40 * var(--v)) rgba(var(--t-glow-rgb), 0.14);
+  opacity: 0; /* finché la mappa non è pronta */
 }
+.mg__frame.is-ready { opacity: 1; transition: opacity 0.5s ease; }
 
 .mg__canvas {
   display: block;

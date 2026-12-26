@@ -1387,11 +1387,18 @@
   document.addEventListener("mg:enter", function () {
     if (started) return;
     started = true;
-    load().then(function () {
+    // Prima finiscono le due dissolvenze (intro che esce, pagina che entra): generare la mappa blocca il disegno per un attimo.
+    // Poi la si prepara e il riquadro compare quando è già disegnata (style.css).
+    var shown = new Promise(function (done) { window.setTimeout(done, 2 * (parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue("--fade-ms")) || 0)); });
+    Promise.all([load(), shown]).then(function () {
       if (!world) world = M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content, opts.gen);
       opts.tool = "move";
       setWorld(world);
       sync();
+      // due fotogrammi: al primo la mappa si disegna, al secondo è sullo schermo
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () { frame.classList.add("is-ready"); });
+      });
     });
   });
 })();
