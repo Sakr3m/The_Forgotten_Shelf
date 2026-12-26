@@ -323,7 +323,7 @@ window.TFS_I18N.strings["tr"] = {
   "menu.anime": "Anime",
   "menu.agenda": "Ajanda",
   "menu.mapGenerator": "Harita Üreteci",
-  "menu.conceptMaps": "Kavram Haritaları",
+  "menu.conceptMaps": "Şemalar",
   "cm.title": "Haritalar",
   "cm.mind": "Zihin",
   "cm.concept": "Kavram",

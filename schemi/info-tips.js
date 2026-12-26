@@ -1,4 +1,4 @@
-/* Elementi delle Mappe concettuali che il pulsante Info sa spiegare: [selettore, chiave] (testi: info.<chiave> in js/i18n/).
+/* Elementi di Schemi che il pulsante Info sa spiegare: [selettore, chiave] (testi: info.<chiave> in js/i18n/).
    Il benvenuto non ne ha; nel banco di lavoro si spiegano i pulsanti, non ciò che si disegna. */
 window.TFS_INFO_TIPS = [
   ['.cm.is-entered:not(.is-full) .cm__canvas', "cmMap"],

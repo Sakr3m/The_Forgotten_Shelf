@@ -97,11 +97,11 @@
 .im__to-left, #im-dir.is-rtl .im__to-right { display: none; }
 #im-dir.is-rtl .im__to-left { display: inline; }
 
-/* ---------- colore della pagina a ventaglio (come nelle mappe concettuali) ---------- */
+/* ---------- colore della pagina a ventaglio (come in Schemi) ---------- */
 .im__palette { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); --fan: 0; --dir: -1; }
 .im__palette.is-open { --fan: 1; }
 .im.is-flipped .im__palette { --dir: 1; }
-.im__title:has(+ .im__pals .im__palette.is-open) { opacity: 0.15; } /* il ventaglio passa sopra al titolo, come in Mappe concettuali */
+.im__title:has(+ .im__pals .im__palette.is-open) { opacity: 0.15; } /* il ventaglio passa sopra al titolo, come in Schemi */
 .im__opts .im__fan { position: relative; z-index: 2; color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
 .im__opts .im__fan svg circle { fill: #ffffff; }
 .im__opts .im__fan[data-color="ivory"] svg circle { fill: rgb(234, 226, 206); }
@@ -166,7 +166,7 @@
 }
 .im__text { width: 100%; box-sizing: border-box; resize: none; font: 700 calc(20 * var(--v)) "Balsamiq Sans", sans-serif; text-align: center; color: var(--t-bright); background: #000; border: 2px solid var(--t-light); user-select: text; }
 
-/* la stessa riga di Agenda, Mappe concettuali e Generatore di mappe: righette, rombi, font e misure */
+/* la stessa riga di Agenda, Schemi e Generatore di mappe: righette, rombi, font e misure */
 /* i cinque caratteri dei balloon: "Aa" scritto in ciascuno, tutti in fila come nel Generatore di mappe */
 .im__fonts { display: flex; justify-content: center; gap: calc(15 * var(--v)); }
 .im__fontbtn[aria-checked="false"] { opacity: 0.55; }
@@ -221,7 +221,7 @@
 .im__export [data-dl][aria-checked="false"]:not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); box-shadow: none; }
 .im__export [data-dl][aria-checked="false"]:not(:hover):not(:focus-visible) svg { opacity: 0.55; }
 .im__export .im__pal:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
-/* esempi di impaginazione: come in Mappe concettuali, acceso solo quello della tavola che si sta guardando */
+/* esempi di impaginazione: come in Schemi, acceso solo quello della tavola che si sta guardando */
 #im-examples .im__pal[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.55; }
 .im__dlpages { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: calc(20 * var(--v)) calc(50 * var(--v)); max-height: calc(330 * var(--v)); overflow-y: auto; padding: calc(10 * var(--v)) 0; margin-top: calc(5 * var(--v)); } /* in file da quattro */
 .im__dlpages .im__pal { font-size: calc(20 * var(--v)); }

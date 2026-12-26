@@ -138,7 +138,7 @@
       localStorage.setItem("tfs.cm", JSON.stringify(state));
     } catch (e) { M.say("mg.conceptFail"); return; }
     E.flush();
-    window.setTimeout(function () { window.location.href = "../mappe-concettuali/#concettuale"; }, 150);
+    window.setTimeout(function () { window.location.href = "../schemi/#concettuale"; }, 150);
   }
 
   // ---------- la pianta ----------

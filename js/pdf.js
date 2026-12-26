@@ -1,4 +1,4 @@
-/* Un PDF con un'immagine JPEG per pagina, alla misura scelta (tavole dell'Impaginatore Manga, Mappe concettuali). */
+/* Un PDF con un'immagine JPEG per pagina, alla misura scelta (tavole dell'Impaginatore Manga, Schemi). */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
 

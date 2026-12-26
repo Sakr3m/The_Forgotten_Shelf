@@ -323,7 +323,7 @@ window.TFS_I18N.strings["ja"] = {
   "menu.anime": "アニメ",
   "menu.agenda": "予定表",
   "menu.mapGenerator": "地図ジェネレーター",
-  "menu.conceptMaps": "コンセプトマップ",
+  "menu.conceptMaps": "図解",
   "cm.title": "マップ",
   "cm.mind": "マインド",
   "cm.concept": "コンセプト",

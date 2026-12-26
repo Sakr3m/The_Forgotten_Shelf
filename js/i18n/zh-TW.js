@@ -323,7 +323,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "menu.anime": "動漫",
   "menu.agenda": "日程",
   "menu.mapGenerator": "地圖產生器",
-  "menu.conceptMaps": "概念圖",
+  "menu.conceptMaps": "圖解",
   "cm.title": "圖表",
   "cm.mind": "心智",
   "cm.concept": "概念",

@@ -323,7 +323,7 @@ window.TFS_I18N.strings["ko"] = {
   "menu.anime": "애니메이션",
   "menu.agenda": "일정표",
   "menu.mapGenerator": "지도 생성기",
-  "menu.conceptMaps": "개념도",
+  "menu.conceptMaps": "도식",
   "cm.title": "맵",
   "cm.mind": "마인드",
   "cm.concept": "개념",

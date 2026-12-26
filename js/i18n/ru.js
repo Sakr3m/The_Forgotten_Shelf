@@ -323,7 +323,7 @@ window.TFS_I18N.strings["ru"] = {
   "menu.anime": "Аниме",
   "menu.agenda": "Ежедневник",
   "menu.mapGenerator": "Генератор карт",
-  "menu.conceptMaps": "Концепт-карты",
+  "menu.conceptMaps": "Схемы",
   "cm.title": "Карты",
   "cm.mind": "Ума",
   "cm.concept": "Понятий",

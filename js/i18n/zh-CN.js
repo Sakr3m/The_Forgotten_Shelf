@@ -323,7 +323,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "menu.anime": "动漫",
   "menu.agenda": "日程",
   "menu.mapGenerator": "地图生成器",
-  "menu.conceptMaps": "概念图",
+  "menu.conceptMaps": "图解",
   "cm.title": "导图",
   "cm.mind": "思维",
   "cm.concept": "概念",

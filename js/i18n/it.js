@@ -324,7 +324,7 @@ window.TFS_I18N.strings["it"] = {
   "menu.anime": "Anime",
   "menu.agenda": "Agenda",
   "menu.mapGenerator": "Generatore Di Mappe",
-  "menu.conceptMaps": "Mappe Concettuali",
+  "menu.conceptMaps": "Schemi",
   "cm.title": "Mappe",
   "cm.mind": "Mentale",
   "cm.concept": "Concettuale",

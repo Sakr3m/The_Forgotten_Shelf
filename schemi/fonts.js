@@ -1,4 +1,4 @@
-/* Mappe concettuali: i caratteri tra cui scegliere per il testo delle nuvolette.
+/* Schemi: i caratteri tra cui scegliere per il testo delle nuvolette.
    Cinque idee diverse: classico, moderno, elegante, a mano, tecnico. b e i dicono se il carattere ha il suo grassetto e il suo corsivo:
    dove manca, il pulsante si spegne e il disegno non lo finge (niente grassetto o corsivo inventati dal browser).
    Dove manca una lettera (cirillico, greco, cinese...) si ripiega su EB Garamond, poi sul font di sistema.
