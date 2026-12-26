@@ -10,8 +10,8 @@ window.TFS_MAP = window.TFS_MAP || {};
   // strumento -> [valore, chiave del nome, chiave della nuvoletta, disegno]; il primo è quello di partenza
   M.VARIANTS = {
     land: [
-      ["jagged", "vJagged", '<path d="M4 8l3-1 1-4 4 3 5-3 0 5 4 2-4 3 2 6-6-2-3 4-2-5-5 0 2-4z"/>'],
       ["round", "vRound", ROUND],
+      ["jagged", "vJagged", '<path d="M4 8l3-1 1-4 4 3 5-3 0 5 4 2-4 3 2 6-6-2-3 4-2-5-5 0 2-4z"/>'],
       ["rocks", "vRocks", '<path d="M3 8l5-4 7 2 1 6-6 4-6-3zM16 18l2-3 3 3zM10 21l2-2 2 2zM19 11l2-2 1 3z"/>']],
     sea: [
       ["round", "vSoft", '<path d="M3 14c4-8 14-8 18 0M3 18c3-2 4-2 6 0s4 2 6 0 3-2 6 0"/>'],
@@ -37,21 +37,21 @@ window.TFS_MAP = window.TFS_MAP || {};
       ["delta", "vDelta", '<path d="M12 3c-4 4 3 6 0 10M12 13l-6 8M12 13v8M12 13l6 8"/>'],
       ["lake", "vLake", '<ellipse cx="12" cy="7" rx="7" ry="4"/><path d="M12 11c-4 4 3 5-1 10"/>']],
     bridge: [
-      ["stone", "vStone", '<path d="M2 17c4-11 16-11 20 0M7 17c2-5 8-5 10 0M2 10h20"/>'],
       ["wood", "vWood", '<path d="M2 11h20M2 15h20M6 11v10M12 11v10M18 11v10"/>'],
+      ["stone", "vStone", '<path d="M2 17c4-11 16-11 20 0M7 17c2-5 8-5 10 0M2 10h20"/>'],
       ["rope", "vRope", '<path d="M4 6v13M20 6v13M4 8c5 8 11 8 16 0M4 13c5 7 11 7 16 0M9 14v4M15 14v4"/>']],
     volcano: [
-      ["active", "vActive", '<path d="M3 20l6-11h6l6 11zM12 6V2M8 6L6 3M16 6l2-3"/>'],
-      ["dormant", "vDormant", '<path d="M3 20l6-11 3 2 3-2 6 11z"/>']],
+      ["dormant", "vDormant", '<path d="M3 20l6-11 3 2 3-2 6 11z"/>'],
+      ["active", "vActive", '<path d="M3 20l6-11h6l6 11zM12 6V2M8 6L6 3M16 6l2-3"/>']],
     ship: [
-      ["sail", "vSail", '<path d="M3 15h18l-3 5H6zM12 15V3M13 4l6 8h-6M11 6l-5 7h5"/>'],
-      ["galley", "vGalley", '<path d="M2 13h18l2-3v5l-3 3H5zM11 13V4h7v6h-7"/>'],
+      ["row", "vRow", '<path d="M3 12c2 8 16 8 18 0zM8 12l-5 8M16 12l5 8"/>'],
       ["fishing", "vFishing", '<path d="M3 15h18l-3 5H6zM7 15V9h6v6M15 15V4l6 7"/>'],
-      ["row", "vRow", '<path d="M3 12c2 8 16 8 18 0zM8 12l-5 8M16 12l5 8"/>']],
+      ["sail", "vSail", '<path d="M3 15h18l-3 5H6zM12 15V3M13 4l6 8h-6M11 6l-5 7h5"/>'],
+      ["galley", "vGalley", '<path d="M2 13h18l2-3v5l-3 3H5zM11 13V4h7v6h-7"/>']],
     serpent: [
+      ["whale", "vWhale", '<path d="M3 17c0-9 12-9 14-1l4-4v7M3 17h15M8 7V4M8 7L6 5M8 7l2-2"/>'],
       ["snake", "vSerpent", '<path d="M4 19c0-9 3-14 7-13M12 19a4 4 0 0 1 8 0M11 6l3 1-3 2"/>'],
-      ["kraken", "vKraken", '<path d="M8 11a4 5 0 0 1 8 0v2M8 11v2M9 13c0 5-3 3-5 6M12 13v7M15 13c0 5 3 3 5 6"/>'],
-      ["whale", "vWhale", '<path d="M3 17c0-9 12-9 14-1l4-4v7M3 17h15M8 7V4M8 7L6 5M8 7l2-2"/>']]
+      ["kraken", "vKraken", '<path d="M8 11a4 5 0 0 1 8 0v2M8 11v2M9 13c0 5-3 3-5 6M12 13v7M15 13c0 5 3 3 5 6"/>']]
   };
 
   // apre e chiude i menu; choose(strumento, valore) e current(strumento) li dà editor.js

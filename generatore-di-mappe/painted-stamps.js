@@ -88,7 +88,8 @@ window.TFS_MAP = window.TFS_MAP || {};
   var MOUND = {
     plain: ["rgba(202,192,110,0.8)", "rgba(128,128,62,0.6)", "rgba(80,84,38,0)"],
     snow: ["rgba(250,251,250,0.95)", "rgba(178,190,202,0.8)", "rgba(150,164,180,0)"],
-    arid: ["rgba(222,164,98,0.9)", "rgba(160,100,54,0.75)", "rgba(130,80,42,0)"]
+    arid: ["rgba(222,164,98,0.9)", "rgba(160,100,54,0.75)", "rgba(130,80,42,0)"],
+    icon: ["#cac06e", "#9a9a4e", "#6c7236"]
   };
   function hill(g, v, snow, kind) {
     var tone = MOUND[kind] || MOUND.plain;

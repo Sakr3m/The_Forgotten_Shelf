@@ -8,7 +8,7 @@
 
   var M = window.TFS_MAP, E = window.TFS_MAP_ED;
   function all(root, q) { return Array.prototype.slice.call(root.querySelectorAll(q)); }
-  var panels = [["built", "mg-build", "mg.addBuilt", "lastBuilt", "village"], ["nature", "mg-nature", "mg.addNature", "lastNature", "mountain"]].map(function (p) {
+  var panels = [["built", "mg-build", "mg.addBuilt", "lastBuilt", "camp"], ["nature", "mg-nature", "mg.addNature", "lastNature", "hill"]].map(function (p) {
     var button = document.getElementById(p[1]);
     return { name: p[0], button: button, icon: button.firstElementChild.outerHTML, label: p[2], last: p[3], first: p[4], level: document.getElementById("mg-v-" + p[0]) };
   });

@@ -7,7 +7,7 @@
   "use strict";
   var STEP = 8;
   var ORDER = { city: 0, castle: 1, port: 2, village: 3 };
-  var AWAY = { temple: 0, belltower: 1, mill: 2, lighthouse: 3, tower: 4, ruins: 5 }; // qui nessuno abita: ci arriva un sentiero
+  var AWAY = { temple: 0, belltower: 1, mill: 2, lighthouse: 3, tower: 4, ruins: 5, colossus: 6, obelisk: 7, tumulus: 8 }; // qui nessuno abita: ci arriva un sentiero
   var TRAIL_MAX = 300; // oltre, il sentiero non vale la strada che fa
   function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
 

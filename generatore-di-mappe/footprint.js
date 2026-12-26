@@ -82,7 +82,7 @@
 
   // ---------- quello che sta in mare ----------
   // barche di quattro tipi e i tre mostri: tutto il disegno in acqua, lontano dalle foci, dagli altri e dalla rosa dei venti
-  M.seaLife = function (w, r, nature, built) {
+  M.seaLife = function (w, r, nature, built, big) {
     var mouths = M.mouths(w);
     function sea(x, y) { return M.heightAt(w, x, y) < M.SEA - 0.004; }
     function floats(s, pad) {
@@ -110,14 +110,16 @@
     }
     if (nature) {
       var beasts = ["snake", "kraken", "whale"].sort(function () { return r() - 0.5; });
-      beasts.slice(0, w.type === "archipelago" || r() < 0.6 ? 3 : 2).forEach(function (kind) { launch("serpent", kind, 18, 210, 0, 1.1); });
-      if (r() < 0.6) launch("seavolcano", undefined, 20, 210, 0, 1.1);
+      // di mostri marini ne basta uno o due; gli arcipelaghi ne hanno di più e più facilmente un vulcano in mare
+      var isles = w.type === "archipelago";
+      beasts.slice(0, isles ? 2 + (r() < 0.5 ? 1 : 0) : 1 + (r() < 0.5 ? 1 : 0)).forEach(function (kind) { launch("serpent", kind, 18, 210, 0, 1.1); });
+      if (r() < (isles ? 0.6 : 0.2)) launch("seavolcano", undefined, 20, 210, 0, 1.1);
     }
     if (built) {
       launch("ship", "sail", 16, 190, 0, 1);
-      launch("ship", "galley", 14, 170, 0, 1);
+      if (r() < (big || 1) * 0.8) launch("ship", "galley", 14, 170, 0, 1);
       launch("ship", "fishing", 6, 130, 70, 0.85);
-      if (r() < 0.8) launch("ship", "row", 2, 110, 45, 0.75);
+      if (r() < 0.6) launch("ship", "row", 2, 110, 45, 0.75);
     }
   };
 })(window.TFS_MAP);
