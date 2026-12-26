@@ -334,52 +334,71 @@ window.TFS_MAP = window.TFS_MAP || {};
   }
 
   // ---------- dune ----------
+  // Creste basse e lunghe che nascono dalla sabbia: nessuna sagoma piena, solo un'ombra sottovento e un filo di luce
+  // lungo il crinale, che sfumano del tutto alle due punte
   function dunes(g, v) {
     var r = M.rng(v + 19);
-    function dune(x, y, w, h) {
-      var crest = [x + w * 0.18, y - h];
-      function curve(a, c, b) {
-        var out = [];
-        for (var i = 0; i <= 12; i++) {
-          var t = i / 12, u = 1 - t;
-          out.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]);
-        }
-        return out;
-      }
-      var windward = curve([x - w, y + 1], [x - w * 0.25, y - h * 0.35], crest);
-      var ridge = curve(crest, [x - w * 0.08, y - h * 0.45], [x + w * 0.16, y + 1.5]);
-      var lee = curve(crest, [x + w * 0.45, y - h * 0.45], [x + w, y + 0.5]);
-      var litSide = windward.concat(ridge.slice(1), [[x - w * 0.4, y + 3]]);
-      var shadeSide = ridge.concat([[x + w * 0.6, y + 3]], lee.slice().reverse());
-      ground(g, x + w * 0.45, y + 1, w * 0.85, h * 0.45, 0.26);
-      fill(g, litSide, linear(g, x - w, y, x + w * 0.2, y - h, ["rgba(232,192,120,0.3)", "#f4d594", "#ffeab4"]));
-      fill(g, shadeSide, linear(g, x, y - h, x + w, y + 2, ["#a86e34", "#c28c4c", "rgba(202,154,90,0.35)"]));
-      K.inside(g, litSide, function () { // le increspature del vento
-        for (var k = 0; k < 7; k++) {
-          var yy = y + 1 - k * h / 7;
-          stroke(g, jag(r, [x - w, yy + 1], [x + w * 0.2, yy - h * 0.18], 3, 1.6), "rgba(168,112,52,0.5)", 0.45);
-          stroke(g, [[x - w * 0.8, yy + 1.7], [x - w * 0.1, yy - 0.2]], "rgba(255,244,204,0.55)", 0.35);
-        }
-      });
-      dabs(g, shadeSide, r, 24, ["rgba(96,56,20,0.35)", "rgba(240,200,130,0.35)"], 2.5, 0.45, 0.7);
-      stroke(g, windward.slice(3), "rgba(110,70,30,0.65)", 0.55);
-      stroke(g, lee.slice(0, -2), "rgba(110,70,30,0.6)", 0.55);
-      stroke(g, ridge, "#fff2c8", 0.7);
+    function fade(x0, x1, rgb, a) {
+      var grad = g.createLinearGradient(x0, 0, x1, 0);
+      grad.addColorStop(0, "rgba(" + rgb + ",0)");
+      grad.addColorStop(0.5, "rgba(" + rgb + "," + a + ")");
+      grad.addColorStop(1, "rgba(" + rgb + ",0)");
+      return grad;
     }
-    dune(-11 + (v % 5), -8, 17, 8);
-    dune(12 - (v % 4), -3, 15, 6);
-    dune(0, 7, 25, 10 + (v % 3));
-    tufts(g, r, -17, 8, 5, 2, 4, ["#8a7a34", "#a8964a"]);
-    stones(g, r, 16, 10, 7, 2, 2, 0.9, ["#dfc08a", "#b08c5a", "#7a5a34"]);
+    function dune(x, y, w, h) {
+      var x0 = x - w, x1 = x + w, bend = (r() - 0.5) * 3;
+      function crest(dy, thick) { // una falce: il bordo di sopra è il crinale, quello di sotto scende di "thick"
+        g.beginPath();
+        g.moveTo(x0, y + 1);
+        g.bezierCurveTo(x - w * 0.5, y - h * 0.4 + dy, x - w * 0.15 + bend, y - h + dy, x + w * 0.15 + bend, y - h * 0.9 + dy);
+        g.bezierCurveTo(x + w * 0.5, y - h * 0.75 + dy, x + w * 0.6, y - h * 0.1 + dy, x1, y);
+        g.bezierCurveTo(x + w * 0.55, y - h * 0.1 + dy + thick * 0.6, x + w * 0.35 + bend, y - h * 0.8 + dy + thick, x + bend, y - h * 0.7 + dy + thick);
+        g.bezierCurveTo(x - w * 0.3, y - h * 0.55 + dy + thick * 0.8, x - w * 0.6, y - h * 0.2 + dy + thick * 0.4, x0, y + 1);
+      }
+      // l'ombra sottovento in tre veli, via via più larghi e leggeri
+      [[h * 1.25, 0.2], [h * 0.85, 0.28], [h * 0.45, 0.36]].forEach(function (p) {
+        crest(0, p[0]);
+        g.fillStyle = fade(x0, x1, "150,94,38", p[1]);
+        g.fill();
+      });
+      crest(-h * 0.42, h * 0.5); // il dorso in luce
+      g.fillStyle = fade(x0, x1, "255,234,176", 0.8);
+      g.fill();
+      g.beginPath();
+      g.moveTo(x0, y + 1);
+      g.bezierCurveTo(x - w * 0.5, y - h * 0.4, x - w * 0.15 + bend, y - h, x + w * 0.15 + bend, y - h * 0.9);
+      g.bezierCurveTo(x + w * 0.5, y - h * 0.75, x + w * 0.6, y - h * 0.1, x1, y);
+      g.strokeStyle = fade(x0, x1, "255,244,208", 0.85);
+      g.lineWidth = 1;
+      g.stroke();
+      for (var k = 1; k <= 2; k++) { // le increspature del vento, ai piedi
+        var yy = y + 1 + k * 2.2, sx = x - w * 0.6 + r() * w * 0.4;
+        g.beginPath();
+        g.moveTo(sx, yy);
+        g.quadraticCurveTo(sx + w * 0.3, yy - 2.2, sx + w * 0.7, yy - 0.4);
+        g.strokeStyle = fade(sx, sx + w * 0.7, "146,94,40", 0.3);
+        g.lineWidth = 0.5;
+        g.stroke();
+      }
+    }
+    dune(-7 + (v % 7), -9, 17 + r() * 4, 7);
+    dune(10 - (v % 5), -1, 13 + r() * 4, 6);
+    dune(-4 + r() * 6, 8, 21 + r() * 4, 9 + (v % 3));
+    stones(g, r, 16, 12, 8, 2, 2, 0.6, ["#dfc08a", "#b08c5a", "#7a5a34"]);
   }
 
   // ---------- palude ----------
   function swamp(g, v, snow) {
     var r = M.rng(v + 41), i;
-    oval(g, 0, 0, 30, 15, "rgba(78,84,44,0.3)");
+    // il terreno intriso: veli irregolari, più fitti verso l'acqua
+    [[46, 24, 0.1], [39, 20, 0.14], [31, 16, 0.2], [25, 13, 0.2]].forEach(function (p) { fill(g, blob(r, 0, 0, p[0], p[1], 0.34, 30), "rgba(88,92,40," + p[2] + ")"); });
+    tufts(g, r, -30, 4, 10, 7, 9, ["#6c7430", "#8c9444"]);
+    tufts(g, r, 30, -3, 10, 7, 9, ["#6c7430", "#8c9444"]);
+    tufts(g, r, 2, 17, 18, 4, 8, ["#6c7430", "#8c9444"]);
     [[-9, -4, 14, 6], [10, 2, 15, 7], [-6, 8, 11, 4.5], [13, -9, 8, 3.5]].forEach(function (p) {
       var pool = blob(r, p[0], p[1], p[2], p[3], 0.3, 18);
-      fill(g, blob(r, p[0], p[1], p[2] + 2.5, p[3] + 1.8, 0.3, 18), "rgba(74,66,32,0.75)");
+      fill(g, blob(r, p[0], p[1], p[2] + 4, p[3] + 3, 0.4, 22), "rgba(78,78,36,0.3)");
+      fill(g, blob(r, p[0], p[1], p[2] + 1.8, p[3] + 1.3, 0.35, 20), "rgba(74,66,32,0.5)");
       fill(g, pool, linear(g, p[0], p[1] - p[3], p[0], p[1] + p[3], ["#24433c", "#3f6a5e", "#5c8876"]));
       K.inside(g, pool, function () {
         for (var k = 0; k < 6; k++) {
@@ -387,7 +406,9 @@ window.TFS_MAP = window.TFS_MAP || {};
           stroke(g, [[x - 2 - r() * 2, y], [x + 2 + r() * 2, y]], k % 2 ? "rgba(206,230,214,0.6)" : "rgba(14,32,28,0.5)", 0.45);
         }
       });
-      ink(g, pool, 0.4, "rgba(34,36,14,0.7)");
+      ink(g, pool, 0.3, "rgba(34,36,14,0.35)");
+      tufts(g, r, p[0] - p[2] * 0.8, p[1] + p[3] * 0.6, 4, 2, 5, ["#5f6c2c", "#8c9444"]); // l'erba che invade la riva
+      tufts(g, r, p[0] + p[2] * 0.85, p[1] - p[3] * 0.3, 4, 2, 5, ["#5f6c2c", "#8c9444"]);
     });
     for (i = 0; i < 11; i++) { // ninfee
       var x = -14 + r() * 30, y = -5 + r() * 12, s = 1.3 + r() * 0.9, a = r() * TAU;

@@ -32,51 +32,101 @@ window.TFS_MAP = window.TFS_MAP || {};
     return jag(r, a, m, depth - 1, amp * 0.55).concat(jag(r, m, b, depth - 1, amp * 0.55).slice(1));
   }
 
-  // campi coltivati attorno ai paesi
+  // campi coltivati attorno ai paesi: qualche podere, ognuno di strisce affiancate che seguono la stessa piega
   function fieldSpots(w, s) {
     var r = M.rng(s.v + 101), out = [];
-    var reach = (s.t === "city" ? 70 : 42) * s.s;
-    for (var i = 0; i < (s.t === "city" ? 26 : 12); i++) {
-      var a = r() * 6.283, d = reach * (0.55 + r() * 0.6), x = s.x + Math.cos(a) * d, y = s.y + Math.sin(a) * d * 0.65;
-      var fw = 9 + r() * 10, fh = 6 + r() * 7, turn = (r() - 0.5) * 0.7, tint = Math.floor(r() * 4);
-      if (M.heightAt(w, x - fw, y) < M.SEA + 0.02 || M.heightAt(w, x + fw, y) < M.SEA + 0.02 || M.heightAt(w, x, y + fh) < M.SEA + 0.02) continue;
-      out.push({ x: x, y: y, w: fw, h: fh, turn: turn, tint: tint });
+    var reach = (s.t === "city" ? 74 : 52) * s.s, farms = s.t === "city" ? 7 : 5, start = r() * 6.283;
+    for (var i = 0; i < farms; i++) {
+      var a = start + i * 6.283 / farms + (r() - 0.5) * 0.6, d = reach * (0.78 + r() * 0.3);
+      var cx = s.x + Math.cos(a) * d, cy = s.y + Math.sin(a) * d * 0.62, turn = (r() - 0.5) * 0.6, n = 2 + Math.floor(r() * 3), long = 15 + r() * 9;
+      var strip = 6 + r() * 2;
+      for (var j = 0; j < n; j++) {
+        var off = (j - (n - 1) / 2) * strip, x = cx - Math.sin(turn) * off, y = cy + Math.cos(turn) * off;
+        var fw = long * (0.8 + r() * 0.3), fh = strip, tint = Math.floor(r() * 4), seed = Math.floor(r() * 1e6);
+        if ([[-fw / 2 - 3, 0], [fw / 2 + 3, 0], [0, fh + 2], [0, -fh - 2]].some(function (p) { return M.heightAt(w, x + p[0], y + p[1]) < M.SEA + 0.02; })) continue;
+        out.push({ x: x, y: y, w: fw, h: fh, turn: turn, tint: tint, seed: seed });
+      }
     }
     return out;
   }
+  // grano maturo, ortaggi, terra arata, erba tagliata: [fondo, solco, ciuffo]
+  var CROPS = [["205,176,86", "124,96,36", "240,218,132"], ["112,134,52", "62,80,28", "164,180,82"],
+    ["142,106,60", "88,60,30", "180,142,90"], ["166,170,74", "102,112,40", "204,204,112"]];
   function fields(g, w, s) {
-    var tints = ["rgba(206,178,92,", "rgba(150,160,66,", "rgba(176,140,82,", "rgba(190,190,110,"];
     fieldSpots(w, s).forEach(function (q) {
-      var fw = q.w, fh = q.h, tint = tints[q.tint];
+      var r = M.rng(q.seed), c = CROPS[q.tint], fw = q.w / 2, fh = q.h / 2;
+      function wob() { return (r() - 0.5) * 1.6; }
+      var shape = [[-fw + wob(), -fh + wob() * 0.5], [wob() * 3, -fh + wob()], [fw + wob(), -fh + wob() * 0.5],
+        [fw + wob(), fh + wob() * 0.5], [wob() * 3, fh + wob()], [-fw + wob(), fh + wob() * 0.5]];
       g.save();
       g.translate(q.x, q.y);
       g.rotate(q.turn);
-      g.fillStyle = tint + "0.75)";
-      g.fillRect(-fw / 2, -fh / 2, fw, fh);
-      g.strokeStyle = "rgba(70,55,20,0.55)";
-      g.lineWidth = 0.7;
-      g.strokeRect(-fw / 2, -fh / 2, fw, fh);
-      for (var k = -fh / 2 + 2; k < fh / 2; k += 2.2) stroke(g, [[-fw / 2, k], [fw / 2, k]], "rgba(90,70,25,0.28)", 0.6);
+      // la terra smossa attorno, sfumata nel prato
+      stroke(g, shape.concat([shape[0]]), "rgba(96,92,38,0.13)", 3.6);
+      stroke(g, shape.concat([shape[0]]), "rgba(96,82,34,0.2)", 1.6);
+      fill(g, shape, "rgba(" + c[0] + ",0.66)");
+      for (var y = -fh + 1; y < fh; y += 1.5) { // i solchi, mai dritti del tutto
+        stroke(g, jag(r, [-fw + 0.6, y], [fw - 0.6, y + wob() * 0.3], 2, 0.8), "rgba(" + c[1] + ",0.42)", 0.45);
+        for (var x = -fw + 1 + r() * 2; x < fw - 1; x += 1.6 + r() * 1.6) oval(g, x, y - 0.6, 0.55, 0.45, "rgba(" + c[2] + "," + (0.45 + r() * 0.4) + ")");
+      }
+      if (r() < 0.45) for (var bx = -fw; bx < fw; bx += 2.6 + r() * 2) { // una siepe su un lato
+        var by = fh + 0.6 + wob() * 0.4, size = 0.9 + r() * 0.8;
+        oval(g, bx + 0.5, by + 0.5, size * 1.2, size * 0.7, "rgba(30,34,10,0.35)");
+        oval(g, bx, by, size, size * 0.85, "#4e6427");
+        oval(g, bx - size * 0.3, by - size * 0.3, size * 0.55, size * 0.45, "#83993f");
+      }
       g.restore();
     });
   }
 
   function river(g, pts) {
-    function run(color, extra, grow) {
-      g.strokeStyle = color;
-      for (var i = 0; i < pts.length - 1; i++) {
-        var a = pts[Math.max(0, i - 1)], b = pts[i], d = pts[i + 1], last = i === pts.length - 2;
-        g.beginPath();
-        if (i === 0) g.moveTo(b[0], b[1]);
-        else g.moveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
-        g.quadraticCurveTo(b[0], b[1], last ? d[0] : (b[0] + d[0]) / 2, last ? d[1] : (b[1] + d[1]) / 2);
-        g.lineWidth = (extra + grow * (i / pts.length)) * M.widthOf(pts);
-        g.stroke();
+    var wide = M.widthOf(pts), n = pts.length - 1;
+    // il percorso ammorbidito, a passi fitti: la larghezza cresce senza gradini dalla sorgente alla foce
+    var line = [pts[0]];
+    for (var i = 0; i < n; i++) {
+      var a = pts[Math.max(0, i - 1)], b = pts[i], d = pts[i + 1], last = i === n - 1;
+      var from = i === 0 ? b : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], to = last ? d : [(b[0] + d[0]) / 2, (b[1] + d[1]) / 2];
+      for (var k = 1; k <= 6; k++) {
+        var t = k / 6, u = 1 - t;
+        line.push([u * u * from[0] + 2 * u * t * b[0] + t * t * to[0], u * u * from[1] + 2 * u * t * b[1] + t * t * to[1]]);
       }
     }
-    run("rgba(40,44,22,0.55)", 3.4, 6.2);
-    run("#3f7690", 1.6, 4.8);
-    run("rgba(176,214,214,0.55)", 0.5, 1.4);
+    var m = line.length - 1;
+    function half(i) { // metà larghezza nel punto i
+      var t = i / m, spring = Math.min(1, t / 0.22);
+      return (0.8 + 2.4 * t) * wide * (0.12 + 0.88 * spring);
+    }
+    // un nastro unico: niente giunture anche con i colori trasparenti
+    function ribbon(color, grow, scale) {
+      var left = [], right = [];
+      for (var i = 0; i <= m; i++) {
+        var p = line[Math.max(0, i - 1)], q = line[Math.min(m, i + 1)], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+        var wob = Math.sin(i * 0.9) * 0.18 + Math.sin(i * 0.37 + 2) * 0.22, w = half(i) * scale + grow * Math.min(1, i / m / 0.15) + wob;
+        w = Math.max(0.15, w);
+        left.push([line[i][0] - (q[1] - p[1]) / l * w, line[i][1] + (q[0] - p[0]) / l * w]);
+        right.push([line[i][0] + (q[1] - p[1]) / l * w, line[i][1] - (q[0] - p[0]) / l * w]);
+      }
+      fill(g, left.concat(right.reverse()), color);
+    }
+    ribbon("rgba(92,98,48,0.16)", 3.2, 1); // l'erba scura delle rive
+    ribbon("rgba(70,66,34,0.28)", 1.5, 1);
+    ribbon("rgba(51,36,20,0.7)", 0.95, 1); // il filo di riva, come attorno a mari e laghi
+    ribbon("#a9bfa6", 0.35, 1); // l'acqua bassa
+    ribbon("#6b9ca2", 0, 0.82);
+    ribbon("rgba(58,112,134,0.7)", 0, 0.42);
+    var r = M.rng(Math.round(pts[0][0] * 3 + pts[0][1]) + 7);
+    for (i = 5; i < m; i += 3) { // riflessi
+      var w = half(i), x = line[i][0] + (r() - 0.5) * w * 0.8, y = line[i][1] + (r() - 0.5) * w * 0.8, j = Math.min(m, i + 2);
+      stroke(g, [[x, y], [x + (line[j][0] - line[i][0]) * 0.7, y + (line[j][1] - line[i][1]) * 0.7]],
+        r() < 0.6 ? "rgba(196,222,214,0.5)" : "rgba(18,52,70,0.4)", 0.35 + wide * 0.2);
+    }
+    // la sorgente: qualche sasso bagnato dove il filo d'acqua esce
+    for (i = 0; i < 5; i++) {
+      var sx = pts[0][0] + (r() - 0.5) * 7 * wide, sy = pts[0][1] + (r() - 0.5) * 4 * wide, s = (0.8 + r() * 1.1) * Math.sqrt(wide);
+      oval(g, sx + 0.5, sy + 0.6, s * 1.25, s * 0.7, "rgba(30,26,10,0.35)");
+      oval(g, sx, sy, s, s * 0.75, "#8d8364");
+      oval(g, sx - s * 0.25, sy - s * 0.25, s * 0.55, s * 0.4, "#c6bc98");
+    }
   }
 
   // il fiume si cancella a poco a poco prima della riva: sotto resta l'acqua dell'estuario, dipinta come il mare
@@ -373,7 +423,8 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   function things(g, w, boxes, seen, season, mouths) {
     function inside(s) { var r = reach(s); return !boxes || touches(boxes, s.x - r, s.y - r, s.x + r, s.y + r); }
-    var list = seen.stamps.filter(inside).sort(function (a, b) { return a.y - b.y; });
+    // ciò che è fatto di terreno va sotto a tutto, così non copre i piedi di monti e paesi
+    var list = seen.stamps.filter(inside).sort(function (a, b) { return (a.t === "dunes" ? 0 : 1) - (b.t === "dunes" ? 0 : 1) || a.y - b.y; });
     g.save();
     g.lineCap = "round";
     g.lineJoin = "round";

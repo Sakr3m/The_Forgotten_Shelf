@@ -51,6 +51,21 @@
   }
   function jitter(n, s) { var v = Math.sin(n * 12.9898 + s) * 43758.5453; return v - Math.floor(v) - 0.5; }
 
+  // a colori: un sentiero di terra battuta, con il bordo che si perde nell'erba e qualche sasso
+  function earth(g, pts) {
+    line(g, pts, "rgba(108,90,42,0.14)", 6.4);
+    line(g, pts, "rgba(106,78,40,0.3)", 4.2);
+    line(g, pts, "rgba(196,164,108,0.82)", 2.6);
+    line(g, pts, "rgba(224,198,142,0.5)", 1.1, [9, 3, 4, 2]);
+    along(pts, 4.6, function (x, y, dir, n) {
+      var side = (n % 2 ? 1 : -1) * (1.6 + jitter(n, 2)), px = x - Math.sin(dir) * side, py = y + Math.cos(dir) * side;
+      g.beginPath();
+      g.arc(px, py, 0.45 + (jitter(n, 4) + 0.5) * 0.45, 0, Math.PI * 2);
+      g.fillStyle = jitter(n, 6) > 0 ? "rgba(214,196,150,0.85)" : "rgba(92,70,40,0.6)";
+      g.fill();
+    });
+  }
+
   // color: l'inchiostro della tipologia; painted: a colori, con il fondo di terra sotto
   M.drawRoad = function (g, pts, color, painted) {
     if (pts.length < 2) return;
@@ -88,8 +103,8 @@
         g.restore();
       });
     } else if (kind === "cart") {
-      if (painted) line(g, pts, "rgba(196,160,108,0.85)", 7.5);
-      [-2.2, 2.2].forEach(function (d) { line(g, aside(pts, d), color, 1.4, [14, 2]); });
+      if (painted) earth(g, pts);
+      [-1.5, 1.5].forEach(function (d) { line(g, aside(pts, d), painted ? "rgba(104,72,38,0.6)" : color, painted ? 0.9 : 1.4, [14, 2]); });
     } else if (kind === "trail") { // il sentierino: terra battuta al centro, sassolini sui due bordi
       line(g, pts, painted ? "rgba(122,88,52,0.9)" : color, painted ? 4.2 : 1.2);
       if (painted) line(g, pts, "rgba(176,138,90,0.9)", 2.2);
@@ -103,8 +118,8 @@
         });
       });
     } else {
-      if (painted) line(g, pts, "rgba(232,210,158,0.75)", 4);
-      line(g, pts, color, painted ? 1.8 : 2.4, painted ? [6, 5] : [7, 7]);
+      if (painted) earth(g, pts);
+      else line(g, pts, color, 2.4, [7, 7]);
     }
     g.restore();
   };

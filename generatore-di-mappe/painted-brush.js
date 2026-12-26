@@ -191,6 +191,8 @@ window.TFS_MAP = window.TFS_MAP || {};
   // ---------- finitura comune ----------
   // nessuna ombra portata per ciò che è piatto, sta nell'acqua o ha già la sua
   var FLAT = { dunes: 1, swamp: 1, seavolcano: 1, serpent: 1, ship: 1, crater: 1, flydrake: 1 };
+  // ciò che è fatto del terreno stesso: niente contorno d'inchiostro, che lo farebbe sembrare appoggiato sopra
+  var SOIL = { dunes: 1, swamp: 1, crater: 1 };
   var grainTile = null;
   function grain() {
     if (grainTile) return grainTile;
@@ -257,9 +259,11 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.imageSmoothingQuality = "high";
       g.drawImage(soft, 0, 0, W, H);
     }
-    var line = silhouette(body, W, H, "#2a190b"), d = Math.max(0.6, k * 0.55);
-    g.globalAlpha = 0.28;
-    [[d, 0], [-d, 0], [0, d], [0, -d]].forEach(function (o) { g.drawImage(line, o[0], o[1]); });
+    if (!SOIL[t] || kind === "icon") {
+      var line = silhouette(body, W, H, "#2a190b"), d = Math.max(0.6, k * 0.55);
+      g.globalAlpha = 0.28;
+      [[d, 0], [-d, 0], [0, d], [0, -d]].forEach(function (o) { g.drawImage(line, o[0], o[1]); });
+    }
     g.globalAlpha = 1;
     g.drawImage(body, 0, 0);
     return { canvas: out, x: x, y: y, w: W / k, h: H / k };

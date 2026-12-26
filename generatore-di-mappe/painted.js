@@ -96,14 +96,18 @@ window.TFS_MAP = window.TFS_MAP || {};
     "  if (land > 0.001) {",
     "    vec4 B = texture2D(uB, cell(p + warp * 2.0));",
     "    float br = (fbm(q / 26.0) - 0.5) * 1.1 + (fine - 0.5) * 0.5;",
-    "    float snow = smoothstep(0.30, 0.72, B.r + br), sand = smoothstep(0.30, 0.72, B.g + br), arid = smoothstep(0.30, 0.72, B.b + br);",
-    "    float wood = smoothstep(0.32, 0.68, A.b + br * 0.6);",
+    "    vec2 spot = p + warp * 2.0; float wooded = A.b * 0.36;", // si guarda attorno: un terreno sfuma nell'altro
+    "    B *= 0.36;",
+    "    for (int i = 0; i < 4; i++) { vec2 off = i == 0 ? vec2(9.0, 4.0) : i == 1 ? vec2(-9.0, -4.0) : i == 2 ? vec2(-4.0, 9.0) : vec2(4.0, -9.0);",
+    "      B += texture2D(uB, cell(spot + off)) * 0.16; wooded += texture2D(uA, cell(p + warp + off * 0.7)).b * 0.16; }",
+    "    float snow = smoothstep(0.14, 0.82, B.r + br * 0.85), sand = smoothstep(0.22, 0.78, B.g + br * 0.85), arid = smoothstep(0.08, 0.95, B.b + br * 0.8);",
+    "    float wood = smoothstep(0.12, 0.85, wooded + br * 0.55 + (mid - 0.5) * 1.3);",
     "    float shingle = smoothstep(0.55, 0.85, min(B.r, B.g) + br * 0.3);", // spiaggia dipinta
     "    snow *= 1.0 - shingle; sand = max(sand, shingle);",
     "    vec3 R = texture2D(uR, p / uSize).rgb;",
     "    vec3 D = texture2D(uD, (p + warp * 2.0) / uSize).rgb; vec2 E = texture2D(uE, (p + warp * 2.0) / uSize).rg;",
     "    float green = smoothstep(0.12, 0.45, D.b + br * 0.3), cold = smoothstep(0.12, 0.45, D.r + br * 0.3);",
-    "    float dust = smoothstep(0.12, 0.45, D.g + br * 0.3), dune = smoothstep(0.12, 0.45, E.r + br * 0.3), ash = smoothstep(0.12, 0.5, E.g + br * 0.35);",
+    "    float dust = smoothstep(0.04, 0.70, D.g + br * 0.3), dune = smoothstep(0.12, 0.45, E.r + br * 0.3), ash = smoothstep(0.12, 0.5, E.g + br * 0.35);",
     "    snow *= 1.0 - green; sand *= 1.0 - green; arid *= 1.0 - green;",
     "    snow = max(snow, cold); sand *= 1.0 - cold; arid *= 1.0 - cold; wood *= 1.0 - cold * 0.5;",
     "    arid = max(arid, dust); snow *= 1.0 - dust; sand *= 1.0 - dust; wood *= 1.0 - dust;",
@@ -112,10 +116,10 @@ window.TFS_MAP = window.TFS_MAP || {};
     // le stagioni
     "    if (uSeason > 2.5) snow = max(snow, smoothstep(0.18, 0.62, fbm(q / 55.0) + (fine - 0.5) * 0.3 + 0.12) * (1.0 - sand));",
     "    vec3 c = mix(vec3(0.50, 0.57, 0.27), vec3(0.58, 0.63, 0.32), smoothstep(0.35, 0.65, mid + (soft - 0.5) * 0.4));",
-    "    c = mix(c, mix(vec3(0.19, 0.30, 0.14), vec3(0.27, 0.38, 0.17), mid) + (fine4.g - 0.5) * 0.12, wood);",
+    "    c = mix(c, mix(vec3(0.21, 0.32, 0.15), vec3(0.31, 0.42, 0.19), mid) + (fine4.g - 0.5) * 0.2 + (soft - 0.5) * 0.12, wood * 0.94);",
     "    if (uSeason > 0.5 && uSeason < 1.5) c = mix(c, c * vec3(1.20, 1.04, 0.72), 0.75 * (1.0 - wood));",
     "    if (uSeason > 1.5 && uSeason < 2.5) c = mix(c, mix(c * vec3(1.14, 0.93, 0.70), mix(vec3(0.55, 0.22, 0.08), vec3(0.80, 0.52, 0.14), smoothstep(0.3, 0.7, mid + (fine - 0.5))), wood), 0.85);",
-    "    c = mix(c, mix(vec3(0.55, 0.38, 0.22), vec3(0.72, 0.55, 0.33), mid), arid);",
+    "    c = mix(c, mix(vec3(0.56, 0.43, 0.23), vec3(0.70, 0.58, 0.33), mid) + (fine4.g - 0.5) * 0.14, arid * (0.78 + 0.22 * soft));",
     "    vec3 dry = mix(vec3(0.84, 0.66, 0.37), vec3(0.95, 0.83, 0.54), smoothstep(0.3, 0.7, mid + (soft - 0.5)));",
     "    dry += (smoothstep(0.55, 0.95, sin((q.y + fbm(q / 40.0) * 90.0) / 4.2)) - 0.3) * 0.05;",
     "    c = mix(c, dry, sand);",
@@ -429,8 +433,9 @@ window.TFS_MAP = window.TFS_MAP || {};
     if (s.t === "forest") return [[s.k === "snow" ? SNOW : GREEN, 42, 0.6]];
     if (s.t === "tree") return [[s.k === "palm" ? SAND : GREEN, 26, 0.5]];
     if (s.t === "volcano") return s.k === "dormant" ? [[GREEN, 80, 0.9]] : [[ARID, 105, 0.95], [ASH, 68, 0.95]];
-    if (s.t === "dunes") return [[SAND, 55, 0.7]];
-    if (s.t === "swamp") return [[GREEN, 34, 0.6]];
+    if (s.t === "dunes") return [[SAND, 72, 0.72]];
+    if (s.t === "swamp") return [[GREEN, 66, 0.85]];
+    if (s.t === "crater") return [[ARID, 84, 0.75]];
     return [];
   }
 

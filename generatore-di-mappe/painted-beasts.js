@@ -426,7 +426,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   }
   function flydrake(g, v) {
     var r = M.rng(v + 89);
-    var tone = ["#a9b377", "#647345", "#2b3720"], dim = ["#75824f", "#495630", "#222b17"];
+    var tone = ["#d2b45a", "#8a6a28", "#3a2a0e"], dim = ["#a2863c", "#66501e", "#2c200a"];
     soft(g, 4, 4, 25, 6, 0.36); // l'ombra resta a terra: il drago è in aria
     wing(g, r, [1, -34], [6, -57], [[30, -62], [31, -46]], [10, -32], dim);
     var t = tube([[-37, -18], [-31, -24], [-21, -23], [-10, -29], [1, -33], [10, -35], [17, -41], [23, -42]], [0.8, 2.5, 4.5, 9, 14, 9, 7, 6]);
@@ -437,12 +437,12 @@ window.TFS_MAP = window.TFS_MAP || {};
     var belly = [];
     for (var f = 0.3; f <= 0.92; f += 0.06) belly.push(at(t, f, 0.62));
     stroke(g, belly, "rgba(220,206,140,0.9)", 2);
-    fill(g, [[-36, -18], [-43, -20], [-40, -14], [-34, -17]], "#495630");
+    fill(g, [[-36, -18], [-43, -20], [-40, -14], [-34, -17]], "#66501e");
     ink(g, [[-36, -18], [-43, -20], [-40, -14], [-34, -17]], 0.6);
     leg(g, r, [[-8, -27], [-11, -20], [-17, -17]], [6, 3.5, 2.6], dim);
     leg(g, r, [[3, -29], [4, -23], [0, -18]], [6, 3.5, 2.6], tone);
     dragonHead(g, r, 23, -43, tone, 0.18);
-    wing(g, r, [-3, -33], [-18, -51], [[-41, -51], [-36, -37], [-25, -29]], [-10, -27], ["#98a466", "#5a6a3c", "#2f3b20"]);
+    wing(g, r, [-3, -33], [-18, -51], [[-41, -51], [-36, -37], [-25, -29]], [-10, -27], ["#c97a48", "#8c4426", "#4a2012"]);
   }
 
   function sandworm(g, v) {
@@ -588,6 +588,18 @@ window.TFS_MAP = window.TFS_MAP || {};
       return pts;
     }
     soft(g, 3, -1, 48, 26, 0.34, "70,46,20");
+    // la terra smossa si perde nel prato a chiazze, senza un bordo netto
+    [[62, 34, 0.09], [52, 28, 0.13], [43, 23, 0.18]].forEach(function (p) {
+      var halo = ragged(0, -4, p[0], p[1], 0.5);
+      g.beginPath();
+      halo.forEach(function (q, n) { g[n ? "lineTo" : "moveTo"](q[0], q[1]); });
+      g.fillStyle = "rgba(112,88,48," + p[2] + ")";
+      g.fill();
+    });
+    for (i = 0; i < 34; i++) { // zolle e sassolini sparsi sempre più lontano
+      var fa = r() * TAU, fd = 1.15 + r() * 0.55;
+      oval(g, Math.cos(fa) * 33 * fd, -4 + Math.sin(fa) * 18 * fd, 0.6 + r() * 1.4, 0.4 + r() * 0.8, r() < 0.5 ? "rgba(110,86,52,0.7)" : "rgba(190,166,118,0.7)");
+    }
     for (i = 0; i < 22; i++) { // la terra scagliata tutto attorno
       var a = r() * TAU, c = Math.cos(a), s = Math.sin(a), d = 1.05 + r() * 0.35;
       stroke(g, [[c * 32, -4 + s * 17], [c * 32 * d, -4 + s * 17 * d]], r() < 0.5 ? "rgba(96,70,40,0.6)" : "rgba(214,190,142,0.6)", 0.9);
@@ -613,6 +625,12 @@ window.TFS_MAP = window.TFS_MAP || {};
     stroke(g, jag(r, [1, -6], [6, -4], 2, 2), "#9af0dc", 0.6);
     for (i = 0; i < 6; i++) oval(g, (r() - 0.5) * 16, -12 - r() * 13, 0.5 + r() * 0.6, 0.5 + r() * 0.6, "rgba(178,250,232,0.85)");
     [[-33, 6], [32, -13], [28, 11], [-29, -16], [14, 15], [-12, 15]].forEach(function (p) { boulder(g, r, p[0], p[1], 3 + r() * 3, 2 + r() * 2); });
+    [[-31, 4], [-20, 13], [24, 13], [34, -6]].forEach(function (p) { // l'erba che ricresce sull'orlo
+      for (var k = 0; k < 7; k++) {
+        var x = p[0] + (r() - 0.5) * 10, y = p[1] + (r() - 0.5) * 4;
+        stroke(g, [[x, y], [x + (r() - 0.5) * 2, y - 1.5 - r() * 2.5]], k % 2 ? "#5f6c2c" : "#96a04a", 0.7);
+      }
+    });
   }
 
   function tumulus(g, v) {
