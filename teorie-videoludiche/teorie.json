@@ -1,5 +1,5 @@
 {
- "_nota": "Qui stanno le teorie. generi: id (nome corto senza spazi) e nome tradotto { \"it\": \"...\", \"en-US\": \"...\" }. giochi: id, genere (id di un genere), nome tradotto e teorie. Ogni teoria: id, titolo e tema tradotti (il tema e' la piccola scritta sotto la stella, es. 'Chi e' il cattivo'), minuti (durata di lettura, facoltativo), testo (il file da aprire, es. testi/ff7-cattivo.json: { \"lingua\": \"it\", \"testi\": { \"it\": [\"...\"], \"en-US\": [...] } }; senza file compare un avviso) e gemella (facoltativo: una parola uguale in tutte le teorie che sono la stessa idea in giochi diversi; da li partono le linee chiare tra un gioco e l'altro). Un gioco senza teorie non compare. Le lingue mancanti ripiegano su en-US. Immagine di una teoria: campo facoltativo \"immagine\" (indirizzo), si vede quando il pallino si apre. \"titoliVisibili\": false nasconde i titoli accanto ai pallini.",
+ "_nota": "Qui stanno le teorie. generi: id (nome corto senza spazi) e nome tradotto { \"it\": \"...\", \"en-US\": \"...\" }. giochi: id, genere (id di un genere), nome tradotto e teorie. Ogni teoria: id, titolo e tema tradotti (il tema e' la piccola scritta sotto la stella, es. 'Chi e' il cattivo'), minuti (durata di lettura, facoltativo), testo (il file da aprire, es. testi/ff7-cattivo.json: { \"lingua\": \"it\", \"testi\": { \"it\": [\"...\"], \"en-US\": [...] } }; senza file compare un avviso) e gemella (facoltativo: una parola uguale in tutte le teorie che sono la stessa idea in giochi diversi; da li partono le linee chiare tra un gioco e l'altro). Un gioco senza teorie non compare. Le lingue mancanti ripiegano su en-US. Immagine di una teoria: campo facoltativo \"immagine\" (indirizzo), si vede quando il pallino si apre. \"titoliVisibili\": false nasconde i titoli accanto ai pallini. Cielo: \"peso\" 1-5 = grandezza della stella; \"posto\" [x, y] = dove sta su un cielo 810 x 600; \"legami\" (nel gioco) = coppie di teorie affini, le linee che si accendono passando sopra.",
  "generi": [
   {
    "id": "jrpg",
@@ -55,7 +55,12 @@
       "ko": "스콜은 죽었는가?",
       "pl": "Czy Squall nie żyje?",
       "tr": "Squall Öldü mü?"
-     }
+     },
+     "peso": 5,
+     "posto": [
+      150,
+      145
+     ]
     },
     {
      "id": "identita-artemisia",
@@ -73,7 +78,12 @@
       "ko": "아르티미시아의 진짜 정체",
       "pl": "Prawdziwa tożsamość Ultimecii",
       "tr": "Ultimecia'nın Gerçek Kimliği"
-     }
+     },
+     "peso": 4,
+     "posto": [
+      420,
+      250
+     ]
     },
     {
      "id": "volto-rinoa",
@@ -91,7 +101,12 @@
       "ko": "지워진 리노아의 얼굴",
       "pl": "Wymazana twarz Rinoi",
       "tr": "Rinoa'nın Silinen Yüzü"
-     }
+     },
+     "peso": 2,
+     "posto": [
+      260,
+      255
+     ]
     },
     {
      "id": "laguna-padre",
@@ -109,7 +124,12 @@
       "ko": "스콜의 아버지 라그나",
       "pl": "Laguna, ojciec Squalla",
       "tr": "Squall'un Babası Laguna"
-     }
+     },
+     "peso": 3,
+     "posto": [
+      400,
+      500
+     ]
     },
     {
      "id": "griever",
@@ -127,7 +147,12 @@
       "ko": "그리버는 스콜의 마음에서 태어났다",
       "pl": "Griever rodzi się z umysłu Squalla",
       "tr": "Griever, Squall'un Zihninden Doğar"
-     }
+     },
+     "peso": 2,
+     "posto": [
+      115,
+      335
+     ]
     },
     {
      "id": "discendenza",
@@ -145,7 +170,12 @@
       "ko": "아르티미시아는 두 사람의 후손",
       "pl": "Ultimecia, potomkini Squalla i Rinoi",
       "tr": "Ultimecia, Squall ve Rinoa'nın Soyundan"
-     }
+     },
+     "peso": 2,
+     "posto": [
+      235,
+      435
+     ]
     },
     {
      "id": "ellione",
@@ -163,7 +193,12 @@
       "ko": "아르티미시아는 엘오네다",
       "pl": "Ultimecia to Ellone",
       "tr": "Ultimecia, Ellone'dur"
-     }
+     },
+     "peso": 3,
+     "posto": [
+      520,
+      385
+     ]
     },
     {
      "id": "ciclo",
@@ -181,7 +216,12 @@
       "ko": "끊어지지 않는 순환",
       "pl": "Cykl, którego nie da się przerwać",
       "tr": "Kırılmayan Döngü"
-     }
+     },
+     "peso": 4,
+     "posto": [
+      505,
+      105
+     ]
     },
     {
      "id": "garden-gf",
@@ -199,7 +239,12 @@
       "ko": "가든은 G.F.의 대가를 알았다",
       "pl": "Ogród wiedział o GF-ach",
       "tr": "Garden GF'leri Biliyordu"
-     }
+     },
+     "peso": 2,
+     "posto": [
+      690,
+      465
+     ]
     },
     {
      "id": "caccia-streghe",
@@ -217,7 +262,12 @@
       "ko": "마녀사냥이 만든 아르티미시아",
       "pl": "Ultimecię stworzyło polowanie na czarownice",
       "tr": "Ultimecia'yı Cadı Avı Yarattı"
-     }
+     },
+     "peso": 1,
+     "posto": [
+      640,
+      200
+     ]
     },
     {
      "id": "hyne",
@@ -235,8 +285,67 @@
       "ko": "하인은 마녀 속에 살아 있다",
       "pl": "Hyne wciąż żyje w czarownicach",
       "tr": "Hyne Hâlâ Cadılarda Yaşıyor"
-     }
+     },
+     "peso": 1,
+     "posto": [
+      735,
+      85
+     ]
     }
+   ],
+   "legami": [
+    [
+     "squall-morto",
+     "volto-rinoa"
+    ],
+    [
+     "squall-morto",
+     "griever"
+    ],
+    [
+     "volto-rinoa",
+     "identita-artemisia"
+    ],
+    [
+     "griever",
+     "discendenza"
+    ],
+    [
+     "discendenza",
+     "laguna-padre"
+    ],
+    [
+     "laguna-padre",
+     "ellione"
+    ],
+    [
+     "identita-artemisia",
+     "ellione"
+    ],
+    [
+     "identita-artemisia",
+     "discendenza"
+    ],
+    [
+     "identita-artemisia",
+     "ciclo"
+    ],
+    [
+     "identita-artemisia",
+     "caccia-streghe"
+    ],
+    [
+     "ciclo",
+     "caccia-streghe"
+    ],
+    [
+     "caccia-streghe",
+     "hyne"
+    ],
+    [
+     "ellione",
+     "garden-gf"
+    ]
    ]
   },
   {
@@ -264,7 +373,12 @@
       "pl": "Cień Lavosa w Jenovie",
       "tr": "Jenova'daki Lavos Gölgesi"
      },
-     "gemella": "lavos-jenova"
+     "gemella": "lavos-jenova",
+     "peso": 4,
+     "posto": [
+      575,
+      215
+     ]
     },
     {
      "id": "shinra-ffx",
@@ -282,7 +396,12 @@
       "ko": "신라와 파이널 판타지 X",
       "pl": "Shinra i Final Fantasy X",
       "tr": "Shinra ve Final Fantasy X"
-     }
+     },
+     "peso": 2,
+     "posto": [
+      450,
+      450
+     ]
     },
     {
      "id": "visione-aerith",
@@ -300,7 +419,12 @@
       "ko": "모든 것은 에어리스의 환상",
       "pl": "Wszystko to wizja Aerith",
       "tr": "Her Şey Aerith'in Görüsü"
-     }
+     },
+     "peso": 5,
+     "posto": [
+      200,
+      345
+     ]
     },
     {
      "id": "500-anni",
@@ -318,8 +442,27 @@
       "ko": "500년 후",
       "pl": "500 lat później",
       "tr": "500 Yıl Sonra"
-     }
+     },
+     "peso": 3,
+     "posto": [
+      360,
+      135
+     ]
     }
+   ],
+   "legami": [
+    [
+     "lavos-jenova",
+     "500-anni"
+    ],
+    [
+     "500-anni",
+     "visione-aerith"
+    ],
+    [
+     "500-anni",
+     "shinra-ffx"
+    ]
    ]
   },
   {
@@ -346,7 +489,12 @@
       "ko": "그 아이는 누구인가?",
       "pl": "Kim jest ten chłopiec?",
       "tr": "O Çocuk Kim?"
-     }
+     },
+     "peso": 3,
+     "posto": [
+      230,
+      165
+     ]
     },
     {
      "id": "regista-collasso",
@@ -364,7 +512,12 @@
       "ko": "붕괴의 진짜 연출자",
       "pl": "Prawdziwa reżyserka Upadku",
       "tr": "Çöküşün Asıl Yönetmeni"
-     }
+     },
+     "peso": 4,
+     "posto": [
+      625,
+      330
+     ]
     },
     {
      "id": "maelle-tela",
@@ -382,7 +535,12 @@
       "ko": "캔버스에 잠식된 마엘",
       "pl": "Maelle pochłonięta przez Płótno",
       "tr": "Tuvalin Tükettiği Maelle"
-     }
+     },
+     "peso": 5,
+     "posto": [
+      395,
+      270
+     ]
     },
     {
      "id": "gustave-renoir",
@@ -400,7 +558,12 @@
       "ko": "르누아르가 그린 귀스타브",
       "pl": "Gustave namalowany przez Renoira",
       "tr": "Renoir'ın Çizdiği Gustave"
-     }
+     },
+     "peso": 1,
+     "posto": [
+      435,
+      480
+     ]
     },
     {
      "id": "scrittori",
@@ -418,7 +581,12 @@
       "ko": "화재와 작가들",
       "pl": "Pożar i Pisarze",
       "tr": "Yangın ve Yazarlar"
-     }
+     },
+     "peso": 3,
+     "posto": [
+      185,
+      385
+     ]
     },
     {
      "id": "lumiere",
@@ -436,8 +604,47 @@
       "ko": "뤼미에르를 그린 자는 누구인가?",
       "pl": "Kto namalował Lumière?",
       "tr": "Lumière'i Kim Çizdi?"
-     }
+     },
+     "peso": 2,
+     "posto": [
+      535,
+      135
+     ]
     }
+   ],
+   "legami": [
+    [
+     "maelle-tela",
+     "bambino"
+    ],
+    [
+     "maelle-tela",
+     "scrittori"
+    ],
+    [
+     "bambino",
+     "scrittori"
+    ],
+    [
+     "bambino",
+     "lumiere"
+    ],
+    [
+     "lumiere",
+     "regista-collasso"
+    ],
+    [
+     "regista-collasso",
+     "maelle-tela"
+    ],
+    [
+     "gustave-renoir",
+     "maelle-tela"
+    ],
+    [
+     "gustave-renoir",
+     "regista-collasso"
+    ]
    ]
   },
   {
@@ -465,9 +672,15 @@
       "pl": "Cień Lavosa w Jenovie",
       "tr": "Jenova'daki Lavos Gölgesi"
      },
-     "gemella": "lavos-jenova"
+     "gemella": "lavos-jenova",
+     "peso": 4,
+     "posto": [
+      360,
+      310
+     ]
     }
-   ]
+   ],
+   "legami": []
   },
   {
    "id": "bloodborne",
@@ -493,7 +706,12 @@
       "ko": "끝나지 않는 꿈",
       "pl": "Sen bez końca",
       "tr": "Sonsuz Bir Rüya"
-     }
+     },
+     "peso": 5,
+     "posto": [
+      315,
+      180
+     ]
     },
     {
      "id": "bambola-essere",
@@ -511,7 +729,12 @@
       "ko": "인형은 위대한 자다",
       "pl": "Lalka jest jedną z Wielkich",
       "tr": "Bebek Bir Yüce Varlık"
-     }
+     },
+     "peso": 3,
+     "posto": [
+      480,
+      325
+     ]
     },
     {
      "id": "bambola-maria",
@@ -529,7 +752,12 @@
       "ko": "인형과 레이디 마리아",
       "pl": "Lalka i Lady Maria",
       "tr": "Bebek ve Leydi Maria"
-     }
+     },
+     "peso": 4,
+     "posto": [
+      550,
+      135
+     ]
     },
     {
      "id": "oedon",
@@ -547,7 +775,12 @@
       "ko": "형체 없는 아버지 오에돈",
       "pl": "Oedon, ojciec bez ciała",
       "tr": "Oedon, Bedensiz Baba"
-     }
+     },
+     "peso": 2,
+     "posto": [
+      305,
+      440
+     ]
     },
     {
      "id": "sanguesmunto",
@@ -565,8 +798,35 @@
       "ko": "부정한 피 사냥",
       "pl": "Polowanie na Plugawą Krew",
       "tr": "Kirli Kan Avı"
-     }
+     },
+     "peso": 1,
+     "posto": [
+      135,
+      345
+     ]
     }
+   ],
+   "legami": [
+    [
+     "sogno",
+     "bambola-maria"
+    ],
+    [
+     "sogno",
+     "bambola-essere"
+    ],
+    [
+     "bambola-maria",
+     "bambola-essere"
+    ],
+    [
+     "bambola-essere",
+     "oedon"
+    ],
+    [
+     "oedon",
+     "sanguesmunto"
+    ]
    ]
   },
   {
@@ -593,7 +853,12 @@
       "ko": "진정으로 텅 빈 유일한 그릇",
       "pl": "Jedyne naprawdę puste naczynie",
       "tr": "Gerçekten Boş Olan Tek Kap"
-     }
+     },
+     "peso": 4,
+     "posto": [
+      245,
+      340
+     ]
     },
     {
      "id": "splendore",
@@ -611,7 +876,12 @@
       "ko": "광휘야말로 진짜 희생자",
       "pl": "Blask jest prawdziwą ofiarą",
       "tr": "Asıl Kurban Işıltı"
-     }
+     },
+     "peso": 5,
+     "posto": [
+      420,
+      170
+     ]
     },
     {
      "id": "nidosacro",
@@ -629,7 +899,12 @@
       "ko": "신성둥지는 창백한 왕이 세우지 않았다",
       "pl": "Hallownest nie zbudował Blady Król",
       "tr": "Hallownest'i Solgun Kral Kurmadı"
-     }
+     },
+     "peso": 3,
+     "posto": [
+      610,
+      285
+     ]
     },
     {
      "id": "grimm",
@@ -647,8 +922,27 @@
       "ko": "그림의 계약",
       "pl": "Pakt Grimma",
       "tr": "Grimm'in Anlaşması"
-     }
+     },
+     "peso": 2,
+     "posto": [
+      355,
+      480
+     ]
     }
+   ],
+   "legami": [
+    [
+     "splendore",
+     "ricettacolo"
+    ],
+    [
+     "splendore",
+     "nidosacro"
+    ],
+    [
+     "ricettacolo",
+     "grimm"
+    ]
    ]
   },
   {
@@ -675,7 +969,12 @@
       "ko": "상실을 지나는 여정",
       "pl": "Podróż przez żałobę",
       "tr": "Yasın İçinden Yolculuk"
-     }
+     },
+     "peso": 5,
+     "posto": [
+      395,
+      275
+     ]
     },
     {
      "id": "volto",
@@ -693,7 +992,12 @@
       "ko": "돌의 얼굴",
       "pl": "Kamienna twarz",
       "tr": "Taş Yüz"
-     }
+     },
+     "peso": 3,
+     "posto": [
+      230,
+      155
+     ]
     },
     {
      "id": "figlia",
@@ -711,7 +1015,12 @@
       "ko": "죽은 것은 딸이다",
       "pl": "To córka umiera",
       "tr": "Ölen Kızın Kendisi"
-     }
+     },
+     "peso": 2,
+     "posto": [
+      575,
+      390
+     ]
     },
     {
      "id": "creatura",
@@ -729,7 +1038,12 @@
       "ko": "검은 생명체는 그리스 자신이다",
       "pl": "Czarna istota to sama Gris",
       "tr": "Siyah Yaratık Gris'in Kendisi"
-     }
+     },
+     "peso": 3,
+     "posto": [
+      195,
+      400
+     ]
     },
     {
      "id": "salita",
@@ -747,10 +1061,41 @@
       "ko": "마지막 상승은 죽음이다",
       "pl": "Ostatnie wznoszenie to śmierć",
       "tr": "Son Tırmanış Ölümdür"
-     }
+     },
+     "peso": 1,
+     "posto": [
+      545,
+      125
+     ]
     }
+   ],
+   "legami": [
+    [
+     "lutto",
+     "volto"
+    ],
+    [
+     "lutto",
+     "creatura"
+    ],
+    [
+     "lutto",
+     "figlia"
+    ],
+    [
+     "volto",
+     "creatura"
+    ],
+    [
+     "lutto",
+     "salita"
+    ],
+    [
+     "figlia",
+     "salita"
+    ]
    ]
   }
  ],
- "titoliVisibili": true
+ "titoliVisibili": false
 }

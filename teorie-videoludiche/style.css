@@ -488,7 +488,7 @@ body:lang(ko) .tv__phrase {
 }
 .tv__msg:empty { display: none; }
 
-/* Costellazione: contenitore centrale largo 810 px come il lettore, 50 px sotto il livello del lettore musicale */
+/* Cielo: contenitore centrale largo 810 px come il lettore, 50 px sotto il livello del lettore musicale */
 .tv__sky {
   position: absolute;
   left: 50%;
@@ -500,57 +500,17 @@ body:lang(ko) .tv__phrase {
   visibility: hidden;
   transition: opacity 0.5s ease, visibility 0s linear 0.5s;
 }
-.tv__ui[data-state="sky"] .tv__sky { opacity: 1; visibility: visible; transition: opacity 0.5s ease, visibility 0s; }
+.tv__ui[data-state="sky"] .tv__sky { opacity: 1; visibility: visible; transition: none; } /* compare subito: il disegno lo fanno le stelle */
+.tv__layer { position: absolute; inset: 0; pointer-events: none; transition: transform 0.25s ease-out; }
+.tv__dust { position: absolute; width: 1px; height: 1px; border-radius: 50%; background: var(--t-bright); animation: tv-in var(--draw, 0.5s) ease backwards; }
+.tv__dust--big { width: 2px; height: 2px; }
 .tv__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.tv__lines line { stroke-linecap: round; }
-.tv__spoke { stroke: var(--t-light); stroke-opacity: 0.55; stroke-width: 0.10417vw; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tv-draw 0.75s ease-out forwards; }
-.tv__link { stroke: var(--t-light); stroke-opacity: 0.9; stroke-width: 0.10417vw; stroke-dasharray: 1; stroke-dashoffset: 1; animation: tv-draw 0.75s ease-out forwards; }
-.tv__ring { fill: none; stroke: var(--t-light); stroke-opacity: 0.2; stroke-width: 0.10417vw; }
-.tv__knot { fill: var(--t-light); fill-opacity: 0.8; }
-@keyframes tv-draw { to { stroke-dashoffset: 0; } }
+.tv__lines line { stroke: var(--t-light); stroke-width: 0.10417vw; stroke-linecap: round; opacity: 0; transition: opacity 0.25s ease; }
+.tv__lines line.is-on { opacity: 0.7; }
+.tv__lines line.tv__link { stroke-dasharray: 2 6; }
+.tv__lines line.tv__link.is-on { opacity: 0.9; }
 
-/* la grande stella al centro, con il titolo dell'opera dentro */
-.tv__core { position: absolute; width: 14.0625vw; height: 14.0625vw; /* 270 px */ transform: translate(-50%, -50%); text-align: center; }
-.tv__core::before { /* alone */
-  content: "";
-  position: absolute;
-  inset: -2.08333vw;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--t-glow-rgb), 0.18), transparent 65%);
-}
-.tv__core-star { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 0.52083vw rgba(var(--t-halo-rgb), 0.35)); animation: tv-in 0.75s ease both; }
-.tv__ray { fill: var(--t-light); fill-opacity: 0.85; }
-.tv__ray--dark { fill-opacity: 0.35; }
-.tv__disc { fill: #0e0e13; stroke: var(--t-light); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.tv__disc-in { fill: none; stroke: var(--t-light); stroke-opacity: 0.35; stroke-width: 2; vector-effect: non-scaling-stroke; }
-.tv__core-text {
-  position: absolute;
-  left: 3.64583vw; /* 70 px: il testo sta in 130 px */
-  right: 3.64583vw;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.tv__core-name {
-  display: block;
-  font-family: "Fraunces", var(--btn-font, "Fraunces"), var(--serif);
-  font-style: italic;
-  font-size: 1.30208vw; /* di partenza; ui.js la adatta alla stella */
-  line-height: 1.2;
-  color: var(--t-bright);
-  text-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.6);
-}
-.tv__core-genre {
-  display: block;
-  margin-top: 0.26042vw;
-  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-size: 0.52083vw;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--t-dim);
-}
-
-/* stella: una teoria del gioco, o un altro gioco con la stessa teoria. Il pulsante sta centrato dove punta la linea;
-   passandoci sopra si apre in un medaglione con l'immagine della teoria */
+/* stella: una teoria. Il pulsante (comodo da prendere) sta centrato sul punto; il pallino è grande secondo il peso */
 .tv__star {
   position: absolute;
   width: 1.5625vw; /* 30 px */
@@ -562,61 +522,64 @@ body:lang(ko) .tv__phrase {
   border: 0;
   border-radius: 50%;
   cursor: pointer;
+  pointer-events: auto;
   transform: translate(-50%, -50%);
-  animation: tv-in 0.6s ease both;
-  transition: width 0.25s ease, height 0.25s ease;
+  animation: tv-star 0.25s ease-out backwards;
 }
+@keyframes tv-star { from { opacity: 0; transform: translate(-50%, -50%) scale(0.25); } }
 .tv__star i {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 1.04167vw; /* 20 px */
-  height: 1.04167vw;
-  margin: -0.52083vw 0 0 -0.52083vw;
+  width: var(--d);
+  height: var(--d);
+  transform: translate(-50%, -50%);
   border-radius: 50%;
   background: var(--t-bright);
-  box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.8);
+  box-shadow: 0 0 var(--d) calc(var(--d) / 4) rgba(var(--t-halo-rgb), 0.45);
+  transition: box-shadow 0.25s ease;
 }
 .tv__star:focus-visible { outline: none; }
-.tv__star-l { position: absolute; width: max-content; max-width: 7.03125vw; /* 135 px */ pointer-events: none; transition: opacity 0.25s ease; }
-.tv__star.is-right .tv__star-l { left: calc(50% + 1.04167vw); top: 50%; transform: translateY(-50%); text-align: left; }
-.tv__star.is-left .tv__star-l { right: calc(50% + 1.04167vw); top: 50%; transform: translateY(-50%); text-align: right; }
-.tv__star.is-under .tv__star-l { left: 50%; top: calc(50% + 1.04167vw); transform: translateX(-50%); text-align: center; }
-.tv__star.is-over .tv__star-l { left: 50%; bottom: calc(50% + 1.04167vw); transform: translateX(-50%); text-align: center; }
-.tv__star.is-mute .tv__star-l { display: none; }
+.tv__star.is-on i, .tv__star.is-near i { box-shadow: 0 0 calc(var(--d) * 1.5) calc(var(--d) / 2) rgba(var(--t-halo-rgb), 0.75); }
 .tv__star-t {
-  display: block;
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 0.78125vw);
+  width: max-content;
+  max-width: 7.8125vw; /* 150 px */
+  transform: translateX(-50%);
   font-family: "Fraunces", var(--btn-font, "Fraunces"), var(--serif);
   font-style: italic;
   font-size: 0.78125vw;
   line-height: 1.25;
+  text-align: center;
   color: var(--t-bright);
+  pointer-events: none;
 }
-.tv__star-s {
-  display: block;
-  margin-top: 0.26042vw;
-  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-size: 0.52083vw; /* 10 px */
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--t-dim);
-}
+.tv__star.is-mute .tv__star-t { display: none; }
 
-.tv__medal {
+/* rettangolo con l'immagine della teoria */
+.tv__card {
   position: absolute;
-  inset: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 13.54167vw; /* 260 px */
+  height: 9.375vw; /* 180 px */
   overflow: hidden;
   border: 2px solid var(--t-light);
-  border-radius: 50%;
   background: #15151c;
-  box-shadow: 0 0 1.5625vw rgba(var(--t-halo-rgb), 0.45);
+  box-shadow: 0 0 1.5625vw rgba(var(--t-halo-rgb), 0.35);
+  text-align: center;
+  pointer-events: none;
   opacity: 0;
-  transform: scale(0.5);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  visibility: hidden;
+  transform: scale(0.9);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
 }
-.tv__medal img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tv__medal-empty { position: absolute; left: 0; right: 0; top: 1.30208vw; font-size: 2.60417vw; line-height: 1; color: var(--t-light); opacity: 0.6; }
-.tv__medal-t {
+.tv__card.is-on { opacity: 1; visibility: visible; transform: scale(1); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s; }
+.tv__card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tv__card-empty { position: absolute; left: 0; right: 0; top: 2.08333vw; font-size: 2.60417vw; line-height: 1; color: var(--t-light); opacity: 0.5; }
+.tv__card-t {
   position: absolute;
   left: 0;
   right: 0;
@@ -624,21 +587,20 @@ body:lang(ko) .tv__phrase {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.64583vw; /* 70 px */
-  padding: 0.26042vw 1.04167vw 0.78125vw;
+  min-height: 3.125vw; /* 60 px */
+  padding: 0.26042vw 0.78125vw;
   font-family: "Fraunces", var(--btn-font, "Fraunces"), var(--serif);
   font-style: italic;
   font-size: 0.78125vw;
-  line-height: 1.2;
+  line-height: 1.25;
   color: var(--t-bright);
-  background: rgba(8, 8, 12, 0.82);
+  background: rgba(8, 8, 12, 0.85);
 }
-.tv__star:not(.tv__star--ext):hover, .tv__star:not(.tv__star--ext):focus-visible { z-index: 2; width: 8.33333vw; height: 8.33333vw; /* 160 px */ }
-.tv__star:hover .tv__medal, .tv__star:focus-visible .tv__medal { opacity: 1; transform: scale(1); }
-.tv__star:not(.tv__star--ext):hover .tv__star-l, .tv__star:not(.tv__star--ext):focus-visible .tv__star-l { opacity: 0; }
-.tv__star--ext i { width: 0.52083vw; height: 0.52083vw; margin: -0.26042vw 0 0 -0.26042vw; }
-.tv__star--ext:hover i, .tv__star--ext:focus-visible i { box-shadow: 0 0 1.04167vw rgba(var(--t-halo-rgb), 1); }
-.tv__star--ext .tv__star-t { font-family: var(--btn-font, "Cormorant Garamond"), var(--serif); font-style: normal; font-weight: 700; color: var(--t-text); }
+
+/* la stessa teoria in un altro gioco: un anellino, con il nome quando ci si passa sopra */
+.tv__star--ext i { background: transparent; border: 2px solid var(--t-light); box-shadow: none; }
+.tv__star--ext .tv__star-t { font-family: var(--btn-font, "Cormorant Garamond"), var(--serif); font-style: normal; font-weight: 700; color: var(--t-text); opacity: 0; transition: opacity 0.25s ease; }
+.tv__star--ext.is-on .tv__star-t { opacity: 1; }
 /* lettura: sostituisce la costellazione al centro */
 .tv__back {
   position: absolute;
@@ -682,9 +644,9 @@ body:lang(ko) .tv__phrase {
 .tv__twin button:hover, .tv__twin button:focus-visible { color: var(--t-bright); outline: none; }
 
 /* Giapponese, cinese e coreano: niente corsivo finto */
-body:lang(ja) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__core-name, .tv__star-t, .tv__medal-t),
-body:lang(zh) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__core-name, .tv__star-t, .tv__medal-t),
-body:lang(ko) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__core-name, .tv__star-t, .tv__medal-t) {
+body:lang(ja) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__star-t, .tv__card-t),
+body:lang(zh) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__star-t, .tv__card-t),
+body:lang(ko) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__star-t, .tv__card-t) {
   font-family: var(--btn-font), var(--serif);
   font-style: normal;
 }
