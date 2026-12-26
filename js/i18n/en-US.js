@@ -1182,7 +1182,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.agViewParts": "Reminders split into morning, afternoon and evening.",
   "info.agSize": "The reminders' text, normal or larger.",
   "info.agSide": "Swaps the two option columns.",
-  "info.agZ": "Brings the planner to the front and blurs the rest. A click outside restores it, a click on an empty spot enlarges it again. The Ctrl key also enlarges and restores it.",
+  "info.agZ": "Brings the planner to the front and blurs the rest. A click outside restores it, a click on an empty spot enlarges it again.",
   "info.agToday": "Today's page, in the middle and wider.",
   "info.agPast": "A past day. It widens while the mouse stays on it.",
   "info.agFuture": "A day to come. It widens while the mouse stays on it.",

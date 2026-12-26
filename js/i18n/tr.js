@@ -1182,7 +1182,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.agViewParts": "Sabah, öğleden sonra ve akşam olarak ayrılmış hatırlatmalar.",
   "info.agSize": "Hatırlatıcıların yazısı: normal ya da daha büyük.",
   "info.agSide": "İki seçenek sütununun yerini değiştirir.",
-  "info.agZ": "Ajandayı öne getirir, gerisi bulanıklaşır. Dışarıya tıklamak eski haline döndürür, boş bir yere tıklamak yine büyütür. Ctrl tuşu da büyütür ve eski haline döndürür.",
+  "info.agZ": "Ajandayı öne getirir, gerisi bulanıklaşır. Dışarıya tıklamak eski haline döndürür, boş bir yere tıklamak yine büyütür.",
   "info.agToday": "Bugünün sayfası, ortada ve daha geniş.",
   "info.agPast": "Geçmiş bir gün. Fare üzerindeyken genişler.",
   "info.agFuture": "Gelecek bir gün. Fare üzerindeyken genişler.",

@@ -487,25 +487,6 @@
     setZoomed(true);
   }, true);
 
-  // Con la Z accesa, Ctrl premuto e rilasciato da solo ingrandisce l'agenda o la riporta normale.
-  // Se nel frattempo si preme altro (Ctrl+C, Ctrl+clic, rotella) è una scorciatoia e non conta.
-  var ctrlAlone = false;
-  function notAlone() { ctrlAlone = false; }
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Control") notAlone();
-    else if (!e.repeat) ctrlAlone = !e.altKey && !e.shiftKey && !e.metaKey;
-  }, true);
-  document.addEventListener("mousedown", notAlone, true);
-  document.addEventListener("wheel", notAlone, { capture: true, passive: true });
-  window.addEventListener("blur", notAlone);
-  document.addEventListener("keyup", function (e) {
-    if (e.key !== "Control" || !ctrlAlone) return;
-    ctrlAlone = false;
-    if (!prefs.zm || !page.classList.contains("is-entered")) return;
-    if (!document.getElementById("ag-ask").hidden || document.querySelector(".ag__win:not([hidden]), .ag__clock")) return;
-    setZoomed(!page.classList.contains("is-zoomed"));
-  }, true);
-
   zoomBox.addEventListener("click", function (e) {
     var b = e.target.closest(".ag__size");
     if (!b) return;

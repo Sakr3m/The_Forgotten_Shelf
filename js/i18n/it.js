@@ -1182,7 +1182,7 @@ window.TFS_I18N.strings["it"] = {
   "info.agViewParts": "I promemoria divisi in mattina, pomeriggio e sera.",
   "info.agSize": "La scritta dei promemoria, normale o più grande.",
   "info.agSide": "Scambia di lato le due colonne di opzioni.",
-  "info.agZ": "Porta l'agenda in primo piano, con il resto sfocato. Un clic fuori la riporta normale, uno su uno spazio vuoto la ingrandisce di nuovo. Anche il tasto Ctrl la ingrandisce e la riporta normale.",
+  "info.agZ": "Porta l'agenda in primo piano, con il resto sfocato. Un clic fuori la riporta normale, uno su uno spazio vuoto la ingrandisce di nuovo.",
   "info.agToday": "Il foglio di oggi, al centro e più largo.",
   "info.agPast": "Un giorno passato. Si allarga finché ci resti sopra con il mouse.",
   "info.agFuture": "Un giorno futuro. Si allarga finché ci resti sopra con il mouse.",

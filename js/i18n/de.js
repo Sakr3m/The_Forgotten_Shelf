@@ -1182,7 +1182,7 @@ window.TFS_I18N.strings["de"] = {
   "info.agViewParts": "Erinnerungen nach Morgen, Nachmittag und Abend.",
   "info.agSize": "Die Schrift der Erinnerungen, normal oder größer.",
   "info.agSide": "Vertauscht die beiden Optionsspalten.",
-  "info.agZ": "Holt den Kalender nach vorn, der Rest wird unscharf. Ein Klick daneben stellt ihn zurück, einer auf eine freie Stelle vergrößert ihn wieder. Auch die Strg-Taste vergrößert ihn und stellt ihn zurück.",
+  "info.agZ": "Holt den Kalender nach vorn, der Rest wird unscharf. Ein Klick daneben stellt ihn zurück, einer auf eine freie Stelle vergrößert ihn wieder.",
   "info.agToday": "Das heutige Blatt, in der Mitte und breiter.",
   "info.agPast": "Ein vergangener Tag. Er wird breiter, solange die Maus darauf bleibt.",
   "info.agFuture": "Ein kommender Tag. Er wird breiter, solange die Maus darauf bleibt.",
