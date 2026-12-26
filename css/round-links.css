@@ -83,16 +83,16 @@
   outline: none;
 }
 
-/* Ko-fi (la tazza): intermittenza lenta, in tutte le pagine. In 5 secondi parte da accesa, sfuma a spenta e torna accesa.
+/* Ko-fi (la tazza): intermittenza lenta, in tutte le pagine. In 5 secondi: 3 accesa, 1 per spegnersi, 1 per riaccendersi.
    "Accesa" è identica allo stato al passaggio del mouse (qui sopra): quando il mouse se ne va l'animazione ricomincia da capo, cioè
    da accesa, quindi non c'è nessun salto, qualunque fosse il punto del ciclo quando il mouse è arrivato. */
 @keyframes coffee-blink {
-  0%, 100% { /* accesa, come al passaggio del mouse */
+  0%, 60%, 100% { /* accesa, come al passaggio del mouse */
     color: var(--t-bright);
     border-color: var(--t-light);
     box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35);
   }
-  50% { /* spenta: tazza e bordo sbiaditi, senza alone (ben diversa dagli altri pulsanti, che restano accesi) */
+  80% { /* spenta: tazza e bordo sbiaditi, senza alone (ben diversa dagli altri pulsanti, che restano accesi) */
     color: rgba(var(--t-text-rgb), 0.35);
     border-color: rgba(var(--t-main-rgb), 0.3);
     box-shadow: 0 0 0 rgba(var(--t-glow-rgb), 0);
