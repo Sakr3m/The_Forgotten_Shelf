@@ -936,10 +936,8 @@ body[data-theme="parchment"] {
   padding: calc(5 * var(--p)) 2px;
   font-size: calc(20 * var(--p));
   text-align: center;
-  color-scheme: var(--ag-cs);
 }
-.ag__add .ag__at::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
-.ag__add .ag__at:not(:valid), .ag__add .ag__at.is-empty { color: rgba(var(--t-text-rgb), 0.8); }
+.ag__add .ag__at.is-empty { color: rgba(var(--t-text-rgb), 0.8); }
 
 /* con l'orario o la fascia da scegliere, il testo va su una riga (in tutte e tre le ante) e il resto sotto */
 .ag__stage[data-view="orari"] .ag__add,
@@ -1227,7 +1225,6 @@ body[data-theme="parchment"] {
   font-family: "EB Garamond", var(--serif);
   font-size: calc(15 * var(--p));
 }
-.ag__tmin::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
 .ag__door--side .ag__tmin { width: calc(75 * var(--p)); font-size: calc(10 * var(--p)); }
 .ag__pick { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(10 * var(--p)); margin: 0; padding: calc(5 * var(--p)) 0 calc(10 * var(--p)); list-style: none; }
 .ag__pick button {

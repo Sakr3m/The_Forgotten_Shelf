@@ -39,6 +39,7 @@
   }
   function closeWin() {
     if (win.hidden) return;
+    window.TFS_CLOCK.close();
     win.hidden = true;
     if (back && back.isConnected) back.focus({ preventScroll: true });
     back = null;
@@ -52,8 +53,7 @@
   function fieldFor(it) {
     var view = A.prefs.view, f = null;
     if (view === "orari") {
-      f = node("input", "ag__w-time");
-      f.type = "time";
+      f = window.TFS_CLOCK.dress(node("input", "ag__w-time"));
       f.value = it.time || "";
       f.setAttribute("aria-label", t("ag.timeLabel"));
     } else if (view === "fasce") {
@@ -68,6 +68,8 @@
     }
     return f;
   }
+  // un orario vale solo se è scritto per intero
+  function filled(f) { return f.tagName === "SELECT" ? !!f.value : window.TFS_CLOCK.valid(f.value); }
   // porta il promemoria nell'organizzazione di adesso: se la sua copia c'è già si aggiorna, altrimenti si crea (l'originale resta dov'è)
   function bring(it, field) {
     var view = A.prefs.view;
@@ -112,6 +114,8 @@
       closeWin();
       A.save();
     });
+    no.setAttribute("data-w", "no");
+    yes.setAttribute("data-w", "yes");
     btns.appendChild(no);
     btns.appendChild(yes);
     no.focus();
@@ -139,8 +143,8 @@
       list.appendChild(li);
       return row;
     });
-    function ready() { ok.disabled = rows.some(function (r) { return !r.out && !r.field.value; }); }
-    btns.appendChild(button("ag__askbtn", t("ag.delNo"), closeWin));
+    function ready() { ok.disabled = rows.some(function (r) { return !r.out && !filled(r.field); }); }
+    btns.appendChild(button("ag__askbtn", t("ag.delNo"), closeWin)).setAttribute("data-w", "cancel");
     ok = btns.appendChild(button("ag__askbtn ag__askbtn--yes", t("ag.import"), function () {
       rows.forEach(function (r) {
         answered(r.it);
@@ -149,6 +153,7 @@
       closeWin();
       A.save();
     }));
+    ok.setAttribute("data-w", "import");
     ready();
     var first = list.querySelector("input, select");
     if (first) first.focus();
@@ -192,7 +197,7 @@
         showMissed();
       });
       tools.appendChild(move);
-      var ready = function () { move.disabled = !day.value || day.value < todayKey() || !!(field && !field.value); };
+      var ready = function () { move.disabled = !day.value || day.value < todayKey() || !!(field && !filled(field)); };
       day.addEventListener("input", ready);
       if (field) field.addEventListener("input", ready);
       ready();
@@ -209,6 +214,7 @@
       list.appendChild(li);
     });
     var close = btns.appendChild(button("ag__askbtn", t("ag.close"), closeWin));
+    close.setAttribute("data-w", "close");
     close.focus();
   }
 

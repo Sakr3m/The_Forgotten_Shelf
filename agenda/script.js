@@ -164,7 +164,7 @@
       '<span class="ag__sep" aria-hidden="true"></span><p class="ag__todo"></p>' +
       '<ul class="ag__list"></ul>' +
       '<form class="ag__add" autocomplete="off"><span class="ag__fw"><input class="ag__field" type="text" maxlength="140" placeholder=" "><span class="ag__ph" aria-hidden="true"><span class="ag__phi"></span></span></span>' +
-      '<input class="ag__at is-empty" type="time"><select class="ag__part"></select><button type="submit"></button></form>';
+      '<input class="ag__at ag__time-in is-empty" type="text" inputmode="none" maxlength="5" autocomplete="off" placeholder="--:--"><select class="ag__part"></select><button type="submit"></button></form>';
     stage.insertBefore(el, stage.firstChild);
     return el;
   }
@@ -476,7 +476,7 @@
     if (!e.detail) return; // Invio e spazio generano un clic "da tastiera": non vale per lo zoom
     if (!page.classList.contains("is-entered")) return;
     if (!document.getElementById("ag-ask").hidden || document.querySelector(".ag__win:not([hidden])")) return;
-    if (e.target.closest && e.target.closest(".ag__win")) return; // la finestra si è appena chiusa con questo clic
+    if (e.target.closest && e.target.closest(".ag__win, .ag__clock")) return; // la finestra si è appena chiusa con questo clic
     if (zoomed) { // ingrandita: tutto ciò che sta fuori dalle ante la riporta piccola (i pulsanti sotto sono comunque coperti dal velo)
       if (!inAgenda(e.clientX, e.clientY)) relaxZoom();
       return;
@@ -502,7 +502,7 @@
     if (e.key !== "Control" || !ctrlAlone) return;
     ctrlAlone = false;
     if (!prefs.zm || !page.classList.contains("is-entered")) return;
-    if (!document.getElementById("ag-ask").hidden || document.querySelector(".ag__win:not([hidden])")) return;
+    if (!document.getElementById("ag-ask").hidden || document.querySelector(".ag__win:not([hidden]), .ag__clock")) return;
     setZoomed(!page.classList.contains("is-zoomed"));
   }, true);
 
@@ -586,7 +586,7 @@
   function updateAdd(role) {
     var el = doors[role];
     var ok = el.querySelector(".ag__field").value.trim() !== "";
-    if (prefs.view === "orari" && !el.querySelector(".ag__at").value) ok = false;
+    if (prefs.view === "orari" && !window.TFS_CLOCK.valid(el.querySelector(".ag__at").value)) ok = false;
     if (prefs.view === "fasce" && !el.querySelector(".ag__part").value) ok = false;
     el.querySelector(".ag__add button").disabled = !ok;
     return ok;
@@ -771,8 +771,8 @@
     var id = el.getAttribute("data-tm"), it = find(id);
     if (!it) return;
     var inp = document.createElement("input");
-    inp.type = "time";
     inp.className = "ag__tmin";
+    window.TFS_CLOCK.dress(inp);
     inp.value = it.time;
     inp.setAttribute("aria-label", t("ag.editTime"));
     el.parentNode.replaceChild(inp, el);
