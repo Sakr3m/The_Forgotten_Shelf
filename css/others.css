@@ -6,22 +6,21 @@
   transition: transform 0.25s ease;
 }
 
-/* A sezioni aperte il menu sale di metà dello spazio che occupano (200 px: 50 + 50 + 50 + 50), così l'insieme resta
-   centrato e anche con la finestra del browser bassa non finisce sopra "Lavori in corso" */
+/* A sezioni aperte il menu sale, così anche con la finestra del browser bassa resta tra il lettore audio e "Lavori in corso" */
 .menu__buttons.has-others {
-  transform: translateY(-5.20833vw); /* 100 px */
+  transform: translateY(-3.64583vw); /* 70 px */
 }
 
-/* Sotto i pulsanti grandi, con gli stessi 50 px di stacco, due file da 4 */
+/* Sotto il pallino col lucchetto (25 px di stacco), due file da 4 */
 .menu__others {
   position: absolute;
-  top: calc(100% + 2.60417vw); /* 50 px */
+  top: calc(100% + 1.30208vw); /* 25 px */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.60417vw; /* 50 px */
+  gap: 1.5625vw; /* 30 px: le due file piccole stanno più vicine */
   width: max-content;
   opacity: 0;
   transition: opacity 0.25s ease;
@@ -127,14 +126,42 @@
   }
 }
 
-/* Lucchetto davanti ad "Altre sezioni": si capisce che non è una sezione ma la porta chiusa a password. 20 px, a 15 px dalla scritta */
-.menu__lock {
-  width: 1.04167vw;
-  height: 1.04167vw;
-  margin-right: 0.78125vw;
-  vertical-align: -0.15625vw;
+/* Il pallino col lucchetto sotto i pulsanti: come i pallini in basso (50x50 px, icona 25 px, stesso aspetto al passaggio del mouse) */
+.others-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.60417vw; /* 50 px */
+  height: 2.60417vw;
+  margin-top: -1.30208vw; /* 25 px dai pulsanti (la distanza tra le righe è 50) */
+  padding: 0;
+  color: var(--t-text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.others-dot:hover,
+.others-dot:focus-visible {
+  color: var(--t-bright);
+  border-color: var(--t-light);
+  box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35);
+  outline: none;
+}
+
+.others-dot:active {
+  transform: scale(0.95);
+}
+
+.others-dot svg {
+  width: 1.30208vw; /* 25 px */
+  height: 1.30208vw;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.2;
+  stroke-width: 1.4;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
