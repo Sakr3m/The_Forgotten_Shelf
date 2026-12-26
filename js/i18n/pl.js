@@ -1022,7 +1022,7 @@ window.TFS_I18N.strings["pl"] = {
   "mg.vRow": "Łódź wiosłowa",
   "mg.bridgeDrag": "Przeciągnij od punktu do punktu, aby przerzucić most.",
   "mg.roadWet": "Droga nie może biec przez wodę.",
-  "mg.cat.places": "Miejsca",
+  "mg.cat.places": "Ciekawe miejsca",
   "mg.cat.sea": "Potwory morskie",
   "mg.seavolcano": "Podmorski wulkan",
   "opt.creator": "Tryb twórcy",

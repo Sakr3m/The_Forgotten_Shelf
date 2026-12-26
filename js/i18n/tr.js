@@ -1022,7 +1022,7 @@ window.TFS_I18N.strings["tr"] = {
   "mg.vRow": "Kürekli sandal",
   "mg.bridgeDrag": "Köprüyü kurmak için bir noktadan diğerine sürükleyin.",
   "mg.roadWet": "Yol sudan geçemez.",
-  "mg.cat.places": "Yerler",
+  "mg.cat.places": "İlgi çekici yerler",
   "mg.cat.sea": "Deniz canavarları",
   "mg.seavolcano": "Sualtı volkanı",
   "opt.creator": "Yaratıcı modu",

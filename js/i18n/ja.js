@@ -1022,7 +1022,7 @@ window.TFS_I18N.strings["ja"] = {
   "mg.vRow": "手漕ぎ舟",
   "mg.bridgeDrag": "ある点から別の点へドラッグすると橋が架かります。",
   "mg.roadWet": "道は水の上を通れません。",
-  "mg.cat.places": "場所",
+  "mg.cat.places": "名所",
   "mg.cat.sea": "海の怪物",
   "mg.seavolcano": "海底火山",
   "opt.creator": "クリエイターモード",

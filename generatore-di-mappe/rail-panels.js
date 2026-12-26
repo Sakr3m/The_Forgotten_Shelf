@@ -9,7 +9,7 @@
   var panel = document.getElementById("mg-panel");
   var levels = Array.prototype.slice.call(panel.querySelectorAll(".mg__level"));
   var GROUNDS = ["meadow", "woodland", "snow", "sand", "beach", "arid"];
-  var THREE = [[35, -55], [65, 0], [35, 55]]; // l'arco dei ventagli da tre
+  var THREE = [[35, 55], [65, 0], [35, -55]]; // l'arco dei ventagli da tre: il primo, il più semplice, in basso
   var SHAPE_ICONS = {
     land: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l5-5 8 2 3 7-6 7-8-2zM12 9v6M9 12h6"/></svg>',
     sea: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 4-3 6 0s3 3 6 0 3-3 6 0M3 15c3-3 4-3 6 0s3 3 6 0 3-3 6 0"/></svg>'
@@ -109,7 +109,7 @@
   // ---------- il bioma: un pallino che apre a ventaglio le colorazioni (terra nuova, terra dipinta, acqua dipinta) ----------
   // dove si fermano i petali (px a 1920), dall'alto in basso; x cresce verso la mappa. Come in Racconti brevi e Libri il primo
   // giro sta a 65 px dal centro (15 di nero); con più petali si allarga quanto basta perché non si tocchino
-  var SPOTS = { 5: [[-15, -65], [40, -50], [65, 0], [40, 50], [-15, 65]], 6: [[-25, -70], [30, -70], [70, -30], [70, 30], [30, 70], [-25, 70]],
+  var SPOTS = { 5: [[-15, 65], [40, 50], [65, 0], [40, -50], [-15, -65]], 6: [[-25, 70], [30, 70], [70, 30], [70, -30], [30, -70], [-25, -70]], // dal basso in su
     10: [[45, -115], [5, -65], [95, -85], [55, -30], [120, -30], [120, 30], [55, 30], [95, 85], [5, 65], [45, 115]] };
   function opens(wrap, head, petals) {
     function fan(v) {

@@ -1022,7 +1022,7 @@ window.TFS_I18N.strings["pt"] = {
   "mg.vRow": "Barco a remo",
   "mg.bridgeDrag": "Arraste de um ponto a outro para estender a ponte.",
   "mg.roadWet": "A estrada não pode passar pela água.",
-  "mg.cat.places": "Lugares",
+  "mg.cat.places": "Pontos de interesse",
   "mg.cat.sea": "Monstros marinhos",
   "mg.seavolcano": "Vulcão submarino",
   "opt.creator": "Modo criador",

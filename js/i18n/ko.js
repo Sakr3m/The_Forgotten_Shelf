@@ -1022,7 +1022,7 @@ window.TFS_I18N.strings["ko"] = {
   "mg.vRow": "노 젓는 배",
   "mg.bridgeDrag": "한 지점에서 다른 지점으로 끌면 다리가 놓입니다.",
   "mg.roadWet": "길은 물 위로 지나갈 수 없습니다.",
-  "mg.cat.places": "장소",
+  "mg.cat.places": "명소",
   "mg.cat.sea": "바다 괴물",
   "mg.seavolcano": "해저 화산",
   "opt.creator": "제작자 모드",

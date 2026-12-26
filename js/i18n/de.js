@@ -1022,7 +1022,7 @@ window.TFS_I18N.strings["de"] = {
   "mg.vRow": "Ruderboot",
   "mg.bridgeDrag": "Von einem Punkt zum anderen ziehen, um die Brücke zu spannen.",
   "mg.roadWet": "Straßen können nicht durchs Wasser führen.",
-  "mg.cat.places": "Orte",
+  "mg.cat.places": "Sehenswerte Orte",
   "mg.cat.sea": "Seeungeheuer",
   "mg.seavolcano": "Unterseevulkan",
   "opt.creator": "Erstellermodus",

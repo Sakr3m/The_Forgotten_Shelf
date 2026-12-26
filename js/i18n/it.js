@@ -1023,7 +1023,7 @@ window.TFS_I18N.strings["it"] = {
   "mg.vRow": "Barca a remi",
   "mg.bridgeDrag": "Trascina da un punto all’altro per tirare il ponte.",
   "mg.roadWet": "La strada non può passare in acqua.",
-  "mg.cat.places": "Luoghi",
+  "mg.cat.places": "Luoghi di interesse",
   "mg.cat.sea": "Mostri marini",
   "mg.seavolcano": "Vulcano sottomarino",
   "menu.hiddenStories": "Storie Nascoste",

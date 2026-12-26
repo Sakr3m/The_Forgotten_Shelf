@@ -1023,7 +1023,7 @@ window.TFS_I18N.strings["en-US"] = {
   "mg.vRow": "Rowboat",
   "mg.bridgeDrag": "Drag from one point to another to lay the bridge.",
   "mg.roadWet": "Roads can’t run through water.",
-  "mg.cat.places": "Places",
+  "mg.cat.places": "Places of interest",
   "mg.cat.sea": "Sea monsters",
   "mg.seavolcano": "Undersea volcano",
   "menu.hiddenStories": "Hidden Stories",

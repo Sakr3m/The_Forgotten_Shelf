@@ -1022,7 +1022,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "mg.vRow": "划艇",
   "mg.bridgeDrag": "從一點拖到另一點即可架橋。",
   "mg.roadWet": "道路不能從水上通過。",
-  "mg.cat.places": "地點",
+  "mg.cat.places": "名勝",
   "mg.cat.sea": "海怪",
   "mg.seavolcano": "海底火山",
   "opt.creator": "創作者模式",

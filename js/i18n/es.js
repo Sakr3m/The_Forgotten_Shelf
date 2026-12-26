@@ -1022,7 +1022,7 @@ window.TFS_I18N.strings["es"] = {
   "mg.vRow": "Bote de remos",
   "mg.bridgeDrag": "Arrastra de un punto a otro para tender el puente.",
   "mg.roadWet": "El camino no puede pasar por el agua.",
-  "mg.cat.places": "Lugares",
+  "mg.cat.places": "Lugares de interés",
   "mg.cat.sea": "Monstruos marinos",
   "mg.seavolcano": "Volcán submarino",
   "opt.creator": "Modo creador",
