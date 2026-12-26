@@ -1,4 +1,4 @@
-/* "Altre sezioni" (solo home): il pulsante chiede la password e mostra, sotto il menu, Mathemory e le pagine in arrivo (barrate).
+/* "Altre sezioni" (solo home): il pulsante chiede la password e mostra, sotto il menu, le sezioni nascoste (accese) e le pagine in arrivo (barrate).
    Non si salva niente: la password si chiede ogni volta (anche ripremendo il pulsante dopo averle richiuse, o tornando sulla home).
    È un lucchetto da cantiere, non una protezione vera: il codice di un sito statico è leggibile da chiunque. Aspetto in css/others.css. */
 
