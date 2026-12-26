@@ -398,9 +398,16 @@
   }
 
   // la riga sotto la mappa dice che resta salvata sul dispositivo (e, se serve, avvisa di un file non valido)
+  // Due frasi a turno, 5 secondi l'una (la dissolvenza è in style.css): prima la privacy, poi l'uso delle mappe
+  var NOTES = ["mg.note", "mg.noteUse"], noteAt = 0;
   function caption() {
-    note.textContent = t("mg.note");
+    note.classList.remove("is-alert");
+    note.textContent = t(NOTES[noteAt]);
   }
+  note.addEventListener("animationiteration", function () {
+    noteAt = (noteAt + 1) % NOTES.length;
+    caption();
+  });
 
   // il nome sotto i pallini; per il riquadro anche la grandezza in pixel dell'immagine che si scarica (l'immagine standard è il doppio della mappa)
   function nameOf(b) {
@@ -780,6 +787,7 @@
         sync();
       });
     }).catch(function () {
+      note.classList.add("is-alert"); // l'avviso sta fermo, senza alternarsi
       note.textContent = t("mg.badFile");
       window.setTimeout(caption, 4000);
     });

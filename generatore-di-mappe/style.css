@@ -261,7 +261,10 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__ln { flex: 1; min-width: calc(30 * var(--p)); height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
 .mg__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
 .mg__dm { flex: none; width: calc(10 * var(--p)); height: calc(10 * var(--p)); background: rgba(var(--t-text-rgb), 0.9); transform: rotate(45deg); }
-.mg__tx { flex: none; max-width: 90%; text-align: center; }
+.mg__tx { flex: none; max-width: 90%; text-align: center; animation: mg-note 5s ease-in-out infinite; }
+/* ogni frase: 1 s per comparire, 3 s piena, 1 s per sparire (a ogni giro editor.js passa all'altra) */
+@keyframes mg-note { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } }
+.mg__tx.is-alert { animation: none; }
 
 .mg__opts {
   top: calc(180 * var(--v));

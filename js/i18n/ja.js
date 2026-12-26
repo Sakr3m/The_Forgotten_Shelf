@@ -466,6 +466,8 @@ window.TFS_I18N.strings["ja"] = {
   "mm.tpl.action": "アクション",
   "mm.tpl.strip": "3列",
   "mg.note": "地図はあなたの端末に残り、サイトには送られません。",
+  "mg.noteUse": "地図は商用目的にも利用できます。よろしければ、プロジェクトの共有と応援をお願いします。",
+  "info.mgNote": "手元に残るものと、地図の使いみち。",
   "mg.generate": "生成",
   "mg.shape": "枠",
   "mg.wide": "横長",

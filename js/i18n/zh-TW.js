@@ -466,6 +466,8 @@ window.TFS_I18N.strings["zh-TW"] = {
   "mm.tpl.action": "動作",
   "mm.tpl.strip": "三欄",
   "mg.note": "地圖只保存在你的裝置上，絕不會傳送到網站。",
+  "mg.noteUse": "地圖也可用於商業用途。如果你願意，歡迎分享並支持本專案。",
+  "info.mgNote": "哪些內容留在你手中，以及地圖可以怎麼用。",
   "mg.generate": "產生",
   "mg.shape": "畫框",
   "mg.wide": "橫向",

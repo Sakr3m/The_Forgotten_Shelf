@@ -467,6 +467,8 @@ window.TFS_I18N.strings["en-US"] = {
   "mm.tpl.action": "Action",
   "mm.tpl.strip": "Three columns",
   "mg.note": "Your map stays on your device and is never sent to the site.",
+  "mg.noteUse": "The maps can also be used commercially. If you like, share and support the project.",
+  "info.mgNote": "What stays with you and what you can do with the maps.",
   "mg.generate": "Generate",
   "mg.shape": "Frame",
   "mg.wide": "Landscape",

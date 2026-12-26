@@ -466,6 +466,8 @@ window.TFS_I18N.strings["fr"] = {
   "mm.tpl.action": "Action",
   "mm.tpl.strip": "Trois colonnes",
   "mg.note": "La carte reste sur votre appareil et n'est jamais envoyée au site.",
+  "mg.noteUse": "Les cartes peuvent aussi servir à des fins commerciales. Si le cœur vous en dit, partagez et soutenez le projet.",
+  "info.mgNote": "Ce qui reste chez vous et ce que les cartes vous permettent.",
   "mg.generate": "Générer",
   "mg.shape": "Cadre",
   "mg.wide": "Paysage",

@@ -466,6 +466,8 @@ window.TFS_I18N.strings["es"] = {
   "mm.tpl.action": "Acción",
   "mm.tpl.strip": "Tres columnas",
   "mg.note": "El mapa se queda en tu dispositivo y nunca se envía al sitio.",
+  "mg.noteUse": "Los mapas también se pueden usar con fines comerciales. Si te apetece, comparte y apoya el proyecto.",
+  "info.mgNote": "Lo que se queda contigo y lo que puedes hacer con los mapas.",
   "mg.generate": "Generar",
   "mg.shape": "Marco",
   "mg.wide": "Horizontal",

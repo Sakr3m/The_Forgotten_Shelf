@@ -466,6 +466,8 @@ window.TFS_I18N.strings["ko"] = {
   "mm.tpl.action": "액션",
   "mm.tpl.strip": "세 열",
   "mg.note": "지도는 내 기기에만 남으며 사이트로 전송되지 않습니다.",
+  "mg.noteUse": "지도는 상업적 용도로도 사용할 수 있습니다. 원하신다면 프로젝트를 공유하고 응원해 주세요.",
+  "info.mgNote": "내게 남는 것과 지도로 할 수 있는 일.",
   "mg.generate": "생성",
   "mg.shape": "틀",
   "mg.wide": "가로",

@@ -202,6 +202,7 @@ window.TFS_INFO_TIPS = [
   ["#mg-cardbtn", "mgCard"],
   ["#mg-placename", "mgPlaceName"],
   ["#mg-placenote", "mgPlaceNote"],
+  [".mg__note", "mgNote"],
   [".mg__cardrow [data-i18n-label=\"mg.toRegion\"]", "mgToRegion"],
   [".mg__cardrow [data-i18n-label=\"mg.toTown\"]", "mgToTown"],
   [".mg__cardrow [data-i18n-label=\"mg.toConcept\"]", "mgToConcept"],
