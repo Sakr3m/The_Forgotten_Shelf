@@ -35,7 +35,7 @@
     if (!M.drawThing(g, one)) M.drawStamp(g, M.STYLES.ink, one);
     var d = g.getImageData(0, 0, 200, 200).data, x1 = 200, y1 = 200, x2 = 0, y2 = 0;
     for (var y = 0; y < 200; y++) for (var x = 0; x < 200; x++) {
-      if (d[(y * 200 + x) * 4 + 3] < 90) continue;
+      if (d[(y * 200 + x) * 4 + 3] < 150) continue; // le ombre non contano
       x1 = Math.min(x1, x); x2 = Math.max(x2, x + 1); y1 = Math.min(y1, y); y2 = Math.max(y2, y + 1);
     }
     return (sizes[key] = { x1: x1 - 100, y1: y1 - 120, x2: x2 - 100, y2: y2 - 120 });

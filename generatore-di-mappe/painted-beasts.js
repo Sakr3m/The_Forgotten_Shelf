@@ -137,18 +137,6 @@ window.TFS_MAP = window.TFS_MAP || {};
     stroke(g, pts.map(function (p) { return [p[0] + 1.5, p[1] + 2]; }), "rgba(190,224,220,0.4)", 0.7);
     for (var i = 0; i < 7; i++) oval(g, x + (r() - 0.5) * w * 2.3, y + (r() - 0.35) * 4, 0.5 + r() * 0.9, 0.4 + r() * 0.5, "rgba(236,248,242,0.8)");
   }
-  function scales(g, t, from, to, step, color) {
-    for (var f = from; f < to; f += step) {
-      [-0.45, 0.1, 0.55].forEach(function (k, i) {
-        var p = at(t, Math.min(1, f + (i % 2) * step / 2), k);
-        g.beginPath();
-        g.arc(p[0], p[1], 1.5, 0.15 * Math.PI, 0.9 * Math.PI);
-        g.strokeStyle = color;
-        g.lineWidth = 0.55;
-        g.stroke();
-      });
-    }
-  }
   function spines(g, t, k, from, to, n, h, color) {
     for (var i = 0; i < n; i++) {
       var f = from + (to - from) * i / (n - 1), a = at(t, f, k), b = at(t, Math.min(1, f + 0.05), k), c = at(t, f, k * (1 + h));
@@ -156,6 +144,63 @@ window.TFS_MAP = window.TFS_MAP || {};
       fill(g, tri, color);
       ink(g, tri, 0.55);
     }
+  }
+
+  // il volume di un corpo tondo: il fianco rivolto a nord ovest prende luce, l'altro va in ombra
+  function volume(g, t) {
+    var lit = [], dark = [];
+    for (var i = 0; i < t.line.length; i++) {
+      var side = t.side[i][0] * -0.5 + t.side[i][1] * -0.85 > 0 ? 1 : -1;
+      var f = Math.round(i / (t.line.length - 1) * 1000) / 1000;
+      lit.push(at(t, f, side * 0.45));
+      dark.push(at(t, f, -side * 0.72));
+    }
+    var w = 0;
+    t.side.forEach(function (p) { w = Math.max(w, p[2] * 2); });
+    g.save();
+    path(g, t.shape);
+    g.closePath();
+    g.clip();
+    [1, 0.66, 0.36].forEach(function (k) {
+      stroke(g, dark, "rgba(18,8,10,0.2)", w * 0.75 * k);
+      stroke(g, lit, "rgba(255,236,196,0.11)", w * 0.55 * k);
+    });
+    stroke(g, lit.slice(3, -3), "rgba(255,244,214,0.3)", w * 0.07);
+    g.restore();
+  }
+  // squame embricate: file fitte, ognuna con il bordo scuro e un filo di luce
+  function armor(g, t, size) {
+    var len = 0, i;
+    for (i = 1; i < t.line.length; i++) len += Math.hypot(t.line[i][0] - t.line[i - 1][0], t.line[i][1] - t.line[i - 1][1]);
+    var rows = Math.round(len / (size * 1.35));
+    g.save();
+    path(g, t.shape);
+    g.closePath();
+    g.clip();
+    for (var row = 1; row < rows; row++) {
+      var f = row / rows, a = at(t, f, 0), b = at(t, Math.min(1, f + 0.03), 0), dir = Math.atan2(a[1] - b[1], a[0] - b[0]);
+      var half = t.side[Math.round(f * (t.line.length - 1))][2], n = Math.max(1, Math.floor(half * 2 / (size * 1.7)));
+      for (var j = 0; j < n; j++) {
+        var p = at(t, f, -0.82 + 1.64 * (j + 0.5 + (row % 2 ? 0.25 : -0.25)) / n);
+        g.beginPath();
+        g.arc(p[0], p[1], size, dir - 1.25, dir + 1.25);
+        g.strokeStyle = "rgba(20,8,6,0.5)";
+        g.lineWidth = 0.45;
+        g.stroke();
+        g.beginPath();
+        g.arc(p[0], p[1], size * 0.62, dir - 1, dir + 1);
+        g.strokeStyle = "rgba(255,226,180,0.28)";
+        g.lineWidth = 0.4;
+        g.stroke();
+      }
+    }
+    g.restore();
+  }
+  // un artiglio ricurvo, scuro alla base e chiaro in punta
+  function claw(g, x, y, len) {
+    var pts = curve([[x - 0.9, y - 0.6], [x + len * 0.55, y - 0.5], [x + len * 0.85, y + len * 0.75], [x + len * 0.3, y + len * 0.2], [x - 0.9, y + 0.8]], 4);
+    wash(g, pts, ["#f0e4c0", "#c4ad7a", "#5e4a2e"]);
+    ink(g, pts, 0.4);
   }
 
   var SEA = ["#93ac86", "#4f7563", "#1c332e"];
@@ -169,8 +214,9 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.clip();
       spines(g, t, 1, 0.3, 0.7, 4, 0.9, "#b59a58");
       body(g, t.shape, SEA, r, 40, 1.2);
+      volume(g, t);
+      armor(g, t, 1.2);
       stroke(g, t.right.slice(8, -8), "rgba(214,206,150,0.6)", 1.6);
-      scales(g, t, 0.2, 0.85, 0.09, "rgba(12,32,28,0.6)");
       g.restore();
       foam(g, r, x - w * 0.8, 2, 5);
       foam(g, r, x + w * 0.8, 2.5, 5);
@@ -184,8 +230,9 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.clip();
     spines(g, neck, 1, 0.15, 0.85, 7, 0.95, "#b59a58");
     body(g, neck.shape, SEA, r, 45, 1.2);
+    volume(g, neck);
+    armor(g, neck, 1.3);
     stroke(g, neck.right.slice(4, -6), "rgba(214,206,150,0.65)", 1.8);
-    scales(g, neck, 0.1, 0.9, 0.08, "rgba(12,32,28,0.6)");
     g.restore();
     var jaw = [[-9, -27], [-2, -25], [5, -23], [3, -21], [-4, -22], [-10, -24]];
     body(g, jaw, SEA, r, 6, 0.8);
@@ -205,6 +252,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     function arm(spine, thick, under) {
       var t = tube(spine, [thick, thick * 0.75, thick * 0.45, 0.8]);
       body(g, t.shape, skin, r, 22, 1);
+      volume(g, t);
       for (var f = 0.18; f < 0.92; f += 0.09) {
         var p = at(t, f, under * 0.55), s = 1.5 * (1 - f * 0.65);
         oval(g, p[0], p[1], s, s * 0.85, "#d7b2a0");
@@ -215,13 +263,20 @@ window.TFS_MAP = window.TFS_MAP || {};
     arm([[7, -9], [19, -12], [27, -24], [25, -33], [20, -31]], 7, 1);
     var mantle = curve([[-10, 0], [-12, -12], [-9, -24], [-2, -32], [3, -33], [9, -24], [11, -12], [9, 0]], 6);
     body(g, mantle, skin, r, 90, 1.3);
+    volume(g, tube([[0, 3], [-1, -12], [1, -24], [1, -31]], [24, 24, 18, 6]));
+    for (var w = 0; w < 7; w++) stroke(g, curve([[-8 + w * 2.6, -3], [-9 + w * 3 + r() * 2, -15], [-3 + w * 1.1, -28 + r() * 3]]), "rgba(40,12,26,0.3)", 0.5);
+    for (w = 0; w < 26; w++) { var wx = -8 + r() * 16, wy = -30 + r() * 18, ws = 0.35 + r() * 0.6; oval(g, wx + 0.3, wy + 0.3, ws, ws * 0.8, "rgba(30,8,20,0.6)"); oval(g, wx, wy, ws * 0.8, ws * 0.6, "rgba(226,176,160,0.6)"); }
     for (var i = 0; i < 9; i++) oval(g, -6 + r() * 12, -29 + r() * 13, 0.8 + r() * 1.3, 0.6 + r(), "rgba(52,20,32,0.5)");
     stroke(g, curve([[-6, -26], [-3, -30], [1, -31]]), "rgba(255,226,208,0.55)", 1.6);
     [-5, 5].forEach(function (x) {
+      oval(g, x, -9, 4.4, 3.5, "rgba(30,8,20,0.45)");
       oval(g, x, -9, 3.4, 2.6, "#2e141f");
       oval(g, x, -9, 2.3, 1.8, "#d9b354");
       oval(g, x, -9, 0.6, 1.6, "#1c0c10");
-      stroke(g, [[x - 4 * (x < 0 ? 1 : -1), -14], [x, -12.5], [x + 3 * (x < 0 ? 1 : -1), -11]], "rgba(48,18,28,0.85)", 1.2);
+      var q = x < 0 ? 1 : -1;
+      var lid = curve([[x - 4.6 * q, -13.5], [x, -12.6], [x + 4 * q, -8.6], [x + 0.5 * q, -10.4], [x - 4 * q, -11]], 5);
+      wash(g, lid, ["#8e525a", "#5c2f3c", "#341b28"]);
+      ink(g, lid, 0.5);
     });
     arm([[-7, -1], [-14, 8], [-24, 5], [-32, -4], [-29, -9]], 6.5, 1);
     arm([[7, -1], [15, 8], [25, 6], [33, -3], [30, -8]], 6.5, -1);
@@ -240,6 +295,12 @@ window.TFS_MAP = window.TFS_MAP || {};
     var back = curve([[-32, 2], [-31, -9], [-24, -17], [-12, -20], [1, -17], [10, -10], [17, -3], [20, 3]], 6)
       .concat(jag(r, [20, 3], [-32, 2], 2, 2).slice(1, -1));
     body(g, back, skin, r, 110, 1.4);
+    g.save();
+    path(g, back);
+    g.closePath();
+    g.clip();
+    volume(g, tube([[-33, -3], [-20, -10], [-4, -10], [12, -3], [21, 2]], [16, 22, 19, 12, 6]));
+    g.restore();
     var belly = curve([[-31, -2], [-22, -6], [-10, -5], [0, -2], [8, 1]], 6).concat([[10, 3], [-31, 3]]);
     wash(g, belly, ["#d9dccb", "#a8b4ae", "#6f8288"]);
     for (var k = 0; k < 4; k++) stroke(g, curve([[-29, -0.5 + k], [-20, -3 + k * 1.6], [-9, -2 + k * 1.4], [-1, k * 0.8]]), "rgba(34,58,74,0.55)", 0.6);
@@ -279,6 +340,21 @@ window.TFS_MAP = window.TFS_MAP || {};
       prev = tip;
     });
     body(g, pts, tone, r, 55, 1.5);
+    g.save();
+    path(g, pts);
+    g.closePath();
+    g.clip();
+    oval(g, (wrist[0] + tail[0]) / 2, (wrist[1] + tail[1]) / 2 + 2, 9, 7, "rgba(226,132,72,0.14)"); // la luce che trapela
+    tips.concat([tail]).forEach(function (tip) {
+      var mid = [(wrist[0] + tip[0]) / 2, (wrist[1] + tip[1]) / 2];
+      [7, 4.5, 2.2].forEach(function (w) { stroke(g, [wrist, [mid[0] - 1, mid[1] + 2.5], [tip[0] - 1.5, tip[1] + 2]], "rgba(16,6,4,0.14)", w); });
+      stroke(g, curve([wrist, [mid[0] + 2, mid[1] - 2], tip], 6), "rgba(255,232,188,0.3)", 1.8);
+    });
+    for (var v = 0; v < 9; v++) { // venature
+      var e = pts[Math.floor(r() * pts.length)];
+      stroke(g, curve([wrist, [(wrist[0] + e[0]) / 2 + (r() - 0.5) * 6, (wrist[1] + e[1]) / 2 + (r() - 0.5) * 6], e], 6), "rgba(30,10,6,0.28)", 0.35);
+    }
+    g.restore();
     tips.forEach(function (tip) {
       var bone = curve([wrist, [(wrist[0] + tip[0]) / 2 + 1, (wrist[1] + tip[1]) / 2 - 1], tip], 6);
       stroke(g, bone, INK, 1.9);
@@ -302,6 +378,10 @@ window.TFS_MAP = window.TFS_MAP || {};
     fill(g, [[5, 2], [16, 1], [15, 5], [6, 4]], "#3a140e");
     var skull = [[-4, -2], [1, -6], [8, -5], [11, -2], [17, -1], [19, 2], [15, 3], [8, 2], [3, 4], [-3, 4]];
     body(g, skull, tone, r, 22, 0.9);
+    fill(g, [[-3, 2], [3, 1], [8, 0.5], [19, 2], [15, 3], [8, 2], [3, 4], [-3, 4]], "rgba(20,8,6,0.3)");
+    stroke(g, curve([[-2, -3], [2, -5], [8, -4], [11, -1.2], [17, -0.6]]), "rgba(255,232,190,0.45)", 0.9);
+    stroke(g, curve([[2.5, -3.6], [5.5, -3.8], [9, -2]]), "rgba(30,12,8,0.8)", 1.3);
+    [[-3, 1], [-2.5, 4]].forEach(function (p) { var spur = [[p[0], p[1] - 1], [p[0] - 6, p[1] + 1.5], [p[0], p[1] + 1]]; wash(g, spur, ["#eee2be", "#bfa878", "#7a6444"]); ink(g, spur, 0.4); });
     [[9, 2.2], [12, 2.6], [15.5, 3]].forEach(function (p) { fill(g, [[p[0] - 0.9, p[1]], [p[0], p[1] + 2.4], [p[0] + 0.9, p[1]]], "#eee6cc"); });
     stroke(g, [[2, -4], [7, -3], [9, -1.5]], INK, 1);
     oval(g, 5.5, -1.6, 1.7, 1.2, "#e8b93e");
@@ -312,8 +392,12 @@ window.TFS_MAP = window.TFS_MAP || {};
   function leg(g, r, spine, widths, tone) {
     var t = tube(spine, widths), foot = spine[spine.length - 1];
     body(g, t.shape, tone, r, 10, 0.9);
-    [-2.5, 0.8, 4].forEach(function (dx) {
-      stroke(g, [[foot[0] + dx - 1.5, foot[1] - 0.5], [foot[0] + dx + 1.5, foot[1] + 2.2]], "#e6d9b4", 1.1);
+    volume(g, t);
+    armor(g, t, 1);
+    [-3.4, -0.4, 2.6].forEach(function (dx) {
+      var toe = tube([[foot[0], foot[1] - 0.8], [foot[0] + dx, foot[1] + 0.8]], [2.6, 1.9]);
+      body(g, toe.shape, tone, r, 0);
+      claw(g, foot[0] + dx, foot[1] + 0.9, 2.6);
     });
   }
   function drake(g, v) {
@@ -326,7 +410,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     var t = tube([[-43, -11], [-40, -2], [-30, 1], [-20, -5], [-9, -10], [3, -11], [10, -17], [13, -26], [18, -32], [24, -33]], [0.8, 3, 5, 9, 17, 16, 11, 8, 7, 7]);
     spines(g, t, -1, 0.14, 0.9, 13, 0.6, "#c9a15c");
     body(g, t.shape, tone, r, 150, 1.2);
-    scales(g, t, 0.22, 0.86, 0.045, "rgba(56,18,8,0.55)");
+    volume(g, t);
+    armor(g, t, 1.7);
     var belly = [];
     for (var f = 0.3; f <= 0.95; f += 0.05) belly.push(at(t, f, 0.68));
     stroke(g, belly, "rgba(226,188,120,0.9)", 2.6);
@@ -347,7 +432,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     var t = tube([[-37, -18], [-31, -24], [-21, -23], [-10, -29], [1, -33], [10, -35], [17, -41], [23, -42]], [0.8, 2.5, 4.5, 9, 14, 9, 7, 6]);
     spines(g, t, -1, 0.15, 0.85, 10, 0.65, "#c3b063");
     body(g, t.shape, tone, r, 90, 1.1);
-    scales(g, t, 0.25, 0.85, 0.055, "rgba(24,36,12,0.55)");
+    volume(g, t);
+    armor(g, t, 1.45);
     var belly = [];
     for (var f = 0.3; f <= 0.92; f += 0.06) belly.push(at(t, f, 0.62));
     stroke(g, belly, "rgba(220,206,140,0.9)", 2);
@@ -364,8 +450,10 @@ window.TFS_MAP = window.TFS_MAP || {};
     soft(g, 2, 4, 40, 11, 0.42, "84,54,20");
     var back = tube([[-36, 6], [-31, -5], [-24, -7], [-18, 4]], [7, 9, 9, 8]); // una seconda ansa che affiora
     body(g, back.shape, tone, r, 25, 1);
+    volume(g, back);
     var t = tube([[-7, 8], [-14, -10], [-12, -28], [-2, -40], [11, -40], [18, -34]], [24, 21, 18, 17, 17, 18]);
     body(g, t.shape, tone, r, 190, 1.5);
+    volume(g, t);
     [back, t].forEach(function (w, n) { // gli anelli del corpo
       var step = n ? 0.078 : 0.18;
       for (var f = step; f < 0.93; f += step) {
@@ -542,6 +630,15 @@ window.TFS_MAP = window.TFS_MAP || {};
     boulder(g, r, -18, 8, 5.5, 9, stone);
     boulder(g, r, 18, 8, 5.5, 8, stone);
     fill(g, [[-4, 7], [4, 7], [8, 14], [-7, 14]], "rgba(184,156,106,0.6)");
+    [-6, -2, 2, 6].forEach(function (x, i) { stroke(g, [[x, -11], [x + (i % 2 ? 1.6 : -1.6), -9.4], [x, -7.8]], "#5a4428", 0.6); });
+    for (var s = -4; s <= 4; s++) if (Math.abs(s) > 1) boulder(g, r, s * 8, 10 + (4 - Math.abs(s)) * 1.6, 4.6, 3.2, stone);
+    [-13.5, 13.5].forEach(function (x) { // le fiaccole ai lati dell'ingresso
+      stroke(g, [[x, 7], [x, -1]], "#4a2e14", 1.2);
+      soft(g, x, -3, 7, 6, 0.6, "255,170,60");
+      fill(g, [[x - 1.6, -1], [x - 0.6, -5.4], [x, -3.6], [x + 0.8, -6], [x + 1.6, -1]], "#f0801c");
+      oval(g, x, -2, 0.7, 1.1, "#ffd860");
+    });
+    [[-12, -15], [11, -16], [1, -20]].forEach(function (p) { boulder(g, r, p[0], p[1], 4, 3, stone); });
     pebbles(g, r, 14, 33, 7, "#b59d74", 6);
     tufts(g, r, 14, 30, 6, "#48561f", 7);
     tufts(g, r, 8, 14, 5, "#48561f", -17);
@@ -551,6 +648,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     var r = M.rng(v + 113);
     soft(g, 12, 5, 30, 9, 0.45);
     var stone = ["#e6d6b0", "#ab946c", "#5d4830"];
+    oval(g, 0, 7, 26, 9, "rgba(196,176,132,0.85)");
+    for (var t = 0; t < 14; t++) boulder(g, r, Math.cos(t / 14 * TAU) * 22, 8 + Math.sin(t / 14 * TAU) * 7, 5, 2, stone);
     boulder(g, r, 0, 8, 27, 6, stone);
     boulder(g, r, 0, 3, 19, 5, stone);
     var lit = jag(r, [-6.5, -1], [-4, -37], 3, 1.2).concat([[0, -45], [1, -1]]);
@@ -565,6 +664,11 @@ window.TFS_MAP = window.TFS_MAP || {};
     [-31, -25, -19, -13, -8].forEach(function (y) { // i segni incisi
       stroke(g, [[-3.6, y], [-2, y - 1.6], [-1.2, y + 0.6]], "#6d573a", 0.8);
     });
+    [-28, -22, -16, -10, -5].forEach(function (y, i) {
+      oval(g, -2.6, y + 2, 0.9, 0.9, "#6d573a");
+      stroke(g, i % 2 ? [[-4.2, y + 4], [-1, y + 4]] : [[-3.6, y + 3.4], [-2.4, y + 4.4], [-1.2, y + 3.4]], "#6d573a", 0.55);
+    });
+    [-30, -20, -10].forEach(function (y) { stroke(g, [[2, y], [4.6, y + 0.4], [2.6, y + 3], [4.8, y + 3.6]], "#3c2c18", 0.55); });
     stroke(g, jag(r, [3, -28], [1.5, -14], 3, 3), "rgba(60,42,22,0.75)", 0.6);
     boulder(g, r, 14, 9, 5, 3.5, stone);
     boulder(g, r, -15, 8, 4, 3, stone);
@@ -622,8 +726,23 @@ window.TFS_MAP = window.TFS_MAP || {};
   var WOOD = ["#b98a56", "#7d5130", "#3c2313"];
   function planks(g, pts, lines) {
     wash(g, pts, WOOD);
+    M.kit.inside(g, pts, function (b) {
+      for (var y = b[1] + 2.4; y < b[3]; y += 2.4) { // le tavole del fasciame
+        var seam = curve([[b[0], y - 2], [(b[0] + b[2]) / 2, y + 1], [b[2], y - 2]], 8);
+        stroke(g, seam, "rgba(40,20,6,0.45)", 0.4);
+        stroke(g, seam.map(function (p) { return [p[0], p[1] + 0.6]; }), "rgba(255,214,160,0.3)", 0.35);
+        for (var x = b[0] + 3 + (y % 3); x < b[2]; x += 6) oval(g, x, y - 1, 0.3, 0.3, "#2c1a0a");
+      }
+      fill(g, [[b[0], b[3] - 2.6], [b[2], b[3] - 2.6], [b[2], b[3]], [b[0], b[3]]], "rgba(20,44,52,0.55)");
+    });
     ink(g, pts);
-    lines.forEach(function (l) { stroke(g, curve(l), "rgba(44,24,10,0.6)", 0.6); });
+    lines.forEach(function (l) { stroke(g, curve(l), "rgba(44,24,10,0.7)", 0.8); });
+  }
+  function rope(g, a, b) { stroke(g, [a, b], "rgba(52,34,16,0.85)", 0.4); }
+  function sailor(g, x, y, shirt) {
+    fill(g, [[x - 1.5, y], [x - 1.2, y - 3.6], [x + 1.2, y - 3.6], [x + 1.5, y]], shirt);
+    oval(g, x, y - 4.8, 1.2, 1.3, "#e2b88c");
+    oval(g, x, y - 5.7, 1.4, 0.7, "#3a2413");
   }
   function sail(g, r, x, top, w, h, stripes) {
     var pts = curve([[x - w, top], [x - w * 0.82, top + h * 0.55], [x - w * 0.92, top + h]], 6)
@@ -638,7 +757,14 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.restore();
     }
     grain(g, pts, r, 20, "rgba(255,250,230,0.4)", "rgba(90,66,36,0.3)", 1.2);
+    [-0.45, 0.05, 0.55].forEach(function (k) { // le pieghe del vento e le cuciture
+      var fold = curve([[x + w * k, top + 0.5], [x + w * (k + 0.16), top + h * 0.55], [x + w * k, top + h * 1.02]], 8);
+      stroke(g, fold, "rgba(110,80,44,0.4)", 0.9);
+      stroke(g, fold.map(function (p) { return [p[0] - 1, p[1]]; }), "rgba(255,250,232,0.55)", 0.6);
+    });
     ink(g, pts, 0.7);
+    rope(g, [x - w * 0.92, top + h], [x - w * 1.35, top + h * 1.6]);
+    rope(g, [x + w * 1.02, top + h], [x + w * 1.45, top + h * 1.6]);
     stroke(g, [[x - w - 2, top], [x + w + 2, top]], "#43290f", 1.5);
   }
   function mast(g, x, y, top) {
@@ -662,6 +788,8 @@ window.TFS_MAP = window.TFS_MAP || {};
       planks(g, shell, [[[-14, -3], [-2, -1], [14, -4]], [[-10, 1], [0, 2], [10, 0]]]);
       var inside = curve([[-14, -6.6], [-4, -8], [8, -8], [15, -7.6], [6, -5], [-5, -4.6], [-14, -6.6]], 6);
       fill(g, inside, "#3c2313");
+      sailor(g, -1, -5.6, "#8a3a2a");
+      stroke(g, [[9, -7], [12, -8.4]], "#d9c08c", 1.8);
       stroke(g, [[-6, -7.4], [-5, -5]], "#a87b48", 1.6);
       stroke(g, [[5, -7.6], [6, -5.4]], "#a87b48", 1.6);
       stroke(g, shell.slice(0, 1).concat(curve([[-17, -7], [-4, -5.5], [8, -6], [18, -8]], 6)), "#d8ad70", 1);
@@ -679,6 +807,10 @@ window.TFS_MAP = window.TFS_MAP || {};
       body(g, [[-12, -8], [-12, -17], [0, -17], [0, -7.5]], ["#eadbb4", "#c6b086", "#8d774f"], r, 10, 0.8);
       body(g, [[-14, -17], [-6, -22], [2, -17]], ["#c97a50", "#9a4a30", "#5c2a1a"], r, 8, 0.8);
       fill(g, [[-9, -14], [-4, -14], [-4, -10.5], [-9, -10.5]], "#2e1c0e");
+      rope(g, [8, -33], [-19, -9]);
+      rope(g, [8, -33], [22, -10]);
+      sailor(g, 4, -7.5, "#2f5a6e");
+      [[13, -9], [16, -8.4]].forEach(function (p) { oval(g, p[0], p[1], 2, 1, "#b8c4c8"); oval(g, p[0] + 2, p[1], 0.7, 0.9, "#7d8c94"); });
       var net = curve([[9, -8], [16, -4], [22, -8]], 6);
       [0, 3, 6].forEach(function (d) { stroke(g, net.map(function (p) { return [p[0], p[1] + d]; }), "rgba(226,212,174,0.7)", 0.55); });
       [11, 15, 19].forEach(function (x) { stroke(g, [[x, -7], [x + 2, 2]], "rgba(226,212,174,0.7)", 0.55); });
@@ -695,7 +827,12 @@ window.TFS_MAP = window.TFS_MAP || {};
         oval(g, x - 1, -5.5, 2.6, 2.8, x % 2 ? "#97382a" : "#c9a85c");
         oval(g, x - 1, -5.5, 0.9, 1, "#43290f");
       });
+      rope(g, [-1, -40], [-29, -15]);
+      rope(g, [-1, -40], [29, -18]);
       sail(g, r, -1, -35, 13, 20, true);
+      sailor(g, -20, -10, "#2f5a6e");
+      stroke(g, [[31, -19], [33, -23], [30, -25]], "#d8ad70", 1.6);
+      oval(g, 30, -25, 1.4, 1.2, "#c9a85c");
       return;
     }
     wake(g, r, 22, 3);
@@ -704,6 +841,14 @@ window.TFS_MAP = window.TFS_MAP || {};
     planks(g, shell4, [[[-17, -5], [0, -2], [19, -6]], [[-12, 1], [0, 2], [13, 0]]]);
     stroke(g, curve([[-21, -11], [-10, -7], [10, -7], [24, -12]], 6), "#d8ad70", 1.3);
     stroke(g, [[24, -12], [32, -17]], "#43290f", 1.2);
+    rope(g, [0, -40], [-20, -11]);
+    rope(g, [0, -40], [-12, -8]);
+    rope(g, [0, -40], [12, -8]);
+    var stern = [[-21, -11], [-21, -15], [-12, -14.5], [-10, -7]];
+    wash(g, stern, WOOD);
+    ink(g, stern, 0.6);
+    [-18.5, -14.5].forEach(function (x) { fill(g, [[x - 1, -13.4], [x + 1, -13.3], [x + 1, -11], [x - 1, -11.1]], "#ffd86a"); });
+    stroke(g, [[-21, -10], [-24, 2]], "#43290f", 1.6);
     sail(g, r, 0, -34, 11, 11);
     sail(g, r, 0, -20, 13, 11);
     stroke(g, curve([[0, -40], [17, -26], [32, -17]]), "#43290f", 0.55);
