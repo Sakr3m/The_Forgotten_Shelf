@@ -1177,7 +1177,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.agViewParts": "Les rappels répartis entre matin, après-midi et soir.",
   "info.agSize": "L'écriture des rappels, normale ou plus grande.",
   "info.agSide": "Échange les deux colonnes d’options.",
-  "info.agZ": "Met l'agenda au premier plan et floute le reste. Un clic à l'extérieur le rétablit, un clic sur un espace vide l'agrandit de nouveau.",
+  "info.agZ": "Met l'agenda au premier plan et floute le reste. Un clic à l'extérieur le rétablit, un clic sur un espace vide l'agrandit de nouveau. La touche Ctrl l'agrandit et le rétablit aussi.",
   "info.agToday": "La page du jour, au centre et plus large.",
   "info.agPast": "Un jour passé. Il s’élargit tant que la souris reste dessus.",
   "info.agFuture": "Un jour à venir. Il s’élargit tant que la souris reste dessus.",

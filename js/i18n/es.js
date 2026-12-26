@@ -1177,7 +1177,7 @@ window.TFS_I18N.strings["es"] = {
   "info.agViewParts": "Los recordatorios divididos en mañana, tarde y noche.",
   "info.agSize": "La letra de los recordatorios, normal o más grande.",
   "info.agSide": "Cambia de lado las dos columnas de opciones.",
-  "info.agZ": "Trae la agenda al frente y desenfoca el resto. Un clic fuera la devuelve a la normalidad, uno en un espacio vacío la amplía de nuevo.",
+  "info.agZ": "Trae la agenda al frente y desenfoca el resto. Un clic fuera la devuelve a la normalidad, uno en un espacio vacío la amplía de nuevo. La tecla Ctrl también la amplía y la devuelve a la normalidad.",
   "info.agToday": "La hoja de hoy, en el centro y más ancha.",
   "info.agPast": "Un día pasado. Se ensancha mientras el ratón está encima.",
   "info.agFuture": "Un día futuro. Se ensancha mientras el ratón está encima.",

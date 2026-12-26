@@ -440,7 +440,8 @@
     if (!page.classList.contains("is-zoomed")) return;
     setZoomed(false);
   }
-  zBtn.addEventListener("click", function () {
+  zBtn.addEventListener("click", function (e) {
+    if (e.detail) zBtn.blur(); // dopo il clic non resta selezionato, altrimenti Invio lo ripreme
     prefs.zm = !prefs.zm;
     savePrefs();
     paintOptions();
@@ -472,6 +473,7 @@
       if (zoomed) setZoomed(false);
       return;
     }
+    if (!e.detail) return; // Invio e spazio generano un clic "da tastiera": non vale per lo zoom
     if (!page.classList.contains("is-entered")) return;
     if (!document.getElementById("ag-ask").hidden || document.querySelector(".ag__win:not([hidden])")) return;
     if (e.target.closest && e.target.closest(".ag__win")) return; // la finestra si è appena chiusa con questo clic
@@ -483,6 +485,25 @@
     if (inAgenda(e.clientX, e.clientY)) return;
     if (e.target.closest && e.target.closest(NOT_EMPTY)) return;
     setZoomed(true);
+  }, true);
+
+  // Con la Z accesa, Ctrl premuto e rilasciato da solo ingrandisce l'agenda o la riporta normale.
+  // Se nel frattempo si preme altro (Ctrl+C, Ctrl+clic, rotella) è una scorciatoia e non conta.
+  var ctrlAlone = false;
+  function notAlone() { ctrlAlone = false; }
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Control") notAlone();
+    else if (!e.repeat) ctrlAlone = !e.altKey && !e.shiftKey && !e.metaKey;
+  }, true);
+  document.addEventListener("mousedown", notAlone, true);
+  document.addEventListener("wheel", notAlone, { capture: true, passive: true });
+  window.addEventListener("blur", notAlone);
+  document.addEventListener("keyup", function (e) {
+    if (e.key !== "Control" || !ctrlAlone) return;
+    ctrlAlone = false;
+    if (!prefs.zm || !page.classList.contains("is-entered")) return;
+    if (!document.getElementById("ag-ask").hidden || document.querySelector(".ag__win:not([hidden])")) return;
+    setZoomed(!page.classList.contains("is-zoomed"));
   }, true);
 
   zoomBox.addEventListener("click", function (e) {

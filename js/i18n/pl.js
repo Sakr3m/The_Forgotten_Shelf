@@ -1177,7 +1177,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.agViewParts": "Przypomnienia podzielone na rano, popołudnie i wieczór.",
   "info.agSize": "Tekst przypomnień: zwykły lub większy.",
   "info.agSide": "Zamienia miejscami dwie kolumny opcji.",
-  "info.agZ": "Wysuwa terminarz na pierwszy plan i rozmywa resztę. Klik obok przywraca go, klik w puste miejsce znów powiększa.",
+  "info.agZ": "Wysuwa terminarz na pierwszy plan i rozmywa resztę. Klik obok przywraca go, klik w puste miejsce znów powiększa. Klawisz Ctrl także powiększa go i przywraca.",
   "info.agToday": "Dzisiejsza kartka, pośrodku i szersza.",
   "info.agPast": "Miniony dzień. Rozszerza się, dopóki mysz jest nad nim.",
   "info.agFuture": "Nadchodzący dzień. Rozszerza się, dopóki mysz jest nad nim.",

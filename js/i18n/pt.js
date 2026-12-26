@@ -1177,7 +1177,7 @@ window.TFS_I18N.strings["pt"] = {
   "info.agViewParts": "Os lembretes divididos em manhã, tarde e noite.",
   "info.agSize": "A letra dos lembretes, normal ou maior.",
   "info.agSide": "Troca de lado as duas colunas de opções.",
-  "info.agZ": "Traz a agenda para a frente e desfoca o resto. Um clique fora a devolve ao normal, um em um espaço vazio a amplia de novo.",
+  "info.agZ": "Traz a agenda para a frente e desfoca o resto. Um clique fora a devolve ao normal, um em um espaço vazio a amplia de novo. A tecla Ctrl também a amplia e a devolve ao normal.",
   "info.agToday": "A folha de hoje, no centro e mais larga.",
   "info.agPast": "Um dia passado. Alarga enquanto o mouse está sobre ele.",
   "info.agFuture": "Um dia futuro. Alarga enquanto o mouse está sobre ele.",

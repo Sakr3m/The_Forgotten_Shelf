@@ -262,8 +262,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
 .mg__dm { flex: none; width: calc(10 * var(--p)); height: calc(10 * var(--p)); background: rgba(var(--t-text-rgb), 0.9); transform: rotate(45deg); }
 .mg__tx { flex: none; max-width: 90%; display: flex; justify-content: center; white-space: nowrap; overflow: hidden; padding: 0 calc(5 * var(--p)); transition: width 1s ease-in-out; }
-/* parte quando si entra nella pagina, con la prima frase già piena (-1 s) */
-.mg.is-entered .mg__tx { animation: mg-note 5s ease-in-out -1s infinite; }
+/* parte dopo 1 s, insieme alla comparsa della pagina: la prima frase entra con lei e resta piena 3 s */
+.mg.is-entered .mg__tx { animation: mg-note 5s ease-in-out var(--fade-ms, 1000ms) infinite; }
 /* ogni frase: 1 s per comparire, 3 s piena, 1 s per sparire (a ogni giro editor.js passa all'altra) */
 @keyframes mg-note { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } }
 .mg.is-entered .mg__tx.is-alert { animation: none; }
