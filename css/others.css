@@ -1,4 +1,4 @@
-/* "Altre sezioni" (solo home): i pulsanti piccoli delle pagine in arrivo e la finestra della password. Logica in js/others.js.
+/* "Altre sezioni" (solo home): i pulsanti piccoli delle sezioni nascoste e la finestra della password. Logica in js/others.js.
    Misure a 1920 di larghezza, multiple di 5 px. */
 
 .menu__buttons {
@@ -12,7 +12,7 @@
   transform: translateY(-5.20833vw); /* 100 px */
 }
 
-/* Sotto i pulsanti grandi, con gli stessi 50 px di stacco, file da 4 (e 3) */
+/* Sotto i pulsanti grandi, con gli stessi 50 px di stacco, due file da 4 */
 .menu__others {
   position: absolute;
   top: calc(100% + 2.60417vw); /* 50 px */
