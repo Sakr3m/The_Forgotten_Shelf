@@ -18,7 +18,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.translate(200, 250);
     g.scale(3, 3);
     g.lineCap = g.lineJoin = "round";
-    if (!M.drawThing(g, { t: type, x: 0, y: 0, s: 1, v: 5, k: type === "hill" ? "icon" : kind })) return ""; // la collina sfuma nel terreno: nell'icona è piena
+    if (!M.drawThing(g, { t: type, x: 0, y: 0, s: 1, v: 5, k: type === "hill" || type === "sacredtree" ? "icon" : kind })) return ""; // la collina sfuma nel terreno: nell'icona è piena
     var d = g.getImageData(0, 0, 400, 400).data, x1 = 400, y1 = 400, x2 = 0, y2 = 0;
     for (var y = 0; y < 400; y++) for (var x = 0; x < 400; x++) {
       if (d[(y * 400 + x) * 4 + 3] < 90) continue; // le ombre tenui non contano

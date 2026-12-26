@@ -337,177 +337,6 @@ window.TFS_MAP = window.TFS_MAP || {};
     });
     oval(g, 0, -1, 5, 2.5, "#a8977a");
   }
-  function tumulus(g) {
-    shadow(g, 9, 4, 30, 9, 0.3);
-    var grad = g.createLinearGradient(-26, -18, 26, 4);
-    grad.addColorStop(0, "#9aac52");
-    grad.addColorStop(1, "#3d4d22");
-    g.fillStyle = grad;
-    g.beginPath();
-    g.moveTo(-28, 4);
-    g.bezierCurveTo(-21, -27, 21, -27, 28, 4);
-    g.closePath();
-    g.fill();
-    fill(g, [[-9, 5], [-9, -8], [9, -8], [9, 5]], "#c4af88");
-    fill(g, [[-5, 5], [-5, -5], [5, -5], [5, 5]], "#1e150c");
-    fill(g, [[-12, -8], [-11, -12], [11, -13], [12, -8]], "#e9dab5");
-    stroke(g, [[-12, -8], [-11, -12], [11, -13], [12, -8]], "rgba(58,36,19,0.7)", 0.7);
-    pillar(g, -17, 6, 4, 8);
-    pillar(g, 17, 6, 4, 8);
-  }
-  function obelisk(g) {
-    shadow(g, 10, 3, 20, 6, 0.32);
-    fill(g, [[-11, 5], [-11, 0], [11, 0], [11, 5]], "#b39c76");
-    fill(g, [[-6, 0], [-3.5, -35], [0, -43], [0, 0]], "#efe4c8");
-    fill(g, [[0, -43], [3.5, -35], [6, 0], [0, 0]], "#8d7a5c");
-    fill(g, [[-3.5, -35], [0, -43], [0, -35]], "#f6dc8a");
-    fill(g, [[0, -43], [3.5, -35], [0, -35]], "#b8892c");
-    stroke(g, [[-6, 0], [-3.5, -35], [0, -43], [3.5, -35], [6, 0]], "rgba(58,36,19,0.75)", 0.8);
-    stroke(g, [[-2, -29], [-2, -24]], "#7d6a50", 1);
-    stroke(g, [[-3, -18], [-1, -18]], "#7d6a50", 1);
-    stroke(g, [[-2.5, -13], [-2.5, -7]], "#7d6a50", 1);
-  }
-  // un guerriero di pietra: elmo col cimiero, mantello, lancia in pugno e scudo al braccio
-  function colossus(g) {
-    shadow(g, 12, 4, 26, 7, 0.32);
-    fill(g, [[-15, 5], [-15, -3], [15, -3], [15, 5]], "#8d7a5c");
-    fill(g, [[-15, -3], [-12, -7], [12, -7], [15, -3]], "#e9dab5");
-    var edge = "rgba(58,36,19,0.8)";
-    function part(pts, color) { fill(g, pts, color); stroke(g, pts.concat([pts[0]]), edge, 0.7); }
-    part([[-8, -31], [-15, -8], [3, -8], [2, -31]], "#8d7a5c");           // il mantello
-    part([[-7, -6], [-6, -20], [-1, -20], [-1, -6]], "#e8ddc2");          // le gambe
-    part([[1, -6], [1, -20], [6, -20], [8, -6]], "#a89674");
-    part([[-7, -19], [-6, -26], [6, -26], [7, -19]], "#cbbb95");          // la gonna
-    part([[-6, -26], [-9, -36], [9, -36], [6, -26]], "#e8ddc2");          // il busto
-    part([[1, -26], [1, -36], [9, -36], [6, -26]], "#b39c76");
-    oval(g, 0, -41, 4.6, 5.2, "#e8ddc2");
-    part([[-6, -42], [-4, -47], [0, -49], [4, -47], [6, -42]], "#a89674"); // l'elmo
-    part([[-1, -48], [-5, -55], [4, -54], [8, -46], [3, -49]], "#8b3a27");
-    stroke(g, [[-9, -34], [-14, -28], [-15, -34]], edge, 4.6);
-    stroke(g, [[-9, -34], [-14, -28], [-15, -34]], "#e8ddc2", 3);
-    stroke(g, [[-15, -6], [-15, -55]], "#3a2413", 1.8);                    // la lancia
-    part([[-18, -53], [-15, -63], [-12, -53]], "#f6dc8a");
-    oval(g, 11, -26, 8, 9.5, "#6f6049");
-    oval(g, 10, -27, 6.6, 8, "#cbbb95");
-    oval(g, 10, -27, 2.2, 2.6, "#b8892c");
-  }
-  function sacredtree(g) {
-    shadow(g, 10, 4, 34, 10, 0.32);
-    var glow = g.createRadialGradient(0, -28, 6, 0, -28, 38);
-    glow.addColorStop(0, "rgba(255,226,130,0.55)");
-    glow.addColorStop(1, "rgba(255,226,130,0)");
-    g.fillStyle = glow;
-    g.beginPath();
-    g.arc(0, -28, 38, 0, Math.PI * 2);
-    g.fill();
-    fill(g, [[-18, 6], [-7, 1], [-5, -20], [5, -20], [7, 1], [18, 6], [5, 3], [1, 8], [-3, 3]], "#5a3c22");
-    stroke(g, [[-2, -18], [-3, 0], [-12, 4]], "#8d6a42", 1.6);
-    [[-17, -23, 12, "#2c4a1c"], [17, -23, 12, "#223a16"], [-9, -36, 14, "#486b24"], [10, -36, 13, "#35561e"], [0, -26, 14, "#3d5f21"],
-      [-12, -39, 8, "#7f9c3e"], [4, -42, 8, "#8fac48"], [-19, -27, 6, "#668730"]].forEach(function (q) {
-      oval(g, q[0], q[1], q[2], q[2] * 0.85, q[3]);
-    });
-    [[-21, -20], [-6, -31], [13, -28], [21, -19], [2, -46], [-13, -43], [8, -18]].forEach(function (q) { oval(g, q[0], q[1], 1.3, 1.3, "#ffe9a0"); });
-  }
-  function dragon(g) {
-    shadow(g, 3, 5, 36, 9, 0.28);
-    var bone = "#efe6cc", dark = "rgba(58,36,19,0.8)";
-    function limb(pts, w) { stroke(g, pts, dark, w + 1.4); stroke(g, pts, bone, w); }
-    [[[-24, -8], [-30, -2], [-28, 6]], [[-17, -13], [-23, -4], [-20, 8]], [[-9, -16], [-15, -5], [-11, 9]], [[-1, -16], [-7, -4], [-2, 8]]].forEach(function (p) { limb(p, 2); });
-    limb([[-34, 3], [-28, -6], [-18, -14], [-4, -17], [9, -13]], 3.2);
-    function head(pts) { fill(g, pts, bone); stroke(g, pts.concat([pts[0]]), dark, 0.9); }
-    limb([[14, -19], [8, -25], [5, -32]], 2.2);
-    limb([[20, -19], [18, -28], [20, -35]], 2.2);
-    head([[7, -12], [13, -21], [23, -20], [34, -7], [31, -2], [21, -4], [12, -3]]);
-    head([[13, 0], [31, 2], [26, 7], [15, 5]]);
-    oval(g, 18, -12, 3.2, 3, "#2a1c10");
-    oval(g, 29, -8, 1.3, 1, "#2a1c10");
-    [21, 25, 29].forEach(function (x) { fill(g, [[x - 1.2, -4], [x, 0.5], [x + 1.2, -3.6]], bone); });
-  }
-  function crater(g) {
-    oval(g, 0, -3, 36, 19, "rgba(60,42,22,0.3)");
-    oval(g, 0, -4, 29, 15, "#a98f66");
-    oval(g, -1, -6, 27, 12, "#d8c49a");
-    oval(g, 0, -5, 21, 10, "#4a3420");
-    oval(g, 2, -3, 17, 7, "#2a1c10");
-    var glow = g.createRadialGradient(0, -6, 1, 0, -6, 17);
-    glow.addColorStop(0, "rgba(150,255,235,0.95)");
-    glow.addColorStop(1, "rgba(60,210,200,0)");
-    g.fillStyle = glow;
-    g.beginPath();
-    g.arc(0, -6, 17, 0, Math.PI * 2);
-    g.fill();
-    fill(g, [[-7, -3], [-5, -11], [2, -13], [8, -7], [4, -1]], "#33303a");
-    fill(g, [[-5, -11], [2, -13], [0, -7], [-7, -3]], "#66616f");
-    stroke(g, [[-2, -11], [1, -6], [5, -5]], "#8ff5e0", 1);
-    [[-32, 4, 2.4], [31, -12, 2], [27, 9, 1.8], [-26, -15, 1.6], [13, 13, 2.2]].forEach(function (q) { oval(g, q[0], q[1], q[2], q[2] * 0.75, "#7d6a50"); });
-  }
-  var HIDE = "rgba(40,10,6,0.85)";
-  function shape(g, pts, color) { fill(g, pts, color); stroke(g, pts.concat([pts[0]]), HIDE, 0.8); }
-  function drake(g) {
-    shadow(g, 2, 6, 34, 9, 0.32);
-    shape(g, [[-11, -14], [-24, -40], [-15, -33], [-9, -43], [-3, -32], [7, -38], [7, -15]], "#6e1f17");
-    shape(g, [[-14, -3], [-30, 1], [-43, -7], [-40, -13], [-35, -6], [-28, -6], [-14, -13]], "#9c2f20");
-    var grad = g.createLinearGradient(-14, -18, 8, 2);
-    grad.addColorStop(0, "#d4553a");
-    grad.addColorStop(1, "#7c2418");
-    g.fillStyle = grad;
-    g.beginPath();
-    g.ellipse(-3, -9, 17, 10, 0, 0, Math.PI * 2);
-    g.fill();
-    stroke(g, [[-14, -3], [-3, 0], [9, -4]], "#e9b25a", 3);
-    shape(g, [[5, -14], [12, -30], [19, -38], [27, -37], [34, -31], [32, -27], [22, -29], [15, -9]], "#b63a27");
-    shape(g, [[18, -37], [14, -47], [23, -39]], "#f1e3c2");
-    shape(g, [[24, -37], [23, -46], [28, -36]], "#f1e3c2");
-    oval(g, 24, -33, 1.6, 1.4, "#ffe36a");
-    [[-12, -2], [5, -3]].forEach(function (p) { shape(g, [[p[0], p[1]], [p[0] - 3, p[1] + 10], [p[0] + 6, p[1] + 9], [p[0] + 6, p[1] + 2]], "#9c2f20"); });
-  }
-  function flydrake(g) {
-    shadow(g, 6, 3, 24, 6, 0.28);
-    [-1, 1].forEach(function (k) {
-      shape(g, [[k * 4, -36], [k * 21, -60], [k * 43, -56], [k * 35, -48], [k * 33, -38], [k * 24, -44], [k * 18, -32], [k * 6, -29]], k < 0 ? "#3f7a4a" : "#2c5a37");
-      stroke(g, [[k * 4, -37], [k * 21, -60], [k * 33, -38]], "#9fcf8a", 1);
-      stroke(g, [[k * 21, -60], [k * 18, -32]], "#9fcf8a", 0.8);
-    });
-    shape(g, [[-5, -39], [5, -39], [4, -24], [0, -19], [-7, -11], [-18, -10], [-20, -15], [-15, -13], [-9, -17], [-3, -26]], "#4f9158");
-    stroke(g, [[0, -36], [0, -25]], "#e9c86a", 3);
-    shape(g, [[-5, -38], [-7, -47], [0, -54], [7, -47], [5, -38]], "#63a866");
-    shape(g, [[-5, -50], [-11, -59], [-2, -52]], "#f1e3c2");
-    shape(g, [[5, -50], [11, -59], [2, -52]], "#f1e3c2");
-    oval(g, -2.6, -46, 1.3, 1.5, "#ffe36a");
-    oval(g, 2.6, -46, 1.3, 1.5, "#ffe36a");
-  }
-  function sandworm(g) {
-    oval(g, 0, 3, 32, 9, "rgba(122,88,40,0.55)");
-    oval(g, 0, 2, 22, 5.5, "#8d6a36");
-    var grad = g.createLinearGradient(-16, -30, 14, -10);
-    grad.addColorStop(0, "#e8b77a");
-    grad.addColorStop(1, "#8a4f2c");
-    g.fillStyle = grad;
-    g.beginPath();
-    g.moveTo(-14, 3);
-    g.bezierCurveTo(-19, -23, -13, -41, 8, -46);
-    g.lineTo(21, -28);
-    g.bezierCurveTo(9, -29, 9, -12, 12, 3);
-    g.closePath();
-    g.fill();
-    g.strokeStyle = HIDE;
-    g.lineWidth = 0.9;
-    g.stroke();
-    [[-16, -8, 10, -6], [-16, -19, 10, -17], [-12, -30, 12, -26], [-4, -39, 15, -29]].forEach(function (l) {
-      stroke(g, [[l[0], l[1]], [(l[0] + l[2]) / 2, (l[1] + l[3]) / 2 + 3], [l[2], l[3]]], "rgba(70,30,14,0.6)", 1.3);
-    });
-    g.save();
-    g.translate(15, -37);
-    g.rotate(-0.65);
-    oval(g, 0, 0, 8, 12, "#6e2a20");
-    oval(g, 0, 0, 5, 8.5, "#240c08");
-    for (var i = 0; i < 9; i++) {
-      var a = i / 9 * Math.PI * 2, x = Math.cos(a) * 7, y = Math.sin(a) * 11;
-      fill(g, [[x - 1.3, y], [x + 1.3, y], [x * 0.45, y * 0.45]], "#f4ecd8");
-    }
-    g.restore();
-    [[-27, -3, 3], [-19, 6, 2], [23, 5, 2.6], [29, -3, 1.8]].forEach(function (q) { oval(g, q[0], q[1], q[2], q[2] * 0.6, "#d9bc7e"); });
-  }
   function camp(g) {
     shadow(g, 6, 4, 26, 8, 0.25);
     [[-13, 0, 1], [11, 3, 0.9], [0, -8, 0.8]].forEach(function (p, i) {
@@ -572,129 +401,16 @@ window.TFS_MAP = window.TFS_MAP || {};
     fill(g, [[-6, -37], [0, -45], [6, -37]], "#7c2f22");
     stroke(g, [[-7, 2], [-4.5, -30], [-4, -37], [4, -37], [4.5, -30], [7, 2]], "rgba(58,36,19,0.8)", 0.7);
   }
-  function hull(g, x, y, k) {
-    oval(g, x, y + 4 * k, 22 * k, 4 * k, "rgba(225,238,232,0.45)");
-    fill(g, [[x - 18 * k, y - 4 * k], [x + 20 * k, y - 6 * k], [x + 12 * k, y + 4 * k], [x - 11 * k, y + 4 * k]], "#6d4426");
-    stroke(g, [[x - 18 * k, y - 4 * k], [x + 20 * k, y - 6 * k]], "#d6a96a", 1.6 * k);
-    stroke(g, [[x, y - 5 * k], [x, y - 34 * k]], "#3a2413", 1.6 * k);
-    [[-30, 13], [-15, 10]].forEach(function (s) {
-      g.fillStyle = "#f2e7cc";
-      g.beginPath();
-      g.moveTo(x - 11 * k, y + s[0] * k);
-      g.lineTo(x + 11 * k, y + s[0] * k);
-      g.quadraticCurveTo(x + 16 * k, y + (s[0] + s[1] / 2) * k, x + 11 * k, y + (s[0] + s[1]) * k);
-      g.lineTo(x - 11 * k, y + (s[0] + s[1]) * k);
-      g.quadraticCurveTo(x - 6 * k, y + (s[0] + s[1] / 2) * k, x - 11 * k, y + s[0] * k);
-      g.fill();
-    });
-    fill(g, [[x, y - 34 * k], [x + 9 * k, y - 32 * k], [x, y - 30 * k]], "#a8432d");
-  }
-  function oar(g, a, b) { stroke(g, [a, b], "#8a5a2b", 1.4); oval(g, b[0], b[1] + 1, 3.5, 1.2, "rgba(225,238,232,0.6)"); }
-  function ship(g, v, snow, kind) {
-    if (kind === "row") {
-      oval(g, 0, 3, 18, 3.5, "rgba(225,238,232,0.45)");
-      fill(g, [[-14, -5], [14, -5], [9, 2], [-9, 2]], "#7d5030");
-      fill(g, [[-11, -4], [11, -4], [9, -2], [-9, -2]], "#4a2e1a");
-      stroke(g, [[-14, -5], [14, -5]], "#d6a96a", 1.6);
-      oar(g, [-5, -4], [-20, 5]);
-      oar(g, [5, -4], [20, 5]);
-      return;
-    }
-    if (kind === "fishing") {
-      oval(g, 0, 5, 22, 4, "rgba(225,238,232,0.45)");
-      fill(g, [[-18, -6], [18, -6], [12, 4], [-12, 4]], "#35617a");
-      stroke(g, [[-18, -6], [18, -6]], "#f2e7cc", 1.8);
-      fill(g, [[-12, -6], [-12, -17], [0, -17], [0, -6]], "#f2e7cc");
-      fill(g, [[-13, -17], [1, -17], [1, -20], [-13, -20]], "#a8432d");
-      fill(g, [[-9, -14], [-3, -14], [-3, -10], [-9, -10]], "#4a3a2a");
-      stroke(g, [[9, -6], [9, -31]], "#3a2413", 1.6);
-      stroke(g, [[9, -30], [21, -9]], "#3a2413", 0.8);
-      [13, 17, 21].forEach(function (x, i) { stroke(g, [[x, -9], [15 + i * 2, 1]], "rgba(58,36,19,0.7)", 0.6); });
-      return;
-    }
-    if (kind === "galley") {
-      oval(g, 0, 4, 32, 4.5, "rgba(225,238,232,0.45)");
-      [-18, -9, 0, 9, 18].forEach(function (x) { oar(g, [x, -2], [x - 7, 8]); });
-      fill(g, [[-28, -7], [22, -7], [30, -14], [24, 0], [-20, 3]], "#6d4426");
-      stroke(g, [[-28, -7], [22, -7], [30, -14]], "#d6a96a", 1.6);
-      stroke(g, [[0, -7], [0, -35]], "#3a2413", 1.8);
-      fill(g, [[-13, -31], [13, -31], [11, -13], [-11, -13]], "#f2e7cc");
-      [-6, 3].forEach(function (x) { fill(g, [[x, -31], [x + 4, -31], [x + 4, -13], [x, -13]], "#a8432d"); });
-      stroke(g, [[-14, -31], [14, -31]], "#3a2413", 1.6);
-      return;
-    }
-    hull(g, 0, 0, 1);
-  }
   function port(g) {
     fill(g, [[-22, -2], [22, -2], [22, 3], [-22, 3]], "#a47a4b");
     for (var x = -20; x <= 20; x += 5) stroke(g, [[x, -2], [x, 3]], "#5a3b20", 0.7);
     for (x = -18; x <= 18; x += 12) stroke(g, [[x, 3], [x, 9]], "#4a3018", 2);
     house(g, -12, -3, 14, 8, "#a8492f");
-    hull(g, 14, 9, 0.55);
-  }
-  function serpent(g, v, snow, kind) {
-    if (kind === "kraken") return kraken(g);
-    if (kind === "whale") return whale(g);
-    var skin = "#5f8a6a", dark = "#1f3a30";
-    oval(g, 2, 3, 34, 6, "rgba(215,235,230,0.35)");
-    function body(pts, width) {
-      stroke(g, pts, dark, width + 2);
-      stroke(g, pts, skin, width);
-    }
-    function loop(x, r) {
-      var pts = [];
-      for (var i = 0; i <= 10; i++) pts.push([x - Math.cos(Math.PI * i / 10) * r, 2 - Math.sin(Math.PI * i / 10) * r]);
-      body(pts, 5);
-    }
-    loop(3, 8);
-    loop(21, 6);
-    body([[-18, 2], [-21, -12], [-18, -23], [-10, -28], [-5, -24]], 6);
-    oval(g, -5, -24, 6, 4, skin);
-    oval(g, -4, -25.5, 1.2, 1.2, "#ffe27a");
-    stroke(g, [[-1, -23], [4, -21]], "#c9452f", 1);
-    for (var i = 0; i < 4; i++) fill(g, [[-20 + i, -8 - i * 5], [-27 + i, -13 - i * 5], [-19 + i, -14 - i * 5]], "#c2a24a");
-  }
-  function kraken(g) {
-    var skin = "#9a4a5c", dark = "#3d1a26";
-    oval(g, 0, 3, 32, 7, "rgba(215,235,230,0.35)");
-    function arm(x0, y0, cx, cy, x1, y1) { // grosso alla base, sottile in punta
-      var pts = [];
-      for (var i = 0; i <= 12; i++) {
-        var t = i / 12, u = 1 - t;
-        pts.push([u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1]);
-      }
-      [[dark, 2], [skin, 0]].forEach(function (c) {
-        for (var k = 0; k < 12; k++) stroke(g, [pts[k], pts[k + 1]], c[0], 6 - k * 0.38 + c[1]);
-      });
-    }
-    arm(-7, -10, -28, -2, -21, -24);
-    arm(7, -10, 28, -2, 22, -26);
-    arm(-5, -1, -16, 12, -31, -3);
-    arm(5, -1, 16, 12, 31, -4);
-    oval(g, 0, -13, 11.5, 15.5, dark);
-    oval(g, 0, -13, 10, 14, skin);
-    oval(g, -3.5, -19, 3.5, 5, "rgba(255,220,215,0.25)");
-    [-4, 4].forEach(function (x) {
-      oval(g, x, -8, 2.4, 2.6, "#ffe27a");
-      oval(g, x, -8, 0.9, 1.8, dark);
-    });
-    stroke(g, [[-14, 4], [-4, 2], [5, 4], [15, 2]], "rgba(235,250,245,0.8)", 1.2);
-  }
-  function whale(g) {
-    var skin = "#3f5f7d", dark = "#16283a";
-    oval(g, 1, 3, 36, 7, "rgba(215,235,230,0.35)");
-    var body = [[-27, 2], [-27, -9], [-21, -17], [-10, -20], [2, -17], [11, -10], [16, -4], [21, -9], [23, -16], [17, -22], [27, -19], [34, -23], [31, -13], [26, -10], [23, -2], [15, 2]];
-    fill(g, body, skin);
-    stroke(g, body.concat([body[0]]), dark, 1.4);
-    fill(g, [[-27, 2], [-26, -4], [-8, -3], [6, 0], [12, 2]], "#b9c9cf");
-    stroke(g, [[-26, -4], [-14, -1], [-6, -4]], dark, 1);
-    for (var x = -23; x <= -11; x += 3) stroke(g, [[x, -3], [x + 0.5, -0.8]], "#f4efdc", 1.6); // i denti
-    oval(g, -16, -9, 1.8, 1.8, "#ffe27a");
-    oval(g, -16, -9, 0.7, 0.7, dark);
-    [[[-10, -20], [-11, -27], [-17, -31]], [[-10, -20], [-9, -28], [-3, -31]], [[-10, -20], [-10, -33]]].forEach(function (s) {
-      stroke(g, s, "rgba(225,245,245,0.9)", 1.6);
-    });
-    stroke(g, [[-33, 4], [-22, 2], [-10, 4], [4, 2], [18, 4], [29, 2]], "rgba(235,250,245,0.8)", 1.2);
+    g.save();
+    g.translate(14, 9);
+    g.scale(0.55, 0.55);
+    M.hull(g);
+    g.restore();
   }
   function dunes(g, v) {
     function dune(x, y, w, h) {
@@ -916,9 +632,9 @@ window.TFS_MAP = window.TFS_MAP || {};
     }
   }
 
-  var DRAW = { bridge: span, hill: hill, temple: temple, ruins: ruins, stones: stones, tumulus: tumulus, obelisk: obelisk, colossus: colossus,
-    sacredtree: sacredtree, dragon: dragon, crater: crater, drake: drake, flydrake: flydrake, sandworm: sandworm, camp: camp, cave: cave, mine: mine, mill: mill,
-    lighthouse: lighthouse, ship: ship, port: port, serpent: serpent, dunes: dunes, swamp: swamp, volcano: volcano, seavolcano: seavolcano, belltower: belltower, village: village, city: city, castle: castle,
+  var DRAW = { bridge: span, hill: hill, temple: temple, ruins: ruins, stones: stones,
+    camp: camp, cave: cave, mine: mine, mill: mill,
+    lighthouse: lighthouse, port: port, dunes: dunes, swamp: swamp, volcano: volcano, seavolcano: seavolcano, belltower: belltower, village: village, city: city, castle: castle,
     mountain: range, forest: forest,
     tree: function (g, v, snow, kind) {
       if (kind === "palm") { palm(g, -5, 0, 1.15); palm(g, 6, 3, 0.85); return; }
@@ -930,6 +646,9 @@ window.TFS_MAP = window.TFS_MAP || {};
   };
 
   M.PAINTED = P;
+  // gli attrezzi e l'elenco dei disegni servono anche a painted-beasts.js (mostri, meraviglie e barche)
+  M.kit = { path: path, fill: fill, stroke: stroke, jag: jag, oval: oval };
+  M.DRAW = DRAW;
   // i sassi, i pini e i campi fanno parte del monte o del paese: toccandoli si sceglie quello
   M.partOf = function (w, stamps, p) {
     for (var i = stamps.length - 1; i >= 0; i--) {
