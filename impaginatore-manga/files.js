@@ -1,4 +1,4 @@
-/* Impaginazione manga: salva e riapre il progetto, ricomincia da capo (le immagini si scaricano con download.js). */
+/* Impaginatore Manga: salva e riapre il progetto, ricomincia da capo (le immagini si scaricano con download.js). */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
 

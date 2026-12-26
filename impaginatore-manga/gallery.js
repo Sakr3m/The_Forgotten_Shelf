@@ -1,4 +1,4 @@
-/* Impaginazione manga, schermata di base: pagina vuota, esempi pronti, pagine, verso di lettura, colore e lati. */
+/* Impaginatore Manga, schermata di base: pagina vuota, esempi pronti, pagine, verso di lettura, colore e lati. */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
 

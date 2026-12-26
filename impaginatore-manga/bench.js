@@ -1,4 +1,4 @@
-/* Impaginazione manga, banco di lavoro: quale pannello di scelte mostrare, i ventagli, i comandi da professionisti. */
+/* Impaginatore Manga, banco di lavoro: quale pannello di scelte mostrare, i ventagli, i comandi da professionisti. */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
 

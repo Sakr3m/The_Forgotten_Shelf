@@ -1,4 +1,4 @@
-/* Impaginazione manga: il disegno degli extra da professionisti (al vivo, retini stesi, linee cinetiche,
+/* Impaginatore Manga: il disegno degli extra da professionisti (al vivo, retini stesi, linee cinetiche,
    foto in grigio o in retino, testo verticale). render.js chiama queste funzioni mentre compone la tavola. */
 (function () {
   var H = 1414;

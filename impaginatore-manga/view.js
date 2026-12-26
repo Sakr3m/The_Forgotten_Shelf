@@ -1,4 +1,4 @@
-/* Impaginazione manga: ingrandimento del foglio in Modifica.
+/* Impaginatore Manga: ingrandimento del foglio in Modifica.
    La tela mostra il pezzo di tavola che si sta guardando: grande quanto la tavola, finché c'è posto, poi quanto il riquadro. */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;

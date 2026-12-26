@@ -1,4 +1,4 @@
-/* Impaginazione manga: scarica le tavole a 150, 300 o 600 DPI, a colori, in grigi o in bianco e nero.
+/* Impaginatore Manga: scarica le tavole a 150, 300 o 600 DPI, a colori, in grigi o in bianco e nero.
    PNG (una tavola da sola, più tavole in uno ZIP), CBZ per i lettori di fumetti o PDF con tutto il volume. */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;

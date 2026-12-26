@@ -1,4 +1,4 @@
-/* Impaginazione manga: panoramica delle tavole (si riordinano trascinandole) e anteprima da sfogliare come un libro. */
+/* Impaginatore Manga: panoramica delle tavole (si riordinano trascinandole) e anteprima da sfogliare come un libro. */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
 

@@ -1,4 +1,4 @@
-/* Impaginazione manga: un archivio ZIP senza compressione (i PNG sono già compressi). */
+/* Impaginatore Manga: un archivio ZIP senza compressione (i PNG sono già compressi). */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
 

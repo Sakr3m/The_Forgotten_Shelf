@@ -1,4 +1,4 @@
-/* Banco di lavoro dell'Impaginazione manga: come nel Generatore di mappe, strumenti in file in una colonna e
+/* Banco di lavoro dell'Impaginatore Manga: come nel Generatore di mappe, strumenti in file in una colonna e
    scelte dello strumento in mano in quella di fronte, con i ventagli. Misure riferite a 1920 px (--v = 1 px a 1920). */
 .im__col {
   display: none;

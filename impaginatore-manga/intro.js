@@ -1,4 +1,4 @@
-/* Ingresso della pagina "Impaginazione manga": un clic fa svanire il benvenuto ed entrare la schermata di base. */
+/* Ingresso della pagina "Impaginatore Manga": un clic fa svanire il benvenuto ed entrare la schermata di base. */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
 

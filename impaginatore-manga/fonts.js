@@ -1,4 +1,4 @@
-/* Impaginazione manga: i cinque caratteri tra cui scegliere per il testo dei balloon.
+/* Impaginatore Manga: i cinque caratteri tra cui scegliere per il testo dei balloon.
    fumetto (dialoghi), a mano, azione (onomatopee), appunti, narratore (didascalie). s ingrandisce quelli che a parità di misura
    risultano più piccoli. i dice se il carattere ha il suo corsivo:
    dove manca non si finge. Dove manca una lettera (cirillico...) si ripiega su Balsamiq Sans, poi sul font di sistema.

@@ -1,4 +1,4 @@
-/* Banco di lavoro delle Mappe: come nel Generatore di mappe e nell'Impaginazione manga, strumenti in file in una colonna e
+/* Banco di lavoro delle Mappe: come nel Generatore di mappe e nell'Impaginatore Manga, strumenti in file in una colonna e
    scelte dello strumento in mano in quella di fronte. Misure riferite a 1920 px (--v = 1 px a 1920). */
 .cm__col {
   display: none;

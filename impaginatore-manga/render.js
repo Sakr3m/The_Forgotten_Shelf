@@ -1,4 +1,4 @@
-/* Impaginazione manga: geometria delle vignette e disegno della tavola (a schermo e per l'immagine scaricata).
+/* Impaginatore Manga: geometria delle vignette e disegno della tavola (a schermo e per l'immagine scaricata).
    La tavola misura 1000 x 1414 unità (2000 di larghezza se è doppia). */
 (function () {
   var W = 1000, H = 1414, M = 50;

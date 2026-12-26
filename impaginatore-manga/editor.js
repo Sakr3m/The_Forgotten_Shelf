@@ -1,4 +1,4 @@
-/* Impaginazione manga: progetto, salvataggio e strumenti.
+/* Impaginatore Manga: progetto, salvataggio e strumenti.
    Tutto resta nel browser del visitatore (IndexedDB): al sito non va niente. */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
