@@ -29,7 +29,10 @@ window.TFS_INFO_TIPS = [
   ["#ag-win [data-w=\"cancel\"]", "agWinCancel"],
   ["#ag-win [data-w=\"import\"]", "agWinImport"],
   ["#ag-win [data-w=\"close\"]", "agWinClose"],
-  [".ag__clock-ok", "agClockOk"],                    // l'orologio
+  [".ag__clock [data-fmt=\"24\"]", "agClock24"],       // l'orologio
+  [".ag__clock [data-fmt=\"12\"]", "agClock12"],
+  [".ag__clock-ap", "agClockAp"],
+  [".ag__clock-ok", "agClockOk"],
   [".ag__clock-step", "agClockStep"],
   [".ag__clock-col--h", "agClockH"],
   [".ag__clock-col--m", "agClockM"],

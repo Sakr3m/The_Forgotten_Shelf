@@ -2,11 +2,14 @@
 .ag__time-in { cursor: pointer; font-variant-numeric: lining-nums tabular-nums; }
 .ag__time-in::placeholder { color: rgba(var(--t-text-rgb), 0.55); }
 .ag__clock {
+  flex-wrap: wrap;
+  width: calc(455 * var(--v)); /* due colonne da 215 e lo spazio di 25 */
+  box-sizing: content-box;
   position: fixed;
   z-index: 59; /* sopra la finestra delle liste, sotto la conferma */
   display: flex;
   align-items: flex-start;
-  gap: calc(25 * var(--v));
+  gap: calc(15 * var(--v)) calc(25 * var(--v));
   padding: calc(15 * var(--v)) calc(20 * var(--v)) calc(20 * var(--v));
   background: #0b0b10;
   border: 2px solid rgba(var(--t-main-rgb), 0.6);
@@ -38,3 +41,6 @@
 .ag__clock-ok { display: block; width: 100%; margin-top: calc(10 * var(--v)); }
 /* nel campo per aggiungere, i trattini dell'orario si vedono (il testo del promemoria ha la sua scritta a parte) */
 .ag__add .ag__at.ag__time-in::placeholder { color: rgba(var(--t-text-rgb), 0.55); }
+/* 24 ore oppure AM/PM, in cima: due tasti separati sopra le due colonne */
+.ag__clock-fmt { display: grid; grid-template-columns: 1fr 1fr; gap: calc(25 * var(--v)); width: 100%; }
+.ag__clock-grid .ag__clock-ap { grid-column: span 2; margin-top: calc(5 * var(--v)); }

@@ -54,7 +54,7 @@
     var view = A.prefs.view, f = null;
     if (view === "orari") {
       f = window.TFS_CLOCK.dress(node("input", "ag__w-time"));
-      f.value = it.time || "";
+      window.TFS_CLOCK.set(f, it.time);
       f.setAttribute("aria-label", t("ag.timeLabel"));
     } else if (view === "fasce") {
       f = node("select", "ag__w-part");
@@ -69,7 +69,7 @@
     return f;
   }
   // un orario vale solo se è scritto per intero
-  function filled(f) { return f.tagName === "SELECT" ? !!f.value : window.TFS_CLOCK.valid(f.value); }
+  function filled(f) { return f.tagName === "SELECT" ? !!f.value : !!window.TFS_CLOCK.get(f); }
   // porta il promemoria nell'organizzazione di adesso: se la sua copia c'è già si aggiorna, altrimenti si crea (l'originale resta dov'è)
   function bring(it, field) {
     var view = A.prefs.view;
@@ -79,7 +79,7 @@
       it.g = copy.g;
       A.items().push(copy);
     }
-    if (field && view === "orari") { copy.time = field.value; copy.part = ""; }
+    if (field && view === "orari") { copy.time = window.TFS_CLOCK.get(field); copy.part = ""; }
     if (field && view === "fasce") copy.part = field.value;
   }
   function answered(it) {

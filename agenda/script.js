@@ -164,7 +164,7 @@
       '<span class="ag__sep" aria-hidden="true"></span><p class="ag__todo"></p>' +
       '<ul class="ag__list"></ul>' +
       '<form class="ag__add" autocomplete="off"><span class="ag__fw"><input class="ag__field" type="text" maxlength="140" placeholder=" "><span class="ag__ph" aria-hidden="true"><span class="ag__phi"></span></span></span>' +
-      '<input class="ag__at ag__time-in is-empty" type="text" inputmode="none" maxlength="5" autocomplete="off" placeholder="--:--"><select class="ag__part"></select><button type="submit"></button></form>';
+      '<input class="ag__at ag__time-in is-empty" type="text" inputmode="none" maxlength="8" autocomplete="off" placeholder="--:--"><select class="ag__part"></select><button type="submit"></button></form>';
     stage.insertBefore(el, stage.firstChild);
     return el;
   }
@@ -235,11 +235,12 @@
       if (showTime && it.time) {
         var tm = document.createElement("span");
         tm.className = "ag__tm";
-        tm.textContent = it.time;
+        tm.textContent = window.TFS_CLOCK.format(it.time);
+        tm.setAttribute("data-t24", it.time);
         tm.setAttribute("data-tm", it.id); // un clic e si corregge sul posto
         tm.setAttribute("role", "button");
         tm.setAttribute("tabindex", "0");
-        tm.setAttribute("aria-label", t("ag.editTime") + ": " + it.time);
+        tm.setAttribute("aria-label", t("ag.editTime") + ": " + window.TFS_CLOCK.format(it.time));
         li.appendChild(tm);
       }
       var txt = document.createElement("span");
@@ -567,7 +568,7 @@
   function updateAdd(role) {
     var el = doors[role];
     var ok = el.querySelector(".ag__field").value.trim() !== "";
-    if (prefs.view === "orari" && !window.TFS_CLOCK.valid(el.querySelector(".ag__at").value)) ok = false;
+    if (prefs.view === "orari" && !window.TFS_CLOCK.get(el.querySelector(".ag__at"))) ok = false;
     if (prefs.view === "fasce" && !el.querySelector(".ag__part").value) ok = false;
     el.querySelector(".ag__add button").disabled = !ok;
     return ok;
@@ -754,7 +755,7 @@
     var inp = document.createElement("input");
     inp.className = "ag__tmin";
     window.TFS_CLOCK.dress(inp);
-    inp.value = it.time;
+    window.TFS_CLOCK.set(inp, it.time);
     inp.setAttribute("aria-label", t("ag.editTime"));
     el.parentNode.replaceChild(inp, el);
     inp.focus();
@@ -767,7 +768,7 @@
       inp.blur();
     });
     inp.addEventListener("blur", function () {
-      var value = inp.value;
+      var value = window.TFS_CLOCK.get(inp);
       if (cancelled || !value || value === it.time) { // niente di nuovo: torna la scritta, senza ridisegnare
         if (inp.parentNode) inp.parentNode.replaceChild(el, inp);
         return;
@@ -952,7 +953,7 @@
         view: prefs.view,
         text: text,
         date: keyOf(days[role]),
-        time: prefs.view === "orari" ? timeInput.value || "" : "",
+        time: prefs.view === "orari" ? window.TFS_CLOCK.get(timeInput) : "",
         part: prefs.view === "fasce" ? partSel.value : "",
         done: false
       });
