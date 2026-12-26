@@ -25,7 +25,10 @@
     center: "M4 7h16M4 17h16", side: "M11 3v18M11 9h9M11 15h9", stagger: "M12 3v18M4 14h8M12 10h8", inset: "M12 12h6v7h-6z"
   };
   var examples = document.getElementById("im-examples");
-  M.NAMES.forEach(function (name) {
+  // una fila per famiglia: righe e colonne, griglie, composizioni, tagli mossi
+  var ORDER = ["one", "two", "three", "strip", "four", "five", "six", "koma4",
+    "opening", "climax", "center", "side", "stagger", "inset", "slant", "action"];
+  ORDER.forEach(function (name) {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "im__pal";
@@ -75,6 +78,12 @@
   });
 
   // ---------- pagine ----------
+  // le freccette e il "meno" si spengono quando non c'è dove andare o niente da togliere
+  ED.onSync(function () {
+    var p = ED.project(), first = p.page === 0, last = p.page === p.pages.length - 1;
+    var off = { "im-moveprev": first, "im-prev": first, "im-next": last, "im-movenext": last, "im-delpage": p.pages.length < 2 };
+    Object.keys(off).forEach(function (id) { document.getElementById(id).disabled = off[id]; });
+  });
   function go(n) {
     window.TFS_MANGA_VIEW.reset();
     ED.project().page = n;

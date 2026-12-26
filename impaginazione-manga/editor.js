@@ -868,6 +868,12 @@
       document.getElementById(k === "y" || e.shiftKey ? "im-redo" : "im-undo").click();
     }
     if (!editing()) return;
+    // una lettera per strumento, come nelle Mappe; 0, + e - per il foglio
+    if (!e.ctrlKey && !e.metaKey && !e.altKey && ask.hidden && !(e.target.closest && e.target.closest("input:not([type=range]), textarea, .lang, .music, .wall"))) {
+      var pick = { v: '[data-tool="select"]', n: '[data-tool="shape"]', t: '[data-tool="cut"]', i: '[data-tool="image"]', m: '[data-tool="pan"]',
+        d: '[data-tool="draw"]', b: "#im-o-balloon", h: "#im-hand", "0": "#im-zoomfit", "+": "#im-zoomin", "-": "#im-zoomout" }[k];
+      if (pick) { e.preventDefault(); page.querySelector(".im__col " + pick).click(); return; }
+    }
     if (e.key === " " && over && V.zoom() > 1) {
       e.preventDefault();
       if (!space) { space = true; sync(); }

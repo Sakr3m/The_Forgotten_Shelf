@@ -79,7 +79,7 @@
     if (page.classList.contains("is-entered")) E.setMode(E.state.mode);
     E.nameRows();
   }, 0); });
-  window.addEventListener("resize", function () { E.closeFlys(); if (page.classList.contains("is-entered")) E.center(); });
+  window.addEventListener("resize", function () { if (page.classList.contains("is-entered")) E.center(); });
 
   E.load();
   E.loaded = true;

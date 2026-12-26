@@ -64,6 +64,7 @@
 
   // lati delle due colonne
   var SIDE_KEY = "tfs.cm.side";
+  var side2 = document.getElementById("cm-side2"); // lo stesso scambio, dal banco
   function sideText() {
     side.setAttribute("aria-label", t(page.classList.contains("is-flipped") ? "cm.editToRight" : "cm.editToLeft"));
     lookText();
@@ -74,11 +75,11 @@
   }
   // le colonne svaniscono dove sono (mezzo secondo) e ricompaiono dall'altra parte
   var flipping = false;
-  side.addEventListener("click", function () {
+  function flip() {
     if (flipping) return;
     var flipped = !page.classList.contains("is-flipped");
     store(SIDE_KEY, flipped ? "1" : "0");
-    var cols = Array.prototype.slice.call(document.querySelectorAll(".cm__opts"));
+    var cols = Array.prototype.slice.call(document.querySelectorAll(".cm__opts, .cm__col"));
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !cols[0].animate) return setSide(flipped);
     flipping = true;
     var out = cols.map(function (el) { return el.animate({ opacity: 0 }, { duration: 500, fill: "forwards" }); });
@@ -90,7 +91,9 @@
         if (!i) back.onfinish = function () { flipping = false; };
       });
     };
-  });
+  }
+  side.addEventListener("click", flip);
+  side2.addEventListener("click", flip);
   document.addEventListener("tfs:lang", function () { window.setTimeout(sideText, 0); });
 
   var saved = load(THEME_KEY);

@@ -12,22 +12,22 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/base.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/home.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/lang.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/info.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/size-bar.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/footer.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/music.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/steam.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/bench.css?v=20261231mappe2">
-  <link rel="stylesheet" href="style.css?v=20261231mappe2">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/base.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/home.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/lang.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/info.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/size-bar.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/footer.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/music.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/steam.css?v=20261231banchi2">
+  <link rel="stylesheet" href="style.css?v=20261231banchi2">
+  <link rel="stylesheet" href="bench.css?v=20261231banchi2">
 </head>
 <body data-shell="game" data-font-ebg>
-  <script src="../js/shell.js?v=20261231mappe2"></script>
+  <script src="../js/shell.js?v=20261231banchi2"></script>
 
   <main class="scene page cm" id="page">
     <h1 class="cm__title" id="page-title" data-i18n="menu.conceptMaps">Concept Maps</h1>
@@ -139,8 +139,8 @@
       <div class="cm__sep"></div>
       <p class="cm__opt-title" data-i18n="mg.file"></p>
       <div class="cm__pals">
-        <button class="cm__pal" type="button" data-act="save" data-i18n-label="mg.save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button>
         <button class="cm__pal" type="button" data-act="png" data-i18n-label="mg.export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01"/></svg></button>
+        <button class="cm__pal" type="button" data-act="save" data-i18n-label="mg.save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button>
         <button class="cm__pal" type="button" data-act="open" data-i18n-label="mg.open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button>
       </div>
       <p class="cm__value"></p>
@@ -154,138 +154,185 @@
       </div>
       <p class="cm__note"><span class="cm__ln"></span><span class="cm__dm"></span><span class="cm__tx" data-i18n="mg.note"></span><span class="cm__dm"></span><span class="cm__ln"></span></p>
     </div>
-    <!-- banco di lavoro: a sinistra gli strumenti che disegnano, a destra i comandi; ogni menu si apre con un clic -->
-    <div class="cm__rail cm__rail--left">
-      <div class="cm__set">
-        <button class="cm__pal" type="button" data-act="tool-select" aria-pressed="true" data-i18n-label="cm.select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 10h-7l-3 7z"/></svg><span class="cm__lbl" data-i18n="cm.select"></span></button>
-        <button class="cm__pal" type="button" data-act="tool-move" aria-pressed="false" data-i18n-label="mg.move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg><span class="cm__lbl" data-i18n="mg.move"></span></button>
-      </div>
-      <div class="cm__set">
-        <button class="cm__pal" type="button" data-fly="cm-fly-shape" aria-expanded="false" aria-controls="cm-fly-shape" data-i18n-label="cm.shapes"><svg id="cm-ico-shape" viewBox="0 0 24 24" aria-hidden="true"></svg><span class="cm__lbl" data-i18n="cm.shapes"></span></button>
-        <button class="cm__pal" type="button" data-fly="cm-fly-line" aria-expanded="false" aria-controls="cm-fly-line" data-i18n-label="cm.lines"><svg id="cm-ico-line" viewBox="0 0 24 24" aria-hidden="true"></svg><span class="cm__lbl" data-i18n="cm.lines"></span></button>
-        <button class="cm__pal" type="button" data-fly="cm-fly-text" aria-expanded="false" aria-controls="cm-fly-text" data-i18n-label="cm.text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span class="cm__lbl" data-i18n="cm.text"></span></button>
-        <button class="cm__pal" type="button" data-fly="cm-fly-group" aria-expanded="false" aria-controls="cm-fly-group" data-i18n-label="cm.group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8h5v5H8zM13 13h3v3h-3z"/></svg><span class="cm__lbl" data-i18n="cm.group"></span></button>
-      </div>
-    </div>
-    <div class="cm__rail cm__rail--right">
-      <div class="cm__set">
-        <button class="cm__pal" type="button" data-act="dup" data-i18n-label="cm.dup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span class="cm__lbl" data-i18n="cm.dup"></span></button>
-        <button class="cm__pal" type="button" data-act="delete" data-i18n-label="cm.delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg><span class="cm__lbl" data-i18n="cm.delete"></span></button>
-      </div>
-      <div class="cm__set">
-        <button class="cm__pal cm__toggle" type="button" data-fly="cm-fly-grid" aria-pressed="false" aria-expanded="false" aria-controls="cm-fly-grid" data-i18n-label="cm.grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg><span class="cm__lbl" data-i18n="cm.grid"></span></button>
-        <button class="cm__pal" type="button" data-act="tidy" data-i18n-label="cm.tidy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M5 14v-3h14v3M12 8v3M3 15h4v5H3zM10 15h4v5h-4zM17 15h4v5h-4z"/></svg><span class="cm__lbl" data-i18n="cm.tidy"></span></button>
-        <button class="cm__pal" type="button" data-act="center" data-i18n-label="cm.center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M12 10v4M10 12h4"/></svg><span class="cm__lbl" data-i18n="cm.center"></span></button>
-      </div>
-      <div class="cm__set">
-        <button class="cm__pal" type="button" data-act="done" data-i18n-label="mg.done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 7"/></svg><span class="cm__lbl" data-i18n="mg.done"></span></button>
-      </div>
-      <!-- accende e spegne le spiegazioni: stesso interruttore della "i" in basso, che qui è coperta (js/info.js) -->
-      <div class="cm__set">
-        <button class="cm__pal cm__toggle" type="button" id="cm-info" data-info-toggle data-i18n-label="info.label" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="1.9" fill="currentColor" stroke="none"/><path d="M9 10.4h3v9.6M8.5 20h7"/></svg><span class="cm__lbl" data-i18n="info.label"></span></button>
-      </div>
-    </div>
-    <div class="tfs-corner tfs-corner--right">
-      <button class="cm__pal" type="button" data-act="undo" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg><span class="cm__lbl" data-i18n="mg.undo"></span></button>
-      <button class="cm__pal" type="button" data-act="redo" data-i18n-label="cm.redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg><span class="cm__lbl" data-i18n="cm.redo"></span></button>
-    </div>
-    <!-- cerca un concetto (search.js): il pallino in alto a sinistra apre il campo -->
-    <div class="tfs-corner tfs-corner--left">
-      <button class="cm__pal" type="button" id="cm-find" aria-expanded="false" aria-controls="cm-search" data-i18n-label="cm.find"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a6 6 0 1 0 12 0a6 6 0 1 0-12 0M14.500 14.500L20 20"/></svg><span class="cm__lbl" data-i18n="cm.find"></span></button>
-    </div>
-    <div class="cm__search" id="cm-search" role="search" hidden>
-      <input class="cm__query" id="cm-query" type="text" maxlength="100" autocomplete="off" spellcheck="false" data-i18n-label="cm.find">
-      <p class="cm__hits" id="cm-hits" aria-live="polite"></p>
-      <button class="cm__pal" type="button" id="cm-find-prev" data-i18n-label="cm.findPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="cm__pal" type="button" id="cm-find-next" data-i18n-label="cm.findNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <div class="cm__fly" id="cm-fly-shape" hidden>
-      <div class="cm__fly-row cm__fly-row--4">
-        <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="circle" data-i18n-label="cm.sh.circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></svg><span class="cm__lbl" data-i18n="cm.sh.circle"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="pill" data-i18n-label="cm.sh.pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7h7a5 5 0 0 1 0 10h-7a5 5 0 0 1 0-10z"/></svg><span class="cm__lbl" data-i18n="cm.sh.pill"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="square" data-i18n-label="cm.sh.square"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/></svg><span class="cm__lbl" data-i18n="cm.sh.square"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="rect" data-i18n-label="cm.sh.rect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3z"/></svg><span class="cm__lbl" data-i18n="cm.sh.rect"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="triangle" data-i18n-label="cm.sh.triangle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/></svg><span class="cm__lbl" data-i18n="cm.sh.triangle"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="diamond" data-i18n-label="cm.sh.diamond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/></svg><span class="cm__lbl" data-i18n="cm.sh.diamond"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="pentagon" data-i18n-label="cm.sh.pentagon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 3.00L20.56 9.22L17.29 19.28L6.71 19.28L3.44 9.22z"/></svg><span class="cm__lbl" data-i18n="cm.sh.pentagon"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="hexagon" data-i18n-label="cm.sh.hexagon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.00 12.00L16.50 19.79L7.50 19.79L3.00 12.00L7.50 4.21L16.50 4.21z"/></svg><span class="cm__lbl" data-i18n="cm.sh.hexagon"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="heptagon" data-i18n-label="cm.sh.heptagon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 3.00L19.04 6.39L20.77 14.00L15.90 20.11L8.10 20.11L3.23 14.00L4.96 6.39z"/></svg><span class="cm__lbl" data-i18n="cm.sh.heptagon"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="octagon" data-i18n-label="cm.sh.octagon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.31 15.44L15.44 20.31L8.56 20.31L3.69 15.44L3.69 8.56L8.56 3.69L15.44 3.69L20.31 8.56z"/></svg><span class="cm__lbl" data-i18n="cm.sh.octagon"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="decagon" data-i18n-label="cm.sh.decagon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.56 14.78L17.29 19.28L12.00 21.00L6.71 19.28L3.44 14.78L3.44 9.22L6.71 4.72L12.00 3.00L17.29 4.72L20.56 9.22z"/></svg><span class="cm__lbl" data-i18n="cm.sh.decagon"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="dodecagon" data-i18n-label="cm.sh.dodecagon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.69 14.33L18.36 18.36L14.33 20.69L9.67 20.69L5.64 18.36L3.31 14.33L3.31 9.67L5.64 5.64L9.67 3.31L14.33 3.31L18.36 5.64L20.69 9.67z"/></svg><span class="cm__lbl" data-i18n="cm.sh.dodecagon"></span></button>
+    <!-- banco di lavoro, come nel Generatore di mappe: a sinistra gli strumenti in file, nella colonna di fronte le scelte
+         dello strumento in mano; in alto Annulla e Ripeti, in basso Fine, le spiegazioni e lo scambio dei lati -->
+    <div class="cm__col cm__col--tools">
+      <div class="cm__group">
+        <div class="cm__row">
+          <button class="cm__pal" type="button" data-act="tool-select" aria-pressed="true" data-i18n-label="cm.select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 10h-7l-3 7z"/></svg></button>
+          <button class="cm__pal" type="button" data-act="tool-move" aria-pressed="false" data-i18n-label="mg.move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button>
+          <button class="cm__pal" type="button" id="cm-find" aria-expanded="false" data-fly="cm-search" aria-controls="cm-search" data-i18n-label="cm.find"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a6 6 0 1 0 12 0a6 6 0 1 0-12 0M14.500 14.500L20 20"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <div class="cm__sep" aria-hidden="true"></div>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" data-fly="cm-fly-shape" aria-expanded="false" aria-controls="cm-fly-shape" data-i18n-label="cm.shapes"><svg id="cm-ico-shape" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+          <button class="cm__pal" type="button" data-fly="cm-fly-line" aria-expanded="false" aria-controls="cm-fly-line" data-i18n-label="cm.lines"><svg id="cm-ico-line" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+          <button class="cm__pal" type="button" data-fly="cm-fly-text" aria-expanded="false" aria-controls="cm-fly-text" data-i18n-label="cm.text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button>
+          <button class="cm__pal" type="button" data-fly="cm-fly-group" aria-expanded="false" aria-controls="cm-fly-group" data-i18n-label="cm.group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8h5v5H8zM13 13h3v3h-3z"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <div class="cm__sep" aria-hidden="true"></div>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" data-act="dup" data-i18n-label="cm.dup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button>
+          <button class="cm__pal" type="button" data-act="delete" data-i18n-label="cm.delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <div class="cm__sep" aria-hidden="true"></div>
+        <div class="cm__row">
+          <button class="cm__pal cm__toggle" type="button" data-fly="cm-fly-grid" aria-pressed="false" aria-expanded="false" aria-controls="cm-fly-grid" data-i18n-label="cm.grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg></button>
+          <button class="cm__pal" type="button" data-act="tidy" data-i18n-label="cm.tidy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M5 14v-3h14v3M12 8v3M3 15h4v5H3zM10 15h4v5h-4zM17 15h4v5h-4z"/></svg></button>
+          <button class="cm__pal" type="button" data-act="center" data-i18n-label="cm.center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M12 10v4M10 12h4"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
       </div>
     </div>
-    <div class="cm__fly" id="cm-fly-line" hidden>
-      <p class="cm__fly-title" data-i18n="cm.count"></p>
-      <div class="cm__fly-row">
-        <button class="cm__pal" type="button" role="radio" data-set="n" data-value="1" data-i18n-label="cm.n1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/></svg><span class="cm__lbl" data-i18n="cm.n1"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="n" data-value="2" data-i18n-label="cm.n2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg><span class="cm__lbl" data-i18n="cm.n2"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="n" data-value="3" data-i18n-label="cm.n3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span class="cm__lbl" data-i18n="cm.n3"></span></button>
+    <div class="cm__col cm__col--opts">
+      <div class="cm__group cm__top">
+        <div class="cm__row cm__row--history">
+          <button class="cm__pal" type="button" data-act="undo" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button>
+          <button class="cm__pal" type="button" data-act="redo" data-i18n-label="cm.redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <div class="cm__sep" aria-hidden="true"></div>
       </div>
-      <p class="cm__fly-title" data-i18n="cm.stroke"></p>
-      <div class="cm__fly-row">
-        <button class="cm__pal" type="button" role="radio" data-set="dash" data-value="0" data-i18n-label="cm.dash0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/></svg><span class="cm__lbl" data-i18n="cm.dash0"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="dash" data-value="1" data-i18n-label="cm.dash1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4M10 12h4M17 12h4"/></svg><span class="cm__lbl" data-i18n="cm.dash1"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="dash" data-value="2" data-i18n-label="cm.dash2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h.01M8 12h.01M12 12h.01M16 12h.01M20 12h.01"/></svg><span class="cm__lbl" data-i18n="cm.dash2"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="dash" data-value="3" data-i18n-label="cm.dash3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h6M12 12h.01M15 12h6"/></svg><span class="cm__lbl" data-i18n="cm.dash3"></span></button>
+      <div class="cm__ctxs">
+      <div class="cm__ctx" id="cm-fly-shape" hidden>
+        <p class="cm__opt-title" data-i18n="cm.shapes"></p>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="circle" data-i18n-label="cm.sh.circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="pill" data-i18n-label="cm.sh.pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7h7a5 5 0 0 1 0 10h-7a5 5 0 0 1 0-10z"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="square" data-i18n-label="cm.sh.square"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="rect" data-i18n-label="cm.sh.rect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3z"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="triangle" data-i18n-label="cm.sh.triangle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="diamond" data-i18n-label="cm.sh.diamond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="pentagon" data-i18n-label="cm.sh.pentagon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 3.00L20.56 9.22L17.29 19.28L6.71 19.28L3.44 9.22z"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="hexagon" data-i18n-label="cm.sh.hexagon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.00 12.00L16.50 19.79L7.50 19.79L3.00 12.00L7.50 4.21L16.50 4.21z"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="heptagon" data-i18n-label="cm.sh.heptagon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 3.00L19.04 6.39L20.77 14.00L15.90 20.11L8.10 20.11L3.23 14.00L4.96 6.39z"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="octagon" data-i18n-label="cm.sh.octagon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.31 15.44L15.44 20.31L8.56 20.31L3.69 15.44L3.69 8.56L8.56 3.69L15.44 3.69L20.31 8.56z"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="decagon" data-i18n-label="cm.sh.decagon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.56 14.78L17.29 19.28L12.00 21.00L6.71 19.28L3.44 14.78L3.44 9.22L6.71 4.72L12.00 3.00L17.29 4.72L20.56 9.22z"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="shape" data-value="dodecagon" data-i18n-label="cm.sh.dodecagon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.69 14.33L18.36 18.36L14.33 20.69L9.67 20.69L5.64 18.36L3.31 14.33L3.31 9.67L5.64 5.64L9.67 3.31L14.33 3.31L18.36 5.64L20.69 9.67z"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
       </div>
-      <p class="cm__fly-title" data-i18n="cm.heads"></p>
-      <div class="cm__fly-row">
-        <button class="cm__pal" type="button" role="radio" data-set="arrow" data-value="0" data-i18n-label="cm.arrow0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/></svg><span class="cm__lbl" data-i18n="cm.arrow0"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="arrow" data-value="1" data-i18n-label="cm.arrow1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M15 7l6 5-6 5"/></svg><span class="cm__lbl" data-i18n="cm.arrow1"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="arrow" data-value="2" data-i18n-label="cm.arrow2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M15 7l6 5-6 5M9 7l-6 5 6 5"/></svg><span class="cm__lbl" data-i18n="cm.arrow2"></span></button>
+      <div class="cm__ctx" id="cm-fly-line" hidden>
+        <p class="cm__opt-title" data-i18n="cm.lines"></p>
+        <p class="cm__sub" data-i18n="cm.count"></p>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" role="radio" data-set="n" data-value="1" data-i18n-label="cm.n1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="n" data-value="2" data-i18n-label="cm.n2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="n" data-value="3" data-i18n-label="cm.n3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <p class="cm__sub" data-i18n="cm.stroke"></p>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" role="radio" data-set="dash" data-value="0" data-i18n-label="cm.dash0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="dash" data-value="1" data-i18n-label="cm.dash1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4M10 12h4M17 12h4"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="dash" data-value="2" data-i18n-label="cm.dash2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h.01M8 12h.01M12 12h.01M16 12h.01M20 12h.01"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="dash" data-value="3" data-i18n-label="cm.dash3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h6M12 12h.01M15 12h6"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <p class="cm__sub" data-i18n="cm.heads"></p>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" role="radio" data-set="arrow" data-value="0" data-i18n-label="cm.arrow0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="arrow" data-value="1" data-i18n-label="cm.arrow1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M15 7l6 5-6 5"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="arrow" data-value="2" data-i18n-label="cm.arrow2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M15 7l6 5-6 5M9 7l-6 5 6 5"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <p class="cm__sub" data-i18n="cm.route"></p>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" role="radio" data-set="route" data-value="1" data-i18n-label="cm.route1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19L20 5"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="route" data-value="0" data-i18n-label="cm.route0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19C14 19 10 5 20 5"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="route" data-value="2" data-i18n-label="cm.route2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h8V5h8"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
       </div>
-      <p class="cm__fly-title" data-i18n="cm.route"></p>
-      <div class="cm__fly-row">
-        <button class="cm__pal" type="button" role="radio" data-set="route" data-value="1" data-i18n-label="cm.route1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19L20 5"/></svg><span class="cm__lbl" data-i18n="cm.route1"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="route" data-value="0" data-i18n-label="cm.route0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19C14 19 10 5 20 5"/></svg><span class="cm__lbl" data-i18n="cm.route0"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="route" data-value="2" data-i18n-label="cm.route2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h8V5h8"/></svg><span class="cm__lbl" data-i18n="cm.route2"></span></button>
+      <div class="cm__ctx" id="cm-fly-text" hidden>
+        <p class="cm__opt-title" data-i18n="cm.text"></p>
+        <p class="cm__sub" data-i18n="cm.font"></p>
+        <div class="cm__row cm__row--fonts" id="cm-fonts" role="radiogroup" data-i18n-label="cm.font">
+          <button class="cm__pal" type="button" role="radio" aria-checked="false" data-set="f" data-value="eb" title="EB Garamond"><span class="cm__aa" aria-hidden="true">Aa</span></button>
+          <button class="cm__pal" type="button" role="radio" aria-checked="false" data-set="f" data-value="ss" title="Source Sans 3"><span class="cm__aa" aria-hidden="true">Aa</span></button>
+          <button class="cm__pal" type="button" role="radio" aria-checked="false" data-set="f" data-value="pf" title="Playfair Display"><span class="cm__aa" aria-hidden="true">Aa</span></button>
+          <button class="cm__pal" type="button" role="radio" aria-checked="false" data-set="f" data-value="ka" title="Kalam"><span class="cm__aa" aria-hidden="true">Aa</span></button>
+          <button class="cm__pal" type="button" role="radio" aria-checked="false" data-set="f" data-value="sm" title="Space Mono"><span class="cm__aa" aria-hidden="true">Aa</span></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <p class="cm__sub" data-i18n="cm.look"></p>
+        <div class="cm__row">
+          <button class="cm__pal cm__toggle" type="button" aria-pressed="false" data-set="b" data-value="1" data-i18n-label="cm.bold"><svg viewBox="0 0 24 24" aria-hidden="true"><text class="cm__letter cm__letter--b" x="12" y="18">B</text></svg></button>
+          <button class="cm__pal cm__toggle" type="button" aria-pressed="false" data-set="i" data-value="1" data-i18n-label="cm.italic"><svg viewBox="0 0 24 24" aria-hidden="true"><text class="cm__letter cm__letter--i" x="12" y="18">I</text></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <p class="cm__sub" data-i18n="mg.size"></p>
+        <div class="sizebar" id="cm-textsize" role="group" data-i18n-label="mg.size"></div>
       </div>
-    </div>
-    <div class="cm__fly cm__fly--right" id="cm-fly-grid" hidden>
-      <p class="cm__fly-title" data-i18n="cm.grid"></p>
-      <div class="cm__fly-row">
-        <button class="cm__pal" type="button" role="radio" data-set="grid" data-value="0" data-i18n-label="cm.gridOff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 20L20 4"/></svg><span class="cm__lbl" data-i18n="cm.gridOff"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="grid" data-value="25" aria-label="25%"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-opacity="0.4" d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg><span class="cm__lbl">25%</span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="grid" data-value="50" aria-label="50%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg><span class="cm__lbl">50%</span></button>
+      <div class="cm__ctx" id="cm-fly-grid" hidden>
+        <p class="cm__opt-title" data-i18n="cm.grid"></p>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" role="radio" data-set="grid" data-value="0" data-i18n-label="cm.gridOff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 20L20 4"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="grid" data-value="25" aria-label="25%"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-opacity="0.4" d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="grid" data-value="50" aria-label="50%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
       </div>
-    </div>
-    <div class="cm__fly" id="cm-fly-text" hidden>
-      <p class="cm__fly-title" data-i18n="cm.font"></p>
-      <div class="cm__fly-row cm__fly-row--fonts" id="cm-fonts" role="radiogroup" data-i18n-label="cm.font">
-        <button class="cm__pal" type="button" role="radio" aria-checked="false" data-set="f" data-value="eb" title="EB Garamond"><span class="cm__aa" aria-hidden="true">Aa</span></button>
-        <button class="cm__pal" type="button" role="radio" aria-checked="false" data-set="f" data-value="ss" title="Source Sans 3"><span class="cm__aa" aria-hidden="true">Aa</span></button>
-        <button class="cm__pal" type="button" role="radio" aria-checked="false" data-set="f" data-value="pf" title="Playfair Display"><span class="cm__aa" aria-hidden="true">Aa</span></button>
-        <button class="cm__pal" type="button" role="radio" aria-checked="false" data-set="f" data-value="ka" title="Kalam"><span class="cm__aa" aria-hidden="true">Aa</span></button>
-        <button class="cm__pal" type="button" role="radio" aria-checked="false" data-set="f" data-value="sm" title="Space Mono"><span class="cm__aa" aria-hidden="true">Aa</span></button>
+      <div class="cm__ctx" id="cm-fly-group" hidden>
+        <p class="cm__opt-title" data-i18n="cm.group"></p>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" data-act="group" data-i18n-label="cm.make"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8h5v5H8zM13 13h3v3h-3z"/></svg></button>
+          <button class="cm__pal" type="button" data-act="ungroup" data-i18n-label="cm.ungroup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 13h8v8h-8z"/></svg></button>
+          <button class="cm__pal" type="button" id="cm-fold" data-act="fold" data-i18n-label="cm.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/></svg></button>
+          <button class="cm__pal" type="button" data-act="rename" data-i18n-label="cm.rename"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <p class="cm__sub" data-i18n="cm.namePos"></p>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" role="radio" data-set="pos" data-value="top" data-i18n-label="cm.pos.top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M4 9h16v11H4z"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="pos" data-value="bottom" data-i18n-label="cm.pos.bottom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM6 20h12"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="pos" data-value="left" data-i18n-label="cm.pos.left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5M10 5h12v14H10z"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" role="radio" data-set="pos" data-value="right" data-i18n-label="cm.pos.right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12v14H2zM17 12h5"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="pos" data-value="inside" data-i18n-label="cm.pos.inside"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM7 9h7"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <p class="cm__sub" data-i18n="cm.nameShow"></p>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" role="radio" data-set="always" data-value="1" data-i18n-label="cm.always"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6zM10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg></button>
+          <button class="cm__pal" type="button" role="radio" data-set="always" data-value="0" data-i18n-label="cm.onHover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3l11 10h-6l-3 6zM16 17l3 4"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
       </div>
-      <p class="cm__fly-title" data-i18n="cm.look"></p>
-      <div class="cm__fly-row">
-        <button class="cm__pal cm__toggle" type="button" aria-pressed="false" data-set="b" data-value="1" data-i18n-label="cm.bold"><svg viewBox="0 0 24 24" aria-hidden="true"><text class="cm__letter cm__letter--b" x="12" y="18">B</text></svg><span class="cm__lbl" data-i18n="cm.bold"></span></button>
-        <button class="cm__pal cm__toggle" type="button" aria-pressed="false" data-set="i" data-value="1" data-i18n-label="cm.italic"><svg viewBox="0 0 24 24" aria-hidden="true"><text class="cm__letter cm__letter--i" x="12" y="18">I</text></svg><span class="cm__lbl" data-i18n="cm.italic"></span></button>
+      <div class="cm__ctx" id="cm-search" role="search" hidden>
+        <p class="cm__opt-title" data-i18n="cm.find"></p>
+        <input class="cm__query" id="cm-query" type="text" maxlength="100" autocomplete="off" spellcheck="false" data-i18n-label="cm.find">
+        <p class="cm__hits" id="cm-hits" aria-live="polite"></p>
+        <div class="cm__row cm__row--arrows">
+          <button class="cm__pal" type="button" id="cm-find-prev" data-i18n-label="cm.findPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="cm__pal" type="button" id="cm-find-next" data-i18n-label="cm.findNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
       </div>
-      <p class="cm__fly-title" data-i18n="mg.size"></p>
-      <div class="sizebar" id="cm-textsize" role="group" data-i18n-label="mg.size"></div>
-    </div>
-    <div class="cm__fly" id="cm-fly-group" hidden>
-      <div class="cm__fly-row cm__fly-row--4">
-        <button class="cm__pal" type="button" data-act="group" data-i18n-label="cm.make"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 8h5v5H8zM13 13h3v3h-3z"/></svg><span class="cm__lbl" data-i18n="cm.make"></span></button>
-        <button class="cm__pal" type="button" data-act="ungroup" data-i18n-label="cm.ungroup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 13h8v8h-8z"/></svg><span class="cm__lbl" data-i18n="cm.ungroup"></span></button>
-        <button class="cm__pal" type="button" data-act="fold" data-i18n-label="cm.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/></svg><span class="cm__lbl" id="cm-fold-name"></span></button>
-        <button class="cm__pal" type="button" data-act="rename" data-i18n-label="cm.rename"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg><span class="cm__lbl" data-i18n="cm.rename"></span></button>
       </div>
-      <p class="cm__fly-title" data-i18n="cm.namePos"></p>
-      <div class="cm__fly-row cm__fly-row--5">
-        <button class="cm__pal" type="button" role="radio" data-set="pos" data-value="top" data-i18n-label="cm.pos.top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M4 9h16v11H4z"/></svg><span class="cm__lbl" data-i18n="cm.pos.top"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="pos" data-value="bottom" data-i18n-label="cm.pos.bottom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM6 20h12"/></svg><span class="cm__lbl" data-i18n="cm.pos.bottom"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="pos" data-value="left" data-i18n-label="cm.pos.left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5M10 5h12v14H10z"/></svg><span class="cm__lbl" data-i18n="cm.pos.left"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="pos" data-value="right" data-i18n-label="cm.pos.right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12v14H2zM17 12h5"/></svg><span class="cm__lbl" data-i18n="cm.pos.right"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="pos" data-value="inside" data-i18n-label="cm.pos.inside"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM7 9h7"/></svg><span class="cm__lbl" data-i18n="cm.pos.inside"></span></button>
-      </div>
-      <p class="cm__fly-title" data-i18n="cm.nameShow"></p>
-      <div class="cm__fly-row">
-        <button class="cm__pal" type="button" role="radio" data-set="always" data-value="1" data-i18n-label="cm.always"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6zM10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg><span class="cm__lbl" data-i18n="cm.always"></span></button>
-        <button class="cm__pal" type="button" role="radio" data-set="always" data-value="0" data-i18n-label="cm.onHover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3l11 10h-6l-3 6zM16 17l3 4"/></svg><span class="cm__lbl" data-i18n="cm.onHover"></span></button>
+      <div class="cm__group cm__bottom">
+        <div class="cm__sep" aria-hidden="true"></div>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" data-act="done" data-i18n-label="mg.done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 7"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <!-- la "i" è lo stesso interruttore di quella in basso, che qui è coperta (js/info.js) -->
+        <div class="cm__row">
+          <button class="cm__pal cm__toggle" type="button" id="cm-info" data-info-toggle data-i18n-label="info.label" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="1.9" fill="currentColor" stroke="none"/><path d="M9 10.4h3v9.6M8.5 20h7"/></svg></button>
+          <button class="cm__pal cm__side" type="button" id="cm-side2" data-i18n-label="mm.swap"><svg class="cm__to-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="cm__to-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
       </div>
     </div>
     <div class="cm__ask" id="cm-ask" role="alertdialog" aria-modal="true" hidden>
@@ -299,36 +346,36 @@
     </div>
   </main>
 
-  <script src="../js/fonts.js?v=20261231mappe2"></script>
-  <script src="../js/transition.js?v=20261231mappe2"></script>
-  <script src="../js/i18n.js?v=20261231mappe2"></script>
-  <script src="../js/lang.js?v=20261231mappe2"></script>
-  <script src="../js/config.js?v=20261231mappe2"></script>
-  <script src="../js/device.js?v=20261231mappe2"></script>
-  <script src="../js/page.js?v=20261231mappe2"></script>
-  <script src="../js/fan-veil.js?v=20261231mappe2"></script>
-  <script src="../js/round-links.js?v=20261231mappe2"></script>
-  <script src="../js/music.js?v=20261231mappe2"></script>
-  <script src="../js/overlay.js?v=20261231mappe2"></script>
-  <script src="../js/timeline.js?v=20261231mappe2"></script>
-  <script src="../js/steam.js?v=20261231mappe2"></script>
-  <script src="../js/size-bar.js?v=20261231mappe2"></script>
-  <script src="script.js?v=20261231mappe2"></script>
-  <script src="examples.js?v=20261231mappe2"></script>
-  <script src="fonts.js?v=20261231mappe2"></script>
-  <script src="draw.js?v=20261231mappe2"></script>
-  <script src="look.js?v=20261231mappe2"></script>
-  <script src="core.js?v=20261231mappe2"></script>
-  <script src="actions.js?v=20261231mappe2"></script>
-  <script src="layout.js?v=20261231mappe2"></script>
-  <script src="write.js?v=20261231mappe2"></script>
-  <script src="view.js?v=20261231mappe2"></script>
-  <script src="input.js?v=20261231mappe2"></script>
-  <script src="panel.js?v=20261231mappe2"></script>
-  <script src="gallery.js?v=20261231mappe2"></script>
-  <script src="search.js?v=20261231mappe2"></script>
-  <script src="editor.js?v=20261231mappe2"></script>
-  <script src="info-tips.js?v=20261231mappe2"></script>
-  <script src="../js/info.js?v=20261231mappe2"></script>
+  <script src="../js/fonts.js?v=20261231banchi2"></script>
+  <script src="../js/transition.js?v=20261231banchi2"></script>
+  <script src="../js/i18n.js?v=20261231banchi2"></script>
+  <script src="../js/lang.js?v=20261231banchi2"></script>
+  <script src="../js/config.js?v=20261231banchi2"></script>
+  <script src="../js/device.js?v=20261231banchi2"></script>
+  <script src="../js/page.js?v=20261231banchi2"></script>
+  <script src="../js/fan-veil.js?v=20261231banchi2"></script>
+  <script src="../js/round-links.js?v=20261231banchi2"></script>
+  <script src="../js/music.js?v=20261231banchi2"></script>
+  <script src="../js/overlay.js?v=20261231banchi2"></script>
+  <script src="../js/timeline.js?v=20261231banchi2"></script>
+  <script src="../js/steam.js?v=20261231banchi2"></script>
+  <script src="../js/size-bar.js?v=20261231banchi2"></script>
+  <script src="script.js?v=20261231banchi2"></script>
+  <script src="examples.js?v=20261231banchi2"></script>
+  <script src="fonts.js?v=20261231banchi2"></script>
+  <script src="draw.js?v=20261231banchi2"></script>
+  <script src="look.js?v=20261231banchi2"></script>
+  <script src="core.js?v=20261231banchi2"></script>
+  <script src="actions.js?v=20261231banchi2"></script>
+  <script src="layout.js?v=20261231banchi2"></script>
+  <script src="write.js?v=20261231banchi2"></script>
+  <script src="view.js?v=20261231banchi2"></script>
+  <script src="input.js?v=20261231banchi2"></script>
+  <script src="panel.js?v=20261231banchi2"></script>
+  <script src="gallery.js?v=20261231banchi2"></script>
+  <script src="search.js?v=20261231banchi2"></script>
+  <script src="editor.js?v=20261231banchi2"></script>
+  <script src="info-tips.js?v=20261231banchi2"></script>
+  <script src="../js/info.js?v=20261231banchi2"></script>
 </body>
 </html>

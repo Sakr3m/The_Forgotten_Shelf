@@ -245,11 +245,21 @@
   all("[data-open]").forEach(function (b) {
     b.addEventListener("click", function () {
       var want = b.getAttribute("data-open");
+      // per mettere un balloon si torna a Seleziona: non restano accesi due strumenti insieme
+      if (want === "add" && forced !== want && ED.tool() !== "select") page.querySelector('[data-tool="select"]').click();
       forced = forced === want ? null : want;
       paint();
     });
   });
+  // scegliere uno strumento chiude il pannello aperto a mano (balloon, tavola, livelli), anche se era già quello attivo
+  all("[data-tool]").forEach(function (b) { b.addEventListener("click", function () { forced = null; paint(); }); });
   all("[data-add]").forEach(function (b) { b.addEventListener("click", function () { forced = null; paint(); }); });
+
+  // dopo un clic il pulsante lascia la tastiera al foglio (Spazio, Canc e le lettere valgono subito)
+  page.addEventListener("click", function (e) {
+    var b = e.detail > 0 && e.target.closest(".im__col button");
+    if (b) b.blur();
+  });
 
   // il nome compare sotto la fila: quello del pulsante sotto il mouse, altrimenti di quello acceso
   all(".im__row").forEach(function (row) {

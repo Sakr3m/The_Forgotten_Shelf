@@ -12,22 +12,22 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/base.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/home.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/lang.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/round-links.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/info.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/footer.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/music.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/timeline.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/steam.css?v=20261231mappe2">
-  <link rel="stylesheet" href="style.css?v=20261231mappe2">
-  <link rel="stylesheet" href="../css/size-bar.css?v=20261231mappe2">
-  <link rel="stylesheet" href="bench.css?v=20261231mappe2">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/base.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/home.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/lang.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/round-links.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/info.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/footer.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/music.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/timeline.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/steam.css?v=20261231banchi2">
+  <link rel="stylesheet" href="style.css?v=20261231banchi2">
+  <link rel="stylesheet" href="../css/size-bar.css?v=20261231banchi2">
+  <link rel="stylesheet" href="bench.css?v=20261231banchi2">
 </head>
 <body data-shell="game" data-theme="pure">
-  <script src="../js/shell.js?v=20261231mappe2"></script>
+  <script src="../js/shell.js?v=20261231banchi2"></script>
 
   <main class="scene page im" id="page">
     <!-- Benvenuto: titolo dentro una vignetta, si entra con un clic -->
@@ -156,31 +156,57 @@
     <!-- banco di lavoro: a sinistra gli strumenti in file, a destra le scelte di quello in mano (js: bench.js) -->
     <div class="im__col im__col--tools">
       <div class="im__group">
-        <div class="im__row"><button class="im__pal" type="button" id="im-zoomout" data-i18n-label="mm.zoomOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a6 6 0 1 0 12 0a6 6 0 1 0-12 0M14.500 14.500L20 20M7.500 10h5"/></svg></button><button class="im__pal" type="button" id="im-zoomin" data-i18n-label="mm.zoomIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a6 6 0 1 0 12 0a6 6 0 1 0-12 0M14.500 14.500L20 20M7.500 10h5M10 7.500v5"/></svg></button><button class="im__pal" type="button" id="im-hand" aria-pressed="false" data-i18n-label="mm.hand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6a1.500 1.500 0 0 1 3 0v5V4.500a1.500 1.500 0 0 1 3 0V11V6a1.500 1.500 0 0 1 3 0v6V9a1.500 1.500 0 0 1 3 0v6a6 6 0 0 1-6 6h-2c-2 0-3.500-1-4.500-2.500L4 14a1.500 1.500 0 0 1 2.500-1.500z"/></svg></button><button class="im__pal" type="button" id="im-zoomfit" data-i18n-label="mm.zoomFit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M9 8h6v8H9z"/></svg></button></div>
+        <div class="im__row">
+          <button class="im__pal" type="button" data-tool="select" data-i18n-label="mm.movePanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 10h-7l-3 7z"/></svg></button>
+          <button class="im__pal" type="button" data-tool="shape" data-i18n-label="mm.drawPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l16-2-3 17-13-4z"/><path d="M4 5h.01M20 3h.01M17 20h.01M4 16h.01" stroke-width="4"/></svg></button>
+          <button class="im__pal" type="button" data-tool="cut" data-i18n-label="mm.cut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4M4 4h6M4 4v6M20 20h-6M20 20v-6"/></svg></button>
+        </div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
       <div class="im__sep" aria-hidden="true"></div>
       <div class="im__group">
-        <div class="im__row"><button class="im__pal" type="button" data-tool="select" data-i18n-label="mm.movePanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 10h-7l-3 7z"/></svg></button><button class="im__pal" type="button" data-tool="pan" data-i18n-label="mm.moveImage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button><button class="im__pal" type="button" data-tool="shape" data-i18n-label="mm.drawPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l16-2-3 17-13-4z"/><path d="M4 5h.01M20 3h.01M17 20h.01M4 16h.01" stroke-width="4"/></svg></button><button class="im__pal" type="button" data-tool="cut" data-i18n-label="mm.cut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4M4 4h6M4 4v6M20 20h-6M20 20v-6"/></svg></button></div>
+        <div class="im__row">
+          <button class="im__pal" type="button" data-tool="image" data-i18n-label="mm.imageMode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.500 9h.01"/></svg></button>
+          <button class="im__pal" type="button" data-tool="pan" data-i18n-label="mm.moveImage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button>
+          <button class="im__pal" type="button" data-tool="draw" data-i18n-label="mm.drawMode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3-1L19 7l-2-2L5 17z"/></svg></button>
+          <button class="im__pal" type="button" id="im-o-balloon" data-open="add" aria-pressed="false" data-i18n-label="mm.balloons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2 0-3-.4L5 21l1-5c-2-1-3-3-3-5 0-4 4-7 9-7z"/></svg></button>
+        </div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
       <div class="im__sep" aria-hidden="true"></div>
       <div class="im__group">
-        <div class="im__row"><button class="im__pal" type="button" data-tool="draw" data-i18n-label="mm.drawMode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3-1L19 7l-2-2L5 17z"/></svg></button><button class="im__pal" type="button" id="im-o-balloon" data-open="add" aria-pressed="false" data-i18n-label="mm.balloons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2 0-3-.4L5 21l1-5c-2-1-3-3-3-5 0-4 4-7 9-7z"/></svg></button><button class="im__pal" type="button" data-tool="image" data-i18n-label="mm.imageMode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.500 9h.01"/></svg></button></div>
+        <div class="im__row">
+          <button class="im__pal" type="button" data-act="copy" data-i18n-label="mm.copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button>
+          <button class="im__pal" type="button" data-act="paste" data-i18n-label="mm.paste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM9 13h6M9 17h6"/></svg></button>
+          <button class="im__pal" type="button" id="im-delete" data-i18n-label="mm.delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+          <button class="im__pal" type="button" id="im-reset" data-i18n-label="mm.reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.500-5.400M7 3v4h4"/></svg></button>
+        </div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
       <div class="im__sep" aria-hidden="true"></div>
       <div class="im__group">
-        <div class="im__row"><button class="im__pal" type="button" id="im-o-page" data-open="page" aria-pressed="false" data-i18n-label="mm.pageSet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8v4H8zM8 14h3v3H8zM13 14h3v3h-3z"/></svg></button><button class="im__pal" type="button" id="im-o-layers" data-open="layers" aria-pressed="false" data-i18n-label="mm.layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg></button><button class="im__pal" type="button" id="im-overview" data-i18n-label="mm.overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h5v7H3zM10 4h5v7h-5zM17 4h4v7h-4zM3 13h5v7H3zM10 13h5v7h-5z"/></svg></button><button class="im__pal" type="button" id="im-preview" data-i18n-label="mm.preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 1-3-2-6-2-9-1zM12 5v15"/></svg></button></div>
+        <div class="im__row">
+          <button class="im__pal" type="button" id="im-zoomout" data-i18n-label="mm.zoomOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a6 6 0 1 0 12 0a6 6 0 1 0-12 0M14.500 14.500L20 20M7.500 10h5"/></svg></button>
+          <button class="im__pal" type="button" id="im-zoomin" data-i18n-label="mm.zoomIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a6 6 0 1 0 12 0a6 6 0 1 0-12 0M14.500 14.500L20 20M7.500 10h5M10 7.500v5"/></svg></button>
+          <button class="im__pal" type="button" id="im-hand" aria-pressed="false" data-i18n-label="mm.hand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6a1.500 1.500 0 0 1 3 0v5V4.500a1.500 1.500 0 0 1 3 0V11V6a1.500 1.500 0 0 1 3 0v6V9a1.500 1.500 0 0 1 3 0v6a6 6 0 0 1-6 6h-2c-2 0-3.500-1-4.500-2.500L4 14a1.500 1.500 0 0 1 2.500-1.500z"/></svg></button>
+          <button class="im__pal" type="button" id="im-zoomfit" data-i18n-label="mm.zoomFit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M9 8h6v8H9z"/></svg></button>
+        </div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
       <div class="im__sep" aria-hidden="true"></div>
       <div class="im__group">
-        <div class="im__row"><button class="im__pal" type="button" data-act="copy" data-i18n-label="mm.copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button><button class="im__pal" type="button" data-act="paste" data-i18n-label="mm.paste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM9 13h6M9 17h6"/></svg></button><button class="im__pal" type="button" id="im-delete" data-i18n-label="mm.delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button><button class="im__pal" type="button" id="im-reset" data-i18n-label="mm.reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.500-5.400M7 3v4h4"/></svg></button></div>
+        <div class="im__row">
+          <button class="im__pal" type="button" id="im-o-page" data-open="page" aria-pressed="false" data-i18n-label="mm.pageSet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8v4H8zM8 14h3v3H8zM13 14h3v3h-3z"/></svg></button>
+          <button class="im__pal" type="button" id="im-o-layers" data-open="layers" aria-pressed="false" data-i18n-label="mm.layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg></button>
+          <button class="im__pal" type="button" id="im-overview" data-i18n-label="mm.overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h5v7H3zM10 4h5v7h-5zM17 4h4v7h-4zM3 13h5v7H3zM10 13h5v7h-5z"/></svg></button>
+          <button class="im__pal" type="button" id="im-preview" data-i18n-label="mm.preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 1-3-2-6-2-9-1zM12 5v15"/></svg></button>
+        </div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
       <div class="im__sep" aria-hidden="true"></div>
-      <div id="im-pager" class="im__pager"><button class="im__pal" type="button" id="im-page-prev" data-i18n-label="mm.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p class="im__count" id="im-pager-n"></p><button class="im__pal" type="button" id="im-page-next" data-i18n-label="mm.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="im__group">
+        <div id="im-pager" class="im__pager"><button class="im__pal" type="button" id="im-page-prev" data-i18n-label="mm.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p class="im__count" id="im-pager-n"></p><button class="im__pal" type="button" id="im-page-next" data-i18n-label="mm.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
     </div>
     <div class="im__col im__col--opts">
       <div class="im__group im__top"><div class="im__row im__row--history"><button class="im__pal" type="button" id="im-undo" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button><button class="im__pal" type="button" id="im-redo" data-i18n-label="cm.redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button></div>
@@ -188,6 +214,7 @@
         <div class="im__sep" aria-hidden="true"></div></div>
       <div class="im__ctxs">
       <div class="im__ctx" data-ctx="panel" hidden>
+      <p class="im__title" data-i18n="mm.panel"></p>
       <div class="im__group">
         <div class="im__row"><button class="im__pal" type="button" data-act="bleed" data-i18n-label="mm.bleed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM7 7L3 3M17 7l4-4M7 17l-4 4M17 17l4 4"/></svg></button><button class="im__pal" type="button" data-act="nb" data-i18n-label="mm.noBorder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4M11 4h2M16 4h4M4 4v4M4 11v2M4 16v4M20 4v4M20 11v2M20 16v4M4 20h4M11 20h2M16 20h4"/></svg></button><button class="im__pal" type="button" data-act="out" data-i18n-label="mm.breakout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9v12H4zM12 4h8v8M20 4l-8 8"/></svg></button><div class="im__fanw"><button class="im__pal" type="button" id="im-f-photo" data-fan aria-expanded="false"  data-i18n-label="mm.photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6"/></svg></button><button class="im__petal im__pal" type="button" data-act="photo:" data-i18n-label="mm.photoColor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c2 0 3-1 3-3 0-5-4-9-9-9zM7 11h.01M10 7h.01M15 7h.01"/></svg></button><button class="im__petal im__pal" type="button" data-act="photo:gray" data-i18n-label="mm.photoGray"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7l7 0M12 12h9M12 17h7"/></svg></button><button class="im__petal im__pal" type="button" data-act="photo:tone" data-i18n-label="mm.photoTone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h.01M12 6h.01M18 6h.01M9 10h.01M15 10h.01M6 14h.01M12 14h.01M18 14h.01M9 18h.01M15 18h.01" stroke-width="3"/></svg></button><button class="im__petal im__pal" type="button" data-act="photo:bw" data-i18n-label="mm.photoBw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></div>
         <p class="im__name" aria-hidden="true"></p>
@@ -197,6 +224,7 @@
 <label class="im__slide" data-slide="im-s-angle"><span class="im__slidename" data-i18n="mm.angle"></span><input class="sizebar__range" id="im-s-angle" type="range" min="0" max="355" step="5" value="0" data-i18n-label="mm.angle"></label>
       </div>
       <div class="im__ctx" data-ctx="balloon" hidden>
+      <p class="im__title" data-i18n="mm.balloons"></p>
       <div class="im__group">
         <div class="im__row"><button class="im__pal" type="button" data-act="addtail" data-i18n-label="mm.addTail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 2 9 6s-4 6-9 6l-6 5 1-6c-3-1-4-3-4-5 0-4 4-6 9-6zM12 7v6M9 10h6"/></svg></button><button class="im__pal" type="button" data-act="deltail" data-i18n-label="mm.delTail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 2 9 6s-4 6-9 6l-6 5 1-6c-3-1-4-3-4-5 0-4 4-6 9-6zM9 10h6"/></svg></button><button class="im__pal" type="button" data-act="join" data-i18n-label="mm.join"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a6 6 0 1 0 4 10.500A6 6 0 1 0 13 8.500 6 6 0 0 0 9 4z"/></svg></button><button class="im__pal" type="button" data-act="vert" data-i18n-label="mm.vertical"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v10M5 17l3 3 3-3"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
@@ -206,12 +234,14 @@
 <label class="im__slide" data-slide="im-s-out"><span class="im__slidename" data-i18n="mm.outline"></span><input class="sizebar__range" id="im-s-out" type="range" min="0" max="20" step="1" value="0" data-i18n-label="mm.outline"></label>
       </div>
       <div class="im__ctx" data-ctx="image" hidden>
+      <p class="im__title" data-i18n="mm.imageMode"></p>
       <div class="im__group">
         <div class="im__row"><div class="im__fanw"><button class="im__pal" type="button" id="im-f-photo2" data-fan aria-expanded="false"  data-i18n-label="mm.photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6"/></svg></button><button class="im__petal im__pal" type="button" data-act="photo:" data-i18n-label="mm.photoColor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c2 0 3-1 3-3 0-5-4-9-9-9zM7 11h.01M10 7h.01M15 7h.01"/></svg></button><button class="im__petal im__pal" type="button" data-act="photo:gray" data-i18n-label="mm.photoGray"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7l7 0M12 12h9M12 17h7"/></svg></button><button class="im__petal im__pal" type="button" data-act="photo:tone" data-i18n-label="mm.photoTone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h.01M12 6h.01M18 6h.01M9 10h.01M15 10h.01M6 14h.01M12 14h.01M18 14h.01M9 18h.01M15 18h.01" stroke-width="3"/></svg></button><button class="im__petal im__pal" type="button" data-act="photo:bw" data-i18n-label="mm.photoBw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div><button class="im__pal" type="button" data-act="flip" data-i18n-label="mm.flip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7l-5 5 5 5zM16 7l5 5-5 5z"/></svg></button><button class="im__pal" type="button" data-act="out" data-i18n-label="mm.breakout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9v12H4zM12 4h8v8M20 4l-8 8"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
       </div>
       <div class="im__ctx" data-ctx="page" hidden>
+      <p class="im__title" data-i18n="mm.page"></p>
       <div class="im__group">
         <div class="im__row"><button class="im__pal" type="button" data-act="wide" data-i18n-label="mm.spread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h9v14H2zM13 5h9v14h-9z"/></svg></button><button class="im__pal" type="button" data-act="guides" data-i18n-label="mm.guides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg></button><button class="im__pal" type="button" data-act="snap" data-i18n-label="mm.snap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
@@ -221,6 +251,7 @@
 <div class="im__slide" data-slide="im-s-bw"><p class="im__rulet"><label for="im-s-bw" data-i18n="mm.border"></label> <span class="im__rulev"></span></p><input class="sizebar__range" id="im-s-bw" type="range" min="-4" max="4" step="1" value="0" data-i18n-label="mm.border"></div>
       </div>
       <div class="im__ctx" data-ctx="layers" hidden>
+      <p class="im__title" data-i18n="mm.layers"></p>
       <div class="im__group">
         <div class="im__row"><button class="im__pal" type="button" data-act="vis:img" data-i18n-label="mm.visImg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6"/></svg></button><button class="im__pal" type="button" data-act="vis:tone" data-i18n-label="mm.visTone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01" stroke-width="3"/></svg></button><button class="im__pal" type="button" data-act="vis:ink" data-i18n-label="mm.visInk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3-1L19 7l-2-2L5 17z"/></svg></button><button class="im__pal" type="button" data-act="vis:text" data-i18n-label="mm.visText"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
@@ -229,6 +260,7 @@
       </div>
       </div>
       <div class="im__ctx" data-ctx="shape" hidden>
+      <p class="im__title" data-i18n="mm.drawPanel"></p>
       <div class="im__group">
         <div class="im__row"><button class="im__pal" type="button" role="radio" data-shape="free" data-i18n-label="mm.sh.free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17c-2-5 1-11 7-12s9 3 8 8-6 7-9 6-4 1-6-2z"/></svg></button><button class="im__pal" type="button" role="radio" data-shape="rect" data-i18n-label="mm.sh.rect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/></svg></button><button class="im__pal" type="button" role="radio" data-shape="ellipse" data-i18n-label="mm.sh.ellipse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 7 0 1 0 18 0a9 7 0 1 0-18 0"/></svg></button><button class="im__pal" type="button" role="radio" data-shape="triangle" data-i18n-label="mm.sh.triangle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
@@ -237,6 +269,7 @@
       </div>
       </div>
       <div class="im__ctx" data-ctx="draw" hidden>
+      <p class="im__title" data-i18n="mm.drawMode"></p>
       <div class="im__group">
         <div class="im__row"><div class="im__fanw"><button class="im__pal" type="button" id="im-brushbtn" data-fan aria-expanded="false" data-i18n-label="mm.brush"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l2.500-.500L20 6l-2-2-8.500 8.500zM3 20c3-3 5 1 8-1s5-1 7 0"/></svg></button><button class="im__petal im__pal" type="button" role="radio" data-brush="pencil" data-i18n-label="mm.pencil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l2.500-.500L20 6l-2-2-8.500 8.500zM3 20c3-3 5 1 8-1s5-1 7 0"/></svg></button><button class="im__petal im__pal" type="button" role="radio" data-brush="pen" data-i18n-label="mm.pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l2-6 9-9 4 4-9 9zM14 6l4 4"/></svg></button><button class="im__petal im__pal" type="button" role="radio" data-brush="ink" data-i18n-label="mm.ink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 10-6 8-6-8zM12 21v-7M12 14h.01"/></svg></button><button class="im__petal im__pal" type="button" role="radio" data-brush="brush" data-i18n-label="mm.brushTool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-9 9M11 13c3 3-1 7-7 7 2-2 1-4 2-6s3-3 5-1z"/></svg></button><button class="im__petal im__pal" type="button" role="radio" data-brush="marker" data-i18n-label="mm.marker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-8 8H9l-3-3v-3zM6 15l-3 5h6l1-2"/></svg></button><button class="im__petal im__pal" type="button" role="radio" data-brush="tone" data-i18n-label="mm.tone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h.01M12 6h.01M18 6h.01M9 10h.01M15 10h.01M6 14h.01M12 14h.01M18 14h.01M9 18h.01M15 18h.01" stroke-width="2.500"/></svg></button><button class="im__petal im__pal" type="button" role="radio" data-brush="white" data-i18n-label="mm.white"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h6l1 3v8H8v-8zM10 9V4h4v5M8 15h8"/></svg></button><button class="im__petal im__pal" type="button" role="radio" data-brush="erase" data-i18n-label="mg.erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l9-10 7 6-8 9H8zM9 10l7 6M12 20h9"/></svg></button></div><div class="im__fanw"><button class="im__pal" type="button" id="im-colorbtn" data-fan aria-expanded="false" data-i18n-label="mm.color"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="none"/></svg></button><button class="im__petal im__pal im__swatch" type="button" role="radio" data-ink="#000000" aria-label="#000000" style="--ink: #000000"></button><button class="im__petal im__pal im__swatch" type="button" role="radio" data-ink="#55555c" aria-label="#55555c" style="--ink: #55555c"></button><button class="im__petal im__pal im__swatch" type="button" role="radio" data-ink="#a0a0a8" aria-label="#a0a0a8" style="--ink: #a0a0a8"></button><button class="im__petal im__pal im__swatch" type="button" role="radio" data-ink="#ffffff" aria-label="#ffffff" style="--ink: #ffffff"></button><button class="im__petal im__pal im__swatch" type="button" role="radio" data-ink="#d0312d" aria-label="#d0312d" style="--ink: #d0312d"></button><button class="im__petal im__pal im__swatch" type="button" role="radio" data-ink="#f08a24" aria-label="#f08a24" style="--ink: #f08a24"></button><button class="im__petal im__pal im__swatch" type="button" role="radio" data-ink="#f5d327" aria-label="#f5d327" style="--ink: #f5d327"></button><button class="im__petal im__pal im__swatch" type="button" role="radio" data-ink="#3f9e4d" aria-label="#3f9e4d" style="--ink: #3f9e4d"></button><button class="im__petal im__pal im__swatch" type="button" role="radio" data-ink="#6fc3e8" aria-label="#6fc3e8" style="--ink: #6fc3e8"></button><button class="im__petal im__pal im__swatch" type="button" role="radio" data-ink="#2f62c9" aria-label="#2f62c9" style="--ink: #2f62c9"></button><button class="im__petal im__pal im__swatch" type="button" role="radio" data-ink="#7a45b8" aria-label="#7a45b8" style="--ink: #7a45b8"></button><button class="im__petal im__pal im__swatch" type="button" role="radio" data-ink="#e8709c" aria-label="#e8709c" style="--ink: #e8709c"></button></div><div class="im__fanw"><button class="im__pal" type="button" id="im-f-steady" data-fan aria-expanded="false"  data-i18n-label="mm.steady"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-12 6 4 9-4s5 2 9-6"/></svg></button><button class="im__petal im__pal" type="button" data-act="steady:0" data-i18n-label="mm.steady0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l3-5 3 8 3-9 3 10 3-7 3 3"/></svg></button><button class="im__petal im__pal" type="button" data-act="steady:1" data-i18n-label="mm.steady1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14q3-8 6 0t6-2 6 0"/></svg></button><button class="im__petal im__pal" type="button" data-act="steady:2" data-i18n-label="mm.steady2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15q5-8 9-3t9-3"/></svg></button><button class="im__petal im__pal" type="button" data-act="steady:3" data-i18n-label="mm.steady3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16C9 14 15 9 21 7"/></svg></button></div><button class="im__pal" type="button" data-act="ruler" data-i18n-label="mm.ruler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
@@ -246,6 +279,7 @@
 <label class="im__slide" data-slide="im-width"><span class="im__slidename" data-i18n="mg.size"></span><input class="sizebar__range" id="im-width" type="range" min="1" max="30" step="1" value="4" data-i18n-label="mg.size"></label>
       </div>
       <div class="im__ctx" data-ctx="add" hidden>
+      <p class="im__title" data-i18n="mm.balloons"></p>
       <div class="im__group">
         <div class="im__row"><div class="im__fanw"><button class="im__pal" type="button" id="im-f-talk" data-fan aria-expanded="false"  data-i18n-label="mm.fTalk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2 0-3-.4L5 21l1-5c-2-1-3-3-3-5 0-4 4-7 9-7z"/></svg></button><button class="im__petal im__pal" type="button" data-add="speech" data-i18n-label="mm.speech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2 0-3-.4L5 21l1-5c-2-1-3-3-3-5 0-4 4-7 9-7z"/></svg></button><button class="im__petal im__pal" type="button" data-add="whisper" data-i18n-label="mm.whisper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2 0-3-.4L5 21l1-5c-2-1-3-3-3-5 0-4 4-7 9-7z" stroke-dasharray="2.500 2.500"/></svg></button><button class="im__petal im__pal" type="button" data-add="shout" data-i18n-label="mm.shout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2 5 6-3-3 6 5 2-5 2 3 6-6-3-2 5-2-5-6 3 3-6-5-2 5-2-3-6 6 3z"/></svg></button><button class="im__petal im__pal" type="button" data-add="wave" data-i18n-label="mm.wave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8q2-4 4.500-2t5 0q3-2 4.500 2q3 2 1 4.500q1 4-3 4q-2 3-5 1q-3 2-5-1l-3 4 1-6q-2-3 0-6.500z"/></svg></button></div><div class="im__fanw"><button class="im__pal" type="button" id="im-f-mind" data-fan aria-expanded="false"  data-i18n-label="mm.fMind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1 0-8 5 5 0 0 1 9-1 4.500 4.500 0 0 1 1 9zM7 19h.01M4 22h.01"/></svg></button><button class="im__petal im__pal" type="button" data-add="thought" data-i18n-label="mm.thought"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1 0-8 5 5 0 0 1 9-1 4.500 4.500 0 0 1 1 9zM6 18.500h.01M4 21h.01"/></svg></button><button class="im__petal im__pal" type="button" data-add="radio" data-i18n-label="mm.radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l2 3v7l-2 3H9l-3 1 2 1-4 2 2-4-3-3V7z"/></svg></button><button class="im__petal im__pal" type="button" data-add="square" data-i18n-label="mm.square"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7l-5 4 1-4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg></button><button class="im__petal im__pal" type="button" data-add="double" data-i18n-label="mm.double"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3c3.500 0 6 2 6 5s-2.500 5-6 5-6-2-6-5 2.500-5 6-5zM15 11c3.500 0 6 2 6 5s-2.500 5-6 5-6-2-6-5"/></svg></button></div><div class="im__fanw"><button class="im__pal" type="button" id="im-f-cap" data-fan aria-expanded="false"  data-i18n-label="mm.fCaption"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3zM7 11h10M7 14h6"/></svg></button><button class="im__petal im__pal" type="button" data-add="box" data-i18n-label="mm.box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3zM7 11h10M7 14h6"/></svg></button><button class="im__petal im__pal" type="button" data-add="dark" data-i18n-label="mm.dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3z" fill="currentColor"/></svg></button></div><div class="im__fanw"><button class="im__pal" type="button" id="im-f-sfx" data-fan aria-expanded="false"  data-i18n-label="mm.fSfx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L8 5l3 9 3-7 2 6M18 5v8M18 17h.01"/></svg></button><button class="im__petal im__pal" type="button" data-add="sfx" data-i18n-label="mm.sfx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L8 5l3 9 3-7 2 6M18 5v8M18 17h.01"/></svg></button><button class="im__petal im__pal" type="button" data-add="impact" data-i18n-label="mm.impact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.500 5 6-2-3 5 5 2-5 2 3 6-6-3-2.500 5-2.500-5-6 3 3-6-5-2 5-2-3-5 6 2z"/><path d="M12 8v5M12 16h.01"/></svg></button></div></div>
         <p class="im__name" aria-hidden="true"></p>
@@ -256,7 +290,7 @@
         <div class="im__sep" aria-hidden="true"></div>
         <div class="im__row"><button class="im__pal" type="button" id="im-done" data-i18n-label="mg.done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 7"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
-        <div class="im__row"><button class="im__pal" type="button" id="im-side2" data-i18n-label="mm.swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="im__pal im__toggle" type="button" id="im-info" data-info-toggle data-i18n-label="info.label" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="1.9" fill="currentColor" stroke="none"/><path d="M9 10.4h3v9.6M8.5 20h7"/></svg></button></div>
+        <div class="im__row"><button class="im__pal im__toggle" type="button" id="im-info" data-info-toggle data-i18n-label="info.label" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="1.9" fill="currentColor" stroke="none"/><path d="M9 10.4h3v9.6M8.5 20h7"/></svg></button><button class="im__pal" type="button" id="im-side2" data-i18n-label="mm.swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
     </div>
@@ -284,34 +318,34 @@
     <!-- scaricare le immagini: questa tavola, tutte o a scelta (download.js) -->
   </main>
 
-  <script src="../js/fonts.js?v=20261231mappe2"></script>
-  <script src="../js/transition.js?v=20261231mappe2"></script>
-  <script src="../js/i18n.js?v=20261231mappe2"></script>
-  <script src="../js/lang.js?v=20261231mappe2"></script>
-  <script src="../js/config.js?v=20261231mappe2"></script>
-  <script src="../js/device.js?v=20261231mappe2"></script>
-  <script src="../js/page.js?v=20261231mappe2"></script>
-  <script src="../js/fan-veil.js?v=20261231mappe2"></script>
-  <script src="../js/round-links.js?v=20261231mappe2"></script>
-  <script src="../js/music.js?v=20261231mappe2"></script>
-  <script src="../js/overlay.js?v=20261231mappe2"></script>
-  <script src="../js/timeline.js?v=20261231mappe2"></script>
-  <script src="../js/steam.js?v=20261231mappe2"></script>
-  <script src="../js/store.js?v=20261231mappe2"></script>
-  <script src="fonts.js?v=20261231mappe2"></script>
-  <script src="pro-render.js?v=20261231mappe2"></script>
-  <script src="render.js?v=20261231mappe2"></script>
-  <script src="view.js?v=20261231mappe2"></script>
-  <script src="editor.js?v=20261231mappe2"></script>
-  <script src="gallery.js?v=20261231mappe2"></script>
-  <script src="files.js?v=20261231mappe2"></script>
-  <script src="zip.js?v=20261231mappe2"></script>
-  <script src="pdf.js?v=20261231mappe2"></script>
-  <script src="download.js?v=20261231mappe2"></script>
-  <script src="bench.js?v=20261231mappe2"></script>
-  <script src="overview.js?v=20261231mappe2"></script>
-  <script src="intro.js?v=20261231mappe2"></script>
-  <script src="info-tips.js?v=20261231mappe2"></script>
-  <script src="../js/info.js?v=20261231mappe2"></script>
+  <script src="../js/fonts.js?v=20261231banchi2"></script>
+  <script src="../js/transition.js?v=20261231banchi2"></script>
+  <script src="../js/i18n.js?v=20261231banchi2"></script>
+  <script src="../js/lang.js?v=20261231banchi2"></script>
+  <script src="../js/config.js?v=20261231banchi2"></script>
+  <script src="../js/device.js?v=20261231banchi2"></script>
+  <script src="../js/page.js?v=20261231banchi2"></script>
+  <script src="../js/fan-veil.js?v=20261231banchi2"></script>
+  <script src="../js/round-links.js?v=20261231banchi2"></script>
+  <script src="../js/music.js?v=20261231banchi2"></script>
+  <script src="../js/overlay.js?v=20261231banchi2"></script>
+  <script src="../js/timeline.js?v=20261231banchi2"></script>
+  <script src="../js/steam.js?v=20261231banchi2"></script>
+  <script src="../js/store.js?v=20261231banchi2"></script>
+  <script src="fonts.js?v=20261231banchi2"></script>
+  <script src="pro-render.js?v=20261231banchi2"></script>
+  <script src="render.js?v=20261231banchi2"></script>
+  <script src="view.js?v=20261231banchi2"></script>
+  <script src="editor.js?v=20261231banchi2"></script>
+  <script src="gallery.js?v=20261231banchi2"></script>
+  <script src="files.js?v=20261231banchi2"></script>
+  <script src="zip.js?v=20261231banchi2"></script>
+  <script src="pdf.js?v=20261231banchi2"></script>
+  <script src="download.js?v=20261231banchi2"></script>
+  <script src="bench.js?v=20261231banchi2"></script>
+  <script src="overview.js?v=20261231banchi2"></script>
+  <script src="intro.js?v=20261231banchi2"></script>
+  <script src="info-tips.js?v=20261231banchi2"></script>
+  <script src="../js/info.js?v=20261231banchi2"></script>
 </body>
 </html>

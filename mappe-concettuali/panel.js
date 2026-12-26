@@ -13,31 +13,44 @@
   var flyBtns = Array.prototype.slice.call(page.querySelectorAll("[data-fly]"));
   var styleBtns = Array.prototype.slice.call(page.querySelectorAll("[data-set]"));
 
-  function closeFlys(but) {
-    flyBtns.forEach(function (b) {
-      var fly = document.getElementById(b.getAttribute("data-fly"));
-      if (fly === but) return;
-      fly.hidden = true;
-      b.setAttribute("aria-expanded", "false");
-    });
+  // ---------- le scelte nella colonna di fronte ----------
+  // Si vede il pannello aperto a mano (opened); altrimenti quello dello strumento in mano; con Seleziona, quello di ciò che è scelto
+  var opened = null, shownNow = null, listeners = [];
+  var panels = Array.prototype.slice.call(page.querySelectorAll(".cm__ctx"));
+  function wanted() {
+    if (opened) return opened;
+    if (E.tool === "shape") return "cm-fly-shape";
+    if (E.tool === "line") return "cm-fly-line";
+    if (E.tool !== "select") return null;
+    if (E.ids(E.sel.groups).length) return "cm-fly-group";
+    if (E.sel.edge && E.edge(E.sel.edge)) return "cm-fly-line";
+    return E.selectedNodes().length ? "cm-fly-shape" : null;
   }
-  E.closeFlys = closeFlys;
-  function flyOpen() { return flyBtns.some(function (b) { return b.getAttribute("aria-expanded") === "true"; }); }
-  E.flyOpen = flyOpen;
+  function showPanel() {
+    var id = E.isFull() ? wanted() : null;
+    flyBtns.forEach(function (b) { b.setAttribute("aria-expanded", b.getAttribute("data-fly") === id ? "true" : "false"); });
+    if (id === shownNow) return;
+    shownNow = id;
+    panels.forEach(function (p) { p.hidden = p.id !== id; });
+    listeners.forEach(function (fn) { fn(id); });
+  }
+  E.onPanel = function (fn) { listeners.push(fn); };
+  E.openPanel = function (id) {
+    opened = id;
+    if (id === "cm-fly-text") window.TFS_CM_FONTS.loadAll(); // per vedere le anteprime Aa
+    showPanel();
+  };
+  E.closeFlys = function () { opened = null; showPanel(); };
+  E.flyOpen = function () { return !!opened; };
   flyBtns.forEach(function (b) {
     b.addEventListener("click", function () {
-      var fly = document.getElementById(b.getAttribute("data-fly")), open = fly.hidden;
-      closeFlys(fly);
-      fly.hidden = !open;
-      b.setAttribute("aria-expanded", open ? "true" : "false");
-      if (b.getAttribute("data-fly") === "cm-fly-text") window.TFS_CM_FONTS.loadAll(); // per vedere le anteprime Aa
-      if (b.getAttribute("data-fly") === "cm-fly-line") setTool("line");
-      else if (b.getAttribute("data-fly") === "cm-fly-shape") setTool("shape");
-      // il menu si apre accanto al suo pulsante, senza uscire dallo schermo
-      if (open) {
-        var r = b.getBoundingClientRect(), h = fly.offsetHeight;
-        var five = 5 * E.unit();
-        fly.style.top = Math.max(1, Math.round(Math.min(window.innerHeight - h - five, r.top + r.height / 2 - h / 2) / five)) * five + "px";
+      var id = b.getAttribute("data-fly");
+      if (id === "cm-fly-line" || id === "cm-fly-shape") { opened = null; setTool(id === "cm-fly-line" ? "line" : "shape"); }
+      else {
+        // testo e gruppi lavorano sulla selezione: forma e linea si spengono, resta acceso un solo strumento
+        var next = opened === id ? null : id;
+        if (next && (E.tool === "line" || E.tool === "shape")) setTool("select");
+        E.openPanel(next);
       }
     });
   });
@@ -51,8 +64,9 @@
     b.addEventListener("click", function () {
       if (b.getAttribute("aria-disabled") === "true") return;
       var prop = b.getAttribute("data-set"), v = b.getAttribute("data-value");
-      if (prop === "shape") { E.setShape(v); setTool("shape"); closeFlys(); }
-      else if (prop === "grid") { E.grid = +v; E.saveStyle(); E.redraw(); closeFlys(); }
+      // con delle nuvolette scelte si cambia la loro forma e si resta su Seleziona
+      if (prop === "shape") { var picked = E.tool === "select" && E.selectedNodes().length; E.setShape(v); if (!picked) setTool("shape"); }
+      else if (prop === "grid") { E.grid = +v; E.saveStyle(); E.redraw(); }
       else if (prop === "f") { E.setText("f", v); window.TFS_CM_FONTS.load(v); }
       else if (prop === "b" || prop === "i") E.setText(prop, b.getAttribute("aria-pressed") !== "true");
       else if (prop === "pos" || prop === "always") {
@@ -69,6 +83,7 @@
   });
 
   function setTool(v) {
+    if (v !== E.tool) opened = null;
     E.tool = v;
     refresh();
     E.redraw();
@@ -148,11 +163,37 @@
       if (prop === "pos" || prop === "always") b.disabled = !groups.length;
     });
     sizeBar.set(now.s);
-    var fold = document.getElementById("cm-fold-name");
-    if (fold) fold.textContent = E.t(groups.length && groups.every(function (q) { return q.closed; }) ? "cm.open" : "cm.close");
+    var fold = document.getElementById("cm-fold");
+    fold.setAttribute("aria-label", E.t(groups.length && groups.every(function (q) { return q.closed; }) ? "cm.open" : "cm.close"));
+    showPanel();
+    E.nameBench();
     Array.prototype.forEach.call(E.exBox.children, function (b, i) { b.setAttribute("aria-checked", E.doc.ex === i); });
     E.nameRow(E.exBox);
     help.textContent = !E.isFull() ? E.t("cm.helpView") : E.t(E.tool === "shape" ? "cm.helpShape" : E.tool === "line" ? "cm.helpDrawLine" : E.tool === "move" ? "cm.helpMove" : "cm.helpSelect");
   }
   E.refresh = refresh;
+
+  // dopo un clic il pulsante lascia la tastiera alla lavagna (Tab, Invio, frecce e Spazio valgono subito)
+  page.addEventListener("click", function (e) {
+    var b = e.detail > 0 && e.target.closest(".cm__col button");
+    if (b) b.blur();
+  });
+
+  // ---------- il nome sotto ogni fila del banco: quello del pulsante sotto il mouse, altrimenti di quello scelto ----------
+  var rows = Array.prototype.slice.call(page.querySelectorAll(".cm__col .cm__row"));
+  function nameBench(row, over) {
+    var line = row.nextElementSibling;
+    if (!line || !line.classList.contains("cm__name")) return;
+    var b = over || (row.matches(":hover") && row.querySelector("button:hover"))
+      || row.querySelector('[aria-checked="true"], [data-act^="tool-"][aria-pressed="true"], [data-fly="cm-fly-shape"].is-on, [data-fly="cm-fly-line"].is-on');
+    line.textContent = b ? b.getAttribute("aria-label") || b.title || "" : "";
+  }
+  E.nameBench = function () { rows.forEach(function (row) { nameBench(row); }); };
+  rows.forEach(function (row) {
+    function over(e) { var b = e.target.closest("button"); if (b) nameBench(row, b); }
+    row.addEventListener("mouseover", over);
+    row.addEventListener("focusin", over);
+    row.addEventListener("mouseleave", function () { nameBench(row); });
+    row.addEventListener("focusout", function () { nameBench(row); });
+  });
 })();

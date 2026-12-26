@@ -7,7 +7,7 @@
 
   var D = window.TFS_CM_DRAW;
   var page = document.getElementById("page");
-  var button = document.getElementById("cm-find"), panel = document.getElementById("cm-search");
+  var button = document.getElementById("cm-find");
   var input = document.getElementById("cm-query"), count = document.getElementById("cm-hits");
   var hits = [], at = 0;
   E.found = null; // { kind: "node" | "group" | "edge", id }
@@ -90,24 +90,21 @@
     show();
   }
 
-  function open() {
-    E.closeFlys();
-    panel.hidden = false;
-    button.setAttribute("aria-expanded", "true");
+  // il campo sta nella colonna di fronte (panel.js): quando compare si cerca, quando sparisce si toglie il contorno
+  var isOpen = false;
+  function start() {
     input.focus({ preventScroll: true });
     input.select();
     hits = search(); at = 0;
     show();
   }
-  function close() {
-    if (panel.hidden) return;
-    panel.hidden = true;
-    button.setAttribute("aria-expanded", "false");
-    E.found = null;
-    E.redraw();
-  }
+  E.onPanel(function (id) {
+    isOpen = id === "cm-search";
+    if (isOpen) { window.setTimeout(start, 0); return; }
+    if (E.found) { E.found = null; E.redraw(); }
+  });
+  function open() { if (isOpen) start(); else E.openPanel("cm-search"); }
 
-  button.addEventListener("click", function () { if (panel.hidden) open(); else close(); });
   input.addEventListener("input", function () { hits = search(); at = 0; show(); });
   document.getElementById("cm-find-prev").addEventListener("click", function () { step(-1); });
   document.getElementById("cm-find-next").addEventListener("click", function () { step(1); });
@@ -119,8 +116,6 @@
   document.addEventListener("keydown", function (e) {
     if (!page.classList.contains("is-full")) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") { e.preventDefault(); open(); }
-    else if (e.key === "Escape" && !panel.hidden) { e.stopPropagation(); close(); button.focus({ preventScroll: true }); }
+    else if (e.key === "Escape" && isOpen) { e.stopPropagation(); E.closeFlys(); button.focus({ preventScroll: true }); }
   }, true);
-  // uscendo da Modifica si chiude
-  new MutationObserver(function () { if (!page.classList.contains("is-full")) close(); }).observe(page, { attributes: true, attributeFilter: ["class"] });
 })();

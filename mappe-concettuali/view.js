@@ -32,11 +32,10 @@
   }
   E.bounds = bounds;
   function center() {
-    var r = bounds(), s = size(), u = unit(), full = E.isFull();
+    var r = bounds(), s = size(), u = unit();
     E.view.x = (r.x1 + r.x2) / 2;
     E.view.y = (r.y1 + r.y2) / 2;
-    // nel banco si lascia posto alle due colonne di pulsanti
-    E.view.z = Math.min(1.2, (s.w - (full ? 560 : 80) * u) / u / (r.x2 - r.x1), (s.h - (full ? 180 : 100) * u) / u / (r.y2 - r.y1));
+    E.view.z = Math.min(1.2, (s.w - 80 * u) / u / (r.x2 - r.x1), (s.h - 100 * u) / u / (r.y2 - r.y1));
     E.view.z = Math.max(0.1, E.view.z);
     redraw();
     E.placeEdit();
@@ -203,7 +202,7 @@
     var r = bounds(), s = size(), u = unit(), a = toWorld(0, 0), b = toWorld(s.w, s.h);
     if (r.x1 >= a.x && r.y1 >= a.y && r.x2 <= b.x && r.y2 <= b.y && !(E.drag && E.drag.kind === "mini")) return;
     var w = 230 * u, h = 150 * u, edge = canvas.getBoundingClientRect(), five = 5 * u;
-    var x = Math.round((edge.right - w - 250 * u) / five) * five - edge.left, y = Math.round((edge.bottom - h - 20 * u) / five) * five - edge.top;
+    var x = Math.round((edge.right - w - 20 * u) / five) * five - edge.left, y = Math.round((edge.bottom - h - 20 * u) / five) * five - edge.top;
     var x1 = Math.min(r.x1, a.x), y1 = Math.min(r.y1, a.y), x2 = Math.max(r.x2, b.x), y2 = Math.max(r.y2, b.y);
     var k = Math.min((w - 10) / (x2 - x1), (h - 10) / (y2 - y1));
     var ox = x + (w - (x2 - x1) * k) / 2 - x1 * k, oy = y + (h - (y2 - y1) * k) / 2 - y1 * k;

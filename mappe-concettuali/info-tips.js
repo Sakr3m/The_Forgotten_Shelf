@@ -26,6 +26,7 @@ window.TFS_INFO_TIPS = [
   ['[data-color="bronze"]', "pageBronze"],
   ['[data-color="ivory"]', "pageIvory"],
   ['#cm-side', "mgSide"],
+  ['#cm-side2', "mgSide"],
   ['[data-act="save"]', "mgSave"],
   ['[data-act="png"]', "mgPng"],
   ['[data-act="open"]', "mgOpen"],

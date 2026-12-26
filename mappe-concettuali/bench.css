@@ -1,0 +1,75 @@
+/* Banco di lavoro delle Mappe: come nel Generatore di mappe e nell'Impaginazione manga, strumenti in file in una colonna e
+   scelte dello strumento in mano in quella di fronte. Misure riferite a 1920 px (--v = 1 px a 1920). */
+.cm__col {
+  display: none;
+  position: fixed;
+  top: 27px;
+  bottom: 27px;
+  z-index: 51;
+  width: calc(350 * var(--v));
+  flex-direction: column;
+  justify-content: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  text-align: center;
+  transition: opacity 0.5s ease;
+}
+.cm.is-full .cm__col { display: flex; }
+.cm.is-swapping.is-out .cm__col { opacity: 0; }
+/* 50 px di nero tra la cornice (25 px + 2 di bordo) e le file */
+.cm__col--tools { left: calc(27px + 50 * var(--v)); }
+.cm__col--opts { right: calc(27px + 50 * var(--v)); }
+.cm.is-flipped .cm__col--tools { left: auto; right: calc(27px + 50 * var(--v)); }
+.cm.is-flipped .cm__col--opts { right: auto; left: calc(27px + 50 * var(--v)); }
+.cm__col .cm__sep { margin: 0; flex: none; }
+/* Annulla e Ripeti in alto, Fine, info e scambio in basso: a 50 px di nero dalla cornice, sopra o sotto e di lato */
+.cm__col > .cm__top, .cm__col > .cm__bottom { position: absolute; left: 0; right: 0; }
+.cm__col > .cm__top { top: calc(50 * var(--v)); }
+.cm__col > .cm__bottom { bottom: calc(50 * var(--v)); }
+.cm__top .cm__row, .cm__bottom .cm__row { justify-content: flex-end; }
+.cm.is-flipped .cm__top .cm__row { justify-content: flex-start; }
+.cm__top > .cm__name, .cm__bottom > .cm__name { width: calc(150 * var(--v)); margin-left: auto; }
+.cm.is-flipped .cm__top > .cm__name, .cm.is-flipped .cm__bottom > .cm__name { margin-left: 0; margin-right: auto; }
+.cm__col > .cm__top > .cm__name { margin-bottom: calc(40 * var(--v)); }
+.cm__bottom > .cm__name { margin-top: calc(5 * var(--v)); margin-bottom: calc(25 * var(--v)); }
+.cm__bottom > .cm__name:last-child { position: absolute; right: 0; top: 100%; margin-bottom: 0; }
+.cm.is-flipped .cm__bottom > .cm__name:last-child { right: auto; left: 0; }
+.cm__bottom > .cm__sep { margin-bottom: calc(25 * var(--v)); }
+.cm__row { display: flex; justify-content: center; gap: calc(50 * var(--v)); }
+/* tra una fila e l'altra: 142 di passo, con il nome, la riga sottile e 25 px di nero sotto di lei */
+.cm__col--tools .cm__name { margin-bottom: calc(40 * var(--v)); }
+.cm__col--tools .cm__sep { margin-bottom: calc(25 * var(--v)); }
+/* lati scambiati: le file si specchiano; Annulla resta a sinistra e Ripeti a destra */
+.cm.is-flipped .cm__col .cm__row:not(.cm__row--history):not(.cm__row--fonts):not(.cm__row--arrows) { flex-direction: row-reverse; }
+.cm__name { height: calc(20 * var(--v)); margin: calc(5 * var(--v)) 0 0; font-size: calc(20 * var(--v)); line-height: calc(20 * var(--v)); font-style: italic; color: var(--t-text); white-space: nowrap; }
+.cm__name:lang(ja), .cm__name:lang(zh), .cm__name:lang(ko) { font-style: normal; }
+
+/* le scelte dello strumento in mano, al centro della colonna di fronte */
+.cm__ctxs { display: flex; flex-direction: column; justify-content: center; }
+.cm__ctx { display: flex; flex-direction: column; align-items: center; }
+.cm__ctx[hidden] { display: none; }
+.cm__ctx .cm__opt-title { margin-bottom: calc(15 * var(--v)); }
+.cm__ctx .cm__name { align-self: stretch; margin-bottom: calc(10 * var(--v)); }
+.cm__sub { margin: calc(5 * var(--v)) 0 calc(10 * var(--v)); font-size: calc(20 * var(--v)); line-height: calc(20 * var(--v)); font-style: italic; color: var(--t-bright); white-space: nowrap; }
+.cm__row--fonts { gap: calc(25 * var(--v)); }
+.cm__aa { font-size: calc(25 * var(--v)); line-height: 1; }
+.cm__ctx .sizebar { width: calc(300 * var(--v)); }
+.cm__query { width: calc(300 * var(--v)); height: calc(50 * var(--v)); box-sizing: border-box; padding: 0 calc(15 * var(--v)); font: 700 calc(20 * var(--v)) "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); color: var(--t-bright); background: #000; border: 2px solid var(--t-edge); outline: none; user-select: text; }
+.cm__query:focus { border-color: var(--t-light); }
+.cm__hits { height: calc(30 * var(--v)); margin: calc(10 * var(--v)) 0; font-size: calc(20 * var(--v)); line-height: calc(30 * var(--v)); color: var(--t-text); white-space: nowrap; }
+
+/* resta acceso solo ciò che è scelto; le azioni (duplica, elimina, riordina…) non hanno stato e restano accese */
+.cm__col [aria-pressed="false"]:not(:hover):not(:focus-visible),
+.cm__col [aria-checked="false"]:not(:hover):not(:focus-visible),
+.cm__col [aria-expanded="false"]:not(.is-on):not(:hover):not(:focus-visible) { color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); box-shadow: none; opacity: 1; }
+.cm__col [aria-pressed="false"]:not(:hover):not(:focus-visible) > *,
+.cm__col [aria-checked="false"]:not(:hover):not(:focus-visible) > *,
+.cm__col [aria-expanded="false"]:not(.is-on):not(:hover):not(:focus-visible) > * { opacity: 0.55; }
+/* lo strumento che disegna in mano */
+.cm__col .cm__pal.is-on { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
+/* menu di una scelta senza strumento: solo il bordo chiaro */
+.cm__col .cm__pal[aria-expanded="true"] { color: var(--t-bright); border-color: var(--t-light); }
+.cm__col .cm__pal:disabled,
+.cm__col .cm__pal[aria-disabled="true"] { opacity: 0.25; cursor: default; box-shadow: none; }
+.cm__col #cm-info[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
+.cm__col #cm-info[aria-pressed="true"] > * { opacity: 1; }

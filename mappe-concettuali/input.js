@@ -50,7 +50,6 @@
     if (E.pinch) return;
     var wasEditing = !!E.editing;
     if (E.editing) E.closeEdit(true);
-    E.closeFlys();
     if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
     E.fresh = 0; // toccare la lavagna vuol dire scegliere di proposito
     var p = E.toWorld(at.x, at.y), sc = E.scene();

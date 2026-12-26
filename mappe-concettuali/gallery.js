@@ -132,7 +132,7 @@
       var list = E.ids(E.sel.groups).map(E.group).filter(Boolean);
       if (list.length) E.apply(list, "closed", !list.every(function (q) { return q.closed; }));
     },
-    rename: function () { var id = E.ids(E.sel.groups)[0]; if (id) { E.closeFlys(); E.edit({ group: id }); } },
+    rename: function () { var id = E.ids(E.sel.groups)[0]; if (id) E.edit({ group: id }); },
     tidy: E.tidy,
     center: E.center,
     move: function () { E.panning = !E.panning; canvas.style.cursor = "default"; E.refresh(); },
@@ -153,7 +153,6 @@
       if (b.disabled) return;
       if (b.hasAttribute("data-mode")) return setMode(b.getAttribute("data-mode"));
       var act = b.getAttribute("data-act");
-      if (!b.closest(".cm__fly")) E.closeFlys();
       ACTIONS[act]();
       E.refresh();
     });
