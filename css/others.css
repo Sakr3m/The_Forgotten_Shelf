@@ -118,3 +118,15 @@
     transition: none;
   }
 }
+
+/* Lucchetto davanti ad "Altre sezioni": si capisce che non è una sezione ma la porta chiusa a password. 20 px, a 15 px dalla scritta */
+.menu__lock {
+  width: 1.04167vw;
+  height: 1.04167vw;
+  margin-right: 0.78125vw;
+  vertical-align: -0.15625vw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
