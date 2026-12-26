@@ -1,6 +1,7 @@
-/* Legenda dei pulsanti del menu iniziale: passando il mouse su "Lavori in corso" compare un fumetto che spiega i tre tipi di pulsante
-   (acceso con riflesso = pagina completa, acceso senza riflesso = in costruzione, barrato e spento = in arrivo).
-   Si usa solo nella schermata iniziale (index.html). I testi sono in js/i18n/: legend.full, legend.wip, legend.soon. */
+/* Legenda dei pulsanti del menu iniziale: passando il mouse su "Lavori in corso" compare un fumetto che spiega i due tipi di pulsante
+   (acceso con riflesso = pagina completa, acceso senza riflesso = in costruzione).
+   I pulsanti barrati (pagine in arrivo) si vedono solo con la password (js/others.js), quindi non stanno in legenda.
+   Si usa solo nella schermata iniziale (index.html). I testi sono in js/i18n/: legend.full, legend.wip. */
 
 (function () {
   var label = document.querySelector(".site-footer > p");
@@ -19,7 +20,7 @@
 
   function fill() {
     tip.textContent = "";
-    ["legend.full", "legend.wip", "legend.soon"].forEach(function (key) {
+    ["legend.full", "legend.wip"].forEach(function (key) {
       var line = document.createElement("p");
       line.textContent = t(key);
       tip.appendChild(line);

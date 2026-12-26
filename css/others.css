@@ -1,0 +1,120 @@
+/* "Altre sezioni" (solo home): i pulsanti piccoli delle pagine in arrivo e la finestra della password. Logica in js/others.js.
+   Misure a 1920 di larghezza, multiple di 5 px. */
+
+.menu__buttons {
+  position: relative;
+}
+
+/* Sta sotto i pulsanti grandi senza spostarli: 35 px di stacco, file da 4 (e 3) a 30 px una dall'altra */
+.menu__others {
+  position: absolute;
+  top: calc(100% + 1.82292vw); /* 35 px */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5625vw; /* 30 px */
+  width: max-content;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.menu__others.is-on {
+  opacity: 1;
+}
+
+/* Stessa cornice degli altri, più piccola: 350x50 px, testo 15 px */
+.menu-button.menu-button--small {
+  width: 18.22917vw;
+  height: 2.60417vw;
+  font-size: 0.78125vw;
+}
+
+.pass {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.pass.is-on {
+  opacity: 1;
+}
+
+.pass__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.04167vw; /* 20 px */
+  width: 28.64583vw;  /* 550 px */
+  height: 18.22917vw; /* 350 px */
+  margin: 0;
+  background: #0b0b0e;
+  border: 2px solid rgba(var(--t-main-rgb), 0.85);
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  color: var(--t-text);
+}
+
+.pass__title {
+  margin: 0;
+  font-size: 1.82292vw; /* 35 px */
+  line-height: 2.60417vw;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.pass__input,
+.pass__enter {
+  height: 2.60417vw; /* 50 px */
+  border: 2px solid rgba(var(--t-main-rgb), 0.65);
+  border-radius: 0;
+  background: #000;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.04167vw; /* 20 px */
+  color: var(--t-text);
+  text-align: center;
+}
+
+.pass__input {
+  width: 18.22917vw; /* 350 px */
+  letter-spacing: 0.3em;
+}
+
+.pass__enter {
+  width: 10.41667vw; /* 200 px */
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pass__input:focus,
+.pass__enter:hover,
+.pass__enter:focus-visible {
+  outline: none;
+  border-color: var(--t-light);
+  color: var(--t-bright);
+}
+
+.pass__wrong {
+  height: 1.04167vw; /* 20 px: il posto c'è sempre, così il riquadro non si muove */
+  margin: 0;
+  font-size: 0.78125vw; /* 15 px */
+  line-height: 1.04167vw;
+  color: rgb(200, 80, 72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__others,
+  .pass {
+    transition: none;
+  }
+}
