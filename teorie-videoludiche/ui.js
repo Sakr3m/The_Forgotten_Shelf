@@ -20,6 +20,10 @@
   var genreId = "all"; // "all" = tutti i generi, in un unico elenco
   var gameId = null;
   var theoryIdx = -1;
+  var titles = true; // titoli accanto ai pallini (teorie.json, "titoliVisibili")
+
+  // cosa spiega il pulsante Info in questa pagina (testi in js/i18n/, chiavi info.tv...)
+  window.TFS_INFO_TIPS = [[".tv__star--ext", "tvTwin"], [".tv__star", "tvStar"], [".tv__core", "tvCore"]];
 
   var els = {
     genreBtn: document.getElementById("tv-genre-btn"),
@@ -126,117 +130,142 @@
     return out;
   }
 
-  // Disegno su un foglio virtuale di 620 x 600: le teorie in cerchio attorno al gioco (poche = ben distanziate), i giochi gemelli più fuori, nella stessa direzione
-  var VW = 620, VH = 600, CX = 310, CY = 300;
-  var FIXED = { 1: [-0.7], 2: [-2.44, -0.7], 3: [-1.57, 0.52, 2.62] };
+  // Misure in px a 1920 (riquadro largo 810), sempre a passi di 5. Al centro la grande stella con il titolo; attorno, tutte sullo stesso
+  // cerchio e a distanze uguali, le teorie: le linee partono dall'anello della stella e puntano dritte al suo centro.
+  var VW = 810, CX = 405;
+  var RING = 145;   // anello da cui partono le linee
+  var ORBIT = 250;  // cerchio dei pallini (più stretto solo se la finestra è bassa)
+  var OUT = 390;    // gioco gemello: più fuori, sulla stessa retta
 
-  function layout(game) {
-    var n = game.teorie.length;
-    var stars = game.teorie.map(function (t, k) {
-      var an = FIXED[n] ? FIXED[n][k] : -Math.PI / 2 + k * 2 * Math.PI / n + Math.PI / n;
-      return { k: k, an: an, x: CX + Math.cos(an) * 150 * 1.15, y: CY + Math.sin(an) * 150 };
-    });
-    var ext = {};
-    stars.forEach(function (p) {
-      twinsOf(game, game.teorie[p.k]).slice(0, 3).forEach(function (o, j) {
-        var e = ext[o.game.id] || (ext[o.game.id] = { game: o.game, a: [], links: [] });
-        e.a.push(p.an + (j % 2 ? -0.5 : 0.5));
-        e.links.push(p.k);
-      });
-    });
-    var list = Object.keys(ext).map(function (id) {
-      var e = ext[id], sx = 0, sy = 0;
-      e.a.forEach(function (a) { sx += Math.cos(a); sy += Math.sin(a); });
-      var an = Math.atan2(sy, sx);
-      e.x = CX + Math.cos(an) * 265 * 1.05;
-      e.y = CY + Math.sin(an) * 255;
-      return e;
-    });
-    for (var it = 0; it < 200; it++) {
-      list.forEach(function (a) {
-        list.forEach(function (b) {
-          if (a === b) return;
-          var dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
-          if (d < 110) { a.x += dx / d * 2; a.y += dy / d * 2; }
-        });
-        stars.forEach(function (p) {
-          var dx = a.x - p.x, dy = a.y - p.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
-          if (d < 125) { a.x += dx / d * 2; a.y += dy / d * 2; }
-        });
-        a.x = Math.max(95, Math.min(525, a.x));
-        a.y = Math.max(40, Math.min(555, a.y));
-      });
+  function step5(v) { return Math.round(v / 5) * 5; }
+
+  // la grande stella: quattro punte lunghe, quattro corte, ciascuna metà chiara e metà scura, e il disco con il titolo
+  function coreStar() {
+    function ray(deg, len, half) {
+      return '<g transform="rotate(' + deg + ')"><path class="tv__ray" d="M0 ' + -len + 'L' + -half + ' -80L0 -70Z"/>' +
+        '<path class="tv__ray tv__ray--dark" d="M0 ' + -len + 'L' + half + ' -80L0 -70Z"/></g>';
     }
-    return { stars: stars, ext: list };
+    var rays = "";
+    [45, 135, 225, 315].forEach(function (d) { rays += ray(d, 115, 15); });
+    [0, 90, 180, 270].forEach(function (d) { rays += ray(d, 135, 20); });
+    return '<svg class="tv__core-star" viewBox="-135 -135 270 270" aria-hidden="true">' + rays +
+      '<circle class="tv__disc" r="85"/><circle class="tv__disc-in" r="75"/></svg>';
   }
 
-  function pc(v, total) { return (v / total * 100).toFixed(2) + "%"; }
+  // il titolo si adatta alla stella (non il contrario): scende di 5 px finché sta nel disco
+  function fitName(el, u) {
+    for (var size = 30; size >= 15; size -= 5) {
+      el.style.fontSize = size * u + "px";
+      if (el.scrollWidth <= el.clientWidth + 1 && el.offsetHeight <= 90 * u) break;
+    }
+  }
 
   function renderSky() {
     els.sky.textContent = "";
     var game = gameOf(gameId);
     if (!game || !(game.teorie || []).length) return;
-    var lay = layout(game);
+    var box = els.sky.getBoundingClientRect(), u = box.width / VW;
+    var cy = step5(box.height / u / 2);
+    var orbit = Math.max(200, Math.min(ORBIT, step5(cy - 50)));
+    var n = game.teorie.length;
+
+    // la teoria con un gemello va a destra, così la linea verso l'altro gioco prosegue diritta
+    var twin = -1;
+    game.teorie.forEach(function (t, k) { if (twin < 0 && twinsOf(game, t).length) twin = k; });
+    var start = twin < 0 ? -Math.PI / 2 : -twin * 2 * Math.PI / n;
+
+    function at(an, r) { return { x: step5(CX + Math.cos(an) * r), y: step5(cy + Math.sin(an) * r) }; }
+
     var NS = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "tv__lines");
-    // il disegno usa i pixel veri del riquadro (così le linee finiscono esattamente sulle stelle); se la finestra cambia si ridisegna
-    var box = els.sky.getBoundingClientRect(), sx = box.width / VW, sy = box.height / VH;
     svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
     svg.setAttribute("aria-hidden", "true");
-    function line(cls, x1, y1, x2, y2, delay) {
-      var l = document.createElementNS(NS, "line");
-      l.setAttribute("class", cls);
-      l.setAttribute("pathLength", "1");
-      l.setAttribute("x1", x1 * sx); l.setAttribute("y1", y1 * sy); l.setAttribute("x2", x2 * sx); l.setAttribute("y2", y2 * sy);
-      if (delay && !reduceMotion) l.style.animationDelay = delay + "s";
-      if (reduceMotion) l.style.animation = "none", l.style.strokeDashoffset = "0";
-      svg.appendChild(l);
+    function shape(tag, cls, attrs) {
+      var el = document.createElementNS(NS, tag);
+      el.setAttribute("class", cls);
+      for (var k in attrs) el.setAttribute(k, attrs[k]);
+      svg.appendChild(el);
+      return el;
     }
-    lay.stars.forEach(function (p, i) { line("tv__spoke", CX + Math.cos(p.an) * 80, CY + Math.sin(p.an) * 70, p.x, p.y, i * 0.1); }); // le linee partono dal bordo del nome, non da dietro le lettere
-    lay.ext.forEach(function (e) { e.links.forEach(function (k) { line("tv__link", lay.stars[k].x, lay.stars[k].y, e.x, e.y, 0); }); });
+    function line(cls, an, r1, r2, delay) {
+      var l = shape("line", cls, {
+        pathLength: 1,
+        x1: (CX + Math.cos(an) * r1) * u, y1: (cy + Math.sin(an) * r1) * u,
+        x2: (CX + Math.cos(an) * r2) * u, y2: (cy + Math.sin(an) * r2) * u
+      });
+      if (reduceMotion) l.style.animation = "none", l.style.strokeDashoffset = "0";
+      else l.style.animationDelay = delay + "s";
+    }
+    shape("circle", "tv__ring", { cx: CX * u, cy: cy * u, r: RING * u });
+
+    var stars = game.teorie.map(function (t, k) {
+      var an = start + k * 2 * Math.PI / n;
+      var p = at(an, orbit);
+      p.k = k;
+      p.an = an;
+      line("tv__spoke", an, RING, orbit - 20, k * 0.05);
+      shape("circle", "tv__knot", { cx: (CX + Math.cos(an) * RING) * u, cy: (cy + Math.sin(an) * RING) * u, r: 2.5 * u });
+      return p;
+    });
     els.sky.appendChild(svg);
 
     var core = document.createElement("div");
     core.className = "tv__core";
-    core.style.left = pc(CX, VW);
-    core.style.top = pc(CY, VH);
-    core.innerHTML = '<span class="tv__core-name"></span><span class="tv__core-genre"></span>';
-    core.firstChild.textContent = L(game.nome);
-    core.lastChild.textContent = L((genreOf(game.genere) || {}).nome);
+    core.style.left = CX * u + "px";
+    core.style.top = cy * u + "px";
+    core.innerHTML = coreStar() + '<div class="tv__core-text"><span class="tv__core-name"></span><span class="tv__core-genre"></span></div>';
+    var name = core.querySelector(".tv__core-name");
+    name.textContent = L(game.nome);
+    core.querySelector(".tv__core-genre").textContent = L((genreOf(game.genere) || {}).nome);
     els.sky.appendChild(core);
+    fitName(name, u);
 
-    function star(cls, x, y, title, sub, attrs) {
-      var b = document.createElement("button");
+    function el(tag, cls, parent, text) {
+      var e = document.createElement(tag);
+      e.className = cls;
+      if (text) e.textContent = text;
+      parent.appendChild(e);
+      return e;
+    }
+    function star(cls, p, title, sub, attrs) {
+      var b = el("button", "tv__star " + cls, els.sky);
       b.type = "button";
-      b.className = "tv__star " + cls + (x < CX ? " is-left" : "");
-      b.style.left = pc(x, VW);
-      b.style.top = pc(y, VH);
+      b.style.left = p.x * u + "px";
+      b.style.top = p.y * u + "px";
+      b.setAttribute("aria-label", title);
       for (var k in attrs) b.setAttribute(k, attrs[k]);
-      var t = document.createElement("span");
-      t.className = "tv__star-t";
-      t.textContent = title;
-      var wrap = document.createElement("span");
-      wrap.appendChild(t);
-      if (sub) {
-        var s = document.createElement("span");
-        s.className = "tv__star-s";
-        s.textContent = sub;
-        wrap.appendChild(s);
-      }
-      b.appendChild(document.createElement("i"));
-      b.appendChild(wrap);
-      els.sky.appendChild(b);
+      el("i", "", b);
+      var wrap = el("span", "tv__star-l", b);
+      el("span", "tv__star-t", wrap, title);
+      if (sub) el("span", "tv__star-s", wrap, sub);
       return b;
     }
-    lay.stars.forEach(function (p) {
+
+    stars.forEach(function (p) {
       var t = game.teorie[p.k];
-      star("", p.x, p.y, L(t.titolo), L(t.tema), { "data-theory": p.k });
+      var c = Math.cos(p.an), s = Math.sin(p.an);
+      // la scritta sta sempre verso l'esterno (sotto, per chi ha la linea del gemello che esce di lato)
+      var side = p.k === twin ? "is-under" : Math.abs(c) < 0.35 ? (s < 0 ? "is-over" : "is-under") : c < 0 ? "is-left" : "is-right";
+      var b = star(side + (titles ? "" : " is-mute"), p, L(t.titolo), L(t.tema), { "data-theory": p.k });
+      var medal = el("span", "tv__medal", b);
+      if (t.immagine) {
+        var img = el("img", "", medal);
+        img.alt = "";
+        img.src = t.immagine;
+      } else {
+        el("span", "tv__medal-empty", medal, "\u2726");
+      }
+      el("span", "tv__medal-t", medal, L(t.titolo));
     });
-    lay.ext.forEach(function (e) {
-      var g = genreOf(e.game.genere);
-      star("tv__star--ext", e.x, e.y, L(e.game.nome), L((g || {}).nome), { "data-game": e.game.id });
-    });
+
+    if (twin >= 0) {
+      var others = twinsOf(game, game.teorie[twin]).slice(0, 1);
+      others.forEach(function (o) {
+        line("tv__link", stars[twin].an, orbit + 20, OUT - 20, 0.5);
+        star("tv__star--ext is-under", at(stars[twin].an, OUT), L(o.game.nome), L((genreOf(o.game.genere) || {}).nome), { "data-game": o.game.id });
+      });
+    }
   }
 
   /* ---------- lettura ---------- */
@@ -404,9 +433,12 @@
     .then(function (data) {
       genres = (data && data.generi) || [];
       games = ((data && data.giochi) || []).filter(function (g) { return g.teorie && g.teorie.length; });
+      titles = !data || data.titoliVisibili !== false;
       renderGenres();
       renderList();
       refresh();
+      // il titolo al centro si misura col carattere vero
+      if (document.fonts) document.fonts.ready.then(function () { if (ui.getAttribute("data-state") === "sky") renderSky(); });
     })
     .catch(function () { refresh(); });
 })();

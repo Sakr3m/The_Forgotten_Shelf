@@ -9,6 +9,7 @@ Uso:  python3 tools/build-cjk-fonts.py <cartella con node_modules>
       (serve:  npm install @expo-google-fonts/noto-serif-jp @expo-google-fonts/noto-serif-sc @expo-google-fonts/noto-serif-tc @expo-google-fonts/noto-serif-kr
                pip install fonttools brotli)
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -27,12 +28,26 @@ targets = {
     "ko": ("noto-serif-kr", "NotoSerifKR_600SemiBold.ttf", "tfs-serif-kr-600.woff2"),
 }
 
+# i testi che stanno nei dati e non in js/i18n: titoli delle teorie videoludiche
+def walk(node, lang):
+    if isinstance(node, dict):
+        if isinstance(node.get(lang), str):
+            yield node[lang]
+        for v in node.values():
+            yield from walk(v, lang)
+    elif isinstance(node, list):
+        for v in node:
+            yield from walk(v, lang)
+
+
+theories = json.loads((root / "teorie-videoludiche" / "teorie.json").read_text(encoding="utf-8"))
+
 for key, (pkg, ttf, out) in targets.items():
     block = (root / "js" / "i18n" / f"{key}.js").read_text(encoding="utf-8")
     texts = re.findall(r'"[A-Za-z0-9_.-]+": "((?:[^"\\]|\\.)*)"', block)  # tutti i testi: un carattere mancante esce più grande degli altri
     # anche i nomi brevi delle varianti cinesi (tag in i18n.js), che compaiono accanto ai pallini
     tags = re.findall(r'tag: "([^"]*)"', i18n) if key in ("zh-CN", "zh-TW") else []
-    chars = "".join(sorted({c for t in texts + tags for c in t if ord(c) > 127}))
+    chars = "".join(sorted({c for t in texts + tags + list(walk(theories, key)) for c in t if ord(c) > 127}))
     opts = subset.Options()
     opts.flavor = "woff2"
     opts.layout_features = ["*"]

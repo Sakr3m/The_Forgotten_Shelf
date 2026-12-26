@@ -19,7 +19,7 @@ I testi qui sotto sono quelli originali, non corretti. Le correzioni sono annota
 
 ## Nuove teorie da aggiungere
 
-Solo titoli, da elaborare quando ci lavoriamo.
+I titoli sono già nelle costellazioni (26 dic); i testi e le immagini si fanno quando ci lavoriamo.
 
 **Bloodborne**
 - [ ] La Bambola è un Grande Essere

@@ -1,177 +1,756 @@
 {
-  "_nota": "Qui stanno le teorie. generi: id (nome corto senza spazi) e nome tradotto { \"it\": \"...\", \"en-US\": \"...\" }. giochi: id, genere (id di un genere), nome tradotto e teorie. Ogni teoria: id, titolo e tema tradotti (il tema e' la piccola scritta sotto la stella, es. 'Chi e' il cattivo'), minuti (durata di lettura, facoltativo), testo (il file da aprire, es. testi/ff7-cattivo.json: { \"lingua\": \"it\", \"testi\": { \"it\": [\"...\"], \"en-US\": [...] } }; senza file compare un avviso) e gemella (facoltativo: una parola uguale in tutte le teorie che sono la stessa idea in giochi diversi; da li partono le linee chiare tra un gioco e l'altro). Un gioco senza teorie non compare. Le lingue mancanti ripiegano su en-US.",
-  "generi": [
+ "_nota": "Qui stanno le teorie. generi: id (nome corto senza spazi) e nome tradotto { \"it\": \"...\", \"en-US\": \"...\" }. giochi: id, genere (id di un genere), nome tradotto e teorie. Ogni teoria: id, titolo e tema tradotti (il tema e' la piccola scritta sotto la stella, es. 'Chi e' il cattivo'), minuti (durata di lettura, facoltativo), testo (il file da aprire, es. testi/ff7-cattivo.json: { \"lingua\": \"it\", \"testi\": { \"it\": [\"...\"], \"en-US\": [...] } }; senza file compare un avviso) e gemella (facoltativo: una parola uguale in tutte le teorie che sono la stessa idea in giochi diversi; da li partono le linee chiare tra un gioco e l'altro). Un gioco senza teorie non compare. Le lingue mancanti ripiegano su en-US. Immagine di una teoria: campo facoltativo \"immagine\" (indirizzo), si vede quando il pallino si apre. \"titoliVisibili\": false nasconde i titoli accanto ai pallini.",
+ "generi": [
+  {
+   "id": "jrpg",
+   "nome": {
+    "it": "JRPG",
+    "en-US": "JRPG"
+   }
+  },
+  {
+   "id": "souls",
+   "nome": {
+    "it": "Souls-like",
+    "en-US": "Souls-like"
+   }
+  },
+  {
+   "id": "metroidvania",
+   "nome": {
+    "it": "Metroidvania",
+    "en-US": "Metroidvania"
+   }
+  },
+  {
+   "id": "platform",
+   "nome": {
+    "it": "Platform",
+    "en-US": "Platform"
+   }
+  }
+ ],
+ "giochi": [
+  {
+   "id": "ff8",
+   "genere": "jrpg",
+   "nome": {
+    "it": "Final Fantasy VIII",
+    "en-US": "Final Fantasy VIII"
+   },
+   "teorie": [
     {
-      "id": "jrpg",
-      "nome": {
-        "it": "JRPG",
-        "en-US": "JRPG"
-      }
+     "id": "squall-morto",
+     "titolo": {
+      "it": "Squall È Morto?",
+      "en-US": "Is Squall Dead?",
+      "es": "¿Ha muerto Squall?",
+      "fr": "Squall est-il mort ?",
+      "de": "Ist Squall tot?",
+      "pt": "Squall está morto?",
+      "ru": "Скволл мёртв?",
+      "ja": "スコールは死んだのか？",
+      "zh-CN": "斯科尔已经死了？",
+      "zh-TW": "史克爾已經死了？",
+      "ko": "스콜은 죽었는가?",
+      "pl": "Czy Squall nie żyje?",
+      "tr": "Squall Öldü mü?"
+     }
     },
     {
-      "id": "souls",
-      "nome": {
-        "it": "Souls-like",
-        "en-US": "Souls-like"
-      }
+     "id": "identita-artemisia",
+     "titolo": {
+      "it": "La Vera Identità di Artemisia",
+      "en-US": "Ultimecia's True Identity",
+      "es": "La verdadera identidad de Artemisa",
+      "fr": "La véritable identité d'Ultimecia",
+      "de": "Die wahre Identität von Ultimecia",
+      "pt": "A verdadeira identidade de Ultimecia",
+      "ru": "Истинная личность Ультимеции",
+      "ja": "アルティミシアの正体",
+      "zh-CN": "魔女阿尔缇米西亚的真实身份",
+      "zh-TW": "阿爾提米西亞的真實身分",
+      "ko": "아르티미시아의 진짜 정체",
+      "pl": "Prawdziwa tożsamość Ultimecii",
+      "tr": "Ultimecia'nın Gerçek Kimliği"
+     }
     },
     {
-      "id": "metroidvania",
-      "nome": {
-        "it": "Metroidvania",
-        "en-US": "Metroidvania"
-      }
+     "id": "volto-rinoa",
+     "titolo": {
+      "it": "Il Volto Cancellato di Rinoa",
+      "en-US": "Rinoa's Erased Face",
+      "es": "El rostro borrado de Rinoa",
+      "fr": "Le visage effacé de Linoa",
+      "de": "Rinoas ausgelöschtes Gesicht",
+      "pt": "O rosto apagado de Rinoa",
+      "ru": "Стёртое лицо Риноа",
+      "ja": "消されたリノアの顔",
+      "zh-CN": "莉诺雅被抹去的脸",
+      "zh-TW": "莉諾雅被抹去的臉",
+      "ko": "지워진 리노아의 얼굴",
+      "pl": "Wymazana twarz Rinoi",
+      "tr": "Rinoa'nın Silinen Yüzü"
+     }
     },
     {
-      "id": "platform",
-      "nome": {
-        "it": "Platform",
-        "en-US": "Platform"
-      }
+     "id": "laguna-padre",
+     "titolo": {
+      "it": "Laguna Padre di Squall",
+      "en-US": "Laguna, Squall's Father",
+      "es": "Laguna, el padre de Squall",
+      "fr": "Laguna, le père de Squall",
+      "de": "Laguna, Squalls Vater",
+      "pt": "Laguna, o pai de Squall",
+      "ru": "Лагуна, отец Скволла",
+      "ja": "スコールの父ラグナ",
+      "zh-CN": "拉古纳是斯科尔的父亲",
+      "zh-TW": "拉古那是史克爾的父親",
+      "ko": "스콜의 아버지 라그나",
+      "pl": "Laguna, ojciec Squalla",
+      "tr": "Squall'un Babası Laguna"
+     }
+    },
+    {
+     "id": "griever",
+     "titolo": {
+      "it": "Griever Nasce dalla Mente di Squall",
+      "en-US": "Griever Is Born from Squall's Mind",
+      "es": "Griever nace de la mente de Squall",
+      "fr": "Griever naît de l'esprit de Squall",
+      "de": "Griever entsteht aus Squalls Geist",
+      "pt": "Griever nasce da mente de Squall",
+      "ru": "Гривер рождён разумом Скволла",
+      "ja": "グリーヴァはスコールの心から生まれた",
+      "zh-CN": "格利华诞生于斯科尔的内心",
+      "zh-TW": "格利華誕生於史克爾的內心",
+      "ko": "그리버는 스콜의 마음에서 태어났다",
+      "pl": "Griever rodzi się z umysłu Squalla",
+      "tr": "Griever, Squall'un Zihninden Doğar"
+     }
+    },
+    {
+     "id": "discendenza",
+     "titolo": {
+      "it": "Artemisia Discende da Squall e Rinoa",
+      "en-US": "Ultimecia, Child of Squall and Rinoa's Line",
+      "es": "Artemisa desciende de Squall y Rinoa",
+      "fr": "Ultimecia, descendante de Squall et Linoa",
+      "de": "Ultimecia stammt von Squall und Rinoa ab",
+      "pt": "Ultimecia descende de Squall e Rinoa",
+      "ru": "Ультимеция — потомок Скволла и Риноа",
+      "ja": "アルティミシアは二人の子孫",
+      "zh-CN": "阿尔缇米西亚是两人的后裔",
+      "zh-TW": "阿爾提米西亞是兩人的後裔",
+      "ko": "아르티미시아는 두 사람의 후손",
+      "pl": "Ultimecia, potomkini Squalla i Rinoi",
+      "tr": "Ultimecia, Squall ve Rinoa'nın Soyundan"
+     }
+    },
+    {
+     "id": "ellione",
+     "titolo": {
+      "it": "Artemisia È Ellione",
+      "en-US": "Ultimecia Is Ellone",
+      "es": "Artemisa es Ellone",
+      "fr": "Ultimecia est Ellône",
+      "de": "Ultimecia ist Ellione",
+      "pt": "Ultimecia é Ellone",
+      "ru": "Ультимеция — это Эллона",
+      "ja": "アルティミシアはエルオーネ",
+      "zh-CN": "阿尔缇米西亚就是艾尔奥妮",
+      "zh-TW": "阿爾提米西亞就是艾爾歐妮",
+      "ko": "아르티미시아는 엘오네다",
+      "pl": "Ultimecia to Ellone",
+      "tr": "Ultimecia, Ellone'dur"
+     }
+    },
+    {
+     "id": "ciclo",
+     "titolo": {
+      "it": "Il Ciclo che Non si Spezza",
+      "en-US": "The Unbroken Cycle",
+      "es": "El ciclo que no se rompe",
+      "fr": "Le cycle qui ne se brise pas",
+      "de": "Der unzerbrechliche Kreislauf",
+      "pt": "O ciclo que não se quebra",
+      "ru": "Неразрывный цикл",
+      "ja": "断ち切れない輪廻",
+      "zh-CN": "无法打破的循环",
+      "zh-TW": "無法打破的循環",
+      "ko": "끊어지지 않는 순환",
+      "pl": "Cykl, którego nie da się przerwać",
+      "tr": "Kırılmayan Döngü"
+     }
+    },
+    {
+     "id": "garden-gf",
+     "titolo": {
+      "it": "Il Garden Sapeva dei GF",
+      "en-US": "The Garden Knew About the GFs",
+      "es": "El Jardín lo sabía sobre los G.F.",
+      "fr": "La BGU savait pour les G-Forces",
+      "de": "Der Garden wusste von den G.F.",
+      "pt": "O Garden sabia sobre os GF",
+      "ru": "Сад знал правду о Стражах",
+      "ja": "ガーデンはG.F.の代償を知っていた",
+      "zh-CN": "学园早就知道G.F.的代价",
+      "zh-TW": "學園早就知道G.F.的代價",
+      "ko": "가든은 G.F.의 대가를 알았다",
+      "pl": "Ogród wiedział o GF-ach",
+      "tr": "Garden GF'leri Biliyordu"
+     }
+    },
+    {
+     "id": "caccia-streghe",
+     "titolo": {
+      "it": "Artemisia È Nata dalla Caccia alle Streghe",
+      "en-US": "The Witch Hunt Created Ultimecia",
+      "es": "La caza de brujas creó a Artemisa",
+      "fr": "La chasse aux sorcières a créé Ultimecia",
+      "de": "Die Hexenjagd erschuf Ultimecia",
+      "pt": "A caça às bruxas criou Ultimecia",
+      "ru": "Охота на ведьм создала Ультимецию",
+      "ja": "魔女狩りが生んだアルティミシア",
+      "zh-CN": "猎巫造就了阿尔缇米西亚",
+      "zh-TW": "獵巫造就了阿爾提米西亞",
+      "ko": "마녀사냥이 만든 아르티미시아",
+      "pl": "Ultimecię stworzyło polowanie na czarownice",
+      "tr": "Ultimecia'yı Cadı Avı Yarattı"
+     }
+    },
+    {
+     "id": "hyne",
+     "titolo": {
+      "it": "Hyne Vive Ancora nelle Streghe",
+      "en-US": "Hyne Still Lives in the Sorceresses",
+      "es": "Hyne sigue vivo en las brujas",
+      "fr": "Hyne vit encore dans les sorcières",
+      "de": "Hyne lebt in den Hexen weiter",
+      "pt": "Hyne ainda vive nas bruxas",
+      "ru": "Хайн всё ещё живёт в ведьмах",
+      "ja": "ハインは魔女の中で生きている",
+      "zh-CN": "海因仍活在魔女体内",
+      "zh-TW": "海因仍活在魔女體內",
+      "ko": "하인은 마녀 속에 살아 있다",
+      "pl": "Hyne wciąż żyje w czarownicach",
+      "tr": "Hyne Hâlâ Cadılarda Yaşıyor"
+     }
     }
-  ],
-  "giochi": [
+   ]
+  },
+  {
+   "id": "ff7",
+   "genere": "jrpg",
+   "nome": {
+    "it": "Final Fantasy VII",
+    "en-US": "Final Fantasy VII"
+   },
+   "teorie": [
     {
-      "id": "ff8",
-      "genere": "jrpg",
-      "nome": {
-        "it": "Final Fantasy VIII",
-        "en-US": "Final Fantasy VIII"
-      },
-      "teorie": [
-        {
-          "id": "squall-morto",
-          "titolo": {
-            "it": "Squall È Morto?",
-            "en-US": "Is Squall Dead?"
-          }
-        },
-        {
-          "id": "identita-artemisia",
-          "titolo": {
-            "it": "La Vera Identità di Artemisia",
-            "en-US": "Ultimecia's True Identity"
-          }
-        }
-      ]
+     "id": "lavos-jenova",
+     "titolo": {
+      "it": "L'Ombra di Lavos in Jenova",
+      "en-US": "Lavos's Shadow in Jenova",
+      "es": "La sombra de Lavos en Jénova",
+      "fr": "L'ombre de Lavos en Jenova",
+      "de": "Lavos' Schatten in Jenova",
+      "pt": "A sombra de Lavos em Jenova",
+      "ru": "Тень Лавоса в Дженове",
+      "ja": "ジェノバに潜むラヴォスの影",
+      "zh-CN": "杰诺瓦中的拉沃斯之影",
+      "zh-TW": "傑諾瓦中的拉沃斯之影",
+      "ko": "제노바에 드리운 라보스의 그림자",
+      "pl": "Cień Lavosa w Jenovie",
+      "tr": "Jenova'daki Lavos Gölgesi"
+     },
+     "gemella": "lavos-jenova"
     },
     {
-      "id": "ff7",
-      "genere": "jrpg",
-      "nome": {
-        "it": "Final Fantasy VII",
-        "en-US": "Final Fantasy VII"
-      },
-      "teorie": [
-        {
-          "id": "lavos-jenova",
-          "titolo": {
-            "it": "L'Ombra di Lavos in Jenova",
-            "en-US": "Lavos's Shadow in Jenova"
-          },
-          "gemella": "lavos-jenova"
-        }
-      ]
+     "id": "shinra-ffx",
+     "titolo": {
+      "it": "Shinra e Final Fantasy X",
+      "en-US": "Shinra and Final Fantasy X",
+      "es": "Shinra y Final Fantasy X",
+      "fr": "Shinra et Final Fantasy X",
+      "de": "Shinra und Final Fantasy X",
+      "pt": "Shinra e Final Fantasy X",
+      "ru": "Синра и Final Fantasy X",
+      "ja": "神羅とFFX",
+      "zh-CN": "神罗与《最终幻想X》",
+      "zh-TW": "神羅與《最終幻想X》",
+      "ko": "신라와 파이널 판타지 X",
+      "pl": "Shinra i Final Fantasy X",
+      "tr": "Shinra ve Final Fantasy X"
+     }
     },
     {
-      "id": "expedition33",
-      "genere": "jrpg",
-      "nome": {
-        "it": "Clair Obscur: Expedition 33",
-        "en-US": "Clair Obscur: Expedition 33"
-      },
-      "teorie": [
-        {
-          "id": "bambino",
-          "titolo": {
-            "it": "Chi è quel Bambino?",
-            "en-US": "Who is that Boy?"
-          }
-        },
-        {
-          "id": "regista-collasso",
-          "titolo": {
-            "it": "La Vera Regista del Collasso",
-            "en-US": "The True Director of the Collapse"
-          }
-        }
-      ]
+     "id": "visione-aerith",
+     "titolo": {
+      "it": "Tutto È una Visione di Aerith",
+      "en-US": "It Is All Aerith's Vision",
+      "es": "Todo es una visión de Aerith",
+      "fr": "Tout est une vision d'Aerith",
+      "de": "Alles ist eine Vision von Aerith",
+      "pt": "Tudo é uma visão de Aerith",
+      "ru": "Всё это видение Айрис",
+      "ja": "すべてはエアリスの幻",
+      "zh-CN": "一切都是爱丽丝的幻象",
+      "zh-TW": "一切都是艾莉絲的幻象",
+      "ko": "모든 것은 에어리스의 환상",
+      "pl": "Wszystko to wizja Aerith",
+      "tr": "Her Şey Aerith'in Görüsü"
+     }
     },
     {
-      "id": "chrono-trigger",
-      "genere": "jrpg",
-      "nome": {
-        "it": "Chrono Trigger",
-        "en-US": "Chrono Trigger"
-      },
-      "teorie": [
-        {
-          "id": "lavos-jenova",
-          "titolo": {
-            "it": "L'Ombra di Lavos in Jenova",
-            "en-US": "Lavos's Shadow in Jenova"
-          },
-          "gemella": "lavos-jenova"
-        }
-      ]
-    },
-    {
-      "id": "bloodborne",
-      "genere": "souls",
-      "nome": {
-        "it": "Bloodborne",
-        "en-US": "Bloodborne"
-      },
-      "teorie": [
-        {
-          "id": "sogno",
-          "titolo": {
-            "it": "Un Sogno Senza Fine",
-            "en-US": "A Dream Without End"
-          }
-        }
-      ]
-    },
-    {
-      "id": "hollow-knight",
-      "genere": "metroidvania",
-      "nome": {
-        "it": "Hollow Knight",
-        "en-US": "Hollow Knight"
-      },
-      "teorie": [
-        {
-          "id": "ricettacolo",
-          "titolo": {
-            "it": "L'Unico Ricettacolo Davvero Vuoto",
-            "en-US": "The Only Truly Hollow Vessel"
-          }
-        }
-      ]
-    },
-    {
-      "id": "gris",
-      "genere": "platform",
-      "nome": {
-        "it": "Gris",
-        "en-US": "Gris"
-      },
-      "teorie": [
-        {
-          "id": "lutto",
-          "titolo": {
-            "it": "Il Viaggio Attraverso il Lutto",
-            "en-US": "The Journey Through Grief"
-          }
-        },
-        {
-          "id": "volto",
-          "titolo": {
-            "it": "Il Volto di Pietra",
-            "en-US": "The Face of Stone"
-          }
-        }
-      ]
+     "id": "500-anni",
+     "titolo": {
+      "it": "500 Anni Dopo",
+      "en-US": "500 Years Later",
+      "es": "500 años después",
+      "fr": "500 ans plus tard",
+      "de": "500 Jahre später",
+      "pt": "500 anos depois",
+      "ru": "500 лет спустя",
+      "ja": "500年後",
+      "zh-CN": "500年后",
+      "zh-TW": "500年後",
+      "ko": "500년 후",
+      "pl": "500 lat później",
+      "tr": "500 Yıl Sonra"
+     }
     }
-  ]
+   ]
+  },
+  {
+   "id": "expedition33",
+   "genere": "jrpg",
+   "nome": {
+    "it": "Clair Obscur: Expedition 33",
+    "en-US": "Clair Obscur: Expedition 33"
+   },
+   "teorie": [
+    {
+     "id": "bambino",
+     "titolo": {
+      "it": "Chi è quel Bambino?",
+      "en-US": "Who Is That Boy?",
+      "es": "¿Quién es ese niño?",
+      "fr": "Qui est cet enfant ?",
+      "de": "Wer ist dieser Junge?",
+      "pt": "Quem é aquele menino?",
+      "ru": "Кто этот мальчик?",
+      "ja": "あの少年は誰？",
+      "zh-CN": "那个男孩是谁？",
+      "zh-TW": "那個男孩是誰？",
+      "ko": "그 아이는 누구인가?",
+      "pl": "Kim jest ten chłopiec?",
+      "tr": "O Çocuk Kim?"
+     }
+    },
+    {
+     "id": "regista-collasso",
+     "titolo": {
+      "it": "La Vera Regista del Collasso",
+      "en-US": "The True Director of the Collapse",
+      "es": "La verdadera artífice del Colapso",
+      "fr": "La véritable architecte de la Fracture",
+      "de": "Die wahre Regie des Zusammenbruchs",
+      "pt": "A verdadeira mentora do Colapso",
+      "ru": "Настоящий режиссёр Катастрофы",
+      "ja": "崩壊の真の黒幕",
+      "zh-CN": "崩坏的真正导演",
+      "zh-TW": "崩壞的真正導演",
+      "ko": "붕괴의 진짜 연출자",
+      "pl": "Prawdziwa reżyserka Upadku",
+      "tr": "Çöküşün Asıl Yönetmeni"
+     }
+    },
+    {
+     "id": "maelle-tela",
+     "titolo": {
+      "it": "Maelle Consumata dalla Tela",
+      "en-US": "Maelle, Consumed by the Canvas",
+      "es": "Maelle, consumida por el Lienzo",
+      "fr": "Maelle consumée par la Toile",
+      "de": "Maelle, von der Leinwand verzehrt",
+      "pt": "Maelle consumida pela Tela",
+      "ru": "Маэль, поглощённая Холстом",
+      "ja": "キャンバスに蝕まれるマエル",
+      "zh-CN": "被画布吞噬的玛埃尔",
+      "zh-TW": "被畫布吞噬的瑪埃爾",
+      "ko": "캔버스에 잠식된 마엘",
+      "pl": "Maelle pochłonięta przez Płótno",
+      "tr": "Tuvalin Tükettiği Maelle"
+     }
+    },
+    {
+     "id": "gustave-renoir",
+     "titolo": {
+      "it": "Gustave Dipinto da Renoir",
+      "en-US": "Gustave, Painted by Renoir",
+      "es": "Gustave, pintado por Renoir",
+      "fr": "Gustave, peint par Renoir",
+      "de": "Gustave, von Renoir gemalt",
+      "pt": "Gustave, pintado por Renoir",
+      "ru": "Гюстав, написанный Ренуаром",
+      "ja": "ルノワールが描いたギュスターヴ",
+      "zh-CN": "雷诺阿笔下的古斯塔夫",
+      "zh-TW": "雷諾瓦筆下的古斯塔夫",
+      "ko": "르누아르가 그린 귀스타브",
+      "pl": "Gustave namalowany przez Renoira",
+      "tr": "Renoir'ın Çizdiği Gustave"
+     }
+    },
+    {
+     "id": "scrittori",
+     "titolo": {
+      "it": "L'Incendio e gli Scrittori",
+      "en-US": "The Fire and the Writers",
+      "es": "El incendio y los Escritores",
+      "fr": "L'incendie et les Écrivains",
+      "de": "Der Brand und die Schreiber",
+      "pt": "O incêndio e os Escritores",
+      "ru": "Пожар и Писатели",
+      "ja": "火事と文筆家たち",
+      "zh-CN": "火灾与作家们",
+      "zh-TW": "火災與作家們",
+      "ko": "화재와 작가들",
+      "pl": "Pożar i Pisarze",
+      "tr": "Yangın ve Yazarlar"
+     }
+    },
+    {
+     "id": "lumiere",
+     "titolo": {
+      "it": "Chi Ha Dipinto Lumière?",
+      "en-US": "Who Painted Lumière?",
+      "es": "¿Quién pintó Lumière?",
+      "fr": "Qui a peint Lumière ?",
+      "de": "Wer hat Lumière gemalt?",
+      "pt": "Quem pintou Lumière?",
+      "ru": "Кто написал Люмьер?",
+      "ja": "ルミエールを描いたのは誰？",
+      "zh-CN": "是谁画了卢明？",
+      "zh-TW": "是誰畫了盧明？",
+      "ko": "뤼미에르를 그린 자는 누구인가?",
+      "pl": "Kto namalował Lumière?",
+      "tr": "Lumière'i Kim Çizdi?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chrono-trigger",
+   "genere": "jrpg",
+   "nome": {
+    "it": "Chrono Trigger",
+    "en-US": "Chrono Trigger"
+   },
+   "teorie": [
+    {
+     "id": "lavos-jenova",
+     "titolo": {
+      "it": "L'Ombra di Lavos in Jenova",
+      "en-US": "Lavos's Shadow in Jenova",
+      "es": "La sombra de Lavos en Jénova",
+      "fr": "L'ombre de Lavos en Jenova",
+      "de": "Lavos' Schatten in Jenova",
+      "pt": "A sombra de Lavos em Jenova",
+      "ru": "Тень Лавоса в Дженове",
+      "ja": "ジェノバに潜むラヴォスの影",
+      "zh-CN": "杰诺瓦中的拉沃斯之影",
+      "zh-TW": "傑諾瓦中的拉沃斯之影",
+      "ko": "제노바에 드리운 라보스의 그림자",
+      "pl": "Cień Lavosa w Jenovie",
+      "tr": "Jenova'daki Lavos Gölgesi"
+     },
+     "gemella": "lavos-jenova"
+    }
+   ]
+  },
+  {
+   "id": "bloodborne",
+   "genere": "souls",
+   "nome": {
+    "it": "Bloodborne",
+    "en-US": "Bloodborne"
+   },
+   "teorie": [
+    {
+     "id": "sogno",
+     "titolo": {
+      "it": "Un Sogno Senza Fine",
+      "en-US": "A Dream Without End",
+      "es": "Un sueño sin fin",
+      "fr": "Un rêve sans fin",
+      "de": "Ein Traum ohne Ende",
+      "pt": "Um sonho sem fim",
+      "ru": "Бесконечный сон",
+      "ja": "終わらない夢",
+      "zh-CN": "无尽的梦",
+      "zh-TW": "無盡的夢",
+      "ko": "끝나지 않는 꿈",
+      "pl": "Sen bez końca",
+      "tr": "Sonsuz Bir Rüya"
+     }
+    },
+    {
+     "id": "bambola-essere",
+     "titolo": {
+      "it": "La Bambola è un Grande Essere",
+      "en-US": "The Doll Is a Great One",
+      "es": "La Muñeca es un Grande",
+      "fr": "La Poupée est une Grande Entité",
+      "de": "Die Puppe ist eine Große",
+      "pt": "A Boneca é um Grande",
+      "ru": "Кукла — Великая",
+      "ja": "人形は上位者である",
+      "zh-CN": "人偶是上位者",
+      "zh-TW": "人偶是上位者",
+      "ko": "인형은 위대한 자다",
+      "pl": "Lalka jest jedną z Wielkich",
+      "tr": "Bebek Bir Yüce Varlık"
+     }
+    },
+    {
+     "id": "bambola-maria",
+     "titolo": {
+      "it": "La Bambola e Lady Maria",
+      "en-US": "The Doll and Lady Maria",
+      "es": "La Muñeca y Lady Maria",
+      "fr": "La Poupée et Dame Maria",
+      "de": "Die Puppe und Lady Maria",
+      "pt": "A Boneca e Lady Maria",
+      "ru": "Кукла и леди Мария",
+      "ja": "人形と時計塔のマリア",
+      "zh-CN": "人偶与玛利亚夫人",
+      "zh-TW": "人偶與瑪麗亞女士",
+      "ko": "인형과 레이디 마리아",
+      "pl": "Lalka i Lady Maria",
+      "tr": "Bebek ve Leydi Maria"
+     }
+    },
+    {
+     "id": "oedon",
+     "titolo": {
+      "it": "Oedon, il Padre Senza Corpo",
+      "en-US": "Oedon, the Formless Father",
+      "es": "Oedon, el padre sin cuerpo",
+      "fr": "Oedon, le père sans corps",
+      "de": "Oedon, der körperlose Vater",
+      "pt": "Oedon, o pai sem corpo",
+      "ru": "Эдон, отец без тела",
+      "ja": "姿なきオドンの父性",
+      "zh-CN": "无形之父欧顿",
+      "zh-TW": "無形之父歐頓",
+      "ko": "형체 없는 아버지 오에돈",
+      "pl": "Oedon, ojciec bez ciała",
+      "tr": "Oedon, Bedensiz Baba"
+     }
+    },
+    {
+     "id": "sanguesmunto",
+     "titolo": {
+      "it": "La Caccia al Sanguesmunto",
+      "en-US": "The Hunt for the Vilebloods",
+      "es": "La caza de los Sangrevil",
+      "fr": "La chasse aux Sang-Vil",
+      "de": "Die Jagd auf die Vilebloods",
+      "pt": "A caçada aos Sangue-Vil",
+      "ru": "Охота на нечистокровных",
+      "ja": "穢れた血族狩り",
+      "zh-CN": "污秽血族的狩猎",
+      "zh-TW": "污穢血族的狩獵",
+      "ko": "부정한 피 사냥",
+      "pl": "Polowanie na Plugawą Krew",
+      "tr": "Kirli Kan Avı"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hollow-knight",
+   "genere": "metroidvania",
+   "nome": {
+    "it": "Hollow Knight",
+    "en-US": "Hollow Knight"
+   },
+   "teorie": [
+    {
+     "id": "ricettacolo",
+     "titolo": {
+      "it": "L'Unico Ricettacolo Davvero Vuoto",
+      "en-US": "The Only Truly Hollow Vessel",
+      "es": "El único receptáculo realmente vacío",
+      "fr": "Le seul réceptacle vraiment vide",
+      "de": "Das einzige wirklich leere Gefäß",
+      "pt": "O único receptáculo realmente vazio",
+      "ru": "Единственный по-настоящему пустой сосуд",
+      "ja": "真に空ろな唯一の器",
+      "zh-CN": "唯一真正空洞的容器",
+      "zh-TW": "唯一真正空洞的容器",
+      "ko": "진정으로 텅 빈 유일한 그릇",
+      "pl": "Jedyne naprawdę puste naczynie",
+      "tr": "Gerçekten Boş Olan Tek Kap"
+     }
+    },
+    {
+     "id": "splendore",
+     "titolo": {
+      "it": "Lo Splendore È la Vera Vittima",
+      "en-US": "The Radiance Is the True Victim",
+      "es": "El Destello es la verdadera víctima",
+      "fr": "La Radiance est la vraie victime",
+      "de": "Das Strahlen ist das wahre Opfer",
+      "pt": "A Radiância é a verdadeira vítima",
+      "ru": "Сияние и есть настоящая жертва",
+      "ja": "真の犠牲者はラディアンス",
+      "zh-CN": "辐光才是真正的受害者",
+      "zh-TW": "輻光才是真正的受害者",
+      "ko": "광휘야말로 진짜 희생자",
+      "pl": "Blask jest prawdziwą ofiarą",
+      "tr": "Asıl Kurban Işıltı"
+     }
+    },
+    {
+     "id": "nidosacro",
+     "titolo": {
+      "it": "Nidosacro Non l'Ha Costruito il Re Pallido",
+      "en-US": "The Pale King Did Not Build Hallownest",
+      "es": "El Rey Pálido no construyó Hallownest",
+      "fr": "Le Roi Pâle n'a pas bâti Hallownest",
+      "de": "Der Bleiche König hat Hallownest nicht erbaut",
+      "pt": "O Rei Pálido não construiu Hallownest",
+      "ru": "Халлоунест построил не Бледный Король",
+      "ja": "ハロウネストを築いたのは白の王ではない",
+      "zh-CN": "圣巢并非苍白之王所建",
+      "zh-TW": "聖巢並非蒼白之王所建",
+      "ko": "신성둥지는 창백한 왕이 세우지 않았다",
+      "pl": "Hallownest nie zbudował Blady Król",
+      "tr": "Hallownest'i Solgun Kral Kurmadı"
+     }
+    },
+    {
+     "id": "grimm",
+     "titolo": {
+      "it": "Il Patto di Grimm",
+      "en-US": "Grimm's Pact",
+      "es": "El pacto de Grimm",
+      "fr": "Le pacte de Grimm",
+      "de": "Grimms Pakt",
+      "pt": "O pacto de Grimm",
+      "ru": "Договор Гримма",
+      "ja": "グリムの契約",
+      "zh-CN": "格林的契约",
+      "zh-TW": "格林的契約",
+      "ko": "그림의 계약",
+      "pl": "Pakt Grimma",
+      "tr": "Grimm'in Anlaşması"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gris",
+   "genere": "platform",
+   "nome": {
+    "it": "Gris",
+    "en-US": "Gris"
+   },
+   "teorie": [
+    {
+     "id": "lutto",
+     "titolo": {
+      "it": "Il Viaggio Attraverso il Lutto",
+      "en-US": "The Journey Through Grief",
+      "es": "El viaje a través del duelo",
+      "fr": "Le voyage à travers le deuil",
+      "de": "Die Reise durch die Trauer",
+      "pt": "A jornada pelo luto",
+      "ru": "Путь сквозь скорбь",
+      "ja": "喪失を越える旅",
+      "zh-CN": "穿越哀伤之旅",
+      "zh-TW": "穿越哀傷之旅",
+      "ko": "상실을 지나는 여정",
+      "pl": "Podróż przez żałobę",
+      "tr": "Yasın İçinden Yolculuk"
+     }
+    },
+    {
+     "id": "volto",
+     "titolo": {
+      "it": "Il Volto di Pietra",
+      "en-US": "The Face of Stone",
+      "es": "El rostro de piedra",
+      "fr": "Le visage de pierre",
+      "de": "Das steinerne Gesicht",
+      "pt": "O rosto de pedra",
+      "ru": "Каменный лик",
+      "ja": "石の顔",
+      "zh-CN": "石之面容",
+      "zh-TW": "石之面容",
+      "ko": "돌의 얼굴",
+      "pl": "Kamienna twarz",
+      "tr": "Taş Yüz"
+     }
+    },
+    {
+     "id": "figlia",
+     "titolo": {
+      "it": "A Morire È la Figlia",
+      "en-US": "It Is the Daughter Who Dies",
+      "es": "Quien muere es la hija",
+      "fr": "C'est la fille qui meurt",
+      "de": "Es ist die Tochter, die stirbt",
+      "pt": "Quem morre é a filha",
+      "ru": "Умирает дочь",
+      "ja": "亡くなったのは娘のほう",
+      "zh-CN": "逝去的是女儿",
+      "zh-TW": "逝去的是女兒",
+      "ko": "죽은 것은 딸이다",
+      "pl": "To córka umiera",
+      "tr": "Ölen Kızın Kendisi"
+     }
+    },
+    {
+     "id": "creatura",
+     "titolo": {
+      "it": "La Creatura Nera È Gris Stessa",
+      "en-US": "The Black Creature Is Gris Herself",
+      "es": "La criatura negra es la propia Gris",
+      "fr": "La créature noire est Gris elle-même",
+      "de": "Die schwarze Kreatur ist Gris selbst",
+      "pt": "A criatura negra é a própria Gris",
+      "ru": "Чёрное существо и есть Грис",
+      "ja": "黒い怪物はグリス自身",
+      "zh-CN": "黑色怪物就是格莉丝本人",
+      "zh-TW": "黑色怪物就是格莉絲本人",
+      "ko": "검은 생명체는 그리스 자신이다",
+      "pl": "Czarna istota to sama Gris",
+      "tr": "Siyah Yaratık Gris'in Kendisi"
+     }
+    },
+    {
+     "id": "salita",
+     "titolo": {
+      "it": "La Salita Finale È la Morte",
+      "en-US": "The Final Ascent Is Death",
+      "es": "El ascenso final es la muerte",
+      "fr": "L'ascension finale, c'est la mort",
+      "de": "Der letzte Aufstieg ist der Tod",
+      "pt": "A subida final é a morte",
+      "ru": "Последнее восхождение — это смерть",
+      "ja": "最後の上昇は死を意味する",
+      "zh-CN": "最后的攀升即是死亡",
+      "zh-TW": "最後的攀升即是死亡",
+      "ko": "마지막 상승은 죽음이다",
+      "pl": "Ostatnie wznoszenie to śmierć",
+      "tr": "Son Tırmanış Ölümdür"
+     }
+    }
+   ]
+  }
+ ],
+ "titoliVisibili": true
 }
