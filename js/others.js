@@ -61,6 +61,7 @@
   button.addEventListener("click", function () {
     if (button.getAttribute("aria-expanded") === "true") {
       button.setAttribute("aria-expanded", "false");
+      list.parentNode.classList.remove("has-others");
       listTimer = hide(list);
     } else {
       open();
@@ -80,6 +81,7 @@
     window.clearTimeout(listTimer);
     button.setAttribute("aria-expanded", "true");
     show(list);
+    list.parentNode.classList.add("has-others");
   });
 
   // si chiude anche con Esc o con un clic sul fondo scuro
@@ -93,6 +95,7 @@
     list.hidden = true;
     box.classList.remove("is-on");
     list.classList.remove("is-on");
+    list.parentNode.classList.remove("has-others");
     button.setAttribute("aria-expanded", "false");
   });
 })();

@@ -3,18 +3,25 @@
 
 .menu__buttons {
   position: relative;
+  transition: transform 0.25s ease;
 }
 
-/* Sta sotto i pulsanti grandi senza spostarli: 35 px di stacco, file da 4 (e 3) a 30 px una dall'altra */
+/* A sezioni aperte il menu sale di metà dello spazio che occupano (200 px: 50 + 50 + 50 + 50), così l'insieme resta
+   centrato e anche con la finestra del browser bassa non finisce sopra "Lavori in corso" */
+.menu__buttons.has-others {
+  transform: translateY(-5.20833vw); /* 100 px */
+}
+
+/* Sotto i pulsanti grandi, con gli stessi 50 px di stacco, file da 4 (e 3) */
 .menu__others {
   position: absolute;
-  top: calc(100% + 1.82292vw); /* 35 px */
+  top: calc(100% + 2.60417vw); /* 50 px */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5625vw; /* 30 px */
+  gap: 2.60417vw; /* 50 px */
   width: max-content;
   opacity: 0;
   transition: opacity 0.25s ease;
@@ -113,6 +120,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .menu__buttons,
   .menu__others,
   .pass {
     transition: none;
