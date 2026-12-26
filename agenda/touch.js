@@ -13,7 +13,7 @@
     hidden = false;
     tapped = e.pointerType === "touch";
     if (!tapped) return;
-    hidden = !page.classList.contains("is-finger") && !!e.target.closest(".ag__mv, .ag__rep, .ag__del");
+    hidden = !page.classList.contains("is-finger") && !!e.target.closest(".ag__mv, .ag__when, .ag__rep, .ag__del");
     finger(true);
   }, true);
   document.addEventListener("pointermove", function (e) {

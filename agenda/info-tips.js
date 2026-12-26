@@ -14,7 +14,11 @@ window.TFS_INFO_TIPS = [
   ["#ag-side", "agSide"],                            // freccia che sposta la colonna dello Stile
   ["#ag-z", "agZ"],                                  // modalità zoom
   [".ag__del", "agDel"],                             // X di un promemoria
-  [".ag__mv", "agMove"],                             // sposta a domani
+  [".ag__mv", "agMove"],                             // sposta al giorno dopo
+  [".ag__when", "agWhen"],                           // cambia la fase di un promemoria
+  [".ag__pick", "agPick"],                           // le tre fasi da scegliere
+  [".ag__tm", "agTm"],                               // orario di un promemoria (si corregge sul posto)
+  [".ag__tmin", "agTm"],
   ["#ag-export", "agExport"],                        // salva e ricarica i promemoria
   ["#ag-import", "agImport"],
   [".ag__rep", "agRep"],                             // frecce della ripetizione

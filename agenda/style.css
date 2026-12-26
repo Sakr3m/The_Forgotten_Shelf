@@ -811,7 +811,7 @@ body[data-theme="parchment"] {
   letter-spacing: 1px;
   color: var(--t-light);
 }
-.ag__door--center .ag__tm { font-size: calc(15 * var(--p)); }
+.ag__door--center .ag__tm { margin-top: 0; font-size: calc(15 * var(--p)); }
 
 .ag__grp {
   display: flex;
@@ -1179,7 +1179,7 @@ body[data-theme="parchment"] {
 .ag__rep:focus-visible { outline: none; }
 
 /* ---------- "Sposta a domani" (freccia contro un muretto): compare al passaggio del mouse, solo sui promemoria non fatti ---------- */
-.ag__mv {
+.ag__mv, .ag__when {
   flex: none;
   position: relative;
   width: calc(20 * var(--p));
@@ -1193,13 +1193,13 @@ body[data-theme="parchment"] {
   opacity: 0;
   transition: opacity 0.25s ease, color 0.25s ease;
 }
-.ag__mv svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(20 * var(--p)); height: calc(20 * var(--p)); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.ag__door--side .ag__mv { width: calc(15 * var(--p)); height: calc(19.5 * var(--p)); }
-.ag__door--side .ag__mv svg { width: calc(15 * var(--p)); height: calc(15 * var(--p)); }
-.ag__it:hover .ag__mv, .ag__mv:focus-visible { opacity: 1; }
-.ag__mv:hover { color: var(--t-bright); }
+.ag__mv svg, .ag__when svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(20 * var(--p)); height: calc(20 * var(--p)); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ag__door--side .ag__mv, .ag__door--side .ag__when { width: calc(15 * var(--p)); height: calc(19.5 * var(--p)); }
+.ag__door--side .ag__mv svg, .ag__door--side .ag__when svg { width: calc(15 * var(--p)); height: calc(15 * var(--p)); }
+.ag__it:hover .ag__mv, .ag__mv:focus-visible, .ag__it:hover .ag__when, .ag__when:focus-visible { opacity: 1; }
+.ag__mv:hover, .ag__when:hover { color: var(--t-bright); }
 /* con il dito (touch.js) i tasti del promemoria si vedono sempre */
-.ag.is-finger .ag__it .ag__mv, .ag.is-finger .ag__it .ag__rep, .ag.is-finger .ag__it .ag__del { opacity: 1; }
+.ag.is-finger .ag__it .ag__mv, .ag.is-finger .ag__it .ag__rep, .ag.is-finger .ag__it .ag__del, .ag.is-finger .ag__it .ag__when { opacity: 1; }
 /* accesa: piena e con l'alone (sul pulsante, perché la maschera taglierebbe quello messo sulle frecce) */
 .ag__rep.is-on::before { background: var(--t-bright); }
 .ag__rep.is-on { filter: drop-shadow(0 0 calc(5 * var(--p)) rgba(var(--t-halo-rgb), 0.9)); }
@@ -1208,3 +1208,41 @@ body[data-theme="parchment"] {
 .ag__stage[data-aspect="tfs"] { top: calc(180 * var(--v) + 3.4 * var(--p)); bottom: calc(130 * var(--v) + 3.4 * var(--p)); }
 .ag__stage[data-aspect="niarh"],
 .ag__stage[data-aspect="parch"] { top: calc(180 * var(--v) + 8 * var(--p)); bottom: calc(130 * var(--v) + 8 * var(--p)); }
+
+/* ---------- Correggere orario e fase ---------- */
+.ag__tm[data-tm] { cursor: pointer; }
+.ag__tm[data-tm]:hover, .ag__tm[data-tm]:focus-visible { outline: none; box-shadow: 0 2px 0 var(--t-light); }
+.ag__tmin {
+  flex: none;
+  align-self: flex-start;
+  width: calc(95 * var(--p));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--t-light);
+  border-radius: 0;
+  background: transparent;
+  outline: none;
+  color: var(--t-light);
+  color-scheme: var(--ag-cs);
+  font-family: "EB Garamond", var(--serif);
+  font-size: calc(15 * var(--p));
+}
+.ag__tmin::-webkit-calendar-picker-indicator { opacity: 0.55; cursor: pointer; }
+.ag__door--side .ag__tmin { width: calc(75 * var(--p)); font-size: calc(10 * var(--p)); }
+.ag__pick { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(10 * var(--p)); margin: 0; padding: calc(5 * var(--p)) 0 calc(10 * var(--p)); list-style: none; }
+.ag__pick button {
+  padding: calc(5 * var(--p)) calc(15 * var(--p));
+  border: 2px solid rgba(var(--t-main-rgb), 0.45);
+  border-radius: var(--ag-chk-radius);
+  background: transparent;
+  color: rgba(var(--t-text-rgb), 0.78);
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: calc(15 * var(--p));
+  cursor: pointer;
+}
+.ag__pick button:hover, .ag__pick button:focus-visible { border-color: var(--t-bright); color: var(--t-bright); }
+.ag__pick button[aria-pressed="true"] { border-color: var(--t-bright); color: var(--t-bright); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.6); }
+.ag__it.is-moved { animation: ag-moved 1.2s ease-out; }
+@keyframes ag-moved { from { background: rgba(var(--t-halo-rgb), 0.35); } to { background: transparent; } }

@@ -50,6 +50,8 @@
   .ag__door--side .ag__tm { grid-column: 2; margin-top: 0; }
   .ag__door--side .ag__txt { grid-column: 2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .ag__door--side .ag__mv,
+  .ag__door--side .ag__when,
+  .ag__door--side .ag__pick,
   .ag__door--side .ag__rep,
   .ag__door--side .ag__del { display: none; }
   .ag__door--side .ag__grp { letter-spacing: 0; }

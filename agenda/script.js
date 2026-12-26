@@ -110,7 +110,7 @@
   ];
 
   var PREFS_KEY = "tfs.agenda.prefs";
-  var prefs = { aspect: "base", view: "orari", zoom: "1", flip: false, zm: false };
+  var prefs = { aspect: "base", view: "obiettivi", zoom: "1", flip: false, zm: false };
   var ZOOMS = ["1", "1.33"];
   try {
     var saved = JSON.parse(window.localStorage.getItem(PREFS_KEY) || "null");
@@ -123,7 +123,9 @@
       prefs.flip = saved.flip === true;
       prefs.zm = saved.zm === true;
     }
-  } catch (e) { /* si parte dal bianco, con gli orari */ }
+    // prima visita con la scelta di prima (mai salvata) e promemoria già scritti: si resta nella loro organizzazione, così non "spariscono"
+    else if (data.items.length) prefs.view = viewOf(data.items[data.items.length - 1]);
+  } catch (e) { /* si parte dal bianco, con i soli obiettivi */ }
 
   function savePrefs() {
     try { window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) { /* resta solo per questa visita */ }
@@ -225,6 +227,10 @@
         var tm = document.createElement("span");
         tm.className = "ag__tm";
         tm.textContent = it.time;
+        tm.setAttribute("data-tm", it.id); // un clic e si corregge sul posto
+        tm.setAttribute("role", "button");
+        tm.setAttribute("tabindex", "0");
+        tm.setAttribute("aria-label", t("ag.editTime") + ": " + it.time);
         li.appendChild(tm);
       }
       var txt = document.createElement("span");
@@ -232,7 +238,18 @@
       txt.textContent = it.text;
       txt.setAttribute("data-id", it.id);
       li.appendChild(txt);
-      // "Sposta a domani": solo per quelli non fatti e che non si ripetono
+      // nella vista a fasi: il pulsante che cambia la fase
+      if (prefs.view === "fasce") {
+        var wh = document.createElement("button");
+        wh.type = "button";
+        wh.className = "ag__when";
+        wh.setAttribute("data-when", it.id);
+        wh.setAttribute("aria-label", t("ag.editPart"));
+        wh.setAttribute("aria-expanded", "false");
+        wh.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5h17M7 17.5a5 5 0 0 1 10 0M12 5.5v3M5.5 9.5l2 2M18.5 9.5l-2 2"/></svg>';
+        li.appendChild(wh);
+      }
+      // "Sposta al giorno dopo": solo per quelli non fatti e che non si ripetono
       if (!done && (!it.rep || it.until === it.date)) {
         var mv = document.createElement("button");
         mv.type = "button";
@@ -690,6 +707,89 @@
     el.addEventListener("blur", done);
   }
 
+  // ---------- Correggere orario e fase: il promemoria va subito al suo nuovo posto ----------
+  var pressing = false; // il clic che chiude la modifica deve arrivare a destinazione prima che la lista si ridisegni
+  document.addEventListener("pointerdown", function () { pressing = true; }, true);
+  ["pointerup", "pointercancel"].forEach(function (type) { document.addEventListener(type, function () { pressing = false; }, true); });
+  function afterPress(fn) {
+    if (!pressing) { fn(); return; }
+    document.addEventListener("pointerup", function () { window.setTimeout(fn, 0); }, { once: true });
+  }
+
+  // ridisegna e mette in vista (con un breve lampo) il promemoria spostato
+  function moved(id, role) {
+    render();
+    var chk = doors[role].querySelector('.ag__chk[data-id="' + id + '"]');
+    if (!chk) return;
+    var li = chk.parentNode, ul = li.parentNode;
+    li.classList.add("is-moved");
+    var a = li.getBoundingClientRect(), b = ul.getBoundingClientRect();
+    if (a.top < b.top) ul.scrollTop -= b.top - a.top;
+    else if (a.bottom > b.bottom) ul.scrollTop += a.bottom - b.bottom;
+  }
+
+  function editTime(el, role) {
+    var id = el.getAttribute("data-tm"), it = find(id);
+    if (!it) return;
+    var inp = document.createElement("input");
+    inp.type = "time";
+    inp.className = "ag__tmin";
+    inp.value = it.time;
+    inp.setAttribute("aria-label", t("ag.editTime"));
+    el.parentNode.replaceChild(inp, el);
+    inp.focus();
+    var cancelled = false;
+    inp.addEventListener("keydown", function (e) {
+      e.stopPropagation();
+      if (e.key !== "Enter" && e.key !== "Escape") return;
+      e.preventDefault();
+      cancelled = e.key === "Escape";
+      inp.blur();
+    });
+    inp.addEventListener("blur", function () {
+      var value = inp.value;
+      if (cancelled || !value || value === it.time) { // niente di nuovo: torna la scritta, senza ridisegnare
+        if (inp.parentNode) inp.parentNode.replaceChild(el, inp);
+        return;
+      }
+      it.time = value;
+      it.part = "";
+      save(data);
+      afterPress(function () { moved(id, role); });
+    });
+  }
+
+  function closePick() {
+    Array.prototype.forEach.call(stage.querySelectorAll(".ag__pick"), function (p) { p.parentNode.removeChild(p); });
+    Array.prototype.forEach.call(stage.querySelectorAll(".ag__when"), function (b) { b.setAttribute("aria-expanded", "false"); });
+  }
+  function togglePick(btn) {
+    var open = btn.getAttribute("aria-expanded") === "true";
+    closePick();
+    var it = find(btn.getAttribute("data-when"));
+    if (open || !it) return;
+    btn.setAttribute("aria-expanded", "true");
+    var li = document.createElement("li");
+    li.className = "ag__pick";
+    PARTS.slice(1).forEach(function (pt) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("data-set", pt.id);
+      b.setAttribute("data-for", it.id);
+      b.setAttribute("aria-pressed", partOf(it) === pt.id ? "true" : "false");
+      b.textContent = t(pt.key);
+      li.appendChild(b);
+    });
+    var row = btn.parentNode;
+    row.parentNode.insertBefore(li, row.nextSibling);
+    var a = li.getBoundingClientRect(), box = row.parentNode.getBoundingClientRect();
+    if (a.bottom > box.bottom) row.parentNode.scrollTop += a.bottom - box.bottom;
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".ag__when, .ag__pick")) closePick();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePick(); });
+
   ROLES.forEach(function (role) {
     var el = doors[role];
     var input = el.querySelector(".ag__field");
@@ -735,6 +835,21 @@
         render();
         return;
       }
+      var tm = e.target.closest("[data-tm]");
+      if (tm) { editTime(tm, role); return; }
+      var wh = e.target.closest("[data-when]");
+      if (wh) { togglePick(wh); return; }
+      var set = e.target.closest("[data-set]");
+      if (set) {
+        var p = find(set.getAttribute("data-for"));
+        if (!p) return;
+        e.stopPropagation();
+        if (partOf(p) === set.getAttribute("data-set")) { closePick(); return; }
+        p.part = set.getAttribute("data-set");
+        save(data);
+        moved(p.id, role);
+        return;
+      }
       var txt = e.target.closest(".ag__txt");
       if (txt) { editText(txt); return; }
       var hit = e.target.closest(".ag__chk");
@@ -749,6 +864,13 @@
       }
       save(data);
       render();
+    });
+
+    el.querySelector(".ag__list").addEventListener("keydown", function (e) {
+      var tm = e.target.closest("[data-tm]");
+      if (!tm || (e.key !== "Enter" && e.key !== " ")) return;
+      e.preventDefault();
+      editTime(tm, role);
     });
 
     timeInput.addEventListener("input", function () { timeInput.classList.toggle("is-empty", !timeInput.value); updateAdd(role); });
