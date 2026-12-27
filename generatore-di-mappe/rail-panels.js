@@ -110,7 +110,7 @@
   // ---------- i menu del pannello ----------
   // Nella metà di sopra si aprono verso il basso, in quella di sotto verso l'alto: pallini liberi, due per fila nelle colonne
   // del pannello (15 px di nero tra le file, 50 tra i due).
-  var STEP = 65, GAP = 20; // da un centro all'altro; il nero in più prima delle versioni di un elemento
+  var STEP = 65, GAP = 37; // da un centro all'altro; il nero in più prima delle versioni di un elemento: 25, la riga, 25
   function sheetOf(head) { return head.closest(".mg__level[data-half]"); }
   // mette i pallini al loro posto e dice quale fascia di colonna occupano (lì sotto non deve trasparire niente)
   function lay(wrap, head, level) {
@@ -138,7 +138,15 @@
       });
     }
     place(base, 0, 0);
-    place(petals.filter(function (b) { return b.getAttribute("data-of") && !b.hidden; }), rows, GAP);
+    var shown = petals.filter(function (b) { return b.getAttribute("data-of") && !b.hidden; });
+    place(shown, rows, GAP);
+    // la riga tra le scelte principali e le versioni, larga quanto i due pallini e a 25 px da entrambi
+    var rule = wrap.querySelector(":scope > .mg__rule2") || wrap.appendChild(document.createElement("span"));
+    rule.className = "mg__rule2";
+    rule.hidden = !shown.length;
+    var last = from + (up ? -1 : 1) * (rows - 1) * STEP; // il bordo di sopra dell'ultima fila principale
+    rule.style.setProperty("--x", (page.classList.contains("is-flipped") ? -at : at) - 50);
+    rule.style.setProperty("--y", up ? last - 27 : last + 75);
     wrap.setAttribute("data-sheet", up ? "up" : "down"); // il fumetto Info sta sul singolo pallino (js/info.js)
     var far = (rows + most - 1) * STEP + (most ? GAP : 0); // si conta la versione più lunga: il velo si stende una volta
     var ends = [cy + from * v, cy + (from + (up ? -far : far)) * v].sort(function (a, b) { return a - b; });
