@@ -16,6 +16,7 @@ window.TFS_INFO_TIPS = [
   // il libro
   [".bk__like", "bkLike"],
   [".bk__goto", "bkNextChapter"],
+  [".bk__share", "bkShare"],
   [".bk__open", "bkOpen"],
   [".bk__next", "bkNext"],
   [".bk__close", "bkPrev"],

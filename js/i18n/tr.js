@@ -89,6 +89,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.bkNext": "Sonraki sayfa.",
   "info.bkLike": "Bu bölüm için beğenin. İstersen geri de alabilirsin. Sayı herkesin beğenilerini gösterir.",
   "info.bkNextChapter": "Hikâye sonraki bölümde, onun başlık sayfasından sürüyor.",
+  "info.bkShare": "Kitabı duyurman ve projeye destek olman için bir davet.",
   "info.bkPrev": "Önceki sayfa.",
   "info.bkRear": "Hikâye buradan yeniden açılabilir.",
   "info.bkRibbon": "Nerede olduğunun işareti. Onayla kitaptan çıkabilir.",

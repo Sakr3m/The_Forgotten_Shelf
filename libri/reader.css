@@ -608,6 +608,21 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 /* nell'ultimo capitolo, sulla pagina sua, al centro sta il cerchio: la scritta non lo sposta */
 .bk__finish--page.bk__finish--last .bk__like-name { position: absolute; top: 100%; }
 
+/* invito a condividere e sostenere: 50 px sotto il mi piace, 50 px sopra il capitolo successivo */
+.bk__finish .bk__share { /* due classi: vince su .bk__text p quando sta sotto il testo */
+  margin: 2.08333vw 0 -0.26042vw; /* 40 e -5 px: con l'aria delle righe di testo se ne vedono 50 sopra e 50 sotto */
+  max-width: 18.75vw;    /* 360 px */
+  font-size: 1.04167vw;  /* 20 px */
+  line-height: 1.5625vw;
+  font-style: italic;
+  text-indent: 0;
+  text-align: center;
+  color: var(--ink);
+}
+.bk__finish .bk__share:lang(ja), .bk__finish .bk__share:lang(zh), .bk__finish .bk__share:lang(ko) { font-style: normal; letter-spacing: 0.1em; }
+/* ultimo capitolo su una pagina sua: il cuore resta al centro esatto, l'invito sta 50 px sotto la scritta */
+.bk__finish--page.bk__finish--last .bk__share { position: absolute; top: calc(50% + 5.20833vw); /* 25 di cuore, 35 di scritta, 40 */ left: 0; right: 0; margin: 0; }
+
 .bk__goto {
   gap: 0.52083vw; /* 10 px */
   width: 10.41667vw; /* 200 px */

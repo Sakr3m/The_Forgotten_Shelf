@@ -265,7 +265,13 @@ window.TFS_BOOK = function (o) {
     // dove vanno mi piace e capitolo successivo. Il testo non si tocca: se finisce su una pagina dispari, in quella di
     // fronte; se finisce su una pari, sotto il testo quando sta entro metà pagina, se no da soli nella pagina dopo
     var px = window.innerWidth / 1920;
-    var most = Math.min(room / 2 + 12 * px, room - 240 * px); // metà pagina, e comunque il posto per i pulsanti
+    // il posto che serve sotto il testo si misura sul fine capitolo vero (l'invito è lungo diversamente in ogni lingua)
+    var sample = chapterEnd(false);
+    inner.textContent = "";
+    inner.appendChild(sample);
+    var tail = sample.offsetHeight + parseFloat(getComputedStyle(sample).marginTop);
+    inner.textContent = "";
+    var most = Math.min(room / 2 + 12 * px, room - tail); // metà pagina, e comunque il posto per cuore, invito e pulsante
     endPage = pages.length + pages.length % 2;
     if (pages.length && endPage === pages.length && height(pages[pages.length - 1]) > most) endPage++;
     pages.forEach(function (p) { p.rows = filled(p); }); // per la piuma, una per riga

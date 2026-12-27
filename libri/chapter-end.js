@@ -1,5 +1,5 @@
-/* Fine capitolo del libro: il cuore "Mi piace" tra due righe e, sotto, il capitolo successivo (nell'ultimo capitolo solo
-   il cuore). Dove vanno lo decide reader.js: sotto il testo, o al centro della pagina di fronte.
+/* Fine capitolo del libro: il cuore "Mi piace" tra due righe, sotto l'invito a condividere e sostenere e poi il capitolo successivo (nell'ultimo
+   capitolo niente pulsante). Dove vanno lo decide reader.js: sotto il testo, o al centro della pagina di fronte.
    I mi piace usano lo stesso Worker e la stessa memoria del browser di Racconti brevi: un ID per capitolo, uguale in tutte le lingue. */
 
 window.TFS_CHAPTER_END = function (book) {
@@ -80,6 +80,7 @@ window.TFS_CHAPTER_END = function (book) {
     name.appendChild(el("span", "bk__like-n"));
     like.appendChild(name);
     node.appendChild(like);
+    node.appendChild(el("p", "bk__share", "rb.share")); // invito a condividere e sostenere: sempre in vista, sotto il mi piace
     if (next) {
       var go = el("button", "bk__goto");
       go.type = "button";

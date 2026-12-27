@@ -89,6 +89,7 @@ window.TFS_I18N.strings["ko"] = {
   "info.bkNext": "다음 페이지.",
   "info.bkLike": "이 장에 보내는 좋아요예요. 취소할 수도 있어요. 숫자는 모두의 좋아요를 합친 것이에요.",
   "info.bkNextChapter": "이야기는 다음 장의 속표지에서 이어져요.",
+  "info.bkShare": "책을 알리고 프로젝트를 응원해 달라는 초대입니다.",
   "info.bkPrev": "이전 페이지.",
   "info.bkRear": "여기서 이야기를 다시 펼칠 수 있습니다.",
   "info.bkRibbon": "지금 있는 곳의 표시입니다. 확인 후 책에서 뺄 수 있습니다.",
