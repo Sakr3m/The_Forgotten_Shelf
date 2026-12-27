@@ -107,6 +107,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.bkRemoveYes": "La page est de nouveau libre.",
   "info.bkMarkNo": "Tout reste comme avant.",
   "info.bkTitle": "L’histoire sur l’étagère.",
+  "info.bkChapterOff": "Ce chapitre n’est pas encore disponible.",
   "info.bkSoon": "Une histoire qui n’est pas encore arrivée sur l’étagère.",
   "info.bkColourNote": "Ici, chaque livre a sa propre couleur ; dans les Nouvelles, elle indique le genre.",
   "info.bkChapters": "Chaque chiffre ouvre son chapitre.",

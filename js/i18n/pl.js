@@ -107,6 +107,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.bkRemoveYes": "Strona znów jest bez znaku.",
   "info.bkMarkNo": "Wszystko zostaje po staremu.",
   "info.bkTitle": "Historia na półce.",
+  "info.bkChapterOff": "Ten rozdział nie jest jeszcze dostępny.",
   "info.bkSoon": "Historia, która dopiero trafi na półkę.",
   "info.bkColourNote": "Tutaj każda książka ma własny kolor; w opowiadaniach oznacza on gatunek.",
   "info.bkChapters": "Każda liczba otwiera swój rozdział.",

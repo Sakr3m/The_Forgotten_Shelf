@@ -107,6 +107,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.bkRemoveYes": "The page is free of the mark again.",
   "info.bkMarkNo": "Everything stays as it was.",
   "info.bkTitle": "The story on the shelf.",
+  "info.bkChapterOff": "This chapter isn’t available yet.",
   "info.bkSoon": "A story still on its way to the shelf.",
   "info.bkColourNote": "Here every book has a color of its own; in Short stories it marks the genre instead.",
   "info.bkChapters": "Each number opens its chapter.",

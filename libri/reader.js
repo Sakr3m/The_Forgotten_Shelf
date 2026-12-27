@@ -510,6 +510,7 @@ window.TFS_BOOK = function (o) {
     var mark = myMarks()[keys[0]];
     if (!mark) return;
     if (mark.chapter !== keys[1]) {
+      if (o.closed(mark.chapter)) return; // il segnalibro sta in un capitolo spento per ora
       jump = true;
       o.chapter(mark.chapter);
     } else goToMark();

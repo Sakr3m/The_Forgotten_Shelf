@@ -85,6 +85,7 @@ window.TFS_CHAPTER_END = function (book) {
       var go = el("button", "bk__goto");
       go.type = "button";
       go.setAttribute("data-chapter", next);
+      go.disabled = !!document.querySelector('.bk__option[data-key="' + next + '"][data-off]'); // capitolo spento per ora
       go.appendChild(el("span", "", next));
       var arrow = el("span", "bk__goto-arrow");
       arrow.setAttribute("aria-hidden", "true");

@@ -637,3 +637,6 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__goto:lang(ja), .bk__goto:lang(zh), .bk__goto:lang(ko) { font-style: normal; }
 .bk__goto:hover,
 .bk__goto:focus-visible { color: var(--paper); background: var(--ink); outline: none; }
+.bk__goto:disabled { opacity: 0.35; cursor: default; }
+.bk__goto:disabled:hover { color: var(--ink); background: transparent; }
+.bk__goto:disabled:active { transform: none; }

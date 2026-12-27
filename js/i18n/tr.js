@@ -107,6 +107,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.bkRemoveYes": "Sayfa yeniden işaretsiz kalır.",
   "info.bkMarkNo": "Her şey olduğu gibi kalır.",
   "info.bkTitle": "Raftaki hikâye.",
+  "info.bkChapterOff": "Bu bölüm henüz hazır değil.",
   "info.bkSoon": "Henüz rafa gelmemiş bir hikâye.",
   "info.bkColourNote": "Burada her kitabın kendine ait bir rengi var; kısa öykülerde ise renk türü gösterir.",
   "info.bkChapters": "Her sayı kendi bölümünü açar.",

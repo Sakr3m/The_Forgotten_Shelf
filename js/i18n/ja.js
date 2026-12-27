@@ -107,6 +107,7 @@ window.TFS_I18N.strings["ja"] = {
   "info.bkRemoveYes": "ページからしるしがなくなります。",
   "info.bkMarkNo": "すべてそのままです。",
   "info.bkTitle": "棚に並ぶ物語。",
+  "info.bkChapterOff": "この章はまだ公開されていません。",
   "info.bkSoon": "これから棚に並ぶ物語。",
   "info.bkColourNote": "ここでは本ごとに固有の色があります。短編では色がジャンルを示します。",
   "info.bkChapters": "数字ごとにその章が開きます。",

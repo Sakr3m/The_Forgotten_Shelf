@@ -107,6 +107,7 @@ window.TFS_I18N.strings["it"] = {
   "info.bkRemoveYes": "La pagina torna libera dal segno.",
   "info.bkMarkNo": "Tutto resta com'era.",
   "info.bkTitle": "La storia sullo scaffale.",
+  "info.bkChapterOff": "Questo capitolo non è ancora disponibile.",
   "info.bkSoon": "Una storia che deve ancora arrivare sullo scaffale.",
   "info.bkColourNote": "Qui ogni libro ha un colore tutto suo; nei Racconti brevi, invece, segna il genere.",
   "info.bkChapters": "Ogni numero apre il suo capitolo.",

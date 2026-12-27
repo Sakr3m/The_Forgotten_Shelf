@@ -107,6 +107,7 @@ window.TFS_I18N.strings["ko"] = {
   "info.bkRemoveYes": "페이지에서 표시가 사라집니다.",
   "info.bkMarkNo": "모두 그대로입니다.",
   "info.bkTitle": "책장 위의 이야기.",
+  "info.bkChapterOff": "이 장은 아직 공개되지 않았습니다.",
   "info.bkSoon": "곧 책장에 놓일 이야기.",
   "info.bkColourNote": "여기서는 책마다 고유한 색이 있고, 단편에서는 색이 장르를 뜻합니다.",
   "info.bkChapters": "숫자마다 해당 장이 열립니다.",

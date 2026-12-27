@@ -107,6 +107,7 @@ window.TFS_I18N.strings["es"] = {
   "info.bkRemoveYes": "La página queda libre de la señal.",
   "info.bkMarkNo": "Todo queda como estaba.",
   "info.bkTitle": "La historia en el estante.",
+  "info.bkChapterOff": "Este capítulo aún no está disponible.",
   "info.bkSoon": "Una historia que aún está por llegar al estante.",
   "info.bkColourNote": "Aquí cada libro tiene su propio color; en los Relatos cortos, en cambio, marca el género.",
   "info.bkChapters": "Cada número abre su capítulo.",

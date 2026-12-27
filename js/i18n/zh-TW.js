@@ -107,6 +107,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.bkRemoveYes": "這一頁不再有記號。",
   "info.bkMarkNo": "一切保持原樣。",
   "info.bkTitle": "書架上的故事。",
+  "info.bkChapterOff": "本章尚未開放。",
   "info.bkSoon": "即將上架的故事。",
   "info.bkColourNote": "這裡每本書都有自己的顏色；在短篇故事中，顏色則表示類型。",
   "info.bkChapters": "每個數字打開對應的章節。",

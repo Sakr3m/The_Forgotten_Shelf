@@ -107,6 +107,8 @@
       var soon = opt.hasAttribute("data-soon");
       card.classList.toggle("is-soon", soon);
       Array.prototype.forEach.call(soon ? [] : chapterPicker.menu.querySelectorAll(".bk__option"), function (ch, i) {
+        // capitolo spento per ora: si vede, ma è una scritta e non un pulsante
+        if (ch.hasAttribute("data-off")) { dots.appendChild(make("span", "bk__off bk__off--chapter")).textContent = roman(i + 1); return; }
         var d = make("button", "bk__dot");
         d.type = "button";
         d.setAttribute("role", "radio");
@@ -211,8 +213,9 @@
     // il segnalibro porta a un altro capitolo
     chapter: function (key) {
       var option = chapterPicker.menu.querySelector('[data-key="' + key + '"]');
-      if (option) choose(chapterPicker, option);
+      if (option && !option.hasAttribute("data-off")) choose(chapterPicker, option);
     },
+    closed: function (key) { return !!chapterPicker.menu.querySelector('[data-key="' + key + '"][data-off]'); },
     painted: function () { paintQuotes(); },
     // chiavi di traduzione del libro e del capitolo scelti
     current: function () {

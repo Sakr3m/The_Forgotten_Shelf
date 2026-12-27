@@ -107,6 +107,7 @@ window.TFS_I18N.strings["de"] = {
   "info.bkRemoveYes": "Die Seite ist wieder ohne Zeichen.",
   "info.bkMarkNo": "Alles bleibt, wie es war.",
   "info.bkTitle": "Die Geschichte im Regal.",
+  "info.bkChapterOff": "Dieses Kapitel ist noch nicht verfügbar.",
   "info.bkSoon": "Eine Geschichte, die noch ins Regal kommt.",
   "info.bkColourNote": "Hier hat jedes Buch seine eigene Farbe; bei den Kurzgeschichten zeigt sie das Genre.",
   "info.bkChapters": "Jede Zahl öffnet ihr Kapitel.",

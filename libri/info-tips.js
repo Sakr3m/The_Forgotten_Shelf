@@ -15,6 +15,7 @@ window.TFS_INFO_TIPS = [
   ['.bk__tool[data-tool="centre"]', "bkResetPos"],
   // il libro
   [".bk__like", "bkLike"],
+  [".bk__goto:disabled", "bkChapterOff"],
   [".bk__goto", "bkNextChapter"],
   [".bk__share", "bkShare"],
   [".bk__open", "bkOpen"],
@@ -31,6 +32,7 @@ window.TFS_INFO_TIPS = [
   ["#bk-ask-no", "bkMarkNo"],
   // la lista dei libri
   [".bk__dot", "bkChapters"],
+  [".bk__off--chapter", "bkChapterOff"],
   [".bk__note", "bkColourNote"],
   [".bk__card.is-soon", "bkSoon"],
   [".bk__card", "bkTitle"],
