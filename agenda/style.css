@@ -502,8 +502,8 @@ body[data-theme="parchment"] {
   visibility: hidden;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.ag__size[data-zoom="1"]   { font-size: calc(20 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
-.ag__size[data-zoom="1.33"] { font-size: calc(30 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
+.ag__size[data-zoom="1"]   { font-size: calc(20 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 56.29 * var(--v)), calc(var(--fan) * 32.5 * var(--v))); }
+.ag__size[data-zoom="1.33"] { font-size: calc(30 * var(--v)); transform: translate(calc(var(--fan) * var(--dir) * 56.29 * var(--v)), calc(var(--fan) * -32.5 * var(--v))); }
 .ag__zoom.is-open .ag__size {
   opacity: 1;
   visibility: visible;
