@@ -306,10 +306,10 @@ html:not(.fonts-loading) .mg__r .mg__l {
   border-color: transparent;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
-.mg__opts .mg__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * -45 * var(--v)), calc(var(--fan) * -80 * var(--v))); }
-.mg__opts .mg__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 90 * var(--v)), calc(var(--fan) * 0 * var(--v))); }
-.mg__opts .mg__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 15 * var(--v)), calc(var(--fan) * -90 * var(--v))); }
-.mg__opts .mg__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 70 * var(--v)), calc(var(--fan) * -60 * var(--v))); }
+.mg__opts .mg__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 5 * var(--v)), calc(var(--fan) * -65 * var(--v))); }
+.mg__opts .mg__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 5 * var(--v)), calc(var(--fan) * 65 * var(--v))); }
+.mg__opts .mg__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
+.mg__opts .mg__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
 .mg__opts .mg__color[aria-checked="false"] { opacity: 0.8; }
 .mg__opts .mg__color:hover,
 .mg__opts .mg__color:focus-visible { border-color: #ffffff; opacity: 1; }
@@ -630,10 +630,10 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__artfan.is-open .mg__pal[aria-pressed="true"], .mg__artfan.is-open .mg__pal:hover, .mg__artfan.is-open .mg__pal:focus-visible { opacity: 1; border-color: #ffffff; }
 .mg__artfan:not(.is-open) .mg__pal { pointer-events: none; }
 .mg__artfan .mg__lbl { display: none; }
-.mg__artfan [data-pick="painted"] { transform: translate(calc(var(--fan) * var(--dir) * 90 * var(--v)), calc(var(--fan) * 0 * var(--v))); }
-.mg__artfan [data-pick="water"] { transform: translate(calc(var(--fan) * var(--dir) * 70 * var(--v)), calc(var(--fan) * -60 * var(--v))); }
-.mg__artfan [data-pick="atlas"] { transform: translate(calc(var(--fan) * var(--dir) * 15 * var(--v)), calc(var(--fan) * -90 * var(--v))); }
-.mg__artfan [data-pick="engrave"] { transform: translate(calc(var(--fan) * var(--dir) * -45 * var(--v)), calc(var(--fan) * -80 * var(--v))); }
+.mg__artfan [data-pick="painted"] { transform: translate(calc(var(--fan) * var(--dir) * 5 * var(--v)), calc(var(--fan) * -65 * var(--v))); }
+.mg__artfan [data-pick="water"] { transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
+.mg__artfan [data-pick="atlas"] { transform: translate(calc(var(--fan) * var(--dir) * 55 * var(--v)), calc(var(--fan) * 30 * var(--v))); }
+.mg__artfan [data-pick="engrave"] { transform: translate(calc(var(--fan) * var(--dir) * 5 * var(--v)), calc(var(--fan) * 65 * var(--v))); }
 #mg-t-style { transition: opacity 0.25s ease; }
 #mg-t-style.is-back { opacity: 0.15; }
 /* tra il pallino e il ventaglio un appoggio invisibile: il mouse può attraversare il vuoto senza che si richiuda */
@@ -713,6 +713,3 @@ html:not(.fonts-loading) .mg__r .mg__l {
 
 /* Tipologia (e il ventaglio di "A colori"): tondi tutti uguali, 30 px come quelli dei colori al banco di lavoro */
 .mg__pals[data-opt="style"] .mg__pal svg, .mg__artfan .mg__pal svg { width: calc(30 * var(--v)); height: calc(30 * var(--v)); }
-
-/* il ventaglio che sale fin sotto Annulla e Ripeti deve stare sopra il loro binario, se no il petalo in cima non si clicca */
-.mg__rail:has(.mg__bwrap.is-open) { z-index: 52; }

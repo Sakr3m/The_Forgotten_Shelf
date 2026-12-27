@@ -9,6 +9,7 @@
   var panel = document.getElementById("mg-panel");
   var levels = Array.prototype.slice.call(panel.querySelectorAll(".mg__level"));
   var GROUNDS = ["meadow", "woodland", "snow", "sand", "beach", "arid"];
+  var THREE = [[35, 55], [65, 0], [35, -55]]; // l'arco dei ventagli da tre: il primo, il più semplice, in basso
   var SHAPE_ICONS = {
     land: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l5-5 8 2 3 7-6 7-8-2zM12 9v6M9 12h6"/></svg>',
     sea: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 4-3 6 0s3 3 6 0 3-3 6 0M3 15c3-3 4-3 6 0s3 3 6 0 3-3 6 0"/></svg>'
@@ -106,39 +107,14 @@
   });
 
   // ---------- il bioma: un pallino che apre a ventaglio le colorazioni (terra nuova, terra dipinta, acqua dipinta) ----------
-  /* Dove si fermano i petali (px a 1920): un arco che parte di fianco al pallino, verso la mappa, e sale. Sotto il pallino non
-     ne va nessuno: lì c'è il nome dell'opzione. Il primo (il più semplice) è quello in basso; con tanti petali si va su due giri */
-  function arc(count, r, to) {
-    var out = [];
-    for (var i = 0; i < count; i++) {
-      var a = (count === 1 ? 0 : to * i / (count - 1)) * Math.PI / 180;
-      out.push([Math.round(Math.cos(a) * r / 5) * 5, -Math.round(Math.sin(a) * r / 5) * 5]);
-    }
-    return out;
-  }
-  function spots(n) {
-    if (n <= 3) return arc(n, 65, n === 2 ? 60 : 110);
-    if (n === 4) return arc(4, 90, 120);
-    if (n === 5) return arc(5, 115, 120);
-    if (n === 6) return arc(6, 135, 120);
-    if (n === 7) return arc(7, 160, 120);
-    return arc(4, 90, 120).concat(arc(n - 4, 150, 120));
-  }
+  // dove si fermano i petali (px a 1920), dall'alto in basso; x cresce verso la mappa. Come in Racconti brevi e Libri il primo
+  // giro sta a 65 px dal centro (15 di nero); con più petali si allarga quanto basta perché non si tocchino
+  var SPOTS = { 5: [[-15, 65], [40, 50], [65, 0], [40, -50], [-15, -65]], 6: [[-25, 70], [30, 70], [70, 30], [70, -30], [30, -70], [-25, -70]], // dal basso in su
+    10: [[45, -115], [-45, -45], [95, -85], [5, -65], [120, -30], [120, 30], [55, -30], [95, 85], [55, 30], [45, 115]] };
+  // qui il giro di sempre coprirebbe il nome scritto sotto i pallini: stessi posti ravvicinati, spostati di un passo verso l'alto
+  var CLEAR = { "mg-biome-ground": [[30, 70], [70, 30], [70, -30], [30, -70], [-25, -70], [-70, -30]],
+    "mg-biome-water": [[40, 50], [65, 0], [40, -50], [-15, -65], [-60, -30]] };
   function opens(wrap, head, petals) {
-    // le versioni di un elemento (data-of) fanno un secondo giro, 60 px più largo degli elementi; se ne vede una famiglia alla volta
-    var families = {};
-    petals.forEach(function (b) {
-      var of = b.getAttribute("data-of") || "";
-      (families[of] = families[of] || []).push(b);
-    });
-    var inner = petals.length ? Math.max.apply(null, spots((families[""] || []).length || 1).map(function (q) { return q[0]; })) : 0;
-    Object.keys(families).forEach(function (of) {
-      var at = of ? arc(families[of].length, inner + 60, 120) : spots(families[of].length);
-      families[of].forEach(function (b, i) {
-        b.style.setProperty("--x", at[i][0]);
-        b.style.setProperty("--y", at[i][1]);
-      });
-    });
     function fan(v) {
       if (v) {
         document.dispatchEvent(new CustomEvent("mg:fan", { detail: wrap }));
@@ -169,7 +145,10 @@
     head.setAttribute("aria-expanded", "false");
     level.insertBefore(wrap, before);
     petals.forEach(function (b, i) {
+      var at = (CLEAR[id] || SPOTS[petals.length])[i];
       b.classList.add("mg__petal");
+      b.style.setProperty("--x", at[0]);
+      b.style.setProperty("--y", at[1]);
       wrap.appendChild(b);
     });
 
@@ -208,7 +187,10 @@
     head.setAttribute("aria-expanded", "false");
     head.appendChild(icon.content);
     petals.forEach(function (b, i) {
+      var at = THREE[i];
       b.classList.add("mg__petal");
+      b.style.setProperty("--x", at[0]);
+      b.style.setProperty("--y", at[1]);
       wrap.appendChild(b);
     });
     head.addEventListener("click", function () { takeLine(t); });
@@ -325,7 +307,10 @@
       b.addEventListener("click", function () { E.opts().v_bridge = b.getAttribute("data-kind"); });
     });
     if (t === "river") petals.forEach(function (b, i) { // tre versioni: stesso arco degli altri ventagli da tre
+      var at = THREE[i];
       b.classList.add("mg__petal");
+      b.style.setProperty("--x", at[0]);
+      b.style.setProperty("--y", at[1]);
     });
     head.addEventListener("click", function () { takeLine(t); });
     opens(wrap, head, petals);

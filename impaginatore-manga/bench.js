@@ -192,30 +192,34 @@
   document.addEventListener("tfs:lang", paint);
 
   // ---------- ventagli ----------
-  // arco dal pallino verso l'alto (sotto c'è il nome dell'opzione): raggio secondo il numero di petali, tanti su due giri
+  // raggio e angoli secondo il numero di petali: pochi stanno vicini, tanti su due giri
   function places(n) {
-    function arc(count, r, to) {
+    function arc(count, r, from, to) {
       var out = [];
       for (var i = 0; i < count; i++) {
-        var a = (count === 1 ? 0 : to * (count - 1 - i) / (count - 1)) * Math.PI / 180;
-        out.push([Math.round(Math.cos(a) * r / 5) * 5, -Math.round(Math.sin(a) * r / 5) * 5]);
+        var a = (count === 1 ? 0 : from + (to - from) * i / (count - 1)) * Math.PI / 180;
+        out.push([Math.round(Math.cos(a) * r / 5) * 5, Math.round(Math.sin(a) * r / 5) * 5]);
       }
       return out;
     }
-    if (n <= 3) return arc(n, 65, n === 2 ? 60 : 110);
-    if (n === 4) return arc(4, 90, 120);
-    if (n === 5) return arc(5, 115, 120);
-    if (n === 6) return arc(6, 135, 120);
-    if (n === 7) return arc(7, 160, 120);
-    if (n === 8) return arc(3, 70, 120).concat(arc(5, 135, 120));
-    return arc(5, 115, 120).concat(arc(n - 5, 175, 120));
+    if (n === 2) return arc(2, 65, -28, 28);
+    if (n === 3) return arc(3, 65, -56, 56);
+    if (n === 4) return arc(4, 80, -68, 68);
+    if (n === 5) return arc(5, 100, -75, 75);
+    if (n === 6) return arc(6, 120, -75, 75);
+    if (n === 7) return arc(7, 140, -75, 75);
+    if (n === 8) return arc(3, 70, -55, 55).concat(arc(5, 135, -60, 60));
+    return arc(5, 80, -90, 90).concat(arc(n - 5, 145, -90, 90));
   }
+  // dove l'arco coprirebbe il nome scritto sotto i pallini, i petali salgono (stessa distanza dal pallino)
+  var CLEAR = { "im-f-steady": [[-55, -55], [0, -80], [55, -55], [80, 0]], "im-f-mind": [[-30, -75], [30, -75], [75, -30], [75, 30]],
+    "im-f-cap": [[35, -55], [65, 0]] };
   function open(f, v) {
     var head = f.firstElementChild;
     if (v) {
       all(".im__fanw.is-open").forEach(function (o) { if (o !== f) open(o, false); });
       var side = head.getBoundingClientRect().left < window.innerWidth / 2 ? 1 : -1;
-      var petals = all(".im__petal", f), at = places(petals.length), top = head.getBoundingClientRect().top;
+      var petals = all(".im__petal", f), at = CLEAR[head.id] || places(petals.length), top = head.getBoundingClientRect().top;
       var unit = window.innerWidth / 1920;
       var down = Math.max(0, Math.ceil((25 * unit - (top + Math.min.apply(null, at.map(function (q) { return q[1]; })) * unit)) / unit / 5) * 5);
       petals.forEach(function (b, i) {
