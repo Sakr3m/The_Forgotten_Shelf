@@ -475,7 +475,7 @@ window.TFS_I18N.strings["de"] = {
   "mm.tpl.action": "Action",
   "mm.tpl.strip": "Drei Spalten",
   "mg.note": "Die Karte bleibt auf deinem Gerät und wird nie an die Seite gesendet.",
-  "mg.noteUse": "Die Karten dürfen auch kommerziell genutzt werden. Wenn du magst, teile und unterstütze das Projekt.",
+  "mg.noteUse": "Du darfst die Karten auch kommerziell nutzen. Wenn du magst, teile und unterstütze das Projekt.",
   "info.mgNote": "Was bei dir bleibt und was du mit den Karten machen kannst.",
   "mg.generate": "Erzeugen",
   "mg.shape": "Rahmen",

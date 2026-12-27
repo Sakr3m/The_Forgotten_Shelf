@@ -475,7 +475,7 @@ window.TFS_I18N.strings["pl"] = {
   "mm.tpl.action": "Akcja",
   "mm.tpl.strip": "Trzy kolumny",
   "mg.note": "Mapa zostaje na twoim urządzeniu i nigdy nie trafia na stronę.",
-  "mg.noteUse": "Map można używać także w celach komercyjnych. Jeśli chcesz, udostępnij i wesprzyj projekt.",
+  "mg.noteUse": "Map możesz używać także w celach komercyjnych. Jeśli chcesz, udostępnij i wesprzyj projekt.",
   "info.mgNote": "Co zostaje u ciebie i co możesz robić z mapami.",
   "mg.generate": "Generuj",
   "mg.shape": "Ramka",

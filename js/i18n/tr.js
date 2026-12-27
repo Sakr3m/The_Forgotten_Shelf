@@ -475,7 +475,7 @@ window.TFS_I18N.strings["tr"] = {
   "mm.tpl.action": "Aksiyon",
   "mm.tpl.strip": "Üç sütun",
   "mg.note": "Harita cihazınızda kalır ve siteye asla gönderilmez.",
-  "mg.noteUse": "Haritalar ticari amaçla da kullanılabilir. İsterseniz projeyi paylaşın ve destekleyin.",
+  "mg.noteUse": "Haritaları ticari amaçla da kullanabilirsin. İstersen projeyi paylaş ve destekle.",
   "info.mgNote": "Sizde kalanlar ve haritalarla yapabilecekleriniz.",
   "mg.generate": "Üret",
   "mg.shape": "Çerçeve",
