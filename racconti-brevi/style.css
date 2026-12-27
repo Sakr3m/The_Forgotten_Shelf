@@ -36,8 +36,8 @@
 .rb__hint-box {
   position: absolute;
   top: 100%;
-  left: 0;
-  right: 0;
+  left: -3.125vw; /* 60 px per lato: ci sta anche la frase più lunga (francese), che così resta centrata */
+  right: -3.125vw;
   margin-top: -0.57292vw; /* -11 px dal riquadro della firma: "Clicca per entrare" sta 50 px sotto la parte più bassa del logo, in tutte le pagine */
   display: flex;
   justify-content: center;

@@ -3,6 +3,7 @@
 window.TFS_I18N.strings["es-419"] = {
   "mg.noteUse": "También puedes usar los mapas con fines comerciales. Si quieres, comparte y apoya el proyecto.",
   "rb.share": "Si esta historia te dejó algo, compártela y apoya el proyecto.",
+  "rb.hint": "Haz clic o presiona Enter para ingresar",
   "info.bkColourNote": "Aquí cada libro tiene su propio color; en los Cuentos cortos, en cambio, marca el género.",
   "rb.desc.breathlessWords": "Un simple «te amo».",
   "home.hint": "Haz clic para ingresar",
