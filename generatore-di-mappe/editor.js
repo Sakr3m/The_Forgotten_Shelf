@@ -1234,7 +1234,8 @@
     if (!editing || !world || drag) return;
     if (e.pointerType === "touch" && Date.now() - penSeen < 1500) return;
     var rubber = e.button === 5 || !!(e.buttons & 32); // il pennino girato dalla parte della gomma
-    var hand = e.button === 1 || e.button === 2;       // tasto del pennino, tasto destro o rotella premuta: si sposta la mappa
+    // tasto del pennino, tasto destro, rotella premuta o Ctrl + clic: si sposta la mappa, senza lasciare lo strumento
+    var hand = e.button === 1 || e.button === 2 || (e.button === 0 && (e.ctrlKey || e.metaKey));
     if (e.button !== 0 && !rubber && !hand) return;
     e.preventDefault();
     var tool = hand ? "move" : rubber ? "erase" : M.toolOff ? "move" : opts.tool; // toolOff: strumento spento (rail-panels.js)
@@ -1336,9 +1337,16 @@
   canvas.addEventListener("pointerup", end);
   canvas.addEventListener("pointercancel", end);
   canvas.addEventListener("contextmenu", function (e) { if (editing) e.preventDefault(); });
+  // con Ctrl (Cmd) tenuto premuto il puntatore diventa la manina: si sposta, non si disegna
+  function handy(on) { canvas.classList.toggle("is-hand", on); }
+  ["keydown", "keyup", "pointermove", "pointerdown"].forEach(function (type) {
+    document.addEventListener(type, function (e) { handy(editing && (e.ctrlKey || e.metaKey)); });
+  });
+  window.addEventListener("blur", function () { handy(false); });
   canvas.addEventListener("wheel", function (e) { // rotella: ingrandisce dove sta il mouse
     if (!editing) return;
     e.preventDefault();
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // quella è per le barre (bars.js)
     var p = point(e), z = Math.max(1, Math.min(5, view.z * (e.deltaY < 0 ? 1.2 : 1 / 1.2)));
     view.x = p.x - (p.x - view.x) * view.z / z;
     view.y = p.y - (p.y - view.y) * view.z / z;

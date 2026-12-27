@@ -201,6 +201,10 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-editing .mg__canvas[data-tool="move"] { cursor: grab; }
 .mg.is-editing .mg__canvas[data-tool="move"]:active { cursor: grabbing; }
 .mg.is-editing .mg__canvas[data-tool="name"] { cursor: text; }
+/* Ctrl tenuto premuto: si sposta la mappa, il cerchio del pennello sparisce */
+.mg.is-editing .mg__canvas.is-hand.is-hand { cursor: grab; }
+.mg.is-editing .mg__canvas.is-hand.is-hand:active { cursor: grabbing; }
+.mg__canvas.is-hand ~ .mg__ring { display: none; }
 
 .mg__namebox {
   position: absolute;

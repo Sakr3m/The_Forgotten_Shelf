@@ -136,7 +136,7 @@
   function down(e, p) {
     if (drag) return;
     prune();
-    var hit = at(p), add = e.shiftKey || e.ctrlKey || e.metaKey;
+    var hit = at(p), add = e.shiftKey; // Ctrl + clic sposta la mappa (editor.js)
     canvas.setPointerCapture(e.pointerId);
     if (!hit) {
       if (!add) chosen = [];

@@ -51,6 +51,23 @@
       bar.setAttribute("aria-valuetext", said);
     });
   }
+  // la rotellina: con Ctrl (Cmd) muove la barra della grandezza, con Maiusc quella della densità o del colore
+  var turned = 0;
+  window.addEventListener("wheel", function (e) {
+    var ctrl = e.ctrlKey || e.metaKey;
+    if (!E.editing() || !(ctrl || e.shiftKey)) return;
+    e.preventDefault(); // niente zoom o scorrimento del browser
+    turned += (e.deltaY || e.deltaX) * (e.deltaMode ? 40 : 1); // con Maiusc certi browser passano lo scatto su X
+    if (Math.abs(turned) < 40) return; // i trackpad mandano tanti scatti piccoli
+    var up = turned < 0 ? 1 : -1;
+    turned = 0;
+    var bar = document.querySelector("#mg-panel .mg__bars.is-shown " + (ctrl ? "[data-size]" : ":is([data-density], [data-color])"));
+    if (!bar || off(bar)) return;
+    var next = Math.max(+bar.min || 0, Math.min(+bar.max, +bar.value + up));
+    if (next === +bar.value) return;
+    bar.value = String(next);
+    bar.dispatchEvent(new Event("input", { bubbles: true }));
+  }, { passive: false, capture: true });
   M.docked.push(paint);
   if (E.world()) paint();
 })();
