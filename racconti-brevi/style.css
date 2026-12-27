@@ -583,7 +583,7 @@
 .rb__like[aria-pressed="true"] svg { fill: #d0353c; stroke: #d0353c; }
 
 .rb__like-name {
-  margin-top: 0.26042vw; /* 5 px */
+  margin-top: 0.36458vw; /* 7 px: 15 px di nero tra il pallino e le lettere */
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-size: 1.04167vw; /* 20 px, come le scritte sotto le opzioni */
   line-height: 1.5625vw;
