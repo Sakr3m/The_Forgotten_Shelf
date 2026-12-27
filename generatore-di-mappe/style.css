@@ -681,6 +681,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__level .mg__cap { direction: ltr; }
 /* il bioma: cinque pallini a ventaglio che escono dal suo, verso la mappa */
 .mg__level::before { transition: opacity 0.25s ease; }
+#mg-panel.has-sheet { z-index: 52; } /* i pallini liberi stanno sopra tutto il resto della colonna, anche con la finestra bassa */
 .has-sheet .mg__level::before { opacity: 0; } /* la riga tra terra e acqua non passa sotto i pallini liberi */
 .mg__bwrap { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); --fan: 0; --dir: -1; }
 .mg__bwrap.is-open { --fan: 1; }

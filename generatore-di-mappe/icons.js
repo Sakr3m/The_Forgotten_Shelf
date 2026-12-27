@@ -9,7 +9,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     tundra: "#8fa79c", savanna: "#c8912e", steppe: "#9c9a72", volcanic: "#2b2627", corrupt: "#6b2f86", w_lava: "#e0461a" };
   var cache = {};
 
-  function img(cv) { return '<img class="mg__thumb" src="' + cv.toDataURL() + '" alt="">'; }
+  // dot: un tondo di colore, più grande dei disegni (js/icon-fit.js)
+  function img(cv, dot) { return '<img class="mg__thumb' + (dot ? " mg__thumb--dot" : "") + '" src="' + cv.toDataURL() + '" alt="">'; }
 
   // un disegno della mappa, ritagliato al suo contorno e portato nel quadrato dell'icona
   function thumb(type, kind) {
@@ -98,7 +99,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.translate(8, 8);
       g.scale(0.65, 0.65);
       DRAW[name](g, r);
-      return img(cv);
+      return img(cv, true);
     }
     for (var i = 0; i < 90; i++) {
       g.fillStyle = r() < 0.5 ? "rgba(255,255,255," + r() * 0.16 + ")" : "rgba(0,0,0," + r() * 0.16 + ")";
@@ -106,7 +107,7 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.arc(r() * 68, r() * 68, 1 + r() * 4, 0, Math.PI * 2);
       g.fill();
     }
-    return img(cv);
+    return img(cv, true);
   }
 
   // l'icona di uno strumento (ed eventuale variante); "" se resta il disegno a linee

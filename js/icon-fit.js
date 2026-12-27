@@ -1,14 +1,17 @@
-/* Icone dei pallini tutte grandi uguali: il lato più lungo del disegno è di 20 px (a 1920), la linea resta spessa com'era.
+/* Icone dei pallini tutte grandi uguali: il lato più lungo del disegno è di 20 px (a 1920), la linea resta spessa com'era;
+   i tondi pieni di colore (biomi, acque, tipologie, colore del foglio) sono di 30 px.
    Vale per i pallini da 50 px indicati in data-fit sul tag <script> (senza data-fit: tutti quelli della pagina).
    Restano fuori i pallini delle grandezze, dove il tondo più o meno grande è l'informazione. */
 (function () {
-  var SIZE = 20, BOX = 30;
+  var SIZE = 20, DOT = 30, BOX = 30;
   var only = document.currentScript.getAttribute("data-fit") || "button, a";
   var SKIP = "[data-px], [data-opt='size'] .mg__petal";
   var SHAPES = "path, circle, rect, line, polyline, polygon, ellipse, text";
 
   function fit(b) {
     if (b.matches(SKIP)) return;
+    // il pallino che mostra la grandezza scelta: il suo punto resta piccolo, medio o grande
+    if (b.querySelector('svg > circle[fill="currentColor"]:only-child') && b.closest("[role=radiogroup]")) return;
     var unit = window.innerWidth / 1920;
     if (Math.abs(b.offsetWidth - 50 * unit) > 2) return;
     Array.prototype.forEach.call(b.querySelectorAll("svg"), draw);
@@ -29,7 +32,7 @@
       y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1);
     }
     if (x1 <= x0) return;
-    var k = SIZE / Math.max(x1 - x0, y1 - y0) / 19.2; // vw per pixel dell'immagine
+    var k = (img.classList.contains("mg__thumb--dot") ? DOT : SIZE) / Math.max(x1 - x0, y1 - y0) / 19.2; // vw per pixel dell'immagine
     img.style.width = w * k + "vw";
     img.style.height = h * k + "vw";
     img.style.flex = "none";
@@ -50,8 +53,8 @@
     });
     var thick = Math.max.apply(null, lines.concat(0));
     // un tondo colorato: si conta anche il suo bordo
-    var dot = parts.length <= 2 && parts.every(function (e) { return e.tagName === "circle" && getComputedStyle(e).fill !== "none"; });
-    var side = Math.max(ink.width, ink.height) * BOX / (dot ? SIZE - thick : SIZE);
+    var dot = parts.length <= 2 && parts.every(function (e) { return e.tagName === "circle"; }) && !!parts[0] && getComputedStyle(parts[0]).fill !== "none";
+    var side = Math.max(ink.width, ink.height) * BOX / (dot ? DOT - lines[0] : SIZE);
 
     parts.forEach(function (e, i) { if (lines[i]) e.style.strokeWidth = lines[i] * side / BOX; });
     s.setAttribute("viewBox", [ink.x + ink.width / 2 - side / 2, ink.y + ink.height / 2 - side / 2, side, side].join(" "));
