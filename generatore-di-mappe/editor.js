@@ -187,7 +187,7 @@
     try {
       var o = JSON.parse(localStorage.getItem(KEY + "-opts"));
       // si parte dalla voce più semplice; grandezze e densità scelte si ritrovano anche alla visita dopo
-      var OLD = { s: "1", m: "3", l: "5", xl: "9" }; // le quattro grandezze di prima, sulla barra da nove
+      var OLD = { s: "2", m: "4", l: "6", xl: "9" }; // le quattro grandezze di prima, sulla barra da nove
       Object.keys(opts).forEach(function (k) {
         if (o && /^size_/.test(k) && OLD[o[k]]) o[k] = OLD[o[k]];
         if (o && typeof o[k] === "string" && (!/^size(_|$)/.test(k) || /^[1-9]$/.test(o[k]))) opts[k] = o[k];
@@ -906,9 +906,9 @@
   // ---------- strumenti sul canvas ----------
   // le nove grandezze della barra ("1" la più piccola)
   function nine(list) { var o = {}; list.forEach(function (v, i) { o[i + 1] = v; }); return o; }
-  var RADIUS = nine([22, 32, 45, 62, 85, 100, 115, 128, 140]);
-  var WIDTH = nine([1, 1.25, 1.5, 1.8, 2.1, 2.28, 2.45, 2.62, 2.8]); // quanto si ingrossano fiumi e strade
-  var SCALE = nine([0.75, 0.9, 1.1, 1.4, 1.7, 1.88, 2.05, 2.22, 2.4]);
+  var RADIUS = nine([12, 22, 32, 45, 62, 85, 100, 120, 140]);
+  var WIDTH = nine([0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.35, 2.55, 2.8]); // quanto si ingrossano fiumi e strade
+  var SCALE = nine([0.5, 0.7, 0.9, 1.1, 1.4, 1.7, 1.95, 2.15, 2.4]);
   var SEEDS = { mountain: 28, hill: 28, forest: 24, tree: 16, swamp: 42, dunes: 40 }; // gli elementi che si ripetono trascinando, e a che distanza
   var SCATTER = { forest: true, tree: true, swamp: true }; // quelli con la densità: tanti insieme
   // quanto è grande il tocco dello strumento in mano, in pixel dello schermo (0: non è un pennello)

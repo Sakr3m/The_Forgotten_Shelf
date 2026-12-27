@@ -509,13 +509,9 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__rail--left { left: calc(27px + 50 * var(--v)); }
 .mg__rail--right { right: calc(27px + 50 * var(--v)); }
 /* la "i" sta da sola nell'angolo in basso a destra, a 50 px di nero dalla cornice come le colonne */
-/* sei righe a sinistra, centrate in altezza; a destra le righe stanno alla pari con la terza e la quarta */
-/* a destra la sezione delle opzioni sta tra due righe, sotto Annulla e Ripeti e sopra Fine, centrata */
-#mg-rail-right { top: calc(50% - 55 * var(--v)); transform: none; }
-#mg-rail-right:has(> .mg__xform:not([hidden])) { top: calc(50% - 225 * var(--v)); } /* la scheda di Seleziona è di quattro righe */
-.mg__rail--top { top: calc(27px + 50 * var(--v)); transform: none; }
-/* una riga sottile tra una fila di pallini e l'altra */
-.mg__rail--top::after { content: ""; position: absolute; left: 0; right: 0; top: calc(115 * var(--v)); height: 2px; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
+/* sei righe a sinistra, centrate in altezza (l'ultima è Annulla e Ripeti); a destra la sezione delle opzioni ha tutta la colonna,
+   dalla cornice fino alla riga sopra Fine */
+#mg-rail-right { top: calc(50% - 90 * var(--v)); } /* la scheda di Seleziona, al centro dello stesso spazio */
 #mg-rail .mg__set + .mg__set::before, .mg__rail--info .mg__set:has(> #mg-done)::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-27 * var(--v)); height: 2px;
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
 .mg__rail--info { gap: calc(50 * var(--v)); top: auto; bottom: calc(27px + 50 * var(--v)); transform: none; }
@@ -654,11 +650,11 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-flipped .mg__xform { direction: rtl; }
 .mg.is-entered.is-editing.is-flipped .mg__stage { padding-left: calc(250 * var(--v)); padding-right: calc(350 * var(--v)); }
 /* unica eccezione allo specchio: Annulla resta a sinistra e Ripeti a destra */
-.mg.is-flipped .mg__rail--top .mg__set { flex-direction: row; }
+.mg.is-flipped #mg-rail .mg__set:has(> #mg-back) { flex-direction: row; }
 
 /* il pannello di fronte allo strumento: livelli di pallini a due a due, il nome sotto ogni livello e una riga sottile tra l'uno e l'altro */
-/* al centro esatto dello spazio tra le due righe sottili (sotto Annulla e Ripeti, sopra Fine), come la scheda di Seleziona */
-#mg-panel { top: calc(29px + 165 * var(--v)); bottom: calc(27px + 227 * var(--v)); transform: none; gap: 0; transition: opacity 0.25s ease; }
+/* al centro esatto dello spazio tra la cornice (50 px di nero) e la riga sopra Fine, come la scheda di Seleziona */
+#mg-panel { top: calc(27px + 50 * var(--v)); bottom: calc(27px + 227 * var(--v)); transform: none; gap: 0; transition: opacity 0.25s ease; }
 #mg-panel.is-fading { opacity: 0; pointer-events: none; }
 .mg.has-panel #mg-rail-right { visibility: hidden; }
 .mg__level { position: relative; flex: 1 0 auto; align-content: center; display: grid; grid-template-columns: repeat(2, calc(50 * var(--v))); justify-content: center; column-gap: calc(50 * var(--v)); width: calc(150 * var(--v)); }
@@ -699,7 +695,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 
 /* ---------- le barre che dividono le due metà del pannello (bars.js) ---------- */
 #mg-panel { justify-content: center; }
-.mg__bars { flex: none; display: flex; flex-direction: column; gap: calc(20 * var(--v)); width: calc(150 * var(--v)); }
+.mg__bars { flex: none; display: flex; flex-direction: column; gap: calc(15 * var(--v)); width: calc(150 * var(--v)); }
 .mg__bars:not(.is-shown) { display: none; }
 #mg-panel.is-split .mg__level.is-shown { flex: 1 1 0; min-height: 0; margin-top: 0; }
 #mg-panel.is-split .mg__level::before { display: none; } /* la riga sottile lascia il posto alla barra */
@@ -710,10 +706,10 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__level.mg__level--lead > :nth-child(2) { margin-top: calc(50 * var(--v)); }
 .mg__level.mg__level--lead > .mg__bwrap:nth-child(3) { grid-column: auto; justify-self: auto; }
 
-.mg__bar { -webkit-appearance: none; appearance: none; display: block; width: calc(150 * var(--v)); height: calc(30 * var(--v)); margin: 0; padding: 0; background: transparent; cursor: pointer; direction: ltr; transition: opacity 0.25s ease; }
-.mg__bar::-webkit-slider-runnable-track { height: calc(30 * var(--v)); background: transparent; }
-.mg__bar::-moz-range-track { height: calc(30 * var(--v)); background: transparent; }
-.mg__bar::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: calc(15 * var(--v)); height: calc(15 * var(--v)); margin-top: calc(7.5 * var(--v)); border: 2px solid var(--t-light); border-radius: 50%; background: #000; box-shadow: 0 0 calc(10 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
+.mg__bar { -webkit-appearance: none; appearance: none; display: block; width: calc(150 * var(--v)); height: calc(15 * var(--v)); margin: 0; padding: 0; background: transparent; cursor: pointer; direction: ltr; transition: opacity 0.25s ease; }
+.mg__bar::-webkit-slider-runnable-track { height: calc(15 * var(--v)); background: transparent; }
+.mg__bar::-moz-range-track { height: calc(15 * var(--v)); background: transparent; }
+.mg__bar::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: calc(15 * var(--v)); height: calc(15 * var(--v)); margin-top: 0; border: 2px solid var(--t-light); border-radius: 50%; background: #000; box-shadow: 0 0 calc(10 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
 .mg__bar::-moz-range-thumb { box-sizing: border-box; width: calc(15 * var(--v)); height: calc(15 * var(--v)); border: 2px solid var(--t-light); border-radius: 50%; background: #000; }
 .mg__bar:focus-visible { outline: 2px solid var(--t-light); outline-offset: 2px; }
 /* la riga con le tacche: la prima e l'ultima stanno dove si ferma il centro del pomello (7,5 px dai capi) */
@@ -726,12 +722,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__bar[aria-disabled="true"]::-webkit-slider-thumb { box-shadow: none; }
 /* i colori dei regni: quindici tasselli da 10 px, il pomello largo quanto un tassello */
 .mg__bar--color { background: linear-gradient(to right, #7e1f3a 0 6.667%, #be342c 6.667% 13.333%, #e07024 13.333% 20%, #deac28 20% 26.667%, #96ba28 26.667% 33.333%, #3a8c42 33.333% 40%, #1e9ca0 40% 46.667%, #46a5e1 46.667% 53.333%, #345cbe 53.333% 60%, #463a9e 60% 66.667%, #8042a6 66.667% 73.333%, #d4548c 73.333% 80%, #7c5430 80% 86.667%, #707a8a 86.667% 93.333%, #2c2a32 93.333%) center / 100% calc(10 * var(--v)) no-repeat; }
-.mg__bar--color::-webkit-slider-thumb { width: calc(10 * var(--v)); height: calc(20 * var(--v)); margin-top: calc(5 * var(--v)); border-radius: 0; background: transparent; }
-.mg__bar--color::-moz-range-thumb { width: calc(10 * var(--v)); height: calc(20 * var(--v)); border-radius: 0; background: transparent; }
-
-/* col ventaglio di fiume o ponte aperto il nome scende di 50 px, sotto l'ultimo petalo */
-#mg-panel .mg__level > .mg__cap { transition: transform 0.25s ease; }
-#mg-panel .mg__level:has(> .mg__bwrap[data-fan].is-open) > .mg__cap { transform: translateY(calc(50 * var(--v))); }
+.mg__bar--color::-webkit-slider-thumb { width: calc(10 * var(--v)); height: calc(15 * var(--v)); margin-top: 0; border-radius: 0; background: transparent; }
+.mg__bar--color::-moz-range-thumb { width: calc(10 * var(--v)); height: calc(15 * var(--v)); border-radius: 0; background: transparent; }
 
 /* finestre molto larghe e basse (es. 2560×1080): in altezza ci si sta stringendo il nero tra le file */
 @media (min-aspect-ratio: 9/4) {
@@ -740,8 +732,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
   .mg__level.mg__level--lead > :nth-child(2) { margin-top: calc(15 * var(--v)); }
   /* le colonne della prima schermata sono più alte della finestra: sul banco non devono spuntare sotto la cornice */
   .mg.is-entered.is-editing .mg__opts { visibility: hidden; }
-  /* anche la scheda di Seleziona: tre per riga, così resta tra le due righe sottili */
-  #mg-rail-right:has(> .mg__xform:not([hidden])) { top: calc(50% - 100 * var(--v)); }
+  /* anche la scheda di Seleziona: tre per riga */
   .mg__xform { grid-template-columns: repeat(3, calc(50 * var(--v))); gap: calc(25 * var(--v)); width: calc(200 * var(--v)); }
   .mg__level > .mg__cap { margin-top: calc(5 * var(--v)); }
 }

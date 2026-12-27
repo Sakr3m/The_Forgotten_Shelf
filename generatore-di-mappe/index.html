@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../css/timeline.css?v=20261231invio2">
   <link rel="stylesheet" href="../css/steam.css?v=20261231invio2">
   <link rel="stylesheet" href="../css/bench.css?v=20261231nomi3">
-  <link rel="stylesheet" href="style.css?v=20261231barre">
+  <link rel="stylesheet" href="style.css?v=20261231sesta">
 </head>
 <body data-shell="game" data-theme="pure">
   <!-- il colore scelto in Personalizzazione, subito, prima che la pagina si disegni (senza data-theme vale l'oro) -->
@@ -170,7 +170,7 @@
     </div>
     <!-- banco di lavoro: a sinistra gli strumenti che disegnano, a destra pennello, gomma e comandi -->
     <div class="mg__rail mg__rail--left" id="mg-rail">
-      <!-- righe dal bordo verso la mappa: gomma, sposta, seleziona; mari e terra; pittura; fiume, strada, elementi; ornamenti, regni, nomi; stagioni e livelli -->
+      <!-- righe dal bordo verso la mappa: gomma, sposta, seleziona; mari e terra; fiume, strada, elementi; ornamenti, regni, nomi; stagioni e livelli; annulla e ripeti -->
       <div class="mg__set">
         <div class="mg__group" data-opt="tool" role="group">
           <button class="mg__pal" type="button" data-value="erase" data-i18n-label="mg.erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l9-10 7 6-8 9H8zM9 10l7 6M12 20h9"/></svg></button>
@@ -199,6 +199,10 @@
         <button class="mg__pal" type="button" id="mg-time" data-i18n-label="mg.time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></button>
         <button class="mg__pal" type="button" id="mg-layers" data-i18n-label="mg.layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></button>
       </div>
+      <div class="mg__set">
+        <button class="mg__pal" type="button" id="mg-back" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button>
+        <button class="mg__pal" type="button" id="mg-redo" data-i18n-label="cm.redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button>
+      </div>
     </div>
     <div class="mg__rail mg__rail--right" id="mg-rail-right">
       <!-- mai più di due per riga, ognuno con lo strumento che lo usa: la scheda di Seleziona, o grandezza e semina del pennello -->
@@ -223,7 +227,7 @@
       <div class="mg__level mg__level--stack" id="mg-v-sea" data-for="shape" data-half="up" data-heads>
       </div>
       <div class="mg__level" id="mg-v-links" data-for="links" data-half="down" data-heads>
-        <div class="mg__bwrap" data-fan id="mg-v-river">
+        <div class="mg__bwrap" id="mg-v-river">
           <button class="mg__pal" type="button" id="mg-link-river" data-i18n-label="mg.river" aria-expanded="false" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3c6 4-3 7 3 10s-2 6 3 8M12 3c6 4-2 7 4 10s-2 6 2 8"/></svg></button>
         </div>
       </div>
@@ -239,7 +243,7 @@
           <button class="mg__pal mg__petal" type="button" role="radio" data-value="cart" data-i18n-label="mg.road.cart" style="--x:60;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20C3 11 15 13 15 3M9 21c0-7 12-6 12-17"/></svg></button>
           <button class="mg__pal mg__petal" type="button" role="radio" data-value="trail" data-i18n-label="mg.road.trail" style="--x:5;--y:80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21c0-9 10-8 10-18"/><path stroke-width="2.6" d="M3 19h.01M4 13h.01M9 9h.01M13 4h.01M12 20h.01M16 15h.01M20 9h.01M21 4h.01"/></svg></button>
         </div>
-        <div class="mg__bwrap" data-fan data-opt="tool" role="group">
+        <div class="mg__bwrap" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-link-bridge" data-i18n-label="mg.bridge" aria-expanded="false" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c4-12 16-12 20 0M7 18c2-6 8-6 10 0M2 11h20"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="bridge" data-kind="stone" data-var="bridge:stone" data-i18n-label="mg.vStone" style="--x:35;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c4-11 16-11 20 0M7 17c2-5 8-5 10 0M2 10h20"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="bridge" data-kind="wood" data-var="bridge:wood" data-i18n-label="mg.vWood" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11h20M2 15h20M6 11v10M12 11v10M18 11v10"/></svg></button>
@@ -397,13 +401,6 @@
         <input class="mg__bar mg__bar--size" id="mg-bar-erase" type="range" min="1" max="9" step="1" value="1" data-size="erase" data-i18n-label="mg.size">
       </div>
     </div>
-    <div class="mg__rail mg__rail--right mg__rail--top">
-      <!-- annulla e ripeti, nell'angolo in alto a destra -->
-      <div class="mg__set">
-        <button class="mg__pal" type="button" id="mg-back" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button>
-        <button class="mg__pal" type="button" id="mg-redo" data-i18n-label="cm.redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button>
-      </div>
-    </div>
     <div class="mg__rail mg__rail--right mg__rail--info">
       <!-- rosa dei venti e Fine; sotto, la "i" e lo scambio dei lati -->
       <div class="mg__set">
@@ -494,14 +491,14 @@
   <script src="roadnet.js?v=20261231invio2"></script>
   <script src="variants.js?v=20261231fogli"></script>
   <script src="icons.js?v=20261231tondi"></script>
-  <script src="editor.js?v=20261231barre"></script>
+  <script src="editor.js?v=20261231sesta"></script>
   <script src="select.js?v=20261231invio2"></script>
   <script src="transform.js?v=20261231barre"></script>
   <script src="looks.js?v=20261231nomi4"></script>
   <script src="places.js?v=20261231invio2"></script>
   <script src="pages.js?v=20261231invio2"></script>
   <script src="rules.js?v=20261231invio2"></script>
-  <script src="rail-panels.js?v=20261231barre"></script>
+  <script src="rail-panels.js?v=20261231sesta"></script>
   <script src="elements.js?v=20261231barre"></script>
   <script src="rail-captions.js?v=20261231invio2"></script>
   <script src="bars.js?v=20261231barre"></script>

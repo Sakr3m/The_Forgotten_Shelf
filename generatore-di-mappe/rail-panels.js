@@ -9,8 +9,6 @@
   var panel = document.getElementById("mg-panel");
   var levels = Array.prototype.slice.call(panel.querySelectorAll(".mg__level, .mg__bars"));
   var GROUNDS = ["meadow", "woodland", "snow", "sand", "beach", "arid", "tundra", "savanna", "steppe", "volcanic", "corrupt"];
-  // fiume e ponte: ventaglio da tre verso la mappa, con le misure di quello della grandezza del testo di Racconti brevi
-  var THREE = [[32.5, 56.3], [65, 0], [32.5, -56.3]];
   var SHAPE_ICONS = {
     land: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l5-5 8 2 3 7-6 7-8-2zM12 9v6M9 12h6"/></svg>',
     sea: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 4-3 6 0s3 3 6 0 3-3 6 0M3 15c3-3 4-3 6 0s3 3 6 0 3-3 6 0"/></svg>'
@@ -111,9 +109,9 @@
 
   // ---------- i menu del pannello ----------
   // Nella metà di sopra si aprono verso il basso, in quella di sotto verso l'alto: pallini liberi, due per fila nelle colonne
-  // del pannello (15 px di nero tra le file, 50 tra i due). Fiume e ponte (data-fan) restano a ventaglio.
+  // del pannello (15 px di nero tra le file, 50 tra i due).
   var STEP = 65, GAP = 20; // da un centro all'altro; il nero in più prima delle versioni di un elemento
-  function sheetOf(wrap, head) { return !wrap.hasAttribute("data-fan") && head.closest(".mg__level[data-half]"); }
+  function sheetOf(head) { return head.closest(".mg__level[data-half]"); }
   // mette i pallini al loro posto e dice quale fascia di colonna occupano (lì sotto non deve trasparire niente)
   function lay(wrap, head, level) {
     var up = level.getAttribute("data-half") === "up";
@@ -148,7 +146,7 @@
   }
   function opens(wrap, head, petals) {
     function fan(v) {
-      var level = sheetOf(wrap, head), band = null;
+      var level = sheetOf(head), band = null;
       if (v) {
         document.dispatchEvent(new CustomEvent("mg:fan", { detail: wrap }));
         if (level) band = lay(wrap, head, level);
@@ -167,18 +165,11 @@
     });
     // compaiono le versioni di un elemento (elements.js): vanno messe al loro posto
     wrap.addEventListener("mg:lay", function () {
-      var level = sheetOf(wrap, head);
+      var level = sheetOf(head);
       if (level && wrap.classList.contains("is-open")) lay(wrap, head, level);
     });
     head.addEventListener("click", function (e) { e.stopPropagation(); if (head.getAttribute("aria-disabled") === "true") return; fan(!wrap.classList.contains("is-open")); });
     petals.forEach(function (b) { b.addEventListener("click", function () { if (!b.hasAttribute("data-more")) fan(false); }); });
-  }
-  function fanOut(petals) {
-    petals.forEach(function (b, i) {
-      b.classList.add("mg__petal");
-      b.style.setProperty("--x", THREE[i][0]);
-      b.style.setProperty("--y", THREE[i][1]);
-    });
   }
   // un pallino nuovo che apre le scelte date; chiuso mostra quella in uso
   function makeFan(id, level, petals, before, chosen, iconOf, title) {
@@ -292,7 +283,7 @@
     if (t === "bridge") petals.forEach(function (b) { // il tipo va segnato prima che il pannello prenda lo strumento
       b.addEventListener("click", function () { E.opts().v_bridge = b.getAttribute("data-kind"); });
     });
-    if (t !== "road") fanOut(petals); // tre versioni, a ventaglio
+    if (t !== "road") petals.forEach(function (b) { b.classList.add("mg__petal"); });
     head.addEventListener("click", function () { takeLine(t); });
     opens(wrap, head, petals);
     return { tool: t, head: head };
