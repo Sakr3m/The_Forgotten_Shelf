@@ -1615,5 +1615,20 @@ window.TFS_I18N.strings["zh-TW"] = {
   "rl.clearHistory": "清除紀錄",
   "keys.spin": "轉動轉盤",
   "keys.spinWrite": "輸入時也可轉動",
-  "keys.escWheel": "僅顯示轉盤時恢復控制項"
+  "keys.escWheel": "僅顯示轉盤時恢復控制項",
+  "info.rlInput": "在這裡填寫標題，每行一個。可以一次貼上幾百個。",
+  "info.rlList": "轉盤上的全部內容。每一項都可以改寫或移除。",
+  "info.rlClear": "移除所有標題，需要再確認一次。",
+  "info.rlSpin": "剩下的交給運氣。按 Enter 鍵也可以。",
+  "info.rlRemove": "抽中的標題離開轉盤，不會再次出現。",
+  "info.rlShuffle": "打亂轉盤上標題的順序。",
+  "info.rlSort": "按字母順序排列標題。",
+  "info.rlAuto": "決定抽中的標題是繼續留下，還是在下一次旋轉時離開轉盤。",
+  "info.rlSound": "轉盤的滴答聲和結束時的鐘聲。",
+  "info.rlShort": "5 秒，快速決定。",
+  "info.rlMedium": "10 秒，稍作等待。",
+  "info.rlLong": "15 秒，讓聊天室屏住呼吸。",
+  "info.rlHide": "其餘內容全部隱藏：適合在直播中展示。按 Esc 即可恢復。",
+  "info.rlHistory": "已經抽中的標題，最新的在前。",
+  "info.rlForget": "清除紀錄。轉盤上的標題不變。"
 };

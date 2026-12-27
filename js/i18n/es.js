@@ -1615,5 +1615,20 @@ window.TFS_I18N.strings["es"] = {
   "rl.clearHistory": "Borrar sorteados",
   "keys.spin": "Girar la ruleta",
   "keys.spinWrite": "Girar incluso mientras escribes",
-  "keys.escWheel": "Con solo la ruleta, recuperar los controles"
+  "keys.escWheel": "Con solo la ruleta, recuperar los controles",
+  "info.rlInput": "Aquí van tus títulos, uno por línea. Puedes pegar cientos de una vez.",
+  "info.rlList": "Todo lo que hay en la ruleta. Cada entrada se puede reescribir o quitar.",
+  "info.rlClear": "Quita todos los títulos, tras una segunda confirmación.",
+  "info.rlSpin": "La suerte hace el resto. También funciona con Intro.",
+  "info.rlRemove": "El título que ha salido abandona la ruleta y no puede volver a tocar.",
+  "info.rlShuffle": "Baraja el orden de los títulos en la ruleta.",
+  "info.rlSort": "Pone los títulos en orden alfabético.",
+  "info.rlAuto": "Decide si lo que sale sigue en juego o abandona la ruleta en el siguiente giro.",
+  "info.rlSound": "El tictac de la ruleta y la campanada final.",
+  "info.rlShort": "5 segundos, para decidir rápido.",
+  "info.rlMedium": "10 segundos, con un poco de espera.",
+  "info.rlLong": "15 segundos, para dejar al chat en vilo.",
+  "info.rlHide": "Todo lo demás desaparece: perfecto para enseñarlo en directo. Con Esc vuelve todo.",
+  "info.rlHistory": "Los títulos que ya han salido, del más reciente al más antiguo.",
+  "info.rlForget": "Borra el historial. Los títulos de la ruleta no cambian."
 };

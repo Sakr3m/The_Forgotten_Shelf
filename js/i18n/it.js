@@ -1615,5 +1615,20 @@ window.TFS_I18N.strings["it"] = {
   "rl.clearHistory": "Cancella estratti",
   "keys.spin": "Girare la ruota",
   "keys.spinWrite": "Girare anche mentre scrivi",
-  "keys.escWheel": "Con la sola ruota, far ricomparire i comandi"
+  "keys.escWheel": "Con la sola ruota, far ricomparire i comandi",
+  "info.rlInput": "Qui vanno i tuoi titoli, uno per riga. Puoi incollarne centinaia in una volta.",
+  "info.rlList": "Tutto quello che c'è sulla ruota. Ogni voce si può riscrivere o togliere.",
+  "info.rlClear": "Toglie tutti i titoli, dopo una seconda conferma.",
+  "info.rlSpin": "La sorte fa il resto. Funziona anche con Invio.",
+  "info.rlRemove": "Il titolo uscito lascia la ruota e non può più ricapitare.",
+  "info.rlShuffle": "Rimescola l'ordine dei titoli sulla ruota.",
+  "info.rlSort": "Mette i titoli in ordine alfabetico.",
+  "info.rlAuto": "Decide se chi esce resta in gioco o lascia la ruota al giro dopo.",
+  "info.rlSound": "Il ticchettio della ruota e il rintocco finale.",
+  "info.rlShort": "5 secondi, per decidere in fretta.",
+  "info.rlMedium": "10 secondi, con un po' di attesa.",
+  "info.rlLong": "15 secondi, per tenere la chat col fiato sospeso.",
+  "info.rlHide": "Sparisce tutto il resto: perfetto da mostrare in live. Con Esc torna tutto.",
+  "info.rlHistory": "I titoli già usciti, dal più recente.",
+  "info.rlForget": "Azzera la cronologia. I titoli sulla ruota non cambiano."
 };

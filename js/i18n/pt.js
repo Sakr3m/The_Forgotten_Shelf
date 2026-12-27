@@ -1615,5 +1615,20 @@ window.TFS_I18N.strings["pt"] = {
   "rl.clearHistory": "Apagar sorteados",
   "keys.spin": "Girar a roleta",
   "keys.spinWrite": "Girar mesmo enquanto escreve",
-  "keys.escWheel": "Só com a roleta, trazer os controles de volta"
+  "keys.escWheel": "Só com a roleta, trazer os controles de volta",
+  "info.rlInput": "Seus títulos vão aqui, um por linha. Dá para colar centenas de uma vez.",
+  "info.rlList": "Tudo o que está na roleta. Cada item pode ser reescrito ou removido.",
+  "info.rlClear": "Remove todos os títulos, após uma segunda confirmação.",
+  "info.rlSpin": "A sorte faz o resto. Enter também funciona.",
+  "info.rlRemove": "O título sorteado sai da roleta e não pode cair de novo.",
+  "info.rlShuffle": "Embaralha a ordem dos títulos na roleta.",
+  "info.rlSort": "Coloca os títulos em ordem alfabética.",
+  "info.rlAuto": "Decide se o sorteado continua no jogo ou sai da roleta no próximo giro.",
+  "info.rlSound": "O tique-taque da roleta e o toque final.",
+  "info.rlShort": "5 segundos, para decidir rápido.",
+  "info.rlMedium": "10 segundos, com um pouco de suspense.",
+  "info.rlLong": "15 segundos, para deixar o chat prendendo a respiração.",
+  "info.rlHide": "Todo o resto some: perfeito para mostrar na live. Com Esc tudo volta.",
+  "info.rlHistory": "Os títulos já sorteados, do mais recente ao mais antigo.",
+  "info.rlForget": "Apaga o histórico. Os títulos na roleta não mudam."
 };

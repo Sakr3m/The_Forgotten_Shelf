@@ -1615,5 +1615,20 @@ window.TFS_I18N.strings["en-US"] = {
   "rl.clearHistory": "Clear drawn",
   "keys.spin": "Spin the wheel",
   "keys.spinWrite": "Spin even while typing",
-  "keys.escWheel": "In wheel only view, bring back the controls"
+  "keys.escWheel": "In wheel only view, bring back the controls",
+  "info.rlInput": "Your titles go here, one per line. You can paste hundreds at once.",
+  "info.rlList": "Everything that's on the wheel. Each entry can be rewritten or removed.",
+  "info.rlClear": "Removes every title, after a second confirmation.",
+  "info.rlSpin": "Fate does the rest. Enter works too.",
+  "info.rlRemove": "The drawn title leaves the wheel and can't come up again.",
+  "info.rlShuffle": "Shuffles the order of the titles on the wheel.",
+  "info.rlSort": "Puts the titles in alphabetical order.",
+  "info.rlAuto": "Decides whether a drawn title stays in play or leaves the wheel on the next spin.",
+  "info.rlSound": "The ticking of the wheel and the final chime.",
+  "info.rlShort": "5 seconds, for a quick decision.",
+  "info.rlMedium": "10 seconds, with a bit of suspense.",
+  "info.rlLong": "15 seconds, to keep the chat holding its breath.",
+  "info.rlHide": "Everything else disappears: perfect to show on stream. Esc brings it all back.",
+  "info.rlHistory": "The titles already drawn, newest first.",
+  "info.rlForget": "Wipes the history. The titles on the wheel stay as they are."
 };

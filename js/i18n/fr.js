@@ -1615,5 +1615,20 @@ window.TFS_I18N.strings["fr"] = {
   "rl.clearHistory": "Effacer les tirés",
   "keys.spin": "Faire tourner la roue",
   "keys.spinWrite": "Faire tourner même en écrivant",
-  "keys.escWheel": "Avec la roue seule, réafficher les commandes"
+  "keys.escWheel": "Avec la roue seule, réafficher les commandes",
+  "info.rlInput": "Vos titres vont ici, un par ligne. Vous pouvez en coller des centaines d'un coup.",
+  "info.rlList": "Tout ce qui se trouve sur la roue. Chaque entrée peut être réécrite ou retirée.",
+  "info.rlClear": "Retire tous les titres, après une seconde confirmation.",
+  "info.rlSpin": "Le sort fait le reste. La touche Entrée fonctionne aussi.",
+  "info.rlRemove": "Le titre tiré quitte la roue et ne peut plus retomber.",
+  "info.rlShuffle": "Mélange l'ordre des titres sur la roue.",
+  "info.rlSort": "Range les titres par ordre alphabétique.",
+  "info.rlAuto": "Choisit si un titre tiré reste en jeu ou quitte la roue au tour suivant.",
+  "info.rlSound": "Le cliquetis de la roue et le tintement final.",
+  "info.rlShort": "5 secondes, pour décider vite.",
+  "info.rlMedium": "10 secondes, avec un peu d'attente.",
+  "info.rlLong": "15 secondes, pour tenir le chat en haleine.",
+  "info.rlHide": "Tout le reste disparaît : parfait à montrer en live. Échap fait tout revenir.",
+  "info.rlHistory": "Les titres déjà tirés, du plus récent au plus ancien.",
+  "info.rlForget": "Efface l'historique. Les titres sur la roue ne changent pas."
 };

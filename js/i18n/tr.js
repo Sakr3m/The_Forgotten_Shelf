@@ -1615,5 +1615,20 @@ window.TFS_I18N.strings["tr"] = {
   "rl.clearHistory": "Çekilenleri sil",
   "keys.spin": "Çarkı çevirmek",
   "keys.spinWrite": "Yazarken bile çevirmek",
-  "keys.escWheel": "Yalnız çark görünürken kontrolleri geri getirmek"
+  "keys.escWheel": "Yalnız çark görünürken kontrolleri geri getirmek",
+  "info.rlInput": "Başlıkların buraya, her satıra bir tane. Bir seferde yüzlercesini yapıştırabilirsin.",
+  "info.rlList": "Çarktaki her şey. Her satır yeniden yazılabilir veya kaldırılabilir.",
+  "info.rlClear": "İkinci bir onaydan sonra tüm başlıkları kaldırır.",
+  "info.rlSpin": "Gerisini şans halleder. Enter tuşu da çalışır.",
+  "info.rlRemove": "Çıkan başlık çarktan ayrılır ve bir daha gelmez.",
+  "info.rlShuffle": "Çarktaki başlıkların sırasını karıştırır.",
+  "info.rlSort": "Başlıkları alfabetik sıraya dizer.",
+  "info.rlAuto": "Çıkanın oyunda mı kalacağını yoksa sonraki çevirişte çarktan mı ayrılacağını belirler.",
+  "info.rlSound": "Çarkın tıkırtısı ve sondaki çınlama.",
+  "info.rlShort": "Hızlı karar için 5 saniye.",
+  "info.rlMedium": "Biraz bekletmeli 10 saniye.",
+  "info.rlLong": "Sohbeti nefesini tutturarak bekletecek 15 saniye.",
+  "info.rlHide": "Geri kalan her şey kaybolur: yayında göstermek için ideal. Esc ile hepsi geri gelir.",
+  "info.rlHistory": "Daha önce çıkan başlıklar, en yeniden eskiye.",
+  "info.rlForget": "Geçmişi siler. Çarktaki başlıklar değişmez."
 };

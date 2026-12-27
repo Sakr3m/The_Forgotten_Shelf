@@ -1615,5 +1615,20 @@ window.TFS_I18N.strings["pl"] = {
   "rl.clearHistory": "Usuń wylosowane",
   "keys.spin": "Zakręcić kołem",
   "keys.spinWrite": "Zakręcić także podczas pisania",
-  "keys.escWheel": "Przy samym kole przywrócić sterowanie"
+  "keys.escWheel": "Przy samym kole przywrócić sterowanie",
+  "info.rlInput": "Tu wpisujesz tytuły, po jednym w wierszu. Możesz wkleić setki naraz.",
+  "info.rlList": "Wszystko, co jest na kole. Każdy wpis można zmienić lub usunąć.",
+  "info.rlClear": "Usuwa wszystkie tytuły po drugim potwierdzeniu.",
+  "info.rlSpin": "Resztę załatwia los. Działa też klawisz Enter.",
+  "info.rlRemove": "Wylosowany tytuł znika z koła i nie może wypaść ponownie.",
+  "info.rlShuffle": "Miesza kolejność tytułów na kole.",
+  "info.rlSort": "Układa tytuły alfabetycznie.",
+  "info.rlAuto": "Decyduje, czy wylosowane zostaje w grze, czy znika z koła przy następnym obrocie.",
+  "info.rlSound": "Terkot koła i dźwięk na koniec.",
+  "info.rlShort": "5 sekund, na szybką decyzję.",
+  "info.rlMedium": "10 sekund, z odrobiną napięcia.",
+  "info.rlLong": "15 sekund, żeby czat wstrzymał oddech.",
+  "info.rlHide": "Cała reszta znika: w sam raz do pokazania na streamie. Esc przywraca wszystko.",
+  "info.rlHistory": "Wylosowane już tytuły, od najnowszego.",
+  "info.rlForget": "Czyści historię. Tytuły na kole się nie zmieniają."
 };

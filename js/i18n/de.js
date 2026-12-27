@@ -1615,5 +1615,20 @@ window.TFS_I18N.strings["de"] = {
   "rl.clearHistory": "Gezogene löschen",
   "keys.spin": "Das Rad drehen",
   "keys.spinWrite": "Auch beim Schreiben drehen",
-  "keys.escWheel": "Bei reiner Radansicht die Bedienung zurückholen"
+  "keys.escWheel": "Bei reiner Radansicht die Bedienung zurückholen",
+  "info.rlInput": "Hier kommen deine Titel hin, einer pro Zeile. Du kannst Hunderte auf einmal einfügen.",
+  "info.rlList": "Alles, was auf dem Rad ist. Jeder Eintrag lässt sich umschreiben oder entfernen.",
+  "info.rlClear": "Entfernt alle Titel, nach einer zweiten Bestätigung.",
+  "info.rlSpin": "Das Glück erledigt den Rest. Geht auch mit der Eingabetaste.",
+  "info.rlRemove": "Der gezogene Titel verlässt das Rad und kann nicht noch einmal kommen.",
+  "info.rlShuffle": "Mischt die Reihenfolge der Titel auf dem Rad.",
+  "info.rlSort": "Ordnet die Titel alphabetisch.",
+  "info.rlAuto": "Legt fest, ob Gezogenes im Spiel bleibt oder beim nächsten Dreh das Rad verlässt.",
+  "info.rlSound": "Das Ticken des Rads und der Klang am Ende.",
+  "info.rlShort": "5 Sekunden, für eine schnelle Entscheidung.",
+  "info.rlMedium": "10 Sekunden, mit etwas Spannung.",
+  "info.rlLong": "15 Sekunden, damit der Chat den Atem anhält.",
+  "info.rlHide": "Alles andere verschwindet: ideal, um es im Stream zu zeigen. Mit Esc kommt alles zurück.",
+  "info.rlHistory": "Die bereits gezogenen Titel, die neuesten zuerst.",
+  "info.rlForget": "Löscht den Verlauf. Die Titel auf dem Rad bleiben unverändert."
 };

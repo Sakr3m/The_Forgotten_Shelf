@@ -1615,5 +1615,20 @@ window.TFS_I18N.strings["zh-CN"] = {
   "rl.clearHistory": "清除记录",
   "keys.spin": "转动转盘",
   "keys.spinWrite": "输入时也可转动",
-  "keys.escWheel": "仅显示转盘时恢复控件"
+  "keys.escWheel": "仅显示转盘时恢复控件",
+  "info.rlInput": "在这里填写标题，每行一个。可以一次粘贴几百个。",
+  "info.rlList": "转盘上的全部内容。每一项都可以改写或移除。",
+  "info.rlClear": "移除所有标题，需要再确认一次。",
+  "info.rlSpin": "剩下的交给运气。按回车键也可以。",
+  "info.rlRemove": "抽中的标题离开转盘，不会再次出现。",
+  "info.rlShuffle": "打乱转盘上标题的顺序。",
+  "info.rlSort": "按字母顺序排列标题。",
+  "info.rlAuto": "决定抽中的标题是继续留下，还是在下一次旋转时离开转盘。",
+  "info.rlSound": "转盘的滴答声和结束时的钟声。",
+  "info.rlShort": "5 秒，快速决定。",
+  "info.rlMedium": "10 秒，稍作等待。",
+  "info.rlLong": "15 秒，让弹幕屏住呼吸。",
+  "info.rlHide": "其余内容全部隐藏：适合在直播中展示。按 Esc 即可恢复。",
+  "info.rlHistory": "已经抽中的标题，最新的在前。",
+  "info.rlForget": "清空记录。转盘上的标题不变。"
 };

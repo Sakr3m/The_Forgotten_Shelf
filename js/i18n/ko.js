@@ -1615,5 +1615,20 @@ window.TFS_I18N.strings["ko"] = {
   "rl.clearHistory": "목록 지우기",
   "keys.spin": "룰렛 돌리기",
   "keys.spinWrite": "입력 중에도 돌리기",
-  "keys.escWheel": "룰렛만 볼 때 조작 버튼 다시 표시"
+  "keys.escWheel": "룰렛만 볼 때 조작 버튼 다시 표시",
+  "info.rlInput": "제목을 한 줄에 하나씩 입력하세요. 한 번에 수백 개를 붙여넣을 수 있습니다.",
+  "info.rlList": "룰렛에 올라간 모든 항목입니다. 각 항목은 고치거나 뺄 수 있습니다.",
+  "info.rlClear": "한 번 더 확인한 뒤 모든 제목을 지웁니다.",
+  "info.rlSpin": "나머지는 운에 맡기세요. Enter 키로도 됩니다.",
+  "info.rlRemove": "당첨된 제목은 룰렛에서 빠지고 다시 나오지 않습니다.",
+  "info.rlShuffle": "룰렛에 있는 제목의 순서를 섞습니다.",
+  "info.rlSort": "제목을 가나다·알파벳 순으로 정렬합니다.",
+  "info.rlAuto": "당첨된 항목을 남겨 둘지, 다음 회전 때 룰렛에서 뺄지 정합니다.",
+  "info.rlSound": "룰렛이 돌아가는 소리와 마지막 알림음입니다.",
+  "info.rlShort": "5초, 빠르게 결정할 때.",
+  "info.rlMedium": "10초, 살짝 뜸을 들입니다.",
+  "info.rlLong": "15초, 채팅창이 숨죽이게 만듭니다.",
+  "info.rlHide": "나머지는 모두 사라집니다. 방송에서 보여주기 좋습니다. Esc를 누르면 다시 나타납니다.",
+  "info.rlHistory": "이미 당첨된 제목을 최신순으로 보여줍니다.",
+  "info.rlForget": "기록을 지웁니다. 룰렛의 제목은 그대로입니다."
 };
