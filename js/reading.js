@@ -267,7 +267,7 @@
       // in cattura (prima degli altri gestori), così un clic non fa due cose. detail 0 = tasto Invio/Spazio, non è un clic
       document.addEventListener("click", function (e) {
         if (!quiet || !o.entered() || !e.detail) return;
-        if (e.target.closest(".tl, .st")) return; // finestre Timeline e Steam
+        if (e.target.closest(".tl, .st, .ks")) return; // finestre Timeline, Steam e scorciatoie
         if (o.inReader(e.clientX, e.clientY)) return;
         if (!relaxed) { e.stopPropagation(); e.preventDefault(); setRelaxed(true); }
         else if (!e.target.closest(NOT_EMPTY)) setRelaxed(false);

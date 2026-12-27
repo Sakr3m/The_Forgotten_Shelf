@@ -27,6 +27,8 @@
     ["#twitch", "twitch"],
     ["#keys", "keys"],
     ["#mg-keys, #im-keys, #cm-keys", "keys"],
+    [".ks__out", "keysOut"],
+    [".ks__close", "keysClose"],
     ["#coffee", "coffee"],
     ["#home-link", "home"],
     ["#notice", "notice"],

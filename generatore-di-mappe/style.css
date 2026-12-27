@@ -653,10 +653,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-flipped .mg__xform { direction: rtl; }
 /* le scorciatoie restano sempre a sinistra della "i" */
 .mg.is-flipped .mg__rail--info .mg__set:has(> #mg-info) { flex-direction: row; }
-/* pallino spento e barrato, come quelli in basso */
-.mg__rail .mg__pal#mg-keys { cursor: not-allowed; opacity: 0.45; box-shadow: none; }
-#mg-keys::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
-  background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(200, 80, 72, 0.9) calc(50% - 1px), rgba(200, 80, 72, 0.9) calc(50% + 1px), transparent calc(50% + 1px)); }
 /* la Rosa dei venti è il quinto ornamento, da sola in mezzo */
 #mg-decos > #mg-rose { grid-column: 1 / -1; justify-self: center; }
 .mg.is-entered.is-editing.is-flipped .mg__stage { padding-left: calc(250 * var(--v)); padding-right: calc(350 * var(--v)); }
