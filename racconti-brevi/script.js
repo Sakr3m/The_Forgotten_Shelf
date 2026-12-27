@@ -401,14 +401,18 @@
       .then(function () { delete sending[key]; });
   });
 
-  // 50 px sotto il "Mi piace" solo se il racconto già scorre: se ci sta tutto, niente spazio in più e niente barra.
-  // La sfumatura in basso si toglie quando si è in fondo, per non velare il "Mi piace"
+  // Spazi del fondo (end-spacing.js). I 50 px sotto l'invito solo se il racconto già scorre: se ci sta tutto,
+  // niente spazio in più e niente barra. La sfumatura in basso si toglie quando si è in fondo, per non velare l'invito
+  var spacing = window.TFS_END_SPACING(els);
+  var endText = null;
   function fitEnd() {
     var r = els.reader;
     if (els.end.hidden) { r.style.paddingBottom = ""; r.style.removeProperty("--rb-fade"); return; }
     r.style.paddingBottom = "0px";
-    if (r.scrollHeight > r.clientHeight + 1) r.style.paddingBottom = "2.44792vw"; // 47 px: 50 visibili sotto la scritta
+    spacing.gaps();
+    if (r.scrollHeight > r.clientHeight + 1) r.style.paddingBottom = spacing.bottom();
     fadeEnd();
+    if (endText) endText.takeRecords(); // i segnaposto delle misure non sono un cambio di testo
   }
   function fadeEnd() {
     var r = els.reader;
@@ -416,10 +420,14 @@
     else r.style.removeProperty("--rb-fade");
   }
   els.reader.addEventListener("scroll", fadeEnd);
-  if (window.ResizeObserver) { // cambiano il testo, la lingua, il font o la grandezza
+  if (window.ResizeObserver) { // cambiano il testo, il font o la grandezza
     var endWatch = new ResizeObserver(fitEnd);
     [els.reader, els.rbody, els.end].forEach(function (n) { endWatch.observe(n); });
   }
+  // cambiano le lettere senza cambiare le misure (lingua, virgolette) o arriva un font
+  endText = new MutationObserver(fitEnd);
+  [els.rbody, els.end].forEach(function (n) { endText.observe(n, { childList: true, characterData: true, subtree: true }); });
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", fitEnd);
 
   function openStory(id) {
     var s = findStory(id);
