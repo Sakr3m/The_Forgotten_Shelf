@@ -90,13 +90,24 @@
 
   function render() { texts.forEach(function (f) { f(); }); }
 
-  // dove sta: al centro finché non la si sposta; sempre tutta dentro la pagina
+  // dove sta: al centro finché non la si sposta; sempre tutta dentro la pagina. Si muove con transform (livello a parte:
+  // niente impaginazione né ridisegno a ogni spostamento, così segue il mouse senza ritardo)
+  var size = null; // misure lette una volta: all'inizio del trascinamento e a ogni ricollocazione
+
+  function measure() { size = { w: box.offsetWidth, h: box.offsetHeight, W: window.innerWidth, H: window.innerHeight }; }
+
+  function put(x, y) {
+    var maxX = Math.max(0, size.W - size.w), maxY = Math.max(0, size.H - size.h);
+    var at = { x: Math.round(Math.max(0, Math.min(maxX, x))), y: Math.round(Math.max(0, Math.min(maxY, y))) };
+    box.style.transform = "translate3d(" + at.x + "px, " + at.y + "px, 0)";
+    return at;
+  }
+
   function place() {
     if (!box || box.hidden || out) return;
-    var maxX = Math.max(0, window.innerWidth - box.offsetWidth), maxY = Math.max(0, window.innerHeight - box.offsetHeight);
-    var x = pos ? pos.x : maxX / 2, y = pos ? pos.y : maxY / 2;
-    box.style.left = Math.round(Math.max(0, Math.min(maxX, x))) + "px";
-    box.style.top = Math.round(Math.max(0, Math.min(maxY, y))) + "px";
+    measure();
+    var at = put(pos ? pos.x : (size.W - size.w) / 2, pos ? pos.y : (size.H - size.h) / 2);
+    if (pos) pos = at;
   }
 
   function drag() {
@@ -104,14 +115,14 @@
     box.addEventListener("pointerdown", function (e) {
       if (out || e.button !== 0 || e.target.closest("button")) return;
       e.preventDefault();
-      from = { x: e.clientX - box.offsetLeft, y: e.clientY - box.offsetTop };
+      measure();
+      var r = box.getBoundingClientRect();
+      from = { x: e.clientX - r.left, y: e.clientY - r.top };
       box.setPointerCapture(e.pointerId);
       box.classList.add("is-dragged");
     });
     box.addEventListener("pointermove", function (e) {
-      if (!from) return;
-      pos = { x: e.clientX - from.x, y: e.clientY - from.y };
-      place();
+      if (from) pos = put(e.clientX - from.x, e.clientY - from.y);
     });
     ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (type) {
       box.addEventListener(type, function () { from = null; box.classList.remove("is-dragged"); });
@@ -162,7 +173,7 @@
       d.head.appendChild(link);
     });
     d.body.className = "ks-window";
-    box.style.left = box.style.top = "";
+    box.style.transform = "";
     d.body.appendChild(box);
     dress();
     render();
