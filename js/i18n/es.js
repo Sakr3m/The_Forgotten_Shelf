@@ -288,6 +288,7 @@ window.TFS_I18N.strings["es"] = {
   "rb.story.wrongHour": "La Hora Equivocada V1",
   "rb.story.wrongHour2": "La Hora Equivocada V2",
   "rb.like": "Me gusta",
+  "rb.share": "Los relatos son gratuitos. Si te ha gustado, comparte y apoya el proyecto.",
   "rb.story.favoritePlace": "El Lugar Favorito",
   "rb.story.breathlessWords": "Palabras Sin Aliento",
   "rb.story.newHireDiary": "Diario de un Nuevo Empleado",

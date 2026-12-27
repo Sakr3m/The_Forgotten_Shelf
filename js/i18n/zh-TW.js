@@ -288,6 +288,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "rb.story.wrongHour": "錯誤的時刻 V1",
   "rb.story.wrongHour2": "錯誤的時刻 V2",
   "rb.like": "喜歡",
+  "rb.share": "故事都是免費的。如果你喜歡，歡迎分享並支持本專案。",
   "rb.story.favoritePlace": "最愛之地",
   "rb.story.breathlessWords": "無息之言",
   "rb.story.newHireDiary": "新進員工日記",

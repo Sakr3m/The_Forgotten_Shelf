@@ -288,6 +288,7 @@ window.TFS_I18N.strings["de"] = {
   "rb.story.wrongHour": "Die falsche Stunde V1",
   "rb.story.wrongHour2": "Die falsche Stunde V2",
   "rb.like": "Gefällt mir",
+  "rb.share": "Die Geschichten sind kostenlos. Wenn dir diese gefallen hat, teile und unterstütze das Projekt.",
   "rb.story.favoritePlace": "Der Lieblingsort",
   "rb.story.breathlessWords": "Atemlose Worte",
   "rb.story.newHireDiary": "Tagebuch eines Neuen Mitarbeiters",

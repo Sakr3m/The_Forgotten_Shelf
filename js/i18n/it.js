@@ -289,6 +289,7 @@ window.TFS_I18N.strings["it"] = {
   "rb.story.wrongHour": "L'Ora Sbagliata V1",
   "rb.story.wrongHour2": "L'Ora Sbagliata V2",
   "rb.like": "Mi piace",
+  "rb.share": "I racconti sono gratuiti. Se ti è piaciuto, condividi e sostieni il progetto.",
   "rb.story.favoritePlace": "Il Posto Preferito",
   "rb.story.breathlessWords": "Parole Senza Fiato",
   "rb.story.newHireDiary": "Diario di un Nuovo Assunto",

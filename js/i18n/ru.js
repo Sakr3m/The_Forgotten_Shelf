@@ -288,6 +288,7 @@ window.TFS_I18N.strings["ru"] = {
   "rb.story.wrongHour": "Неверный час V1",
   "rb.story.wrongHour2": "Неверный час V2",
   "rb.like": "Нравится",
+  "rb.share": "Рассказы бесплатны. Если понравилось, поделись проектом и поддержи его.",
   "rb.story.favoritePlace": "Любимое место",
   "rb.story.breathlessWords": "Слова без дыхания",
   "rb.story.newHireDiary": "Дневник нового сотрудника",

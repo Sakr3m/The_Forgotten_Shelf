@@ -593,6 +593,23 @@
 }
 .rb__like-name:lang(ja), .rb__like-name:lang(zh), .rb__like-name:lang(ko) { font-style: normal; letter-spacing: 0.1em; }
 
+/* Invito sotto il mi piace: compare solo con il mouse (o il fuoco da tastiera) sul cuore, acceso o spento */
+.rb__share {
+  margin: 0.78125vw 0 0; /* 15 px sotto la scritta: 50 px sotto il pallino */
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 1.04167vw; /* 20 px */
+  line-height: 1.5625vw;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--t-text);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.rb__share:lang(ja), .rb__share:lang(zh), .rb__share:lang(ko) { font-style: normal; letter-spacing: 0.1em; }
+.rb__end:has(.rb__like:hover) .rb__share,
+.rb__end:has(.rb__like:focus-visible) .rb__share { opacity: 1; }
+
 /* ---------- Opzioni ----------
    Colonna larga quanto il lettore (350 px), dalla parte opposta alla lista, con il titolo alla stessa altezza di "Racconti brevi".
    I pallini sono come quelli in basso: 50 px, bordo 2 px, icona 25 px, 50 px tra uno e l'altro */

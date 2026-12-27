@@ -288,6 +288,7 @@ window.TFS_I18N.strings["pl"] = {
   "rb.story.wrongHour": "Zła Godzina V1",
   "rb.story.wrongHour2": "Zła Godzina V2",
   "rb.like": "Lubię to",
+  "rb.share": "Opowiadania są darmowe. Jeśli ci się spodobało, udostępnij i wesprzyj projekt.",
   "rb.story.favoritePlace": "Ulubione Miejsce",
   "rb.story.breathlessWords": "Słowa Bez Tchu",
   "rb.story.newHireDiary": "Dziennik Nowego Pracownika",

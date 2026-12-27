@@ -288,6 +288,7 @@ window.TFS_I18N.strings["tr"] = {
   "rb.story.wrongHour": "Yanlış Saat V1",
   "rb.story.wrongHour2": "Yanlış Saat V2",
   "rb.like": "Beğen",
+  "rb.share": "Öyküler ücretsizdir. Beğendiysen projeyi paylaş ve destekle.",
   "rb.story.favoritePlace": "Favori Yer",
   "rb.story.breathlessWords": "Nefessiz Sözler",
   "rb.story.newHireDiary": "Yeni Çalışanın Günlüğü",
