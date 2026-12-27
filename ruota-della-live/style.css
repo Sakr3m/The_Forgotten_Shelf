@@ -1,0 +1,267 @@
+/* Stili solo della pagina "Ruota della Live". Misure a 1920 px di larghezza, per --p (un pixel), multiple di 5; bordi da 2 px. */
+
+.rl {
+  --p: 0.0520833vw;
+  --d: min(calc(700 * var(--p)), calc(100vh - 430 * var(--p))); /* lato della ruota */
+  cursor: pointer;
+  user-select: none;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+}
+.rl.is-entered { cursor: default; }
+
+/* "Clicca per entrare": al centro esatto, poi svanisce; il resto compare dopo (1 s e 1 s) */
+.rl__hint-box {
+  position: absolute;
+  top: calc(50% - 12.5 * var(--p));
+  left: 0;
+  width: 100%;
+  transition: opacity var(--fade-ms) ease, visibility 0s linear var(--fade-ms);
+  text-align: center;
+}
+.rl__hint-box .home__hint { margin-top: 0; }
+.rl.is-entered .rl__hint-box { opacity: 0; visibility: hidden; }
+
+.rl__ui {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--fade-ms) ease var(--fade-ms), visibility 0s linear var(--fade-ms);
+}
+.rl.is-entered .rl__ui { opacity: 1; visibility: visible; }
+.rl.is-entered .rl__col, .rl.is-entered .rl__stage { pointer-events: auto; }
+
+/* ---------- le due colonne: 350 px, 50 dai bordi, 50 sotto il lettore e 50 sopra i pulsanti ---------- */
+.rl__col {
+  position: absolute;
+  top: calc(170 * var(--p));
+  bottom: calc(130 * var(--p));
+  width: calc(350 * var(--p));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  transition: opacity 0.5s ease;
+}
+.rl__left { left: calc(50 * var(--p)); gap: calc(10 * var(--p)); }
+.rl__right { right: calc(50 * var(--p)); gap: calc(10 * var(--p)); }
+
+.rl__head, .rl__title {
+  margin: 0;
+  font-size: calc(20 * var(--p));
+  line-height: calc(30 * var(--p));
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-transform: uppercase;
+}
+.rl__head { font-size: calc(25 * var(--p)); }
+.rl__caption {
+  flex: none;
+  min-height: calc(25 * var(--p));
+  margin: 0;
+  font-size: calc(20 * var(--p));
+  line-height: calc(25 * var(--p));
+  font-style: italic;
+}
+
+.rl__input, .rl__btn, .rl__name {
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--t-text);
+  border-radius: 0;
+}
+.rl__input {
+  flex: none;
+  height: calc(100 * var(--p));
+  padding: calc(10 * var(--p));
+  resize: none;
+  font-size: calc(20 * var(--p));
+  background: #0b0b0e;
+  border: 2px solid rgba(var(--t-main-rgb), 0.65);
+  scrollbar-width: thin;
+}
+.rl__input:focus { outline: none; border-color: var(--t-light); }
+.rl__btn {
+  flex: none;
+  height: calc(40 * var(--p));
+  font-size: calc(15 * var(--p));
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(var(--t-main-rgb), 0.65);
+  cursor: pointer;
+}
+.rl__btn:hover:not(:disabled), .rl__btn:focus-visible { outline: none; color: var(--t-bright); border-color: var(--t-light); }
+.rl button:disabled, .rl input:disabled, .rl textarea:disabled { opacity: 0.5; cursor: default; }
+
+/* la tabella dei nomi: una riga per nome, scorre */
+.rl__list, .rl__history {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid rgba(var(--t-main-rgb), 0.3);
+  border-bottom: 2px solid rgba(var(--t-main-rgb), 0.3);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent;
+  user-select: text;
+}
+.rl__row {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--p));
+  height: calc(35 * var(--p));
+  border-bottom: 2px solid rgba(var(--t-main-rgb), 0.15);
+}
+.rl__num {
+  flex: none;
+  width: calc(40 * var(--p));
+  font-size: calc(15 * var(--p));
+  font-variant-numeric: lining-nums tabular-nums;
+  opacity: 0.6;
+}
+.rl__name {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  font-size: calc(20 * var(--p));
+  text-align: left;
+  text-overflow: ellipsis;
+  background: transparent;
+  border: 0;
+}
+.rl__name:focus { outline: none; color: var(--t-bright); }
+.rl__x {
+  flex: none;
+  width: calc(30 * var(--p));
+  height: calc(30 * var(--p));
+  margin-right: calc(5 * var(--p));
+  padding: 0;
+  font-size: calc(20 * var(--p));
+  color: var(--t-text);
+  background: transparent;
+  border: 0;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.rl__x:hover, .rl__x:focus-visible { opacity: 1; outline: none; color: rgb(200, 80, 72); }
+
+.rl__history li {
+  height: calc(30 * var(--p));
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: calc(20 * var(--p));
+  line-height: calc(30 * var(--p));
+}
+.rl__history li:first-child { color: var(--t-bright); }
+.rl__history:empty::before { content: attr(data-empty); display: block; padding-top: calc(10 * var(--p)); font-size: calc(15 * var(--p)); font-style: italic; opacity: 0.6; }
+
+/* ---------- pallini ---------- */
+.rl__dots { flex: none; display: flex; justify-content: center; gap: calc(50 * var(--p)); }
+.rl__dot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(50 * var(--p));
+  height: calc(50 * var(--p));
+  padding: 0;
+  color: var(--t-text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-edge);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.5s ease;
+}
+.rl__dot svg { width: calc(20 * var(--p)); height: calc(20 * var(--p)); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.rl__dot[aria-pressed="false"], .rl__dot[aria-checked="false"] { color: rgba(var(--t-text-rgb), 0.5); border-color: rgba(var(--t-main-rgb), 0.3); }
+.rl__dot:hover, .rl__dot:focus-visible { outline: none; color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); }
+
+/* ---------- la ruota ---------- */
+.rl__stage {
+  position: absolute;
+  top: calc(180 * var(--p));
+  bottom: calc(150 * var(--p));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(1000 * var(--p));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.rl__wheel { position: relative; flex: none; width: var(--d); height: var(--d); }
+.rl__canvas { display: block; width: 100%; height: 100%; border-radius: 50%; cursor: pointer; box-shadow: 0 0 calc(50 * var(--p)) rgba(var(--t-glow-rgb), 0.2); }
+.rl__pointer { /* la freccia in alto, che entra nella ruota */
+  position: absolute;
+  left: 50%;
+  top: calc(-20 * var(--p));
+  width: calc(40 * var(--p));
+  height: calc(50 * var(--p));
+  transform: translateX(-50%);
+  background: var(--t-bright);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.9));
+  pointer-events: none;
+}
+.rl__spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(130 * var(--p));
+  height: calc(130 * var(--p));
+  transform: translate(-50%, -50%);
+  padding: 0;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: calc(25 * var(--p));
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
+  text-transform: uppercase;
+  color: var(--t-text);
+  background: #0b0b0e;
+  border: 2px solid var(--t-main);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.rl__spin:hover:not(:disabled), .rl__spin:focus-visible { outline: none; color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(30 * var(--p)) rgba(var(--t-glow-rgb), 0.5); }
+.rl.is-spinning .rl__spin, .rl.is-spinning .rl__canvas { cursor: default; }
+.rl.is-spinning .rl__spin:disabled { opacity: 1; }
+.rl__winner {
+  flex: none;
+  width: 100%;
+  height: calc(45 * var(--p));
+  margin: calc(10 * var(--p)) 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: calc(30 * var(--p));
+  line-height: calc(45 * var(--p));
+}
+.rl.has-winner .rl__winner { color: var(--t-bright); font-size: calc(35 * var(--p)); text-shadow: 0 0 calc(20 * var(--p)) rgba(var(--t-halo-rgb), 0.9); }
+/* il posto del pulsante c'è sempre, così la ruota non si sposta */
+.rl__remove { width: calc(350 * var(--p)); }
+.rl__remove[hidden][hidden] { display: block; visibility: hidden; }
+
+/* ---------- solo la ruota ---------- */
+.rl-quiet .rl { --d: min(calc(900 * var(--p)), calc(100vh - 200 * var(--p))); }
+.rl-quiet .rl__col { opacity: 0; visibility: hidden; }
+.rl-quiet .rl__stage { top: 0; bottom: 0; }
+.rl-quiet .rl__remove[hidden][hidden], .rl-quiet .rl__remove { visibility: hidden; }
+body.rl-quiet > .lang, body.rl-quiet > .music, body.rl-quiet > .round-link, body.rl-quiet > .site-footer, body.rl-quiet > .ks { visibility: hidden; }
+.rl > .rl__dot { position: absolute; top: calc(50 * var(--p)); right: calc(50 * var(--p)); z-index: 5; }
+.rl > .rl__dot.is-idle { opacity: 0; }
+
+.is-mobile .rl { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rl__hint-box, .rl__ui, .rl__col { transition: none; }
+}

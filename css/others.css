@@ -11,7 +11,7 @@
   transform: translateY(-3.64583vw); /* 70 px */
 }
 
-/* Sotto il pallino col lucchetto (25 px di stacco), due file da 4 */
+/* Sotto il pallino col lucchetto (25 px di stacco), due file: sopra le 4 aperte, sotto le 5 barrate */
 .menu__others {
   position: absolute;
   top: calc(100% + 1.30208vw); /* 25 px */
@@ -24,6 +24,10 @@
   width: max-content;
   opacity: 0;
   transition: opacity 0.25s ease;
+}
+
+.menu__others .menu__row {
+  gap: 1.5625vw; /* 30 px: in fila da 5 ci stanno (1870 px) */
 }
 
 .menu__others.is-on {
