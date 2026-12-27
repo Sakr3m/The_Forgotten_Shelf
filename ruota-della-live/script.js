@@ -5,7 +5,7 @@
   if (window.TFS_DEVICE.isMobile) return;
 
   var MAX = 1000;
-  var TIMES = { short: [5000, 5], medium: [9000, 8], long: [16000, 14] }; // durata (ms) e giri
+  var TIMES = { short: [5000, 5], medium: [10000, 8], long: [15000, 14] }; // durata (ms) e giri
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function $(id) { return document.getElementById(id); }
