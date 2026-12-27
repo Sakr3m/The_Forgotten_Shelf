@@ -37,9 +37,14 @@
   // Vale tutta la pagina (come nella home e in Ni'Arh), non solo la scritta. Selettore lingua, lettore, pallini e barra
   // stanno fuori da #page, quindi i loro click non entrano qui; il resto è nascosto finché non si entra.
   page.addEventListener("click", enter);
+  // Un pulsante solo cliccato col mouse non conta come selezionato: Invio fa entrare. Conta quello raggiunto con Tab.
+  var byMouse = false;
+  document.addEventListener("pointerdown", function () { byMouse = true; }, true);
+  document.addEventListener("keydown", function (e) { if (e.key === "Tab") byMouse = false; }, true);
   document.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter") return;
-    if (e.target.closest && e.target.closest(".lang, .music, .round-link, .wall, button, a, input, select, textarea, [role=slider]")) return;
+    if (e.key !== "Enter" || e.defaultPrevented) return;
+    if (e.target.closest && e.target.closest('.tl, .st, [aria-expanded="true"]')) return; // finestre e tendina aperte
+    if (!byMouse && e.target.closest && e.target.closest(".lang, .music, .round-link, .wall, button, a, input, select, textarea, [role=slider]")) return;
     e.preventDefault();
     enter();
   });
