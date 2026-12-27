@@ -1,0 +1,79 @@
+/* Aggiornamento automatico (lo carica js/shell.js, quindi vale per tutte le pagine, anche quelle nuove).
+   Quando la pagina viene aperta o ripresa controlla se sul sito ne è uscita una versione più recente; se sì riscarica
+   i file dal server (come Ctrl+F5) e ricarica. Salvataggi e impostazioni (localStorage, IndexedDB) non si toccano.
+
+   È più recente se il server ha una data (Last-Modified) successiva a quella della pagina aperta, o se la pagina sul server
+   chiama file con un ?v= che qui non c'è. Si controlla:
+   - all'apertura e quando il browser la ripesca dalla memoria (Indietro/Avanti): si aggiorna subito;
+   - tornando su una scheda lasciata da almeno AWAY_MS: si aggiorna, ma non con la musica accesa o mentre si sta scrivendo.
+   Ogni versione fa ricaricare una volta sola (sessionStorage), così non può andare in ciclo. */
+
+(function () {
+  var AWAY_MS = 30 * 60 * 1000;
+  var SLACK_MS = 60 * 1000; // i file di una stessa pubblicazione possono avere date diverse di pochi secondi
+  var MARK = "tfs.update";
+  var opened = Date.parse(document.lastModified); // data del file aperto (ora di adesso se il server non la dice)
+  var hiddenAt = 0, busy = false;
+
+  if (!window.fetch || !/^https?:$/.test(location.protocol)) return;
+  var url = location.href.split("#")[0];
+
+  // la versione sul server, se è più nuova di quella aperta (altrimenti null)
+  function newer() {
+    return fetch(url, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) return null;
+      var stamp = r.headers.get("Last-Modified");
+      return r.text().then(function (html) {
+        var theirs = new DOMParser().parseFromString(html, "text/html");
+        var refs = Array.prototype.map.call(theirs.querySelectorAll('script[src*="?v="], link[href*="?v="]'), function (el) {
+          return el.getAttribute("src") || el.getAttribute("href");
+        });
+        var missing = refs.filter(function (ref) {
+          return !document.querySelector('script[src="' + ref + '"], link[href="' + ref + '"]');
+        });
+        var dated = stamp && Date.parse(stamp) - opened > SLACK_MS;
+        return dated || missing.length ? (stamp || "") + " " + missing.join(" ") : null;
+      });
+    });
+  }
+
+  // riscarica dal server, scavalcando la memoria del browser, tutto ciò che la pagina ha usato di questo sito
+  function refresh() {
+    var files = [url].concat(performance.getEntriesByType("resource").map(function (e) { return e.name; }))
+      .filter(function (f, i, all) {
+        return f.indexOf(location.origin + "/") === 0 && all.indexOf(f) === i && !/\.(mp3|ogg|m4a|wav|mp4|webm)(\?|$)/i.test(f);
+      });
+    return Promise.all(files.map(function (f) {
+      return fetch(f, { cache: "reload" }).then(function (r) { return r.blob(); }).catch(function () { /* quel file resta com'è */ });
+    }));
+  }
+
+  function busyUser() {
+    var el = document.activeElement;
+    var writing = !!el && (el.isContentEditable || el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && /^(text|search|)$/.test(el.getAttribute("type") || "")) && !!el.value);
+    return writing || !!document.querySelector(".music.is-playing");
+  }
+
+  function check(careful) {
+    if (busy || navigator.onLine === false) return;
+    busy = true;
+    newer().then(function (version) {
+      if (!version || (careful && busyUser())) return;
+      var key = location.pathname + " " + version;
+      try {
+        if (sessionStorage.getItem(MARK) === key) return;
+        sessionStorage.setItem(MARK, key);
+      } catch (e) { return; } // senza sessionStorage non si può evitare un ciclo
+      return refresh().then(function () { location.reload(); });
+    }).catch(function () { /* senza rete si tiene quello che c'è */ }).then(function () { busy = false; });
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (hiddenAt && Date.now() - hiddenAt >= AWAY_MS) check(true);
+    hiddenAt = 0;
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) check(false); });
+  if (document.readyState === "complete") check(false);
+  else window.addEventListener("load", function () { check(false); });
+})();

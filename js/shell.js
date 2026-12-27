@@ -141,4 +141,9 @@
   ].join("\n");
 
   document.body.insertAdjacentHTML("afterbegin", lang + "\n" + round + "\n" + rightSide + "\n" + homeLink + "\n" + music + "\n" + footer + "\n" + error);
+
+  // Aggiornamento automatico all'ultima versione del sito (js/update.js)
+  var update = document.createElement("script");
+  update.src = base + "js/update.js";
+  document.head.appendChild(update);
 })();
