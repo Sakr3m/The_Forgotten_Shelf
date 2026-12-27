@@ -2,7 +2,7 @@
    Il filtro è lo stesso velo nero della Modalità zoom dell'Agenda (resta il 6% della luce, niente sfocatura), steso però sui
    singoli pezzi della colonna: così il pallino e il suo ventaglio restano fuori senza giochi di livelli.
    Si esce scegliendo, ripremendo il pallino, cliccando altrove (i pezzi scuri valgono come nero) o con Esc.
-   TFS_VEIL.open(pallino, { keep: [cosa resta acceso], close: funzione }) / TFS_VEIL.close(pallino) per chi ha il suo ventaglio;
+   TFS_VEIL.open(pallino, { keep: [cosa resta acceso], close: funzione, clear: [alto, basso] }) / TFS_VEIL.close(pallino) per chi ha il suo ventaglio;
    TFS_VEIL.fan(contenitore) per i ventagli che si aprono solo con la classe is-open (grandezza del testo, pagine, numero). */
 
 (function () {
@@ -40,7 +40,10 @@
     var from = window.getComputedStyle(el).filter;
     if (el.tfsVeil) el.tfsVeil.cancel(); // stava ancora schiarendo: si riparte da dove si trova
     var base = window.getComputedStyle(el).filter;
-    el.tfsVeil = el.animate([{ filter: from }, { filter: (base === "none" ? "" : base + " ") + DIM }], { duration: MS, easing: "ease", fill: "forwards" });
+    var a = { filter: from }, z = { filter: (base === "none" ? "" : base + " ") + DIM };
+    var box = cur.clear && el.getBoundingClientRect(); // sotto i pallini liberi (clear: [alto, basso]) sparisce del tutto
+    if (box && box.height && box.bottom > cur.clear[0] && box.top < cur.clear[1]) { a.opacity = window.getComputedStyle(el).opacity; z.opacity = 0; }
+    el.tfsVeil = el.animate([a, z], { duration: MS, easing: "ease", fill: "forwards" });
     el.tfsInert = el.tfsInert === undefined ? el.inert : el.tfsInert;
     el.inert = true;
   }
@@ -139,7 +142,7 @@
     var name = namer(head), line = name ? name.line : benchLine(head);
     var lit = line ? keep.concat(line) : keep; // la riga del nome resta accesa
     columns(head).forEach(function (col) { collect(col, lit, parts); });
-    cur = { head: head, keep: keep, close: o.close, parts: parts, name: name };
+    cur = { head: head, keep: keep, close: o.close, parts: parts, name: name, clear: o.clear };
     parts.forEach(dim);
   }
 

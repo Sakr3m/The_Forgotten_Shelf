@@ -89,7 +89,7 @@
       for (var j = 0; j < q.length; j++) out[j] = Math.min(max, q.charCodeAt(j));
       return out;
     }
-    var paint = cells(d.paint, 6), coast = cells(d.coast, 3), water = cells(d.water, 4), realm = cells(d.realm, 10);
+    var paint = cells(d.paint, 11), coast = cells(d.coast, 3), water = cells(d.water, 5), realm = cells(d.realm, 10);
     // le mappe salvate prima avevano i colori del clima: si scrivono adesso, così restano come erano
     if (!d.biomes) {
       var baked = M.bakeBiomes({ seed: d.seed | 0, H: H, cols: cols, rows: rows });
@@ -386,8 +386,8 @@
   var note = document.getElementById("mg-note");
   var paintBtn = document.getElementById("mg-paint");
   var paintIcon = paintBtn.innerHTML;
-  var GROUNDS = { meadow: 1, snow: 2, sand: 3, arid: 4, woodland: 5, beach: 6 }; // i pennelli della terra (come si scrivono in world.paint)
-  var WATERS = { w_sea: 0, w_deep: 1, w_clear: 2, w_ice: 3, w_murk: 4 }; // i pennelli dell'acqua (world.water)
+  var GROUNDS = { meadow: 1, snow: 2, sand: 3, arid: 4, woodland: 5, beach: 6, tundra: 7, savanna: 8, steppe: 9, volcanic: 10, corrupt: 11 }; // i pennelli della terra (come si scrivono in world.paint)
+  var WATERS = { w_sea: 0, w_deep: 1, w_clear: 2, w_ice: 3, w_murk: 4, w_lava: 5 }; // i pennelli dell'acqua (world.water)
 
   // le scelte che descrivono la mappa seguono la mappa che si sta guardando
   function sync() {
@@ -1100,7 +1100,7 @@
     // il verme rimasto senza sabbia se ne va
     world.stamps = world.stamps.filter(function (s) { return s.t !== "sandworm" || M.fits(world, s.t, s.x, s.y); });
     // monti, colline e boschi sotto il pennello si adeguano al terreno nuovo
-    var as = [null, "green", "snow", "arid", "arid", "green", "arid"][kind];
+    var as = [null, "green", "snow", "arid", "arid", "green", "arid", "snow", "arid", "arid", "arid", "arid"][kind];
     world.stamps.forEach(function (s) {
       if (Math.hypot(s.x - p.x, s.y - p.y) >= R) return;
       if (s.t === "mountain" || s.t === "hill") s.k = as;

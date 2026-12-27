@@ -5,7 +5,8 @@ window.TFS_MAP = window.TFS_MAP || {};
 
 (function (M) {
   var COLORS = { meadow: "#8a9a45", woodland: "#33521f", sand: "#e3bd70", arid: "#96683c", snow: "#eef0ee", beach: "#efd79a",
-    w_sea: "#1c4a66", w_deep: "#081a36", w_clear: "#2fb0b4", w_ice: "#bcd6e2", w_murk: "#475934" };
+    w_sea: "#1c4a66", w_deep: "#081a36", w_clear: "#2fb0b4", w_ice: "#bcd6e2", w_murk: "#475934",
+    tundra: "#8fa79c", savanna: "#c8912e", steppe: "#9c9a72", volcanic: "#2b2627", corrupt: "#6b2f86", w_lava: "#e0461a" };
   var cache = {};
 
   function img(cv) { return '<img class="mg__thumb" src="' + cv.toDataURL() + '" alt="">'; }
@@ -35,6 +36,54 @@ window.TFS_MAP = window.TFS_MAP || {};
     return img(out);
   }
 
+  // i biomi nuovi si riconoscono anche dal disegno (in un quadrato di 80, riportato nel tondo)
+  function dots(g, r, col, n, size) {
+    g.fillStyle = col;
+    for (var i = 0; i < n; i++) { g.beginPath(); g.arc(r() * 80, r() * 80, size * (0.6 + r() * 0.8), 0, Math.PI * 2); g.fill(); }
+  }
+  function line(g, col, w, pts) {
+    g.strokeStyle = col;
+    g.lineWidth = w;
+    g.lineCap = g.lineJoin = "round";
+    g.beginPath();
+    pts.forEach(function (p, i) { if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+    g.stroke();
+  }
+  var DRAW = {
+    volcanic: function (g, r) {
+      dots(g, r, "#453d3d", 30, 4);
+      [[[4, 26], [24, 34], [36, 24], [58, 36], [78, 30]], [[24, 34], [30, 52], [20, 74]], [[58, 36], [52, 56], [64, 66], [62, 80]]].forEach(function (p) { line(g, "#d8401f", 6, p); line(g, "#ffb13b", 2, p); });
+    },
+    corrupt: function (g, r) {
+      dots(g, r, "#2c0d3d", 16, 9);
+      dots(g, r, "#c26bdc", 14, 3);
+      line(g, "#1a0526", 5, [[8, 60], [30, 48], [40, 58], [56, 40], [74, 44]]);
+    },
+    tundra: function (g, r) { dots(g, r, "#66756a", 18, 7); dots(g, r, "#eef4f2", 26, 4); },
+    savanna: function (g, r) {
+      for (var i = 0; i < 26; i++) { var x = r() * 80, y = r() * 80; line(g, "#8a5a14", 3, [[x, y], [x - 3, y - 9]]); }
+      [[24, 30], [54, 56]].forEach(function (p) {
+        line(g, "#4a2f12", 5, [[p[0], p[1] + 16], p]);
+        g.fillStyle = "#3f5a1c";
+        g.beginPath();
+        g.ellipse(p[0], p[1], 17, 8, 0, 0, Math.PI * 2);
+        g.fill();
+      });
+    },
+    steppe: function (g, r) {
+      for (var y = 10; y < 80; y += 14) {
+        var p = [];
+        for (var x = 0; x <= 80; x += 10) p.push([x, y + (x % 20 ? -4 : 3)]);
+        line(g, "#6d6a48", 4, p);
+      }
+      dots(g, r, "#c9c6a0", 14, 3);
+    },
+    w_lava: function (g, r) {
+      dots(g, r, "#8a1d0c", 12, 9);
+      [[[0, 22], [22, 30], [40, 18], [62, 32], [80, 24]], [[0, 58], [20, 50], [42, 62], [60, 52], [80, 62]]].forEach(function (p) { line(g, "#ffb020", 10, p); line(g, "#fff08a", 3, p); });
+    }
+  };
+
   // un tondo del colore del bioma o dell'acqua, con la sua grana
   function swatch(name) {
     var cv = document.createElement("canvas");
@@ -45,6 +94,12 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.clip();
     g.fillStyle = COLORS[name];
     g.fillRect(0, 0, 68, 68);
+    if (DRAW[name]) {
+      g.translate(8, 8);
+      g.scale(0.65, 0.65);
+      DRAW[name](g, r);
+      return img(cv);
+    }
     for (var i = 0; i < 90; i++) {
       g.fillStyle = r() < 0.5 ? "rgba(255,255,255," + r() * 0.16 + ")" : "rgba(0,0,0," + r() * 0.16 + ")";
       g.beginPath();

@@ -8,7 +8,7 @@
   var M = window.TFS_MAP, E = window.TFS_MAP_ED, page = document.querySelector(".mg");
   var panel = document.getElementById("mg-panel");
   var levels = Array.prototype.slice.call(panel.querySelectorAll(".mg__level"));
-  var GROUNDS = ["meadow", "woodland", "snow", "sand", "beach", "arid"];
+  var GROUNDS = ["meadow", "woodland", "snow", "sand", "beach", "arid", "tundra", "savanna", "steppe", "volcanic", "corrupt"];
   var THREE = [[35, 55], [65, 0], [35, -55]]; // l'arco dei ventagli da tre: il primo, il più semplice, in basso
   var SHAPE_ICONS = {
     land: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l5-5 8 2 3 7-6 7-8-2zM12 9v6M9 12h6"/></svg>',
@@ -111,9 +111,22 @@
   // giro sta a 65 px dal centro (15 di nero); con più petali si allarga quanto basta perché non si tocchino
   var SPOTS = { 5: [[-15, 65], [40, 50], [65, 0], [40, -50], [-15, -65]], 6: [[-25, 70], [30, 70], [70, 30], [70, -30], [30, -70], [-25, -70]], // dal basso in su
     10: [[45, -115], [-45, -45], [95, -85], [5, -65], [120, -30], [120, 30], [55, -30], [95, 85], [55, 30], [45, 115]] };
-  // qui il giro di sempre coprirebbe il nome scritto sotto i pallini: stessi posti ravvicinati, spostati di un passo verso l'alto
-  var CLEAR = { "mg-biome-ground": [[30, 70], [70, 30], [70, -30], [30, -70], [-25, -70], [-70, -30]],
-    "mg-biome-water": [[40, 50], [65, 0], [40, -50], [-15, -65], [-60, -30]] };
+  // Dipingi terra e mare: i biomi non stanno a ventaglio ma liberi, due per fila nelle colonne dei pallini (15 px di nero tra le
+  // file, 50 tra i due). La terra si apre verso il basso, l'acqua verso l'alto; i più comuni vicino al pallino che li apre.
+  // Posti nell'ordine dei pulsanti in index.html (x cresce verso la mappa, come nei ventagli)
+  var SHEET = {
+    "mg-biome-ground": [[0, 105], [-100, 105], [0, 170], [-100, 170], [0, 235], [-100, 235], [0, 300], [-100, 300], [0, 365], [-100, 365], [0, 430]],
+    "mg-biome-water": [[0, -70], [-100, -70], [0, -135], [-100, -135], [0, -200], [-100, -200]]
+  };
+  // la fascia di colonna che i pallini liberi occupano: lì sotto non deve trasparire niente
+  function band(head) {
+    var at = SHEET[head.id];
+    if (!at) return null;
+    var r = head.getBoundingClientRect(), v = r.width / 50, ys = at.map(function (p) { return p[1]; });
+    // verso l'alto si svuota tutta la metà di sopra (pallino della terra e nome compresi)
+    var up = Math.min.apply(null, ys) < 0;
+    return [r.top + (up ? -350 : Math.min.apply(null, ys)) * v, r.bottom + Math.max.apply(null, ys) * v];
+  }
   function opens(wrap, head, petals) {
     function fan(v) {
       if (v) {
@@ -121,8 +134,9 @@
       }
       wrap.classList.toggle("is-open", v);
       head.setAttribute("aria-expanded", v ? "true" : "false");
+      if (SHEET[head.id]) panel.classList.toggle("has-sheet", v);
       // il resto della colonna si scurisce finché il ventaglio è aperto (js/fan-veil.js)
-      if (v) window.TFS_VEIL.open(head, { keep: [wrap], close: function () { fan(false); } });
+      if (v) window.TFS_VEIL.open(head, { keep: [wrap], clear: band(head), close: function () { fan(false); } });
       else window.TFS_VEIL.close(head);
     }
     // si apre un altro ventaglio: questo comincia subito a chiudersi, con la sua animazione
@@ -145,12 +159,14 @@
     head.setAttribute("aria-expanded", "false");
     level.insertBefore(wrap, before);
     petals.forEach(function (b, i) {
-      var at = (CLEAR[id] || SPOTS[petals.length])[i];
+      var at = (SHEET[id] || SPOTS[petals.length])[i];
       b.classList.add("mg__petal");
       b.style.setProperty("--x", at[0]);
       b.style.setProperty("--y", at[1]);
       wrap.appendChild(b);
     });
+    // pallini liberi: il fumetto Info sta sul singolo pallino, dalla parte opposta a quella in cui si aprono (js/info.js)
+    if (SHEET[id]) wrap.setAttribute("data-sheet", SHEET[id][0][1] < 0 ? "up" : "down");
 
     opens(wrap, head, petals);
 

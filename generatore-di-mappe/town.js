@@ -29,7 +29,7 @@
     var i = Math.round(place.y / M.CELL) * w.cols + Math.round(place.x / M.CELL);
     var ground = w.paint ? w.paint[i] || 1 : 1;
     if (ground === 6) ground = 3; // la spiaggia conta come sabbia
-    g.fillStyle = winter && ground !== 3 ? "#e7e9e6" : { 1: "#a9b56a", 2: "#e7e9e6", 3: "#e3c57e", 4: "#bd9260", 5: "#7f9450" }[ground] || "#a9b56a";
+    g.fillStyle = winter && ground !== 3 && ground < 10 ? "#e7e9e6" : { 1: "#a9b56a", 2: "#e7e9e6", 3: "#e3c57e", 4: "#bd9260", 5: "#7f9450", 7: "#a3b3ab", 8: "#c99f48", 9: "#aaa87e", 10: "#5a5052", 11: "#76488a" }[ground] || "#a9b56a";
     if (season === "autumn" && ground === 1) g.fillStyle = "#b3a558";
     g.fillRect(0, 0, W, H);
     for (var n = 0; n < 2400; n++) disc(r() * W, r() * H, 1 + r() * 9, r() < 0.5 ? "rgba(60,40,15,0.06)" : "rgba(255,245,200,0.07)");

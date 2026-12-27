@@ -215,7 +215,9 @@
       // una domanda aperta (dialog) sta sopra tutta la pagina: il fumetto deve starci dentro, se no resta sotto
       var host = hit.node.closest("dialog[open]") || document.body;
       if (tip.parentNode !== host) host.appendChild(tip);
-      var fan = fanOf(spot);
+      // pallini liberi ([data-sheet]): non è un ventaglio, ognuno ha il suo fumetto attaccato, con la codina al suo centro
+      var sheet = spot.classList.contains("mg__petal") && spot.closest("[data-sheet]");
+      var fan = sheet ? null : fanOf(spot);
       if (fan) return placeFan(fan);
       if (hit.node.getAttribute("aria-expanded") === "true") return; // menu o lista aperti: il fumetto li coprirebbe
       // si misura col fumetto invisibile, poi si mette sopra il mouse (o sotto, se sopra non c'è posto)
@@ -231,7 +233,7 @@
       var q = spot.getBoundingClientRect();
       var ax = q.left + q.width / 2;
       var left = Math.min(Math.max(8, ax - w / 2), window.innerWidth - w - 8);
-      var below = r.top - h - 12 < 8;
+      var below = r.top - h - 12 < 8 || !!sheet && sheet.getAttribute("data-sheet") === "up";
       var top = below ? r.bottom + 12 : r.top - h - 12;
       // elemento alto quasi quanto la finestra (le pagine in Modalità lettura): né sopra né sotto, si punta al suo centro
       if (below && r.bottom + 12 + h > window.innerHeight - 8) {
