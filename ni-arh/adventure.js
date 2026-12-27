@@ -17,6 +17,9 @@ var SAVE = (function () {
   };
 })();
 
+// partita sulla tavola: tornando sulla scheda non si ricarica per aggiornare (js/update.js), si perderebbero i progressi
+window.TFS_KEEP = function () { return board.classList.contains("is-in"); };
+
 function startBattle(n) {
   board.classList.add("is-away"); // prima la tavola si sfoca (0,5 s), poi compare il riquadro (0,5 s)
   window.setTimeout(function () { if (window.TFS_CREATOR && window.TFS_SKIP_FIGHTS) NGB.skip(n); else NGB.open(n); }, reduceMotion ? 0 : 500);

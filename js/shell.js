@@ -144,6 +144,6 @@
 
   // Aggiornamento automatico all'ultima versione del sito (js/update.js)
   var update = document.createElement("script");
-  update.src = base + "js/update.js";
+  update.src = base + "js/update.js?v=20261231aggiorna2";
   document.head.appendChild(update);
 })();

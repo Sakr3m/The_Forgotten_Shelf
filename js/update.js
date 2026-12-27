@@ -5,7 +5,8 @@
    È più recente se il server ha una data (Last-Modified) successiva a quella della pagina aperta, o se la pagina sul server
    chiama file con un ?v= che qui non c'è. Si controlla:
    - all'apertura e quando il browser la ripesca dalla memoria (Indietro/Avanti): si aggiorna subito;
-   - tornando su una scheda lasciata da almeno AWAY_MS: si aggiorna, ma non con la musica accesa o mentre si sta scrivendo.
+   - tornando su una scheda lasciata da almeno AWAY_MS: si aggiorna, ma non con la musica accesa, mentre si sta scrivendo
+     o se la pagina dice di tenerla com'è (window.TFS_KEEP).
    Ogni versione fa ricaricare una volta sola (sessionStorage), così non può andare in ciclo. */
 
 (function () {
@@ -51,7 +52,8 @@
   function busyUser() {
     var el = document.activeElement;
     var writing = !!el && (el.isContentEditable || el.tagName === "TEXTAREA" || (el.tagName === "INPUT" && /^(text|search|)$/.test(el.getAttribute("type") || "")) && !!el.value);
-    return writing || !!document.querySelector(".music.is-playing");
+    // window.TFS_KEEP: una pagina con qualcosa che non si salva (es. una partita in corso) risponde true per non essere ricaricata
+    return writing || !!document.querySelector(".music.is-playing") || !!(window.TFS_KEEP && window.TFS_KEEP());
   }
 
   function check(careful) {
