@@ -711,5 +711,3 @@ html:not(.fonts-loading) .mg__r .mg__l {
   .mg__level > .mg__cap { margin-top: calc(5 * var(--v)); }
 }
 
-/* Tipologia (e il ventaglio di "A colori"): tondi tutti uguali, 30 px come quelli dei colori al banco di lavoro */
-.mg__pals[data-opt="style"] .mg__pal svg, .mg__artfan .mg__pal svg { width: calc(30 * var(--v)); height: calc(30 * var(--v)); }
