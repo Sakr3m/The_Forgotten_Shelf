@@ -23,8 +23,9 @@
   <link rel="stylesheet" href="../css/music.css?v=20261231invio2">
   <link rel="stylesheet" href="../css/timeline.css?v=20261231invio2">
   <link rel="stylesheet" href="../css/steam.css?v=20261231invio2">
-  <link rel="stylesheet" href="style.css?v=20261231nomi4">
-  <link rel="stylesheet" href="bench.css?v=20261231tasti">
+  <link rel="stylesheet" href="../css/keys.css?v=20261231fluida">
+  <link rel="stylesheet" href="style.css?v=20261231schemi">
+  <link rel="stylesheet" href="bench.css?v=20261231schemi">
 </head>
 <body data-shell="game" data-font-ebg>
   <script src="../js/shell.js?v=20261231apertura"></script>
@@ -178,10 +179,10 @@
         <textarea class="cm__edit" id="cm-edit" rows="1" spellcheck="false" hidden></textarea>
         <p class="cm__tip-line" id="cm-help"></p>
       </div>
-      <p class="cm__note"><span class="cm__ln"></span><span class="cm__dm"></span><span class="cm__tx" data-i18n="mg.note"></span><span class="cm__dm"></span><span class="cm__ln"></span></p>
+      <p class="cm__note"><span class="cm__ln"></span><span class="cm__dm"></span><span class="cm__tx" id="cm-note" aria-live="polite"></span><span class="cm__dm"></span><span class="cm__ln"></span></p>
     </div>
     <!-- banco di lavoro, come nel Generatore di mappe: a sinistra gli strumenti in file, nella colonna di fronte le scelte
-         dello strumento in mano; in alto Annulla e Ripeti, in basso Fine, le spiegazioni e lo scambio dei lati -->
+         dello strumento in mano; Annulla e Ripeti sotto gli strumenti, in basso Fine, scambio dei lati, scorciatoie e spiegazioni -->
     <div class="cm__col cm__col--tools">
       <div class="cm__group">
         <div class="cm__row">
@@ -207,23 +208,22 @@
         <div class="cm__sep" aria-hidden="true"></div>
         <div class="cm__row"><button class="cm__pal" type="button" data-act="zoomout" data-i18n-label="cm.zoomOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a6 6 0 1 0 12 0a6 6 0 1 0-12 0M14.500 14.500L20 20M7.500 10h5"/></svg></button><button class="cm__pal" type="button" data-act="zoomin" data-i18n-label="cm.zoomIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a6 6 0 1 0 12 0a6 6 0 1 0-12 0M14.500 14.500L20 20M7.500 10h5M10 7.500v5"/></svg></button><button class="cm__pal" type="button" data-act="center" data-i18n-label="cm.center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M12 10v4M10 12h4"/></svg></button></div>
         <p class="cm__name" aria-hidden="true"></p>
+        <div class="cm__sep" aria-hidden="true"></div>
         <div class="cm__row">
           <button class="cm__pal cm__toggle" type="button" data-fly="cm-fly-grid" aria-pressed="false" aria-expanded="false" aria-controls="cm-fly-grid" data-i18n-label="cm.grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.300h16M4 14.700h16M9.300 4v16M14.700 4v16"/></svg></button>
           <button class="cm__pal" type="button" data-act="tidy" data-i18n-label="cm.tidy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M5 14v-3h14v3M12 8v3M3 15h4v5H3zM10 15h4v5h-4zM17 15h4v5h-4z"/></svg></button>
           
         </div>
         <p class="cm__name" aria-hidden="true"></p>
-      </div>
-    </div>
-    <div class="cm__col cm__col--opts">
-      <div class="cm__group cm__top">
+        <div class="cm__sep" aria-hidden="true"></div>
         <div class="cm__row cm__row--history">
           <button class="cm__pal" type="button" data-act="undo" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button>
           <button class="cm__pal" type="button" data-act="redo" data-i18n-label="cm.redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button>
         </div>
         <p class="cm__name" aria-hidden="true"></p>
-        <div class="cm__sep" aria-hidden="true"></div>
       </div>
+    </div>
+    <div class="cm__col cm__col--opts">
       <div class="cm__ctxs">
       <div class="cm__ctx" id="cm-fly-shape" hidden>
         <p class="cm__opt-title" data-i18n="cm.shapes"></p>
@@ -357,7 +357,7 @@
         <p class="cm__name" aria-hidden="true"></p>
         <!-- la "i" è lo stesso interruttore di quella in basso, che qui è coperta (js/info.js) -->
         <div class="cm__row">
-          <button class="cm__pal cm__keys" type="button" id="cm-keys" data-i18n-label="keys.label" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M6 12.5h.01M18 12.5h.01M8.5 15h7"/></svg></button><button class="cm__pal cm__toggle" type="button" id="cm-info" data-info-toggle data-i18n-label="info.label" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="1.9" fill="currentColor" stroke="none"/><path d="M9 10.4h3v9.6M8.5 20h7"/></svg></button>
+          <button class="cm__pal cm__keys" type="button" id="cm-keys" data-i18n-label="keys.label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M6 12.5h.01M18 12.5h.01M8.5 15h7"/></svg></button><button class="cm__pal cm__toggle" type="button" id="cm-info" data-info-toggle data-i18n-label="info.label" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="1.9" fill="currentColor" stroke="none"/><path d="M9 10.4h3v9.6M8.5 20h7"/></svg></button>
           
         </div>
         <p class="cm__name" aria-hidden="true"></p>
@@ -376,7 +376,7 @@
 
   <script src="../js/fonts.js?v=20261231invio2"></script>
   <script src="../js/transition.js?v=20261231invio2"></script>
-  <script src="../js/i18n.js?v=20261231manga"></script>
+  <script src="../js/i18n.js?v=20261231schemi"></script>
   <script src="../js/lang.js?v=20261231invio2"></script>
   <script src="../js/config.js?v=20261231ruota"></script>
   <script src="../js/device.js?v=20261231invio2"></script>
@@ -404,9 +404,11 @@
   <script src="../js/pdf.js?v=20261231invio2"></script>
   <script src="export.js?v=20261231invio2"></script>
   <script src="search.js?v=20261231invio2"></script>
-  <script src="editor.js?v=20261231invio2"></script>
+  <script src="editor.js?v=20261231schemi"></script>
   <script src="info-tips.js?v=20261231tasti"></script>
   <script src="../js/info.js?v=20261231scorciatoie"></script>
-<script src="../js/icon-fit.js?v=20261231venti" data-fit=".round-link, #tv-side, #ag-side, #bk-side, #im-side, #cm-side, #tv-quiet, #bk-quiet, #bk-quotes, #bk-views .bk__pal, #ag-export, #ag-import, #im-png, #im-save, #im-open, .cm__pal[data-act='png'], .cm__pal[data-act='save'], .cm__pal[data-act='open']"></script>
+<script src="keys-list.js?v=20261231schemi"></script>
+  <script src="../js/keys.js?v=20261231agtasti"></script>
+<script src="../js/icon-fit.js?v=20261231venti" data-fit=".cm__pal, .round-link, #tv-side, #ag-side, #bk-side, #im-side, #cm-side, #tv-quiet, #bk-quiet, #bk-quotes, #bk-views .bk__pal, #ag-export, #ag-import, #im-png, #im-save, #im-open, .cm__pal[data-act='png'], .cm__pal[data-act='save'], .cm__pal[data-act='open']"></script>
 </body>
 </html>

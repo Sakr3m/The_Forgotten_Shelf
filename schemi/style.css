@@ -186,28 +186,28 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 .cm__opts .cm__fan[data-color="ivory"] svg circle { fill: rgb(234, 226, 206); }
 .cm__opts .cm__fan[data-color="gold"] svg circle { fill: rgb(217, 197, 138); }
 .cm__opts .cm__fan[data-color="bronze"] svg circle { fill: rgb(191, 159, 122); }
-/* i quattro colori: pallini pieni da 40 px nascosti dietro quello grande; bianco e avorio da scelti diventano neri, così si vede il cerchietto */
+/* i quattro colori: pallini da 50 px col tondo da 20 al centro, nascosti dietro quello grande.
+   Si aprono a sinistra (verso il centro), a 15 px di nero dal pallino e tra loro come i ventagli di Racconti brevi: bianco in basso */
 .cm__opts .cm__color {
   position: absolute;
-  top: calc(5 * var(--v));
-  left: calc(5 * var(--v));
-  width: calc(40 * var(--v));
-  height: calc(40 * var(--v));
-  background: var(--dot);
-  border-color: transparent;
-  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  top: 0;
+  left: 0;
+  width: calc(50 * var(--v));
+  height: calc(50 * var(--v));
+  background: #000;
+  border-color: var(--t-edge);
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.cm__opts .cm__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * -60 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
-.cm__opts .cm__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 65 * var(--v)), calc(var(--fan) * 0 * var(--v))); }
-.cm__opts .cm__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * -15 * var(--v)), calc(var(--fan) * -65 * var(--v))); }
-.cm__opts .cm__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 40 * var(--v)), calc(var(--fan) * -50 * var(--v))); }
+.cm__opts .cm__color::before { content: ""; width: calc(20 * var(--v)); height: calc(20 * var(--v)); border-radius: 50%; background: var(--dot); }
+.cm__opts .cm__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 0 * var(--v)), calc(var(--fan) * 65 * var(--v))); }
+.cm__opts .cm__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 56.3 * var(--v)), calc(var(--fan) * 32.5 * var(--v))); }
+.cm__opts .cm__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 56.3 * var(--v)), calc(var(--fan) * -32.5 * var(--v))); }
+.cm__opts .cm__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 0 * var(--v)), calc(var(--fan) * -65 * var(--v))); }
 .cm__opts .cm__color[aria-checked="false"] { opacity: 0.8; }
 .cm__opts .cm__color:hover,
-.cm__opts .cm__color:focus-visible { border-color: #ffffff; opacity: 1; }
-.cm__opts .cm__color[aria-checked="true"] { border-color: #ffffff; }
-.cm__opts .cm__color[data-color="pure"][aria-checked="true"],
-.cm__opts .cm__color[data-color="ivory"][aria-checked="true"] { background: #000; }
-.cm__opts .cm__color[data-color="ivory"][aria-checked="true"] { border-color: rgb(234, 226, 206); }
+.cm__opts .cm__color:focus-visible,
+.cm__opts .cm__color[aria-checked="true"] { border-color: var(--t-light); opacity: 1; }
+.cm__opts .cm__color[aria-checked="true"] { box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
 .cm__opts .cm__palette:not(.is-open) .cm__color {
   opacity: 0;
   visibility: hidden;
@@ -246,6 +246,10 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 }
 .cm__tip-line { position: absolute; left: 0; right: 0; bottom: calc(10 * var(--v)); margin: 0; text-align: center; font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); font-style: italic; font-size: calc(18 * var(--v)); color: rgba(var(--t-main-rgb), 0.5); pointer-events: none; }
 .cm__note { display: flex; align-items: center; gap: calc(15 * var(--v)); height: calc(50 * var(--v)); margin: 0; font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); font-style: italic; font-size: calc(20 * var(--v)); color: rgba(var(--t-text-rgb), 0.8); }
+.cm__tx { flex: none; max-width: 90%; display: flex; justify-content: center; white-space: nowrap; overflow: hidden; padding: 0 calc(5 * var(--v)); transition: width 1s ease-in-out; }
+/* due frasi a turno, come nel Generatore di mappe (editor.js): 1 s per comparire, 3 s piena, 1 s per sparire */
+.cm.is-entered .cm__tx { animation: cm-note 5s ease-in-out var(--fade-ms, 1000ms) infinite; }
+@keyframes cm-note { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } }
 .cm__ln { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
 .cm__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
 .cm__dm { flex: none; width: calc(10 * var(--v)); height: calc(10 * var(--v)); background: rgba(var(--t-text-rgb), 0.9); transform: rotate(45deg); }
@@ -273,3 +277,10 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 @media (prefers-reduced-motion: reduce) {
   .cm__welcome, .cm__opts, .cm__stage { transition: none; }
 }
+
+/* i font: "Aa" larga 20 px con qualunque carattere, come le icone */
+.cm__pal[data-value="eb"] .cm__aa { font-size: calc(17 * var(--v)); }
+.cm__pal[data-value="ss"] .cm__aa { font-size: calc(19 * var(--v)); }
+.cm__pal[data-value="pf"] .cm__aa { font-size: calc(16 * var(--v)); }
+.cm__pal[data-value="ka"] .cm__aa { font-size: calc(18 * var(--v)); }
+.cm__pal[data-value="sm"] .cm__aa { font-size: calc(17 * var(--v)); }
