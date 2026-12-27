@@ -439,7 +439,7 @@
   }
 
   var compassBtn = document.getElementById("mg-compass");
-  var roseBtn = document.getElementById("mg-rose"); // lo stesso interruttore, nel banco di lavoro
+  var roseBtn = document.getElementById("mg-rose"); // lo stesso interruttore, nel banco di lavoro (fra gli ornamenti)
   [compassBtn, roseBtn].forEach(function (b) {
     b.addEventListener("click", function () {
       opts.compass = opts.compass === "0" ? "1" : "0";

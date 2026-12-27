@@ -87,3 +87,9 @@
 
 /* nella schermata di base le freccette e il "meno" senza niente da fare si spengono */
 .im__opts--right button:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
+
+/* scorciatoie da tastiera (ancora spente): sempre a sinistra della "i" */
+.im.is-flipped .im__col .im__row:has(> #im-info) { flex-direction: row; }
+.im__pal.im__keys { position: relative; cursor: not-allowed; opacity: 0.45; box-shadow: none; }
+.im__keys::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(200, 80, 72, 0.9) calc(50% - 1px), rgba(200, 80, 72, 0.9) calc(50% + 1px), transparent calc(50% + 1px)); }

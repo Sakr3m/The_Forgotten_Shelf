@@ -1,4 +1,4 @@
-/* Pallini in basso: Discord, Twitch, Coffee e Home/Avviso a sinistra; Info, Steam e Timeline a destra.
+/* Pallini in basso: Discord, YouTube, Twitch, Coffee e Home/Avviso a sinistra; scorciatoie, Info, Steam e Timeline a destra.
    Misure a 1920 di larghezza: pallino 50x50 px, distanza dal basso 30 px, dai bordi laterali 50 px,
    50 px tra un pallino e l'altro. Tutto è in vw, quindi scala con la risoluzione. */
 
@@ -26,12 +26,16 @@
   left: 2.60417vw; /* 50 px dal bordo */
 }
 
-.round-link--twitch {
+.round-link--youtube {
   left: 7.8125vw; /* 150 px: 50 px dopo Discord */
 }
 
+.round-link--twitch {
+  left: 13.02083vw; /* 250 px: 50 px dopo YouTube */
+}
+
 .round-link--coffee {
-  left: 13.02083vw; /* 250 px: 50 px dopo Twitch */
+  left: 18.22917vw; /* 350 px: 50 px dopo Twitch */
 }
 
 /* In basso a destra: Timeline (pulsante allungato 150x50, a 50 px dal bordo) e Steam (pallino, a sinistra di Timeline), 50 px tra loro */
@@ -44,6 +48,12 @@
 .round-link--info {
   left: auto;
   right: 18.22917vw; /* 350 px: 250 (Steam) + 50 + 50 */
+}
+
+/* Scorciatoie da tastiera: a sinistra della "i" */
+.round-link--keys {
+  left: auto;
+  right: 23.4375vw; /* 450 px: 350 (Info) + 50 + 50 */
 }
 
 .round-link--info .round-link__icon {
@@ -72,7 +82,7 @@
 /* Pallino Home (pagine interne) o Avviso (schermata iniziale), a destra di Ko-fi */
 .round-link--home,
 .round-link--notice {
-  left: 18.22917vw; /* 350 px: 50 px dopo Ko-fi */
+  left: 23.4375vw; /* 450 px: 50 px dopo Ko-fi */
 }
 
 .round-link:not(.is-disabled):hover,

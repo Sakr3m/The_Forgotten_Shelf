@@ -644,14 +644,21 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__note:lang(ja), .mg__note:lang(zh), .mg__note:lang(ko) { font-style: normal; }
 
 /* la rosa dei venti spenta è spenta davvero, anche col mouse sopra */
-#mg-rose[aria-pressed="false"], #mg-compass[aria-pressed="false"] { opacity: 0.35; color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); box-shadow: none; }
-#mg-rose[aria-pressed="false"] svg { opacity: 1; }
+#mg-compass[aria-pressed="false"] { opacity: 0.35; color: var(--t-text); border-color: rgba(var(--t-main-rgb), 0.35); box-shadow: none; }
 
 /* lati scambiati nel banco: tre per riga a destra, due a sinistra; ogni riga si specchia (chi sta all'interno resta all'interno) */
 .mg.is-flipped #mg-rail { left: auto; right: calc(27px + 50 * var(--v)); }
 .mg.is-flipped .mg__rail--right { right: auto; left: calc(27px + 50 * var(--v)); }
 .mg.is-flipped .mg__rail .mg__set { flex-direction: row-reverse; }
 .mg.is-flipped .mg__xform { direction: rtl; }
+/* le scorciatoie restano sempre a sinistra della "i" */
+.mg.is-flipped .mg__rail--info .mg__set:has(> #mg-info) { flex-direction: row; }
+/* pallino spento e barrato, come quelli in basso */
+.mg__rail .mg__pal#mg-keys { cursor: not-allowed; opacity: 0.45; box-shadow: none; }
+#mg-keys::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(200, 80, 72, 0.9) calc(50% - 1px), rgba(200, 80, 72, 0.9) calc(50% + 1px), transparent calc(50% + 1px)); }
+/* la Rosa dei venti è il quinto ornamento, da sola in mezzo */
+#mg-decos > #mg-rose { grid-column: 1 / -1; justify-self: center; }
 .mg.is-entered.is-editing.is-flipped .mg__stage { padding-left: calc(250 * var(--v)); padding-right: calc(350 * var(--v)); }
 /* unica eccezione allo specchio: Annulla resta a sinistra e Ripeti a destra */
 .mg.is-flipped #mg-rail .mg__set:has(> #mg-back) { flex-direction: row; }
