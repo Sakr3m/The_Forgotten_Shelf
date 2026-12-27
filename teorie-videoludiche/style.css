@@ -658,3 +658,7 @@ body:lang(ko) :is(.tv__rtitle, .tv__rbody p, .tv__placeholder, .tv__msg, .tv__st
 .tv__ui.is-flipped ~ .tv__opts { left: 2.60417vw; }
 .tv__ui.is-flipped ~ .tv__opts .tv__look { flex-direction: row-reverse; }
 .tv__ui.is-flipped .tv__row { text-align: right; }
+
+/* ventaglio aperto: il petalo in basso arriva alla riga del nome; la riga si sposta di 10 px dall'altra parte */
+.tv__look:has(.tv__zoom.is-open) + .tv__opt-value { padding-left: 1.04167vw; }
+.is-flipped .tv__look:has(.tv__zoom.is-open) + .tv__opt-value { padding-left: 0; padding-right: 1.04167vw; }

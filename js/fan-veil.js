@@ -62,7 +62,57 @@
     if (!cur || (head && cur.head !== head)) return;
     var was = cur;
     cur = null;
+    if (was.name) was.name.stop();
     was.parts.forEach(light);
+  }
+
+  /* Nome dell'opzione: a ventaglio aperto la riga sotto i pallini resta accesa e dice il petalo indicato (mouse o
+     tastiera), a riposo quello scelto. Chi gestisce la riga può riscriverla: si tiene il suo testo e lo si rimette alla chiusura */
+  var LINE = ".rb__opt-value, .tv__opt-value, .ag__opt-value, .bk__opt-value";
+  var ZOOM_KEYS = { "1": "rb.fontSmall", "1.33": "rb.fontMid", "1.67": "rb.fontBig" };
+  function namer(head) {
+    var wrap = head.parentNode, group = wrap.querySelector(":scope > [role=radiogroup]"), line = null;
+    if (!group) return null;
+    for (var n = wrap; n && !line && !n.matches(COLUMN); n = n.parentNode) {
+      for (var next = n.nextElementSibling; next && !line; next = next.nextElementSibling) if (next.matches(LINE)) line = next;
+    }
+    if (!line) return null;
+    var petals = Array.prototype.slice.call(group.querySelectorAll("[role=radio]"));
+    function nameOf(petal) {
+      var zoom = petal.getAttribute("data-zoom");
+      if (!zoom) return petal.getAttribute("aria-label") || "";
+      // con due sole grandezze (Agenda) la seconda è quella grande
+      var key = petals.length === 2 && zoom === "1.33" ? "rb.fontBig" : ZOOM_KEYS[zoom];
+      return window.TFS_T(key) || "";
+    }
+    var own = line.textContent, shown = "";
+    function write(petal) {
+      petal = petal || group.querySelector('[aria-checked="true"]');
+      shown = petal ? nameOf(petal) : own;
+      if (line.textContent !== shown) line.textContent = shown;
+    }
+    var watch = new MutationObserver(function () {
+      if (line.textContent === shown) return;
+      own = line.textContent;
+      line.textContent = shown;
+    });
+    function point(e) { write(e.target.closest("[role=radio]")); }
+    function leave() { write(null); }
+    write(null);
+    watch.observe(line, { childList: true, characterData: true, subtree: true });
+    group.addEventListener("pointerover", point);
+    group.addEventListener("pointerout", leave);
+    group.addEventListener("focusin", point);
+    return {
+      line: line,
+      stop: function () {
+        watch.disconnect();
+        group.removeEventListener("pointerover", point);
+        group.removeEventListener("pointerout", leave);
+        group.removeEventListener("focusin", point);
+        line.textContent = own;
+      }
+    };
   }
 
   // chiude il ventaglio aperto passando da chi lo gestisce, così fa anche la sua animazione
@@ -77,8 +127,9 @@
     if (cur && cur.head === head) return;
     dismiss();
     var keep = [head].concat(o.keep || []), parts = [];
-    columns(head).forEach(function (col) { collect(col, keep, parts); });
-    cur = { head: head, keep: keep, close: o.close, parts: parts };
+    var name = namer(head), lit = name ? keep.concat(name.line) : keep; // la riga del nome resta accesa
+    columns(head).forEach(function (col) { collect(col, lit, parts); });
+    cur = { head: head, keep: keep, close: o.close, parts: parts, name: name };
     parts.forEach(dim);
   }
 
