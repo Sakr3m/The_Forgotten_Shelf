@@ -57,8 +57,9 @@ window.TFS_MAP = window.TFS_MAP || {};
   // apre e chiude i menu; choose(strumento, valore) e current(strumento) li dà editor.js
   // i biomi tra cui scegliere nel menu di "Aggiungi terra": [bioma, chiave del nome, pennello da cui prendere il disegno]
   // e l'acqua tra cui scegliere in "Aggiungi mare" (gli stessi colori del suo pennello)
-  M.SEAS = ["w_sea", "w_deep", "w_clear", "w_ice", "w_murk"];
-  M.BIOMES = [["meadow", "meadow"], ["woodland", "woodland"], ["sand", "sand"], ["beach", "beach"], ["arid", "arid"], ["snow", "snow"]];
+  M.SEAS = ["w_sea", "w_deep", "w_clear", "w_ice", "w_murk", "w_lava"];
+  // stesso ordine di Dipingi terra: i più comuni per primi
+  M.BIOMES = ["meadow", "woodland", "beach", "sand", "snow", "tundra", "savanna", "steppe", "arid", "volcanic", "corrupt"].map(function (k) { return [k, k]; });
 
   // queste scelte non stanno in un menu ma nel pannello di fronte allo strumento (rail-panels.js)
   var DOCKED = { land: 1, sea: 1, river: 1 };

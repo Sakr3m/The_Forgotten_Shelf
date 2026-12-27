@@ -683,6 +683,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__level::before { transition: opacity 0.25s ease; }
 #mg-panel.has-sheet { z-index: 52; } /* i pallini liberi stanno sopra tutto il resto della colonna, anche con la finestra bassa */
 .has-sheet .mg__level::before { opacity: 0; } /* la riga tra terra e acqua non passa sotto i pallini liberi */
+.mg__rail--info .mg__set:has(> #mg-done)::before { transition: opacity 0.25s ease; }
+.mg:has(#mg-panel.has-sheet) .mg__rail--info .mg__set:has(> #mg-done)::before { opacity: 0; } /* né quella sopra Fine */
 .mg__bwrap { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); --fan: 0; --dir: -1; }
 .mg__bwrap.is-open { --fan: 1; }
 .mg.is-flipped .mg__bwrap { --dir: 1; }

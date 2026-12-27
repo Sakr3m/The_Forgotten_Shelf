@@ -111,13 +111,14 @@
   // giro sta a 65 px dal centro (15 di nero); con più petali si allarga quanto basta perché non si tocchino
   var SPOTS = { 5: [[-15, 65], [40, 50], [65, 0], [40, -50], [-15, -65]], 6: [[-25, 70], [30, 70], [70, 30], [70, -30], [30, -70], [-25, -70]], // dal basso in su
     10: [[45, -115], [-45, -45], [95, -85], [5, -65], [120, -30], [120, 30], [55, -30], [95, 85], [55, 30], [45, 115]] };
-  // Dipingi terra e mare: i biomi non stanno a ventaglio ma liberi, due per fila nelle colonne dei pallini (15 px di nero tra le
+  // Dipingi terra e mare, e il bioma di Aggiungi terra e mare: i biomi non stanno a ventaglio ma liberi, due per fila nelle colonne dei pallini (15 px di nero tra le
   // file, 50 tra i due). La terra si apre verso il basso, l'acqua verso l'alto; i più comuni vicino al pallino che li apre.
   // Posti nell'ordine dei pulsanti in index.html (x cresce verso la mappa, come nei ventagli)
-  var SHEET = {
-    "mg-biome-ground": [[0, 105], [-100, 105], [0, 170], [-100, 170], [0, 235], [-100, 235], [0, 300], [-100, 300], [0, 365], [-100, 365], [0, 430]],
-    "mg-biome-water": [[0, -70], [-100, -70], [0, -135], [-100, -135], [0, -200], [-100, -200]]
-  };
+  var LANDS = [[0, 105], [-100, 105], [0, 170], [-100, 170], [0, 235], [-100, 235], [0, 300], [-100, 300], [0, 365], [-100, 365], [0, 430]];
+  var SEAS = [[0, -70], [-100, -70], [0, -135], [-100, -135], [0, -200], [-100, -200]];
+  // in "Aggiungi terra" il nome sta sotto la grandezza, seconda fila: la tabella parte più giù (95 px) per lasciarlo libero
+  var ADDED = LANDS.map(function (p) { return [p[0], p[1] + 95]; });
+  var SHEET = { "mg-biome-ground": LANDS, "mg-biome-water": SEAS, "mg-biome": ADDED, "mg-biome-sea": SEAS };
   // la fascia di colonna che i pallini liberi occupano: lì sotto non deve trasparire niente
   function band(head) {
     var at = SHEET[head.id];
