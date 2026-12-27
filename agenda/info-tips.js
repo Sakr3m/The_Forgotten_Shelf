@@ -4,6 +4,7 @@ window.TFS_INFO_TIPS = [
   ['.ag__pal[data-aspect="base"]', "agAspBase"],     // pallini dello Stile
   ['.ag__pal[data-aspect="tfs"]', "agAspTfs"],
   ['.ag__pal[data-aspect="niarh"]', "agAspNiarh"],
+  ['.ag__pal[data-aspect="storie"]', "agAspStories"],
   ['.ag__pal[data-aspect="parch"]', "agAspParch"],
   ['.ag__pal[data-view="orari"]', "agViewHours"],    // pallini della Organizzazione
   ['.ag__pal[data-view="obiettivi"]', "agViewGoals"],

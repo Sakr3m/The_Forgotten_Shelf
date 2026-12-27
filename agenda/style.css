@@ -225,6 +225,44 @@
   --ag-ink-strong: #f3ead0;
 }
 
+/* Storie (Storie senza cornice): avorio (body data-theme="white") e una cornice che si apre con le virgolette in alto a sinistra e si
+   chiude in basso a destra. Niente rombi, filetto interno e ornamento; caselle e pulsanti tondi */
+.ag__stage[data-aspect="storie"] {
+  --ag-ink-rgb: 234, 226, 206;
+  --ag-ink-strong: #f8f2e2;
+  --ag-radius: 0px;
+  --ag-gem: none;
+  --ag-inner: none;
+  --ag-orn: none;
+  --ag-sepdot: none;
+  --ag-chk-rot: none;
+  --ag-chk-radius: 50%;
+  --ag-chk-inset: 0%;
+  --ag-btn-clip: none;
+  --ag-btn-radius: 50%;
+}
+.ag__stage[data-aspect="storie"] .ag__door { border-width: 0; } /* la cornice la disegna ::before: così nella fessura delle virgolette non resta un segno scuro */
+.ag__stage[data-aspect="storie"] .ag__door::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(var(--t-main-rgb), 0.6);
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000, #000) calc(60 * var(--p)) 0 / calc(100% - calc(60 * var(--p))) calc(30 * var(--p)) no-repeat, linear-gradient(#000, #000) 0 calc(30 * var(--p)) / 100% calc(100% - calc(60 * var(--p))) no-repeat, linear-gradient(#000, #000) 0 100% / calc(100% - calc(60 * var(--p))) calc(30 * var(--p)) no-repeat;
+  mask: linear-gradient(#000, #000) calc(60 * var(--p)) 0 / calc(100% - calc(60 * var(--p))) calc(30 * var(--p)) no-repeat, linear-gradient(#000, #000) 0 calc(30 * var(--p)) / 100% calc(100% - calc(60 * var(--p))) no-repeat, linear-gradient(#000, #000) 0 100% / calc(100% - calc(60 * var(--p))) calc(30 * var(--p)) no-repeat;
+}
+.ag__stage[data-aspect="storie"] .ag__door::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: calc(-15 * var(--p));
+  background: rgb(var(--t-bright-rgb));
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 737'%3E%3Cpath d='M329 0Q351 0 369 13Q387 26 387 46Q387 54 383 64Q379 73 371 83Q302 164 270 229Q237 294 228 340Q219 387 221 413Q221 418 240 424Q259 429 284 442Q308 454 326 478Q345 502 345 544Q345 649 296 693Q248 737 168 737Q104 737 52 684Q0 632 0 537Q0 441 24 364Q49 286 90 223Q132 160 184 108Q237 57 293 12Q308 0 329 0ZM810 0Q832 0 850 13Q868 26 868 46Q868 54 864 64Q860 73 852 83Q783 164 750 229Q718 294 709 340Q700 387 702 413Q702 418 721 424Q740 429 764 442Q789 454 808 478Q826 502 826 544Q826 649 778 693Q729 737 649 737Q585 737 533 684Q481 632 481 537Q481 441 506 364Q530 286 572 223Q613 160 666 108Q718 57 774 12Q789 0 810 0Z'/%3E%3C/svg%3E") left calc(10 * var(--p)) top calc(5 * var(--p)) / calc(35 * var(--p)) calc(25 * var(--p)) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 737'%3E%3Cpath d='M58 737Q36 737 18 724Q0 711 0 691Q0 683 4 674Q8 664 16 654Q85 572 118 508Q150 443 159 396Q168 350 166 324Q166 319 147 314Q128 308 104 296Q79 283 60 259Q42 235 42 193Q42 88 90 44Q139 0 219 0Q284 0 336 52Q387 105 387 200Q387 296 362 374Q338 451 296 514Q255 577 202 628Q150 680 94 725Q79 737 58 737ZM539 737Q517 737 499 724Q481 711 481 691Q481 683 485 674Q489 664 497 654Q566 572 598 508Q631 443 640 396Q649 350 647 324Q647 319 628 314Q609 308 584 296Q560 283 542 259Q523 235 523 193Q523 88 572 44Q620 0 700 0Q765 0 816 52Q868 105 868 200Q868 296 844 374Q819 451 778 514Q736 577 684 628Q631 680 575 725Q560 737 539 737Z'/%3E%3C/svg%3E") right calc(5 * var(--p)) bottom 0 / calc(35 * var(--p)) calc(25 * var(--p)) no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 737'%3E%3Cpath d='M329 0Q351 0 369 13Q387 26 387 46Q387 54 383 64Q379 73 371 83Q302 164 270 229Q237 294 228 340Q219 387 221 413Q221 418 240 424Q259 429 284 442Q308 454 326 478Q345 502 345 544Q345 649 296 693Q248 737 168 737Q104 737 52 684Q0 632 0 537Q0 441 24 364Q49 286 90 223Q132 160 184 108Q237 57 293 12Q308 0 329 0ZM810 0Q832 0 850 13Q868 26 868 46Q868 54 864 64Q860 73 852 83Q783 164 750 229Q718 294 709 340Q700 387 702 413Q702 418 721 424Q740 429 764 442Q789 454 808 478Q826 502 826 544Q826 649 778 693Q729 737 649 737Q585 737 533 684Q481 632 481 537Q481 441 506 364Q530 286 572 223Q613 160 666 108Q718 57 774 12Q789 0 810 0Z'/%3E%3C/svg%3E") left calc(10 * var(--p)) top calc(5 * var(--p)) / calc(35 * var(--p)) calc(25 * var(--p)) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 737'%3E%3Cpath d='M58 737Q36 737 18 724Q0 711 0 691Q0 683 4 674Q8 664 16 654Q85 572 118 508Q150 443 159 396Q168 350 166 324Q166 319 147 314Q128 308 104 296Q79 283 60 259Q42 235 42 193Q42 88 90 44Q139 0 219 0Q284 0 336 52Q387 105 387 200Q387 296 362 374Q338 451 296 514Q255 577 202 628Q150 680 94 725Q79 737 58 737ZM539 737Q517 737 499 724Q481 711 481 691Q481 683 485 674Q489 664 497 654Q566 572 598 508Q631 443 640 396Q649 350 647 324Q647 319 628 314Q609 308 584 296Q560 283 542 259Q523 235 523 193Q523 88 572 44Q620 0 700 0Q765 0 816 52Q868 105 868 200Q868 296 844 374Q819 451 778 514Q736 577 684 628Q631 680 575 725Q560 737 539 737Z'/%3E%3C/svg%3E") right calc(5 * var(--p)) bottom 0 / calc(35 * var(--p)) calc(25 * var(--p)) no-repeat;
+}
+
 /* The Forgotten Shelf: oro, come la home (body senza data-theme). Niente rombi: agli angoli la stessa cornice ad arabesco dei pulsanti della home */
 .ag__stage[data-aspect="tfs"] {
   --ag-ink-rgb: 232, 223, 196;
@@ -417,7 +455,7 @@ body[data-theme="parchment"] {
   margin-top: calc(26 * var(--v)); /* 35 px visibili sotto il titolo */
 }
 /* cinque aspetti: tre pallini sopra e due sotto */
-.ag__pals--wrap { flex-wrap: wrap; row-gap: calc(50 * var(--v)); max-width: calc(150 * var(--v)); margin-left: auto; margin-right: auto; }
+.ag__pals--wrap { flex-wrap: wrap; row-gap: calc(50 * var(--v)); max-width: calc(250 * var(--v)); margin-left: auto; margin-right: auto; }
 
 .ag__pal {
   display: flex;
@@ -1033,7 +1071,10 @@ body[data-theme="parchment"] {
 .ag__note .ag__dm { flex: none; width: calc(10 * var(--p)); height: calc(10 * var(--p)); background: rgba(var(--ag-note-rgb), 0.9); transform: rotate(45deg); }
 .ag.is-entered .ag__note { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease 1s; }
 .ag__stage[data-aspect="base"] ~ .ag__note .ag__dm { border-radius: 50%; transform: none; }
-.ag__note .ag__tx { flex: none; max-width: 90%; text-align: center; }
+.ag__note .ag__tx { flex: none; max-width: 90%; display: flex; justify-content: center; white-space: nowrap; overflow: hidden; padding: 0 calc(5 * var(--p)); transition: width 1s ease-in-out; }
+/* due frasi a turno, come nel Generatore di mappe (script.js): 1 s per comparire, 3 s piena, 1 s per sparire */
+.ag.is-entered .ag__tx { animation: ag-note 5s ease-in-out var(--fade-ms, 1000ms) infinite; }
+@keyframes ag-note { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } }
 
 /* ---------- Quando si sposta un'anta laterale di un giorno ---------- */
 .ag__door.is-swap .ag__hdcol,
@@ -1204,6 +1245,7 @@ body[data-theme="parchment"] {
 /* cornici, rombi e rotoli di questi stili sporgono dalle ante: si rientra di altrettanto, così ciò che si vede sta tra 180 e 820 */
 .ag__stage[data-aspect="tfs"] { top: calc(180 * var(--v) + 3.4 * var(--p)); bottom: calc(130 * var(--v) + 3.4 * var(--p)); }
 .ag__stage[data-aspect="niarh"],
+.ag__stage[data-aspect="storie"],
 .ag__stage[data-aspect="parch"] { top: calc(180 * var(--v) + 8 * var(--p)); bottom: calc(130 * var(--v) + 8 * var(--p)); }
 
 /* ---------- Correggere orario e fase ---------- */

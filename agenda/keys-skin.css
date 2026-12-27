@@ -110,3 +110,29 @@ body[data-theme="parchment"] .ks::after {
 }
 body[data-theme="parchment"] .ks::before { top: calc(-10 * var(--k)); }
 body[data-theme="parchment"] .ks::after { bottom: calc(-10 * var(--k)); }
+
+/* Storie: la stessa cornice con le virgolette delle ante */
+body[data-theme="white"] .ks {
+  border-width: 0;
+  background: linear-gradient(180deg, rgba(var(--t-main-rgb), 0.06), rgba(var(--t-main-rgb), 0.015) 40%, rgba(0, 0, 0, 0.28)), #07070c;
+}
+body[data-theme="white"] .ks::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(var(--t-main-rgb), 0.6);
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000, #000) calc(60 * var(--k)) 0 / calc(100% - calc(60 * var(--k))) calc(30 * var(--k)) no-repeat, linear-gradient(#000, #000) 0 calc(30 * var(--k)) / 100% calc(100% - calc(60 * var(--k))) no-repeat, linear-gradient(#000, #000) 0 100% / calc(100% - calc(60 * var(--k))) calc(30 * var(--k)) no-repeat;
+  mask: linear-gradient(#000, #000) calc(60 * var(--k)) 0 / calc(100% - calc(60 * var(--k))) calc(30 * var(--k)) no-repeat, linear-gradient(#000, #000) 0 calc(30 * var(--k)) / 100% calc(100% - calc(60 * var(--k))) no-repeat, linear-gradient(#000, #000) 0 100% / calc(100% - calc(60 * var(--k))) calc(30 * var(--k)) no-repeat;
+}
+body[data-theme="white"] .ks::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: calc(-15 * var(--k));
+  background: rgb(var(--t-bright-rgb));
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 737'%3E%3Cpath d='M329 0Q351 0 369 13Q387 26 387 46Q387 54 383 64Q379 73 371 83Q302 164 270 229Q237 294 228 340Q219 387 221 413Q221 418 240 424Q259 429 284 442Q308 454 326 478Q345 502 345 544Q345 649 296 693Q248 737 168 737Q104 737 52 684Q0 632 0 537Q0 441 24 364Q49 286 90 223Q132 160 184 108Q237 57 293 12Q308 0 329 0ZM810 0Q832 0 850 13Q868 26 868 46Q868 54 864 64Q860 73 852 83Q783 164 750 229Q718 294 709 340Q700 387 702 413Q702 418 721 424Q740 429 764 442Q789 454 808 478Q826 502 826 544Q826 649 778 693Q729 737 649 737Q585 737 533 684Q481 632 481 537Q481 441 506 364Q530 286 572 223Q613 160 666 108Q718 57 774 12Q789 0 810 0Z'/%3E%3C/svg%3E") left calc(10 * var(--k)) top calc(5 * var(--k)) / calc(35 * var(--k)) calc(25 * var(--k)) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 737'%3E%3Cpath d='M58 737Q36 737 18 724Q0 711 0 691Q0 683 4 674Q8 664 16 654Q85 572 118 508Q150 443 159 396Q168 350 166 324Q166 319 147 314Q128 308 104 296Q79 283 60 259Q42 235 42 193Q42 88 90 44Q139 0 219 0Q284 0 336 52Q387 105 387 200Q387 296 362 374Q338 451 296 514Q255 577 202 628Q150 680 94 725Q79 737 58 737ZM539 737Q517 737 499 724Q481 711 481 691Q481 683 485 674Q489 664 497 654Q566 572 598 508Q631 443 640 396Q649 350 647 324Q647 319 628 314Q609 308 584 296Q560 283 542 259Q523 235 523 193Q523 88 572 44Q620 0 700 0Q765 0 816 52Q868 105 868 200Q868 296 844 374Q819 451 778 514Q736 577 684 628Q631 680 575 725Q560 737 539 737Z'/%3E%3C/svg%3E") right calc(5 * var(--k)) bottom 0 / calc(35 * var(--k)) calc(25 * var(--k)) no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 737'%3E%3Cpath d='M329 0Q351 0 369 13Q387 26 387 46Q387 54 383 64Q379 73 371 83Q302 164 270 229Q237 294 228 340Q219 387 221 413Q221 418 240 424Q259 429 284 442Q308 454 326 478Q345 502 345 544Q345 649 296 693Q248 737 168 737Q104 737 52 684Q0 632 0 537Q0 441 24 364Q49 286 90 223Q132 160 184 108Q237 57 293 12Q308 0 329 0ZM810 0Q832 0 850 13Q868 26 868 46Q868 54 864 64Q860 73 852 83Q783 164 750 229Q718 294 709 340Q700 387 702 413Q702 418 721 424Q740 429 764 442Q789 454 808 478Q826 502 826 544Q826 649 778 693Q729 737 649 737Q585 737 533 684Q481 632 481 537Q481 441 506 364Q530 286 572 223Q613 160 666 108Q718 57 774 12Q789 0 810 0Z'/%3E%3C/svg%3E") left calc(10 * var(--k)) top calc(5 * var(--k)) / calc(35 * var(--k)) calc(25 * var(--k)) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 737'%3E%3Cpath d='M58 737Q36 737 18 724Q0 711 0 691Q0 683 4 674Q8 664 16 654Q85 572 118 508Q150 443 159 396Q168 350 166 324Q166 319 147 314Q128 308 104 296Q79 283 60 259Q42 235 42 193Q42 88 90 44Q139 0 219 0Q284 0 336 52Q387 105 387 200Q387 296 362 374Q338 451 296 514Q255 577 202 628Q150 680 94 725Q79 737 58 737ZM539 737Q517 737 499 724Q481 711 481 691Q481 683 485 674Q489 664 497 654Q566 572 598 508Q631 443 640 396Q649 350 647 324Q647 319 628 314Q609 308 584 296Q560 283 542 259Q523 235 523 193Q523 88 572 44Q620 0 700 0Q765 0 816 52Q868 105 868 200Q868 296 844 374Q819 451 778 514Q736 577 684 628Q631 680 575 725Q560 737 539 737Z'/%3E%3C/svg%3E") right calc(5 * var(--k)) bottom 0 / calc(35 * var(--k)) calc(25 * var(--k)) no-repeat;
+}

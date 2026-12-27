@@ -102,6 +102,7 @@
     { id: "base",  key: "ag.asp.base",  theme: "pure" },
     { id: "tfs",   key: "ag.asp.tfs",   theme: "" },
     { id: "niarh", key: "ag.asp.niarh", theme: "bronze" },
+    { id: "storie", key: "ag.asp.stories", theme: "white" },
     { id: "parch", key: "ag.asp.parch", theme: "parchment" }
   ];
   // Organizzazione: come sono organizzati i promemoria dentro le ante
@@ -449,6 +450,31 @@
     setZoomed(prefs.zm && page.classList.contains("is-entered"));
   });
   veil.addEventListener("click", relaxZoom);
+
+  // Sotto le ante due frasi a turno, 5 secondi l'una (la dissolvenza è in style.css): prima quella sul dispositivo, poi condivisione e sostegno
+  var NOTES = ["ag.note", "ag.noteUse"], noteAt = 0, noteTx = document.getElementById("ag-note-tx");
+  function caption() {
+    noteTx.style.width = "";
+    noteTx.textContent = t(NOTES[noteAt]);
+  }
+  // al cambio di frase il riquadro si allarga o si restringe piano, così rombi e righe non saltano
+  function nextNote() {
+    var from = window.getComputedStyle(noteTx).width;
+    noteAt = (noteAt + 1) % NOTES.length;
+    caption();
+    var to = window.getComputedStyle(noteTx).width;
+    if (from === "auto" || from === to) return;
+    noteTx.style.transition = "none";
+    noteTx.style.width = from;
+    void noteTx.offsetWidth; // fissa il punto di partenza
+    noteTx.style.transition = "";
+    noteTx.style.width = to;
+  }
+  noteTx.addEventListener("transitionend", function () { noteTx.style.width = ""; });
+  noteTx.addEventListener("animationiteration", nextNote);
+  noteTx.addEventListener("animationstart", function () { noteAt = 0; caption(); });
+  document.addEventListener("tfs:lang", caption);
+  caption();
 
   // Ctrl da solo (su Mac anche Cmd), con la Modalità zoom accesa: ingrandisce o rimpicciolisce l'agenda. Vale al rilascio,
   // così non scatta con le combinazioni (Ctrl+C, Ctrl+rotella, AltGr...)
