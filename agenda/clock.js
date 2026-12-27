@@ -194,7 +194,7 @@
     }
   }, true);
   window.addEventListener("keydown", function (e) {
-    if (isTime(e.target) && e.key === "ArrowDown") { e.preventDefault(); open(e.target); return; }
+    if (isTime(e.target) && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); open(e.target); return; }
     if (!box) return;
     if (e.key === "Escape") {
       // nella correzione sul posto Esc deve anche annullare: lo lascia arrivare al campo

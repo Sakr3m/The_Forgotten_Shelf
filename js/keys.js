@@ -1,5 +1,7 @@
 /* Finestra delle scorciatoie da tastiera. La pagina che la vuole definisce prima window.TFS_KEYS (vedi keys-list.js nella sua cartella):
-     { width, height (px a 1920), buttons: selettori dei pallini che la aprono, cols: [ [ [chiaveTitolo, [ [tasti, chiaveTesto], ... ]], ... ], ... ] }
+     { width, height (px a 1920), buttons: selettori dei pallini che la aprono, e se servono: css (fogli in più per la finestrella
+       staccata), frame (px attorno al riquadro, lì), yields (selettore di ciò che, se aperto, si prende Esc),
+       cols: [ [ [chiaveTitolo, [ [tasti, chiaveTesto], ... ]], ... ], ... ] }
    "tasti" è una stringa: "+" unisce i tasti da premere insieme, " | " separa le alternative. I nomi fra {graffe} si traducono (keys.k.<nome>).
    La finestra si apre al centro, si trascina dove si vuole e non blocca la pagina. Si chiude dal suo pallino, dalla X o con Esc.
    Il pulsante "stacca" la porta in una finestrella a parte (Picture-in-Picture dei documenti, sempre in primo piano; dove non c'è,
@@ -164,7 +166,7 @@
   function move(win) {
     out = win;
     var d = win.document;
-    ["css/fonts.css", "css/base.css", "css/keys.css"].forEach(function (name) {
+    ["css/fonts.css", "css/base.css", "css/keys.css"].concat(cfg.css || []).forEach(function (name) {
       var own = document.querySelector('link[href*="' + name + '"]');
       if (!own) return;
       var link = d.createElement("link");
@@ -200,7 +202,7 @@
   function pop() {
     // le misure nella finestrella sono quelle piene (1 px = 1 px)
     box.style.setProperty("--k", "1px");
-    var w = box.offsetWidth, h = box.offsetHeight;
+    var w = box.offsetWidth + (cfg.frame || 0), h = box.offsetHeight + (cfg.frame || 0);
     box.style.removeProperty("--k");
     function popup() {
       var win = window.open("", "tfs-keys", "popup,width=" + w + ",height=" + h);
@@ -234,7 +236,8 @@
   // o ci sia qualcosa di aperto (ventaglio, menu, finestre Timeline e Steam)
   window.addEventListener("keydown", function (e) {
     if (e.key !== "Escape" || !box || box.hidden || out) return;
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+    if (cfg.yields && document.querySelector(cfg.yields)) return;
     if (document.body.classList.contains("has-window") || document.querySelector('[aria-expanded="true"]')) return;
     e.preventDefault();
     e.stopPropagation();

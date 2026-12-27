@@ -449,6 +449,26 @@
     setZoomed(prefs.zm && page.classList.contains("is-entered"));
   });
   veil.addEventListener("click", relaxZoom);
+
+  // Ctrl da solo (su Mac anche Cmd), con la Modalità zoom accesa: ingrandisce o rimpicciolisce l'agenda. Vale al rilascio,
+  // così non scatta con le combinazioni (Ctrl+C, Ctrl+rotella, AltGr...)
+  var ctrlAlone = false;
+  function isCtrl(e) { return e.key === "Control" || (e.key === "Meta" && /Mac/.test(navigator.platform)); }
+  document.addEventListener("keydown", function (e) {
+    if (!isCtrl(e)) ctrlAlone = false;
+    else if (!e.repeat) ctrlAlone = true;
+  }, true);
+  ["pointerdown", "wheel"].forEach(function (type) {
+    document.addEventListener(type, function () { ctrlAlone = false; }, { capture: true, passive: true });
+  });
+  window.addEventListener("blur", function () { ctrlAlone = false; });
+  document.addEventListener("keyup", function (e) {
+    if (!isCtrl(e) || !ctrlAlone) return;
+    ctrlAlone = false;
+    if (!prefs.zm || !page.classList.contains("is-entered")) return;
+    if (!document.getElementById("ag-ask").hidden || document.querySelector(".ag__win:not([hidden])")) return;
+    setZoomed(!page.classList.contains("is-zoomed"));
+  }, true);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && document.getElementById("ag-ask").hidden && !document.querySelector(".ag__win:not([hidden])")) relaxZoom();
   });
@@ -468,7 +488,7 @@
   var NOT_EMPTY = "button, a, input, select, textarea, label, form, .ag__opts, .ag__note, .ag__ask, .ag__win, .lang, .music, .round-link, .wall, .site-footer, [role=radio], [role=slider]";
   // In fase di cattura (prima di tutti gli altri gestori), così un clic non fa due cose
   document.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest(".tl, .st")) return; // finestre Timeline e Steam
+    if (e.target.closest && e.target.closest(".tl, .st, .ks")) return; // finestre Timeline, Steam e scorciatoie
     var zoomed = page.classList.contains("is-zoomed");
     if (!prefs.zm) { // Z spenta: niente ingrandimento, mai
       if (zoomed) setZoomed(false);
@@ -934,7 +954,7 @@
 
     el.querySelector(".ag__list").addEventListener("keydown", function (e) {
       var tm = e.target.closest("[data-tm]");
-      if (!tm || (e.key !== "Enter" && e.key !== " ")) return;
+      if (!tm || e.key !== "Enter") return;
       e.preventDefault();
       editTime(tm, role);
     });
@@ -1005,7 +1025,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.target.closest && e.target.closest(IGNORE)) return;
     if (entered) return;
-    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.key !== "Enter") return;
     e.preventDefault();
     enter();
   });
