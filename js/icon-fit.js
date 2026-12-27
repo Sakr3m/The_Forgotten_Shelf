@@ -1,5 +1,6 @@
 /* Icone dei pallini tutte grandi uguali: il lato più lungo del disegno è di 20 px (a 1920), la linea resta spessa com'era;
-   i tondi pieni di colore (biomi, acque, tipologie, colore del foglio) sono di 30 px.
+   anche i tondi pieni di colore (biomi, acque, tipologie, colore del foglio) sono di 20 px.
+   Se il disegno di un pallino cambia (ventagli che mostrano la scelta) la misura si rifà da capo.
    Vale per i pallini da 50 px indicati in data-fit sul tag <script> (senza data-fit: tutti quelli della pagina).
    Restano fuori i pallini delle grandezze, dove il tondo più o meno grande è l'informazione. */
 (function () {
@@ -40,7 +41,13 @@
     img.setAttribute("data-fitted", img.src);
   }
   function draw(s) {
-    if (s.hasAttribute("data-fitted")) return;
+    if (s.tfsFitted && s.tfsFitted === s.firstElementChild) return; // già misurato e il disegno è quello di prima
+    // disegno nuovo (o copiato da un pallino già misurato): si riparte dalle misure di partenza
+    if (s.hasAttribute("data-vb")) {
+      s.setAttribute("viewBox", s.getAttribute("data-vb"));
+      s.style.width = s.style.height = "";
+    }
+    Array.prototype.forEach.call(s.querySelectorAll("[data-fitw]"), function (e) { e.style.strokeWidth = ""; e.removeAttribute("data-fitw"); });
     var unit = window.innerWidth / 1920;
     var vb = s.viewBox.baseVal, shown = parseFloat(getComputedStyle(s).width), ink;
     try { ink = s.getBBox(); } catch (e) { return; }
@@ -56,12 +63,13 @@
     var dot = parts.length <= 2 && parts.every(function (e) { return e.tagName === "circle"; }) && !!parts[0] && getComputedStyle(parts[0]).fill !== "none";
     var side = Math.max(ink.width, ink.height) * BOX / (dot ? DOT - lines[0] : SIZE);
 
-    parts.forEach(function (e, i) { if (lines[i]) e.style.strokeWidth = lines[i] * side / BOX; });
+    parts.forEach(function (e, i) { if (lines[i]) { e.style.strokeWidth = lines[i] * side / BOX; e.setAttribute("data-fitw", ""); } });
+    if (!s.hasAttribute("data-vb")) s.setAttribute("data-vb", s.getAttribute("viewBox"));
     s.setAttribute("viewBox", [ink.x + ink.width / 2 - side / 2, ink.y + ink.height / 2 - side / 2, side, side].join(" "));
     s.style.width = s.style.height = BOX / 19.2 + "vw"; // 30 px a 1920;
     s.style.flex = "none";
     s.style.overflow = "visible";
-    s.setAttribute("data-fitted", "");
+    s.tfsFitted = s.firstElementChild;
   }
 
   var waiting = false;

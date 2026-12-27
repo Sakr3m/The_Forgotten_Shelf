@@ -62,7 +62,6 @@
 .im__fanw > [data-fan] { position: relative; z-index: 2; }
 .im__fanw.is-open { z-index: 5; }
 .im__fanw > .im__petal { position: absolute; top: 0; left: 0; z-index: 1; background: #0d0c10; opacity: 0; visibility: hidden; transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s; }
-.im__fanw > .im__petal.im__swatch { background: var(--ink); }
 .im__fanw.is-open > .im__petal { opacity: 1; visibility: visible; transform: translate(calc(var(--x) * var(--v)), calc(var(--y) * var(--v))); transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s; }
 
 .im__slide { display: flex; flex-direction: column; align-items: center; gap: calc(5 * var(--v)); font-size: calc(20 * var(--v)); line-height: calc(20 * var(--v)); font-style: italic; color: var(--t-text); }

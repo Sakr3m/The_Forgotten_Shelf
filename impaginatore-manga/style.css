@@ -107,28 +107,27 @@
 .im__opts .im__fan[data-color="ivory"] svg circle { fill: rgb(234, 226, 206); }
 .im__opts .im__fan[data-color="gold"] svg circle { fill: rgb(217, 197, 138); }
 .im__opts .im__fan[data-color="bronze"] svg circle { fill: rgb(191, 159, 122); }
-/* i quattro colori: pallini pieni da 40 px nascosti dietro quello grande; bianco e avorio da scelti diventano neri, così si vede il cerchietto */
+/* i quattro colori: pallini da 50 px col tondo da 20 al centro, nascosti dietro quello grande; 15 px di nero tra l'uno e l'altro */
 .im__opts .im__color {
   position: absolute;
-  top: calc(5 * var(--v));
-  left: calc(5 * var(--v));
-  width: calc(40 * var(--v));
-  height: calc(40 * var(--v));
-  background: var(--dot);
-  border-color: transparent;
-  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  top: 0;
+  left: 0;
+  width: calc(50 * var(--v));
+  height: calc(50 * var(--v));
+  background: #000;
+  border-color: var(--t-edge);
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.im__opts .im__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * -60 * var(--v)), calc(var(--fan) * -30 * var(--v))); }
+.im__opts .im__color::before { content: ""; width: calc(20 * var(--v)); height: calc(20 * var(--v)); border-radius: 50%; background: var(--dot); }
+.im__opts .im__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * -65 * var(--v)), calc(var(--fan) * 0 * var(--v))); }
 .im__opts .im__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 65 * var(--v)), calc(var(--fan) * 0 * var(--v))); }
-.im__opts .im__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * -15 * var(--v)), calc(var(--fan) * -65 * var(--v))); }
-.im__opts .im__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 40 * var(--v)), calc(var(--fan) * -50 * var(--v))); }
+.im__opts .im__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * -35 * var(--v)), calc(var(--fan) * -60 * var(--v))); }
+.im__opts .im__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 35 * var(--v)), calc(var(--fan) * -60 * var(--v))); }
 .im__opts .im__color[aria-checked="false"] { opacity: 0.8; }
 .im__opts .im__color:hover,
-.im__opts .im__color:focus-visible { border-color: #ffffff; opacity: 1; }
-.im__opts .im__color[aria-checked="true"] { border-color: #ffffff; }
-.im__opts .im__color[data-color="pure"][aria-checked="true"],
-.im__opts .im__color[data-color="ivory"][aria-checked="true"] { background: #000; }
-.im__opts .im__color[data-color="ivory"][aria-checked="true"] { border-color: rgb(234, 226, 206); }
+.im__opts .im__color:focus-visible,
+.im__opts .im__color[aria-checked="true"] { border-color: var(--t-light); opacity: 1; }
+.im__opts .im__color[aria-checked="true"] { box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
 .im__opts .im__palette:not(.is-open) .im__color {
   opacity: 0;
   visibility: hidden;
@@ -149,7 +148,8 @@
 .im.is-entered.is-swapping .im__stage, .im.is-entered.is-swapping .im__opts { transition: opacity 0.5s ease; pointer-events: none; }
 .im.is-entered.is-swapping.is-out .im__stage, .im.is-entered.is-swapping.is-out .im__opts { opacity: 0; }
 #im-colorbtn circle { stroke: currentColor; stroke-width: 1; }
-.im__pal.im__swatch { background: var(--ink); }
+/* colori del pennello: tondo da 20 px (col suo cerchietto, se no il nero non si vede) */
+.im__pal.im__swatch::before { content: ""; box-sizing: border-box; width: calc(20 * var(--v)); height: calc(20 * var(--v)); border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: var(--ink); }
 
 .im__textbox {
   position: absolute;
@@ -170,12 +170,12 @@
 /* i cinque caratteri dei balloon: "Aa" scritto in ciascuno, tutti in fila come nel Generatore di mappe */
 .im__fonts { display: flex; justify-content: center; gap: calc(15 * var(--v)); }
 .im__fontbtn[aria-checked="false"] { opacity: 0.55; }
-.im__aa { font-size: calc(25 * var(--v)); line-height: 1; }
-[data-bfont="comic"] .im__aa { font-family: "Balsamiq Sans", sans-serif; font-weight: 700; }
-[data-bfont="hand"] .im__aa { font-family: "Patrick Hand", sans-serif; font-weight: 400; }
-[data-bfont="action"] .im__aa { font-family: "Bangers", sans-serif; font-weight: 400; }
-[data-bfont="note"] .im__aa { font-family: "Kalam", sans-serif; font-weight: 700; }
-[data-bfont="story"] .im__aa { font-family: "EB Garamond", serif; font-weight: 700; }
+.im__aa { line-height: 1; } /* la misura sta riga per riga: "Aa" larga 20 px con qualunque carattere */
+[data-bfont="comic"] .im__aa { font-family: "Balsamiq Sans", sans-serif; font-weight: 700; font-size: calc(17 * var(--v)); }
+[data-bfont="hand"] .im__aa { font-family: "Patrick Hand", sans-serif; font-weight: 400; font-size: calc(22 * var(--v)); }
+[data-bfont="action"] .im__aa { font-family: "Bangers", sans-serif; font-weight: 400; font-size: calc(21 * var(--v)); }
+[data-bfont="note"] .im__aa { font-family: "Kalam", sans-serif; font-weight: 700; font-size: calc(18 * var(--v)); }
+[data-bfont="story"] .im__aa { font-family: "EB Garamond", serif; font-weight: 700; font-size: calc(16 * var(--v)); }
 
 .im__note {
   --p: min(0.0520833vw, 0.0925926vh);
