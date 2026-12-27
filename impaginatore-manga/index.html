@@ -22,9 +22,10 @@
   <link rel="stylesheet" href="../css/music.css?v=20261231invio2">
   <link rel="stylesheet" href="../css/timeline.css?v=20261231invio2">
   <link rel="stylesheet" href="../css/steam.css?v=20261231invio2">
-  <link rel="stylesheet" href="style.css?v=20261231venti">
+  <link rel="stylesheet" href="../css/keys.css?v=20261231fluida">
+  <link rel="stylesheet" href="style.css?v=20261231manga">
   <link rel="stylesheet" href="../css/size-bar.css?v=20261231invio2">
-  <link rel="stylesheet" href="bench.css?v=20261231venti">
+  <link rel="stylesheet" href="bench.css?v=20261231manga">
 </head>
 <body data-shell="game" data-theme="pure">
   <script src="../js/shell.js?v=20261231apertura"></script>
@@ -150,7 +151,7 @@
         </div>
       </div>
       <p class="im__help" id="im-help" aria-live="polite"></p>
-      <p class="im__note"><span class="im__ln" aria-hidden="true"></span><span class="im__dm" aria-hidden="true"></span><span class="im__tx" id="im-note" data-i18n="mm.note" aria-live="polite"></span><span class="im__dm" aria-hidden="true"></span><span class="im__ln" aria-hidden="true"></span></p>
+      <p class="im__note"><span class="im__ln" aria-hidden="true"></span><span class="im__dm" aria-hidden="true"></span><span class="im__tx" id="im-note" aria-live="polite"></span><span class="im__dm" aria-hidden="true"></span><span class="im__ln" aria-hidden="true"></span></p>
     </div>
 
     <!-- banco di lavoro: a sinistra gli strumenti in file, a destra le scelte di quello in mano (js: bench.js) -->
@@ -206,12 +207,15 @@
       <div class="im__sep" aria-hidden="true"></div>
       <div class="im__group">
         <div id="im-pager" class="im__pager"><button class="im__pal" type="button" id="im-page-prev" data-i18n-label="mm.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p class="im__count" id="im-pager-n"></p><button class="im__pal" type="button" id="im-page-next" data-i18n-label="mm.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <p class="im__name" aria-hidden="true"></p>
     </div>
+      <div class="im__sep" aria-hidden="true"></div>
+      <div class="im__group">
+        <div class="im__row im__row--history"><button class="im__pal" type="button" id="im-undo" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button><button class="im__pal" type="button" id="im-redo" data-i18n-label="cm.redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button></div>
+        <p class="im__name" aria-hidden="true"></p>
+      </div>
     </div>
     <div class="im__col im__col--opts">
-      <div class="im__group im__top"><div class="im__row im__row--history"><button class="im__pal" type="button" id="im-undo" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button><button class="im__pal" type="button" id="im-redo" data-i18n-label="cm.redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button></div>
-        <p class="im__name" aria-hidden="true"></p>
-        <div class="im__sep" aria-hidden="true"></div></div>
       <div class="im__ctxs">
       <div class="im__ctx" data-ctx="panel" hidden>
       <p class="im__title" data-i18n="mm.panel"></p>
@@ -292,7 +296,7 @@
         <div class="im__sep" aria-hidden="true"></div>
         <div class="im__row"><button class="im__pal" type="button" id="im-done" data-i18n-label="mg.done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 7"/></svg></button><button class="im__pal" type="button" id="im-side2" data-i18n-label="mm.swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
-        <div class="im__row"><button class="im__pal im__keys" type="button" id="im-keys" data-i18n-label="keys.label" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M6 12.5h.01M18 12.5h.01M8.5 15h7"/></svg></button><button class="im__pal im__toggle" type="button" id="im-info" data-info-toggle data-i18n-label="info.label" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="1.9" fill="currentColor" stroke="none"/><path d="M9 10.4h3v9.6M8.5 20h7"/></svg></button></div>
+        <div class="im__row"><button class="im__pal im__keys" type="button" id="im-keys" data-i18n-label="keys.label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M6 12.5h.01M18 12.5h.01M8.5 15h7"/></svg></button><button class="im__pal im__toggle" type="button" id="im-info" data-info-toggle data-i18n-label="info.label" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="1.9" fill="currentColor" stroke="none"/><path d="M9 10.4h3v9.6M8.5 20h7"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
     </div>
@@ -322,7 +326,7 @@
 
   <script src="../js/fonts.js?v=20261231invio2"></script>
   <script src="../js/transition.js?v=20261231invio2"></script>
-  <script src="../js/i18n.js?v=20261231lbar"></script>
+  <script src="../js/i18n.js?v=20261231manga"></script>
   <script src="../js/lang.js?v=20261231invio2"></script>
   <script src="../js/config.js?v=20261231ruota"></script>
   <script src="../js/device.js?v=20261231invio2"></script>
@@ -338,17 +342,19 @@
   <script src="pro-render.js?v=20261231invio2"></script>
   <script src="render.js?v=20261231invio2"></script>
   <script src="view.js?v=20261231invio2"></script>
-  <script src="editor.js?v=20261231invio2"></script>
+  <script src="editor.js?v=20261231manga"></script>
   <script src="gallery.js?v=20261231invio2"></script>
   <script src="files.js?v=20261231invio2"></script>
   <script src="zip.js?v=20261231invio2"></script>
   <script src="../js/pdf.js?v=20261231invio2"></script>
   <script src="download.js?v=20261231invio2"></script>
-  <script src="bench.js?v=20261231nomi4"></script>
+  <script src="bench.js?v=20261231manga"></script>
   <script src="overview.js?v=20261231invio2"></script>
   <script src="intro.js?v=20261231invio2"></script>
-  <script src="info-tips.js?v=20261231tasti"></script>
+  <script src="info-tips.js?v=20261231manga"></script>
   <script src="../js/info.js?v=20261231scorciatoie"></script>
+<script src="keys-list.js?v=20261231manga"></script>
+<script src="../js/keys.js?v=20261231agtasti"></script>
 <script src="../js/icon-fit.js?v=20261231venti" data-fit=".round-link, .im__pal, #tv-side, #ag-side, #bk-side, #im-side, #cm-side, #tv-quiet, #bk-quiet, #bk-quotes, #bk-views .bk__pal, #ag-export, #ag-import, #im-png, #im-save, #im-open, .cm__pal[data-act='png'], .cm__pal[data-act='save'], .cm__pal[data-act='open']"></script>
 </body>
 </html>

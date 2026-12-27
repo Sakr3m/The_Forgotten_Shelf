@@ -23,23 +23,24 @@
 .im.is-flipped .im__col--tools { left: auto; right: calc(27px + 50 * var(--v)); }
 .im.is-flipped .im__col--opts { right: auto; left: calc(27px + 50 * var(--v)); }
 .im__col .im__sep { margin: 0; }
-/* Annulla e Ripeti in alto, Fine e (scambio, info) in basso: a 50 px di nero dalla cornice, sopra o sotto e di lato */
-.im__col > .im__top, .im__col > .im__bottom { position: absolute; left: 0; right: 0; }
-.im__col > .im__top { top: calc(50 * var(--v)); }
-.im__col > .im__bottom { bottom: calc(50 * var(--v)); }
-.im__top .im__row, .im__bottom .im__row { justify-content: flex-end; }
-.im.is-flipped .im__top .im__row { justify-content: flex-start; }
-.im__top > .im__name, .im__bottom > .im__name { width: calc(150 * var(--v)); margin-left: auto; }
-.im.is-flipped .im__top > .im__name, .im.is-flipped .im__bottom > .im__name { margin-left: 0; margin-right: auto; }
-.im__col > .im__top > .im__name { margin-bottom: calc(40 * var(--v)); }
-.im__bottom > .im__name { margin-top: calc(5 * var(--v)); margin-bottom: calc(25 * var(--v)); }
+/* Fine e (scambio, scorciatoie, info) in basso, a 50 px di nero dalla cornice e di lato, come nel Generatore di mappe
+   (Annulla e Ripeti stanno nella colonna degli strumenti, sotto le altre file) */
+.im__col > .im__bottom { position: absolute; left: 0; right: 0; bottom: calc(50 * var(--v)); }
+.im__bottom .im__row { justify-content: flex-end; }
+.im.is-flipped .im__bottom .im__row { justify-content: flex-start; }
+.im__bottom > .im__name { width: calc(150 * var(--v)); margin-left: auto; margin-top: calc(5 * var(--v)); margin-bottom: calc(10 * var(--v)); }
+.im.is-flipped .im__bottom > .im__name { margin-left: 0; margin-right: auto; }
 .im__bottom > .im__name:last-child { position: absolute; right: 0; top: 100%; margin-bottom: 0; }
 .im.is-flipped .im__bottom > .im__name:last-child { right: auto; left: 0; }
 .im__bottom > .im__sep { margin-bottom: calc(25 * var(--v)); }
+/* 100 px di passo tra Fine e la riga sotto, come nel Generatore */
+.im__col > .im__group.im__bottom > .im__name { margin-bottom: calc(25 * var(--v)); }
+.im__col > .im__group.im__bottom > .im__name:last-child { margin-bottom: 0; }
 .im__row { display: flex; justify-content: center; gap: calc(50 * var(--v)); }
 /* tra una fila e l'altra, come nel Generatore di mappe: 142 di passo, con il nome, la riga sottile e 25 px di nero sotto di lei */
 .im__col > .im__group > .im__name, .im__col > .im__group > .im__pager + .im__name { margin-bottom: calc(40 * var(--v)); }
 .im__col > .im__sep { margin-bottom: calc(25 * var(--v)); flex: none; }
+.im__col--tools > .im__group:last-child > .im__name { margin-bottom: 0; }
 /* lati scambiati: le file si specchiano; Annulla resta a sinistra e Ripeti a destra */
 .im.is-flipped .im__col .im__row:not(.im__row--history) { flex-direction: row-reverse; }
 .im__name { height: calc(20 * var(--v)); margin: calc(5 * var(--v)) 0 0; font-size: calc(20 * var(--v)); line-height: calc(20 * var(--v)); font-style: italic; color: var(--t-text); white-space: nowrap; }
@@ -87,8 +88,7 @@
 /* nella schermata di base le freccette e il "meno" senza niente da fare si spengono */
 .im__opts--right button:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
 
-/* scorciatoie da tastiera (ancora spente): sempre a sinistra della "i" */
+/* scorciatoie da tastiera: sempre a sinistra della "i"; il pallino è un'azione, quindi resta acceso */
 .im.is-flipped .im__col .im__row:has(> #im-info) { flex-direction: row; }
-.im__pal.im__keys { position: relative; cursor: not-allowed; opacity: 0.45; box-shadow: none; }
-.im__keys::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
-  background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(200, 80, 72, 0.9) calc(50% - 1px), rgba(200, 80, 72, 0.9) calc(50% + 1px), transparent calc(50% + 1px)); }
+.im__col #im-keys[aria-pressed="false"] { color: var(--t-bright); border-color: var(--t-light); }
+.im__col #im-keys[aria-pressed="false"] svg { opacity: 1; }

@@ -107,7 +107,8 @@
 .im__opts .im__fan[data-color="ivory"] svg circle { fill: rgb(234, 226, 206); }
 .im__opts .im__fan[data-color="gold"] svg circle { fill: rgb(217, 197, 138); }
 .im__opts .im__fan[data-color="bronze"] svg circle { fill: rgb(191, 159, 122); }
-/* i quattro colori: pallini da 50 px col tondo da 20 al centro, nascosti dietro quello grande; 15 px di nero tra l'uno e l'altro */
+/* i quattro colori: pallini da 50 px col tondo da 20 al centro, nascosti dietro quello grande.
+   Si aprono a sinistra (verso il centro), a 15 px di nero dal pallino e tra loro come i ventagli di Racconti brevi: bianco in basso */
 .im__opts .im__color {
   position: absolute;
   top: 0;
@@ -119,10 +120,10 @@
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .im__opts .im__color::before { content: ""; width: calc(20 * var(--v)); height: calc(20 * var(--v)); border-radius: 50%; background: var(--dot); }
-.im__opts .im__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * -65 * var(--v)), calc(var(--fan) * 0 * var(--v))); }
-.im__opts .im__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 65 * var(--v)), calc(var(--fan) * 0 * var(--v))); }
-.im__opts .im__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * -35 * var(--v)), calc(var(--fan) * -60 * var(--v))); }
-.im__opts .im__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 35 * var(--v)), calc(var(--fan) * -60 * var(--v))); }
+.im__opts .im__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 0 * var(--v)), calc(var(--fan) * 65 * var(--v))); }
+.im__opts .im__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 56.3 * var(--v)), calc(var(--fan) * 32.5 * var(--v))); }
+.im__opts .im__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 56.3 * var(--v)), calc(var(--fan) * -32.5 * var(--v))); }
+.im__opts .im__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 0 * var(--v)), calc(var(--fan) * -65 * var(--v))); }
 .im__opts .im__color[aria-checked="false"] { opacity: 0.8; }
 .im__opts .im__color:hover,
 .im__opts .im__color:focus-visible,
@@ -199,7 +200,10 @@
 .im__ln { flex: 1; min-width: calc(30 * var(--p)); height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
 .im__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
 .im__dm { flex: none; width: calc(10 * var(--p)); height: calc(10 * var(--p)); background: rgba(var(--t-text-rgb), 0.9); transform: rotate(45deg); }
-.im__tx { flex: none; max-width: 90%; text-align: center; }
+.im__tx { flex: none; max-width: 90%; display: flex; justify-content: center; white-space: nowrap; overflow: hidden; padding: 0 calc(5 * var(--p)); transition: width 1s ease-in-out; }
+/* due frasi a turno, come nel Generatore di mappe (editor.js): 1 s per comparire, 3 s piena, 1 s per sparire */
+.im.is-entered .im__tx { animation: im-note 5s ease-in-out var(--fade-ms, 1000ms) infinite; }
+@keyframes im-note { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } }
 
 .im__ask { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.75); }
 .im__askbox { max-width: calc(640 * var(--v)); padding: calc(35 * var(--v)) calc(45 * var(--v)); text-align: center; background: #0b0a0d; border: 2px solid var(--t-edge); font: 700 calc(20 * var(--v)) "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); color: var(--t-bright); }

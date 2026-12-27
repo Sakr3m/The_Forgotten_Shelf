@@ -44,6 +44,31 @@
     saveTimer = window.setTimeout(flush, 250);
   }
   function fail() { note.textContent = t("mm.full"); }
+
+  // Due frasi a turno sotto il foglio, 5 secondi l'una (la dissolvenza è in style.css): prima quella sul dispositivo, poi condivisione e sostegno
+  var NOTES = ["mm.note", "mm.noteUse"], noteAt = 0;
+  function caption() {
+    note.style.width = "";
+    note.textContent = t(NOTES[noteAt]);
+  }
+  // al cambio di frase il riquadro si allarga o si restringe piano, così rombi e righe non saltano
+  function nextNote() {
+    var from = window.getComputedStyle(note).width;
+    noteAt = (noteAt + 1) % NOTES.length;
+    caption();
+    var to = window.getComputedStyle(note).width;
+    if (from === "auto" || from === to) return;
+    note.style.transition = "none";
+    note.style.width = from;
+    void note.offsetWidth; // fissa il punto di partenza
+    note.style.transition = "";
+    note.style.width = to;
+  }
+  note.addEventListener("transitionend", function () { note.style.width = ""; });
+  note.addEventListener("animationiteration", nextNote);
+  note.addEventListener("animationstart", function () { noteAt = 0; caption(); });
+  document.addEventListener("tfs:lang", caption);
+  caption();
   function flush() {
     window.clearTimeout(saveTimer);
     if (!project || !dirty) return;
@@ -883,6 +908,9 @@
       if (!ask.hidden) return;
       e.preventDefault();
       document.getElementById(k === "y" || e.shiftKey ? "im-redo" : "im-undo").click();
+    } else if (k === "z" && e.shiftKey && !e.altKey && ask.hidden && !(e.target.closest && e.target.closest("input:not([type=range]), textarea"))) {
+      e.preventDefault(); // Maiusc+Z ripete, come nel Generatore di mappe
+      document.getElementById("im-redo").click();
     }
     if (!editing()) return;
     // una lettera per strumento, come nelle Mappe; 0, + e - per il foglio
