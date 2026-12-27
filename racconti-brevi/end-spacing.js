@@ -3,7 +3,7 @@
    Margini fissi non bastano: ascendenti e discendenti cambiano da una scritta all'altra. */
 window.TFS_END_SPACING = function (els) {
   "use strict";
-  var ctx = document.createElement("canvas").getContext("2d");
+  var ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
 
   /* linea di base di un elemento: un segnaposto alto zero messo all'inizio (prima riga) o in fondo (ultima riga) */
   function baseline(el, last) {
@@ -12,15 +12,29 @@ window.TFS_END_SPACING = function (els) {
     el.insertBefore(p, last ? null : el.firstChild);
     var y = p.getBoundingClientRect().top;
     el.removeChild(p);
-    return y;
+    return Math.round(y); // il browser appoggia le lettere su un pixel intero
   }
 
-  /* quanto l'inchiostro di `text` sale sopra e scende sotto la linea di base, col font di `el` */
+  /* Righe di pixel che `text` accende sopra e sotto la linea di base, col font di `el`: lo si disegna fuori schermo
+     e si contano le righe visibili (le sfumature troppo deboli sul nero non contano) */
   function ink(el, text) {
-    var cs = window.getComputedStyle(el);
-    ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
-    var m = ctx.measureText(text);
-    return { up: m.actualBoundingBoxAscent, down: m.actualBoundingBoxDescent };
+    var cs = window.getComputedStyle(el), size = parseFloat(cs.fontSize);
+    var font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+    ctx.font = font;
+    var w = Math.max(1, Math.ceil(ctx.measureText(text).width + size * 2)), h = Math.ceil(size * 3), base = Math.ceil(size * 2);
+    ctx.canvas.width = w;
+    ctx.canvas.height = h; // cambiare misura azzera anche il contesto
+    ctx.font = font;
+    ctx.fillStyle = "#fff";
+    ctx.fillText(text, size, base);
+    var d = ctx.getImageData(0, 0, w, h).data, top = null, bottom = null;
+    for (var i = 3; i < d.length; i += 4) {
+      if (d[i] < 107) continue; // 42% di copertura
+      var y = Math.floor((i >> 2) / w);
+      if (top === null) top = y;
+      bottom = y;
+    }
+    return top === null ? { up: 0, down: 0 } : { up: base - top, down: bottom + 1 - base };
   }
 
   /* solo i caratteri dell'ultima riga (le discendenti delle righe sopra non contano) */
@@ -42,6 +56,10 @@ window.TFS_END_SPACING = function (els) {
     return text;
   }
 
+  /* un pixel di sfumatura che il disegno fuori schermo non vede, verificato sullo schermo: [sopra l'invito, sotto] */
+  var NUDGE = { it: [1, 0], ru: [1, -1] };
+  function nudge(i) { return (NUDGE[document.documentElement.lang] || [0, 0])[i]; }
+
   var name = els.end.querySelector(".rb__like-name");
   var share = els.end.querySelector(".rb__share");
 
@@ -56,17 +74,17 @@ window.TFS_END_SPACING = function (els) {
       var k = window.innerWidth / 1920, last = els.rbody.lastElementChild;
       if (last) {
         var textEnd = baseline(last, true) + ink(last, lastLine(last)).down;
-        shift(els.end, 50 * k - (els.like.getBoundingClientRect().top - textEnd));
+        shift(els.end, 50 * k - (Math.round(els.like.getBoundingClientRect().top) - textEnd));
       }
       var nameInk = ink(name, name.textContent);
-      shift(name, 15 * k - (baseline(name) - nameInk.up - els.like.getBoundingClientRect().bottom));
+      shift(name, 15 * k - (baseline(name) - nameInk.up - Math.round(els.like.getBoundingClientRect().bottom)));
       var shareInk = ink(share, share.textContent);
-      shift(share, 25 * k - (baseline(share) - shareInk.up - (baseline(name) + nameInk.down)));
+      shift(share, 25 * k + nudge(0) - (baseline(share) - shareInk.up - (baseline(name) + nameInk.down)));
     },
     /* spazio in più in fondo perché sotto le lettere dell'invito restino 50 px */
     bottom: function () {
       var under = els.end.getBoundingClientRect().bottom - (baseline(share, true) + ink(share, share.textContent).down);
-      return Math.max(0, 50 * window.innerWidth / 1920 - under) + "px";
+      return Math.max(0, 50 * window.innerWidth / 1920 + nudge(1) - under) + "px";
     }
   };
 };
