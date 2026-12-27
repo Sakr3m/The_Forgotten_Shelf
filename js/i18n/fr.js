@@ -90,7 +90,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.bkLike": "Votre j'aime pour ce chapitre. Vous pouvez aussi le retirer. Le nombre compte ceux de tous.",
   "info.bkNextChapter": "L'histoire continue au chapitre suivant, depuis sa page de titre.",
   "info.bkShare": "Une invitation à faire connaître le livre et à soutenir le projet.",
-  "info.bkScroll": "D’autres livres se trouvent plus bas : la molette ou la barre les font apparaître.",
+  "info.bkScroll": "La barre de la liste : quand tous les livres ne tiennent pas, on la fait glisser ou on utilise la molette.",
   "info.bkPrev": "La page précédente.",
   "info.bkRear": "D’ici, l’histoire peut se rouvrir.",
   "info.bkRibbon": "Le repère de votre lecture. Il peut quitter le livre, après confirmation.",

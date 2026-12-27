@@ -90,7 +90,7 @@ window.TFS_I18N.strings["es"] = {
   "info.bkLike": "Tu me gusta para este capítulo. También puedes quitarlo. El número cuenta los de todos.",
   "info.bkNextChapter": "La historia sigue en el capítulo siguiente, desde su portadilla.",
   "info.bkShare": "Una invitación a dar a conocer el libro y apoyar el proyecto.",
-  "info.bkScroll": "Hay más libros abajo: la rueda o la barra los traen a la vista.",
+  "info.bkScroll": "La barra de la lista: cuando no caben todos los libros, se arrastra o se usa la rueda.",
   "info.bkPrev": "La página anterior.",
   "info.bkRear": "Desde aquí la historia se puede volver a abrir.",
   "info.bkRibbon": "La señal de dónde estás. Puede salir del libro, previa confirmación.",

@@ -75,7 +75,6 @@
     chips: document.getElementById("rb-chips"),
     plist: document.getElementById("rb-plist"),
     bar: document.getElementById("rb-bar"),
-    thumb: document.getElementById("rb-thumb"),
     rtitle: document.getElementById("rb-rtitle"),
     rbody: document.getElementById("rb-rbody"),
     end: document.getElementById("rb-end"),
@@ -85,6 +84,8 @@
     done: document.getElementById("rb-done"),
     views: document.getElementById("rb-views")
   };
+  // barra di scorrimento dell'elenco (js/listbar.js)
+  var updateBar = window.TFS_LISTBAR(els.plist, els.bar);
 
   // Traduzione di un testo creato da qui (lang.js poi lo aggiorna da solo quando si cambia lingua, grazie a data-i18n)
   function tr(key) {
@@ -211,36 +212,6 @@
     updateBar();
   }
 
-  /* Barra di scorrimento dell'elenco: il cursore dice quanta parte si vede; si trascina, e un clic sulla guida salta lì */
-  function updateBar() {
-    var l = els.plist, all = l.scrollHeight || 1, seen = l.clientHeight;
-    var size = Math.min(1, seen / all), pos = all > seen ? l.scrollTop / (all - seen) : 0;
-    els.thumb.style.height = size * 100 + "%";
-    els.thumb.style.top = pos * (1 - size) * 100 + "%";
-    l.classList.toggle("has-more", l.scrollTop + seen < l.scrollHeight - 1);
-  }
-
-  var grab = null; // distanza tra il puntatore e la cima del cursore mentre si trascina
-
-  function dragTo(y) {
-    var bar = els.bar.getBoundingClientRect(), free = bar.height - els.thumb.offsetHeight;
-    if (free <= 0) return;
-    els.plist.scrollTop = (y - bar.top - grab) / free * (els.plist.scrollHeight - els.plist.clientHeight);
-  }
-
-  els.bar.addEventListener("pointerdown", function (e) {
-    var t = els.thumb.getBoundingClientRect();
-    grab = e.target === els.thumb ? e.clientY - t.top : t.height / 2;
-    els.bar.setPointerCapture(e.pointerId);
-    els.bar.classList.add("is-drag");
-    dragTo(e.clientY);
-    e.preventDefault();
-  });
-  els.bar.addEventListener("pointermove", function (e) { if (grab !== null) dragTo(e.clientY); });
-  ["pointerup", "pointercancel"].forEach(function (type) {
-    els.bar.addEventListener(type, function () { grab = null; els.bar.classList.remove("is-drag"); });
-  });
-  els.plist.addEventListener("scroll", updateBar);
   // Le misure che dipendono dal testo si arrotondano a 5 px (a 1920): larghezza di titolo e tag, altezza delle righe.
   // Per le righe si ritocca il margine interno in basso, così il contenuto non si sposta
   function snapSizes() {

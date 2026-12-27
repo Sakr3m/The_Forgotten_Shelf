@@ -90,7 +90,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.bkLike": "你給這一章的讚，也可以取消。數字是所有人按讚的總數。",
   "info.bkNextChapter": "故事在下一章繼續，從它的扉頁開始。",
   "info.bkShare": "邀請你分享這本書，並支持本專案。",
-  "info.bkScroll": "下面還有更多書：用滾輪或捲軸即可看到。",
+  "info.bkScroll": "清單的捲軸：書放不下時，可以拖曳它或使用滾輪。",
   "info.bkPrev": "上一頁。",
   "info.bkRear": "故事可以從這裡重新打開。",
   "info.bkRibbon": "你所在位置的記號。確認後可從書中取出。",

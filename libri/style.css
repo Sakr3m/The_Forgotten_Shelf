@@ -620,26 +620,24 @@
   flex-direction: column;
 }
 
-/* La lista scorre quando i libri non ci stanno (succede prima con la visualizzazione completa). La barra compare solo
-   allora, dal lato del libro, fuori dalle schede: restano larghe 350 px (10 di spazio + 10 di barra) */
-.bk__plist {
+/* Lista e barra di scorrimento (css/listbar.css), come in Racconti brevi: stanno insieme nei 350 px della colonna,
+   così la barra finisce sul filo del lettore musicale */
+.bk__listwrap {
   flex: 1;
   min-height: 0;
+  display: flex;
+  gap: 0.78125vw; /* 15 px */
+}
+.bk__plist {
+  flex: 1;
+  min-width: 0;
   overflow-y: auto;
-  scrollbar-gutter: stable;
-  margin-right: -1.04167vw; /* 20 px */
-  padding-right: 0.52083vw; /* 10 px */
+  scrollbar-width: none;
 }
-.bk__plist::-webkit-scrollbar { width: 0.52083vw; }
-.bk__plist::-webkit-scrollbar-track { background: transparent; }
-.bk__plist::-webkit-scrollbar-thumb { background: rgba(var(--t-main-rgb), 0.5); border-radius: 0.26042vw; }
-.bk__plist::-webkit-scrollbar-thumb:hover { background: var(--t-light); }
-@supports not selector(::-webkit-scrollbar) { /* Firefox */
-  .bk__plist { scrollbar-width: thin; scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent; }
-}
-/* lista a destra: tutto a specchio, la barra resta verso il libro */
-.bk__ui.is-flipped .bk__plist { direction: rtl; margin: 0 0 0 -1.04167vw; padding: 0 0 0 0.52083vw; }
-.bk__ui.is-flipped .bk__plist > * { direction: ltr; }
+.bk__plist::-webkit-scrollbar { display: none; }
+.bk__listwrap .bk__bar { position: relative; left: 0.13021vw; } /* 2,5 px: il cursore finisce sul filo della colonna */
+.bk__ui.is-flipped .bk__listwrap { flex-direction: row-reverse; } /* lista a destra: barra verso il libro */
+.bk__ui.is-flipped .bk__listwrap .bk__bar { left: -0.13021vw; }
 
 /* Ogni libro è una scheda senza cornice: titolo, genere e i capitoli in numeri romani.
    Dietro, un'aura del colore del genere che sfuma da sinistra. La descrizione verrà dopo. */

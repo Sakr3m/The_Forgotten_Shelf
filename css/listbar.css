@@ -1,0 +1,60 @@
+/* Barra di scorrimento delle liste nelle colonne (Racconti brevi e Libri): la muove js/listbar.js.
+   Posizione e margini li decide ogni pagina. Misure in vw, riferimento 1920 px. */
+
+.lbar-list.has-more {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.08333vw), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2.08333vw), transparent);
+}
+
+/* Barra di scorrimento: guida sottile con un rombo ai due capi e cursore che si illumina */
+.lbar {
+  flex: none;
+  position: relative;
+  width: 0.52083vw; /* 10 px */
+  margin: 0.52083vw 0 0.20833vw; /* il rombo in fondo finisce 50 px sopra i pulsanti */
+  cursor: pointer;
+  touch-action: none;
+}
+
+.lbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: rgba(var(--t-main-rgb), 0.22);
+}
+
+.lbar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.20833vw;
+  bottom: -0.20833vw;
+  width: 0.41667vw;
+  margin-left: -0.20833vw;
+  background:
+    linear-gradient(rgba(var(--t-main-rgb), 0.8), rgba(var(--t-main-rgb), 0.8)) top / 100% 0.41667vw no-repeat,
+    linear-gradient(rgba(var(--t-main-rgb), 0.8), rgba(var(--t-main-rgb), 0.8)) bottom / 100% 0.41667vw no-repeat;
+  clip-path: polygon(50% 0, 100% 0.20833vw, 50% 0.41667vw, 50% calc(100% - 0.41667vw), 100% calc(100% - 0.20833vw), 50% 100%, 0 calc(100% - 0.20833vw), 50% calc(100% - 0.41667vw), 50% 0.41667vw, 0 0.20833vw);
+  pointer-events: none;
+}
+
+.lbar__thumb {
+  position: absolute;
+  left: 50%;
+  width: 0.26042vw;
+  margin-left: -0.13021vw;
+  border-radius: 0.15625vw;
+  background: linear-gradient(to bottom, transparent, rgba(var(--t-main-rgb), 0.75) 12%, rgba(var(--t-main-rgb), 0.75) 88%, transparent);
+  box-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.35);
+  cursor: grab;
+  z-index: 1;
+  transition: box-shadow 0.25s ease, width 0.25s ease, margin 0.25s ease;
+}
+
+.lbar:hover .lbar__thumb,
+.lbar.is-drag .lbar__thumb { width: 0.52083vw; margin-left: -0.26042vw; box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.8); }
+.lbar.is-drag .lbar__thumb { cursor: grabbing; }
