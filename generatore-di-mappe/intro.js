@@ -1,5 +1,5 @@
 /* Ingresso della pagina "Generatore di mappe" (controllo dispositivo e titolo della scheda sono in ../js/page.js).
-   Il titolo è scritto dalle rune; il click (o Invio/Spazio) fa svanire il benvenuto e compaiono mappa, comandi, lettore e pallini. */
+   Il titolo è scritto dalle rune; il click (o Invio) fa svanire il benvenuto e compaiono mappa, comandi, lettore e pallini. */
 
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
@@ -78,7 +78,7 @@
   // Vale tutta la pagina (come nella home e nelle altre pagine). Lingua, lettore, pallini e barra stanno fuori da #page.
   page.addEventListener("click", enter); // il primo click entra; i successivi non fanno niente
   document.addEventListener("keydown", function (e) {
-    if (entered || (e.key !== "Enter" && e.key !== " ")) return;
+    if (entered || e.key !== "Enter") return;
     if (e.target.closest && e.target.closest(".lang, .music, .round-link, .wall, button, a, input, select, textarea, [role=slider]")) return;
     e.preventDefault();
     enter();

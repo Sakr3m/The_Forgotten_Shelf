@@ -90,8 +90,9 @@
   document.addEventListener("keydown", function (e) {
     if (!E.selecting() || !S.count() || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
     var k = e.key.toLowerCase(), what = "";
-    if (e.ctrlKey || e.metaKey) what = k === "d" ? "copy" : "";
-    else what = k === "+" || k === "=" ? "bigger" : k === "-" ? "smaller" : k === "r" ? (e.shiftKey ? "left" : "right") : k === "m" ? "mirror" : "";
+    var turn = { r: e.shiftKey ? "" : "right", s: "mirror", d: "copy" }; // con Ctrl (Cmd)
+    if (e.ctrlKey || e.metaKey) what = turn[k] || "";
+    else what = k === "+" || k === "=" ? "bigger" : k === "-" ? "smaller" : k === "r" && e.shiftKey ? "left" : "";
     if (!what) return;
     e.preventDefault();
     run(what);

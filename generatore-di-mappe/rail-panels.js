@@ -7,9 +7,10 @@
 
   var M = window.TFS_MAP, E = window.TFS_MAP_ED, page = document.querySelector(".mg");
   var panel = document.getElementById("mg-panel");
-  var levels = Array.prototype.slice.call(panel.querySelectorAll(".mg__level"));
+  var levels = Array.prototype.slice.call(panel.querySelectorAll(".mg__level, .mg__bars"));
   var GROUNDS = ["meadow", "woodland", "snow", "sand", "beach", "arid", "tundra", "savanna", "steppe", "volcanic", "corrupt"];
-  var THREE = [[35, 55], [65, 0], [35, -55]]; // l'arco dei ventagli da tre: il primo, il più semplice, in basso
+  // fiume e ponte: ventaglio da tre verso la mappa, con le misure di quello della grandezza del testo di Racconti brevi
+  var THREE = [[32.5, 56.3], [65, 0], [32.5, -56.3]];
   var SHAPE_ICONS = {
     land: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l5-5 8 2 3 7-6 7-8-2zM12 9v6M9 12h6"/></svg>',
     sea: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 4-3 6 0s3 3 6 0 3-3 6 0M3 15c3-3 4-3 6 0s3 3 6 0 3-3 6 0"/></svg>'
@@ -34,6 +35,8 @@
       any = any || on;
     });
     page.classList.toggle("has-panel", any);
+    // con le barre in mezzo le due metà si dividono lo spazio in parti uguali
+    panel.classList.toggle("is-split", levels.some(function (l) { return l.classList.contains("mg__bars") && l.classList.contains("is-shown"); }));
   }
   // cambiando pannello quello vecchio svanisce (0,25 s) e il nuovo compare (0,25 s)
   var MENUS = ["decor", "time", "layers"]; // sezioni che non cambiano lo strumento in mano
@@ -106,38 +109,55 @@
     document.getElementById(id).addEventListener("click", function () { section = ""; muteTool(false); });
   });
 
-  // ---------- il bioma: un pallino che apre a ventaglio le colorazioni (terra nuova, terra dipinta, acqua dipinta) ----------
-  // dove si fermano i petali (px a 1920), dall'alto in basso; x cresce verso la mappa. Come in Racconti brevi e Libri il primo
-  // giro sta a 65 px dal centro (15 di nero); con più petali si allarga quanto basta perché non si tocchino
-  var SPOTS = { 5: [[-15, 65], [40, 50], [65, 0], [40, -50], [-15, -65]], 6: [[-25, 70], [30, 70], [70, 30], [70, -30], [30, -70], [-25, -70]], // dal basso in su
-    10: [[45, -115], [-45, -45], [95, -85], [5, -65], [120, -30], [120, 30], [55, -30], [95, 85], [55, 30], [45, 115]] };
-  // Dipingi terra e mare, e il bioma di Aggiungi terra e mare: i biomi non stanno a ventaglio ma liberi, due per fila nelle colonne dei pallini (15 px di nero tra le
-  // file, 50 tra i due). La terra si apre verso il basso, l'acqua verso l'alto; i più comuni vicino al pallino che li apre.
-  // Posti nell'ordine dei pulsanti in index.html (x cresce verso la mappa, come nei ventagli)
-  var LANDS = [[0, 105], [-100, 105], [0, 170], [-100, 170], [0, 235], [-100, 235], [0, 300], [-100, 300], [0, 365], [-100, 365], [0, 430]];
-  var SEAS = [[0, -70], [-100, -70], [0, -135], [-100, -135], [0, -200], [-100, -200]];
-  // in "Aggiungi terra" il nome sta sotto la grandezza, seconda fila: la tabella parte più giù (95 px) per lasciarlo libero
-  var ADDED = LANDS.map(function (p) { return [p[0], p[1] + 95]; });
-  var SHEET = { "mg-biome-ground": LANDS, "mg-biome-water": SEAS, "mg-biome": ADDED, "mg-biome-sea": SEAS };
-  // la fascia di colonna che i pallini liberi occupano: lì sotto non deve trasparire niente
-  function band(head) {
-    var at = SHEET[head.id];
-    if (!at) return null;
-    var r = head.getBoundingClientRect(), v = r.width / 50, ys = at.map(function (p) { return p[1]; });
-    // verso l'alto si svuota tutta la metà di sopra (pallino della terra e nome compresi)
-    var up = Math.min.apply(null, ys) < 0;
-    return [r.top + (up ? -350 : Math.min.apply(null, ys)) * v, r.bottom + Math.max.apply(null, ys) * v];
+  // ---------- i menu del pannello ----------
+  // Nella metà di sopra si aprono verso il basso, in quella di sotto verso l'alto: pallini liberi, due per fila nelle colonne
+  // del pannello (15 px di nero tra le file, 50 tra i due). Fiume e ponte (data-fan) restano a ventaglio.
+  var STEP = 65, GAP = 20; // da un centro all'altro; il nero in più prima delle versioni di un elemento
+  function sheetOf(wrap, head) { return !wrap.hasAttribute("data-fan") && head.closest(".mg__level[data-half]"); }
+  // mette i pallini al loro posto e dice quale fascia di colonna occupano (lì sotto non deve trasparire niente)
+  function lay(wrap, head, level) {
+    var up = level.getAttribute("data-half") === "up";
+    var r = head.getBoundingClientRect(), v = r.width / 50, cy = r.top + r.height / 2;
+    var box = level.getBoundingClientRect();
+    // di quanto il pallino d'origine sta verso la mappa rispetto al centro della colonna
+    var at = Math.round((box.left + box.width / 2 - r.left - r.width / 2) / v) * (page.classList.contains("is-flipped") ? -1 : 1);
+    // verso il basso si parte sotto il nome, verso l'alto a 20 px dal pallino
+    var cap = level.querySelector(":scope > .mg__cap");
+    var from = up ? -70 : Math.ceil(((cap.getBoundingClientRect().bottom - cy) / v + 45) / 5 - 0.01) * 5;
+    var petals = all(wrap, ".mg__petal"), versions = {};
+    var base = petals.filter(function (b) {
+      var of = b.getAttribute("data-of");
+      if (of) versions[of] = (versions[of] || 0) + 1;
+      return !of;
+    });
+    var rows = Math.ceil(base.length / 2), most = 0;
+    Object.keys(versions).forEach(function (k) { most = Math.max(most, Math.ceil(versions[k] / 2)); });
+    function place(list, row, extra) {
+      list.forEach(function (b, i) {
+        var y = from + (up ? -1 : 1) * ((row + Math.floor(i / 2)) * STEP + extra);
+        b.style.setProperty("--x", (i % 2 ? -50 : 50) - at);
+        b.style.setProperty("--y", y);
+      });
+    }
+    place(base, 0, 0);
+    place(petals.filter(function (b) { return b.getAttribute("data-of") && !b.hidden; }), rows, GAP);
+    wrap.setAttribute("data-sheet", up ? "up" : "down"); // il fumetto Info sta sul singolo pallino (js/info.js)
+    var far = (rows + most - 1) * STEP + (most ? GAP : 0); // si conta la versione più lunga: il velo si stende una volta
+    var ends = [cy + from * v, cy + (from + (up ? -far : far)) * v].sort(function (a, b) { return a - b; });
+    return [ends[0] - 25 * v, ends[1] + 25 * v];
   }
   function opens(wrap, head, petals) {
     function fan(v) {
+      var level = sheetOf(wrap, head), band = null;
       if (v) {
         document.dispatchEvent(new CustomEvent("mg:fan", { detail: wrap }));
+        if (level) band = lay(wrap, head, level);
       }
       wrap.classList.toggle("is-open", v);
       head.setAttribute("aria-expanded", v ? "true" : "false");
-      if (SHEET[head.id]) panel.classList.toggle("has-sheet", v);
+      if (panel.contains(wrap)) panel.classList.toggle("has-sheet", v); // sopra al resto, anche con la finestra bassa
       // il resto della colonna si scurisce finché il ventaglio è aperto (js/fan-veil.js)
-      if (v) window.TFS_VEIL.open(head, { keep: [wrap], clear: band(head), close: function () { fan(false); } });
+      if (v) window.TFS_VEIL.open(head, { keep: [wrap], clear: band, close: function () { fan(false); } });
       else window.TFS_VEIL.close(head);
     }
     // si apre un altro ventaglio: questo comincia subito a chiudersi, con la sua animazione
@@ -145,11 +165,23 @@
       if (e.detail === wrap || !wrap.classList.contains("is-open")) return;
       fan(false);
     });
+    // compaiono le versioni di un elemento (elements.js): vanno messe al loro posto
+    wrap.addEventListener("mg:lay", function () {
+      var level = sheetOf(wrap, head);
+      if (level && wrap.classList.contains("is-open")) lay(wrap, head, level);
+    });
     head.addEventListener("click", function (e) { e.stopPropagation(); if (head.getAttribute("aria-disabled") === "true") return; fan(!wrap.classList.contains("is-open")); });
     petals.forEach(function (b) { b.addEventListener("click", function () { if (!b.hasAttribute("data-more")) fan(false); }); });
   }
+  function fanOut(petals) {
+    petals.forEach(function (b, i) {
+      b.classList.add("mg__petal");
+      b.style.setProperty("--x", THREE[i][0]);
+      b.style.setProperty("--y", THREE[i][1]);
+    });
+  }
+  // un pallino nuovo che apre le scelte date; chiuso mostra quella in uso
   function makeFan(id, level, petals, before, chosen, iconOf, title) {
-    title = title || "mg.biome";
     var wrap = document.createElement("div");
     wrap.className = "mg__bwrap";
     var head = wrap.appendChild(document.createElement("button"));
@@ -159,19 +191,9 @@
     head.setAttribute("data-i18n-label", title);
     head.setAttribute("aria-expanded", "false");
     level.insertBefore(wrap, before);
-    petals.forEach(function (b, i) {
-      var at = (SHEET[id] || SPOTS[petals.length])[i];
-      b.classList.add("mg__petal");
-      b.style.setProperty("--x", at[0]);
-      b.style.setProperty("--y", at[1]);
-      wrap.appendChild(b);
-    });
-    // pallini liberi: il fumetto Info sta sul singolo pallino, dalla parte opposta a quella in cui si aprono (js/info.js)
-    if (SHEET[id]) wrap.setAttribute("data-sheet", SHEET[id][0][1] < 0 ? "up" : "down");
-
+    petals.forEach(function (b) { b.classList.add("mg__petal"); wrap.appendChild(b); });
     opens(wrap, head, petals);
 
-    // il pallino chiuso mostra la colorazione scelta
     var had = "";
     M.docked.push(function () {
       var key = chosen();
@@ -187,10 +209,8 @@
   function kind(b) { return b.getAttribute("data-kind"); }
   function value(b) { return b.getAttribute("data-value"); }
 
-  var land = document.getElementById("mg-v-land");
-  // sta nella colonna verso la mappa, così il ventaglio non copre gli altri pallini
-  var sea = document.getElementById("mg-v-sea");
-  // "Aggiungi terra" e "Aggiungi mare": un pallino che prende lo strumento e apre le sue coste, poi il bioma e la grandezza
+  var land = document.getElementById("mg-v-land"), sea = document.getElementById("mg-v-sea");
+  // "Aggiungi terra" e "Aggiungi mare": un pallino che prende lo strumento e apre le sue coste
   var shapes = ["land", "sea"].map(function (t) {
     var level = t === "land" ? land : sea, icon = document.createElement("template");
     icon.innerHTML = SHAPE_ICONS[t];
@@ -203,64 +223,23 @@
     head.setAttribute("data-i18n-label", "mg." + t);
     head.setAttribute("aria-expanded", "false");
     head.appendChild(icon.content);
-    petals.forEach(function (b, i) {
-      var at = THREE[i];
-      b.classList.add("mg__petal");
-      b.style.setProperty("--x", at[0]);
-      b.style.setProperty("--y", at[1]);
-      wrap.appendChild(b);
-    });
+    petals.forEach(function (b) { b.classList.add("mg__petal"); wrap.appendChild(b); });
     head.addEventListener("click", function () { takeLine(t); });
     opens(wrap, head, petals);
     return { tool: t, head: head };
   });
-  // in ogni metà, in ordine: bioma, forma, grandezza
-  makeFan("mg-biome", land, all(land, '[data-set="biome"]'), land.firstChild, function () { return E.opts().biome; }, kind);
-  makeFan("mg-biome-sea", sea, all(sea, '[data-set="water"]'), sea.firstChild, function () { return E.opts().seaBiome; }, kind);
+  // il bioma sta sempre dalla parte della barra: sotto "Aggiungi terra", sopra "Aggiungi mare"
+  makeFan("mg-biome", land, all(land, '[data-set="biome"]'), null, function () { return E.opts().biome; }, kind, "mg.biome");
+  makeFan("mg-biome-sea", sea, all(sea, '[data-set="water"]'), sea.firstElementChild, function () { return E.opts().seaBiome; }, kind, "mg.biome");
   var grounds = document.getElementById("mg-grounds"), waters = document.getElementById("mg-waters");
-  makeFan("mg-biome-ground", grounds, all(grounds, "[data-value]"), null, function () { return E.opts().lastGround; }, value);
-  makeFan("mg-biome-water", waters, all(waters, "[data-value]"), null, function () { return E.opts().lastWater; }, value);
+  makeFan("mg-biome-ground", grounds, all(grounds, "[data-value]"), null, function () { return E.opts().lastGround; }, value, "mg.biome");
+  makeFan("mg-biome-water", waters, all(waters, "[data-value]"), null, function () { return E.opts().lastWater; }, value, "mg.biome");
 
-  // le grandezze delle quattro metà: ognuna la sua; sceglierla prende in mano il suo strumento
+  // si riprende l'ultimo colore usato (di terra o di mare)
   function pickPaint(half) {
     var o = E.opts(), last = o[half === "water" ? "lastWater" : "lastGround"];
     document.querySelector('#mg-panel [data-value="' + last + '"]').click();
   }
-  var model = all(document.getElementById("mg-psizes"), "button");
-  [["ground", grounds, function () { pickPaint("ground"); }], ["water", waters, function () { pickPaint("water"); }],
-    ["land", land, function () { takeLine("land"); }], ["sea", sea, function () { takeLine("sea"); }]].forEach(function (q) {
-    var group = q[0], wrap = q[1].appendChild(document.createElement("div"));
-    wrap.className = "mg__bwrap";
-    wrap.setAttribute("role", "radiogroup");
-    var parts = model.map(function (m) { return wrap.appendChild(m.cloneNode(true)); });
-    var head = parts[0], petals = parts.slice(1), plain = head.firstElementChild.outerHTML;
-    head.id = "mg-size-" + group;
-    petals.forEach(function (b) {
-      b.setAttribute("data-px", b.getAttribute("data-value"));
-      b.removeAttribute("data-value");
-      b.addEventListener("click", function (e) {
-        e.stopPropagation(); // non è una scelta del colore: la griglia degli strumenti non deve leggerla
-        q[2]();
-        var o = E.opts();
-        o["size_" + group] = o.size = b.getAttribute("data-px");
-        E.refresh();
-        E.save();
-      });
-    });
-    opens(wrap, head, petals);
-    var had = "";
-    M.docked.push(function () {
-      var size = E.opts()["size_" + group];
-      petals.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-px") === size ? "true" : "false"); });
-      var on = petals.filter(function (b) { return b.getAttribute("data-px") === size; })[0];
-      var icon = on ? on.firstElementChild.outerHTML : plain;
-      if (had !== icon) {
-        had = icon;
-        head.innerHTML = icon + '<span class="mg__lbl" aria-hidden="true"></span>';
-      }
-      head.querySelector(".mg__lbl").textContent = window.TFS_T("mg.size");
-    });
-  });
 
   // acceso solo quello che si ha in mano: l'altra metà resta spenta
   var shapeButton = document.getElementById("mg-shape");
@@ -276,22 +255,15 @@
     shapeButton.classList.toggle("is-on", tool === "land" || tool === "sea");
   });
 
-  // il colore del regno: dieci, su due archi
-  var realm = document.getElementById("mg-v-realm"), box = realm.querySelector(".mg__realmcolors");
-  var colors = all(box, "[data-realm]");
-  makeFan("mg-realm-color", realm, colors, box, function () { return E.opts().v_realm.slice(1); },
-    function (b) { return b.getAttribute("data-realm"); }, "mg.realmColor");
-  colors[0].parentNode.classList.add("mg__bwrap--ten");
-  box.remove();
+  // i regni: da soli, confini intelligenti e Togli (il colore è una barra, bars.js)
   var smart = document.getElementById("mg-realm-smart"), off = document.getElementById("mg-realm-off");
   function paintRealm() {
     var o = E.opts();
     smart.setAttribute("aria-pressed", o.realmMode === "smart" ? "true" : "false");
     off.setAttribute("aria-pressed", o.realmMode === "remove" ? "true" : "false");
-    colors.forEach(function (b) { b.classList.toggle("is-chosen", "r" + b.getAttribute("data-realm") === o.v_realm); });
   }
   M.docked.unshift(paintRealm);
-  realm.addEventListener("click", function (e) {
+  function realmClick(e) {
     var b = e.target.closest("button"), o = E.opts(), w = E.world();
     if (!b || !w) return;
     if (b.id === "mg-realm-auto") {
@@ -301,17 +273,14 @@
       E.redraw();
     } else if (b === smart) o.realmMode = o.realmMode === "smart" ? "free" : "smart";
     else if (b === off) o.realmMode = o.realmMode === "remove" ? "smart" : "remove";
-    else if (b.hasAttribute("data-realm")) {
-      o.v_realm = "r" + b.getAttribute("data-realm");
-      if (o.realmMode === "remove") o.realmMode = "smart";
-      M.docked.forEach(function (paint) { paint(); });
-    } else return;
+    else return;
     paintRealm();
     E.save();
-  });
+  }
+  ["mg-v-realm", "mg-v-realm2"].forEach(function (id) { document.getElementById(id).addEventListener("click", realmClick); });
 
   // gli elementi (elements.js) hanno i loro ventagli nell'HTML: qui si accendono
-  all(document, "#mg-v-nature .mg__bwrap, #mg-v-built .mg__bwrap, #mg-psizes .mg__bwrap, #mg-lsizes .mg__bwrap").forEach(function (w) {
+  all(document, "#mg-v-nature .mg__bwrap, #mg-v-nature2 .mg__bwrap, #mg-v-built .mg__bwrap, #mg-v-built2 .mg__bwrap").forEach(function (w) {
     opens(w, w.firstElementChild, all(w, ".mg__petal"));
   });
 
@@ -323,12 +292,7 @@
     if (t === "bridge") petals.forEach(function (b) { // il tipo va segnato prima che il pannello prenda lo strumento
       b.addEventListener("click", function () { E.opts().v_bridge = b.getAttribute("data-kind"); });
     });
-    if (t === "river") petals.forEach(function (b, i) { // tre versioni: stesso arco degli altri ventagli da tre
-      var at = THREE[i];
-      b.classList.add("mg__petal");
-      b.style.setProperty("--x", at[0]);
-      b.style.setProperty("--y", at[1]);
-    });
+    if (t !== "road") fanOut(petals); // tre versioni, a ventaglio
     head.addEventListener("click", function () { takeLine(t); });
     opens(wrap, head, petals);
     return { tool: t, head: head };

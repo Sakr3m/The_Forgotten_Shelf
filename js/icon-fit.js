@@ -3,7 +3,7 @@
    Vale per i pallini da 50 px indicati in data-fit sul tag <script> (senza data-fit: tutti quelli della pagina).
    Restano fuori i pallini delle grandezze, dove il tondo più o meno grande è l'informazione. */
 (function () {
-  var SIZE = 20, DOT = 30, BOX = 30;
+  var SIZE = 20, DOT = 20, BOX = 30;
   var only = document.currentScript.getAttribute("data-fit") || "button, a";
   var SKIP = "[data-px], [data-opt='size'] .mg__petal";
   var SHAPES = "path, circle, rect, line, polyline, polygon, ellipse, text";

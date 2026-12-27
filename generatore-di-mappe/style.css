@@ -675,11 +675,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
 #mg-decos .mg__code { grid-column: 1 / -1; box-sizing: border-box; width: calc(150 * var(--v)); margin: 0; letter-spacing: 0; direction: ltr; }
 #mg-decos .mg__code[hidden] { display: none; }
 .mg.is-flipped .mg__level { direction: rtl; }
-/* un solo pallino nella sua fila: in mezzo alla colonna */
-.mg__level--one > .mg__bwrap { grid-column: 1 / -1; justify-self: center; }
 .mg__bwrap[hidden], .mg__bwrap .mg__petal[hidden] { display: none; }
 .mg__level .mg__cap { direction: ltr; }
-/* il bioma: cinque pallini a ventaglio che escono dal suo, verso la mappa */
 .mg__level::before { transition: opacity 0.25s ease; }
 #mg-panel.has-sheet { z-index: 52; } /* i pallini liberi stanno sopra tutto il resto della colonna, anche con la finestra bassa */
 .has-sheet .mg__level::before { opacity: 0; } /* la riga tra terra e acqua non passa sotto i pallini liberi */
@@ -694,20 +691,53 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__bwrap.is-open .mg__petal { z-index: 8; opacity: 1; visibility: visible; transition: transform 0.25s ease, opacity 0.25s ease; }
 .mg__bwrap.is-open .mg__petal, .mg__bwrap .mg__petal { transform: translate(calc(var(--fan) * var(--dir) * var(--x) * var(--v)), calc(var(--fan) * var(--y) * var(--v))); }
 /* un appoggio invisibile tra il pallino e il ventaglio, perché il mouse non lo faccia richiudere */
-#mg-decos .mg__code { width: calc(200 * var(--v)); justify-self: center; text-align: center; }
+#mg-decos .mg__code { order: 2; width: calc(200 * var(--v)); justify-self: center; text-align: center; margin: calc(25 * var(--v)) 0 calc(-75 * var(--v)); }
+#mg-decos .mg__cap { order: 1; }
 /* il pallino del bioma sta sopra i petali: mentre il ventaglio esce non gli rubano il mouse */
 .mg__bwrap > .mg__pal:first-child { z-index: 1; }
 .mg__petal.is-chosen { border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
 
-/* finestre molto larghe e basse (es. 2560×960): in altezza non ci sta, quindi ogni gruppo del pannello sta su tre per riga */
+/* ---------- le barre che dividono le due metà del pannello (bars.js) ---------- */
+#mg-panel { justify-content: center; }
+.mg__bars { flex: none; display: flex; flex-direction: column; gap: calc(20 * var(--v)); width: calc(150 * var(--v)); }
+.mg__bars:not(.is-shown) { display: none; }
+#mg-panel.is-split .mg__level.is-shown { flex: 1 1 0; min-height: 0; margin-top: 0; }
+#mg-panel.is-split .mg__level::before { display: none; } /* la riga sottile lascia il posto alla barra */
+/* una metà con un pallino sopra l'altro, o con uno da solo sopra una fila di due */
+.mg__level.mg__level--stack > :not(.mg__cap) { grid-column: 1 / -1; justify-self: center; }
+.mg__level.mg__level--stack > :nth-child(n + 2):not(.mg__cap) { margin-top: calc(50 * var(--v)); }
+.mg__level.mg__level--lead > .mg__solo { grid-column: 1 / -1; justify-self: center; }
+.mg__level.mg__level--lead > :nth-child(2) { margin-top: calc(50 * var(--v)); }
+.mg__level.mg__level--lead > .mg__bwrap:nth-child(3) { grid-column: auto; justify-self: auto; }
+
+.mg__bar { -webkit-appearance: none; appearance: none; display: block; width: calc(150 * var(--v)); height: calc(30 * var(--v)); margin: 0; padding: 0; background: transparent; cursor: pointer; direction: ltr; transition: opacity 0.25s ease; }
+.mg__bar::-webkit-slider-runnable-track { height: calc(30 * var(--v)); background: transparent; }
+.mg__bar::-moz-range-track { height: calc(30 * var(--v)); background: transparent; }
+.mg__bar::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: calc(15 * var(--v)); height: calc(15 * var(--v)); margin-top: calc(7.5 * var(--v)); border: 2px solid var(--t-light); border-radius: 50%; background: #000; box-shadow: 0 0 calc(10 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
+.mg__bar::-moz-range-thumb { box-sizing: border-box; width: calc(15 * var(--v)); height: calc(15 * var(--v)); border: 2px solid var(--t-light); border-radius: 50%; background: #000; }
+.mg__bar:focus-visible { outline: 2px solid var(--t-light); outline-offset: 2px; }
+/* la riga con le tacche: la prima e l'ultima stanno dove si ferma il centro del pomello (7,5 px dai capi) */
+.mg__bar--size, .mg__bar--density { --line: linear-gradient(to right, rgba(var(--t-main-rgb), 0.55), rgba(var(--t-main-rgb), 0.55)); background-repeat: no-repeat, repeat-x; }
+.mg__bar--size { background-image: var(--line), repeating-linear-gradient(to right, rgba(var(--t-main-rgb), 0.8) 0 2px, transparent 2px calc(16.875 * var(--v)));
+  background-size: calc(135 * var(--v)) 2px, calc(135 * var(--v) + 2px) calc(10 * var(--v)); background-position: center, calc(7.5 * var(--v) - 1px) center; background-repeat: no-repeat; }
+.mg__bar--density { background-image: var(--line), repeating-linear-gradient(to right, rgba(var(--t-main-rgb), 0.8) 0 2px, transparent 2px calc(45 * var(--v)));
+  background-size: calc(135 * var(--v)) 2px, calc(135 * var(--v) + 2px) calc(10 * var(--v)); background-position: center, calc(7.5 * var(--v) - 1px) center; background-repeat: no-repeat; }
+.mg__bar[aria-disabled="true"] { opacity: 0.3; cursor: default; }
+.mg__bar[aria-disabled="true"]::-webkit-slider-thumb { box-shadow: none; }
+/* i colori dei regni: quindici tasselli da 10 px, il pomello largo quanto un tassello */
+.mg__bar--color { background: linear-gradient(to right, #7e1f3a 0 6.667%, #be342c 6.667% 13.333%, #e07024 13.333% 20%, #deac28 20% 26.667%, #96ba28 26.667% 33.333%, #3a8c42 33.333% 40%, #1e9ca0 40% 46.667%, #46a5e1 46.667% 53.333%, #345cbe 53.333% 60%, #463a9e 60% 66.667%, #8042a6 66.667% 73.333%, #d4548c 73.333% 80%, #7c5430 80% 86.667%, #707a8a 86.667% 93.333%, #2c2a32 93.333%) center / 100% calc(10 * var(--v)) no-repeat; }
+.mg__bar--color::-webkit-slider-thumb { width: calc(10 * var(--v)); height: calc(20 * var(--v)); margin-top: calc(5 * var(--v)); border-radius: 0; background: transparent; }
+.mg__bar--color::-moz-range-thumb { width: calc(10 * var(--v)); height: calc(20 * var(--v)); border-radius: 0; background: transparent; }
+
+/* col ventaglio di fiume o ponte aperto il nome scende di 50 px, sotto l'ultimo petalo */
+#mg-panel .mg__level > .mg__cap { transition: transform 0.25s ease; }
+#mg-panel .mg__level:has(> .mg__bwrap[data-fan].is-open) > .mg__cap { transform: translateY(calc(50 * var(--v))); }
+
+/* finestre molto larghe e basse (es. 2560×1080): in altezza ci si sta stringendo il nero tra le file */
 @media (min-aspect-ratio: 9/4) {
-  .mg__level { grid-template-columns: repeat(3, calc(50 * var(--v))); column-gap: calc(25 * var(--v)); width: calc(200 * var(--v)); }
-  .mg__level > :nth-child(n + 3) { margin-top: 0; }
-  .mg__level > :nth-child(n + 4) { margin-top: calc(25 * var(--v)); }
-  /* il pallino rimasto da solo nella fila di due qui ha posto accanto agli altri; al centro resta solo chi è davvero l'unico */
-  .mg__level > .mg__pal:nth-last-child(2):nth-child(odd), .mg__level > .mg__bwrap:nth-last-child(2):nth-child(odd) { grid-column: auto; }
-  .mg__level > .mg__bwrap:nth-last-child(2):first-child { grid-column: 1 / -1; }
-  .mg__level > .mg__bwrap:nth-last-child(2):nth-child(3n + 1):not(:first-child) { grid-column: 2; }
+  .mg__level > :nth-child(n + 3) { margin-top: calc(15 * var(--v)); }
+  .mg__level.mg__level--stack > :nth-child(n + 2):not(.mg__cap) { margin-top: calc(15 * var(--v)); }
+  .mg__level.mg__level--lead > :nth-child(2) { margin-top: calc(15 * var(--v)); }
   /* le colonne della prima schermata sono più alte della finestra: sul banco non devono spuntare sotto la cornice */
   .mg.is-entered.is-editing .mg__opts { visibility: hidden; }
   /* anche la scheda di Seleziona: tre per riga, così resta tra le due righe sottili */

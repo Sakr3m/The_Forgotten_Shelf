@@ -16,9 +16,9 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "s", textSize: "25", font: F.DEFAULT, biome: "meadow", seaBiome: "w_sea", compass: "1", art: "painted", density: "one", road: "trail", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "hill", lastBuilt: "camp", lastLink: "river", lastPaint: "ground", lastShape: "land", v_realm: "r1", realmMode: "smart", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "1", textSize: "25", font: F.DEFAULT, biome: "meadow", seaBiome: "w_sea", compass: "1", art: "painted", density: "one", road: "trail", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "hill", lastBuilt: "camp", lastLink: "river", lastPaint: "ground", lastShape: "land", v_realm: "r1", realmMode: "smart", gen: null };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
-  ["land", "sea", "water", "ground", "erase", "realm", "links", "built", "other"].forEach(function (k) { opts["size_" + k] = "s"; });
+  ["shape", "paint", "erase", "realm", "links", "built", "other"].forEach(function (k) { opts["size_" + k] = "1"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
@@ -89,7 +89,7 @@
       for (var j = 0; j < q.length; j++) out[j] = Math.min(max, q.charCodeAt(j));
       return out;
     }
-    var paint = cells(d.paint, 11), coast = cells(d.coast, 3), water = cells(d.water, 5), realm = cells(d.realm, 10);
+    var paint = cells(d.paint, 11), coast = cells(d.coast, 3), water = cells(d.water, 5), realm = cells(d.realm, 15);
     // le mappe salvate prima avevano i colori del clima: si scrivono adesso, così restano come erano
     if (!d.biomes) {
       var baked = M.bakeBiomes({ seed: d.seed | 0, H: H, cols: cols, rows: rows });
@@ -187,14 +187,16 @@
     try {
       var o = JSON.parse(localStorage.getItem(KEY + "-opts"));
       // si parte dalla voce più semplice; grandezze e densità scelte si ritrovano anche alla visita dopo
+      var OLD = { s: "1", m: "3", l: "5", xl: "9" }; // le quattro grandezze di prima, sulla barra da nove
       Object.keys(opts).forEach(function (k) {
-        if (o && typeof o[k] === "string" && (!/^size(_|$)/.test(k) || /^(s|m|l|xl)$/.test(o[k]))) opts[k] = o[k];
+        if (o && /^size_/.test(k) && OLD[o[k]]) o[k] = OLD[o[k]];
+        if (o && typeof o[k] === "string" && (!/^size(_|$)/.test(k) || /^[1-9]$/.test(o[k]))) opts[k] = o[k];
       });
       if (!opts.styleSet) opts.style = "color"; // chi non ha mai scelto la tipologia parte da quella di base
       if (+opts.textSize >= 200) opts.textSize = "250"; // le vecchie tacche 200 e 400
       if (window.TFS_SIZEBAR.STEPS.indexOf(+opts.textSize) < 0) opts.textSize = "25"; // prima erano tre lettere
       if (!F.valid(opts.font)) opts.font = F.DEFAULT;
-      if (!/^r([1-9]|10)$/.test(opts.v_realm)) opts.v_realm = "r1"; // prima il pallino teneva anche "da soli" e "togli"
+      if (!/^r([1-9]|1[0-5])$/.test(opts.v_realm)) opts.v_realm = "r1"; // prima il pallino teneva anche "da soli" e "togli"
       if (M.CONTENTS.indexOf(opts.content) < 0) opts.content = "full";
     } catch (e) { /* niente */ }
     function use(d) {
@@ -449,9 +451,9 @@
   function sizeGroup(tool) {
     if (tool === "river" || tool === "road" || tool === "bridge") return "links"; // fiumi, strade e ponti: una misura loro
     if (M.STAMPS.indexOf(tool) >= 0 && !M.NATURAL[tool]) return "built";
-    if (WATERS[tool] !== undefined) return "water";
-    if (GROUNDS[tool]) return "ground";
-    return tool === "land" || tool === "sea" || tool === "erase" || tool === "realm" ? tool : "other";
+    if (WATERS[tool] !== undefined || GROUNDS[tool]) return "paint"; // terra e acqua hanno una misura sola
+    if (tool === "land" || tool === "sea") return "shape";
+    return tool === "erase" || tool === "realm" ? tool : "other";
   }
   function refresh() {
     opts.size = opts["size_" + sizeGroup(opts.tool)];
@@ -902,9 +904,11 @@
   nameBox.addEventListener("focusout", function (e) { if (!nameBox.contains(e.relatedTarget)) closeName(true); });
 
   // ---------- strumenti sul canvas ----------
-  var RADIUS = { s: 22, m: 45, l: 85, xl: 140 };
-  var WIDTH = { s: 1, m: 1.5, l: 2.1, xl: 2.8 }; // quanto si ingrossano fiumi e strade
-  var SCALE = { s: 0.75, m: 1.1, l: 1.7, xl: 2.4 };
+  // le nove grandezze della barra ("1" la più piccola)
+  function nine(list) { var o = {}; list.forEach(function (v, i) { o[i + 1] = v; }); return o; }
+  var RADIUS = nine([22, 32, 45, 62, 85, 100, 115, 128, 140]);
+  var WIDTH = nine([1, 1.25, 1.5, 1.8, 2.1, 2.28, 2.45, 2.62, 2.8]); // quanto si ingrossano fiumi e strade
+  var SCALE = nine([0.75, 0.9, 1.1, 1.4, 1.7, 1.88, 2.05, 2.22, 2.4]);
   var SEEDS = { mountain: 28, hill: 28, forest: 24, tree: 16, swamp: 42, dunes: 40 }; // gli elementi che si ripetono trascinando, e a che distanza
   var SCATTER = { forest: true, tree: true, swamp: true }; // quelli con la densità: tanti insieme
   // quanto è grande il tocco dello strumento in mano, in pixel dello schermo (0: non è un pennello)
@@ -1346,9 +1350,13 @@
   document.addEventListener("keydown", function (e) {
     if (!page.classList.contains("is-entered")) return;
     var k = e.key.toLowerCase();
-    if ((e.ctrlKey || e.metaKey) && (k === "z" || k === "y")) { // Ctrl+Z annulla, Ctrl+Y (o Ctrl+Maiusc+Z) ripete
+    var ctrl = e.ctrlKey || e.metaKey, writing = /^(text|search|)$/.test(e.target.type || "-") || e.target.tagName === "TEXTAREA";
+    if (k === "z" && ctrl && !e.shiftKey) { // Ctrl+Z annulla
       e.preventDefault();
-      if (k === "y" || e.shiftKey) redoLast(); else undoLast();
+      undoLast();
+    } else if (k === "z" && e.shiftKey && !ctrl && !writing) { // Maiusc+Z ripete
+      e.preventDefault();
+      redoLast();
     }
     if (e.key !== "Escape") return;
     if (!ask.hidden) ask.hidden = true;
