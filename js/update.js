@@ -5,16 +5,18 @@
    È più recente se il server ha una data (Last-Modified) successiva a quella della pagina aperta, o se la pagina sul server
    chiama file con un ?v= che qui non c'è. Si controlla:
    - all'apertura e quando il browser la ripesca dalla memoria (Indietro/Avanti): si aggiorna subito;
-   - tornando su una scheda lasciata da almeno AWAY_MS: si aggiorna, ma non con la musica accesa, mentre si sta scrivendo
-     o se la pagina dice di tenerla com'è (window.TFS_KEEP).
+   - dopo IDLE_MS in cui il visitatore non fa niente sulla pagina (mouse, tastiera, rotella), anche con un banco di lavoro
+     aperto: tornando sulla scheda, o ogni CHECK_MS se è rimasta in vista. Chi sta lavorando non viene mai ricaricato.
+     Non si ricarica nemmeno con la musica accesa, mentre si sta scrivendo o se la pagina dice di tenerla com'è (window.TFS_KEEP).
    Ogni versione fa ricaricare una volta sola (sessionStorage), così non può andare in ciclo. */
 
 (function () {
-  var AWAY_MS = 30 * 60 * 1000;
+  var IDLE_MS = 30 * 60 * 1000;
+  var CHECK_MS = 5 * 60 * 1000;
   var SLACK_MS = 60 * 1000; // i file di una stessa pubblicazione possono avere date diverse di pochi secondi
   var MARK = "tfs.update";
   var opened = Date.parse(document.lastModified); // data del file aperto (ora di adesso se il server non la dice)
-  var hiddenAt = 0, busy = false;
+  var lastActive = Date.now(), busy = false;
 
   if (!window.fetch || !/^https?:$/.test(location.protocol)) return;
   var url = location.href.split("#")[0];
@@ -56,6 +58,8 @@
     return writing || !!document.querySelector(".music.is-playing") || !!(window.TFS_KEEP && window.TFS_KEEP());
   }
 
+  function idle() { return Date.now() - lastActive >= IDLE_MS; }
+
   function check(careful) {
     if (busy || navigator.onLine === false) return;
     busy = true;
@@ -64,17 +68,23 @@
       var key = location.pathname + " " + version;
       try {
         if (sessionStorage.getItem(MARK) === key) return;
-        sessionStorage.setItem(MARK, key);
       } catch (e) { return; } // senza sessionStorage non si può evitare un ciclo
-      return refresh().then(function () { location.reload(); });
+      return refresh().then(function () {
+        if (careful && (!idle() || busyUser())) return; // nel frattempo è tornato a fare qualcosa
+        try { sessionStorage.setItem(MARK, key); } catch (e) { return; }
+        location.reload();
+      });
     }).catch(function () { /* senza rete si tiene quello che c'è */ }).then(function () { busy = false; });
   }
 
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) { hiddenAt = Date.now(); return; }
-    if (hiddenAt && Date.now() - hiddenAt >= AWAY_MS) check(true);
-    hiddenAt = 0;
+  // l'ultima volta che il visitatore ha fatto qualcosa sulla pagina
+  ["pointerdown", "pointermove", "keydown", "wheel"].forEach(function (type) {
+    window.addEventListener(type, function () { lastActive = Date.now(); }, { capture: true, passive: true });
   });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && idle()) check(true);
+  });
+  window.setInterval(function () { if (!document.hidden && idle()) check(true); }, CHECK_MS);
   window.addEventListener("pageshow", function (e) { if (e.persisted) check(false); });
   if (document.readyState === "complete") check(false);
   else window.addEventListener("load", function () { check(false); });
