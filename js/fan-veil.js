@@ -115,6 +115,15 @@
     };
   }
 
+  /* Nei tool la riga dei nomi la scrive già la pagina (anche passando sui petali): basta che non finisca sotto il velo */
+  var BENCH_LINE = ".mg__cap, .mg__value, .im__name, .im__value, .cm__name, .cm__value";
+  function benchLine(head) {
+    for (var n = head; n && !n.matches(COLUMN + ", .mg__rail"); n = n.parentNode) {
+      for (var next = n.nextElementSibling; next; next = next.nextElementSibling) if (next.matches(BENCH_LINE)) return next;
+    }
+    return null;
+  }
+
   // chiude il ventaglio aperto passando da chi lo gestisce, così fa anche la sua animazione
   function dismiss() {
     var was = cur;
@@ -127,7 +136,8 @@
     if (cur && cur.head === head) return;
     dismiss();
     var keep = [head].concat(o.keep || []), parts = [];
-    var name = namer(head), lit = name ? keep.concat(name.line) : keep; // la riga del nome resta accesa
+    var name = namer(head), line = name ? name.line : benchLine(head);
+    var lit = line ? keep.concat(line) : keep; // la riga del nome resta accesa
     columns(head).forEach(function (col) { collect(col, lit, parts); });
     cur = { head: head, keep: keep, close: o.close, parts: parts, name: name };
     parts.forEach(dim);

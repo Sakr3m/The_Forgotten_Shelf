@@ -192,24 +192,23 @@
   document.addEventListener("tfs:lang", paint);
 
   // ---------- ventagli ----------
-  // raggio e angoli secondo il numero di petali: pochi stanno vicini, tanti su due giri
+  // arco dal pallino verso l'alto (sotto c'è il nome dell'opzione): raggio secondo il numero di petali, tanti su due giri
   function places(n) {
-    function arc(count, r, from, to) {
+    function arc(count, r, to) {
       var out = [];
       for (var i = 0; i < count; i++) {
-        var a = (count === 1 ? 0 : from + (to - from) * i / (count - 1)) * Math.PI / 180;
-        out.push([Math.round(Math.cos(a) * r / 5) * 5, Math.round(Math.sin(a) * r / 5) * 5]);
+        var a = (count === 1 ? 0 : to * (count - 1 - i) / (count - 1)) * Math.PI / 180;
+        out.push([Math.round(Math.cos(a) * r / 5) * 5, -Math.round(Math.sin(a) * r / 5) * 5]);
       }
       return out;
     }
-    if (n === 2) return arc(2, 65, -28, 28);
-    if (n === 3) return arc(3, 65, -56, 56);
-    if (n === 4) return arc(4, 80, -68, 68);
-    if (n === 5) return arc(5, 100, -75, 75);
-    if (n === 6) return arc(6, 120, -75, 75);
-    if (n === 7) return arc(7, 140, -75, 75);
-    if (n === 8) return arc(3, 70, -55, 55).concat(arc(5, 135, -60, 60));
-    return arc(5, 80, -90, 90).concat(arc(n - 5, 145, -90, 90));
+    if (n <= 3) return arc(n, 65, n === 2 ? 60 : 110);
+    if (n === 4) return arc(4, 90, 120);
+    if (n === 5) return arc(5, 115, 120);
+    if (n === 6) return arc(6, 135, 120);
+    if (n === 7) return arc(7, 160, 120);
+    if (n === 8) return arc(3, 70, 120).concat(arc(5, 135, 120));
+    return arc(5, 115, 120).concat(arc(n - 5, 175, 120));
   }
   function open(f, v) {
     var head = f.firstElementChild;

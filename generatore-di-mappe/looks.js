@@ -9,7 +9,7 @@
   var open = null;
 
   function icon(paths) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + paths + '</svg>'; }
-  var DOT = function (fill, edge) { return icon('<circle cx="12" cy="12" r="8" fill="' + fill + '" stroke="' + (edge || "none") + '" stroke-width="2"/>'); };
+  var DOT = function (fill, edge) { return icon('<circle cx="12" cy="12" r="11" fill="' + fill + '" stroke="' + (edge || fill) + '" stroke-width="2"/>'); };
 
   function close() {
     if (!open) return;
