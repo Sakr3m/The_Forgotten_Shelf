@@ -288,7 +288,7 @@ window.TFS_I18N.strings["ko"] = {
   "rb.story.wrongHour": "잘못된 시간 V1",
   "rb.story.wrongHour2": "잘못된 시간 V2",
   "rb.like": "좋아요",
-  "rb.share": "이야기는 모두 무료예요. 마음에 들었다면 프로젝트를 공유하고 응원해 주세요.",
+  "rb.share": "이 이야기가 마음에 무언가를 남겼다면, 공유하고 프로젝트를 응원해 주세요.",
   "rb.story.favoritePlace": "가장 좋아하는 장소",
   "rb.story.breathlessWords": "숨결 없는 말",
   "rb.story.newHireDiary": "신입 사원의 일기",

@@ -289,7 +289,7 @@ window.TFS_I18N.strings["en-US"] = {
   "rb.story.wrongHour": "The Wrong Hour V1",
   "rb.story.wrongHour2": "The Wrong Hour V2",
   "rb.like": "Like",
-  "rb.share": "These stories are free. If you liked this one, share and support the project.",
+  "rb.share": "If this story left you with something, share it and support the project.",
   "rb.story.favoritePlace": "The Favorite Place",
   "rb.story.breathlessWords": "Breathless Words",
   "rb.story.newHireDiary": "Diary of a New Hire",

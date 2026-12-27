@@ -288,7 +288,7 @@ window.TFS_I18N.strings["fr"] = {
   "rb.story.wrongHour": "La Mauvaise Heure V1",
   "rb.story.wrongHour2": "La Mauvaise Heure V2",
   "rb.like": "J’aime",
-  "rb.share": "Les nouvelles sont gratuites. Si celle-ci vous a plu, partagez et soutenez le projet.",
+  "rb.share": "Si cette histoire vous a laissé quelque chose, partagez-la et soutenez le projet.",
   "rb.story.favoritePlace": "L'Endroit Préféré",
   "rb.story.breathlessWords": "Des Mots Sans Souffle",
   "rb.story.newHireDiary": "Journal d'un Nouvel Employé",

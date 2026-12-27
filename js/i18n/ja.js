@@ -288,7 +288,7 @@ window.TFS_I18N.strings["ja"] = {
   "rb.story.wrongHour": "間違った時刻 V1",
   "rb.story.wrongHour2": "間違った時刻 V2",
   "rb.like": "いいね",
-  "rb.share": "物語は無料です。気に入ったら、プロジェクトの共有と応援をお願いします。",
+  "rb.share": "この物語が心に何かを残したなら、共有して、プロジェクトを応援してください。",
   "rb.story.favoritePlace": "お気に入りの場所",
   "rb.story.breathlessWords": "息もつけない言葉",
   "rb.story.newHireDiary": "新入社員の日記",
