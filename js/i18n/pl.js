@@ -90,6 +90,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.bkLike": "Twoje polubienie tego rozdziału. Możesz je też cofnąć. Liczba obejmuje polubienia wszystkich.",
   "info.bkNextChapter": "Historia toczy się dalej w następnym rozdziale, od jego strony tytułowej.",
   "info.bkShare": "Zachęta, by podać książkę dalej i wesprzeć projekt.",
+  "info.bkScroll": "Niżej są kolejne książki: kółko myszy lub pasek pozwalają je zobaczyć.",
   "info.bkPrev": "Poprzednia strona.",
   "info.bkRear": "Stąd można otworzyć historię na nowo.",
   "info.bkRibbon": "Znak miejsca, w którym jesteś. Może opuścić książkę po potwierdzeniu.",

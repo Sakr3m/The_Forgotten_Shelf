@@ -131,7 +131,12 @@
       plist.appendChild(card);
     });
     markList();
+    markScroll();
   }
+
+  // la lista ha la barra di scorrimento? (serve alla nuvoletta Info, che ne parla solo quando c'è)
+  function markScroll() { plist.classList.toggle("is-scroll", plist.scrollHeight > plist.clientHeight + 1); }
+  window.addEventListener("resize", markScroll);
 
   // nome sotto i pallini: il capitolo toccato oppure, a riposo, quello scelto (se questo è il libro scelto)
   function setName(card, ch) {
@@ -156,6 +161,7 @@
   }
 
   buildList();
+  if (document.fonts) document.fonts.ready.then(markScroll); // con i caratteri veri le altezze possono cambiare
   document.addEventListener("tfs:lang", buildList); // cambiando lingua i titoli cambiano, e con loro l'ordine
 
   // Visualizzazione della lista: compatta (di base) o completa; si ricorda nel browser
@@ -168,6 +174,7 @@
       b.setAttribute("aria-checked", b.getAttribute("data-view") === next ? "true" : "false");
     });
     label(document.getElementById("bk-view-name"), next === "full" ? "bk.viewFull" : "bk.viewCompact");
+    markScroll();
     if (save) { try { window.localStorage.setItem(VIEW_KEY, next); } catch (e) { /* ignora */ } }
   }
   viewsBox.addEventListener("click", function (e) {

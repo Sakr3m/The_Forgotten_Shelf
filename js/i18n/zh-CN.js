@@ -90,6 +90,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.bkLike": "你给这一章的赞，也可以取消。数字是所有人点赞的总数。",
   "info.bkNextChapter": "故事在下一章继续，从它的扉页开始。",
   "info.bkShare": "邀请你分享这本书，并支持本项目。",
+  "info.bkScroll": "下面还有更多书：用滚轮或滚动条即可看到。",
   "info.bkPrev": "上一页。",
   "info.bkRear": "故事可以从这里重新打开。",
   "info.bkRibbon": "你所在位置的记号。确认后可从书中取出。",

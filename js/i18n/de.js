@@ -90,6 +90,7 @@ window.TFS_I18N.strings["de"] = {
   "info.bkLike": "Dein Gefällt mir für dieses Kapitel. Du kannst es auch zurücknehmen. Die Zahl zählt die von allen.",
   "info.bkNextChapter": "Die Geschichte geht im nächsten Kapitel weiter, ab seiner Titelseite.",
   "info.bkShare": "Eine Einladung, das Buch weiterzuempfehlen und das Projekt zu unterstützen.",
+  "info.bkScroll": "Weiter unten stehen noch mehr Bücher: Mausrad oder Leiste holen sie ins Bild.",
   "info.bkPrev": "Die vorige Seite.",
   "info.bkRear": "Von hier lässt sich die Geschichte wieder öffnen.",
   "info.bkRibbon": "Das Zeichen, wo du bist. Es kann das Buch verlassen, nach Bestätigung.",

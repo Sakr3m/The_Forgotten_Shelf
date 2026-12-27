@@ -34,6 +34,7 @@ window.TFS_INFO_TIPS = [
   [".bk__note", "bkColourNote"],
   [".bk__card.is-soon", "bkSoon"],
   [".bk__card", "bkTitle"],
+  [".bk__plist.is-scroll", "bkScroll"],
   // le opzioni
   ['.bk__view[data-view="compact"]', "bkViewCompact"],
   ['.bk__view[data-view="full"]', "bkViewFull"],
