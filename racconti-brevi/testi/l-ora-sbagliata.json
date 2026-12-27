@@ -2,7 +2,7 @@
   "lingua": "it",
   "testi": {
     "it": [
-      "La sveglia suonò alle 7:00.",
+      "La radiosveglia suonò alle 7:00.",
       "Si girò dall'altra parte. Troppo presto. Ancora cinque minuti, forse dieci. Si riaddormentò prima ancora di aver finito il pensiero.",
       "Suonò di nuovo. 7:15.",
       "\"Ancora?\"",
@@ -50,7 +50,7 @@
       "8:15."
     ],
     "en-US": [
-      "The alarm went off at 7:00.",
+      "The clock radio went off at 7:00.",
       "He turned over. Too early. Five more minutes, maybe ten. He fell back asleep before he had even finished the thought.",
       "It rang again. 7:15.",
       "\"Again?\"",
@@ -98,7 +98,7 @@
       "8:15."
     ],
     "es": [
-      "La alarma sonó a las 7:00.",
+      "El radiodespertador sonó a las 7:00.",
       "Se dio la vuelta. Demasiado pronto. Cinco minutos más, quizá diez. Se durmió otra vez antes de terminar el pensamiento.",
       "Sonó de nuevo. 7:15.",
       "«¿Otra vez?»",
@@ -146,7 +146,7 @@
       "8:15."
     ],
     "tr": [
-      "Çalar saat 7:00'de çaldı.",
+      "Radyolu saat 7:00'de çaldı.",
       "Öbür tarafa döndü. Çok erkendi. Beş dakika daha, belki on. Düşünceyi bitirmeye fırsat bulamadan yeniden uykuya daldı.",
       "Yine çaldı. 7:15.",
       "\"Yine mi?\"",
@@ -194,7 +194,7 @@
       "8:15."
     ],
     "pt": [
-      "O despertador tocou às 7:00.",
+      "O rádio-relógio tocou às 7:00.",
       "Virou-se para o outro lado. Cedo demais. Mais cinco minutos, talvez dez. Voltou a dormir antes mesmo de terminar o pensamento.",
       "Tocou de novo. 7:15.",
       "\"De novo?\"",
@@ -242,7 +242,7 @@
       "8:15."
     ],
     "fr": [
-      "Le réveil sonna à 7:00.",
+      "Le radio-réveil sonna à 7:00.",
       "Il se retourna de l’autre côté. Trop tôt. Encore cinq minutes, peut-être dix. Il se rendormit avant même d’avoir fini sa pensée.",
       "Il sonna de nouveau. 7:15.",
       "« Encore ? »",
@@ -250,11 +250,11 @@
       "Silence.",
       "Puis il sonna de nouveau.",
       "Cette fois, il se réveilla en sursaut. Il resta immobile une seconde, la main encore sur la table de chevet. Ce n’était pas possible. Il l’avait éteint, il l’avait vraiment éteint.",
-      "Il se tourna vers la radio-réveil. L’écran clignotait en rouge.",
+      "Il se tourna vers le radio-réveil. L’écran clignotait en rouge.",
       "7:00.",
       "De nouveau.",
       "« Elle a dû tomber en panne. »",
-      "Il la prit. Débrancha la prise du mur. Elle s’éteignit d’un coup, l’écran noir en un instant. Il vérifia les piles par précaution, mais il n’y en avait pas non plus. Il prit son téléphone et régla une alarme pour 8:00, vérifia deux fois, puis posa le tout sur la table de chevet et se glissa de nouveau sous les couvertures.",
+      "Il le prit. Débrancha la prise du mur. Il s’éteignit d’un coup, l’écran noir en un instant. Il vérifia les piles par précaution, mais il n’y en avait pas non plus. Il prit son téléphone et régla une alarme pour 8:00, vérifia deux fois, puis posa le tout sur la table de chevet et se glissa de nouveau sous les couvertures.",
       "« Bonne nuit à tous », dit-il à mi-voix, avec l’ironie fatiguée du vaincu.",
       "Le téléphone sonna.",
       "Il le regarda avec une expression qui n’était pas encore de la colère, mais s’en approchait. L’écran indiquait 6:00.",
@@ -270,7 +270,7 @@
       "Il ne sut pas l’expliquer mieux que cela, du moins pas tout de suite. Elle était simplement fausse, le genre de lumière qui appartient à des heures plus petites, pas à huit heures et quart.",
       "Il regarda le téléphone.",
       "5:59.",
-      "Il le tint dans sa main tandis que l’écran avançait vers 6:00. Et à cet instant précis, depuis sa place sur la table de chevet, la radio-réveil sonna. Celle qu’il avait débranchée. Celle sans piles.",
+      "Il le tint dans sa main tandis que l’écran avançait vers 6:00. Et à cet instant précis, depuis sa place sur la table de chevet, le radio-réveil sonna. Celui qu’il avait débranché. Celui sans piles.",
       "Il resta immobile au milieu de la pièce, habillé, éveillé, la radio-réveil sonnant et le soleil décidant encore s’il se levait.",
       "Puis il cessa de chercher à comprendre ce qui se passait et décida simplement d’attendre. Il s’assit au bord du lit, le téléphone à la main, et regarda le temps passer. 7:00. 7:30. 8:00.",
       "Quand l’écran afficha 8:15 pour la deuxième fois, la lumière dehors était enfin la bonne. Il se leva, finit de se préparer, sortit de chez lui sans se retourner.",
@@ -290,7 +290,7 @@
       "8:15."
     ],
     "de": [
-      "Der Wecker klingelte um 7:00.",
+      "Der Radiowecker klingelte um 7:00.",
       "Er drehte sich auf die andere Seite. Zu früh. Noch fünf Minuten, vielleicht zehn. Er schlief wieder ein, noch bevor er den Gedanken zu Ende gedacht hatte.",
       "Er klingelte erneut. 7:15.",
       "„Schon wieder?“",
@@ -338,7 +338,7 @@
       "8:15."
     ],
     "ru": [
-      "Будильник зазвонил в 7:00.",
+      "Радиобудильник зазвонил в 7:00.",
       "Он повернулся на другой бок. Слишком рано. Ещё пять минут, может, десять. Он снова уснул, не успев закончить мысль.",
       "Тот зазвонил снова. 7:15.",
       "«Опять?»",
@@ -386,7 +386,7 @@
       "8:15."
     ],
     "pl": [
-      "Budzik zadzwonił o 7:00.",
+      "Radiobudzik zadzwonił o 7:00.",
       "Przekręcił się na drugi bok. Za wcześnie. Jeszcze pięć minut, może dziesięć. Zasnął, zanim zdążył dokończyć myśl.",
       "Zadzwonił znowu. 7:15.",
       "„Znowu?”",
@@ -434,7 +434,7 @@
       "8:15."
     ],
     "ja": [
-      "目覚ましは7:00に鳴った。",
+      "ラジオ付き時計は7:00に鳴った。",
       "彼は寝返りを打った。早すぎる。あと五分、いや十分。考えを終える前に、もう眠りに落ちていた。",
       "また鳴った。7:15。",
       "「また？」",
@@ -482,7 +482,7 @@
       "8:15。"
     ],
     "zh-CN": [
-      "闹钟在7:00响了。",
+      "收音机闹钟在7:00响了。",
       "他翻了个身。太早了。再睡五分钟，也许十分钟。他还没想完这个念头就又睡着了。",
       "又响了。7:15。",
       "“又来？”",
@@ -530,7 +530,7 @@
       "8:15。"
     ],
     "zh-TW": [
-      "鬧鐘在7:00響了。",
+      "收音機鬧鐘在7:00響了。",
       "他翻了個身。太早了。再睡五分鐘，也許十分鐘。他還沒想完這個念頭就又睡著了。",
       "又響了。7:15。",
       "「又來？」",
@@ -578,7 +578,7 @@
       "8:15。"
     ],
     "ko": [
-      "알람이 7:00에 울렸다.",
+      "라디오 알람시계가 7:00에 울렸다.",
       "그는 반대쪽으로 돌아누웠다. 너무 일렀다. 5분만 더, 아니 10분. 생각을 끝내기도 전에 다시 잠들었다.",
       "다시 울렸다. 7:15.",
       "\"또?\"",
@@ -626,7 +626,7 @@
       "8:15."
     ],
     "en-GB": [
-      "The alarm went off at 7:00.",
+      "The clock radio went off at 7:00.",
       "He turned over. Too early. Five more minutes, maybe ten. He fell back asleep before he had even finished the thought.",
       "It rang again. 7:15.",
       "‘Again?’",
@@ -674,7 +674,7 @@
       "8:15."
     ],
     "es-419": [
-      "La alarma sonó a las 7:00.",
+      "El radiodespertador sonó a las 7:00.",
       "Se dio la vuelta. Demasiado pronto. Cinco minutos más, quizá diez. Se durmió otra vez antes de terminar el pensamiento.",
       "Sonó de nuevo. 7:15.",
       "“¿Otra vez?”",
