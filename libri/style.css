@@ -751,6 +751,9 @@
   transition: opacity var(--fade-ms, 1000ms) ease var(--fade-ms, 1000ms), visibility 0s linear var(--fade-ms, 1000ms);
 }
 
+/* la tabella delle forme del segnalibro ha il nastro ingrandito al posto del libro: la frase si fa da parte */
+.bk.is-entered.is-intro:has(.bk__big:not([hidden])) .bk__intro { opacity: 0; transition: opacity 0.25s ease; }
+
 .bk.is-entered.is-intro .bk__book {
   opacity: 0;
   visibility: hidden;

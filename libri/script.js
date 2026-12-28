@@ -19,10 +19,12 @@
   function enter() {
     if (entered) return;
     entered = true;
-    page.classList.add("is-entered");
+    // come in Racconti brevi: dentro la pagina resta la frase, il libro compare quando si sceglie un capitolo
+    page.classList.add("is-entered", "is-intro");
     document.body.classList.add("is-entered");
-    if (reading) reading.applyQuiet(); // se era rimasta accesa dall'ultima visita, parte subito
+    markList();
   }
+  function shown() { return entered && !page.classList.contains("is-intro"); } // il libro è in vista
 
   // Vale tutta la pagina (come nella home e in Racconti brevi). Lingua, lettore, pallini e barra stanno fuori da #page.
   page.addEventListener("click", enter);
@@ -80,7 +82,12 @@
 
   var updateBar = window.TFS_LISTBAR(plist, document.getElementById("bk-bar")); // barra di scorrimento della lista
 
-  function showBook() { page.classList.remove("is-intro"); } // dalla frase si torna al libro scegliendo un capitolo
+  function showBook() { // dalla frase si va al libro scegliendo un capitolo
+    if (shown()) return;
+    page.classList.remove("is-intro");
+    markList();
+    if (reading) reading.applyQuiet(); // se la modalità lettura era rimasta accesa, parte adesso
+  }
 
   // Una scheda per libro: titolo, genere e un numero romano per capitolo (nei libri in arrivo sono scritte spente, non pulsanti)
   function buildList() {
@@ -146,10 +153,10 @@
     else { card.bkName.removeAttribute("data-i18n"); card.bkName.textContent = ""; }
   }
 
-  // il libro scelto ha la scheda accesa e il suo capitolo acceso
+  // il libro scelto ha la scheda accesa e il suo capitolo acceso; finché c'è la frase non è acceso niente
   function markList() {
     Array.prototype.forEach.call(plist.querySelectorAll(".bk__card"), function (card) {
-      var on = card.bkOption.getAttribute("aria-current") === "true";
+      var on = shown() && card.bkOption.getAttribute("aria-current") === "true";
       card.classList.toggle("is-on", on);
       card.bkDots.forEach(function (d) {
         var sel = on && d.bkChapter.getAttribute("aria-current") === "true";
@@ -188,6 +195,8 @@
   document.getElementById("bk-home").addEventListener("click", function () {
     reader.close();
     page.classList.add("is-intro");
+    markList();
+    zoomBook();
   });
 
   /* ----- Virgolette dei dialoghi: doppie linguette o caporali; si ricorda nel browser ----- */
@@ -222,7 +231,7 @@
       return pickers.map(function (p) { return p.menu.querySelector('[aria-current="true"]').getAttribute("data-key"); });
     },
     // tasti e clic valgono solo col libro in vista
-    active: function () { return entered && !page.classList.contains("is-intro"); }
+    active: shown
   });
 
   /* ----- Modalità lettura: sparisce tutto quello che sta attorno al libro (../js/reading.js; un clic sul vuoto
@@ -230,14 +239,14 @@
   var readOn = false;
   function zoomBook() {
     var f = 1, dy = 0;
-    if (readOn && entered) {
+    if (readOn && shown()) {
       var h = book.offsetHeight;
       var out = window.innerWidth * 50 / 1920; // quanto il segnalibro sporge sopra il libro
       f = (window.innerHeight - 50) / (h + out);
       dy = (window.innerHeight + out * f) / 2 - (book.offsetTop + h / 2);
     }
     book.style.setProperty("--bk-z", f);
-    book.classList.toggle("is-zoom", readOn && entered); // vale per spostarlo ed evidenziare (handling.js)
+    book.classList.toggle("is-zoom", readOn && shown()); // vale per spostarlo ed evidenziare (handling.js)
     book.style.setProperty("--bk-dy", dy + "px");
   }
   window.addEventListener("resize", zoomBook);
@@ -270,7 +279,7 @@
     page: "bk",
     ui: uiBox,
     reader: book,
-    entered: function () { return entered; },
+    entered: shown, // finché c'è la frase la modalità lettura non nasconde la lista
     sideParts: ["bk-head", "bk-panel", "bk-mk", "bk-opts"],
     zones: ["#bk-head, #bk-panel, #bk-mk", "#bk-opts"],
     sideKeys: { toLeft: "bk.listToLeft", toRight: "bk.listToRight" },

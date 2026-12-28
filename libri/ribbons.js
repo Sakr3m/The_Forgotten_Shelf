@@ -276,7 +276,7 @@ window.TFS_RIBBONS = function (book) {
   // il nastro da solo, grande una volta e mezza quello nella pagina e centrato sull'altezza del libro
   function paintBig() {
     var unit = window.innerWidth / 1920;
-    var long = 500, tall = long * 1.5; // 30 x 750 px: sta alta quanto le pagine, 50 px e più dal lettore e dalla barra in basso
+    var long = 400, tall = long * 1.5; // 30 x 600 px: alta quanto il libro, 50 px e più dal lettore e dalla barra in basso
     var r = book.getBoundingClientRect(), top = (r.top + r.height / 2 - panel.getBoundingClientRect().top) / unit - tall / 2;
     big.style.top = (top / 19.2) + "vw";
     big.style.height = (tall / 19.2) + "vw";
