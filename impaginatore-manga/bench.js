@@ -22,8 +22,9 @@
     if (tool === "shape") return "shape";
     if (tool === "move" || tool === "image") return "none"; // nessuna scelta a destra
     if (tool === "pan") return "image";
-    if (tool === "select") return balloon() ? "balloon" : panel() ? "panel" : "page";
-    return "page";
+    if (tool === "cut") return "space"; // spazi e spessore del bordo
+    if (tool === "select") return balloon() ? "balloon" : panel() ? "panel" : "none";
+    return "none";
   }
 
   // ---------- i comandi: [è acceso? (null = è un'azione), si può?, fai] ----------
@@ -184,7 +185,7 @@
     var bar = el("im-s-level"), p = panel();
     bar.disabled = !(p && (p.tone || p.fx));
     bar.setAttribute("aria-valuetext", bar.value + " / 9");
-    page.querySelector(".im__clip").classList.toggle("is-barred", now === "panel");
+    page.querySelector(".im__clip").classList.toggle("is-barred", now === "panel" || now === "none"); // senza niente sopra, niente divisore
     // il pallino di un ventaglio mostra la scelta in corso
     all(".im__fanw").forEach(function (f) {
       var head = f.firstElementChild;
