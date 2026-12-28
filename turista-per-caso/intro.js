@@ -7,7 +7,15 @@
   function el(id) { return document.getElementById(id); }
   var page = el("page"), sky = el("tp-sky"), sign = el("tp-sign"), plane = el("tp-plane");
   var g = sky.getContext("2d");
-  var FLIGHT = 5500, SMOKE = 1800; // durata del volo e di uno sbuffo (ms)
+  var FLIGHT = 5500, SMOKE = 2600; // durata del volo e di uno sbuffo (ms)
+  var cloud = document.createElement("canvas"); // lo sbuffo: un batuffolo dai bordi morbidi, disegnato una volta sola
+  cloud.width = cloud.height = 64;
+  var c = cloud.getContext("2d"), soft = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+  soft.addColorStop(0, "rgba(255,255,255,1)");
+  soft.addColorStop(0.5, "rgba(255,255,255,0.6)");
+  soft.addColorStop(1, "rgba(255,255,255,0)");
+  c.fillStyle = soft;
+  c.fillRect(0, 0, 64, 64);
 
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var W, H, v, box, path, puffs = [], last = null, start = 0, reached = -1e9, done = reduced;
@@ -82,7 +90,8 @@
       var steps = last ? Math.ceil(Math.hypot(tail[0] - last[0], tail[1] - last[1]) / (5 * v)) : 1;
       for (var i = 1; i <= steps; i++) {
         var from = last || tail;
-        puffs.push({ x: from[0] + (tail[0] - from[0]) * i / steps, y: from[1] + (tail[1] - from[1]) * i / steps, t: now });
+        puffs.push({ x: from[0] + (tail[0] - from[0]) * i / steps, y: from[1] + (tail[1] - from[1]) * i / steps, t: now,
+          dx: Math.random() - 0.5, dy: Math.random() - 0.5, size: 0.6 + Math.random() * 0.8 }); // ognuno un po' diverso: la scia si sfrangia
       }
       last = tail;
       plane.style.transform = "translate(" + p.x + "px, " + p.y + "px) rotate(" + p.angle + "rad)";
@@ -95,14 +104,14 @@
     reveal();
     g.clearRect(0, 0, W, H);
     puffs = puffs.filter(function (s) { return now - s.t < SMOKE; });
-    var colour = getComputedStyle(page).getPropertyValue("--t-bright-rgb");
-    puffs.forEach(function (s) {
-      var age = (now - s.t) / SMOKE;
-      g.beginPath();
-      g.arc(s.x, s.y - age * 10 * v, (10 + age * 15) * v, 0, 2 * Math.PI);
-      g.fillStyle = "rgba(" + colour + "," + 0.04 * (1 - age) + ")";
-      g.fill();
+    puffs.forEach(function (s) { // stretto dietro la coda, poi si allarga a cono e sfuma
+      var age = (now - s.t) / SMOKE, grow = Math.pow(age, 0.7);
+      var r = (4 + 40 * grow * s.size) * v;
+      var x = s.x + s.dx * 50 * grow * v, y = s.y + (s.dy * 50 - 15) * grow * v;
+      g.globalAlpha = 0.14 * Math.pow(1 - age, 1.6);
+      g.drawImage(cloud, x - r, y - r, 2 * r, 2 * r);
     });
+    g.globalAlpha = 1;
     if (u < 1 || puffs.length) window.requestAnimationFrame(frame);
   }
   function go() {
