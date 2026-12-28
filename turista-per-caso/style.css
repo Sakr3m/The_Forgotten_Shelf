@@ -1,6 +1,6 @@
 /* Stili solo della pagina "Turista per caso". Misure nel disegno a 1920x1080: --v è un pixel di quel disegno. */
 
-.tp { --v: min(0.0520833vw, 0.0925926vh); font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.tp { --v: min(0.0520833vw, calc(var(--stage-h) / 1080)); font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
 .tp.is-entered { cursor: default; }
 
 .tp__welcome { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(50 * var(--v)); text-align: center; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s; }
@@ -13,7 +13,7 @@
 .tp__plane { position: absolute; top: calc(-40 * var(--v)); left: calc(-60 * var(--v)); width: calc(120 * var(--v)); height: calc(80 * var(--v)); opacity: 0; fill: var(--t-bright); filter: drop-shadow(0 0 calc(10 * var(--v)) rgba(var(--t-glow-rgb), 0.8)); pointer-events: none; }
 
 /* prima svanisce la scritta, poi compare il mondo */
-.tp__ui { position: fixed; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; }
+.tp__ui { position: fixed; inset: var(--pad-y) 0; opacity: 0; visibility: hidden; pointer-events: none; }
 .tp.is-entered .tp__ui { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease var(--fade-ms, 1000ms), visibility 0s linear var(--fade-ms, 1000ms); }
 
 .tp__title { position: absolute; left: 0; right: 0; top: calc(50 * var(--v)); margin: 0; text-align: center; font-size: calc(50 * var(--v)); line-height: calc(60 * var(--v)); color: var(--t-text); }

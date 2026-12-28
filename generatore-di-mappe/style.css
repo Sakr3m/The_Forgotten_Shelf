@@ -478,7 +478,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 /* ---------- Banco di lavoro (modalità modifica): un riquadro che prende quasi tutta la pagina ---------- */
 .mg.is-entered.is-editing .mg__stage {
   position: fixed;
-  inset: 25px; /* 25 px esatti dai quattro bordi dello schermo */
+  inset: calc(25px + var(--pad-y)) 25px; /* 25 px esatti dai quattro bordi dello schermo */
   width: auto;
   z-index: 50;
   box-sizing: border-box;

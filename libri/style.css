@@ -114,9 +114,8 @@
   --tool: var(--t-text);                /* colore dei fregi */
   --tool-rgb: var(--t-text-rgb);
   position: fixed;
-  /* forma fissa, 450 x 600, su ogni schermo: sta a metà tra i 180 px sopra e i 130 sotto; se la finestra è bassa si accorcia */
-  top: calc(9.375vw + max(0px, (100vh - 16.14583vw - 31.25vw) / 2));
-  height: min(31.25vw, calc(100vh - 16.14583vw));
+  top: calc(9.375vw + var(--pad-y));       /* 180 px */
+  bottom: calc(6.77083vw + var(--pad-y));  /* 130 px: il libro resta 450 x 600 anche a schermo intero */
   left: calc(50% - 11.71875vw);
   width: 23.4375vw;   /* 450 px */
   perspective: 130vw;

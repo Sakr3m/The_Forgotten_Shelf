@@ -124,7 +124,7 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
   transition: opacity var(--fade-ms, 1000ms) ease var(--fade-ms, 1000ms), visibility 0s linear var(--fade-ms, 1000ms);
 }
 .cm__opts {
-  top: calc(180 * var(--v));
+  top: calc(180 * var(--v) + var(--pad-y));
   width: calc(350 * var(--v));
   text-align: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
@@ -173,7 +173,7 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 .cm__yesno:hover,
 .cm__yesno:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; opacity: 1; }
 
-.cm__stage { left: calc(450 * var(--v)); right: calc(450 * var(--v)); top: calc(180 * var(--v)); bottom: calc(130 * var(--v)); /* sotto restano i 50 px della nota, fino ai pulsanti */ }
+.cm__stage { left: calc(450 * var(--v)); right: calc(450 * var(--v)); top: calc(180 * var(--v) + var(--pad-y)); bottom: calc(130 * var(--v) + var(--pad-y)); /* sotto restano i 50 px della nota, fino ai pulsanti */ }
 /* lati scambiati (pulsante con la freccia) */
 .cm.is-flipped .cm__opts--left { left: calc(1520 * var(--v)); }
 .cm.is-flipped .cm__opts--right { left: calc(50 * var(--v)); }

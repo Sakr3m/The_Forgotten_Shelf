@@ -2,7 +2,7 @@
 
 .rl {
   --p: 0.0520833vw;
-  --d: min(calc(700 * var(--p)), calc(100vh - 430 * var(--p))); /* lato della ruota */
+  --d: min(calc(700 * var(--p)), calc(var(--stage-h) - 430 * var(--p))); /* lato della ruota */
   cursor: pointer;
   user-select: none;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
@@ -252,7 +252,7 @@
 .rl__remove[hidden][hidden] { display: block; visibility: hidden; }
 
 /* ---------- solo la ruota ---------- */
-.rl-quiet .rl { --d: min(calc(900 * var(--p)), calc(100vh - 200 * var(--p))); }
+.rl-quiet .rl { --d: min(calc(900 * var(--p)), calc(var(--stage-h) - 200 * var(--p))); }
 .rl-quiet .rl__col { opacity: 0; visibility: hidden; }
 .rl-quiet .rl__stage { top: 0; bottom: 0; }
 .rl-quiet .rl__remove[hidden][hidden], .rl-quiet .rl__remove { visibility: hidden; }

@@ -3,8 +3,8 @@
 .cm__col {
   display: none;
   position: fixed;
-  top: 27px;
-  bottom: 27px;
+  top: calc(27px + var(--pad-y));
+  bottom: calc(27px + var(--pad-y));
   z-index: 51;
   flex-direction: column;
   justify-content: center;

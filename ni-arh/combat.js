@@ -2,7 +2,7 @@
 
 // porta il riquadro 1920x1080 (combattimento, falo') alla finestra, centrato
 function fitStage(st) {
-  var w = window.innerWidth, h = window.innerHeight, k = Math.min(w / 1920, h / 1080);
+  var w = window.innerWidth, h = window.innerHeight, k = Math.min(w / 1920, document.body.offsetHeight / 1080); // non oltre l'altezza del sito
   st.style.transform = "translate(" + ((w - 1920 * k) / 2) + "px," + ((h - 1080 * k) / 2) + "px) scale(" + k + ")";
 }
 

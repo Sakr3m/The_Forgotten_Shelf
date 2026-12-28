@@ -427,10 +427,10 @@
       if (!door || d.offsetHeight > door.offsetHeight) door = d;
     });
     if (!door || !door.offsetHeight) return;
-    var s = (window.innerHeight - 50) / door.offsetHeight;
+    var s = (document.body.offsetHeight - 50) / door.offsetHeight; // alta quanto il sito, non quanto la finestra
     var off = door.offsetTop + door.offsetHeight / 2 - stage.offsetHeight / 2; // anta rispetto al centro del palco
     stage.style.setProperty("--ag-s", s);
-    stage.style.setProperty("--ag-dy", (window.innerHeight / 2 - (stage.offsetTop + stage.offsetHeight / 2) - off * s) + "px");
+    stage.style.setProperty("--ag-dy", (window.innerHeight / 2 - (document.body.offsetTop + stage.offsetTop + stage.offsetHeight / 2) - off * s) + "px");
   }
   window.addEventListener("resize", fitZoom);
   function setZoomed(on) {

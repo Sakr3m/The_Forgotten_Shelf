@@ -197,7 +197,7 @@ body:lang(ko) .sn__mag span {
 .sn__flag {
   position: absolute;
   top: 10.26042vw; /* 197 px */
-  height: calc(100vh - 17.03125vw - 0.10417vw); /* finiscono a 50 px dai pulsanti in basso (2 px in meno: ondeggiando si abbassano di tanto) */
+  height: calc(var(--stage-h) - 17.03125vw - 0.10417vw); /* finiscono a 50 px dai pulsanti in basso (2 px in meno: ondeggiando si abbassano di tanto) */
   transform-origin: 50% 0;
   cursor: pointer;
   visibility: hidden;
@@ -302,7 +302,7 @@ body:lang(ko) .sn__mag span {
   pointer-events: none;
   transition: opacity 0.5s ease;
 }
-.sn__pick { top: calc(100vh - 6.45833vw); /* non ha un posto suo: sta dentro i 50 px sotto gli stendardi */ opacity: 0; }
+.sn__pick { top: calc(var(--stage-h) - 6.45833vw); /* non ha un posto suo: sta dentro i 50 px sotto gli stendardi */ opacity: 0; }
 .sn__ui[data-state="pick"] .sn__pick { opacity: 1; }
 .sn__msg { top: 50%; font-size: 1.30208vw; /* 25 px */ }
 .sn__msg:empty { display: none; }

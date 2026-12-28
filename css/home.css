@@ -283,7 +283,7 @@ body.is-void .lang { display: none; }
 .intro-skip {
   position: fixed;
   left: 50%;
-  bottom: 1.5625vw; /* 30 px */
+  bottom: calc(1.5625vw + var(--pad-y)); /* 30 px */
   transform: translateX(-50%);
   z-index: 10;
   box-sizing: border-box;

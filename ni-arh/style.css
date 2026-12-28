@@ -3,7 +3,7 @@
 
 .ng {
   /* 1 unità = 1vw a 1920x1080; se la finestra è più alta del 16:9 si rimpicciolisce per non sovrapporsi al piè di pagina */
-  --u: min(1vw, 1.777778vh);
+  --u: min(1vw, calc(var(--stage-h) * 0.01777778));
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;

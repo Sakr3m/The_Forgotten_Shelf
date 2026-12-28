@@ -124,8 +124,9 @@
     var x = d.left + d.width / 2 < window.innerWidth / 2 ? d.right + gap : d.left - gap - w;
     var y = Math.max(gap, Math.min(window.innerHeight - h - gap, d.top + d.height / 2 - h / 2));
     var step = 5 * size / 750; // a passi di 5 px del disegno
+    var base = card.offsetParent ? card.offsetParent.getBoundingClientRect().top : 0; // il riquadro dei comandi comincia sotto il margine in più
     card.style.left = Math.round(x / step) * step + "px";
-    card.style.top = Math.round(y / step) * step + "px";
+    card.style.top = Math.round((y - base) / step) * step + "px";
     void card.offsetWidth;
     card.classList.add("is-on");
   }

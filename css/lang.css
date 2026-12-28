@@ -3,7 +3,7 @@
 .lang {
   position: fixed;
   /* 30px dall'alto e 50 px da destra a 1920 di larghezza, in proporzione su ogni schermo */
-  top: 1.5625vw;    /* 30 px */
+  top: calc(1.5625vw + var(--pad-y));    /* 30 px */
   right: 2.60417vw; /* 50 px dal bordo */
   z-index: 10;
   /* 16px a 1920 di larghezza; tutto il resto della tendina è in em, quindi scala con la risoluzione */

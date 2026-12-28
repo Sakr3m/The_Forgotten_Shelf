@@ -14,6 +14,20 @@ body {
   color: #e8dfc4;
 }
 
+/* Il sito non si allunga: la sua altezza è al massimo 910 px su 1920 (la finestra con la barra dei segnalibri).
+   Lo spazio in più (senza barra, a schermo intero) si divide a metà, sopra e sotto: --pad-y. Chi è fisso allo
+   schermo e attaccato in alto o in basso deve aggiungerlo alla sua distanza. */
+:root {
+  --pad-y: max(0px, (100vh - 47.39583vw) / 2);
+  --stage-h: calc(100vh - 2 * var(--pad-y));
+}
+
+html body {
+  position: relative;
+  top: var(--pad-y);
+  height: var(--stage-h);
+}
+
 body {
   overflow: hidden;
   /* Latino e cirillico: Georgia / Times. I font per giapponese, cinese e coreano

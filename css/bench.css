@@ -5,7 +5,7 @@
   --v: 0.0520833vw;
   display: none;
   position: fixed;
-  top: calc(75 * var(--v));
+  top: calc(75 * var(--v) + var(--pad-y));
   z-index: 51;
   grid-auto-flow: column;
   grid-auto-columns: calc(100 * var(--v));
@@ -41,7 +41,7 @@
 }
 
 /* il gruppo in basso (cambio tavola nel Manga) */
-.tfs-corner--bottom { top: auto; bottom: calc(80 * var(--v)); align-items: center; }
+.tfs-corner--bottom { top: auto; bottom: calc(80 * var(--v) + var(--pad-y)); align-items: center; }
 .im.is-full .tfs-corner.is-single { display: none; }
 .tfs-corner__count { width: calc(100 * var(--v)); margin: 0; font-size: calc(25 * var(--v)); line-height: calc(50 * var(--v)); font-weight: 700; color: var(--t-bright); white-space: nowrap; }
 .tfs-corner button:disabled { opacity: 0.25; cursor: default; box-shadow: none; }

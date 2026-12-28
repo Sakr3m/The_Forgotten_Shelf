@@ -7,7 +7,7 @@
   left: 0;
   right: 0;
   /* stessa distanza dal bordo dei pallini in basso e della tendina lingue in alto */
-  bottom: 1.5625vw;
+  bottom: calc(1.5625vw + var(--pad-y));
   z-index: 10;
   display: flex;
   flex-direction: column;

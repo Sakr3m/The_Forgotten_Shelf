@@ -190,7 +190,7 @@
    (che finisce a 130 px), la nota in fondo finisce a 50 px dai pulsanti in basso (che cominciano a 1000 su 1080).
    Le distanze verticali usano --v (vw), così non cambiano con l'altezza della finestra; il resto scala con --p. */
 .ag {
-  --p: min(0.0520833vw, 0.0925926vh); /* 1 px a 1920x1080 */
+  --p: min(0.0520833vw, calc(var(--stage-h) / 1080)); /* 1 px a 1920x1080 */
   --v: 0.0520833vw;                   /* 1 px a 1920, solo in larghezza */
 }
 

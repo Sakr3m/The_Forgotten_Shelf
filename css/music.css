@@ -4,7 +4,7 @@
 
 .music {
   position: fixed;
-  top: 1.5625vw;    /* 30 px, come pallini e tendina lingua */
+  top: calc(1.5625vw + var(--pad-y));    /* 30 px, come pallini e tendina lingua */
   left: 2.60417vw;  /* 50 px dal bordo */
   z-index: 10;
   display: flex;
