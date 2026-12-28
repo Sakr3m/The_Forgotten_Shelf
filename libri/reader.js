@@ -3,7 +3,8 @@
    (1-2, 3-4...); l'ultima + 1 = libro finito, si vede il retro. Clic a destra: avanti. Clic a sinistra: indietro.
 
    La grandezza del testo è una sola. L'altezza del libro segue la finestra: se cambia, le pagine si ridividono.
-   Testi in testi/<file>.json: { "lingua": "it", "testi": { "it": [...], ... } }, "---" = stacco. Senza traduzione resta l'originale. */
+   Testi in testi/<file>.json: { "lingua": "it", "testi": { "it": [...], ... } }, "---" = stacco. Senza traduzione resta l'originale.
+   "respiri": [paragrafi] che cominciano dopo una riga vuota (dentro lo stesso turno la scena cambia passo). */
 
 window.TFS_BOOK = function (o) {
   // un file per capitolo; chi manca qui non è ancora scritto (si vede solo il frontespizio)
@@ -114,7 +115,7 @@ window.TFS_BOOK = function (o) {
 
   function piece(part, lang) {
     if (part.end) return el("span", "bk__end"); // fregio dello stacco
-    var p = el("p", [part.first && "is-first", part.rest && "is-rest", part.cut && "is-cut"].filter(Boolean).join(" "), part.text);
+    var p = el("p", [part.breath && "is-breath", part.first && "is-first", part.rest && "is-rest", part.cut && "is-cut"].filter(Boolean).join(" "), part.text);
     p.lang = lang;
     return p;
   }
@@ -170,12 +171,13 @@ window.TFS_BOOK = function (o) {
     function fits(part) { return height(page.concat(part)) <= limit; }
 
     function prepared(testo) { return words(noRunt(window.TFS_READING.quotes(testo, lang, o.quotes())), lang); }
+    function breathes(n) { return (data.respiri || []).indexOf(n) >= 0; }
     // passaggi che non si spezzano ("blocchi": [primo, ultimo] paragrafo): se non stanno in quel che resta, pagina nuova
     function blockFits(from, scene, index) {
       var block = (data.blocchi || []).filter(function (b) { return b[0] === from; })[0];
       if (!block) return true;
       return fits(scene.slice(index, index + block[1] - block[0] + 1).map(function (testo, i) {
-        return { first: index + i === 0, text: prepared(testo).join("").trim() };
+        return { breath: breathes(from + i), first: index + i === 0, text: prepared(testo).join("").trim() };
       }));
     }
 
@@ -205,9 +207,10 @@ window.TFS_BOOK = function (o) {
         var total = list.length || 1;
         function at() { return scene.base + index + (total - list.length) / total; } // punto del testo da cui parte il pezzo
         var rest = false;
+        var breath = breathes(scene.base + index);
         var first = index === 0; // il primo paragrafo del capitolo e di ogni scena non ha il rientro
-        function head(k) { return { at: at(), first: first && !rest, rest: rest, cut: true, text: list.slice(0, k).join("").trim() }; }
-        function tail(k) { return { at: at() + k / total, first: !k && first && !rest, rest: k ? true : rest, text: list.slice(k).join("").trim() }; }
+        function head(k) { return { at: at(), breath: breath && !rest, first: first && !rest, rest: rest, cut: true, text: list.slice(0, k).join("").trim() }; }
+        function tail(k) { return { at: at() + k / total, breath: breath && !k && !rest, first: !k && first && !rest, rest: k ? true : rest, text: list.slice(k).join("").trim() }; }
 
         while (list.length) {
           if (fits(tail(0))) { page.push(tail(0)); return; }

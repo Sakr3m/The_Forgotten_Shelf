@@ -48,6 +48,9 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__text p { margin: 0; text-indent: 1.2em; }
 .bk__text p.is-first,
 .bk__text p.is-rest { text-indent: 0; }
+/* respiro: una riga vuota e niente rientro; in cima a una pagina la riga non serve */
+.bk__text p.is-breath { text-indent: 0; }
+.bk__text p.is-breath:not(:first-child) { margin-top: 1.45em; } /* una riga esatta (line-height) */
 .bk__text p.is-cut { text-align-last: justify; } /* il paragrafo continua nella pagina dopo: anche l'ultima riga è piena */
 
 /* polacco e turco: il browser non sempre sa andare a capo in sillaba e giustificando si aprono buchi: allineati a sinistra */
