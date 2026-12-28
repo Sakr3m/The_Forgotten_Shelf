@@ -107,11 +107,17 @@
   function parts(b) { var q = b.getAttribute("data-act").split(":"); return command(q[0], q[1] || ""); }
 
   // ---------- cursori ----------
+  // ogni barra ha nove gradazioni: qui i valori veri di ciascuna
+  function nearest(list, v) {
+    var best = 0;
+    list.forEach(function (x, i) { if (Math.abs(x - v) < Math.abs(list[best] - v)) best = i; });
+    return best;
+  }
   var sliders = {
-    "im-s-angle": { get: function () { var p = panel(); return p && p.fx && p.fx.k === "speed" ? p.fx.a : null; }, set: function (v) { panel().fx.a = v; } },
-    "im-s-rot": { get: function () { return balloon() ? balloon().r || 0 : null; }, set: function (v) { balloon().r = v; } },
-    "im-s-lead": { get: function () { return balloon() ? Math.round((balloon().lh || 1.15) * 100) : null; }, set: function (v) { balloon().lh = v / 100; } },
-    "im-s-out": { get: function () { var b = balloon(); return b ? (b.out !== undefined ? b.out : b.type === "sfx" ? 7 : 0) : null; }, set: function (v) { balloon().out = v; } },
+    "im-s-angle": { steps: [0, 45, 90, 135, 180, 225, 270, 315, 360], get: function () { var p = panel(); return p && p.fx && p.fx.k === "speed" ? p.fx.a : null; }, set: function (v) { panel().fx.a = v; } },
+    "im-s-rot": { steps: [-60, -45, -30, -15, 0, 15, 30, 45, 60], get: function () { return balloon() ? balloon().r || 0 : null; }, set: function (v) { balloon().r = v; } },
+    "im-s-lead": { steps: [90, 100, 110, 115, 125, 135, 150, 165, 180], get: function () { return balloon() ? Math.round((balloon().lh || 1.15) * 100) : null; }, set: function (v) { balloon().lh = v / 100; } },
+    "im-s-out": { steps: [0, 1, 2, 3, 5, 7, 10, 14, 20], get: function () { var b = balloon(); return b ? (b.out !== undefined ? b.out : b.type === "sfx" ? 7 : 0) : null; }, set: function (v) { balloon().out = v; } },
     // una barra sola per retino e linee d'effetto: nove livelli; nel progetto d va da 0 a 4, a mezzi passi (5 = d 2)
     "im-s-level": { get: function () { var p = panel(), t = p && (p.tone || p.fx); return !p ? null : t ? t.d * 2 + 1 : 5; },
       set: function (v) { var p = panel(), d = (v - 1) / 2; if (p.tone) p.tone.d = d; if (p.fx) p.fx.d = d; } },
@@ -147,7 +153,7 @@
       } else {
         if (s.get() === null) return;
         if (!recorded) { ED.snapshot(); recorded = true; } // un trascinamento, un solo Annulla
-        s.set(+input.value);
+        s.set(s.steps ? s.steps[+input.value] : +input.value);
       }
       ED.save(); ED.redraw(); ED.sync();
     });
@@ -199,7 +205,10 @@
       if (s.project) {
         v = level(s) - 4;
         input.parentNode.querySelector(".im__rulev").textContent = (window.TFS_T && window.TFS_T("mg.level." + (v + 4))) || "";
-      } else v = s.get();
+      } else {
+        v = s.get();
+        if (v !== null && s.steps) { input.setAttribute("aria-valuetext", String(v)); v = nearest(s.steps, v); }
+      }
       input.closest(".im__slide").hidden = v === null;
       if (v !== null && +input.value !== v) input.value = v;
     });

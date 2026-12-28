@@ -11,6 +11,7 @@
   var box = document.getElementById("im-textbox");
   var text = document.getElementById("im-text");
   var textSize = document.getElementById("im-textsize");
+  var SIZES = [16, 22, 30, 40, 50, 64, 80, 110, 160]; // le nove gradazioni della grandezza del testo
   var widthInput = document.getElementById("im-width");
   var WIDTHS = [1, 2, 3, 4, 6, 9, 13, 20, 30]; // le nove gradazioni della barra della grandezza
   var note = document.getElementById("im-note");
@@ -335,7 +336,7 @@
     sel = { balloon: b };
     box.hidden = false;
     text.value = b.text;
-    textSize.value = b.size;
+    textSize.value = SIZES.reduce(function (best, x, i) { return Math.abs(x - b.size) < Math.abs(SIZES[best] - b.size) ? i : best; }, 0);
     showFont(b);
     var under = V.place(b.x, b.y + b.h / 2), above = V.place(b.x, b.y - b.h / 2);
     var x = Math.max(0, Math.min(canvas.clientWidth - box.offsetWidth, under[0] - box.offsetWidth / 2));
@@ -363,7 +364,7 @@
     });
   });
   text.addEventListener("input", function () { if (sel && sel.balloon) { sel.balloon.text = text.value; save(); redraw(); } });
-  textSize.addEventListener("input", function () { if (sel && sel.balloon) { sel.balloon.size = +textSize.value; save(); redraw(); } });
+  textSize.addEventListener("input", function () { if (sel && sel.balloon) { sel.balloon.size = SIZES[textSize.value]; save(); redraw(); } });
   document.getElementById("im-textok").addEventListener("click", function () { closeText(); sel = null; redraw(); sync(); });
 
   // ---------- puntatore ----------
