@@ -246,14 +246,15 @@ window.TFS_BOOK = function (o) {
     // righe di testo di una pagina (senza il fregio)
     function filled(parts) { return Math.round(height(parts.filter(function (x) { return !x.end; })) / line); }
 
-    // una scena non finisce con una pagina quasi vuota: se l'ultima ha poche righe, la pagina prima gliene cede
+    // una scena non finisce con una pagina quasi vuota: se l'ultima ha poche righe, la pagina prima gliene cede qualcuna
     function set(scene, end) {
       if (!scene.length) return;
       var done = lay(scene, end, -1, 0);
       var missing = done.length > 1 ? 5 - filled(done[done.length - 1]) : 0;
       for (var less = missing; missing > 0 && less < missing + 5; less++) {
         var again = lay(scene, end, done.length - 2, less);
-        if (again.length === done.length && filled(again[again.length - 1]) >= 5 && whole(again)) { done = again; break; }
+        var kept = filled(done[done.length - 2]) - 6; // ma non a costo di lasciarla mezza vuota
+        if (again.length === done.length && filled(again[again.length - 1]) >= 5 && filled(again[again.length - 2]) >= kept && whole(again)) { done = again; break; }
       }
       pages = pages.concat(done);
     }
