@@ -151,7 +151,6 @@ window.TFS_INFO_TIPS = [
   ['#im-o-layers', "mmxLayers"],
   ['#im-overview', "mmxOverview"],
   ['#im-preview', "mmxPreview"],
-  ['#im-f-photo', "mmxPhoto"],
   ['#im-f-photo2', "mmxPhoto"],
   ['#im-f-tone', "mmxTone"],
   ['#im-f-fx', "mmxFx"],
