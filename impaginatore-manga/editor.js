@@ -12,6 +12,7 @@
   var text = document.getElementById("im-text");
   var textSize = document.getElementById("im-textsize");
   var widthInput = document.getElementById("im-width");
+  var WIDTHS = [1, 2, 3, 4, 6, 9, 13, 20, 30]; // le nove gradazioni della barra della grandezza
   var note = document.getElementById("im-note");
   var help = document.getElementById("im-help");
 
@@ -487,7 +488,7 @@
       sel = null;
       snapshot();
       var c = rubber ? "erase" : brush;
-      var w = c === "erase" ? Math.max(20, widthInput.value * 5) : Math.round(widthInput.value * SIZE[c] * 10) / 10;
+      var w = c === "erase" ? Math.max(20, WIDTHS[widthInput.value - 1] * 5) : Math.round(WIDTHS[widthInput.value - 1] * SIZE[c] * 10) / 10;
       var stroke = { c: c, w: w, p: [[p[0], p[1], force(e)]] };
       if (c !== "erase" && c !== "white") stroke.k = ink;
       cur().strokes.push(stroke);

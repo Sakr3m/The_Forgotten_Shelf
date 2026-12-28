@@ -186,6 +186,8 @@
     // copia, incolla ed elimina stanno con Seleziona e sposta vignetta, qualunque cosa sia scelta (non nei pannelli aperti a mano)
     page.querySelector(".im__clip").hidden = !(ED.tool() === "select" && !forced);
     all("[data-open]").forEach(function (b) { b.setAttribute("aria-pressed", forced === b.getAttribute("data-open")); });
+    // con un pannello aperto a mano resta acceso solo il suo pallino, non lo strumento
+    all("button[data-tool]").forEach(function (b) { b.setAttribute("aria-pressed", !forced && b.getAttribute("data-tool") === ED.tool()); });
     all("[data-act]").forEach(function (b) {
       var c = parts(b);
       b.disabled = !c[1];
