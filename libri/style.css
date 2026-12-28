@@ -953,3 +953,13 @@
   background: url("https://pub-aa19d398c5bf478da6fc87b5e4f65f2e.r2.dev/Libri/Il%20Custode%20del%20Vuoto/Cover.jpg") center / cover no-repeat, var(--cover);
 }
 .bk__book[data-cover="custode"] .bk__cover .bk__plate { visibility: hidden; }
+/* Pelle e retro con i colori del muro di sinistra dell'immagine: bruno quasi a tinta unita, ad acquerello. */
+.bk__book[data-cover="custode"] { --cover: #2b2317; --cover-light: rgba(150, 124, 86, 0.22); --tool-rgb: 214, 199, 166; --tool: rgb(214, 199, 166); }
+.bk__book[data-cover="custode"] .bk__rear-board {
+  background:
+    radial-gradient(ellipse at center, transparent 45%, rgba(5, 4, 2, 0.75)),
+    var(--leather),
+    url("retro-custode.svg?v=20261231acquerello2") center / 100% 100% no-repeat,
+    var(--cover);
+  background-blend-mode: normal, multiply, normal, normal;
+}
