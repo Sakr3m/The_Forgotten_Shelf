@@ -207,7 +207,7 @@
   // al centro della colonna. Restituisce la fascia che occupano: lì sotto non deve trasparire niente
   function table(f, head) {
     var r = head.getBoundingClientRect(), u = r.width / 50, col = f.closest(".im__col").getBoundingClientRect();
-    var off = Math.round((col.left + col.width / 2 - r.left - r.width / 2) / u), from = 95, step = 65, petals = all(".im__petal", f);
+    var off = Math.round((col.left + col.width / 2 - r.left - r.width / 2) / u), from = 105, step = 65, petals = all(".im__petal", f);
     petals.forEach(function (b, i) {
       b.style.setProperty("--x", off + (i % 2 ? 50 : -50));
       b.style.setProperty("--y", from + Math.floor(i / 2) * step);
