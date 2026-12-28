@@ -27,8 +27,8 @@
   var pages = window.TFS_CONFIG.pages;
   Array.prototype.forEach.call(document.querySelectorAll(".sections__item"), function (a) {
     var path = pages[a.getAttribute("data-page")];
-    // la sezione in cui ci si trova resta accesa e non porta da nessuna parte
-    if (window.location.pathname.indexOf("/" + path) >= 0) a.setAttribute("aria-current", "page");
+    // la sezione in cui ci si trova non compare nell'elenco
+    if (window.location.pathname.indexOf("/" + path) >= 0) a.parentNode.removeChild(a);
     else a.href = base + path;
   });
 

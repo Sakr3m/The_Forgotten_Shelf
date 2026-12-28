@@ -57,7 +57,7 @@
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s, color 0.25s ease, border-color 0.25s ease;
 }
 
-/* Sezioni (pagine interne): il pallino e il suo elenco, 250 px, voci alte 50 con 15 px di nero tra loro */
+/* Sezioni (pagine interne): il pallino e i suoi cartelli, 300 x 50, a 15 px di nero dal pallino e tra loro */
 .round-link--sections {
   left: 18.22917vw; /* 350 px: 50 px dopo Ko-fi */
   padding: 0;
@@ -65,13 +65,13 @@
 
 .sections {
   position: fixed;
-  left: 13.02083vw; /* 250 px: centrato sul pallino */
+  left: 11.71875vw; /* 225 px: centrato sul pallino */
   bottom: 4.94792vw; /* 95 px: 15 sopra il pallino */
   z-index: 11;
   display: flex;
   flex-direction: column;
   gap: 0.78125vw; /* 15 px */
-  width: 13.02083vw; /* 250 px */
+  width: 15.625vw; /* 300 px */
   opacity: 0;
   visibility: hidden;
   transform: translateY(0.78125vw);
@@ -85,8 +85,11 @@
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
 }
 
+/* Ogni voce è un cartello con la punta (25 px), alternata a destra e a sinistra. Il bordo da 2 px è il fondo
+   del cartello che resta visibile attorno al riquadro nero interno, ritagliato con la stessa sagoma */
 .sections__item {
-  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,18 +101,33 @@
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  color: rgba(var(--t-text-rgb), 0.6); /* spente: accesa resta solo la sezione in cui ci si trova */
-  background: #000;
-  border: 2px solid rgba(var(--t-main-rgb), 0.35);
-  box-shadow: 0 0 0.78125vw #000;
-  transition: color 0.25s ease, border-color 0.25s ease;
+  color: var(--t-text);
+  background: var(--t-edge);
+  clip-path: polygon(0 0, calc(100% - 1.30208vw) 0, 100% 50%, calc(100% - 1.30208vw) 100%, 0 100%);
+  transition: color 0.25s ease, background-color 0.25s ease;
 }
 
-.sections__item[href]:hover,
-.sections__item:focus-visible,
-.sections__item[aria-current] {
+.sections__item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #000;
+  clip-path: polygon(0.10417vw 0.10417vw, calc(100% - 1.34521vw) 0.10417vw, calc(100% - 0.14731vw) 50%, calc(100% - 1.34521vw) calc(100% - 0.10417vw), 0.10417vw calc(100% - 0.10417vw));
+}
+
+.sections__item:nth-child(even) {
+  clip-path: polygon(1.30208vw 0, 100% 0, 100% 100%, 1.30208vw 100%, 0 50%);
+}
+
+.sections__item:nth-child(even)::before {
+  clip-path: polygon(1.34521vw 0.10417vw, calc(100% - 0.10417vw) 0.10417vw, calc(100% - 0.10417vw) calc(100% - 0.10417vw), 1.34521vw calc(100% - 0.10417vw), 0.14731vw 50%);
+}
+
+.sections__item:hover,
+.sections__item:focus-visible {
   color: var(--t-bright);
-  border-color: var(--t-light);
+  background: var(--t-light);
   outline: none;
 }
 
