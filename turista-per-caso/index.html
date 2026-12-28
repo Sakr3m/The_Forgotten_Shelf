@@ -21,14 +21,19 @@
   <link rel="stylesheet" href="../css/music.css?v=20261231invio2">
   <link rel="stylesheet" href="../css/timeline.css?v=20261231invio2">
   <link rel="stylesheet" href="../css/steam.css?v=20261231invio2">
-  <link rel="stylesheet" href="style.css?v=20261231turista">
+  <link rel="stylesheet" href="style.css?v=20261231volo">
 </head>
 <body data-shell="game">
   <script src="../js/shell.js?v=20261231cartello"></script>
 
   <main class="scene page tp" id="page">
-    <!-- Ingresso: solo "Clicca o premi Invio per entrare"; il titolo compare dopo, sopra il mappamondo -->
-    <div class="tp__welcome" id="tp-welcome"><p class="home__hint" data-i18n="home.hint">Click or press Enter to enter</p></div>
+    <!-- Ingresso: l'aeroplanino scrive il nome della sezione (intro.js), sotto il solito "Clicca o premi Invio per entrare" -->
+    <div class="tp__welcome" id="tp-welcome">
+      <canvas class="tp__sky" id="tp-sky" aria-hidden="true"></canvas>
+      <p class="tp__sign" id="tp-sign"></p>
+      <p class="home__hint" data-i18n="home.hint">Click or press Enter to enter</p>
+      <svg class="tp__plane" id="tp-plane" viewBox="0 0 64 40" aria-hidden="true"><path d="M62 20c0-2.5-4-4-9-4H40L26 2h-6l7 14H14L8 9H3l4 11-4 11h5l6-7h13l-7 14h6l14-14h13c5 0 9-1.5 9-4z"/></svg>
+    </div>
 
     <div class="tp__ui" id="tp-ui">
       <h1 class="tp__title" id="page-title" data-i18n="menu.tourist">Accidental Tourist</h1>
@@ -63,7 +68,8 @@
   <script src="lib/d3-array.min.js"></script>
   <script src="lib/d3-geo.min.js"></script>
   <script src="lib/topojson-client.min.js"></script>
-  <script src="script.js?v=20261231turista"></script>
+  <script src="intro.js?v=20261231volo"></script>
+  <script src="script.js?v=20261231volo"></script>
 <script src="../js/icon-fit.js?v=20261231venti" data-fit=".round-link, #tv-side, #ag-side, #bk-side, #im-side, #cm-side, #tv-quiet, #bk-quiet, #bk-quotes, #bk-views .bk__pal, #ag-export, #ag-import, #im-png, #im-save, #im-open, .cm__pal[data-act='png'], .cm__pal[data-act='save'], .cm__pal[data-act='open']"></script>
 </body>
 </html>

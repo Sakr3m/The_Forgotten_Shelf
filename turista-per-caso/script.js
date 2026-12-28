@@ -33,7 +33,7 @@
   function resize() {
     var ratio = window.devicePixelRatio || 1;
     size = globe.clientWidth;
-    radius = size / 2 - 2;
+    radius = size / 2 - 1;
     canvas.width = canvas.height = Math.round(size * ratio);
     g.setTransform(ratio, 0, 0, ratio, 0, 0);
     redraw();
@@ -123,8 +123,9 @@
     var d = p.dot.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, gap = 10;
     var x = d.left + d.width / 2 < window.innerWidth / 2 ? d.right + gap : d.left - gap - w;
     var y = Math.max(gap, Math.min(window.innerHeight - h - gap, d.top + d.height / 2 - h / 2));
-    card.style.left = x + "px";
-    card.style.top = y + "px";
+    var step = 5 * size / 750; // a passi di 5 px del disegno
+    card.style.left = Math.round(x / step) * step + "px";
+    card.style.top = Math.round(y / step) * step + "px";
     void card.offsetWidth;
     card.classList.add("is-on");
   }
