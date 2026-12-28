@@ -42,6 +42,7 @@ window.TFS_I18N.strings["tr"] = {
   "sn.p10": "Senden önce biri buradan geçti.",
   "sn.p11": "Son, hiçbir zaman son sayfa değildir.",
   "sn.p12": "Satır aralarını okumak için bir ışık yeter.",
+  "home.skip": "Geç",
   "home.hint": "Girmek için tıkla veya Enter'a bas",
   "menu.label": "Ana menü",
   "menu.videogame": "Ni'Arh",

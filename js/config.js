@@ -8,6 +8,12 @@ window.TFS_CONFIG = {
     gapMs: 0      // pausa a schermo vuoto tra la fine del fade-out e l'arrivo del menu (per ora nessuna; prima era 1000)
   },
 
+  // Esperienza dell'intro (js/intro-mode.js). ready: false finché non è costruita; skipMs: dopo quanto compare "Salta"
+  intro: {
+    ready: false,
+    skipMs: 60000
+  },
+
   // Pagine raggiungibili dai pulsanti del menu (chiave = data-page del pulsante).
   // null = pagina non ancora costruita, il click per ora non fa nulla. Ogni pagina ha la sua cartella (nome tutto minuscolo, niente spazi né accenti) con index.html, style.css, script.js e i .json.
   pages: {

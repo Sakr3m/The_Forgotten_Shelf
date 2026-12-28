@@ -42,6 +42,7 @@ window.TFS_I18N.strings["ko"] = {
   "sn.p10": "당신보다 먼저 누군가 이곳을 지나갔습니다.",
   "sn.p11": "결말은 결코 마지막 페이지가 아닙니다.",
   "sn.p12": "행간을 읽는 데는 작은 불빛 하나면 충분합니다.",
+  "home.skip": "건너뛰기",
   "home.hint": "클릭하거나 Enter 키를 눌러 입장",
   "menu.label": "메인 메뉴",
   "menu.videogame": "Ni'Arh",

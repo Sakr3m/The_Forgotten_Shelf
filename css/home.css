@@ -274,5 +274,35 @@ body:lang(ko) .legend-tip {
   padding: 0;
 }
 
-/* con quel pallino acceso, dopo il titolo resta solo il nero: sparisce anche la lingua */
+/* acceso o spento (quando non è barrato) */
+.round-link.round-link--mode[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); }
+
+/* nel buio dell'intro resta solo il nero: sparisce anche la lingua */
 body.is-void .lang { display: none; }
+
+/* "Salta": al posto del Muro dei Desideri, largo la metà (250 x 50) */
+.intro-skip {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5625vw; /* 30 px */
+  transform: translateX(-50%);
+  z-index: 10;
+  box-sizing: border-box;
+  width: 13.02083vw; /* 250 px */
+  height: 2.60417vw; /* 50 px */
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 0.78125vw; /* 15 px */
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-edge);
+  cursor: pointer;
+  animation: intro-skip var(--fade-ms) ease;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.intro-skip[hidden] { display: none; }
+.intro-skip:hover,
+.intro-skip:focus-visible { color: var(--t-bright); border-color: var(--t-light); }
+@keyframes intro-skip { from { opacity: 0; } }

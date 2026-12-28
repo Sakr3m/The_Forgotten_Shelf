@@ -42,6 +42,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "sn.p10": "在你之前，有人来过这里。",
   "sn.p11": "结局从来不是最后一页。",
   "sn.p12": "只需一点光，就能读出字里行间。",
+  "home.skip": "跳过",
   "home.hint": "点击或按回车键进入",
   "menu.label": "主菜单",
   "menu.videogame": "Ni'Arh",

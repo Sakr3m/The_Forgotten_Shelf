@@ -43,23 +43,36 @@
       if (stopSparkles) stopSparkles();
       home.hidden = true;
 
-      // Pallino sopra Discord acceso: resta tutto nero, non si carica nessun pulsante
-      var mode = document.getElementById("home-mode");
-      if (!mode.classList.contains("is-disabled") && mode.getAttribute("aria-pressed") === "true") {
+      // Esperienza dell'intro accesa (js/intro-mode.js): resta il buio, e dopo un po' compare "Salta"
+      if (window.TFS_INTRO.isOn()) {
         document.body.classList.add("is-void");
+        window.setTimeout(showSkip, cfg.intro.skipMs);
         return;
       }
 
-      menu.hidden = false;
-      void menu.offsetWidth; // forza il reflow così il fade-in parte davvero
-      menu.classList.add("is-visible");
-      document.body.classList.add("is-entered"); // con il menu compaiono anche lettore, pallini, barra e scritta
-
-      // Chi è entrato da tastiera trova già il primo pulsante selezionato
-      var first = menu.querySelector(".menu-button");
-      if (viaKeyboard && first) first.focus({ preventScroll: true });
+      showMenu(viaKeyboard);
     }, fadeMs + gapMs);
   }
+
+  function showMenu(viaKeyboard) {
+    menu.hidden = false;
+    void menu.offsetWidth; // forza il reflow così il fade-in parte davvero
+    menu.classList.add("is-visible");
+    document.body.classList.add("is-entered"); // con il menu compaiono anche lettore, pallini, barra e scritta
+
+    // Chi è entrato da tastiera trova già il primo pulsante selezionato
+    var first = menu.querySelector(".menu-button");
+    if (viaKeyboard && first) first.focus({ preventScroll: true });
+  }
+
+  var skip = document.getElementById("intro-skip");
+  function showSkip() { skip.hidden = false; }
+  skip.addEventListener("click", function (e) {
+    window.TFS_INTRO.done();
+    skip.hidden = true;
+    document.body.classList.remove("is-void");
+    showMenu(e.detail === 0);
+  });
 
   // Selettore lingua, lettore, pallini e barra stanno fuori da #home, quindi i loro click non entrano qui
   home.addEventListener("click", function () { enter(false); });

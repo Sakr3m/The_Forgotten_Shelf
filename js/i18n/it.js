@@ -42,6 +42,7 @@ window.TFS_I18N.strings["it"] = {
   "sn.p10": "Qualcuno è passato di qui prima di te.",
   "sn.p11": "Il finale non è mai l'ultima pagina.",
   "sn.p12": "Basta una luce per leggere tra le righe.",
+  "home.skip": "Salta",
   "home.hint": "Clicca o premi Invio per entrare",
   "menu.label": "Menu principale",
   "menu.videogame": "Ni'Arh",
