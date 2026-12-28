@@ -946,3 +946,10 @@
   filter: drop-shadow(0 0 0.625vw rgba(var(--t-glow-rgb), 0.45));
 }
 .bk__ui.is-flipped .bk__big { left: -29.94792vw; }
+
+/* PROVA: copertina illustrata del Custode (file su R2, posizione non definitiva). L'immagine ha già il titolo,
+   quindi il riquadro inciso sparisce; il dorso resta sopra. Per tornare indietro basta togliere questo blocco. */
+.bk__book[data-cover="custode"] .bk__cover {
+  background: url("https://pub-aa19d398c5bf478da6fc87b5e4f65f2e.r2.dev/Cover.jpg") center / cover no-repeat, var(--cover);
+}
+.bk__book[data-cover="custode"] .bk__cover .bk__plate { visibility: hidden; }
