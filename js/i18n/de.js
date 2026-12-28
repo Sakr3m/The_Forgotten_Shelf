@@ -1231,6 +1231,7 @@ window.TFS_I18N.strings["de"] = {
   "cm.noteUse": "Wenn dir die Schemata nützen, teile sie und unterstütze das Projekt.",
   "keys.mmTools": "Werkzeuge der Werkbank",
   "keys.mmPan": "Vergrößertes Blatt verschieben",
+  "keys.mmMirror": "Gewähltes Panel oder Foto spiegeln",
   "keys.mmZoom": "Seite zoomen (mit Bild auswählen und verschieben: das Foto)",
   "keys.mmZoomKeys": "Seite zoomen, wenn nichts gewählt ist",
   "keys.mmBar1": "Panelabstand oder Strichstärke",

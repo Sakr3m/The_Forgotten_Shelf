@@ -946,6 +946,18 @@
     }
     done();
   }
+  function flipImage(img) {
+    if (img.flip) delete img.flip; else img.flip = true;
+    if (img.r) img.r = -img.r;
+  }
+  // la vignetta si specchia sul suo posto: forma, immagine dentro ed effetti
+  function mirrorPanel(q) {
+    var r = M.bounds(q.pts), axis = 2 * r.x + r.w;
+    q.pts = q.pts.map(function (c) { return [axis - c[0], c[1]]; }).reverse();
+    if (q.img) { q.img.x = axis - q.img.x; flipImage(q.img); }
+    if (q.fx) { q.fx.x = axis - q.fx.x; q.fx.a = (540 - q.fx.a) % 360; }
+    cur().custom = true;
+  }
   // Ctrl+R e Maiusc+R: il balloon o l'immagine scelta, a passi di 15 gradi
   function rotate(step) {
     var o = sel && (sel.balloon || picture());
@@ -959,9 +971,14 @@
     if (e.altKey) return false;
     if (!ctrl && (e.key === "+" || e.key === "=" || e.key === "-")) { if (!drag) bigger(e.key === "-" ? 1 / 1.1 : 1.1); return true; }
     if (k === "r" && (ctrl ? !e.shiftKey : e.shiftKey)) { rotate(ctrl ? 15 : -15); return true; }
-    if (ctrl && k === "s") {
-      if (picture()) { snapshot(); if (sel.panel.img.flip) delete sel.panel.img.flip; else sel.panel.img.flip = true; done(); }
-      else if (cur().panels.length || cur().balloons.length || cur().strokes.length) { reset(); mirrorPage(); }
+    // Ctrl+S: la vignetta scelta con la sua immagine (con "Seleziona e sposta immagine", solo la foto). Maiusc+S: tutta la tavola
+    if (k === "s" && ctrl && !e.shiftKey) {
+      if (picture()) { snapshot(); flipImage(sel.panel.img); done(); }
+      else if (tool === "select" && sel && sel.panel) { snapshot(); mirrorPanel(sel.panel); done(); }
+      return true;
+    }
+    if (k === "s" && e.shiftKey && !ctrl) {
+      if (cur().panels.length || cur().balloons.length || cur().strokes.length) { reset(); mirrorPage(); }
       return true;
     }
     if (ctrl && k === "d") {

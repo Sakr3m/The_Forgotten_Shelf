@@ -1231,6 +1231,7 @@ window.TFS_I18N.strings["ko"] = {
   "cm.noteUse": "도식 도구가 도움이 됐다면 공유하고 프로젝트를 응원해 주세요.",
   "keys.mmTools": "작업대 도구",
   "keys.mmPan": "확대한 종이 옮기기",
+  "keys.mmMirror": "고른 칸이나 사진 좌우 반전",
   "keys.mmZoom": "페이지 확대·축소 (이미지 도구에서는 사진)",
   "keys.mmZoomKeys": "아무것도 고르지 않았으면 페이지 확대·축소",
   "keys.mmBar1": "칸 간격 또는 선 굵기",

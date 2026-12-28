@@ -1231,6 +1231,7 @@ window.TFS_I18N.strings["en-US"] = {
   "cm.noteUse": "If Diagrams helps you, share it and support the project.",
   "keys.mmTools": "Workbench tools",
   "keys.mmPan": "Move the zoomed page",
+  "keys.mmMirror": "Mirror the chosen panel or photo",
   "keys.mmZoom": "Zoom the page (with Select and move image, the photo)",
   "keys.mmZoomKeys": "Zoom the page, when nothing is chosen",
   "keys.mmBar1": "Panel gap or stroke size",

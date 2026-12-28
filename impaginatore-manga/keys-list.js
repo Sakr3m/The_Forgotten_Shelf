@@ -34,7 +34,8 @@ window.TFS_KEYS = {
       ["+ | −", "keys.bigger"],
       ["{ctrl}+R", "keys.turn"],
       ["{shift}+R", "keys.turnBack"],
-      ["{ctrl}+S", "keys.mirror"],
+      ["{ctrl}+S", "keys.mmMirror"],
+      ["{shift}+S", "mm.mirrorPage"],
       ["{ctrl}+D", "keys.dup"]
     ]]
   ]]

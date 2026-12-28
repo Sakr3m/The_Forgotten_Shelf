@@ -1231,6 +1231,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "cm.noteUse": "如果圖示工具對你有幫助，請分享它並支持本專案。",
   "keys.mmTools": "工作台工具",
   "keys.mmPan": "移動放大後的頁面",
+  "keys.mmMirror": "鏡像選取的分格或照片",
   "keys.mmZoom": "縮放頁面（使用圖片工具時縮放照片）",
   "keys.mmZoomKeys": "未選取任何內容時縮放頁面",
   "keys.mmBar1": "分格間距或筆畫粗細",

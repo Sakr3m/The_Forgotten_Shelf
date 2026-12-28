@@ -1231,6 +1231,7 @@ window.TFS_I18N.strings["tr"] = {
   "cm.noteUse": "Şemalar işine yarıyorsa paylaş ve projeyi destekle.",
   "keys.mmTools": "Tezgâh araçları",
   "keys.mmPan": "Büyütülmüş sayfayı kaydır",
+  "keys.mmMirror": "Seçili kareyi veya fotoğrafı aynala",
   "keys.mmZoom": "Sayfayı yakınlaştır (görsel seçme aracında fotoğrafı)",
   "keys.mmZoomKeys": "Hiçbir şey seçili değilse sayfayı yakınlaştır",
   "keys.mmBar1": "Kare boşluğu veya çizgi boyutu",

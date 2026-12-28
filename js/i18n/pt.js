@@ -1231,6 +1231,7 @@ window.TFS_I18N.strings["pt"] = {
   "cm.noteUse": "Se os esquemas te forem úteis, partilha-os e apoia o projeto.",
   "keys.mmTools": "Ferramentas da bancada",
   "keys.mmPan": "Mover a folha ampliada",
+  "keys.mmMirror": "Espelhar o quadro ou a foto escolhida",
   "keys.mmZoom": "Ampliar a página (com Selecionar e mover imagem, a foto)",
   "keys.mmZoomKeys": "Ampliar a página, se nada estiver escolhido",
   "keys.mmBar1": "Espaço entre quadros ou tamanho do traço",

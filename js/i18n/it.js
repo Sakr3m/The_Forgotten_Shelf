@@ -1231,6 +1231,7 @@ window.TFS_I18N.strings["it"] = {
   "cm.noteUse": "Se Schemi ti è utile, condividilo e sostieni il progetto.",
   "keys.mmTools": "Strumenti del banco",
   "keys.mmPan": "Spostare il foglio ingrandito",
+  "keys.mmMirror": "Specchiare la vignetta o la foto scelta",
   "keys.mmZoom": "Ingrandire il foglio (con Seleziona e sposta immagine, la foto)",
   "keys.mmZoomKeys": "Ingrandire il foglio, se non è scelto niente",
   "keys.mmBar1": "Spazio tra vignette o grandezza del tratto",

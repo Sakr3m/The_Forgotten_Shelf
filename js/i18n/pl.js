@@ -1231,6 +1231,7 @@ window.TFS_I18N.strings["pl"] = {
   "cm.noteUse": "Jeśli schematy ci się przydają, udostępnij je i wesprzyj projekt.",
   "keys.mmTools": "Narzędzia warsztatu",
   "keys.mmPan": "Przesuwanie powiększonej kartki",
+  "keys.mmMirror": "Odbić wybrany kadr lub zdjęcie",
   "keys.mmZoom": "Powiększać stronę (przy przesuwaniu obrazu: zdjęcie)",
   "keys.mmZoomKeys": "Powiększać stronę, gdy nic nie wybrano",
   "keys.mmBar1": "Odstęp między kadrami lub grubość kreski",

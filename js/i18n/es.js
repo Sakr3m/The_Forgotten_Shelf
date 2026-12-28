@@ -1231,6 +1231,7 @@ window.TFS_I18N.strings["es"] = {
   "cm.noteUse": "Si los esquemas te resultan útiles, compártelos y apoya el proyecto.",
   "keys.mmTools": "Herramientas de la mesa",
   "keys.mmPan": "Mover la hoja ampliada",
+  "keys.mmMirror": "Reflejar la viñeta o la foto elegida",
   "keys.mmZoom": "Ampliar la página (con Seleccionar y mover imagen, la foto)",
   "keys.mmZoomKeys": "Ampliar la página, si no hay nada elegido",
   "keys.mmBar1": "Espacio entre viñetas o grosor del trazo",

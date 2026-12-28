@@ -1231,6 +1231,7 @@ window.TFS_I18N.strings["fr"] = {
   "cm.noteUse": "Si les schémas vous sont utiles, partagez-les et soutenez le projet.",
   "keys.mmTools": "Outils de l’atelier",
   "keys.mmPan": "Déplacer la feuille agrandie",
+  "keys.mmMirror": "Retourner la case ou la photo choisie",
   "keys.mmZoom": "Zoomer la planche (avec Sélectionner et déplacer l’image : la photo)",
   "keys.mmZoomKeys": "Zoomer la planche, si rien n’est choisi",
   "keys.mmBar1": "Espace entre les cases ou taille du trait",

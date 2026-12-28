@@ -1231,6 +1231,7 @@ window.TFS_I18N.strings["ja"] = {
   "cm.noteUse": "図解ツールが役に立ったら、シェアしてプロジェクトを応援してください。",
   "keys.mmTools": "作業台のツール",
   "keys.mmPan": "拡大した用紙を動かす",
+  "keys.mmMirror": "選んだコマや写真を左右反転",
   "keys.mmZoom": "ページを拡大縮小（画像ツールでは写真）",
   "keys.mmZoomKeys": "何も選んでいないときはページを拡大縮小",
   "keys.mmBar1": "コマの間隔または線の太さ",
