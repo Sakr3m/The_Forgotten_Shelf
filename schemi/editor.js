@@ -66,7 +66,6 @@
     }
     else if (mod && (key === "b" || key === "i") && one.length) { e.preventDefault(); E.setText(key, !one.every(function (n) { return n[key]; })); }
     else if (mod) return;
-    else if (e.key === " " && !onButton) { e.preventDefault(); E.space = true; canvas.style.cursor = "grab"; }
     else if (e.key === "Escape") {
       if (E.flyOpen()) E.closeFlys();
       else if (E.tool !== "select") E.setTool("select");
@@ -88,17 +87,27 @@
       else if (E.ids(E.sel.groups).length) E.edit({ group: E.ids(E.sel.groups)[0] });
       else if (E.sel.edge) E.edit({ edge: E.sel.edge });
     }
-    else if (key === "v") E.setTool("select");
-    else if (key === "h") E.setTool("move");
-    else if (key === "n") E.setTool("shape");
-    else if (key === "l") E.setTool("line");
-    else if (key === "r" && one.length) { E.selectBranch(); E.refresh(); }
-    else if (key === "0") E.center();
     else if (key === "+") E.zoomBy(1.25);
     else if (key === "-") E.zoomBy(1 / 1.25);
   });
-  document.addEventListener("keyup", function (e) { if (e.key === " ") E.space = false; });
-  window.addEventListener("blur", function () { E.space = false; E.pointers = {}; E.penDown = false; E.pinch = null; });
+  window.addEventListener("blur", function () { E.pointers = {}; E.penDown = false; E.pinch = null; });
+
+  // Ctrl (o Cmd) + rotella: la barra della grandezza, come negli altri banchi
+  var turned = 0;
+  window.addEventListener("wheel", function (e) {
+    var bar = document.getElementById("cm-textsize");
+    if (!(e.ctrlKey || e.metaKey) || !E.isFull() || !ask.hidden || !bar.getClientRects().length) return;
+    e.preventDefault(); // niente zoom del foglio o del browser
+    e.stopPropagation();
+    turned += (e.deltaY || e.deltaX) * (e.deltaMode ? 40 : 1);
+    if (Math.abs(turned) < 40) return; // i trackpad mandano tanti scatti piccoli
+    var next = Math.max(+bar.min, Math.min(+bar.max, +bar.value + (turned < 0 ? 1 : -1)));
+    turned = 0;
+    if (next === +bar.value) return;
+    bar.value = String(next);
+    bar.dispatchEvent(new Event("input", { bubbles: true }));
+    bar.dispatchEvent(new Event("change", { bubbles: true }));
+  }, { passive: false, capture: true });
 
   // ---------- avvio ----------
   document.addEventListener("cm:enter", function (e) {

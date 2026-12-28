@@ -1,7 +1,7 @@
 /* Scorciatoie di Schemi, per la finestra di js/keys.js (testi in js/i18n/, chiavi keys.*, cm.*, mg.*, mm.*) */
 window.TFS_KEYS = {
   width: 1200,
-  height: 920,
+  height: 850,
   buttons: "#keys, #cm-keys",
   yields: "#cm-ask:not([hidden])",
   cols: [[
@@ -26,20 +26,12 @@ window.TFS_KEYS = {
       ["← | → | ↑ | ↓", "keys.cmArrows"]
     ]]
   ], [
-    ["keys.mmTools", [
-      ["V", "cm.select"],
-      ["H", "mg.move"],
-      ["N", "cm.shapes"],
-      ["L", "cm.lines"],
-      ["R", "cm.branch"],
-      ["0", "cm.center"],
-      ["+", "cm.zoomIn"],
-      ["−", "cm.zoomOut"]
-    ]],
     ["keys.gMouse", [
       ["{wheel}", "keys.cmZoom"],
-      ["{space}+{drag}", "keys.cmPan"],
-      ["{shift}+{click}", "keys.cmMulti"]
+      ["+ | −", "keys.cmZoom"],
+      ["{ctrl}+{drag}", "keys.cmPan"],
+      ["{shift}+{click}", "keys.cmMulti"],
+      ["{ctrl}+{wheel}", "mg.size"]
     ]],
     ["keys.gPlayer", [
       ["← | →", "keys.seek"],

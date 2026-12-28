@@ -12,7 +12,6 @@
   E.pointers = {};
   E.penDown = false;
   E.pinch = null;
-  E.space = false;
   var lastTap = null;
 
   function local(ev) { var r = canvas.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; }
@@ -57,7 +56,7 @@
     var tol = E.px(base.touch ? 18 : 10);
 
     if (E.inMini(at.x, at.y)) { E.drag = Object.assign(base, { kind: "mini" }); goMini(at); return; }
-    if (ev.button === 1 || ev.button === 2 || E.space || E.tool === "move") { E.drag = Object.assign(base, { kind: "pan", vx: E.view.x, vy: E.view.y }); return; }
+    if (ev.button === 1 || ev.button === 2 || ev.ctrlKey || ev.metaKey || E.tool === "move") { E.drag = Object.assign(base, { kind: "pan", vx: E.view.x, vy: E.view.y }); return; }
     var hit = E.hitNode(p, sc), block = !hit && E.hitClosed(p, sc);
     if (ev.button === 5 || ev.buttons === 32) { // la gomma della penna
       E.clearSel();
@@ -91,7 +90,7 @@
 
     if (hit || block) {
       var key = hit ? "nodes" : "groups", id = hit ? hit.id : block.id;
-      if (ev.shiftKey || ev.ctrlKey || ev.metaKey) {
+      if (ev.shiftKey) {
         if (E.sel[key][id]) delete E.sel[key][id]; else E.sel[key][id] = true;
         E.sel.edge = 0;
       } else if (!E.sel[key][id]) { E.clearSel(); E.sel[key][id] = true; }
@@ -190,7 +189,7 @@
     if (E.isFull()) {
       var cursor = "default";
       var h = E.handles(sc).filter(function (q) { return Math.hypot(q.x - p.x, q.y - p.y) < tol; })[0];
-      if (E.tool === "move" || E.space) cursor = "grab";
+      if (E.tool === "move") cursor = "grab";
       else if (h) cursor = h.sx === h.sy ? "nwse-resize" : "nesw-resize";
       else if (E.hitToggle(p, sc, E.px(13))) cursor = "pointer";
       else if (E.hitPort(p, sc, E.portNode() || id, tol) >= 0) cursor = "crosshair";

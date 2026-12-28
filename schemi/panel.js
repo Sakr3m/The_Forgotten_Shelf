@@ -29,6 +29,10 @@
   function showPanel() {
     var id = E.isFull() ? wanted() : null;
     flyBtns.forEach(function (b) { b.setAttribute("aria-expanded", b.getAttribute("data-fly") === id ? "true" : "false"); });
+    // duplica ed elimina stanno sotto le scelte di Seleziona (non sotto quelle aperte a mano); senza niente sopra, niente divisore
+    var clip = page.querySelector(".cm__clip");
+    clip.hidden = !E.isFull() || E.tool !== "select" || !!opened;
+    clip.classList.toggle("is-barred", !id);
     if (id === shownNow) return;
     shownNow = id;
     panels.forEach(function (p) { p.hidden = p.id !== id; });
@@ -77,10 +81,21 @@
     });
   });
 
-  var sizeBar = window.TFS_SIZEBAR.make(document.getElementById("cm-textsize"), function (px) {
-    E.setText("s", px);
-    refresh();
-  });
+  // la grandezza del testo: nove scatti, come le barre dell'Impaginatore
+  var SIZES = [10, 15, 20, 25, 35, 50, 75, 100, 250];
+  var sizeBar = document.getElementById("cm-textsize"), sizeValue = document.getElementById("cm-textsize-v");
+  function nearest(px) {
+    var best = 0;
+    SIZES.forEach(function (v, i) { if (Math.abs(Math.log(v / px)) < Math.abs(Math.log(SIZES[best] / px))) best = i; });
+    return best;
+  }
+  function showSize(px) {
+    sizeValue.textContent = px ? px + " px" : "\u2014"; // scelte diverse: nessuna misura
+    sizeBar.setAttribute("aria-valuetext", sizeValue.textContent);
+    if (px) sizeBar.value = String(nearest(px));
+  }
+  sizeBar.addEventListener("input", function () { sizeValue.textContent = SIZES[+sizeBar.value] + " px"; });
+  sizeBar.addEventListener("change", function () { E.setText("s", SIZES[+sizeBar.value]); refresh(); });
 
   function setTool(v) {
     if (v !== E.tool) opened = null;
@@ -162,10 +177,11 @@
       else b.setAttribute("aria-checked", prop === "always" ? now.always === (v === "1") : String(now[prop]) === v);
       if (prop === "pos" || prop === "always") b.disabled = !groups.length;
     });
-    sizeBar.set(now.s);
+    showSize(now.s);
     var fold = document.getElementById("cm-fold");
     fold.setAttribute("aria-label", E.t(groups.length && groups.every(function (q) { return q.closed; }) ? "cm.open" : "cm.close"));
     showPanel();
+    if (E.paintTables) E.paintTables();
     E.nameBench();
     Array.prototype.forEach.call(E.exBox.children, function (b, i) { b.setAttribute("aria-checked", E.doc.ex === i); });
     E.nameRow(E.exBox);
@@ -180,12 +196,12 @@
   });
 
   // ---------- il nome sotto ogni fila del banco: quello del pulsante sotto il mouse, altrimenti di quello scelto ----------
-  var rows = Array.prototype.slice.call(page.querySelectorAll(".cm__col .cm__row"));
+  var rows = Array.prototype.slice.call(page.querySelectorAll(".cm__col .cm__row, .cm__col .cm__table"));
   function nameBench(row, over) {
     var line = row.nextElementSibling;
     if (!line || !line.classList.contains("cm__name")) return;
     var b = over || (row.matches(":hover") && row.querySelector("button:hover"))
-      || row.querySelector('[aria-checked="true"], [data-act^="tool-"][aria-pressed="true"], [data-fly="cm-fly-shape"].is-on, [data-fly="cm-fly-line"].is-on');
+      || row.querySelector(':scope > [aria-checked="true"], :scope > [data-act^="tool-"][aria-pressed="true"], :scope > [data-fly="cm-fly-shape"].is-on, :scope > [data-fly="cm-fly-line"].is-on, .is-open > [aria-checked="true"]');
     line.textContent = b ? b.getAttribute("aria-label") || b.title || "" : "";
   }
   E.nameBench = function () { rows.forEach(function (row) { nameBench(row); }); };

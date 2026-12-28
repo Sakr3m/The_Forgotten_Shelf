@@ -127,7 +127,7 @@
 
   // ventagli: il pallino e i suoi petali. Il fumetto sta dalla parte opposta a quella in cui si aprono (tutti si aprono
   // verso il centro della pagina), così si legge anche a ventaglio aperto senza coprirlo
-  var FANS = ".rb__zoom, .tv__zoom, .ag__zoom, .bk__paper, .bk__pn, .cm__palette, .mg__palette, .im__palette, .mg__bwrap, .im__fanw, .mg__artfan";
+  var FANS = ".rb__zoom, .tv__zoom, .ag__zoom, .bk__paper, .bk__pn, .cm__palette, .mg__palette, .im__palette, .mg__bwrap, .im__fanw, .cm__fanw, .mg__artfan";
   var ART = '[data-opt="style"] [data-value="color"]'; // "A colori": il suo ventaglio (#mg-arts) sta a parte, in fondo alla pagina
 
   function fanOf(el) {
@@ -223,7 +223,7 @@
       var host = hit.node.closest("dialog[open]") || document.body;
       if (tip.parentNode !== host) host.appendChild(tip);
       // pallini liberi ([data-sheet]): non è un ventaglio, ognuno ha il suo fumetto attaccato, con la codina al suo centro
-      var sheet = spot.matches(".mg__petal, .im__petal") && spot.closest("[data-sheet]");
+      var sheet = spot.matches(".mg__petal, .im__petal, .cm__petal") && spot.closest("[data-sheet]");
       var fan = sheet ? null : fanOf(spot);
       if (fan) return placeFan(fan);
       if (hit.node.getAttribute("aria-expanded") === "true") return; // menu o lista aperti: il fumetto li coprirebbe

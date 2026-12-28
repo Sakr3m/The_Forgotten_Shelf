@@ -256,7 +256,7 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 
 /* tutto schermo: cornice a 25 px dai bordi e lavagna al centro, tra le due colonne; mezzo secondo di dissolvenza per parte */
 .cm.is-entered.is-full .cm__stage { left: calc(25 * var(--v)); right: calc(25 * var(--v)); top: calc(25 * var(--v)); bottom: calc(25 * var(--v)); z-index: 50; background: #08070a; border: 2px solid var(--t-edge); display: flex; align-items: center; justify-content: center; }
-.cm.is-full .cm__board { width: calc(100% - 850 * var(--v)); height: calc(100% - 100 * var(--v)); }
+.cm.is-full .cm__board { width: calc(100% - 701 * var(--v)); height: calc(100% - 101 * var(--v)); }
 .cm.is-full .cm__note { display: none; }
 .cm.is-entered.is-swapping .cm__stage { transition: opacity 0.5s ease; pointer-events: none; }
 .cm.is-entered.is-swapping.is-out .cm__stage { opacity: 0; }
