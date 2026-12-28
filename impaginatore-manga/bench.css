@@ -90,6 +90,8 @@
 .im__slide .sizebar__range::-moz-range-thumb { width: calc(15 * var(--v)); height: calc(15 * var(--v)); background: #000; }
 /* spazi e bordo hanno nove gradazioni: una tacca per ciascuna, come nella barra della grandezza del Generatore */
 .im__slide .im__ticked { background: repeating-linear-gradient(to right, rgba(var(--t-main-rgb), 0.8) 0 2px, transparent 2px calc(16.875 * var(--v))) calc(7.5 * var(--v) - 1px) center / calc(135 * var(--v) + 2px) calc(10 * var(--v)) no-repeat; }
+/* gli angoli hanno 25 scelte: una tacca ogni 15 gradi */
+.im__slide .im__turn { background: repeating-linear-gradient(to right, rgba(var(--t-main-rgb), 0.8) 0 2px, transparent 2px calc(5.625 * var(--v))) calc(7.5 * var(--v) - 1px) center / calc(135 * var(--v) + 2px) calc(10 * var(--v)) no-repeat; }
 .im__rulet { margin: 0; font-style: normal; line-height: calc(30 * var(--v)); color: var(--t-bright); }
 .im__rulet .im__rulev { display: block; line-height: calc(20 * var(--v)); font-style: italic; color: var(--t-text); } /* la colonna è stretta: il valore va sotto il nome */
 .im__rulet .im__rulev:lang(ja), .im__rulet .im__rulev:lang(zh), .im__rulet .im__rulev:lang(ko) { font-style: normal; }
