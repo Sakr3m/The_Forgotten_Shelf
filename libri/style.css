@@ -114,8 +114,9 @@
   --tool: var(--t-text);                /* colore dei fregi */
   --tool-rgb: var(--t-text-rgb);
   position: fixed;
-  top: 9.375vw;       /* 180 px */
-  bottom: 6.77083vw;  /* 130 px */
+  /* forma fissa, 450 x 600, su ogni schermo: sta a metà tra i 180 px sopra e i 130 sotto; se la finestra è bassa si accorcia */
+  top: calc(9.375vw + max(0px, (100vh - 16.14583vw - 31.25vw) / 2));
+  height: min(31.25vw, calc(100vh - 16.14583vw));
   left: calc(50% - 11.71875vw);
   width: 23.4375vw;   /* 450 px */
   perspective: 130vw;
@@ -947,8 +948,8 @@
 }
 .bk__ui.is-flipped .bk__big { left: -29.94792vw; }
 
-/* PROVA: copertina illustrata del Custode (file su R2, posizione non definitiva). L'immagine ha già il titolo,
-   quindi il riquadro inciso sparisce; il dorso resta sopra. Per tornare indietro basta togliere questo blocco. */
+/* Copertina illustrata del Custode (file su R2). L'immagine ha già il titolo, quindi il riquadro inciso
+   sparisce; il dorso resta sopra. */
 .bk__book[data-cover="custode"] .bk__cover {
   background: url("https://pub-aa19d398c5bf478da6fc87b5e4f65f2e.r2.dev/Cover.jpg") center / cover no-repeat, var(--cover);
 }
