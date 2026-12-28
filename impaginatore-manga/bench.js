@@ -36,7 +36,7 @@
   }
   function newEffect(kind) {
     var p = panel(), r = M.bounds(p.pts);
-    return { k: kind, x: Math.round(r.x + r.w / 2), y: Math.round(r.y + r.h / 2), a: 0, d: p.fx ? p.fx.d : 2, s: 1 + Math.floor(Math.random() * 100000) };
+    return { k: kind, x: Math.round(r.x + r.w / 2), y: Math.round(r.y + r.h / 2), a: 0, d: p.fx ? p.fx.d : p.tone ? p.tone.d : 2, s: 1 + Math.floor(Math.random() * 100000) };
   }
   function image() { var p = panel(); return p && p.img; }
   function layer(k) { var l = ED.project().layers; return l && l[k]; }
@@ -73,13 +73,11 @@
         change(function () { if (value) img.mode = value; else delete img.mode; });
       }];
       case "tone": return [p && (p.tone ? p.tone.k : "") === value, !!p, function () {
-        change(function () { if (value) p.tone = { k: value, d: p.tone ? p.tone.d : 1 }; else delete p.tone; });
+        change(function () { if (value) p.tone = { k: value, d: p.tone ? p.tone.d : p.fx ? p.fx.d : 2 }; else delete p.tone; });
       }];
-      case "tlevel": return [p && p.tone && p.tone.d === +value, !!(p && p.tone), function () { change(function () { p.tone.d = +value; }); }];
       case "fx": return [p && (p.fx ? p.fx.k : "") === value, !!p, function () {
         change(function () { if (value) p.fx = newEffect(value); else delete p.fx; });
       }];
-      case "flevel": return [p && p.fx && p.fx.d === +value, !!(p && p.fx), function () { change(function () { p.fx.d = +value; }); }];
       case "addtail": return [null, !!(b && b.tail && (b.tails || []).length < 3), function () {
         change(function () {
           b.tails = (b.tails || []).concat([[b.x + 90 - 60 * (b.tails || []).length, b.y + b.h / 2 + 70]]);
@@ -111,6 +109,9 @@
     "im-s-rot": { get: function () { return balloon() ? balloon().r || 0 : null; }, set: function (v) { balloon().r = v; } },
     "im-s-lead": { get: function () { return balloon() ? Math.round((balloon().lh || 1.15) * 100) : null; }, set: function (v) { balloon().lh = v / 100; } },
     "im-s-out": { get: function () { var b = balloon(); return b ? (b.out !== undefined ? b.out : b.type === "sfx" ? 7 : 0) : null; }, set: function (v) { balloon().out = v; } },
+    // una barra sola per retino e linee d'effetto: nove livelli; nel progetto d va da 0 a 4, a mezzi passi (5 = d 2)
+    "im-s-level": { get: function () { var p = panel(), t = p && (p.tone || p.fx); return !p ? null : t ? t.d * 2 + 1 : 5; },
+      set: function (v) { var p = panel(), d = (v - 1) / 2; if (p.tone) p.tone.d = d; if (p.fx) p.fx.d = d; } },
     // spazi e bordo vanno per livelli, con le stesse parole delle regole di Genera: da "minimo" a "massimo", al centro "normale"
     "im-s-gx": { project: "gx", levels: [0, 4, 8, 12, 16, 22, 30, 42, 60] },
     "im-s-gy": { project: "gy", levels: [0, 4, 8, 12, 16, 22, 30, 42, 60] },
@@ -177,6 +178,11 @@
       input.closest(".im__slide").hidden = v === null;
       if (v !== null && +input.value !== v) input.value = v;
     });
+    // la barra dei livelli si accende solo con un retino o un effetto, e divide la scheda da copia, incolla ed elimina
+    var bar = el("im-s-level"), p = panel();
+    bar.disabled = !(p && (p.tone || p.fx));
+    bar.setAttribute("aria-valuetext", bar.value + " / 9");
+    page.querySelector(".im__clip").classList.toggle("is-barred", now === "panel");
     // il pallino di un ventaglio mostra la scelta in corso
     all(".im__fanw").forEach(function (f) {
       var head = f.firstElementChild;
@@ -216,23 +222,41 @@
   // dove l'arco coprirebbe il nome scritto sotto i pallini, i petali salgono (stessa distanza dal pallino)
   var CLEAR = { "im-f-steady": [[-55, -55], [0, -80], [55, -55], [80, 0]], "im-f-mind": [[-30, -75], [30, -75], [75, -30], [75, 30]],
     "im-f-cap": [[35, -55], [65, 0]] };
+  // le tabelle (retino, resa foto, linee d'effetto), come gli elementi del Generatore di mappe: sotto il nome, a due a due,
+  // al centro della colonna. Restituisce la fascia che occupano: lì sotto non deve trasparire niente
+  function table(f, head) {
+    var r = head.getBoundingClientRect(), u = r.width / 50, col = f.closest(".im__col").getBoundingClientRect();
+    var off = Math.round((col.left + col.width / 2 - r.left - r.width / 2) / u), from = 95, step = 65, petals = all(".im__petal", f);
+    petals.forEach(function (b, i) {
+      b.style.setProperty("--x", off + (i % 2 ? 50 : -50));
+      b.style.setProperty("--y", from + Math.floor(i / 2) * step);
+    });
+    f.setAttribute("data-sheet", "down"); // il fumetto Info sta sul singolo pallino (js/info.js)
+    return [r.top + (from - 20) * u, r.top + (from + (Math.ceil(petals.length / 2) - 1) * step + 70) * u];
+  }
   function open(f, v) {
-    var head = f.firstElementChild;
+    var head = f.firstElementChild, sheet = f.classList.contains("im__table"), band = null;
     if (v) {
       all(".im__fanw.is-open").forEach(function (o) { if (o !== f) open(o, false); });
-      var side = head.getBoundingClientRect().left < window.innerWidth / 2 ? 1 : -1;
-      var petals = all(".im__petal", f), at = CLEAR[head.id] || places(petals.length), top = head.getBoundingClientRect().top;
-      var unit = window.innerWidth / 1920;
-      var down = Math.max(0, Math.ceil((25 * unit - (top + Math.min.apply(null, at.map(function (q) { return q[1]; })) * unit)) / unit / 5) * 5);
-      petals.forEach(function (b, i) {
-        b.style.setProperty("--x", at[i][0] * side);
-        b.style.setProperty("--y", at[i][1] + down);
-      });
+      if (sheet) band = table(f, head);
+      else {
+        var side = head.getBoundingClientRect().left < window.innerWidth / 2 ? 1 : -1;
+        var petals = all(".im__petal", f), at = CLEAR[head.id] || places(petals.length), top = head.getBoundingClientRect().top;
+        var unit = window.innerWidth / 1920;
+        var down = Math.max(0, Math.ceil((25 * unit - (top + Math.min.apply(null, at.map(function (q) { return q[1]; })) * unit)) / unit / 5) * 5);
+        petals.forEach(function (b, i) {
+          b.style.setProperty("--x", at[i][0] * side);
+          b.style.setProperty("--y", at[i][1] + down);
+        });
+      }
     }
     f.classList.toggle("is-open", v);
     head.setAttribute("aria-expanded", v);
     // il resto della colonna si scurisce finché il ventaglio è aperto (js/fan-veil.js)
-    if (v) window.TFS_VEIL.open(head, { keep: [f], close: function () { open(f, false); } });
+    if (v) {
+      var row = f.closest(".im__row"), keep = sheet ? [f, row.nextElementSibling] : [f]; // con la tabella resta acceso anche il nome
+      window.TFS_VEIL.open(head, { keep: keep, clear: band, close: function () { open(f, false); } });
+    }
     else window.TFS_VEIL.close(head);
   }
   all(".im__fanw").forEach(function (f) {

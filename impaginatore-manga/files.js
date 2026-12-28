@@ -25,7 +25,7 @@
   // Un file scelto dal visitatore si ricostruisce campo per campo: passa solo quello che ha la forma giusta
   function num(n) { if (typeof n !== "number" || !isFinite(n)) throw new Error("file"); return n; }
   function pt(q) { return [num(q[0]), num(q[1])]; }
-  function level(n) { return Math.max(1, Math.min(3, Math.round(num(n)))); }
+  function level(n) { return Math.max(0, Math.min(4, Math.round(num(n) * 2) / 2)); }
   function check(d) {
     var src = d.project, assets = {};
     if (!src || src.app !== "tfs-manga" || !src.pages.length || src.pages.length > 100) throw new Error("file");

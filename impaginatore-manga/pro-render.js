@@ -20,12 +20,15 @@
     });
   }
 
+  // d va da 0 a 4 a mezzi passi: nove livelli, uno per voce (i progetti di prima hanno 1, 2, 3)
+  function byLevel(list, d) { return list[Math.round(d * 2)]; }
+
   // ---------- retini stesi su tutta la vignetta ----------
   function tone(g, t, r) {
-    var cell = [16, 11, 7][t.d - 1], x, y;
+    var cell = byLevel([24, 20, 16, 13.5, 11, 9, 7, 6, 5], t.d), x, y;
     g.fillStyle = g.strokeStyle = "#000";
     if (t.k === "black") {
-      g.globalAlpha = [0.35, 0.65, 1][t.d - 1];
+      g.globalAlpha = byLevel([0.15, 0.25, 0.35, 0.5, 0.65, 0.75, 0.85, 0.93, 1], t.d);
       g.fillRect(r.x, r.y, r.w, r.h);
       g.globalAlpha = 1;
     } else if (t.k === "dots" || t.k === "grad") {
@@ -58,13 +61,13 @@
   }
 
   // ---------- linee cinetiche ----------
-  // fx: { k, x, y (punto focale), a (direzione in gradi, per la velocità), d (densità 1-3), s (seme) }
+  // fx: { k, x, y (punto focale), a (direzione in gradi, per la velocità), d (livello, 0-4), s (seme) }
   function effect(g, fx, r) {
     var random = rng(fx.s), far = Math.hypot(r.w, r.h), i;
     g.fillStyle = "#000";
     if (fx.k === "speed") {
       var a = fx.a * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), mx = r.x + r.w / 2, my = r.y + r.h / 2;
-      var lines = [50, 100, 180][fx.d - 1];
+      var lines = byLevel([25, 35, 50, 75, 100, 140, 180, 230, 290], fx.d);
       for (i = 0; i < lines; i++) {
         var off = (random() - 0.5) * far, at = (random() - 0.5) * far, len = far * (0.25 + random() * 0.6), w = 0.6 + random() * 2.4;
         var px = mx - uy * off + ux * at, py = my + ux * off + uy * at;
@@ -78,11 +81,11 @@
       return;
     }
     // concentrazione e lampo: aghi dal bordo verso il punto focale
-    var n = [90, 160, 260][fx.d - 1], flash = fx.k === "flash", clear = Math.min(r.w, r.h) * (flash ? 0.26 : 0.3);
+    var n = byLevel([45, 65, 90, 125, 160, 210, 260, 320, 390], fx.d), flash = fx.k === "flash", clear = Math.min(r.w, r.h) * (flash ? 0.26 : 0.3);
     if (flash) { // il lampo: fondo nero con il centro chiaro e frastagliato
       g.beginPath();
       g.rect(r.x - 10, r.y - 10, r.w + 20, r.h + 20);
-      var spikes = [50, 70, 100][fx.d - 1];
+      var spikes = byLevel([30, 40, 50, 60, 70, 85, 100, 115, 130], fx.d);
       for (i = 0; i <= spikes * 2; i++) {
         var t = i / (spikes * 2) * Math.PI * 2, k = i % 2 ? clear * (1.6 + random() * 0.9) : clear * (0.8 + random() * 0.25);
         var qx = fx.x + Math.cos(t) * k, qy = fx.y + Math.sin(t) * k;

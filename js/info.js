@@ -223,7 +223,7 @@
       var host = hit.node.closest("dialog[open]") || document.body;
       if (tip.parentNode !== host) host.appendChild(tip);
       // pallini liberi ([data-sheet]): non è un ventaglio, ognuno ha il suo fumetto attaccato, con la codina al suo centro
-      var sheet = spot.classList.contains("mg__petal") && spot.closest("[data-sheet]");
+      var sheet = spot.matches(".mg__petal, .im__petal") && spot.closest("[data-sheet]");
       var fan = sheet ? null : fanOf(spot);
       if (fan) return placeFan(fan);
       if (hit.node.getAttribute("aria-expanded") === "true") return; // menu o lista aperti: il fumetto li coprirebbe

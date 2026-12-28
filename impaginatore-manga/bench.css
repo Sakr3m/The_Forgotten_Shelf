@@ -49,6 +49,12 @@
 .im__ctx[hidden], .im__clip[hidden] { display: none; }
 .im__clip { display: flex; flex-direction: column; align-items: stretch; }
 .im__clip > .im__sep { margin: calc(25 * var(--v)) 0; }
+/* con la vignetta scelta la riga lascia il posto alla barra dei livelli, come le barre del Generatore */
+.im__level { margin-top: calc(10 * var(--v)); }
+.im__slide .sizebar__range:disabled { opacity: 0.3; cursor: default; }
+.im__slide .sizebar__range:disabled::-webkit-slider-thumb { box-shadow: none; }
+.im__clip.is-barred { margin-top: calc(35 * var(--v)); }
+.im__clip.is-barred > .im__sep { display: none; }
 .im__ctx > .im__title { margin: 0; width: calc(200 * var(--v)); white-space: normal; }
 .im__ctx .im__group, .im__clip .im__group { display: flex; flex-direction: column; }
 .im__ctx .im__group > .im__name + .im__row, .im__clip .im__group > .im__name + .im__row { margin-top: calc(25 * var(--v)); } /* con il nome, 50 px di nero tra le file */
