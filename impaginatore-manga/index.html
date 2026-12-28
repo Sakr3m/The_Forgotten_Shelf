@@ -28,6 +28,15 @@
   <link rel="stylesheet" href="bench.css?v=20261231file18">
 </head>
 <body data-shell="game" data-theme="pure">
+  <!-- il colore scelto in Personalizzazione, subito, prima che l'ingresso si disegni (senza data-theme vale l'oro) -->
+  <script>
+    try {
+      var tfsColor = localStorage.getItem("tfs.mm.theme");
+      if (tfsColor === "gold") document.body.removeAttribute("data-theme");
+      else if (tfsColor === "bronze") document.body.setAttribute("data-theme", "bronze");
+      else if (tfsColor === "ivory") document.body.setAttribute("data-theme", "white");
+    } catch (e) { /* niente */ }
+  </script>
   <script src="../js/shell.js?v=20261231cartello"></script>
 
   <main class="scene page im" id="page">
@@ -370,7 +379,7 @@
   <script src="pro-render.js?v=20261231file8"></script>
   <script src="render.js?v=20261231file14"></script>
   <script src="view.js?v=20261231invio2"></script>
-  <script src="editor.js?v=20261231file19"></script>
+  <script src="editor.js?v=20261231numeri"></script>
   <script src="gallery.js?v=20261231invio2"></script>
   <script src="files.js?v=20261231file14"></script>
   <script src="zip.js?v=20261231invio2"></script>

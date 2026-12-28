@@ -156,10 +156,15 @@
     g.textBaseline = "middle";
     if (tool === "select") {
       g.font = '700 34px "Cormorant Garamond", serif';
-      g.fillStyle = "#e0a52e";
+      g.fillStyle = "#000"; // neri sulla carta bianca; il filo bianco li tiene leggibili anche sopra le immagini scure
+      g.strokeStyle = "#fff";
+      g.lineWidth = 4;
+      g.lineJoin = "round";
       reading().forEach(function (p, i) {
         var b = M.bounds(p.pts);
-        g.fillText(String(i + 1), project.rtl ? b.x + b.w - 30 : b.x + 30, b.y + 30);
+        var n = String(i + 1), x = project.rtl ? b.x + b.w - 30 : b.x + 30;
+        g.strokeText(n, x, b.y + 30);
+        g.fillText(n, x, b.y + 30);
       });
     }
     if (tool === "image") {
