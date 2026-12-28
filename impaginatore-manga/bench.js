@@ -216,6 +216,7 @@
       input.closest(".im__slide").hidden = v === null;
       if (v !== null && +input.value !== v) input.value = v;
     });
+    el("im-delete").disabled = !ED.selection(); // senza niente di scelto il cestino è spento, come copia
     // la barra dei livelli si accende solo con un retino o un effetto, e divide la scheda da copia, incolla ed elimina
     var bar = el("im-s-level"), p = panel();
     bar.disabled = !(p && (p.tone || p.fx));

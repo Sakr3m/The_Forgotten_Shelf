@@ -629,7 +629,15 @@
     if (small) return;
     snapshot();
     var list = cur().panels;
-    list.splice(list.indexOf(q), 1, { pts: parts[0], img: q.img }, { pts: parts[1] });
+    // le due parti restano come la vignetta di prima (retino, effetto, al vivo, senza bordo); l'immagine va alla prima
+    var halves = parts.map(function (pts, i) {
+      var half = JSON.parse(JSON.stringify(q)), r = M.bounds(pts);
+      half.pts = pts;
+      if (i) delete half.img;
+      if (half.fx && half.fx.k !== "speed") { half.fx.x = Math.round(r.x + r.w / 2); half.fx.y = Math.round(r.y + r.h / 2); }
+      return half;
+    });
+    list.splice(list.indexOf(q), 1, halves[0], halves[1]);
     cur().custom = true;
     save();
   }
