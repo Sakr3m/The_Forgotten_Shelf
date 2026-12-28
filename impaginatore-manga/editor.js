@@ -161,11 +161,17 @@
       });
     }
     if (tool === "image") {
-      g.font = '700 100px "Cormorant Garamond", serif';
-      g.fillStyle = "rgba(0,0,0,0.25)";
-      cur().panels.forEach(function (p) {
-        var b = M.bounds(p.pts);
-        if (!p.img) g.fillText("+", b.x + b.w / 2, b.y + b.h / 2);
+      g.strokeStyle = "rgba(0,0,0,0.25)";
+      cur().panels.forEach(function (p, i, all) {
+        if (p.img) return;
+        var c = M.center(p.pts, all.slice(i + 1).map(function (q) { return q.pts; }));
+        if (c.d < 14) return; // coperta del tutto: niente "+"
+        var arm = Math.max(8, Math.min(30, c.d * 0.6)); // nelle vignette strette il "+" si fa piccolo
+        g.lineWidth = Math.max(3, arm / 5);
+        g.beginPath();
+        g.moveTo(c.x - arm, c.y); g.lineTo(c.x + arm, c.y);
+        g.moveTo(c.x, c.y - arm); g.lineTo(c.x, c.y + arm);
+        g.stroke();
       });
     }
     g.lineWidth = 4;

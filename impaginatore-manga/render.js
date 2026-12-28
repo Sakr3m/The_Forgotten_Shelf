@@ -80,9 +80,14 @@
     if (kind === "rect") return rect(x, y, w, h).pts;
     if (kind === "triangle") return [[x + w / 2, y], [x + w, y + h], [x, y + h]];
     if (kind === "diamond") return [[x + w / 2, y], [x + w, y + h / 2], [x + w / 2, y + h], [x, y + h / 2]];
+    if (kind === "parallelogram") return [[x + w * 0.25, y], [x + w, y], [x + w * 0.75, y + h], [x, y + h]];
+    if (kind === "burst") { sides = 16; }
     if (kind === "trapezoid") return [[x + w * 0.2, y], [x + w * 0.8, y], [x + w, y + h], [x, y + h]];
     var turn = kind === "hexagon" ? 0 : -Math.PI / 2, raw = [];
-    for (var i = 0; i < sides; i++) raw.push([Math.cos(turn + i * 2 * Math.PI / sides), Math.sin(turn + i * 2 * Math.PI / sides)]);
+    for (var i = 0; i < sides; i++) {
+      var far = kind === "burst" && i % 2 ? 0.68 : 1; // l'esplosione: punte e rientranze alternate
+      raw.push([Math.cos(turn + i * 2 * Math.PI / sides) * far, Math.sin(turn + i * 2 * Math.PI / sides) * far]);
+    }
     var r = bounds(raw);
     return raw.map(function (p) { return [Math.round(x + (p[0] - r.x) / r.w * w), Math.round(y + (p[1] - r.y) / r.h * h)]; });
   }
@@ -144,6 +149,45 @@
     var x = pts.map(function (p) { return p[0]; }), y = pts.map(function (p) { return p[1]; });
     var x0 = Math.min.apply(null, x), y0 = Math.min.apply(null, y);
     return { x: x0, y: y0, w: Math.max.apply(null, x) - x0, h: Math.max.apply(null, y) - y0 };
+  }
+
+  // quanto un punto sta dentro il poligono: la distanza dal lato più vicino (negativa se è fuori)
+  function depth(pts, x, y) {
+    var inside = false, near = Infinity;
+    for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      var a = pts[j], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1];
+      if ((b[1] > y) !== (a[1] > y) && x < a[0] + (y - a[1]) / dy * dx) inside = !inside;
+      var t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+      near = Math.min(near, Math.hypot(x - a[0] - dx * t, y - a[1] - dy * t));
+    }
+    return inside ? near : -near;
+  }
+  // il centro "vero" di una forma qualsiasi, per il "+": il baricentro, se è ben dentro; altrimenti il punto più lontano dai lati
+  // "sopra" sono le vignette disegnate dopo: quello che coprono non conta, il "+" va nella parte che si vede
+  function center(pts, over) {
+    var area = 0, cx = 0, cy = 0, r = bounds(pts);
+    var hide = (over || []).filter(function (o) {
+      var q = bounds(o);
+      return q.x < r.x + r.w && q.x + q.w > r.x && q.y < r.y + r.h && q.y + q.h > r.y;
+    });
+    function room(x, y) { return hide.reduce(function (d, o) { return Math.min(d, -depth(o, x, y)); }, depth(pts, x, y)); }
+    pts.forEach(function (p, i) {
+      var q = pts[(i + 1) % pts.length], k = p[0] * q[1] - q[0] * p[1];
+      area += k; cx += (p[0] + q[0]) * k; cy += (p[1] + q[1]) * k;
+    });
+    cx = area ? cx / area / 3 : r.x + r.w / 2;
+    cy = area ? cy / area / 3 : r.y + r.h / 2;
+    var best = { x: cx, y: cy, d: room(cx, cy) }, mid = best.d, score = mid;
+    function look(x0, y0, x1, y1) {
+      for (var i = 0; i <= 20; i++) for (var j = 0; j <= 20; j++) {
+        var x = x0 + (x1 - x0) * i / 20, y = y0 + (y1 - y0) * j / 20, d = room(x, y);
+        var s = d - Math.hypot(x - cx, y - cy) * 0.02; // a parità di spazio, il più vicino al baricentro
+        if (s > score) { score = s; best = { x: x, y: y, d: d }; }
+      }
+    }
+    look(r.x, r.y, r.x + r.w, r.y + r.h);
+    look(best.x - r.w / 20, best.y - r.h / 20, best.x + r.w / 20, best.y + r.h / 20);
+    return mid > 0 && mid >= best.d * 0.85 ? { x: cx, y: cy, d: mid } : best;
   }
 
   // ---------- disegni a mano (su un foglio a parte, così la gomma cancella solo i disegni) ----------
@@ -442,5 +486,5 @@
     if (hide.text !== 1) balloons(g, pg.balloons);
   }
 
-  window.TFS_MANGA = { W: W, H: H, gaps: gaps, width: width, unturn: unturn, NAMES: NAMES, template: template, basic: basic, shape: shape, split: split, path: path, bounds: bounds, page: page, BRUSHES: BRUSHES, BALLOONS: BALLOONS, TAILED: TAILED };
+  window.TFS_MANGA = { W: W, H: H, gaps: gaps, width: width, unturn: unturn, NAMES: NAMES, template: template, basic: basic, shape: shape, split: split, path: path, bounds: bounds, center: center, page: page, BRUSHES: BRUSHES, BALLOONS: BALLOONS, TAILED: TAILED };
 })();

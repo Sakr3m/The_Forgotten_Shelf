@@ -20,7 +20,8 @@
     if (forced) return forced;
     if (tool === "draw") return "draw";
     if (tool === "shape") return "shape";
-    if (tool === "pan" || tool === "image") return "image";
+    if (tool === "move" || tool === "image") return "none"; // nessuna scelta a destra
+    if (tool === "pan") return "image";
     if (tool === "select") return balloon() ? "balloon" : panel() ? "panel" : "page";
     return "page";
   }
@@ -68,6 +69,7 @@
     switch (name) {
       case "bleed": case "nb": return [p && p[name], !!p, function () { flag(p, name); }];
       case "out": return [img && img.out, !!img, function () { flag(img, "out"); }];
+      case "delimg": return [null, !!img, function () { change(function () { delete p.img; }); }]; // la vignetta resta
       case "flip": return [img && img.flip, !!img, function () { flag(img, "flip"); }];
       case "photo": return [img && (img.mode || "") === value, !!img, function () {
         change(function () { if (value) img.mode = value; else delete img.mode; });
