@@ -448,7 +448,8 @@ body:lang(ko) .bk__text { font-family: var(--serif); line-break: strict; }
 .bk__rear-name {
   position: absolute;
   left: 0;
-  right: 1.5625vw;
+  right: 1.30208vw;   /* 25 px: il centro è quello del filetto e dei due pallini */
+  padding-left: 0.3em; /* pareggia lo spazio tra lettere che resta dopo l'ultima */
   bottom: 2.86458vw; /* 55 px */
   margin: 0;
   text-align: center;
