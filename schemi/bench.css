@@ -54,6 +54,7 @@
 .cm__clip.is-barred > .cm__sep { display: none; }
 /* le forme sono già la tabella: due colonne, 15 px di nero tra le file */
 .cm__table { display: grid; grid-template-columns: repeat(2, calc(50 * var(--v))); justify-content: center; gap: calc(15 * var(--v)) calc(50 * var(--v)); }
+.cm.is-flipped .cm__table { direction: rtl; }
 .cm__aa { font-size: calc(25 * var(--v)); line-height: 1; }
 /* i pallini con la tabella */
 .cm__fanw { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); }
