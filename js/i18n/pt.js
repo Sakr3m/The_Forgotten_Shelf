@@ -922,7 +922,7 @@ window.TFS_I18N.strings["pt"] = {
   "mg.save": "Salvar no dispositivo",
   "mg.ivory": "Histórias sem moldura",
   "mg.pageColor": "Cor da página",
-  "mg.white": "Branco",
+  "mg.white": "Padrão",
   "cm.select": "Selecionar",
   "cm.shapes": "Formas",
   "cm.lines": "Linhas",

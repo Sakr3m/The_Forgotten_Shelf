@@ -922,7 +922,7 @@ window.TFS_I18N.strings["tr"] = {
   "mg.save": "Cihaza kaydet",
   "mg.ivory": "Çerçevesiz hikâyeler",
   "mg.pageColor": "Sayfa rengi",
-  "mg.white": "Beyaz",
+  "mg.white": "Varsayılan",
   "cm.select": "Seç",
   "cm.shapes": "Şekiller",
   "cm.lines": "Çizgiler",

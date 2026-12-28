@@ -922,7 +922,7 @@ window.TFS_I18N.strings["pl"] = {
   "mg.save": "Zapisz na urządzeniu",
   "mg.ivory": "Opowieści bez ram",
   "mg.pageColor": "Kolor strony",
-  "mg.white": "Biały",
+  "mg.white": "Domyślny",
   "cm.select": "Zaznacz",
   "cm.shapes": "Kształty",
   "cm.lines": "Linie",

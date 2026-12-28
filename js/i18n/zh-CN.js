@@ -922,7 +922,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "mg.save": "保存到设备",
   "mg.ivory": "无框故事",
   "mg.pageColor": "页面颜色",
-  "mg.white": "白色",
+  "mg.white": "默认",
   "cm.select": "选择",
   "cm.shapes": "图形",
   "cm.lines": "线条",

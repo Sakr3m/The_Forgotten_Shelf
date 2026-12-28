@@ -922,7 +922,7 @@ window.TFS_I18N.strings["ko"] = {
   "mg.save": "기기에 저장",
   "mg.ivory": "틀 없는 이야기",
   "mg.pageColor": "페이지 색상",
-  "mg.white": "흰색",
+  "mg.white": "기본",
   "cm.select": "선택",
   "cm.shapes": "도형",
   "cm.lines": "선",

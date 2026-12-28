@@ -922,7 +922,7 @@ window.TFS_I18N.strings["ja"] = {
   "mg.save": "端末に保存",
   "mg.ivory": "枠のない物語",
   "mg.pageColor": "ページの色",
-  "mg.white": "白",
+  "mg.white": "デフォルト",
   "cm.select": "選択",
   "cm.shapes": "図形",
   "cm.lines": "線",

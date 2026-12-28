@@ -922,7 +922,7 @@ window.TFS_I18N.strings["ru"] = {
   "mg.save": "Сохранить на устройство",
   "mg.ivory": "Истории без рамки",
   "mg.pageColor": "Цвет страницы",
-  "mg.white": "Белый",
+  "mg.white": "По умолчанию",
   "cm.select": "Выбрать",
   "cm.shapes": "Фигуры",
   "cm.lines": "Линии",

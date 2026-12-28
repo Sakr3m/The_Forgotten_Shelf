@@ -923,7 +923,7 @@ window.TFS_I18N.strings["en-US"] = {
   "mg.save": "Save to device",
   "mg.ivory": "Unframed stories",
   "mg.pageColor": "Page color",
-  "mg.white": "White",
+  "mg.white": "Default",
   "cm.select": "Select",
   "cm.shapes": "Shapes",
   "cm.lines": "Lines",
