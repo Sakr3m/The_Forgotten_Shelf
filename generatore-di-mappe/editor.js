@@ -584,19 +584,13 @@
   }
 
   // ---------- banco di lavoro ----------
-  // passaggio tra postazione base e banco di lavoro: 0,5 s di dissolvenza in uscita, poi 0,5 s in entrata
+  // passaggio tra postazione base e banco di lavoro (dissolvenze in js/swap.js)
   var swapping = false;
   function setEditing(on) {
     if (swapping) return;
     swapping = true;
     closeName(true);
-    page.classList.add("is-swapping", "is-out");
-    window.setTimeout(function () {
-      applyEditing(on);
-      void page.offsetWidth; // il nuovo stato parte invisibile, poi si accende
-      page.classList.remove("is-out");
-      window.setTimeout(function () { page.classList.remove("is-swapping"); swapping = false; }, 500);
-    }, 500);
+    window.TFS_SWAP(page, function () { applyEditing(on); }, function () { swapping = false; });
   }
 
   function applyEditing(on) {

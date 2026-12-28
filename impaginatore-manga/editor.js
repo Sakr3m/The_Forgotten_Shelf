@@ -843,12 +843,7 @@
     reset();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return applyFull(v);
     swapping = true;
-    page.classList.add("is-swapping", "is-out");
-    window.setTimeout(function () {
-      applyFull(v);
-      page.classList.remove("is-out");
-      window.setTimeout(function () { page.classList.remove("is-swapping"); swapping = false; }, 500);
-    }, 500);
+    window.TFS_SWAP(page, function () { applyFull(v); }, function () { swapping = false; });
   }
   document.getElementById("im-edit").addEventListener("click", function () { setFull(true); });
   document.getElementById("im-done").addEventListener("click", function () { setFull(false); });
