@@ -33,7 +33,7 @@ window.TFS_KEYS = {
       ["M", "mm.moveImage"],
       ["D", "mm.drawMode"],
       ["B", "mm.balloons"],
-      ["H", "mm.hand"],
+      ["H", "mg.move"],
       ["0", "mm.zoomFit"],
       ["+", "mm.zoomIn"],
       ["−", "mm.zoomOut"]

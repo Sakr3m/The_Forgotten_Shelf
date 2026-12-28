@@ -23,7 +23,7 @@
   // strumenti: select (vignette e balloon), pan (solo immagini), shape, cut, draw, image (carica nelle vignette vuote)
   var tool = "select", form = "free", sel = null, drag = null, undo = [], redo = [], penSeen = 0;
   var fingers = {}, pinch = null, reach = 28; // dita appoggiate, ingrandimento a due dita, quanto vicino bisogna toccare una maniglia
-  var hand = false, space = false, over = false; // "Sposta foglio" acceso, barra spaziatrice giù, mouse sulla tela
+  var space = false, over = false; // barra spaziatrice giù, mouse sulla tela
   var brush = "pencil", ink = "#000000";
   var F = window.TFS_MANGA_FONTS, lastFont = { comic: "comic", story: "story", action: "action" }, fontAsked = null;
   var SIZE = { pencil: 1, pen: 0.8, ink: 1.2, brush: 2.5, marker: 4, tone: 8, white: 2.5 };
@@ -208,14 +208,8 @@
   var listeners = [];
   function sync() {
     if (!project) return;
-    canvas.setAttribute("data-tool", editing() ? (hand || space ? "pan" : tool) : "view");
-    document.getElementById("im-zoomout").disabled = V.zoom() <= 1;
+    canvas.setAttribute("data-tool", editing() ? (tool === "move" || space ? "pan" : tool) : "view");
     document.getElementById("im-zoomfit").disabled = V.zoom() <= 1;
-    document.getElementById("im-zoomin").disabled = V.atMax();
-    if (V.zoom() <= 1) hand = false;
-    var handButton = document.getElementById("im-hand");
-    handButton.disabled = V.zoom() <= 1;
-    handButton.setAttribute("aria-pressed", hand);
     each("button[data-tool]", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === tool); });
     each("[data-shape]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-shape") === form); });
     each("[data-brush]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-brush") === brush); });
@@ -240,7 +234,6 @@
 
   function setTool(next) {
     reset();
-    hand = false;
     tool = next;
     sync(); redraw();
   }
@@ -434,7 +427,7 @@
       // con "Sposta immagine", due dita ingrandiscono e spostano l'immagine nella vignetta; se no, il foglio
       if (Object.keys(fingers).length === 2) {
         var m = span("p"), under = panelAt([m.x, m.y]);
-        if (tool === "pan" && !hand && under && under.img) {
+        if (tool === "pan" && under && under.img) {
           e.preventDefault();
           drop();
           canvas.setPointerCapture(e.pointerId);
@@ -451,7 +444,7 @@
       }
     }
     if (drag || pinch) return;
-    if ((hand || space) && e.button < 2) { // si sposta il foglio
+    if ((tool === "move" || space) && e.button < 2) { // si sposta il foglio
       e.preventDefault();
      
       closeText();
@@ -688,7 +681,7 @@
   canvas.addEventListener("wheel", function (e) { // rotella: l'immagine (con "Sposta immagine", sopra un'immagine) o il foglio
     if (!project || !editing()) return;
     e.preventDefault();
-    var q = tool === "pan" && !hand && !e.ctrlKey && panelAt(point(e));
+    var q = tool === "pan" && !e.ctrlKey && panelAt(point(e));
     if (q && q.img) {
       sel = { panel: q };
       zoom(q, e.deltaY < 0 ? 1.06 : 1 / 1.06);
@@ -702,19 +695,11 @@
     V.zoomAt(canvas, holder(), factor, cx, cy);
     sync(); redraw();
   }
-  document.getElementById("im-zoomin").addEventListener("click", function () { if (project) zoomSheet(1.4); });
-  document.getElementById("im-zoomout").addEventListener("click", function () { if (project) zoomSheet(1 / 1.4); });
   document.getElementById("im-zoomfit").addEventListener("click", function () {
     if (!project) return;
     closeText();
     V.reset();
     sync(); fit();
-  });
-  document.getElementById("im-hand").addEventListener("click", function () {
-    if (!project) return;
-    closeText();
-    hand = !hand;
-    sync();
   });
   canvas.addEventListener("pointerenter", function () { over = true; });
   canvas.addEventListener("pointerleave", function () { over = false; });
@@ -833,7 +818,7 @@
     reset();
    
     V.reset();
-    hand = space = false;
+    space = false;
     tool = "select";
     sync();
     fit();
@@ -916,8 +901,9 @@
     // una lettera per strumento, come nelle Mappe; 0, + e - per il foglio
     if (!e.ctrlKey && !e.metaKey && !e.altKey && ask.hidden && !(e.target.closest && e.target.closest("input:not([type=range]), textarea, .lang, .music, .wall"))) {
       var pick = { v: '[data-tool="select"]', n: '[data-tool="shape"]', t: '[data-tool="cut"]', i: '[data-tool="image"]', m: '[data-tool="pan"]',
-        d: '[data-tool="draw"]', b: "#im-o-balloon", h: "#im-hand", "0": "#im-zoomfit", "+": "#im-zoomin", "-": "#im-zoomout" }[k];
+        d: '[data-tool="draw"]', b: "#im-o-balloon", h: '[data-tool="move"]', "0": "#im-zoomfit" }[k];
       if (pick) { e.preventDefault(); page.querySelector(".im__col " + pick).click(); return; }
+      if (k === "+" || k === "-") { e.preventDefault(); if (project) zoomSheet(k === "+" ? 1.4 : 1 / 1.4); return; }
     }
     if (e.key === " " && over && V.zoom() > 1) {
       e.preventDefault();
