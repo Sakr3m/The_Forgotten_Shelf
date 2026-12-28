@@ -178,7 +178,7 @@
         <div class="im__row">
           <button class="im__pal" type="button" data-tool="shape" data-i18n-label="mm.drawPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l16-2-3 17-13-4z"/><path d="M4 5h.01M20 3h.01M17 20h.01M4 16h.01" stroke-width="4"/></svg></button>
           <button class="im__pal" type="button" data-tool="cut" data-i18n-label="mm.cut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4M4 4h6M4 4v6M20 20h-6M20 20v-6"/></svg></button>
-          <button class="im__pal" type="button" data-tool="draw" data-i18n-label="mm.drawMode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3-1L19 7l-2-2L5 17z"/></svg></button>
+          <button class="im__pal" type="button" id="im-o-balloon" data-open="add" aria-pressed="false" data-i18n-label="mm.balloons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2 0-3-.4L5 21l1-5c-2-1-3-3-3-5 0-4 4-7 9-7z"/></svg></button>
         </div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
@@ -187,7 +187,7 @@
         <div class="im__row">
           <button class="im__pal" type="button" data-tool="image" data-i18n-label="mm.imageMode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.500 9h.01"/></svg></button>
           <button class="im__pal" type="button" data-tool="pan" data-i18n-label="mm.moveImage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12v10H6zM6 15l3-3 3 3 2-2 4 4M10 4l2-2 2 2M10 20l2 2 2-2M4 10l-2 2 2 2M20 10l2 2-2 2"/></svg></button>
-          <button class="im__pal" type="button" id="im-o-balloon" data-open="add" aria-pressed="false" data-i18n-label="mm.balloons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7c-1 0-2 0-3-.4L5 21l1-5c-2-1-3-3-3-5 0-4 4-7 9-7z"/></svg></button>
+          <button class="im__pal" type="button" data-tool="draw" data-i18n-label="mm.drawMode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3-1L19 7l-2-2L5 17z"/></svg></button>
         </div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
@@ -196,7 +196,6 @@
         <div class="im__row">
           <button class="im__pal" type="button" id="im-o-page" data-open="page" aria-pressed="false" data-i18n-label="mm.pageSet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8v4H8zM8 14h3v3H8zM13 14h3v3h-3z"/></svg></button>
           <button class="im__pal" type="button" id="im-o-layers" data-open="layers" aria-pressed="false" data-i18n-label="mm.layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg></button>
-          <button class="im__pal" type="button" id="im-reset" data-i18n-label="mm.reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.500-5.400M7 3v4h4"/></svg></button>
         </div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
@@ -215,7 +214,7 @@
       </div>
       <div class="im__sep" aria-hidden="true"></div>
       <div class="im__group">
-        <div class="im__row im__row--history"><button class="im__pal" type="button" id="im-undo" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button><button class="im__pal" type="button" id="im-redo" data-i18n-label="cm.redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button></div>
+        <div class="im__row im__row--history"><button class="im__pal" type="button" id="im-undo" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button><button class="im__pal" type="button" id="im-reset" data-i18n-label="mm.reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.500-5.400M7 3v4h4"/></svg></button><button class="im__pal" type="button" id="im-redo" data-i18n-label="cm.redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
     </div>
