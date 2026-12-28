@@ -99,7 +99,7 @@
   // Solo nelle pagine interne, tra Ko-fi e Home: il pallino delle Sezioni, con l'elenco per passare da una all'altra.
   var sections = [
     '<button class="round-link round-link--sections" id="sections" type="button" aria-expanded="false" aria-controls="sections-list" data-i18n-label="sections.label">',
-    '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M4.5 20.5V6h3.5v14.5M8 20.5v-17h3.5v17M13.5 20.5L13 7l3.6-.5 2 14"/></svg>',
+    '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h12l3 2.5-3 2.5H5zM19 13H7l-3 2.5L7 18h12zM12 2.5V5M12 10v3M12 18v3.5M8.5 21.5h7"/></svg>',
     '</button>',
     '<nav class="sections" id="sections-list" data-i18n-label="sections.label">',
     [["racconti", "menu.shortStories"], ["libri", "menu.books"], ["generatoremappe", "menu.mapGenerator"], ["agenda", "menu.agenda"], ["schemi", "menu.conceptMaps"], ["impaginatoremanga", "menu.mangaLayout"]]
