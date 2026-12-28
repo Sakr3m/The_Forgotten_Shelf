@@ -42,7 +42,7 @@ window.TFS_I18N.strings["fr"] = {
   "sn.p10": "Quelqu'un est passé par ici avant vous.",
   "sn.p11": "La fin n'est jamais la dernière page.",
   "sn.p12": "Une lueur suffit pour lire entre les lignes.",
-  "home.hint": "Cliquez pour entrer",
+  "home.hint": "Cliquez ou appuyez sur Entrée pour entrer",
   "menu.label": "Menu principal",
   "menu.videogame": "Ni'Arh",
   "menu.books": "Livres",

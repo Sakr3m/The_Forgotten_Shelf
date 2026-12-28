@@ -6,7 +6,7 @@ window.TFS_I18N.strings["es-419"] = {
   "rb.hint": "Haz clic o presiona Enter para ingresar",
   "info.bkColourNote": "Aquí cada libro tiene su propio color; en los Cuentos cortos, en cambio, marca el género.",
   "rb.desc.breathlessWords": "Un simple «te amo».",
-  "home.hint": "Haz clic para ingresar",
+  "home.hint": "Haz clic o presiona Enter para ingresar",
   "menu.loadExternal": "Cargar desde un guardado externo",
   "ng.story1": "Apareció desgarrando el suelo a una velocidad antinatural. Un pilar colosal, inmóvil, surgido en el corazón de las tierras más pobladas de nuestra región.",
   "ng.story2a": "Los terremotos que siguieron a su aparición arrasaron ciudades y pueblos a lo largo de cientos de kilómetros,",

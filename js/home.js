@@ -42,6 +42,14 @@
     window.setTimeout(function () {
       if (stopSparkles) stopSparkles();
       home.hidden = true;
+
+      // Pallino sopra Discord acceso: resta tutto nero, non si carica nessun pulsante
+      var mode = document.getElementById("home-mode");
+      if (!mode.classList.contains("is-disabled") && mode.getAttribute("aria-pressed") === "true") {
+        document.body.classList.add("is-void");
+        return;
+      }
+
       menu.hidden = false;
       void menu.offsetWidth; // forza il reflow così il fade-in parte davvero
       menu.classList.add("is-visible");

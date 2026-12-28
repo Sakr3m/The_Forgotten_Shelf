@@ -266,3 +266,13 @@ body:lang(ko) .legend-tip {
   font-style: normal;
   font-weight: 600;
 }
+
+/* Pallino solo della home: sopra Discord, con 50 px di nero tra i due */
+.round-link.round-link--mode {
+  left: 2.60417vw; /* 50 px, in colonna con Discord */
+  bottom: 6.77083vw; /* 130 px: 30 (Discord) + 50 (pallino) + 50 */
+  padding: 0;
+}
+
+/* con quel pallino acceso, dopo il titolo resta solo il nero: sparisce anche la lingua */
+body.is-void .lang { display: none; }

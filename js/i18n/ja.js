@@ -42,7 +42,7 @@ window.TFS_I18N.strings["ja"] = {
   "sn.p10": "あなたより前に、誰かがここを通りました。",
   "sn.p11": "結末は、最後のページとは限りません。",
   "sn.p12": "行間を読むには、ひとつの灯りがあれば十分です。",
-  "home.hint": "クリックして入る",
+  "home.hint": "クリックするか Enter キーで入る",
   "menu.label": "メインメニュー",
   "menu.videogame": "Ni'Arh",
   "menu.books": "書籍",

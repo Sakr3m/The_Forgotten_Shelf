@@ -42,7 +42,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "sn.p10": "在你之前，有人來過這裡。",
   "sn.p11": "結局從來不是最後一頁。",
   "sn.p12": "只需一點光，就能讀出字裡行間。",
-  "home.hint": "點擊進入",
+  "home.hint": "點擊或按 Enter 鍵進入",
   "menu.label": "主選單",
   "menu.videogame": "Ni'Arh",
   "menu.books": "書籍",
