@@ -1,0 +1,36 @@
+/* Stili solo della pagina "Turista per caso". Misure nel disegno a 1920x1080: --v è un pixel di quel disegno. */
+
+.tp { --v: min(0.0520833vw, 0.0925926vh); font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.tp.is-entered { cursor: default; }
+
+.tp__welcome { text-align: center; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s; }
+.tp__welcome .home__hint { margin: 0; }
+.tp.is-entered .tp__welcome { opacity: 0; visibility: hidden; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms); }
+
+/* prima svanisce la scritta, poi compare il mondo */
+.tp__ui { position: fixed; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; }
+.tp.is-entered .tp__ui { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease var(--fade-ms, 1000ms), visibility 0s linear var(--fade-ms, 1000ms); }
+
+.tp__title { position: absolute; left: 0; right: 0; top: calc(50 * var(--v)); margin: 0; text-align: center; font-size: calc(50 * var(--v)); line-height: calc(60 * var(--v)); color: var(--t-text); }
+.tp__globe { position: absolute; left: 50%; top: calc(150 * var(--v)); width: calc(750 * var(--v)); height: calc(750 * var(--v)); transform: translateX(-50%); }
+.tp.is-entered .tp__globe { pointer-events: auto; }
+.tp__canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.tp__canvas.is-dragging { cursor: grabbing; }
+.tp__help { position: absolute; left: 0; right: 0; top: calc(920 * var(--v)); margin: 0; text-align: center; font-style: italic; font-size: calc(20 * var(--v)); line-height: calc(30 * var(--v)); color: var(--t-dim); }
+
+/* i puntini: un tondino pieno dentro un'area comoda da prendere */
+.tp__dots { position: absolute; inset: 0; pointer-events: none; }
+.tp__dot { position: absolute; width: calc(30 * var(--v)); height: calc(30 * var(--v)); margin: calc(-15 * var(--v)) 0 0 calc(-15 * var(--v)); padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; pointer-events: auto; }
+.tp__dot[hidden] { display: none; }
+.tp__dot::before { content: ""; position: absolute; inset: calc(10 * var(--v)); border-radius: 50%; background: var(--t-bright); box-shadow: 0 0 calc(10 * var(--v)) 2px rgba(var(--t-glow-rgb), 0.8); transition: inset 0.25s ease; }
+.tp__dot:hover::before, .tp__dot:focus-visible::before, .tp__dot.is-on::before { inset: calc(5 * var(--v)); }
+
+/* la scheda: grandezza fissa, uguale in tutte le lingue */
+.tp__card { position: absolute; z-index: 3; box-sizing: border-box; width: calc(400 * var(--v)); height: calc(450 * var(--v)); padding: calc(15 * var(--v)); border: 2px solid var(--t-main); background: #0d0c10; box-shadow: 0 0 calc(30 * var(--v)) rgba(var(--t-glow-rgb), 0.25); text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+.tp__card[hidden] { display: none; }
+.tp__card.is-on { opacity: 1; pointer-events: auto; }
+.tp__photo { display: flex; align-items: center; justify-content: center; height: calc(250 * var(--v)); border: 2px solid rgba(var(--t-main-rgb), 0.55); box-sizing: border-box; background: center / cover no-repeat; font-style: italic; font-size: calc(20 * var(--v)); color: var(--t-dim); }
+.tp__photo.has-photo span { display: none; }
+.tp__name { margin: calc(15 * var(--v)) 0 0; font-size: calc(30 * var(--v)); line-height: calc(35 * var(--v)); color: var(--t-bright); }
+.tp__where { margin: calc(5 * var(--v)) 0 0; font-style: italic; font-size: calc(20 * var(--v)); line-height: calc(25 * var(--v)); color: var(--t-dim); }
+.tp__text { margin: calc(10 * var(--v)) 0 0; font-size: calc(20 * var(--v)); line-height: calc(25 * var(--v)); color: var(--t-text); }

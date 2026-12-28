@@ -27,7 +27,8 @@ window.TFS_CONFIG = {
     storienascoste: "storie-nascoste/",
     mathemory: "mathemory/",
     impaginatoremanga: "impaginatore-manga/",
-    ruotalive: "ruota-della-live/"
+    ruotalive: "ruota-della-live/",
+    turista: "turista-per-caso/"
   },
 
   // File pesanti (immagini, musica...): stanno su Cloudflare R2, in un bucket unico per tutto il sito.
