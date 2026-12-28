@@ -1,4 +1,4 @@
-/* Impaginatore Manga, banco di lavoro: quale pannello di scelte mostrare, i ventagli, i comandi da professionisti. */
+/* Impaginatore Manga, banco di lavoro: quale pannello di scelte mostrare, le tabelle, i comandi da professionisti. */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
 
@@ -116,8 +116,7 @@
     "im-s-level": { get: function () { var p = panel(), t = p && (p.tone || p.fx); return !p ? null : t ? t.d * 2 + 1 : 5; },
       set: function (v) { var p = panel(), d = (v - 1) / 2; if (p.tone) p.tone.d = d; if (p.fx) p.fx.d = d; } },
     // spazi e bordo vanno per livelli, con le stesse parole delle regole di Genera: da "minimo" a "massimo", al centro "normale"
-    "im-s-gx": { project: "gx", levels: [0, 4, 8, 12, 16, 22, 30, 42, 60] },
-    "im-s-gy": { project: "gy", levels: [0, 4, 8, 12, 16, 22, 30, 42, 60] },
+    "im-s-gap": { project: "gx", also: "gy", levels: [0, 4, 8, 12, 16, 22, 30, 42, 60] },
     "im-s-bw": { project: "bw", levels: [0, 1, 2, 3, 5, 7, 10, 14, 20] }
   };
   // il livello più vicino a una misura (i progetti di prima possono averne di intermedie)
@@ -143,6 +142,7 @@
       if (!ED.project()) return;
       if (s.project) {
         ED.project()[s.project] = s.levels[+input.value + 4];
+        if (s.also) ED.project()[s.also] = ED.project()[s.project];
         if (s.project !== "bw") relay();
       } else {
         if (s.get() === null) return;
@@ -203,29 +203,7 @@
   document.addEventListener("tfs:lang", paint);
 
   // ---------- ventagli ----------
-  // raggio e angoli secondo il numero di petali: pochi stanno vicini, tanti su due giri
-  function places(n) {
-    function arc(count, r, from, to) {
-      var out = [];
-      for (var i = 0; i < count; i++) {
-        var a = (count === 1 ? 0 : from + (to - from) * i / (count - 1)) * Math.PI / 180;
-        out.push([Math.round(Math.cos(a) * r / 5) * 5, Math.round(Math.sin(a) * r / 5) * 5]);
-      }
-      return out;
-    }
-    if (n === 2) return arc(2, 65, -28, 28);
-    if (n === 3) return arc(3, 65, -56, 56);
-    if (n === 4) return arc(4, 80, -68, 68);
-    if (n === 5) return arc(5, 100, -75, 75);
-    if (n === 6) return arc(6, 120, -75, 75);
-    if (n === 7) return arc(7, 140, -75, 75);
-    if (n === 8) return arc(3, 70, -55, 55).concat(arc(5, 135, -60, 60));
-    return arc(5, 80, -90, 90).concat(arc(n - 5, 145, -90, 90));
-  }
-  // dove l'arco coprirebbe il nome scritto sotto i pallini, i petali salgono (stessa distanza dal pallino)
-  var CLEAR = { "im-f-steady": [[-55, -55], [0, -80], [55, -55], [80, 0]], "im-f-mind": [[-30, -75], [30, -75], [75, -30], [75, 30]],
-    "im-f-cap": [[35, -55], [65, 0]] };
-  // le tabelle (retino, resa foto, linee d'effetto), come gli elementi del Generatore di mappe: sotto il nome, a due a due,
+  // i ventagli del banco sono colonne, come gli elementi del Generatore di mappe: sotto il nome, a due a due,
   // al centro della colonna. Restituisce la fascia che occupano: lì sotto non deve trasparire niente
   function table(f, head) {
     var r = head.getBoundingClientRect(), u = r.width / 50, col = f.closest(".im__col").getBoundingClientRect();
@@ -238,28 +216,15 @@
     return [r.top + (from - 20) * u, r.top + (from + (Math.ceil(petals.length / 2) - 1) * step + 70) * u];
   }
   function open(f, v) {
-    var head = f.firstElementChild, sheet = f.classList.contains("im__table"), band = null;
+    var head = f.firstElementChild, band = null;
     if (v) {
       all(".im__fanw.is-open").forEach(function (o) { if (o !== f) open(o, false); });
-      if (sheet) band = table(f, head);
-      else {
-        var side = head.getBoundingClientRect().left < window.innerWidth / 2 ? 1 : -1;
-        var petals = all(".im__petal", f), at = CLEAR[head.id] || places(petals.length), top = head.getBoundingClientRect().top;
-        var unit = window.innerWidth / 1920;
-        var down = Math.max(0, Math.ceil((25 * unit - (top + Math.min.apply(null, at.map(function (q) { return q[1]; })) * unit)) / unit / 5) * 5);
-        petals.forEach(function (b, i) {
-          b.style.setProperty("--x", at[i][0] * side);
-          b.style.setProperty("--y", at[i][1] + down);
-        });
-      }
+      band = table(f, head);
     }
     f.classList.toggle("is-open", v);
     head.setAttribute("aria-expanded", v);
-    // il resto della colonna si scurisce finché il ventaglio è aperto (js/fan-veil.js)
-    if (v) {
-      var row = f.closest(".im__row"), keep = sheet ? [f, row.nextElementSibling] : [f]; // con la tabella resta acceso anche il nome
-      window.TFS_VEIL.open(head, { keep: keep, clear: band, close: function () { open(f, false); } });
-    }
+    // il resto della colonna si scurisce finché la tabella è aperta (js/fan-veil.js); restano accesi lei e il nome
+    if (v) window.TFS_VEIL.open(head, { keep: [f, f.closest(".im__row").nextElementSibling], clear: band, close: function () { open(f, false); } });
     else window.TFS_VEIL.close(head);
   }
   all(".im__fanw").forEach(function (f) {
