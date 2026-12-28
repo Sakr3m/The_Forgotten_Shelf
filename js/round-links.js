@@ -1,5 +1,7 @@
-/* Pallini Discord, Twitch e Coffee: ognuno porta al link impostato in config.js (links.<data-link>).
-   Se il link non c'è ancora, il pallino resta spento e barrato e il click non fa nulla. */
+/* Pallini Discord, YouTube, Twitch e Coffee: ognuno porta al link impostato in config.js (links.<data-link>).
+   Se il link non c'è ancora, il pallino resta spento e barrato e il click non fa nulla.
+   Due pallini aprono qualcosa sopra di sé: Video (YouTube e Twitch) e, nelle pagine interne, Sezioni.
+   Si chiude ripremendo il pallino, cliccando altrove, con Esc o aprendo l'altro. */
 
 (function () {
   var links = window.TFS_CONFIG.links;
@@ -19,5 +21,32 @@
         e.preventDefault();
       });
     }
+  });
+
+  var base = window.TFS_BASE || "";
+  var pages = window.TFS_CONFIG.pages;
+  Array.prototype.forEach.call(document.querySelectorAll(".sections__item"), function (a) {
+    var path = pages[a.getAttribute("data-page")];
+    // la sezione in cui ci si trova resta accesa e non porta da nessuna parte
+    if (window.location.pathname.indexOf("/" + path) >= 0) a.setAttribute("aria-current", "page");
+    else a.href = base + path;
+  });
+
+  var heads = ["social", "sections"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function show(head, open) { head.setAttribute("aria-expanded", open ? "true" : "false"); }
+  function closeAll(but) { heads.forEach(function (h) { if (h !== but) show(h, false); }); }
+
+  heads.forEach(function (head) {
+    head.addEventListener("click", function () {
+      var open = head.getAttribute("aria-expanded") !== "true";
+      closeAll(head);
+      show(head, open);
+    });
+  });
+  document.addEventListener("pointerdown", function (e) {
+    if (!e.target.closest(".round-link--social, .round-link--petal, .round-link--sections, .sections")) closeAll();
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAll();
   });
 })();

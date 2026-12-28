@@ -1,4 +1,4 @@
-/* Pallini in basso: Discord, YouTube, Twitch, Coffee e Home/Avviso a sinistra; scorciatoie, Info, Steam e Timeline a destra.
+/* Pallini in basso: Discord, Video (YouTube e Twitch), Coffee, Sezioni (nella home: esperienza) e Home/Avviso a sinistra; scorciatoie, Info, Steam e Timeline a destra.
    Misure a 1920 di larghezza: pallino 50x50 px, distanza dal basso 30 px, dai bordi laterali 50 px,
    50 px tra un pallino e l'altro. Tutto è in vw, quindi scala con la risoluzione. */
 
@@ -26,16 +26,95 @@
   left: 2.60417vw; /* 50 px dal bordo */
 }
 
-.round-link--youtube {
+.round-link--social {
   left: 7.8125vw; /* 150 px: 50 px dopo Discord */
-}
-
-.round-link--twitch {
-  left: 13.02083vw; /* 250 px: 50 px dopo YouTube */
+  padding: 0;
 }
 
 .round-link--coffee {
-  left: 18.22917vw; /* 350 px: 50 px dopo Twitch */
+  left: 13.02083vw; /* 250 px: 50 px dopo Video */
+}
+
+/* YouTube e Twitch: petali del pallino Video, a 15 px di nero dal pallino e tra loro (centri a 65 px, a 60 gradi) */
+.round-link.round-link--petal {
+  bottom: 4.49583vw;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(1.5vw);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s, color 0.25s ease, border-color 0.25s ease;
+}
+
+.round-link.round-link--youtube { left: 6.11979vw; }
+.round-link.round-link--twitch { left: 9.50521vw; }
+
+.round-link--social[aria-expanded="true"] ~ .round-link.round-link--petal {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Sezioni (pagine interne): il pallino e il suo elenco, 250 px, voci alte 50 con 15 px di nero tra loro */
+.round-link--sections {
+  left: 18.22917vw; /* 350 px: 50 px dopo Ko-fi */
+  padding: 0;
+}
+
+.sections {
+  position: fixed;
+  left: 13.02083vw; /* 250 px: centrato sul pallino */
+  bottom: 4.94792vw; /* 95 px: 15 sopra il pallino */
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  gap: 0.78125vw; /* 15 px */
+  width: 13.02083vw; /* 250 px */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.78125vw);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.round-link--sections[aria-expanded="true"] ~ .sections {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+
+.sections__item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.60417vw; /* 50 px */
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-size: 0.78125vw; /* 15 px */
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: rgba(var(--t-text-rgb), 0.6); /* spente: accesa resta solo la sezione in cui ci si trova */
+  background: #000;
+  border: 2px solid rgba(var(--t-main-rgb), 0.35);
+  box-shadow: 0 0 0.78125vw #000;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.sections__item[href]:hover,
+.sections__item:focus-visible,
+.sections__item[aria-current] {
+  color: var(--t-bright);
+  border-color: var(--t-light);
+  outline: none;
+}
+
+.is-mobile .sections {
+  display: none;
 }
 
 /* In basso a destra: Timeline (pulsante allungato 150x50, a 50 px dal bordo) e Steam (pallino, a sinistra di Timeline), 50 px tra loro */

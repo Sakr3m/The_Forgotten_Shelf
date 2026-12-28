@@ -267,10 +267,9 @@ body:lang(ko) .legend-tip {
   font-weight: 600;
 }
 
-/* Pallino solo della home: sopra Discord, con 50 px di nero tra i due */
+/* Pallino solo della home, tra Ko-fi e Avviso (nelle altre pagine lì sta il pallino Sezioni) */
 .round-link.round-link--mode {
-  left: 2.60417vw; /* 50 px, in colonna con Discord */
-  bottom: 6.77083vw; /* 130 px: 30 (Discord) + 50 (pallino) + 50 */
+  left: 18.22917vw; /* 350 px: 50 px dopo Ko-fi */
   padding: 0;
 }
 

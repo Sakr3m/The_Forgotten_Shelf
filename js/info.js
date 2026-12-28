@@ -23,6 +23,8 @@
     [".music", "music"],
     [".lang", "lang"],
     ["#discord", "discord"],
+    ["#social", "social"],
+    ["#sections", "sections"],
     ["#youtube", "youtube"],
     ["#twitch", "twitch"],
     ["#keys", "keys"],

@@ -15,7 +15,7 @@
   var SHELL_ZONES = [
     ".lang",
     ".music",
-    ".round-link--discord, .round-link--youtube, .round-link--twitch, .round-link--coffee, .round-link--home",
+    ".round-link--discord, .round-link--social, .round-link--youtube, .round-link--twitch, .round-link--coffee, .round-link--sections, .sections, .round-link--home",
     ".round-link--keys, .round-link--info, .round-link--steam, .round-link--timeline",
     ".site-footer"
   ];

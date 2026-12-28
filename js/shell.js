@@ -25,19 +25,25 @@
     '</div>'
   ].join("\n");
 
-  // Pallini Discord, YouTube, Twitch e Coffee: i link arrivano da js/config.js (links.discord, links.twitch, links.coffee)
+  // Pallini Discord, YouTube e Twitch (insieme) e Coffee: i link arrivano da js/config.js (links.discord, links.twitch, links.coffee)
   var round = [
     '<a class="round-link round-link--discord" id="discord" href="#" data-link="discord" aria-label="Discord">',
     '<svg class="round-link__icon round-link__icon--solid" viewBox="0 0 24 24" aria-hidden="true">',
     '<path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>',
     '</svg>',
     '</a>',
-    '<a class="round-link round-link--youtube" id="youtube" href="#" data-link="youtube" aria-label="YouTube">',
+    // YouTube e Twitch stanno in un pallino solo: premendolo si aprono sopra (js/round-links.js)
+    '<button class="round-link round-link--social" id="social" type="button" aria-expanded="false" aria-label="YouTube, Twitch">',
+    '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true">',
+    '<circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
+    '</svg>',
+    '</button>',
+    '<a class="round-link round-link--petal round-link--youtube" id="youtube" href="#" data-link="youtube" aria-label="YouTube">',
     '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true">',
     '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9l5 3-5 3z"/>',
     '</svg>',
     '</a>',
-    '<a class="round-link round-link--twitch" id="twitch" href="#" data-link="twitch" aria-label="Twitch">',
+    '<a class="round-link round-link--petal round-link--twitch" id="twitch" href="#" data-link="twitch" aria-label="Twitch">',
     '<svg class="round-link__icon round-link__icon--solid" viewBox="0 0 24 24" aria-hidden="true">',
     '<path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.43l-3 3v-3H6.857V1.714h13.714z"/>',
     '</svg>',
@@ -90,8 +96,19 @@
   // A destra di Ko-fi: nelle pagine interne il pallino Home, che porta alla schermata iniziale (index.html).
   // Nella schermata iniziale, al suo posto, il pallino Avviso: la campanella sfuma di continuo in una fiamma (css/round-links.css).
   // Il click apre la finestra Avviso (js/notice.js).
+  // Solo nelle pagine interne, tra Ko-fi e Home: il pallino delle Sezioni, con l'elenco per passare da una all'altra.
+  var sections = [
+    '<button class="round-link round-link--sections" id="sections" type="button" aria-expanded="false" aria-controls="sections-list" data-i18n-label="sections.label">',
+    '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M4.5 20.5V6h3.5v14.5M8 20.5v-17h3.5v17M13.5 20.5L13 7l3.6-.5 2 14"/></svg>',
+    '</button>',
+    '<nav class="sections" id="sections-list" data-i18n-label="sections.label">',
+    [["racconti", "menu.shortStories"], ["libri", "menu.books"], ["generatoremappe", "menu.mapGenerator"], ["agenda", "menu.agenda"], ["schemi", "menu.conceptMaps"], ["impaginatoremanga", "menu.mangaLayout"]]
+      .map(function (s) { return '<a class="sections__item" data-page="' + s[0] + '" data-i18n="' + s[1] + '"></a>'; }).join(""),
+    '</nav>'
+  ].join("\n");
+
   var homeLink = isPage
-    ? '<a class="round-link round-link--home" id="home-link" href="' + base + 'index.html" data-i18n-label="home.label"><svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg></a>'
+    ? sections + '<a class="round-link round-link--home" id="home-link" href="' + base + 'index.html" data-i18n-label="home.label"><svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5.5h4V20"/></svg></a>'
     : [
       '<a class="round-link round-link--notice" id="notice" role="button" tabindex="0" data-i18n-label="notice.label">',
       '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true">',
