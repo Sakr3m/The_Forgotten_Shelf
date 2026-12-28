@@ -77,7 +77,7 @@
   // Selettore lingua, lettore, pallini e barra stanno fuori da #home, quindi i loro click non entrano qui
   home.addEventListener("click", function () { enter(false); });
   document.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.key !== "Enter") return;
     // Tasti premuti su un pulsante, link, barra o cursore (selettore lingua, lettore, pallini, barra Muro dei Desideri)
     // servono a quel comando e non fanno entrare nel menu
     if (e.target.closest && e.target.closest(".lang, .music, .round-link, .wall, button, a, input, select, textarea, [role=slider]")) return;

@@ -23,7 +23,7 @@
   // strumenti: select (vignette e balloon), pan (solo immagini), shape, cut, draw, image (carica nelle vignette vuote)
   var tool = "select", form = "free", sel = null, drag = null, undo = [], redo = [], penSeen = 0;
   var fingers = {}, pinch = null, reach = 28; // dita appoggiate, ingrandimento a due dita, quanto vicino bisogna toccare una maniglia
-  var space = false, over = false; // barra spaziatrice giù, mouse sulla tela
+  var held = false; // Ctrl (Cmd) giù: la mano
   var brush = "pencil", ink = "#000000";
   var F = window.TFS_MANGA_FONTS, lastFont = { comic: "comic", story: "story", action: "action" }, fontAsked = null;
   var SIZE = { pencil: 1, pen: 0.8, ink: 1.2, brush: 2.5, marker: 4, tone: 8, white: 2.5 };
@@ -214,7 +214,7 @@
   var listeners = [];
   function sync() {
     if (!project) return;
-    canvas.setAttribute("data-tool", editing() ? (tool === "move" || space ? "pan" : tool) : "view");
+    canvas.setAttribute("data-tool", editing() ? (tool === "move" || held ? "pan" : tool) : "view");
     document.getElementById("im-zoomfit").disabled = V.zoom() <= 1;
     each("button[data-tool]", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === tool); });
     each("[data-shape]", function (b) { b.setAttribute("aria-checked", b.getAttribute("data-shape") === form); });
@@ -263,7 +263,7 @@
       function flip(q) { return [w - q[0], q[1]]; }
       pg.panels.forEach(function (p) {
         p.pts = p.pts.map(flip).reverse();
-        if (p.img) p.img.x = w - p.img.x;
+        if (p.img) { p.img.x = w - p.img.x; if (p.img.r) p.img.r = -p.img.r; }
         if (p.fx) { p.fx.x = w - p.fx.x; p.fx.a = (540 - p.fx.a) % 360; }
       });
       pg.balloons.forEach(function (b) { b.x = w - b.x; if (b.tail) b.tail = flip(b.tail); if (b.tails) b.tails = b.tails.map(flip); if (b.r) b.r = -b.r; });
@@ -450,7 +450,7 @@
       }
     }
     if (drag || pinch) return;
-    if ((tool === "move" || space) && e.button < 2) { // si sposta il foglio
+    if ((tool === "move" || (e.button === 0 && (e.ctrlKey || e.metaKey))) && e.button < 2) { // si sposta il foglio
       e.preventDefault();
      
       closeText();
@@ -707,16 +707,10 @@
     V.reset();
     sync(); fit();
   });
-  canvas.addEventListener("pointerenter", function () { over = true; });
-  canvas.addEventListener("pointerleave", function () { over = false; });
-  // tenendo la barra spaziatrice, con il mouse sul foglio ingrandito, si trascina il foglio
-  document.addEventListener("keyup", function (e) {
-    if (e.key !== " " || !space) return;
-    e.preventDefault();
-    space = false;
-    sync();
-  });
-  window.addEventListener("blur", function () { if (space) { space = false; sync(); } });
+  // tenendo Ctrl (Cmd) il mouse diventa la mano che trascina il foglio
+  function handy(on) { if (project && held !== on) { held = on; sync(); } }
+  document.addEventListener("keyup", function (e) { if (!e.ctrlKey && !e.metaKey) handy(false); });
+  window.addEventListener("blur", function () { handy(false); });
 
   // ---------- comandi ----------
   var ask = document.getElementById("im-ask"), answer = null;
@@ -824,7 +818,7 @@
     reset();
    
     V.reset();
-    space = false;
+    held = false;
     tool = "select";
     sync();
     fit();
@@ -904,28 +898,84 @@
       document.getElementById("im-redo").click();
     }
     if (!editing()) return;
-    // una lettera per strumento, come nelle Mappe; 0, + e - per il foglio
-    if (!e.ctrlKey && !e.metaKey && !e.altKey && ask.hidden && !(e.target.closest && e.target.closest("input:not([type=range]), textarea, .lang, .music, .wall"))) {
-      var pick = { v: '[data-tool="select"]', n: '[data-tool="shape"]', t: '[data-tool="cut"]', i: '[data-tool="image"]', m: '[data-tool="pan"]',
-        d: '[data-tool="draw"]', b: "#im-o-balloon", h: '[data-tool="move"]', "0": "#im-zoomfit" }[k];
-      if (pick) { e.preventDefault(); page.querySelector(".im__col " + pick).click(); return; }
-      if (k === "+" || k === "-") { e.preventDefault(); if (project) zoomSheet(k === "+" ? 1.4 : 1 / 1.4); return; }
-    }
-    if (e.key === " " && over && V.zoom() > 1) {
-      e.preventDefault();
-      if (!space) { space = true; sync(); }
-    }
+    if (e.key === "Control" || e.key === "Meta") handy(true);
+    // i tasti che agiscono sul foglio e su ciò che è scelto: non mentre si scrive, si legge l'anteprima o c'è una domanda
+    var busy = !ask.hidden || document.querySelector("#im-book:not([hidden])") ||
+      (e.target.closest && e.target.closest("input:not([type=range]), textarea, select, .lang, .music, .wall"));
+    if (!busy && shortcut(e, k)) { e.preventDefault(); return; }
     if (e.key === "PageUp" || e.key === "PageDown") {
       e.preventDefault();
       document.getElementById(e.key === "PageUp" ? "im-page-prev" : "im-page-next").click();
     }
-    if (e.key === "Delete") document.getElementById("im-delete").click();
+    if ((e.key === "Delete" || e.key === "Backspace") && !busy) { e.preventDefault(); document.getElementById("im-delete").click(); }
     if ((e.ctrlKey || e.metaKey) && (k === "c" || k === "v")) {
       e.preventDefault();
       if (k === "c") copy(); else paste();
     }
   });
   document.addEventListener("tfs:lang", function () { window.setTimeout(sync, 0); });
+
+  // l'immagine scelta con "Seleziona e sposta immagine"
+  function picture() { return tool === "pan" && sel && sel.panel && sel.panel.img; }
+  function done() { save(); sync(); redraw(); }
+  // frecce: sposta di poco (Maiusc: di più) l'immagine, il balloon o la vignetta scelta
+  function nudge(dx, dy) {
+    var img = picture(), b = sel.balloon, q = sel.panel;
+    if (img) { img.x += dx; img.y += dy; }
+    else if (b) {
+      b.x += dx; b.y += dy;
+      if (b.tail) b.tail = [b.tail[0] + dx, b.tail[1] + dy];
+      if (b.tails) b.tails = b.tails.map(function (c) { return [c[0] + dx, c[1] + dy]; });
+    } else {
+      q.pts = q.pts.map(function (c) { return [c[0] + dx, c[1] + dy]; });
+      if (q.img) { q.img.x += dx; q.img.y += dy; }
+      if (q.fx) { q.fx.x += dx; q.fx.y += dy; }
+      cur().custom = true;
+    }
+  }
+  // + e -: l'immagine o il balloon scelto; se non c'è, il foglio
+  function bigger(k) {
+    var img = picture(), b = sel && sel.balloon;
+    if (!img && !b) return zoomSheet(k > 1 ? 1.4 : 1 / 1.4);
+    snapshot();
+    if (img) img.s = Math.max(0.05, Math.min(10, img.s * k));
+    else {
+      b.w = Math.max(80, Math.round(b.w * k));
+      b.h = Math.max(50, Math.round(b.h * k));
+      b.size = Math.max(16, Math.min(160, Math.round(b.size * k)));
+    }
+    done();
+  }
+  // Ctrl+R e Maiusc+R: il balloon o l'immagine scelta, a passi di 15 gradi
+  function rotate(step) {
+    var o = sel && (sel.balloon || picture());
+    if (!o) return;
+    snapshot();
+    o.r = ((o.r || 0) + step + 540) % 360 - 180;
+    done();
+  }
+  function shortcut(e, k) {
+    var ctrl = e.ctrlKey || e.metaKey;
+    if (e.altKey) return false;
+    if (!ctrl && (e.key === "+" || e.key === "=" || e.key === "-")) { if (!drag) bigger(e.key === "-" ? 1 / 1.1 : 1.1); return true; }
+    if (k === "r" && (ctrl ? !e.shiftKey : e.shiftKey)) { rotate(ctrl ? 15 : -15); return true; }
+    if (ctrl && k === "s") {
+      if (picture()) { snapshot(); if (sel.panel.img.flip) delete sel.panel.img.flip; else sel.panel.img.flip = true; done(); }
+      else if (cur().panels.length || cur().balloons.length || cur().strokes.length) { reset(); mirrorPage(); }
+      return true;
+    }
+    if (ctrl && k === "d") {
+      if (sel && (sel.balloon || tool === "select")) { var kept = clip; copy(); paste(); clip = kept; sync(); }
+      return true;
+    }
+    var step = e.shiftKey ? 25 : 5;
+    var d = !ctrl && { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (!d || !sel || e.target.type === "range" || !(sel.balloon || picture() || tool === "select")) return false;
+    if (!e.repeat) snapshot();
+    nudge(d[0], d[1]);
+    done();
+    return true;
+  }
 
   // ---------- avvio ----------
   function load() {

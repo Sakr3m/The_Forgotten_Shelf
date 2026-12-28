@@ -12,31 +12,30 @@ window.TFS_KEYS = {
       ["{shift}+Z", "keys.redo"],
       ["{ctrl}+C", "mm.copy"],
       ["{ctrl}+V", "mm.paste"],
-      ["{del}", "keys.del"],
+      ["{del} | Backspace", "keys.del"],
       ["{pgup} | {pgdn}", "keys.mmPages"],
       ["← | →", "keys.mmFlip"]
-    ]],
-    ["keys.gMouse", [
-      ["{wheel}", "keys.mmZoom"],
-      ["{space}+{drag}", "keys.mmPan"]
     ]],
     ["keys.gPlayer", [
       ["← | →", "keys.seek"],
       ["{home} | {end}", "keys.ends"]
     ]]
   ], [
-    ["keys.mmTools", [
-      ["V", "mm.movePanel"],
-      ["N", "mm.drawPanel"],
-      ["T", "mm.cut"],
-      ["I", "mm.imageMode"],
-      ["M", "mm.moveImage"],
-      ["D", "mm.drawMode"],
-      ["B", "mm.balloons"],
-      ["H", "mg.move"],
-      ["0", "mm.zoomFit"],
-      ["+", "mm.zoomIn"],
-      ["−", "mm.zoomOut"]
+    ["keys.gMouse", [
+      ["{wheel}", "keys.mmZoom"],
+      ["+ | −", "keys.mmZoomKeys"],
+      ["{ctrl}+{drag}", "keys.mmPan"],
+      ["{ctrl}+{wheel}", "keys.mmBar1"],
+      ["{shift}+{wheel}", "mm.border"]
+    ]],
+    ["keys.gSelect", [
+      ["← ↑ ↓ →", "keys.move"],
+      ["{shift}+← ↑ ↓ →", "keys.moveFast"],
+      ["+ | −", "keys.bigger"],
+      ["{ctrl}+R", "keys.turn"],
+      ["{shift}+R", "keys.turnBack"],
+      ["{ctrl}+S", "keys.mirror"],
+      ["{ctrl}+D", "keys.dup"]
     ]]
   ]]
 };

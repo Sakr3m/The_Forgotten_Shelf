@@ -454,6 +454,7 @@
     function photo(p, im) {
       g.save();
       g.translate(p.img.x, p.img.y);
+      if (p.img.r) g.rotate(p.img.r * Math.PI / 180);
       g.scale(p.img.flip ? -p.img.s : p.img.s, p.img.s);
       var src = p.img.mode ? P.photo(im, p.img.id, p.img.mode, p.img.s) : im;
       g.drawImage(src, -im.naturalWidth / 2, -im.naturalHeight / 2);

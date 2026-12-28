@@ -16,7 +16,7 @@
 
   page.addEventListener("click", ask);
   document.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.key !== "Enter") return;
     if (e.target.closest && e.target.closest(".lang, .music, .round-link, button, a, input, [role=slider]")) return;
     if (page.classList.contains("is-entered")) return;
     e.preventDefault();

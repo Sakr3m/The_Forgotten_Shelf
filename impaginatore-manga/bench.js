@@ -154,6 +154,26 @@
     input.addEventListener("change", function () { recorded = false; });
   });
 
+  // la rotellina muove le barre della scheda, come nel Generatore di mappe: Ctrl (Cmd) la prima, Maiusc la seconda
+  var WHEEL = { space: ["im-s-gap", "im-s-bw"], draw: ["im-width"] };
+  var turned = 0;
+  window.addEventListener("wheel", function (e) {
+    var ctrl = e.ctrlKey || e.metaKey;
+    if (!ED.project() || !ED.editing() || !(ctrl || e.shiftKey)) return;
+    var bars = WHEEL[context()], bar = bars && el(bars[ctrl ? 0 : 1]);
+    if (!bar || document.querySelector("#im-book:not([hidden]), #im-ask:not([hidden])")) return;
+    e.preventDefault(); // niente zoom del foglio o del browser
+    e.stopPropagation();
+    turned += (e.deltaY || e.deltaX) * (e.deltaMode ? 40 : 1); // con Maiusc certi browser passano lo scatto su X
+    if (Math.abs(turned) < 40) return; // i trackpad mandano tanti scatti piccoli
+    var next = Math.max(+bar.min, Math.min(+bar.max, +bar.value + (turned < 0 ? 1 : -1)));
+    turned = 0;
+    if (next === +bar.value) return;
+    bar.value = String(next);
+    bar.dispatchEvent(new Event("input", { bubbles: true }));
+    bar.dispatchEvent(new Event("change", { bubbles: true }));
+  }, { passive: false, capture: true });
+
   // ---------- aggiornamento ----------
   function name(row, b) {
     var line = row.nextElementSibling;

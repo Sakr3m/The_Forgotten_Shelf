@@ -19,6 +19,6 @@
     if (!e.target.closest(".lang, .music, .round-link, .wall, button, a, input")) enter();
   });
   document.addEventListener("keydown", function (e) {
-    if ((e.key === "Enter" || e.key === " ") && !e.target.closest("button, a, input, textarea")) enter();
+    if (e.key === "Enter" && !e.target.closest("button, a, input, textarea")) enter();
   });
 })();

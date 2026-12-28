@@ -42,6 +42,7 @@
             out.img = { id: p.img.id, x: num(p.img.x), y: num(p.img.y), s: num(p.img.s), flip: !!p.img.flip };
             if (P.PHOTO.indexOf(p.img.mode) >= 0) out.img.mode = p.img.mode;
             if (p.img.out) out.img.out = true;
+            if (p.img.r) out.img.r = num(p.img.r);
           }
           if (p.bleed) out.bleed = true;
           if (p.nb) out.nb = true;

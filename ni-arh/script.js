@@ -33,7 +33,7 @@ page.addEventListener("click", function () { enter(false); });
 var KEEP_OWN_KEYS = ".lang, .music, .round-link, .wall, button, a, input, select, textarea, [role=slider]";
 
 document.addEventListener("keydown", function (e) {
-  if (e.key !== "Enter" && e.key !== " ") return;
+  if (e.key !== "Enter") return;
   if (e.target.closest && e.target.closest(KEEP_OWN_KEYS)) return;
   e.preventDefault();
   enter(true);
