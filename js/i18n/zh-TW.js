@@ -438,7 +438,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "mm.tpl.opening": "開場",
   "mm.tpl.climax": "高潮大格",
   "mm.tpl.slant": "斜格",
-  "mm.movePanel": "移動分格",
+  "mm.movePanel": "選取並移動分格",
   "mm.moveImage": "移動圖片",
   "mm.drawPanel": "繪製分格",
   "mm.panel": "分格",

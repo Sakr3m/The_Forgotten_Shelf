@@ -438,7 +438,7 @@ window.TFS_I18N.strings["ru"] = {
   "mm.tpl.opening": "Вступление",
   "mm.tpl.climax": "Финал крупно",
   "mm.tpl.slant": "Наклонная",
-  "mm.movePanel": "Двигать кадр",
+  "mm.movePanel": "Выбрать и двигать кадр",
   "mm.moveImage": "Двигать картинку",
   "mm.drawPanel": "Нарисовать кадр",
   "mm.panel": "Кадр",

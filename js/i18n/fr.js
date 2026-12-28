@@ -438,7 +438,7 @@ window.TFS_I18N.strings["fr"] = {
   "mm.tpl.opening": "Ouverture",
   "mm.tpl.climax": "Grand final",
   "mm.tpl.slant": "Inclinée",
-  "mm.movePanel": "Déplacer la case",
+  "mm.movePanel": "Sélectionner et déplacer la case",
   "mm.moveImage": "Déplacer l’image",
   "mm.drawPanel": "Dessiner une case",
   "mm.panel": "Case",

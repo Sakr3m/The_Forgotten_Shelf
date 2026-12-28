@@ -438,7 +438,7 @@ window.TFS_I18N.strings["de"] = {
   "mm.tpl.opening": "Auftakt",
   "mm.tpl.climax": "Großes Finale",
   "mm.tpl.slant": "Schräg",
-  "mm.movePanel": "Panel verschieben",
+  "mm.movePanel": "Panel auswählen und verschieben",
   "mm.moveImage": "Bild verschieben",
   "mm.drawPanel": "Panel zeichnen",
   "mm.panel": "Panel",

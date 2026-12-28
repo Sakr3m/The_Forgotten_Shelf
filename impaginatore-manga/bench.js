@@ -159,6 +159,8 @@
     if (!ED.project()) return;
     var now = context();
     all(".im__ctx").forEach(function (c) { c.hidden = c.getAttribute("data-ctx") !== now; });
+    // copia, incolla ed elimina stanno con Seleziona e sposta vignetta, qualunque cosa sia scelta (non nei pannelli aperti a mano)
+    page.querySelector(".im__clip").hidden = !(ED.tool() === "select" && !forced);
     all("[data-open]").forEach(function (b) { b.setAttribute("aria-pressed", forced === b.getAttribute("data-open")); });
     all("[data-act]").forEach(function (b) {
       var c = parts(b);

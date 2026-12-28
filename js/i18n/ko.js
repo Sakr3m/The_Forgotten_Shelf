@@ -438,7 +438,7 @@ window.TFS_I18N.strings["ko"] = {
   "mm.tpl.opening": "도입",
   "mm.tpl.climax": "대단원",
   "mm.tpl.slant": "사선",
-  "mm.movePanel": "칸 이동",
+  "mm.movePanel": "칸 선택 및 이동",
   "mm.moveImage": "이미지 이동",
   "mm.drawPanel": "칸 그리기",
   "mm.panel": "칸",

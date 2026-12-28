@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="../css/keys.css?v=20261231fluida">
   <link rel="stylesheet" href="style.css?v=20261231file5">
   <link rel="stylesheet" href="../css/size-bar.css?v=20261231invio2">
-  <link rel="stylesheet" href="bench.css?v=20261231file5">
+  <link rel="stylesheet" href="bench.css?v=20261231file6">
 </head>
 <body data-shell="game" data-theme="pure">
   <script src="../js/shell.js?v=20261231cartello"></script>
@@ -185,10 +185,14 @@
       <div class="im__sep" aria-hidden="true"></div>
       <div class="im__group">
         <div class="im__row">
-          <button class="im__pal" type="button" data-act="copy" data-i18n-label="mm.copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button>
-          <button class="im__pal" type="button" data-act="paste" data-i18n-label="mm.paste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM9 13h6M9 17h6"/></svg></button>
-          <button class="im__pal" type="button" id="im-delete" data-i18n-label="mm.delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+          <button class="im__pal" type="button" id="im-overview" data-i18n-label="mm.overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h5v7H3zM10 4h5v7h-5zM17 4h4v7h-4zM3 13h5v7H3zM10 13h5v7h-5z"/></svg></button>
+          <button class="im__pal" type="button" id="im-preview" data-i18n-label="mm.preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 1-3-2-6-2-9-1zM12 5v15"/></svg></button>
         </div>
+        <p class="im__name" aria-hidden="true"></p>
+      </div>
+      <div class="im__sep" aria-hidden="true"></div>
+      <div class="im__group">
+        <div id="im-pager" class="im__pager"><button class="im__pal" type="button" id="im-page-prev" data-i18n-label="mm.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p class="im__count" id="im-pager-n"></p><button class="im__pal" type="button" id="im-page-next" data-i18n-label="mm.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
       <div class="im__sep" aria-hidden="true"></div>
@@ -198,19 +202,6 @@
           <button class="im__pal" type="button" id="im-o-layers" data-open="layers" aria-pressed="false" data-i18n-label="mm.layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg></button>
           <button class="im__pal" type="button" id="im-reset" data-i18n-label="mm.reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.500-5.400M7 3v4h4"/></svg></button>
         </div>
-        <p class="im__name" aria-hidden="true"></p>
-      </div>
-      <div class="im__sep" aria-hidden="true"></div>
-      <div class="im__group">
-        <div class="im__row">
-          <button class="im__pal" type="button" id="im-overview" data-i18n-label="mm.overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h5v7H3zM10 4h5v7h-5zM17 4h4v7h-4zM3 13h5v7H3zM10 13h5v7h-5z"/></svg></button>
-          <button class="im__pal" type="button" id="im-preview" data-i18n-label="mm.preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 1-3-2-6-2-9-1zM12 5v15"/></svg></button>
-        </div>
-        <p class="im__name" aria-hidden="true"></p>
-      </div>
-      <div class="im__sep" aria-hidden="true"></div>
-      <div class="im__group">
-        <div id="im-pager" class="im__pager"><button class="im__pal" type="button" id="im-page-prev" data-i18n-label="mm.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p class="im__count" id="im-pager-n"></p><button class="im__pal" type="button" id="im-page-next" data-i18n-label="mm.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <p class="im__name" aria-hidden="true"></p>
       </div>
       <div class="im__sep" aria-hidden="true"></div>
@@ -317,6 +308,16 @@
         <p class="im__name" aria-hidden="true"></p>
       </div>
       </div>
+      <!-- Seleziona e sposta vignetta: sotto le scelte, divisi da una riga, copia, incolla ed elimina -->
+      <div class="im__clip" hidden>
+      <div class="im__sep" aria-hidden="true"></div>
+      <div class="im__group">
+        <div class="im__row"><button class="im__pal" type="button" data-act="copy" data-i18n-label="mm.copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button><button class="im__pal" type="button" data-act="paste" data-i18n-label="mm.paste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM9 13h6M9 17h6"/></svg></button></div>
+        <p class="im__name" aria-hidden="true"></p>
+        <div class="im__row"><button class="im__pal" type="button" id="im-delete" data-i18n-label="mm.delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></div>
+        <p class="im__name" aria-hidden="true"></p>
+      </div>
+      </div>
       </div>
       <div class="im__group im__bottom">
         <div class="im__sep" aria-hidden="true"></div>
@@ -352,7 +353,7 @@
 
   <script src="../js/fonts.js?v=20261231invio2"></script>
   <script src="../js/transition.js?v=20261231invio2"></script>
-  <script src="../js/i18n.js?v=20261231file5"></script>
+  <script src="../js/i18n.js?v=20261231file6"></script>
   <script src="../js/lang.js?v=20261231invio2"></script>
   <script src="../js/config.js?v=20261231orme"></script>
   <script src="../js/device.js?v=20261231invio2"></script>
@@ -374,7 +375,7 @@
   <script src="zip.js?v=20261231invio2"></script>
   <script src="../js/pdf.js?v=20261231invio2"></script>
   <script src="download.js?v=20261231invio2"></script>
-  <script src="bench.js?v=20261231manga"></script>
+  <script src="bench.js?v=20261231file6"></script>
   <script src="overview.js?v=20261231invio2"></script>
   <script src="intro.js?v=20261231invio2"></script>
   <script src="info-tips.js?v=20261231file5"></script>

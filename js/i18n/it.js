@@ -439,7 +439,7 @@ window.TFS_I18N.strings["it"] = {
   "mm.tpl.opening": "Apertura",
   "mm.tpl.climax": "Gran finale",
   "mm.tpl.slant": "Inclinata",
-  "mm.movePanel": "Sposta vignetta",
+  "mm.movePanel": "Seleziona e sposta vignetta",
   "mm.moveImage": "Sposta immagine",
   "mm.drawPanel": "Disegna vignetta",
   "mm.panel": "Vignetta",

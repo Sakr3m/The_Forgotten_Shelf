@@ -439,7 +439,7 @@ window.TFS_I18N.strings["en-US"] = {
   "mm.tpl.opening": "Opening",
   "mm.tpl.climax": "Big finale",
   "mm.tpl.slant": "Slanted",
-  "mm.movePanel": "Move panel",
+  "mm.movePanel": "Select and move panel",
   "mm.moveImage": "Move image",
   "mm.drawPanel": "Draw panel",
   "mm.panel": "Panel",

@@ -438,7 +438,7 @@ window.TFS_I18N.strings["pl"] = {
   "mm.tpl.opening": "Otwarcie",
   "mm.tpl.climax": "Wielki finał",
   "mm.tpl.slant": "Skośna",
-  "mm.movePanel": "Przesuń kadr",
+  "mm.movePanel": "Zaznacz i przesuń kadr",
   "mm.moveImage": "Przesuń obraz",
   "mm.drawPanel": "Narysuj kadr",
   "mm.panel": "Kadr",

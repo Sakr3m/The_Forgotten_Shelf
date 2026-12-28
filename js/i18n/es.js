@@ -438,7 +438,7 @@ window.TFS_I18N.strings["es"] = {
   "mm.tpl.opening": "Apertura",
   "mm.tpl.climax": "Gran final",
   "mm.tpl.slant": "Inclinada",
-  "mm.movePanel": "Mover viñeta",
+  "mm.movePanel": "Seleccionar y mover viñeta",
   "mm.moveImage": "Mover imagen",
   "mm.drawPanel": "Dibujar viñeta",
   "mm.panel": "Viñeta",

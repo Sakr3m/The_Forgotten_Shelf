@@ -438,7 +438,7 @@ window.TFS_I18N.strings["ja"] = {
   "mm.tpl.opening": "導入",
   "mm.tpl.climax": "大ゴマの見せ場",
   "mm.tpl.slant": "斜めコマ",
-  "mm.movePanel": "コマを移動",
+  "mm.movePanel": "コマを選択・移動",
   "mm.moveImage": "画像を移動",
   "mm.drawPanel": "コマを描く",
   "mm.panel": "コマ",

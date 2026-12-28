@@ -438,7 +438,7 @@ window.TFS_I18N.strings["tr"] = {
   "mm.tpl.opening": "Açılış",
   "mm.tpl.climax": "Büyük final",
   "mm.tpl.slant": "Eğik",
-  "mm.movePanel": "Kareyi taşı",
+  "mm.movePanel": "Kare seç ve taşı",
   "mm.moveImage": "Görseli taşı",
   "mm.drawPanel": "Kare çiz",
   "mm.panel": "Kare",
