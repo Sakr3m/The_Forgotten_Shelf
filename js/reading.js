@@ -283,6 +283,30 @@
       if (b) setZoom(b.getAttribute("data-zoom"), true);
     });
     if (sideBtn) sideBtn.addEventListener("click", swapSides);
+
+    // Ctrl da solo (su Mac anche Cmd) accende e spegne la lettura tranquilla. Vale al rilascio, così non scatta
+    // con le combinazioni (Ctrl+C, Ctrl+rotella, AltGr...)
+    if (o.ctrl) {
+      var ctrlAlone = false;
+      var isCtrl = function (e) { return e.key === "Control" || (e.key === "Meta" && /Mac/.test(navigator.platform)); };
+      document.addEventListener("keydown", function (e) {
+        if (!isCtrl(e)) ctrlAlone = false;
+        else if (!e.repeat) ctrlAlone = true;
+      }, true);
+      ["pointerdown", "wheel"].forEach(function (type) {
+        document.addEventListener(type, function () { ctrlAlone = false; }, { capture: true, passive: true });
+      });
+      window.addEventListener("blur", function () { ctrlAlone = false; });
+      document.addEventListener("keyup", function (e) {
+        if (!isCtrl(e) || !ctrlAlone) return;
+        ctrlAlone = false;
+        if (!o.entered() || document.querySelector("dialog[open]")) return;
+        quiet = !(quiet && !relaxed); // con la vista normale dopo un clic sul vuoto, Ctrl torna in lettura
+        relaxed = false;
+        remember(key("quiet"), quiet ? "1" : "0");
+        applyQuiet();
+      }, true);
+    }
     [quietBtn, fan, sideBtn].forEach(function (el) {
       if (!el) return;
       ["pointerenter", "pointerleave", "focusin", "focusout"].forEach(function (type) {

@@ -240,7 +240,7 @@
   /* ---------- tasti e mouse ---------- */
 
   function keys(e) {
-    var pick = (e.ctrlKey || e.metaKey) && !e.altKey;
+    var pick = e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey;
     // il pulsante di pagina appena premuto, con un tasto, si incornicerebbe: sembra la pagina intera evidenziata
     if (zoomed() && pick && book.contains(document.activeElement)) document.activeElement.blur();
     book.classList.toggle("is-marking", zoomed() && (pick || !!mark));
@@ -253,7 +253,7 @@
     swallow = false;
     if (e.button !== 0 || e.target.closest(".bk__tool")) return;
     if (book.classList.contains("is-marked")) clear();
-    var pick = (e.ctrlKey || e.metaKey) && !e.altKey;
+    var pick = e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey;
     if (!zoomed() || (!pick && !moving)) return;
     e.preventDefault();
     swallow = true;
@@ -270,7 +270,7 @@
     if (mark.anchor) choose(mark.anchor);
   });
   // anche il mouse "vecchio stile" non deve selezionare per conto suo
-  book.addEventListener("mousedown", function (e) { if (zoomed() && (e.ctrlKey || e.metaKey)) e.preventDefault(); });
+  book.addEventListener("mousedown", function (e) { if (zoomed() && e.shiftKey) e.preventDefault(); });
   window.addEventListener("pointermove", function (e) {
     if (drag) {
       want = clamp(drag.start + e.clientX - drag.from) / unit();
@@ -303,6 +303,4 @@
     e.stopPropagation();
     e.preventDefault();
   }, true);
-  // sul Mac Ctrl+clic aprirebbe il menu
-  book.addEventListener("contextmenu", function (e) { if (zoomed() && e.ctrlKey) e.preventDefault(); });
 })();

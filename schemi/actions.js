@@ -250,4 +250,19 @@
     if (E.editing) E.editStyle();
   }
   E.setText = setText;
+  // Ctrl+H: via grassetto e corsivo, con un solo passo di Annulla
+  E.setPlain = function () {
+    var list = E.editing && E.editing.node ? [E.node(E.editing.node)] : chosenNodes();
+    E.style.b = false;
+    E.style.i = false;
+    E.saveStyle();
+    var targets = list.filter(function (x) { return x.b || x.i; });
+    if (targets.length) {
+      E.remember();
+      targets.forEach(function (x) { x.b = false; x.i = false; });
+      E.dirty();
+      E.changed();
+    }
+    if (E.editing) { E.editStyle(); E.placeEdit(); }
+  };
 })();

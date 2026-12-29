@@ -30,8 +30,7 @@ window.TFS_KEYS = {
     ]],
     ["keys.gSelect", [
       ["{shift}+{click}", "keys.add"],
-      ["← ↑ ↓ →", "keys.move"],
-      ["{shift}+← ↑ ↓ →", "keys.moveFast"],
+      ["← ↑ ↓ →", "keys.cmMoveHold"],
       ["{del} | Backspace", "keys.del"],
       ["+ | −", "keys.cmTextSize"],
       ["{ctrl}+D", "keys.dup"],
@@ -39,8 +38,9 @@ window.TFS_KEYS = {
       ["{ctrl}+{shift}+G", "cm.ungroup"],
       ["{ctrl}+B", "cm.bold"],
       ["{ctrl}+I", "cm.italic"],
+      ["{ctrl}+H", "keys.cmPlain"],
       ["Tab", "keys.cmChild"],
-      ["{enter} | F2", "cm.rename"]
+      ["{enter}", "cm.rename"]
     ]]
   ]]
 };

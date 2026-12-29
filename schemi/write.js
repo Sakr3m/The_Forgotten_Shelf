@@ -87,6 +87,7 @@
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); closeEdit(true); }
     else if (e.key === "Escape") { e.preventDefault(); closeEdit(false); }
     else if (mod && (key === "b" || key === "i") && E.editing.node) { e.preventDefault(); E.setText(key, !E.node(E.editing.node)[key]); }
+    else if (mod && key === "h") { e.preventDefault(); if (E.editing.node) E.setPlain(); }
     else if (e.key === "Tab") {
       e.preventDefault();
       var n = E.editing && E.editing.node && E.node(E.editing.node);

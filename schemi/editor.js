@@ -50,7 +50,6 @@
     var mod = e.ctrlKey || e.metaKey, key = e.key.toLowerCase(), one = E.selectedNodes();
     var arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
     if (mod && key === "z") { e.preventDefault(); E.travel(e.shiftKey ? E.future : E.history, e.shiftKey ? E.history : E.future); }
-    else if (mod && key === "y") { e.preventDefault(); E.travel(E.future, E.history); }
     else if (mod && key === "c") { if (E.copy()) e.preventDefault(); }
     else if (mod && key === "x") { if (E.copy()) { e.preventDefault(); E.removeSel(); } }
     else if (mod && key === "v") { e.preventDefault(); E.paste(); }
@@ -65,7 +64,9 @@
       E.refresh(); E.redraw();
     }
     else if (mod && (key === "b" || key === "i") && one.length) { e.preventDefault(); E.setText(key, !one.every(function (n) { return n[key]; })); }
+    else if (mod && key === "h") { e.preventDefault(); E.setPlain(); } // sempre fermato: nel browser apre la cronologia
     else if (mod) return;
+    else if (e.shiftKey && key === "z") { e.preventDefault(); E.travel(E.future, E.history); }
     else if (e.key === "Escape") {
       if (E.flyOpen()) E.closeFlys();
       else if (E.tool !== "select") E.setTool("select");
@@ -75,13 +76,13 @@
     else if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); E.removeSel(); }
     else if (arrows[e.key] && one.length && !onButton) {
       e.preventDefault();
-      var step = E.grid ? E.GRID : e.shiftKey ? 20 : 4;
+      var step = E.grid ? E.GRID : e.repeat ? 20 : 4; // un tocco poco, tenendo premuto di più
       if (!e.repeat) E.remember();
       one.forEach(function (n) { n.x += arrows[e.key][0] * step; n.y += arrows[e.key][1] * step; });
       E.changed();
     }
     else if (e.key === "Tab" && one.length === 1 && !onButton) { e.preventDefault(); E.addChild(one[0]); }
-    else if ((e.key === "Enter" || e.key === "F2") && !onButton) {
+    else if (e.key === "Enter" && !onButton) {
       e.preventDefault();
       if (one.length === 1 && !E.ids(E.sel.groups).length) E.edit({ node: one[0].id });
       else if (E.ids(E.sel.groups).length) E.edit({ group: E.ids(E.sel.groups)[0] });

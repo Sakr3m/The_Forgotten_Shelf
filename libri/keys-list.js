@@ -10,10 +10,10 @@ window.TFS_KEYS = {
       ["← | →", "keys.bkFlip"],
       ["{esc}", "keys.esc"],
       ["{esc}", "keys.bkClose"],
-      ["{esc}", "keys.escQuiet"]
+      ["{ctrl}", "keys.bkQuiet"]
     ]],
     ["keys.gMouse", [
-      ["{ctrl}+{drag}", "keys.bkMark"]
+      ["{shift}+{drag}", "keys.bkMark"]
     ]],
     ["keys.gPlayer", [
       ["← | →", "keys.seek"],

@@ -285,6 +285,7 @@
     sideKeys: { toLeft: "bk.listToLeft", toRight: "bk.listToRight" },
     look: function () { return tr(PAPERS[paper]) + " - " + (quotesNow() === "angle" ? "\u00ab \u00bb" : "\u201c \u201d"); },
     quietKey: "bk.readOn",
+    ctrl: true,
     // il libro a schermo: da aperto il piatto girato sporge a sinistra del riquadro di .bk__book
     inReader: function (x, y) {
       if (document.getElementById("bk-ask").open) return true; // la domanda sul segnalibro non fa uscire dalla lettura
