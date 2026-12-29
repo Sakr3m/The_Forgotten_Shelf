@@ -223,12 +223,26 @@ body.has-shelf .lang__button { background: #000; }
   transition: left 0.75s ease, opacity 0.5s ease;
 }
 
+/* i video hanno il fondo nero: con "screen" il nero sparisce e sotto restano le stelle */
 .shelf__nebula {
+  mix-blend-mode: screen;
   left: 32.55208vw; /* 625 px: 670x670 al centro */
   top: 5.20833vw;
   width: 34.89583vw;
   height: 34.89583vw;
 }
+
+.shelf__anim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.shelf__anim.is-on { opacity: 1; }
+.shelf__anim--click { transition-duration: 0.2s; }
 
 .shelf__hit {
   left: 39.0625vw; /* 750 px */

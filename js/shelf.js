@@ -62,7 +62,7 @@
 
   var macro = el("div", "shelf__macro",
     '<canvas class="shelf__sky" aria-hidden="true"></canvas><canvas class="shelf__sky shelf__sky--far" aria-hidden="true"></canvas>' +
-    '<canvas class="shelf__nebula" aria-hidden="true"></canvas>' +
+    '<div class="shelf__nebula" aria-hidden="true"></div>' +
     '<button class="shelf__hit" type="button" aria-expanded="false" aria-label="Macroverso"></button>' +
     '<p class="shelf__name" aria-hidden="true">Macroverso</p>' +
     '<section class="shelf__card"><button class="shelf__close" type="button" data-i18n-label="wc.close">&times;</button>' +
