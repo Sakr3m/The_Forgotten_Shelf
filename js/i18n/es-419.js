@@ -60,6 +60,8 @@ window.TFS_I18N.strings["es-419"] = {
   "rl.clearAgain": "Presiona otra vez para vaciar",
   "info.rlSpin": "La suerte hace el resto. También funciona con Enter.",
   "wc.line2": "The Forgotten Shelf sigue en construcción desde diciembre. Si te gusta, compártelo con quienes aman inventar historias; un café ayuda a que crezca.",
+  "wc.more": "Y ya que estás aquí, date una vuelta por las otras páginas del estante.",
+  "wc.temp": "Este aviso es temporal, para quienes llegan desde los enlaces publicitarios de las redes: solo aparece la primera vez.",
   "wc.pc": "Por ahora solo se usa desde la computadora: copia el enlace y ábrelo ahí.",
   "wc.coffee": "Invítame un café"
 };

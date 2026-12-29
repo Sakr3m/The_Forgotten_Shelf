@@ -13,6 +13,11 @@
   ]);
 
   var mobile = window.TFS_DEVICE.isMobile;
+  // Da PC la scheda compare solo la prima volta (su telefono resta: al suo posto ci sarebbe solo l'avviso "solo desktop")
+  var SEEN = "tfs.welcome";
+  try {
+    if (!mobile && window.localStorage.getItem(SEEN)) return;
+  } catch (e) { /* niente memoria: si mostra ogni volta */ }
   var link = window.location.origin + window.location.pathname + "?ciao";
   var fadeMs = window.TFS_CONFIG.transition.fadeMs;
 
@@ -26,6 +31,8 @@
     '<p class="wc__text" data-i18n="wc.line1"></p>',
     mobile ? '<p class="wc__text wc__text--pc" data-i18n="wc.pc"></p>' : "",
     '<p class="wc__text" data-i18n="wc.line2"></p>',
+    '<p class="wc__text" data-i18n="wc.more"></p>',
+    mobile ? "" : '<p class="wc__temp" data-i18n="wc.temp"></p>',
     '<div class="wc__actions">',
     '<button class="wc__btn" id="wc-copy" type="button" data-i18n="wc.copy"></button>',
     '<a class="wc__btn" id="wc-coffee" target="_blank" rel="noopener noreferrer" data-i18n="wc.coffee"></a>',
@@ -56,6 +63,7 @@
 
   function show() {
     open = true;
+    try { window.localStorage.setItem(SEEN, "1"); } catch (e) { /* ignora */ }
     // il resto della pagina è fermo; restano usabili la tendina lingue e il pulsante Info
     frozen = Array.prototype.filter.call(document.body.children, function (el) {
       return el !== root && !el.inert && !el.matches(".lang, #info, .info-pop, .info-tip, script");

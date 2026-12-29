@@ -1678,6 +1678,8 @@ window.TFS_I18N.strings["en-US"] = {
   "wc.title": "Welcome to The Forgotten Shelf",
   "wc.line1": "The Map Generator is yours: create your world, touch it up and take it wherever you like.",
   "wc.line2": "The Forgotten Shelf has been in the works since December and isn't finished yet. If you like it, share it with people who love making up stories; a coffee helps it grow.",
+  "wc.more": "While you're here, have a look around the other pages on the shelf.",
+  "wc.temp": "This notice is temporary, for people arriving from promotional links on social media: it only shows the first time.",
   "wc.pc": "For now it works on PC only: copy the link and open it there.",
   "wc.copy": "Copy the link",
   "wc.copied": "Link copied",

@@ -1678,6 +1678,8 @@ window.TFS_I18N.strings["it"] = {
   "wc.title": "Benvenuto in The Forgotten Shelf",
   "wc.line1": "Il Generatore di Mappe è tuo: crea il tuo mondo, ritoccalo e portalo dove vuoi.",
   "wc.line2": "The Forgotten Shelf è ancora in lavorazione, da dicembre. Se ti piace, condividilo con chi ama inventare storie; un caffè aiuta a farlo crescere.",
+  "wc.more": "E già che ci sei, fai un giro tra le altre pagine dello scaffale.",
+  "wc.temp": "Questo avviso è temporaneo, per chi arriva dai link pubblicitari sui social: compare solo la prima volta.",
   "wc.pc": "Per ora si usa da PC: copia il link e aprilo lì.",
   "wc.copy": "Copia il link",
   "wc.copied": "Link copiato",
