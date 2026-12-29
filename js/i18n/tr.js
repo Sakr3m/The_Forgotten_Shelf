@@ -1674,5 +1674,16 @@ window.TFS_I18N.strings["tr"] = {
   "info.rlLong": "Sohbeti nefesini tutturarak bekletecek 15 saniye.",
   "info.rlHide": "Geri kalan her şey kaybolur: yayında göstermek için ideal. Esc ile hepsi geri gelir.",
   "info.rlHistory": "Daha önce çıkan başlıklar, en yeniden eskiye.",
-  "info.rlForget": "Geçmişi siler. Çarktaki başlıklar değişmez."
+  "info.rlForget": "Geçmişi siler. Çarktaki başlıklar değişmez.",
+  "wc.title": "The Forgotten Shelf'e hoş geldin",
+  "wc.line1": "Harita Oluşturucu senin: dünyanı yarat, üzerinde oyna ve istediğin yere götür.",
+  "wc.line2": "The Forgotten Shelf aralık ayından beri yapım aşamasında. Beğendiysen, hikâye uydurmayı sevenlerle paylaş; bir kahve büyümesine yardım eder.",
+  "wc.pc": "Şimdilik yalnızca bilgisayarda çalışıyor: bağlantıyı kopyala ve orada aç.",
+  "wc.copy": "Bağlantıyı kopyala",
+  "wc.copied": "Kopyalandı",
+  "wc.coffee": "Bir kahve ısmarla",
+  "wc.close": "Kapat",
+  "info.wcCopy": "Bu sayfanın bağlantısı, dilediğine göndermen için.",
+  "info.wcCoffee": "Projenin Ko-fi sayfası.",
+  "info.wcClose": "Kartı kapatır (Esc)."
 };

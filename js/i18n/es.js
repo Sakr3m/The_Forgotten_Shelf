@@ -1674,5 +1674,16 @@ window.TFS_I18N.strings["es"] = {
   "info.rlLong": "15 segundos, para dejar al chat en vilo.",
   "info.rlHide": "Todo lo demás desaparece: perfecto para enseñarlo en directo. Con Esc vuelve todo.",
   "info.rlHistory": "Los títulos que ya han salido, del más reciente al más antiguo.",
-  "info.rlForget": "Borra el historial. Los títulos de la ruleta no cambian."
+  "info.rlForget": "Borra el historial. Los títulos de la ruleta no cambian.",
+  "wc.title": "Te damos la bienvenida a The Forgotten Shelf",
+  "wc.line1": "El Generador de Mapas es tuyo: crea tu mundo, retócalo y llévalo donde quieras.",
+  "wc.line2": "The Forgotten Shelf sigue en obras desde diciembre. Si te gusta, compártelo con quien disfrute inventando historias; un café ayuda a que crezca.",
+  "wc.pc": "Por ahora solo se usa desde el PC: copia el enlace y ábrelo allí.",
+  "wc.copy": "Copiar el enlace",
+  "wc.copied": "Enlace copiado",
+  "wc.coffee": "Invítame a un café",
+  "wc.close": "Cerrar",
+  "info.wcCopy": "El enlace de esta página, para enviarlo a quien quieras.",
+  "info.wcCoffee": "La página de Ko-fi del proyecto.",
+  "info.wcClose": "Cierra la ficha (Esc)."
 };

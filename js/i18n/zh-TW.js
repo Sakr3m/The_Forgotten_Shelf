@@ -1674,5 +1674,16 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.rlLong": "15 秒，讓聊天室屏住呼吸。",
   "info.rlHide": "其餘內容全部隱藏：適合在直播中展示。按 Esc 即可恢復。",
   "info.rlHistory": "已經抽中的標題，最新的在前。",
-  "info.rlForget": "清除紀錄。轉盤上的標題不變。"
+  "info.rlForget": "清除紀錄。轉盤上的標題不變。",
+  "wc.title": "歡迎來到 The Forgotten Shelf",
+  "wc.line1": "地圖產生器交給你了：創造你的世界，細細修改，帶到任何你想去的地方。",
+  "wc.line2": "The Forgotten Shelf 從十二月開始建置，目前仍在製作中。如果喜歡，請分享給愛編故事的人；一杯咖啡能幫助它成長。",
+  "wc.pc": "目前只能在電腦上使用：複製連結，到電腦上開啟。",
+  "wc.copy": "複製連結",
+  "wc.copied": "連結已複製",
+  "wc.coffee": "請我喝杯咖啡",
+  "wc.close": "關閉",
+  "info.wcCopy": "本頁的連結，可以傳給任何人。",
+  "info.wcCoffee": "本專案的 Ko-fi 頁面。",
+  "info.wcClose": "關閉卡片（Esc）。"
 };

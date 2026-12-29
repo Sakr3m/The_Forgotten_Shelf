@@ -1674,5 +1674,16 @@ window.TFS_I18N.strings["en-US"] = {
   "info.rlLong": "15 seconds, to keep the chat holding its breath.",
   "info.rlHide": "Everything else disappears: perfect to show on stream. Esc brings it all back.",
   "info.rlHistory": "The titles already drawn, newest first.",
-  "info.rlForget": "Wipes the history. The titles on the wheel stay as they are."
+  "info.rlForget": "Wipes the history. The titles on the wheel stay as they are.",
+  "wc.title": "Welcome to The Forgotten Shelf",
+  "wc.line1": "The Map Generator is yours: create your world, touch it up and take it wherever you like.",
+  "wc.line2": "The Forgotten Shelf has been in the works since December and isn't finished yet. If you like it, share it with people who love making up stories; a coffee helps it grow.",
+  "wc.pc": "For now it works on PC only: copy the link and open it there.",
+  "wc.copy": "Copy the link",
+  "wc.copied": "Link copied",
+  "wc.coffee": "Buy me a coffee",
+  "wc.close": "Close",
+  "info.wcCopy": "The link to this page, to send to anyone you like.",
+  "info.wcCoffee": "The project's Ko-fi page.",
+  "info.wcClose": "Closes the card (Esc)."
 };

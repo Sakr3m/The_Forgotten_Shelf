@@ -1674,5 +1674,16 @@ window.TFS_I18N.strings["fr"] = {
   "info.rlLong": "15 secondes, pour tenir le chat en haleine.",
   "info.rlHide": "Tout le reste disparaît : parfait à montrer en live. Échap fait tout revenir.",
   "info.rlHistory": "Les titres déjà tirés, du plus récent au plus ancien.",
-  "info.rlForget": "Efface l'historique. Les titres sur la roue ne changent pas."
+  "info.rlForget": "Efface l'historique. Les titres sur la roue ne changent pas.",
+  "wc.title": "Bienvenue sur The Forgotten Shelf",
+  "wc.line1": "Le Générateur de Cartes est à toi : crée ton monde, retouche-le et emporte-le où tu veux.",
+  "wc.line2": "The Forgotten Shelf est encore en chantier, depuis décembre. S’il te plaît, partage-le avec ceux qui aiment inventer des histoires ; un café l’aide à grandir.",
+  "wc.pc": "Pour l’instant, il s’utilise sur PC : copie le lien et ouvre-le là-bas.",
+  "wc.copy": "Copier le lien",
+  "wc.copied": "Lien copié",
+  "wc.coffee": "Offre-moi un café",
+  "wc.close": "Fermer",
+  "info.wcCopy": "Le lien de cette page, à envoyer à qui tu veux.",
+  "info.wcCoffee": "La page Ko-fi du projet.",
+  "info.wcClose": "Ferme la fiche (Échap)."
 };

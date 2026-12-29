@@ -100,7 +100,18 @@
 
   // Le pagine di una singola opera in una lingua precisa (tools/build-seo.js) partono da quella, senza salvarla
   var work = window.TFS_WORK || {};
-  var current = work.lang || loadSaved() || I18N.defaultLang;
+  // Link di benvenuto (?ciao, js/welcome.js): a chi non ha mai scelto, la lingua del suo dispositivo (senza salvarla)
+  function deviceLang() {
+    if (!/[?&]ciao(&|=|$)/.test(window.location.search)) return null;
+    var want = (navigator.language || "").toLowerCase();
+    if (/^zh\b.*(tw|hk|mo|hant)/.test(want)) return "zh-TW";
+    if (/^es-(?!es)/.test(want)) return "es-419";
+    var found = I18N.languages.filter(function (l) { return l.code.toLowerCase() === want; })[0] ||
+      I18N.languages.filter(function (l) { return l.code.split("-")[0] === want.split("-")[0]; })[0];
+    return found ? found.code : null;
+  }
+
+  var current = work.lang || loadSaved() || deviceLang() || I18N.defaultLang;
 
   // Pallini delle varianti (visibili solo se la lingua attuale ne ha più di una)
   function renderVariants(code) {

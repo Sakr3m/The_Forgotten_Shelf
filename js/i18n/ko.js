@@ -1674,5 +1674,16 @@ window.TFS_I18N.strings["ko"] = {
   "info.rlLong": "15초, 채팅창이 숨죽이게 만듭니다.",
   "info.rlHide": "나머지는 모두 사라집니다. 방송에서 보여주기 좋습니다. Esc를 누르면 다시 나타납니다.",
   "info.rlHistory": "이미 당첨된 제목을 최신순으로 보여줍니다.",
-  "info.rlForget": "기록을 지웁니다. 룰렛의 제목은 그대로입니다."
+  "info.rlForget": "기록을 지웁니다. 룰렛의 제목은 그대로입니다.",
+  "wc.title": "The Forgotten Shelf에 오신 것을 환영합니다",
+  "wc.line1": "지도 생성기는 당신의 것입니다. 세계를 만들고 다듬어 원하는 곳 어디로든 가져가세요.",
+  "wc.line2": "The Forgotten Shelf는 12월부터 만들고 있으며 아직 작업 중입니다. 마음에 들면 이야기 만들기를 좋아하는 사람들과 나눠 주세요. 커피 한 잔이 성장에 힘이 됩니다.",
+  "wc.pc": "지금은 PC에서만 사용할 수 있습니다. 링크를 복사해 PC에서 열어 주세요.",
+  "wc.copy": "링크 복사",
+  "wc.copied": "복사했습니다",
+  "wc.coffee": "커피 한 잔 사주기",
+  "wc.close": "닫기",
+  "info.wcCopy": "이 페이지의 링크입니다. 원하는 사람에게 보내세요.",
+  "info.wcCoffee": "프로젝트의 Ko-fi 페이지입니다.",
+  "info.wcClose": "카드를 닫습니다 (Esc)."
 };

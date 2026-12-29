@@ -59,4 +59,7 @@ window.TFS_I18N.strings["es-419"] = {
   "info.mmDraw": "Activa el dibujo a mano, con mouse o lápiz.",
   "rl.clearAgain": "Presiona otra vez para vaciar",
   "info.rlSpin": "La suerte hace el resto. También funciona con Enter.",
+  "wc.line2": "The Forgotten Shelf sigue en construcción desde diciembre. Si te gusta, compártelo con quienes aman inventar historias; un café ayuda a que crezca.",
+  "wc.pc": "Por ahora solo se usa desde la computadora: copia el enlace y ábrelo ahí.",
+  "wc.coffee": "Invítame un café"
 };
