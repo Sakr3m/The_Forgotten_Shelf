@@ -275,6 +275,9 @@ body:lang(ko) .legend-tip {
 
 /* acceso o spento (quando non è barrato) */
 .round-link.round-link--mode[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); }
+.round-link.round-link--mode[aria-pressed="false"]:not(.is-disabled) { color: rgba(var(--t-text-rgb), 0.35); border-color: rgba(var(--t-text-rgb), 0.25); }
+.round-link.round-link--mode[aria-pressed="false"]:not(.is-disabled):hover,
+.round-link.round-link--mode[aria-pressed="false"]:not(.is-disabled):focus-visible { color: var(--t-bright); border-color: var(--t-light); }
 
 /* nel buio dell'intro resta solo il nero: sparisce anche la lingua */
 body.is-void .lang { display: none; }
