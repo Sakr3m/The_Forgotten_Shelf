@@ -23,6 +23,13 @@
     }
   });
 
+  // Dirette (Video): senza né YouTube né Twitch resta spento e barrato, e non apre i petali
+  var social = document.getElementById("social");
+  if (social && !links.youtube && !links.twitch) {
+    social.classList.add("is-disabled");
+    social.setAttribute("aria-disabled", "true");
+  }
+
   var base = window.TFS_BASE || "";
   var pages = window.TFS_CONFIG.pages;
   Array.prototype.forEach.call(document.querySelectorAll(".sections__item"), function (a) {
@@ -32,7 +39,8 @@
     else a.href = base + path;
   });
 
-  var heads = ["social", "sections"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var heads = ["social", "sections"].map(function (id) { return document.getElementById(id); })
+    .filter(function (el) { return el && !el.classList.contains("is-disabled"); });
   function show(head, open) { head.setAttribute("aria-expanded", open ? "true" : "false"); }
   function closeAll(but) { heads.forEach(function (h) { if (h !== but) show(h, false); }); }
 
