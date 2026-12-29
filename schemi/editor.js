@@ -87,9 +87,20 @@
       else if (E.ids(E.sel.groups).length) E.edit({ group: E.ids(E.sel.groups)[0] });
       else if (E.sel.edge) E.edit({ edge: E.sel.edge });
     }
-    else if (key === "+") E.zoomBy(1.25);
-    else if (key === "-") E.zoomBy(1 / 1.25);
+    else if (key === "+" || key === "-") {
+      if (one.length) stepSize(key === "+" ? 1 : -1);
+      else E.zoomBy(key === "+" ? 1.25 : 1 / 1.25);
+    }
   });
+  // uno scatto della barra della grandezza del testo
+  function stepSize(by) {
+    var bar = document.getElementById("cm-textsize");
+    var next = Math.max(+bar.min, Math.min(+bar.max, +bar.value + by));
+    if (next === +bar.value) return;
+    bar.value = String(next);
+    bar.dispatchEvent(new Event("input", { bubbles: true }));
+    bar.dispatchEvent(new Event("change", { bubbles: true }));
+  }
   window.addEventListener("blur", function () { E.pointers = {}; E.penDown = false; E.pinch = null; });
 
   // Ctrl (o Cmd) + rotella: la barra della grandezza, come negli altri banchi
@@ -101,12 +112,9 @@
     e.stopPropagation();
     turned += (e.deltaY || e.deltaX) * (e.deltaMode ? 40 : 1);
     if (Math.abs(turned) < 40) return; // i trackpad mandano tanti scatti piccoli
-    var next = Math.max(+bar.min, Math.min(+bar.max, +bar.value + (turned < 0 ? 1 : -1)));
+    var by = turned < 0 ? 1 : -1;
     turned = 0;
-    if (next === +bar.value) return;
-    bar.value = String(next);
-    bar.dispatchEvent(new Event("input", { bubbles: true }));
-    bar.dispatchEvent(new Event("change", { bubbles: true }));
+    stepSize(by);
   }, { passive: false, capture: true });
 
   // ---------- avvio ----------
