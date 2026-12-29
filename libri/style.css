@@ -970,14 +970,14 @@
   position: absolute;
   top: 2.44792vw;      /* 47 px: 67 meno il margine per gli accenti */
   padding: 1.04167vw 0; /* 20 px: la grana colora solo dentro il riquadro, gli accenti devono starci */
-  left: -5%;
+  left: calc(0.78125vw - 5%); /* centrato sul piatto davanti, senza il dorso (30 px): 15 px a destra del centro */
   width: 110%;         /* prima di essere stretta: le lettere sono un poco più alte che larghe */
   margin: 0;
   scale: 0.87 1;
   font-family: "Titolo Custode", serif;
-  font-size: 2.5vw;      /* 48 px */
+  font-size: 2.34375vw;  /* 45 px, maiuscole alte 40 */
   word-spacing: 0.08em;
-  line-height: 2.91667vw; /* 56 px */
+  line-height: 2.86458vw; /* 55 px */
   text-align: center;
   text-transform: uppercase;
   text-wrap: balance;
@@ -990,14 +990,15 @@
   background-clip: text;
   filter: drop-shadow(0 0.10417vw 0.15625vw rgba(0, 0, 0, 0.7));
 }
-.bk__book[data-cover="custode"] .bk__covertitle:lang(ru) { scale: 1; left: 0; width: 100%; font-size: 2.5vw; font-weight: 500; }
+.bk__book[data-cover="custode"] .bk__covertitle:lang(ru) { scale: 1; left: 1.5625vw; right: 0; width: auto; font-size: 2.34375vw; font-weight: 500; }
+.bk__book[data-cover="custode"] .bk__covertitle:lang(tr) { line-height: 3.22917vw; } /* 62 px: cediglia e puntini tra le due righe non si toccano */
 .bk__book[data-cover="custode"] .bk__covertitle:lang(ja) { font-family: "Titolo Custode ja", serif; }
 .bk__book[data-cover="custode"] .bk__covertitle:lang(ko) { font-family: "Titolo Custode ko", serif; word-break: keep-all; }
 .bk__book[data-cover="custode"] .bk__covertitle:lang(zh-CN) { font-family: "Titolo Custode zh-cn", serif; }
 .bk__book[data-cover="custode"] .bk__covertitle:lang(zh-TW) { font-family: "Titolo Custode zh-tw", serif; }
 .bk__book[data-cover="custode"] .bk__covertitle:lang(ja),
 .bk__book[data-cover="custode"] .bk__covertitle:lang(ko),
-.bk__book[data-cover="custode"] .bk__covertitle:lang(zh) { scale: 1; left: 0; width: 100%; font-size: 2.91667vw; line-height: 3.22917vw; }
+.bk__book[data-cover="custode"] .bk__covertitle:lang(zh) { scale: 1; left: 1.5625vw; right: 0; width: auto; font-size: 2.60417vw; line-height: 2.86458vw; }
 /* Pelle e retro con i colori del muro di sinistra dell'immagine: bruno quasi a tinta unita, ad acquerello. */
 .bk__book[data-cover="custode"] { --cover: #2b2317; --cover-light: rgba(150, 124, 86, 0.22); --tool-rgb: 214, 199, 166; --tool: rgb(214, 199, 166); }
 .bk__book[data-cover="custode"] .bk__rear-board {
