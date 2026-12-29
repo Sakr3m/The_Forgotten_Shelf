@@ -1,14 +1,15 @@
 /* Esperienza dell'intro (solo home): buio, torcia, scaffaliera 3x3, catenella della luce e Macroverso.
    Stati: "torch" (buio: la torcia segue il mouse) → si tira il cordino → "lit" (scaffaliera accesa) → si tira di nuovo →
    "macro" (buio con la nebulosa) → si tira di nuovo → "lit". Si accende dal pallino "Rivedi" (js/intro-mode.js).
-   Misure nel riquadro di disegno 1920x910 (css/shelf.css), multiple di 5: il cuore va da 180 (50 px sotto il lettore)
-   a 765 (sopra "Lavori in corso"), il frontone sale tra lettore e lingue. La nebulosa sta in js/shelf-nebula.js.
+   Misure nel riquadro di disegno 1920x910 (css/shelf.css), multiple di 5: il mobile va da metà lettore a metà lingue
+   (225..1695), le fiancate iniziano a 180 (50 px sotto il lettore), la cimasa sale fino a 30 (bordo alto del lettore),
+   la base finisce a 780 (50 px sopra i pallini). Il cordino scende dietro le lingue. La nebulosa sta in js/shelf-nebula.js.
    Va caricato prima di js/lang.js, che traduce i testi creati qui. */
 
 (function () {
   var W = 1920, H = 910;
-  var COLS = [490, 810, 1130], ROWS = [195, 385, 575], CW = 300, CH = 170;
-  var CORD_X = 1530, KNOB_Y = 480;
+  var COLS = [300, 760, 1220], ROWS = [220, 400, 580], CW = 400, CH = 160;
+  var CORD_X = 1795, KNOB_Y = 480;
 
   // Un oggetto per vano (disposizione provvisoria): pagina (chiave di config.pages), testo e disegno
   var ITEMS = [
@@ -132,112 +133,264 @@
     function shade(c, f) {
       return "rgb(" + c.map(function (v) { return Math.min(255, Math.round(v * f)); }).join(",") + ")";
     }
-    var OAK = [66, 40, 23], DEEP = [30, 18, 11], TRIM = [86, 53, 29];
+    var OAK = [96, 54, 28], DEEP = [50, 29, 16], TRIM = [126, 75, 39];
+    var LIGHT = "rgba(255,200,140,.4)", SHADE = "rgba(0,0,0,.6)";
+
+    // intaglio: lo stesso tratto ripetuto tre volte (ombra sotto, filo di luce sopra, legno)
+    function carve(path, width, color) {
+      [[2, SHADE], [-1, LIGHT], [0, color || shade(TRIM, 1.05)]].forEach(function (p) {
+        g.save();
+        g.translate(0, p[0]);
+        g.strokeStyle = p[1];
+        g.lineWidth = width;
+        g.lineCap = g.lineJoin = "round";
+        g.beginPath();
+        path();
+        g.stroke();
+        g.restore();
+      });
+    }
+    // disegna due volte, a specchio rispetto a cx
+    function mirror(cx, draw) {
+      [1, -1].forEach(function (s) {
+        g.save();
+        g.translate(cx, 0);
+        g.scale(s, 1);
+        draw();
+        g.restore();
+      });
+    }
+    // ricciolo: spirale che parte verso l'esterno (dir: 1 in senso orario, -1 antiorario)
+    function curl(x, y, r, start, dir) {
+      for (var i = 0; i <= 40; i++) {
+        var a = start + dir * i / 40 * Math.PI * 2.6, rr = r * (1 - i / 52);
+        if (i) g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+        else g.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+      }
+    }
+    // conchiglia a ventaglio
+    function shell(x, y, r) {
+      mirror(x, function () {
+        [0, 0.36, 0.72, 1.1].forEach(function (a, i) {
+          carve(function () {
+            g.moveTo(0, y);
+            g.quadraticCurveTo(Math.sin(a) * r * 0.4, y - r * 0.7, Math.sin(a) * r, y - Math.cos(a) * r * (1 - i * 0.05));
+          }, i ? 5 : 6);
+        });
+        carve(function () { curl(14, y + 3, 9, Math.PI, 1); }, 3);
+      });
+    }
+    // fregio piccolo sotto ogni arco: due foglie arricciate e un bottone
+    function sprig(x, y) {
+      mirror(x, function () {
+        carve(function () {
+          g.moveTo(3, y);
+          g.bezierCurveTo(14, y - 9, 28, y - 7, 36, y + 1);
+          g.bezierCurveTo(30, y + 6, 24, y + 2, 28, y - 1);
+          g.moveTo(30, y - 3);
+          g.quadraticCurveTo(46, y - 4, 58, y + 3);
+        }, 3);
+        carve(function () { g.moveTo(3, y + 2); g.quadraticCurveTo(10, y + 9, 18, y + 4); }, 2.5);
+      });
+      g.fillStyle = shade(TRIM, 1.3);
+      g.beginPath();
+      g.arc(x, y, 4, 0, 7);
+      g.fill();
+    }
+    function rosette(x, y, r) {
+      for (var i = 0; i < 6; i++) {
+        var a = i / 6 * Math.PI * 2;
+        carve(function () { g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a - 0.5) * r, y + Math.sin(a - 0.5) * r, x + Math.cos(a) * r, y + Math.sin(a) * r); }, 3);
+      }
+    }
+    // profilo della cimasa: piatta ai lati (50 px sotto il lettore), sale a onda fino all'altezza del suo bordo alto
+    function crest(dy) {
+      g.moveTo(450, 185 + dy);
+      g.bezierCurveTo(525, 185 + dy, 540, 95 + dy, 665, 82 + dy);
+      g.bezierCurveTo(785, 70 + dy, 850, 50 + dy, 960, 50 + dy);
+      g.bezierCurveTo(1070, 50 + dy, 1135, 70 + dy, 1255, 82 + dy);
+      g.bezierCurveTo(1380, 95 + dy, 1395, 185 + dy, 1470, 185 + dy);
+    }
 
     // ombra del mobile sul muro
     g.shadowColor = "rgba(0,0,0,.9)";
     g.shadowBlur = 40;
     g.fillStyle = "#1a0f08";
-    g.fillRect(455, 185, 1010, 575);
+    g.fillRect(240, 200, 1440, 565);
     g.shadowBlur = 0;
 
-    // frontone che sporge sopra, con la targa incavata
+    // cimasa
     g.save();
     g.beginPath();
-    g.moveTo(560, 170);
-    g.lineTo(560, 135);
-    g.bezierCurveTo(650, 135, 660, 75, 740, 70);
-    g.bezierCurveTo(830, 65, 860, 30, 960, 30);
-    g.bezierCurveTo(1060, 30, 1090, 65, 1180, 70);
-    g.bezierCurveTo(1260, 75, 1270, 135, 1360, 135);
-    g.lineTo(1360, 170);
+    crest(0);
+    g.lineTo(1470, 200);
+    g.lineTo(450, 200);
     g.closePath();
     g.clip();
-    plank(560, 30, 800, 140, OAK, true);
+    plank(450, 45, 1020, 155, OAK, true);
     g.restore();
-    g.lineWidth = 6;
-    g.strokeStyle = shade(TRIM, 1.25);
+    carve(function () { crest(0); }, 9);
+    carve(function () { crest(14); }, 3);
+
+    // cornici: cappello sulle fiancate (parte più alta ai lati) e fascia sotto la cimasa
+    plank(225, 180, 230, 10, TRIM);
+    plank(1465, 180, 230, 10, TRIM);
+    plank(235, 190, 1450, 10, OAK);
+    plank(240, 200, 1440, 20, OAK);
+
+    // targa incavata con la cornice a riccioli: sopra il titolo, sotto lo spazio per la seconda scritta
+    function cartouche() {
+      g.moveTo(655, 90);
+      g.lineTo(1265, 90);
+      g.quadraticCurveTo(1270, 115, 1300, 120);
+      g.lineTo(1300, 165);
+      g.quadraticCurveTo(1270, 170, 1265, 195);
+      g.lineTo(655, 195);
+      g.quadraticCurveTo(650, 170, 620, 165);
+      g.lineTo(620, 120);
+      g.quadraticCurveTo(650, 115, 655, 90);
+    }
+    g.save();
     g.beginPath();
-    g.moveTo(560, 135);
-    g.bezierCurveTo(650, 135, 660, 75, 740, 70);
-    g.bezierCurveTo(830, 65, 860, 30, 960, 30);
-    g.bezierCurveTo(1060, 30, 1090, 65, 1180, 70);
-    g.bezierCurveTo(1260, 75, 1270, 135, 1360, 135);
-    g.stroke();
-    // riccioli intagliati ai lati
-    g.lineWidth = 3;
-    [-1, 1].forEach(function (s) {
-      g.beginPath();
-      for (var i = 0; i <= 60; i++) {
-        var a = i / 60 * Math.PI * 3.2, r = 24 - i * 0.34;
-        var px = 960 + s * (370 + Math.cos(a) * r), py = 147 + Math.sin(a) * r * 0.75;
-        if (i) g.lineTo(px, py); else g.moveTo(px, py);
-      }
-      g.stroke();
-    });
-    plank(620, 80, 680, 75, DEEP, true);
-    var inset = g.createLinearGradient(0, 80, 0, 155);
-    inset.addColorStop(0, "rgba(0,0,0,.75)");
+    cartouche();
+    g.clip();
+    plank(620, 90, 680, 105, DEEP, true);
+    var inset = g.createLinearGradient(0, 90, 0, 195);
+    inset.addColorStop(0, "rgba(0,0,0,.7)");
     inset.addColorStop(0.3, "rgba(0,0,0,0)");
     g.fillStyle = inset;
-    g.fillRect(620, 80, 680, 75);
-    g.fillStyle = "rgba(255,205,150,.3)";
-    g.fillRect(620, 155, 680, 2);
-    // scritta incisa: ombra in alto, filo di luce in basso, fondo dorato spento
+    g.fillRect(620, 90, 680, 105);
+    g.restore();
+    carve(cartouche, 6);
+    mirror(960, function () {
+      carve(function () {
+        curl(-365, 112, 15, 0, -1);
+        g.moveTo(-350, 112);
+        g.bezierCurveTo(-348, 140, -385, 135, -390, 165);
+        g.bezierCurveTo(-392, 185, -370, 185, -368, 172);
+        g.moveTo(-385, 170);
+        g.bezierCurveTo(-410, 195, -440, 160, -470, 185);
+        g.moveTo(-375, 100);
+        g.bezierCurveTo(-400, 100, -405, 125, -430, 125);
+        curl(-430, 138, 13, -Math.PI / 2, -1);
+      }, 4);
+    });
+    shell(960, 80, 50);
+
+    // scritta incisa: ombra in alto, filo di luce in basso, fondo dorato
     g.font = '700 45px "Cormorant Garamond", Georgia, serif';
     g.textAlign = "center";
     g.textBaseline = "middle";
-    var title = "THE FORGOTTEN SHELF", tx = 960, ty = 119;
+    var title = "THE FORGOTTEN SHELF", tx = 960, ty = 122;
     if ("letterSpacing" in g) { g.letterSpacing = "5px"; tx += 2; }
     g.fillStyle = "rgba(0,0,0,.95)";
     g.fillText(title, tx, ty - 2);
     g.fillStyle = "rgba(255,215,160,.35)";
     g.fillText(title, tx, ty + 2);
     var gold = g.createLinearGradient(0, ty - 20, 0, ty + 20);
-    gold.addColorStop(0, "#5c4320");
-    gold.addColorStop(1, "#c7a05a");
+    gold.addColorStop(0, "#80602f");
+    gold.addColorStop(1, "#e0b96e");
     g.fillStyle = gold;
     g.fillText(title, tx, ty);
     if ("letterSpacing" in g) g.letterSpacing = "0px";
 
-    // cornice, fiancate, fondi dei vani, ripiani e base
-    plank(440, 165, 1040, 15, TRIM);
-    plank(450, 180, 1020, 15, OAK);
-    plank(450, 195, 40, 550, OAK);
-    plank(1430, 195, 40, 550, OAK);
+    // vani: schienale ad assi verticali, ombre, piano d'appoggio e arco intagliato in alto
     ROWS.forEach(function (y) {
       COLS.forEach(function (x) {
-        plank(x, y, CW, CH, DEEP, true);
-        var top = g.createLinearGradient(0, y, 0, y + 60);
+        for (var i = 0; i < CW; i += 80) plank(x + i, y, 80, CH, DEEP);
+        var top = g.createLinearGradient(0, y, 0, y + 80);
         top.addColorStop(0, "rgba(0,0,0,.75)");
         top.addColorStop(1, "rgba(0,0,0,0)");
         g.fillStyle = top;
-        g.fillRect(x, y, CW, 60);
-        [[x, x + 30], [x + CW, x + CW - 30]].forEach(function (s) {
+        g.fillRect(x, y, CW, 80);
+        [[x, x + 40], [x + CW, x + CW - 40]].forEach(function (s) {
           var side = g.createLinearGradient(s[0], 0, s[1], 0);
-          side.addColorStop(0, "rgba(0,0,0,.6)");
+          side.addColorStop(0, "rgba(0,0,0,.65)");
           side.addColorStop(1, "rgba(0,0,0,0)");
           g.fillStyle = side;
-          g.fillRect(Math.min(s[0], s[1]), y, 30, CH);
+          g.fillRect(Math.min(s[0], s[1]), y, 40, CH);
         });
+        plank(x, y + CH - 10, CW, 10, OAK);
+
+        function arch() {
+          g.moveTo(x, y + 45);
+          g.bezierCurveTo(x + 5, y + 18, x + 40, y + 10, x + 80, y + 15);
+          g.bezierCurveTo(x + 130, y + 22, x + CW / 2 - 60, y + 8, x + CW / 2, y + 30);
+          g.bezierCurveTo(x + CW / 2 + 60, y + 8, x + CW - 130, y + 22, x + CW - 80, y + 15);
+          g.bezierCurveTo(x + CW - 40, y + 10, x + CW - 5, y + 18, x + CW, y + 45);
+        }
+        g.save();
+        g.beginPath();
+        arch();
+        g.lineTo(x + CW, y);
+        g.lineTo(x, y);
+        g.closePath();
+        g.clip();
+        plank(x, y, CW, 50, OAK, true);
+        g.restore();
+        carve(arch, 4);
+        sprig(x + CW / 2, y + 14);
       });
     });
-    [790, 1110].forEach(function (x) { plank(x, 195, 20, 550, OAK); });
-    [365, 555].forEach(function (y) { plank(490, y, 940, 20, TRIM); });
-    plank(440, 745, 1040, 20, TRIM);
-    // colonnine tornite sulle fiancate
-    [470, 1450].forEach(function (x) {
-      for (var y = 210; y < 730; y += 1) {
-        var u = (y - 210) / 520;
-        var r = 8 + 3 * Math.sin(u * Math.PI) + (u < 0.06 || u > 0.94 || Math.abs(u - 0.5) < 0.02 ? 5 : 0);
-        var col = g.createLinearGradient(x - r, 0, x + r, 0);
-        col.addColorStop(0, "#1d1009");
-        col.addColorStop(0.4, "#8a5a32");
-        col.addColorStop(1, "#160b06");
-        g.fillStyle = col;
-        g.fillRect(x - r, y, r * 2, 1.5);
+
+    // ripiani
+    [380, 560].forEach(function (y) {
+      COLS.forEach(function (x) {
+        plank(x, y, CW, 10, TRIM);
+        plank(x, y + 10, CW, 10, OAK);
+      });
+    });
+
+    // lesene scanalate con capitello a foglia e rosette
+    [240, 700, 1160, 1620].forEach(function (x) {
+      var cx = x + 30;
+      plank(x, 220, 60, 520, OAK);
+      [-12, 0, 12].forEach(function (d) {
+        g.fillStyle = SHADE;
+        g.fillRect(cx + d - 3, 310, 4, 390);
+        g.fillStyle = LIGHT;
+        g.fillRect(cx + d + 1, 310, 2, 390);
+      });
+      plank(x - 5, 215, 70, 10, TRIM);
+      mirror(cx, function () {
+        carve(function () {
+          g.moveTo(2, 278);
+          g.bezierCurveTo(4, 250, 8, 232, 24, 230);
+          g.bezierCurveTo(32, 232, 30, 244, 21, 242);
+          g.moveTo(5, 278);
+          g.bezierCurveTo(10, 260, 20, 248, 26, 256);
+          g.moveTo(3, 278);
+          g.quadraticCurveTo(20, 266, 20, 276);
+        }, 4);
+      });
+      plank(x + 5, 280, 50, 10, TRIM);
+      rosette(cx, 300, 9);
+      rosette(cx, 718, 11);
+    });
+
+    // base sagomata con i piedini
+    plank(230, 740, 1460, 10, TRIM);
+    g.save();
+    g.beginPath();
+    g.moveTo(225, 750);
+    g.lineTo(1695, 750);
+    g.lineTo(1695, 780);
+    [[1620, 1695], [1160, 1220], [700, 760], [225, 300]].forEach(function (f) {
+      g.lineTo(f[1], 780);
+      g.lineTo(f[0], 780);
+      if (f[0] > 225) {
+        g.bezierCurveTo(f[0] - 10, 765, f[0] - 30, 765, f[0] - 45, 765);
+        var next = f[0] === 1620 ? 1220 : f[0] === 1160 ? 760 : 300;
+        g.lineTo(next + 45, 765);
+        g.bezierCurveTo(next + 30, 765, next + 10, 765, next, 780);
       }
     });
+    g.closePath();
+    g.clip();
+    plank(225, 750, 1470, 30, OAK, true);
+    g.restore();
+    g.fillStyle = LIGHT;
+    g.fillRect(225, 750, 1470, 2);
   }
 
   /* ---------- Cordino, torcia, stati ---------- */
@@ -403,6 +556,7 @@
     start: function (lit) {
       onLit = function () { onLit = null; if (lit) lit(); };
       root.hidden = false;
+      document.body.classList.add("has-shelf");
       paintWood();
       if (document.fonts) document.fonts.load('700 45px "Cormorant Garamond"').then(function () { drawn = 0; paintWood(); });
       drawCord();
@@ -416,6 +570,7 @@
       if (state === "off") return;
       state = "off";
       root.hidden = true;
+      document.body.classList.remove("has-shelf");
       open = hover = false;
       paintMacro();
       if (nebula) nebula.stop();

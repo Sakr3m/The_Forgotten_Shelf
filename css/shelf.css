@@ -3,6 +3,11 @@
 
 .shelf[hidden] { display: none; }
 
+/* con la scaffaliera: niente "Lavori in corso" (né la sua legenda) e il cordino passa dietro le lingue */
+body.has-shelf .site-footer > p,
+body.has-shelf .legend-tip { display: none; }
+body.has-shelf .lang__button { background: #000; }
+
 .shelf__stage,
 .shelf__cordlayer,
 .shelf__macro {
@@ -29,8 +34,8 @@
   align-items: center;
   justify-content: flex-end;
   gap: 0.52083vw; /* 10 px */
-  width: 15.625vw; /* 300 px */
-  height: 8.85417vw; /* 170 px */
+  width: 20.83333vw; /* 400 px */
+  height: 8.33333vw; /* 160 px */
   padding: 0 0 0.78125vw; /* 15 px */
   border: 0;
   background: none;
@@ -163,7 +168,7 @@
 
 .shelf__pull {
   position: absolute;
-  left: 78.125vw; /* 1500 px */
+  left: 91.92708vw; /* 1765 px */
   top: 23.95833vw; /* 460 px */
   width: 3.125vw; /* 60 px */
   height: 5.20833vw; /* 100 px */
