@@ -6,8 +6,8 @@
 (function (M) {
   "use strict";
   var STEP = 8;
-  var ORDER = { city: 0, castle: 1, port: 2, village: 3 };
-  var AWAY = { temple: 0, belltower: 1, mill: 2, lighthouse: 3, tower: 4, ruins: 5, colossus: 6, obelisk: 7, tumulus: 8 }; // qui nessuno abita: ci arriva un sentiero
+  var ORDER = { city: 0, castle: 1, port: 2, village: 3, fort: 4, monastery: 5 };
+  var AWAY = { temple: 0, belltower: 1, mill: 2, lighthouse: 3, tower: 4, ruins: 5, colossus: 6, obelisk: 7, tumulus: 8, cemetery: 9, oasis: 10, portal: 11, waterfall: 12, battlefield: 13 }; // qui nessuno abita: ci arriva un sentiero
   var TRAIL_MAX = 300; // oltre, il sentiero non vale la strada che fa
   function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
 
@@ -248,6 +248,22 @@
     }
 
     // ---------- i luoghi ----------
+    // nei canyon non si passa; lungo le mura le strade non corrono (le attraversano, e lì si apre la porta)
+    w.roads.forEach(function (road) {
+      var kind = M.barrierOf(road);
+      if (!kind) return;
+      M.curve(road).forEach(function (p, k, all) {
+        var a = all[Math.max(0, k - 1)];
+        for (var u = 0; u <= 1; u += 0.25) {
+          var x = a[0] + (p[0] - a[0]) * u, y = a[1] + (p[1] - a[1]) * u;
+          each(x - 16, y - 16, x + 16, y + 16, function (c, px, py) {
+            var d = Math.hypot(px - x, py - y);
+            if (kind === "canyon" && d < 13) solid[c] = 1;
+            else if (kind === "wall" && d < 15) near[c] = Math.max(near[c], 2.5);
+          });
+        }
+      });
+    });
     var places = stamps.filter(function (s) { return ORDER[s.t] !== undefined; })
       .sort(function (a, b) { return ORDER[a.t] - ORDER[b.t]; });
     function dry(x, y) { var k = at(x, y); return M.heightAt(w, x, y) >= M.SEA && M.heightAt(w, x - 4, y) >= M.SEA && M.heightAt(w, x + 4, y) >= M.SEA &&

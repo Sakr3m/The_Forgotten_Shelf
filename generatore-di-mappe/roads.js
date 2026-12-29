@@ -1,8 +1,9 @@
-/* Generatore di mappe: i cinque tipi di strada. Il tipo sta scritto in ogni punto ([x, y, tipo]), così resta attaccato
+/* Generatore di mappe: i cinque tipi di strada (mura e canyon, che si tracciano allo stesso modo, sono in barriers.js). Il tipo sta scritto in ogni punto ([x, y, tipo]), così resta attaccato
    alla strada quando la si sposta, la si taglia con la gomma o la si salva; senza tipo è il sentiero di sempre. */
 
 (function (M) {
-  var KINDS = ["path", "cobble", "setts", "cart", "trail"];
+  var KINDS = ["path", "cobble", "setts", "cart", "trail", "wall", "canyon"];
+  M.ROAD_KINDS = KINDS;
   M.roadMark = function (pts, kind) {
     var k = KINDS.indexOf(kind);
     pts.forEach(function (p) { if (k > 0) p[2] = k; else p.length = 2; });
@@ -78,7 +79,8 @@
     }
     g.lineCap = "round";
     g.lineJoin = "round";
-    if (kind === "cobble") {
+    if (M.isBarrier(kind)) M.drawBarrier(g, kind, pts, color, painted);
+    else if (kind === "cobble") {
       if (painted) line(g, pts, "rgba(232,210,158,0.85)", 7);
       along(pts, 3.4, function (x, y, dir, n) {
         [-1.7, 1.7].forEach(function (side, j) {

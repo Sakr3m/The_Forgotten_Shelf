@@ -47,7 +47,12 @@ window.TFS_MAP = window.TFS_MAP || {};
       ["row", "vRow", '<path d="M3 12c2 8 16 8 18 0zM8 12l-5 8M16 12l5 8"/>'],
       ["fishing", "vFishing", '<path d="M3 15h18l-3 5H6zM7 15V9h6v6M15 15V4l6 7"/>'],
       ["sail", "vSail", '<path d="M3 15h18l-3 5H6zM12 15V3M13 4l6 8h-6M11 6l-5 7h5"/>'],
-      ["galley", "vGalley", '<path d="M2 13h18l2-3v5l-3 3H5zM11 13V4h7v6h-7"/>']],
+      ["galley", "vGalley", '<path d="M2 13h18l2-3v5l-3 3H5zM11 13V4h7v6h-7"/>'],
+      ["wreck", "vWreck", '<path d="M3 13l6-2 2 8H6zM14 14l7-4-2 9h-4zM8 11L5 3M3 6l6-1"/>']],
+    marker: [
+      ["x", "vCross", '<path d="M5 5l14 14M19 5L5 19"/>'],
+      ["pin", "vPin", '<path d="M12 21s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM12 7v4"/>'],
+      ["num", "vNumber", '<circle cx="12" cy="12" r="9"/><path d="M10 9l3-2v10"/>']],
     serpent: [
       ["whale", "vWhale", '<path d="M3 17c0-9 12-9 14-1l4-4v7M3 17h15M8 7V4M8 7L6 5M8 7l2-2"/>'],
       ["snake", "vSerpent", '<path d="M4 19c0-9 3-14 7-13M12 19a4 4 0 0 1 8 0M11 6l3 1-3 2"/>'],

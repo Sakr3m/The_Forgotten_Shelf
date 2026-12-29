@@ -89,10 +89,10 @@
         var join = nearest(pts[pts.length - 1], others, 20);
         if (join) pts.push(join.slice());
       }
-    } else {
+    } else if (type === "road") {
       var towns = w.stamps.filter(function (s) { return ["city", "castle", "village", "port"].indexOf(s.t) >= 0; })
         .map(function (s) { return [s.x, s.y]; });
-      var roads = [].concat.apply([], w.roads.filter(function (p) { return p !== own; }));
+      var roads = [].concat.apply([], w.roads.filter(function (p) { return p !== own && !M.barrierOf(p); }));
       [0, pts.length - 1].forEach(function (i) {
         var hook = nearest(pts[i], towns, 30) || nearest(pts[i], roads, 20);
         if (hook) pts[i] = hook.slice();

@@ -534,5 +534,6 @@ window.TFS_MAP = window.TFS_MAP || {};
   K.pine = function (g, x, y, s, snow) { pine(g, M.rng(Math.round(x * 7 + y * 3 + s * 40) + 5), x, y, s, snow); };
   K.leafTree = function (g, x, y, s, snow) { leafTree(g, M.rng(Math.round(x * 7 + y * 3 + s * 40) + 5), x, y, s, snow); };
   K.crag = crag;
+  K.palm = function (g, x, y, s) { palm(g, M.rng(Math.round(x * 7 + y * 3 + s * 40) + 5), x, y, s); };
   K.mouth = mouth;
 })(window.TFS_MAP);

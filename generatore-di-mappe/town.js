@@ -90,6 +90,7 @@
       gates.push(q);
     }
     w.roads.forEach(function (path) {
+      if (M.barrierOf(path)) return;
       if (!path.some(function (p) { return Math.hypot(p[0] - place.x, p[1] - place.y) < 30; })) return;
       path.forEach(function (p) {
         var d = Math.hypot(p[0] - place.x, p[1] - place.y);

@@ -450,14 +450,14 @@
   });
   function sizeGroup(tool) {
     if (tool === "river" || tool === "road" || tool === "bridge") return "links"; // fiumi, strade e ponti: una misura loro
-    if (M.STAMPS.indexOf(tool) >= 0 && !M.NATURAL[tool]) return "built";
+    if ((M.STAMPS.indexOf(tool) >= 0 || tool === "wall") && !M.NATURAL[tool]) return "built";
     if (WATERS[tool] !== undefined || GROUNDS[tool]) return "paint"; // terra e acqua hanno una misura sola
     if (tool === "land" || tool === "sea") return "shape";
     return tool === "erase" || tool === "realm" ? tool : "other";
   }
   function refresh() {
     opts.size = opts["size_" + sizeGroup(opts.tool)];
-    if (M.STAMPS.indexOf(opts.tool) >= 0 && opts.tool !== "bridge") opts[M.NATURAL[opts.tool] ? "lastNature" : "lastBuilt"] = opts.tool;
+    if ((M.STAMPS.indexOf(opts.tool) >= 0 && opts.tool !== "bridge") || M.isBarrier(opts.tool)) opts[M.NATURAL[opts.tool] ? "lastNature" : "lastBuilt"] = opts.tool;
     if (GROUNDS[opts.tool]) { opts.lastGround = opts.tool; opts.lastPaint = "ground"; }
     if (opts.tool === "river" || opts.tool === "road" || opts.tool === "bridge") opts.lastLink = opts.tool;
     if (WATERS[opts.tool] !== undefined) { opts.lastWater = opts.tool; opts.lastPaint = "water"; }
@@ -903,7 +903,7 @@
   var RADIUS = nine([12, 22, 32, 45, 62, 85, 100, 120, 140]);
   var WIDTH = nine([0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.35, 2.55, 2.8]); // quanto si ingrossano fiumi e strade
   var SCALE = nine([0.5, 0.7, 0.9, 1.1, 1.4, 1.7, 1.95, 2.15, 2.4]);
-  var SEEDS = { mountain: 28, hill: 28, forest: 24, tree: 16, swamp: 42, dunes: 40 }; // gli elementi che si ripetono trascinando, e a che distanza
+  var SEEDS = { mountain: 28, hill: 28, forest: 24, tree: 16, swamp: 42, dunes: 40, reef: 44 }; // gli elementi che si ripetono trascinando, e a che distanza
   var SCATTER = { forest: true, tree: true, swamp: true }; // quelli con la densità: tanti insieme
   // quanto è grande il tocco dello strumento in mano, in pixel dello schermo (0: non è un pennello)
   M.brushRing(canvas, frame, function () {
@@ -1053,7 +1053,7 @@
     if (!s) { undo.pop(); M.say("mg.bridgeDrag"); return; }
     var l = Math.hypot(s.dx, s.dy) || 1, ux = s.dx / l, uy = s.dy / l;
     var stops = [];
-    world.roads.forEach(function (r) { stops.push(r[0], r[r.length - 1]); });
+    world.roads.forEach(function (r) { if (!M.barrierOf(r)) stops.push(r[0], r[r.length - 1]); });
     var ends = [-1, 1].map(function (side) {
       var x = s.x + s.dx * side, y = s.y + s.dy * side;
       // una strada interrotta lì vicino: il ponte si aggancia al suo capo
@@ -1076,8 +1076,10 @@
       if (opts.tool === "sandworm") M.say("mg.onlySand");
       return;
     }
-    var s = { t: opts.tool, x: Math.round(p.x), y: Math.round(p.y), s: SCALE[opts.size], v: Math.floor(Math.random() * 1000) };
+    var s = { t: opts.tool, x: Math.round(p.x), y: Math.round(p.y), s: SCALE[opts.size] * (opts.tool === "marker" ? 1.5 : 1), v: Math.floor(Math.random() * 1000) };
     if (M.VARIANTS[opts.tool]) s.k = opts["v_" + opts.tool];
+    // i segnaposto numerati si contano da soli: il prossimo è il più alto sulla mappa, più uno
+    if (s.t === "marker" && s.k === "num") s.k = "n" + (world.stamps.reduce(function (top, o) { return o.t === "marker" && o.k && o.k.charAt(0) === "n" ? Math.max(top, +o.k.slice(1) || 0) : top; }, 0) + 1);
     if (SEEDS[opts.tool]) {
       s.x += Math.round((Math.random() - 0.5) * 10);
       s.s *= 0.85 + Math.random() * 0.3;
@@ -1192,14 +1194,14 @@
     else if (tool === "realm") {
       M.realmDab(world, p, RADIUS[opts.size] * f, opts.realmMode === "remove" ? 0 : +opts.v_realm.slice(1), roughAt);
     } else if (tool === "bridge") bridge(p, first);
-    else if (tool === "river" || tool === "road") {
+    else if (tool === "river" || tool === "road" || M.isBarrier(tool)) {
       var raw = drag.raw || (drag.raw = []), last = raw[raw.length - 1];
       if (last && Math.hypot(p.x - last[0], p.y - last[1]) < 4) return;
       raw.push([p.x, p.y]);
       var line = drag.line, soft = M.livePath(raw);
-      if (tool === "road") M.roadMark(soft, opts.road);
+      if (tool !== "river") M.roadMark(soft, tool === "road" ? opts.road : tool);
       M.widthMark(soft, WIDTH[opts.size]);
-      if (tool === "road") { layRoad(soft); redraw(); return; }
+      if (tool !== "river") { layRoad(soft); redraw(); return; }
       line.length = 0;
       Array.prototype.push.apply(line, soft);
       var list = world.rivers;
@@ -1235,7 +1237,7 @@
     var tool = hand ? "move" : rubber ? "erase" : M.toolOff ? "move" : opts.tool; // toolOff: strumento spento (rail-panels.js)
     var p = point(e);
     // un livello bloccato o nascosto non si tocca
-    var layer = tool === "land" || tool === "sea" || GROUNDS[tool] || WATERS[tool] !== undefined ? "land" : tool === "river" ? "rivers" : tool === "road" ? "roads"
+    var layer = tool === "land" || tool === "sea" || GROUNDS[tool] || WATERS[tool] !== undefined ? "land" : tool === "river" ? "rivers" : tool === "road" || M.isBarrier(tool) ? "roads"
       : tool === "name" ? "names" : tool === "realm" ? "realms" : tool === "move" || tool === "select" || tool === "erase" ? "" : "stamps";
     if (layer && !M.can(world, layer)) { M.say("mg.layerStop"); return; }
     if (tool === "name") {
@@ -1275,7 +1277,7 @@
   });
   function end(e) {
     if (!drag || e.pointerId !== drag.id) return;
-    if (drag.tool === "river" || drag.tool === "road") finishLine();
+    if (drag.tool === "river" || drag.tool === "road" || M.isBarrier(drag.tool)) finishLine();
     if (drag.tool === "bridge") moor();
     if (drag.before) { M.realmSmart(world, drag.before, +opts.v_realm.slice(1)); redraw(); } // il confine vero si cerca a pennello alzato
     var touched = !drag.pan;
@@ -1297,10 +1299,10 @@
   }
   // il tratto provvisorio diventa quello definitivo
   function finishLine() {
-    if (drag.tool === "road") {
+    if (drag.tool !== "river") {
       lift();
-      var road = M.finishPath(world, drag.raw || [], "road", null);
-      M.roadMark(road, opts.road);
+      var road = M.finishPath(world, drag.raw || [], drag.tool, null);
+      M.roadMark(road, drag.tool === "road" ? opts.road : drag.tool);
       M.widthMark(road, WIDTH[opts.size]);
       layRoad(road);
       if (!drag.pieces.length) {

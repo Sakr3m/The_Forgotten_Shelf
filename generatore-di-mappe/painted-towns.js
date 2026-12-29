@@ -677,6 +677,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     tufts(g, r, 0, 9, 26, 4, 10);
   }
 
+  Object.assign(K, { house: house, tower: tower, rampart: rampart, gate: gate });
   Object.assign(M.DRAW, { city: city, village: village, castle: castle, port: port, camp: camp, temple: temple, ruins: ruins,
     stones: megaliths, tower: watchtower, belltower: church, lighthouse: lighthouse, mill: mill, mine: mine });
 })(window.TFS_MAP);

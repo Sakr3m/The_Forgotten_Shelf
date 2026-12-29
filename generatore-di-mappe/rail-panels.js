@@ -20,7 +20,7 @@
     if (GROUNDS.indexOf(t) >= 0 || t.indexOf("w_") === 0) return "paint"; // terra e mare nello stesso pannello, terra sopra
     if (t === "land" || t === "sea") return "shape";
     if (t === "river" || t === "road" || t === "bridge") return "links";
-    if (M.STAMPS.indexOf(t) >= 0) return M.NATURAL[t] ? "nature" : "built";
+    if (M.STAMPS.indexOf(t) >= 0 || M.isBarrier(t)) return M.NATURAL[t] ? "nature" : "built";
     return t === "realm" || t === "erase" ? t : "";
   }
 

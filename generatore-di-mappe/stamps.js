@@ -162,6 +162,12 @@ window.TFS_MAP = window.TFS_MAP || {};
       lines(g, [[-24, -2, -12, -13, 0, -16, 12, -13, 24, -2], [-12, -13, -12, -6], [0, -16, 0, -8], [12, -13, 12, -6]]);
     },
     ship: function (g, c, v, kind) {
+      if (kind === "wreck") { // il relitto spezzato
+        poly(g, [-22, -8, -12, -12, -8, -5, -2, -7, 0, 4, -14, 4], c.roof, c.ink);
+        poly(g, [8, -4, 14, -10, 24, -12, 20, 4, 10, 4], c.roof, c.ink);
+        lines(g, [[-8, -6, -14, -30], [-18, -24, -8, -27], [-24, 8, -14, 6, -4, 8], [6, 8, 16, 6, 26, 8]]);
+        return;
+      }
       var wake = [[-22, 8, -16, 6, -10, 8], [6, 8, 12, 6, 18, 8]];
       if (kind === "row") { // barca a remi
         poly(g, [-14, -6, 14, -6, 9, 2, -9, 2], c.roof, c.ink);
@@ -390,6 +396,122 @@ window.TFS_MAP = window.TFS_MAP || {};
       g.fill();
       lines(g, [[-15, -9, 10, -7], [-15, -20, 10, -18], [-11, -30, 12, -26], [11, -43, 13, -39], [20, -35, 16, -35], [19, -29, 16, -32], [-27, -5, -20, -8], [25, -6, 31, -10]]);
     },
+    waterfall: function (g, c) {
+      poly(g, [-28, 6, -22, -24, 22, -24, 28, 6], c.fill, c.ink);
+      poly(g, [-7, -24, 7, -24, 10, 6, -10, 6], c.shade, c.ink);
+      lines(g, [[-3, -22, -4, 3], [2, -20, 3, 4], [-19, -16, -15, 2], [17, -18, 21, 1], [-18, 10, -10, 8, -2, 11, 6, 8, 16, 10]]);
+    },
+    oasis: function (g, c) {
+      g.beginPath();
+      g.ellipse(0, 4, 18, 7, 0, 0, Math.PI * 2);
+      g.fillStyle = c.shade;
+      g.fill();
+      g.stroke();
+      [[-14, -2, 1], [13, -4, -1]].forEach(function (p) {
+        var x = p[0], y = p[1], t = y - 22;
+        lines(g, [[x, y, x + 2 * p[2], y - 12, x, t], [x, t, x - 10, t + 3], [x, t, x - 7, t - 6], [x, t, x + 8, t - 6], [x, t, x + 11, t + 3]]);
+      });
+    },
+    portal: function (g, c) {
+      poly(g, [-18, 4, -18, 0, 18, 0, 18, 4], c.fill, c.ink);
+      [[14, c.fill], [8, c.shade]].forEach(function (q) {
+        g.beginPath();
+        g.moveTo(-q[0], 0);
+        g.lineTo(-q[0], -22);
+        g.arc(0, -22, q[0], Math.PI, Math.PI * 2);
+        g.lineTo(q[0], 0);
+        g.fillStyle = q[1];
+        g.fill();
+        g.stroke();
+      });
+      lines(g, [[0, -10, -4, -16, 0, -22, 4, -16, 0, -13]]);
+    },
+    whirlpool: function (g) {
+      g.beginPath();
+      for (var i = 0; i <= 60; i++) {
+        var a = i * 0.32, d = 1.5 + i * 0.45;
+        g[i ? "lineTo" : "moveTo"](Math.cos(a) * d, Math.sin(a) * d * 0.5);
+      }
+      g.stroke();
+    },
+    reef: function (g, c) {
+      poly(g, [-20, 3, -15, -7, -10, 3], c.fill, c.ink);
+      poly(g, [-6, 1, 1, -14, 8, 1], c.fill, c.ink);
+      poly(g, [10, 5, 15, -5, 21, 5], c.fill, c.ink);
+      lines(g, [[-24, 6, -16, 5], [-8, 6, 0, 5], [6, 9, 14, 8], [18, 8, 25, 7]]);
+    },
+    cemetery: function (g, c) {
+      [[-16, -4], [0, -7], [15, -3], [-8, 8], [9, 9]].forEach(function (p, i) {
+        if (i % 2) lines(g, [[p[0], p[1], p[0], p[1] - 14], [p[0] - 4, p[1] - 10, p[0] + 4, p[1] - 10]]);
+        else {
+          g.beginPath();
+          g.moveTo(p[0] - 4.5, p[1]);
+          g.lineTo(p[0] - 4.5, p[1] - 8);
+          g.arc(p[0], p[1] - 8, 4.5, Math.PI, Math.PI * 2);
+          g.lineTo(p[0] + 4.5, p[1]);
+          g.closePath();
+          g.fillStyle = c.fill;
+          g.fill();
+          g.stroke();
+        }
+      });
+      lines(g, [[-25, 2, -18, 1], [18, 4, 26, 3]]);
+    },
+    battlefield: function (g, c) {
+      lines(g, [[-14, 6, 12, -22], [14, 6, -12, -22], [-12, -1, -5, 6], [12, -1, 5, 6], [-22, 6, -22, -20]]);
+      poly(g, [-22, -20, -11, -17, -22, -13], c.roof, c.ink);
+      g.beginPath();
+      g.arc(17, 3, 6, 0, Math.PI * 2);
+      g.fillStyle = c.fill;
+      g.fill();
+      g.stroke();
+    },
+    monastery: function (g, c) {
+      house(g, c, -16, 0, 14, 10);
+      house(g, c, 16, 0, 14, 10);
+      poly(g, [-9, 0, -9, -17, 9, -17, 9, 0], c.fill, c.ink);
+      g.beginPath();
+      g.arc(0, -17, 9, Math.PI, Math.PI * 2);
+      g.fillStyle = c.roof;
+      g.fill();
+      g.stroke();
+      lines(g, [[0, -26, 0, -35], [-4, -32, 4, -32], [-3, 0, -3, -6, 0, -9, 3, -6, 3, 0], [-28, 5, 28, 5]]);
+    },
+    fort: function (g, c) {
+      var teeth = [-24, 4];
+      for (var x = -24; x <= 20; x += 8) teeth.push(x, -12, x + 4, -18, x + 8, -12);
+      teeth.push(24, 4);
+      poly(g, teeth, c.fill, c.ink);
+      poly(g, [-5, 4, -5, -7, 5, -7, 5, 4], c.shade, c.ink);
+      lines(g, [[-16, -16, -16, -8], [0, -12, 0, -34], [-8, 4, -8, -12], [8, 4, 8, -12]]);
+      poly(g, [0, -34, 12, -30, 0, -26], c.roof, c.ink);
+    },
+    marker: function (g, c, v, kind) {
+      if (kind === "x" || !kind) {
+        g.lineWidth = 4;
+        lines(g, [[-9, -8, 9, 6], [9, -8, -9, 6]]);
+        return;
+      }
+      g.beginPath();
+      g.moveTo(0, 1);
+      g.arc(0, -19, 11, Math.PI * 0.8, Math.PI * 0.2);
+      g.closePath();
+      g.fillStyle = c.fill;
+      g.fill();
+      g.stroke();
+      if (kind === "pin") {
+        g.beginPath();
+        g.arc(0, -19, 4, 0, Math.PI * 2);
+        g.fillStyle = c.ink;
+        g.fill();
+        return;
+      }
+      g.fillStyle = c.ink;
+      g.font = "700 14px 'Cormorant Garamond', serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(kind === "num" ? "1" : kind.slice(1), 0, -18.4);
+    },
     serpent: function (g, c, v, kind) {
       function eye(x, y) { g.beginPath(); g.arc(x, y, 1.3, 0, Math.PI * 2); g.fillStyle = c.ink; g.fill(); }
       function body(path) { g.beginPath(); path(); g.closePath(); g.fillStyle = c.fill; g.fill(); g.stroke(); }
@@ -443,9 +565,9 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   M.STAMPS = Object.keys(draw);
   // gli elementi naturali stanno in un pannello, quelli fatti dall'uomo nell'altro (i ponti stanno nelle reti di collegamento)
-  M.NATURAL = { mountain: true, hill: true, volcano: true, seavolcano: true, forest: true, tree: true, swamp: true, serpent: true, cave: true, mine: true, dunes: true, sacredtree: true, dragon: true, crater: true, drake: true, flydrake: true, sandworm: true };
-  M.AFLOAT = { ship: true, bridge: true, port: true, serpent: true, seavolcano: true, flydrake: true }; // possono stare sull'acqua
-  M.SEA_ONLY = { ship: true, serpent: true, seavolcano: true };   // stanno solo in mare: se sotto arriva la terra spariscono
+  M.NATURAL = { mountain: true, hill: true, volcano: true, seavolcano: true, forest: true, tree: true, swamp: true, serpent: true, cave: true, mine: true, dunes: true, sacredtree: true, dragon: true, crater: true, drake: true, flydrake: true, sandworm: true, waterfall: true, oasis: true, portal: true, whirlpool: true, reef: true, canyon: true };
+  M.AFLOAT = { ship: true, bridge: true, port: true, serpent: true, seavolcano: true, flydrake: true, whirlpool: true, reef: true, marker: true }; // possono stare sull'acqua
+  M.SEA_ONLY = { ship: true, serpent: true, seavolcano: true, whirlpool: true, reef: true };   // stanno solo in mare: se sotto arriva la terra spariscono
   M.DRY_ONLY = { drake: true, sandworm: true }; // creature di terra: non si lasciano spostare dove non possono stare
   // si può posare lì? il verme solo sulla sabbia (bioma 3), il drago in volo dappertutto
   M.fits = function (w, t, x, y) {

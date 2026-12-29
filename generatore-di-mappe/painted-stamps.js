@@ -328,7 +328,8 @@ window.TFS_MAP = window.TFS_MAP || {};
   function traces(seen, mouths) {
     var out = new Map();
     // i riquadri si calcolano subito: il percorso si allunga sul posto mentre lo si disegna
-    function path(tag, pts) { var key = tag + JSON.stringify(pts) + M.widthOf(pts), boxes = []; along(boxes, pts, 14 + 10 * M.widthOf(pts)); out.set(key, boxes); }
+    function path(tag, pts) { var key = tag + JSON.stringify(pts) + M.widthOf(pts), boxes = []; along(boxes, pts, 14 + (tag === "s" ? 24 : 10) * M.widthOf(pts)); out.set(key, boxes); }
+    // una porta nelle mura compare o sparisce con la strada: i suoi riquadri sono quelli, larghi, del percorso
     seen.rivers.forEach(function (pts) { path("r", pts); });
     seen.roads.forEach(function (pts) { path("s", pts); });
     mouths.forEach(function (m) {
@@ -424,14 +425,16 @@ window.TFS_MAP = window.TFS_MAP || {};
   function things(g, w, boxes, seen, season, mouths) {
     function inside(s) { var r = reach(s); return !boxes || touches(boxes, s.x - r, s.y - r, s.x + r, s.y + r); }
     // ciò che è fatto di terreno va sotto a tutto, così non copre i piedi di monti e paesi
-    var list = seen.stamps.filter(inside).sort(function (a, b) { return (a.t === "dunes" ? 0 : 1) - (b.t === "dunes" ? 0 : 1) || a.y - b.y; });
+    var list = seen.stamps.filter(inside).sort(function (a, b) { return under(a) - under(b) || a.y - b.y; });
+    function under(s) { return s.t === "dunes" ? 0 : s.t === "marker" ? 2 : 1; } // i segnaposto stanno sopra a tutto
     g.save();
     g.lineCap = "round";
     g.lineJoin = "round";
     list.forEach(function (s) { if (farmed(w, s)) fields(g, w, s); });
     seen.rivers.forEach(function (pts) { if (pts.length > 1) river(g, pts); });
     mouths.forEach(function (m) { melt(g, m); }); // alle foci il colore del fiume si scioglie in quello del mare
-    seen.roads.forEach(function (pts) { M.drawRoad(g, pts, "#6b4522", true); });
+    M.byDepth(seen.roads).forEach(function (pts) { M.drawRoad(g, pts, "#6b4522", true); });
+    M.drawGates(g, seen.roads, true);
     list.forEach(function (s) { if (s.t === "mountain" || s.t === "volcano") foothills(g, w, s); });
     list.forEach(function (s) {
       // d'inverno la neve è ovunque; d'autunno le chiome si accendono

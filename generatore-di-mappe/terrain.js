@@ -317,9 +317,13 @@ window.TFS_MAP = window.TFS_MAP || {};
 
     // ---------- i paesi ----------
     // quanto ci si vive bene: clima mite, un fiume o il mare vicino
-    function living(x, y, d, k) { return (mild(k) ? 2 : k === 4 || k === 6 ? 0.8 : 0.3) + (riverAt(x, y) < 70 ? 1.2 : 0) + (d >= 4 && d <= 16 ? 1 : 0); }
+    function living(x, y, d, k) {
+      if (k === 3) return 0.02; // nel deserto solo se non c'è altro
+      var v = (mild(k) ? 2.6 : k === 4 ? 0.8 : 0.5) + (riverAt(x, y) < 70 ? 1.2 : 0) + (d >= 9 && d <= 28 ? 1 : 0);
+      return d < 9 ? Math.max(0.05, v - 2.6) : v; // la costa è di porti e fari
+    }
     function some(t, n, score, gap) {
-      n = Math.max(gen.town > -2 ? 1 : 0, Math.round(n * town * big));
+      n = Math.max(gen.town > -2 ? 1 : 0, Math.round(n * town * big * (1 - share(3) * 0.6)));
       gap /= Math.sqrt(Math.max(1, town));
       for (var i = 0; i < n; i++) {
         var at = best(function (x, y, d, k) { return d >= 3 && count(PEAK, x, y, 34) === 0 ? score(x, y, d, k) : 0; }, gap, 350);
@@ -329,10 +333,10 @@ window.TFS_MAP = window.TFS_MAP || {};
     if (built) {
       some("city", 3.4, living, 210);
       // i castelli dominano l'entroterra, meglio se ai piedi dei monti
-      some("castle", 1.8, function (x, y, d, k) { return d >= 7 ? 1 + Math.min(1.5, count(PEAK, x, y, 130) / 5) + (mild(k) ? 0.5 : 0) : 0; }, 160);
+      some("castle", 1.8, function (x, y, d, k) { return d >= 9 ? (k === 3 ? 0.02 : 1 + Math.min(1.5, count(PEAK, x, y, 130) / 5) + (mild(k) ? 0.5 : 0)) : 0; }, 160);
       some("village", 7, living, 95);
       // le torri di guardia stanno sulla costa o alla frontiera, lontano dalle città
-      some("tower", 1.6, function (x, y, d) { return (d <= 4 ? 1.5 : 0.4) + (count({ city: 1 }, x, y, 220) ? 0 : 1); }, 110);
+      some("tower", 1.6, function (x, y, d) { return (d <= 4 ? 0.5 : 0.9) + (count({ city: 1 }, x, y, 220) ? 0 : 1); }, 110);
     }
     var homes = w.stamps.filter(function (s) { return s.t === "village" || s.t === "city" || s.t === "castle"; });
     function home(x, y) {
@@ -346,27 +350,27 @@ window.TFS_MAP = window.TFS_MAP || {};
       some("mill", 2, function (x, y, d, k) { var h = home(x, y); return mild(k) && h > 60 && h < 115 ? 1 + (riverAt(x, y) < 60 ? 1 : 0) : 0; }, 60);
     }
     // gli accampamenti stanno dove non si vive: deserto e frontiere
-    if (built && gen.town > -2) some("camp", 0.6 + drySh * 3, function (x, y, d, k) { return home(x, y) > 120 ? (dry(k) ? 2 : 0.5) : 0; }, 90);
+    if (built && gen.town > -2) some("camp", 0.6 + drySh * 1.5, function (x, y, d, k) { return home(x, y) > 120 ? (dry(k) ? 2 : 0.5) : 0; }, 90);
 
     // porti: sulla riva, se possibile vicino a una città
     function shore(x, y) { var d = cellDist(x, y); return d >= 1 && d <= 2; }
     var cities = w.stamps.filter(function (s) { return s.t === "city"; });
-    var ports = 0, wantPorts = w.type === "continent" ? many(2) : many(3);
+    var ports = 0, wantPorts = w.type === "continent" ? many(4) : many(5);
     for (var n = 0; built && gen.town > -2 && n < 1500 && ports < wantPorts; n++) {
       var near1 = n < 1000 && cities.length ? cities[n % cities.length] : null;
       var px = near1 ? near1.x + (r() - 0.5) * 240 : 40 + r() * (w.W - 80);
       var py = near1 ? near1.y + (r() - 0.5) * 240 : 40 + r() * (w.H - 80);
       if (px < 40 || py < 40 || px > w.W - 40 || py > w.H - 40) continue;
       if (M.heightAt(w, px, py) < SEA || !shore(px, py) || !free(px, py, 55)) continue;
-      if (w.stamps.some(function (s) { return s.t === "port" && Math.hypot(s.x - px, s.y - py) < 250; })) continue;
+      if (w.stamps.some(function (s) { return s.t === "port" && Math.hypot(s.x - px, s.y - py) < 170; })) continue;
       put("port", px, py, 1);
       ports++;
     }
     // il faro guarda il mare aperto, non un laghetto
-    if (built && gen.town > -2) for (var f = w.type === "archipelago" || w.type === "island" ? 2 : 1; f > 0; f--) {
+    if (built && gen.town > -2) for (var f = w.type === "archipelago" || w.type === "island" ? many(4) : many(3); f > 0; f--) {
       var light = best(function (x, y, d) {
         var sea = seaAround(x, y, 90);
-        return d >= 1 && d <= 2 && sea >= 3 && count({ lighthouse: 1 }, x, y, 350) === 0 ? sea : 0;
+        return d >= 1 && d <= 2 && sea >= 3 && count({ lighthouse: 1 }, x, y, 210) === 0 && count({ port: 1 }, x, y, 90) === 0 ? sea : 0;
       }, 70, 900);
       if (light) put("lighthouse", light[0], light[1], 1);
     }
@@ -510,6 +514,9 @@ window.TFS_MAP = window.TFS_MAP || {};
     M.clearRivers(w);
     M.tidyStamps(w);
     M.seaLife(w, r, nature, built, big);
+    M.genSea(w, r, nature, built, big);
+    M.genExtras(w, { r: r, nature: nature, built: built, big: big, drySh: drySh, share: share, many: many, best: best, put: put, lone: lone,
+      count: count, home: home, riverAt: riverAt, cellDist: cellDist, kindAt: kindAt, dry: dry });
     dress(w, climate, r);
     // i fiumi restano in vista: si sgombera ciò che li coprirebbe (non gli insediamenti)
     var room = { mountain: 24, hill: 18, forest: 17, swamp: 18, dunes: 22 };

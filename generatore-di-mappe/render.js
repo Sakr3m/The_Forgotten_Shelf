@@ -248,9 +248,10 @@ window.TFS_MAP = window.TFS_MAP || {};
       }
     });
 
-    seen.roads.forEach(function (pts) { M.drawRoad(g, pts, c.road, false); });
+    M.byDepth(seen.roads).forEach(function (pts) { M.drawRoad(g, pts, c.road, false); });
+    M.drawGates(g, seen.roads, false, c.ink);
 
-    seen.stamps.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (s) { M.drawStamp(g, c, s); });
+    seen.stamps.slice().sort(function (a, b) { return (a.t === "marker" ? 1 : 0) - (b.t === "marker" ? 1 : 0) || a.y - b.y; }).forEach(function (s) { M.drawStamp(g, c, s); });
 
     finish(g, w, c);
     g.restore();
