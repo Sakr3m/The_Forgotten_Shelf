@@ -1,4 +1,4 @@
-/* "Altre sezioni" (solo home): il pulsante chiede la password e mostra, sotto il menu, le sezioni nascoste (accese) e le pagine in arrivo (barrate).
+/* "Altre sezioni" (solo home): il pallino col lucchetto chiede la password e mette, al posto dei pulsanti del menu, le sezioni nascoste (accese) e le pagine in arrivo (barrate).
    Non si salva niente: la password si chiede ogni volta (anche ripremendo il pulsante dopo averle richiuse, o tornando sulla home).
    È un lucchetto da cantiere, non una protezione vera: il codice di un sito statico è leggibile da chiunque. Aspetto in css/others.css. */
 
@@ -62,11 +62,27 @@
     input.focus({ preventScroll: true });
   }
 
+  var main = document.getElementById("menu-main");
+  var menu = document.getElementById("menu");
+
+  // una fila di pulsanti si dissolve, poi compare l'altra al suo posto
+  function swap(from, to) {
+    window.clearTimeout(listTimer);
+    from.classList.remove("is-on");
+    from.classList.add("is-off");
+    listTimer = window.setTimeout(function () {
+      from.hidden = true;
+      to.classList.remove("is-off");
+      show(to);
+    }, FADE);
+  }
+
+  // nella versione con l'intro animata (scaffaliera, menu nascosto) per ora il lucchetto non fa niente
   button.addEventListener("click", function () {
+    if (menu.hidden) return;
     if (button.getAttribute("aria-expanded") === "true") {
       button.setAttribute("aria-expanded", "false");
-      list.parentNode.classList.remove("has-others");
-      listTimer = hide(list);
+      swap(list, main);
     } else {
       open(button, showList);
     }
@@ -86,10 +102,8 @@
   });
 
   function showList() {
-    window.clearTimeout(listTimer);
     button.setAttribute("aria-expanded", "true");
-    show(list);
-    list.parentNode.classList.add("has-others");
+    swap(main, list);
   }
 
   window.TFS_ASK_PASS = open; // la usa anche il pallino dell'esperienza (js/intro-mode.js)
@@ -105,7 +119,8 @@
     list.hidden = true;
     box.classList.remove("is-on");
     list.classList.remove("is-on");
-    list.parentNode.classList.remove("has-others");
+    main.hidden = false;
+    main.classList.remove("is-off");
     button.setAttribute("aria-expanded", "false");
   });
 })();

@@ -69,5 +69,10 @@ window.TFS_I18N.strings["es-419"] = {
   "wc.more": "Y ya que estás aquí, date una vuelta por las otras páginas del estante.",
   "wc.temp": "Este aviso es temporal, para quienes llegan desde los enlaces publicitarios de las redes: solo aparece la primera vez.",
   "wc.pc": "Por ahora solo se usa desde la computadora: copia el enlace y ábrelo ahí.",
-  "wc.coffee": "Invítame un café"
+  "wc.coffee": "Invítame un café",
+  "ie.tool.fill": "Balde de pintura",
+  "ie.p.width": "Ancho",
+  "ie.tool.clone": "Sello de clonación",
+  "ie.apply": "Aplicar",
+  "ie.fg": "Color principal"
 };

@@ -49,4 +49,16 @@ window.TFS_I18N.strings["en-GB"] = {
   "info.mmColor": "The stroke colour.",
   "mm.photoGray": "Greyscale",
   "info.mmxFocus": "Rays towards one point: drag the small circle to move it.",
+  "ie.fg": "Foreground colour",
+  "ie.bg": "Background colour",
+  "ie.swapColors": "Swap colours",
+  "ie.tool.tone": "Light and colour",
+  "ie.h.picker": "Click takes the main colour, Alt + click the background one.",
+  "ie.m.fillFg": "Fill with main colour",
+  "ie.a.balance": "Colour balance",
+  "ie.a.invert": "Invert colours",
+  "ie.b.color-burn": "Colour burn",
+  "ie.b.color-dodge": "Colour dodge",
+  "ie.b.color": "Colour",
+  "ie.p.color": "Colour"
 };

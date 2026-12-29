@@ -1,0 +1,536 @@
+/* Stili solo della pagina "Editor di immagini" (ingresso, colonne e pallini come nel Generatore di mappe) (quelli comuni a tutte le pagine interne stanno in css/page.css).
+   Qui la schermata d'ingresso (le rune) e, dopo il click, mappa e comandi. Misure in vw, riferimento 1920 px. */
+
+/* Prima del click vale tutta la pagina per entrare (come nella home) */
+.ie {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ie.is-entered {
+  cursor: default;
+  user-select: auto;
+}
+
+.ie__welcome {
+  top: -1.82292vw; /* alzata di 35 px: il blocco (titolo + "Clicca per entrare") sta al centro della pagina */
+  position: relative; /* titolo e filetto stanno al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
+  text-align: center;
+}
+
+/* Il titolo vero (h1) resta per i lettori di schermo e per la scheda del browser; a vederlo sono le rune qui sotto */
+.ie__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  font-size: 30px; /* titolo nascosto: serve ai lettori vocali */
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Titolo scritto dalle rune: una runa sopra a ogni lettera (le spaziature fra le parole sono celle vuote).
+   Ogni runa si accende e subito dopo compare la sua lettera; a fine animazione restano le lettere e le rune spente.
+   L'animazione parte quando la pagina inizia a comparire, dopo 1 secondo (--fade-ms) di dissolvenza: lo stesso istante di "Clicca per entrare". */
+.ie__runes {
+  --ie-base: var(--fade-ms, 1000ms); /* attesa iniziale: script.js la porta a 0 se il titolo si riscrive (cambio lingua) */
+  --ie-step: 0.2s;                   /* distanza fra una lettera e la successiva */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.78125vw; /* 15 px */
+  min-height: 6.77083vw; /* 130 px: il posto del titolo è tenuto anche prima che le rune siano composte, così niente salti */
+  max-width: 90vw;
+  margin: 0 auto;
+}
+
+.ie__r {
+  width: 3.125vw; /* 60 px */
+  text-align: center;
+}
+
+.ie__r--sp { width: 2.60417vw; } /* 50 px: spazio fra le parole */
+
+.ie__r svg {
+  display: block;
+  width: 2.34375vw;  /* 45 px */
+  height: 3.125vw; /* 60 px */
+  margin: 0 auto;
+  fill: none;
+  stroke: rgba(var(--t-main-rgb), 0.28);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.ie__r .ie__l {
+  display: block;
+  margin-top: 0.52083vw; /* 10 px */
+  font-family: "Philosopher", var(--btn-font, "Philosopher"), var(--serif); /* aste appuntite, in tono con le rune */
+  font-weight: 700;
+  font-size: 2.60417vw; /* 50 px, come il titolo di prima */
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--t-bright);
+  text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.3);
+}
+
+@keyframes ie-rune {
+  0%   { stroke: rgba(var(--t-main-rgb), 0.28); filter: none; }
+  25%  { stroke: rgb(var(--t-light-rgb)); filter: drop-shadow(0 0 0.36458vw rgba(var(--t-glow-rgb), 0.8)); }
+  100% { stroke: rgba(var(--t-main-rgb), 0.28); filter: none; }
+}
+
+@keyframes ie-letter { /* dissolvenza da 0 a 1: la usano le rune (a inizio animazione) e le lettere */
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Lo stato di base è quello finale (lettere visibili, rune spente); le animazioni partono dopo il fade-in della pagina */
+/* Prima compaiono tutte le rune spente (0,5 s, insieme a "Clicca per entrare"), poi si accendono una a una */
+html:not(.fonts-loading) .ie__r svg {
+  animation:
+    ie-letter 0.5s ease var(--ie-base) backwards,
+    ie-rune 0.9s ease calc(var(--ie-base) + 0.5s + var(--i) * var(--ie-step)) backwards;
+}
+
+html:not(.fonts-loading) .ie__r .ie__l {
+  animation: ie-letter 0.6s ease calc(var(--ie-base) + 0.5s + var(--i) * var(--ie-step) + 0.15s) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.fonts-loading) .ie__r svg,
+  html:not(.fonts-loading) .ie__r .ie__l { animation: none; }
+}
+
+/* Filetto con rombo sotto il titolo (lo stesso dell'Agenda) */
+.ie__rule {
+  position: relative;
+  display: block;
+  width: 15.625vw; /* 300 px */
+  height: 1px;
+  margin: 1.5625vw auto 0; /* 30 px sotto il titolo */
+  background: linear-gradient(90deg, transparent, rgba(var(--t-main-rgb), 0.7) 30%, rgba(var(--t-main-rgb), 0.7) 70%, transparent);
+}
+
+.ie__rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.52083vw; /* 10 px */
+  height: 0.52083vw;
+  background: rgba(var(--t-light-rgb), 0.9);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ie__hint-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.3125vw; /* 6 px dal filetto: "Clicca per entrare" sta 50 px sotto la parte più bassa del logo, in tutte le pagine */
+  display: flex;
+  justify-content: center;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+/* Dopo il click le rune svaniscono e al loro posto compaiono la mappa e le due colonne di comandi */
+.ie__welcome {
+  transition: opacity var(--fade-ms, 1000ms) ease;
+}
+
+.ie.is-entered .ie__welcome {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+/* ---------- Mappa e comandi (stesse posizioni dell'Agenda) ---------- */
+.ie {
+  --v: 0.0520833vw; /* 1 px a 1920 */
+}
+
+.ie__stage,
+.ie__opts {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+.ie.is-entered .ie__stage,
+.ie.is-entered .ie__opts {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease var(--fade-ms, 1000ms);
+}
+
+.ie__stage {
+  left: calc(450 * var(--v));
+  width: calc(1020 * var(--v));
+  /* 50 px sotto il lettore musicale e 50 px sopra i pulsanti in basso, come Racconti brevi e Libri */
+  top: calc(180 * var(--v));
+  bottom: calc(130 * var(--v));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* la stessa frase dell'Agenda, identica: righette, rombi, font e misure. Sta dentro i 50 px tra la mappa e i pulsanti in basso */
+.ie__note {
+  --p: min(0.0520833vw, 0.0925926vh);
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: calc(1020 * var(--v));
+  transform: translateX(-50%);
+  height: calc(50 * var(--v));
+  display: flex;
+  align-items: center;
+  gap: calc(15 * var(--p));
+  margin: 0;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: calc(20 * var(--p));
+  line-height: calc(25 * var(--p));
+  color: rgba(var(--t-text-rgb), 0.8);
+}
+.ie__ln { flex: 1; min-width: calc(30 * var(--p)); height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
+.ie__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--t-text-rgb), 0.55)); }
+.ie__dm { flex: none; width: calc(10 * var(--p)); height: calc(10 * var(--p)); background: rgba(var(--t-text-rgb), 0.9); transform: rotate(45deg); }
+.ie__tx { flex: none; max-width: 90%; display: flex; justify-content: center; white-space: nowrap; overflow: hidden; padding: 0 calc(5 * var(--p)); transition: width 1s ease-in-out; }
+/* parte dopo 1 s, insieme alla comparsa della pagina: la prima frase entra con lei e resta piena 3 s */
+.ie.is-entered .ie__tx { animation: ie-note 5s ease-in-out var(--fade-ms, 1000ms) infinite; }
+/* ogni frase: 1 s per comparire, 3 s piena, 1 s per sparire (a ogni giro editor.js passa all'altra) */
+@keyframes ie-note { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } }
+.ie.is-entered .ie__tx.is-alert { animation: none; }
+
+.ie__opts {
+  top: calc(180 * var(--v));
+  width: calc(350 * var(--v));
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+}
+
+.ie__opts--left { left: calc(50 * var(--v)); }
+.ie__opts--right { left: calc(1520 * var(--v)); }
+/* lati scambiati (pulsante con la freccia): Modifica a sinistra, Genera a destra */
+.ie.is-flipped .ie__opts--left { left: calc(1520 * var(--v)); }
+.ie.is-flipped .ie__opts--right { left: calc(50 * var(--v)); }
+/* Colore della pagina: un pallino che, premuto, apre i colori in cerchio intorno a sé (per ora un arco dalla parte del centro
+   della pagina). Mentre è aperto il titolo sopra si fa da parte. */
+.ie__palette { position: relative; width: calc(50 * var(--v)); height: calc(50 * var(--v)); --fan: 0; --dir: -1; }
+.ie__palette.is-open { --fan: 1; }
+.ie.is-flipped .ie__palette { --dir: 1; }
+.ie__opts .ie__fan { position: relative; z-index: 2; color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
+.ie__opts .ie__fan svg circle { fill: #ffffff; }
+.ie__opts .ie__fan[data-color="ivory"] svg circle { fill: rgb(234, 226, 206); }
+.ie__opts .ie__fan[data-color="gold"] svg circle { fill: rgb(217, 197, 138); }
+.ie__opts .ie__fan[data-color="bronze"] svg circle { fill: rgb(191, 159, 122); }
+/* i quattro colori: pallini da 50 px col tondo da 20 al centro, nascosti dietro quello grande, a 65 px come i ventagli di Racconti brevi e Libri */
+.ie__opts .ie__color {
+  position: absolute;
+  z-index: 1; /* il ventaglio passa sopra il riquadro della mappa, che gli arriva sotto */
+  top: 0;
+  left: 0;
+  width: calc(50 * var(--v));
+  height: calc(50 * var(--v));
+  background: #000;
+  border-color: var(--t-edge);
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.ie__opts .ie__color::before { content: ""; width: calc(20 * var(--v)); height: calc(20 * var(--v)); border-radius: 50%; background: var(--dot); }
+.ie__opts .ie__color[data-color="pure"] { --dot: #ffffff; transform: translate(calc(var(--fan) * var(--dir) * 0 * var(--v)), calc(var(--fan) * -65 * var(--v))); }
+.ie__opts .ie__color[data-color="ivory"] { --dot: rgb(234, 226, 206); transform: translate(calc(var(--fan) * var(--dir) * 0 * var(--v)), calc(var(--fan) * 65 * var(--v))); }
+.ie__opts .ie__color[data-color="gold"] { --dot: rgb(217, 197, 138); transform: translate(calc(var(--fan) * var(--dir) * 56.3 * var(--v)), calc(var(--fan) * -32.5 * var(--v))); }
+.ie__opts .ie__color[data-color="bronze"] { --dot: rgb(191, 159, 122); transform: translate(calc(var(--fan) * var(--dir) * 56.3 * var(--v)), calc(var(--fan) * 32.5 * var(--v))); }
+.ie__opts .ie__color[aria-checked="false"] { opacity: 0.8; }
+.ie__opts .ie__color:hover,
+.ie__opts .ie__color:focus-visible,
+.ie__opts .ie__color[aria-checked="true"] { border-color: var(--t-light); opacity: 1; }
+.ie__opts .ie__color[aria-checked="true"] { box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
+.ie__opts .ie__palette:not(.is-open) .ie__color {
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+.ie__opt-title:has(+ .ie__look) { transition: opacity 0.25s ease; }
+.ie__opt-title:has(+ .ie__look .ie__palette.is-open) { opacity: 0.15; }
+/* lati scambiati: tutte le file si rovesciano, così chi stava all'esterno resta all'esterno */
+.ie.is-flipped .ie__look,
+.ie.is-flipped .ie__pals { flex-direction: row-reverse; }
+.ie__opts .ie__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
+/* freccia sempre verso l'esterno: a destra quando Genera sta a sinistra, e viceversa */
+.ie__to-left, .ie.is-flipped .ie__to-right { display: none; }
+.ie.is-flipped .ie__to-left { display: block; }
+
+.ie__opt-title,
+.ie__value {
+  margin: 0;
+  font-size: calc(20 * var(--v));
+  line-height: calc(30 * var(--v));
+  color: var(--t-bright);
+  white-space: nowrap;
+}
+
+.ie__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
+.ie__value { font-style: italic; color: var(--t-text); height: calc(30 * var(--v)); margin-top: calc(10 * var(--v)); }
+
+/* 4 pallini per fila, con le distanze di Racconti brevi (50 px) */
+.ie__pals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(50 * var(--v));
+  margin-top: calc(25 * var(--v)); /* titolo, pallini e nome distanziati come in Racconti brevi */
+}
+
+.ie__pal,
+.ie__gen,
+.ie__yesno {
+  font-family: inherit;
+  font-weight: 700;
+  color: var(--t-text);
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid var(--t-edge);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.ie__pal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(50 * var(--v));
+  height: calc(50 * var(--v));
+  padding: 0;
+  border-radius: 50%;
+  font-size: calc(20 * var(--v));
+}
+
+.ie__pal svg {
+  width: calc(25 * var(--v));
+  height: calc(25 * var(--v));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ie__gen {
+  width: calc(350 * var(--v)); /* larghi quanto la colonna */
+  height: calc(50 * var(--v));
+  font-size: calc(20 * var(--v));
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-bright);
+  border-color: var(--t-light);
+}
+
+.ie__pal:hover,
+.ie__pal:focus-visible,
+.ie__gen:hover,
+.ie__gen:focus-visible,
+.ie__yesno:hover,
+.ie__yesno:focus-visible {
+  color: var(--t-bright);
+  border-color: var(--t-light);
+  box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35);
+  outline: none;
+  opacity: 1;
+}
+
+.ie__pal[aria-checked="false"],
+.ie__pal[aria-pressed="false"] { opacity: 0.55; }
+.ie__pal[aria-checked="true"],
+.ie__pal[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
+
+.ie__sep {
+  height: 2px;
+  margin: calc(20 * var(--v)) 0 calc(25 * var(--v) - 2px); /* riga e titolo dopo cadono su multipli di 5 */
+  background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
+}
+
+/* sotto Genera e Modifica il primo titolo, senza riga */
+/* il primo titolo di ogni colonna sta alla stessa distanza dal pulsante in alto (a sinistra è dentro la sua "pagina") */
+.ie__gen + .ie__opt-title, #ie-page-main > .ie__opt-title:first-child, #ie-page-rules > .ie__opt-title:first-child, #ie-page-export > .ie__opt-title:first-child { margin-top: calc(20 * var(--v)); }
+
+/* domanda prima di buttare via i ritocchi */
+.ie__ask {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.ie__askbox {
+  max-width: calc(640 * var(--v));
+  padding: calc(35 * var(--v)) calc(45 * var(--v));
+  text-align: center;
+  background: #0b0a0d;
+  border: 2px solid var(--t-edge);
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: calc(20 * var(--v));
+  color: var(--t-bright);
+}
+
+.ie__askbtns {
+  display: flex;
+  justify-content: center;
+  gap: calc(30 * var(--v));
+}
+
+.ie__yesno {
+  min-width: calc(180 * var(--v));
+  padding: calc(10 * var(--v)) calc(20 * var(--v));
+  font-size: calc(20 * var(--v));
+}
+
+/* ---------- l'immagine ---------- */
+.ie__frame { position: relative; flex: 1; width: 100%; min-height: 0; }
+.ie__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: default; }
+.ie__menubar, .ie__pos { display: none; }
+.ie.is-entered .ie__tx { animation: none; }
+.ie.is-editing .ie__canvas { cursor: crosshair; }
+.ie.is-editing .ie__canvas[data-tool="move"] { cursor: move; }
+.ie.is-editing .ie__canvas[data-tool="hand"] { cursor: grab; }
+.ie.is-editing .ie__canvas[data-tool="hand"]:active { cursor: grabbing; }
+.ie.is-editing .ie__canvas[data-tool="text"] { cursor: text; }
+.ie.is-editing .ie__canvas[data-tool="zoom"] { cursor: zoom-in; }
+
+/* ---------- colonne della postazione base ---------- */
+.ie__opts .ie__pals { max-width: calc(350 * var(--v)); row-gap: calc(25 * var(--v)); margin-left: auto; margin-right: auto; }
+.ie__quality { display: block; margin-top: calc(10 * var(--v)); font: 700 calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); color: var(--t-bright); text-align: center; }
+.ie__quality output { margin-left: calc(10 * var(--v)); font-style: italic; color: var(--t-text); }
+.ie__quality .sizebar__range { width: calc(260 * var(--v)); margin: calc(5 * var(--v)) auto 0; }
+.ie__quality .sizebar__range:disabled { opacity: 0.3; cursor: default; }
+.ie__opts .ie__quality + .ie__pals { margin-top: calc(20 * var(--v)); }
+.ie__download { margin-top: calc(10 * var(--v)); }
+
+/* ---------- banco di lavoro ---------- */
+.ie.is-entered.is-editing .ie__stage {
+  position: fixed;
+  inset: calc(25px + var(--pad-y)) 25px;
+  width: auto;
+  z-index: 50;
+  box-sizing: border-box;
+  padding: calc(15 * var(--v)) calc(400 * var(--v)) calc(15 * var(--v)) calc(350 * var(--v));
+  background: #08070a;
+  border: 2px solid var(--t-edge);
+  transition: none;
+}
+.ie.is-entered.is-editing.is-flipped .ie__stage { padding-left: calc(400 * var(--v)); padding-right: calc(350 * var(--v)); }
+.ie.is-editing .ie__note { display: none; }
+.ie.is-editing .ie__menubar { display: flex; justify-content: center; gap: calc(10 * var(--v)); margin-bottom: calc(15 * var(--v)); }
+.ie.is-editing .ie__pos { display: block; height: calc(30 * var(--v)); margin: calc(5 * var(--v)) 0 0; font: 700 italic calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--serif); color: var(--t-text); white-space: pre; }
+.ie__menubtn { flex: none; min-width: calc(150 * var(--v)); height: calc(50 * var(--v)); padding: 0 calc(15 * var(--v)); font: 700 calc(20 * var(--v)) / 1 "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); color: var(--t-bright); background: transparent; border: 2px solid var(--t-edge); cursor: pointer; white-space: nowrap; }
+.ie__menubtn:hover, .ie__menubtn:focus-visible, .ie__menubtn[aria-expanded="true"] { border-color: var(--t-light); outline: none; box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.4); }
+
+.ie.is-entered.is-swapping .ie__stage,
+.ie.is-entered.is-swapping .ie__opts,
+.ie.is-entered.is-swapping .ie__rail,
+.ie.is-entered.is-swapping .ie__dock { transition: opacity 0.5s ease; pointer-events: none; }
+.ie.is-entered.is-swapping.is-out .ie__stage,
+.ie.is-entered.is-swapping.is-out .ie__opts,
+.ie.is-entered.is-swapping.is-out .ie__rail,
+.ie.is-entered.is-swapping.is-out .ie__dock { opacity: 0; }
+
+.ie__rail, .ie__dock { display: none; position: fixed; z-index: 51; font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); font-weight: 700; }
+.ie.is-editing .ie__rail { display: flex; }
+.ie__rail { top: 50%; left: calc(27px + 50 * var(--v)); transform: translateY(-50%); flex-direction: column; gap: calc(40 * var(--v)); }
+.ie.is-flipped .ie__rail { left: auto; right: calc(27px + 50 * var(--v)); }
+.ie__set { position: relative; display: flex; justify-content: center; gap: calc(50 * var(--v)); height: calc(50 * var(--v)); }
+.ie__rail .ie__set { width: calc(250 * var(--v)); }
+.ie.is-flipped .ie__set { flex-direction: row-reverse; }
+.ie__rail .ie__set:last-child { flex-direction: row; }
+.ie__cap { position: absolute; top: calc(100% + 5 * var(--v)); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(300 * var(--v)); margin: 0; pointer-events: none; white-space: nowrap;
+  font: 700 italic calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); color: var(--t-bright); }
+:lang(ja) .ie__cap, :lang(ko) .ie__cap, :lang(zh) .ie__cap { font-style: normal; }
+.ie__rail .ie__pal[aria-pressed="false"] { opacity: 1; border-color: rgba(var(--t-main-rgb), 0.35); }
+.ie__rail .ie__pal[aria-pressed="false"] svg { opacity: 0.55; }
+.ie__rail .ie__pal[aria-pressed="false"]:hover svg, .ie__rail .ie__pal[aria-pressed="false"]:focus-visible svg { opacity: 1; }
+.ie__pal:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
+.ie__off { position: relative; opacity: 0.4; cursor: default; }
+.ie__off::after { content: ""; position: absolute; left: calc(5 * var(--v)); right: calc(5 * var(--v)); top: 50%; height: 2px; background: currentColor; transform: rotate(-45deg); }
+.ie__swatch { width: calc(50 * var(--v)); height: calc(50 * var(--v)); padding: calc(5 * var(--v)); border: 2px solid var(--t-edge); border-radius: 50%; background: #000; cursor: pointer; }
+.ie__swatch::-webkit-color-swatch-wrapper { padding: 0; }
+.ie__swatch::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.ie__swatch::-moz-color-swatch { border: 0; border-radius: 50%; }
+
+.ie.is-editing .ie__dock { display: flex; }
+.ie__dock { flex-direction: column; top: calc(27px + var(--pad-y) + 15 * var(--v)); bottom: calc(27px + var(--pad-y) + 15 * var(--v)); right: calc(27px + 50 * var(--v)); width: calc(300 * var(--v)); text-align: center; }
+.ie.is-flipped .ie__dock { right: auto; left: calc(27px + 50 * var(--v)); }
+.ie__dock > * { flex: none; }
+.ie__dock > .ie__sep { margin: calc(10 * var(--v)) 0; }
+.ie__options { max-height: 40%; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+.ie__hint { margin: calc(10 * var(--v)) 0 0; font-size: calc(20 * var(--v)); line-height: calc(25 * var(--v)); font-style: italic; color: var(--t-text); }
+.ie__chips { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: calc(5 * var(--v)); margin-top: calc(10 * var(--v)); }
+.ie__chip { min-height: calc(40 * var(--v)); padding: 0 calc(5 * var(--v)); font: 700 calc(20 * var(--v)) / calc(20 * var(--v)) "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); color: var(--t-text); background: transparent; border: 2px solid var(--t-edge); cursor: pointer; }
+.ie__chip[aria-pressed="false"] { opacity: 0.6; }
+.ie__chip[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); }
+.ie__chip:hover, .ie__chip:focus-visible { opacity: 1; border-color: var(--t-light); outline: none; }
+.ie__slider { display: grid; grid-template-columns: 1fr auto; column-gap: calc(10 * var(--v)); margin-top: calc(10 * var(--v)); font-size: calc(20 * var(--v)); line-height: calc(25 * var(--v)); color: var(--t-bright); text-align: left; }
+.ie__slider output { font-style: italic; color: var(--t-text); }
+.ie__slider .sizebar__range { grid-column: 1 / -1; }
+.ie__slider--color { align-items: center; }
+.ie__slider input[type="color"] { width: calc(80 * var(--v)); height: calc(40 * var(--v)); padding: 0; border: 2px solid var(--t-edge); background: #000; cursor: pointer; }
+.ie__num { box-sizing: border-box; width: calc(120 * var(--v)); height: calc(40 * var(--v)); text-align: center; font: 700 calc(20 * var(--v)) "Cormorant Garamond", var(--serif); color: var(--t-bright); background: #000; border: 2px solid var(--t-edge); }
+.ie__select { display: block; box-sizing: border-box; width: 100%; height: calc(40 * var(--v)); margin-top: calc(10 * var(--v)); padding: 0 calc(10 * var(--v)); font: 700 calc(20 * var(--v)) "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); color: var(--t-bright); background: #000; border: 2px solid var(--t-edge); cursor: pointer; }
+
+.ie__dock > .ie__layers { flex: 1 1 0; min-height: calc(120 * var(--v)); margin-top: calc(10 * var(--v)); overflow-y: auto; border: 2px solid var(--t-edge); scrollbar-width: thin; }
+.ie__layer { display: flex; align-items: center; gap: calc(10 * var(--v)); padding: calc(5 * var(--v)); border-bottom: 2px solid rgba(var(--t-main-rgb), 0.2); cursor: pointer; }
+.ie__layer.is-active { background: rgba(var(--t-main-rgb), 0.2); }
+.ie__layer.is-clip { padding-left: calc(25 * var(--v)); }
+.ie__eye { flex: none; display: flex; align-items: center; justify-content: center; width: calc(30 * var(--v)); height: calc(30 * var(--v)); padding: 0; background: none; border: 0; color: var(--t-bright); cursor: pointer; }
+.ie__eye[aria-pressed="false"] { opacity: 0.25; }
+.ie__eye svg, .ie__tool svg { width: calc(25 * var(--v)); height: calc(25 * var(--v)); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ie__thumb { flex: none; max-width: calc(50 * var(--v)); border: 2px solid rgba(var(--t-main-rgb), 0.35); background: repeating-conic-gradient(#8f8f8f 0 25%, #cfcfcf 0 50%) 0 0 / 10px 10px; }
+.ie__thumb.is-target { border-color: var(--t-bright); }
+.ie__thumb.is-off { opacity: 0.25; }
+.ie__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-size: calc(20 * var(--v)); color: var(--t-bright); }
+.ie__marks { flex: none; font-size: calc(15 * var(--v)); font-style: italic; color: var(--t-text); }
+.ie__rename { flex: 1; min-width: 0; font: 700 calc(20 * var(--v)) "Cormorant Garamond", var(--serif); color: var(--t-bright); background: #000; border: 2px solid var(--t-light); }
+.ie__tools { display: flex; justify-content: space-between; margin-top: calc(10 * var(--v)); }
+.ie.is-flipped .ie__tools { flex-direction: row-reverse; }
+.ie__tool { display: flex; align-items: center; justify-content: center; width: calc(40 * var(--v)); height: calc(40 * var(--v)); padding: 0; color: var(--t-bright); background: transparent; border: 2px solid var(--t-edge); cursor: pointer; }
+.ie__tool:hover, .ie__tool:focus-visible { border-color: var(--t-light); outline: none; }
+.ie__corner { display: flex; flex-direction: column; align-items: flex-end; gap: calc(25 * var(--v)); margin-top: calc(25 * var(--v)); }
+.ie.is-flipped .ie__corner { align-items: flex-start; }
+
+/* menu, finestrelle, testo, avvisi */
+.ie__menu { position: fixed; z-index: 55; box-sizing: border-box; width: calc(300 * var(--v)); max-height: 75vh; overflow-y: auto; padding: calc(10 * var(--v)); background: #0d0c10; border: 2px solid var(--t-edge); box-shadow: 0 0 calc(40 * var(--v)) rgba(0, 0, 0, 0.8); }
+.ie__item { display: block; width: 100%; padding: calc(5 * var(--v)) calc(10 * var(--v)); font: 700 calc(20 * var(--v)) / calc(25 * var(--v)) "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); color: var(--t-bright); text-align: left; background: none; border: 0; cursor: pointer; }
+.ie__item:hover, .ie__item:focus-visible { background: rgba(var(--t-main-rgb), 0.25); outline: none; }
+.ie__dialog { position: fixed; z-index: 58; left: calc(50% - 200 * var(--v)); top: calc(150 * var(--v)); box-sizing: border-box; width: calc(400 * var(--v)); max-height: 80vh; overflow-y: auto; padding: calc(20 * var(--v)) calc(30 * var(--v)) calc(30 * var(--v)); text-align: center; background: #0b0a0d; border: 2px solid var(--t-edge); box-shadow: 0 0 calc(40 * var(--v)) rgba(0, 0, 0, 0.8); font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); font-weight: 700; color: var(--t-bright); }
+.ie__dialog-title { cursor: move; white-space: normal; }
+.ie__dialog .ie__askbtns { margin-top: calc(25 * var(--v)); gap: calc(20 * var(--v)); }
+.ie__dialog .ie__yesno, .ie__textbox .ie__yesno { min-width: calc(150 * var(--v)); }
+.ie__row { display: flex; justify-content: center; gap: calc(5 * var(--v)); margin-top: calc(10 * var(--v)); }
+.ie__row .ie__chip { width: calc(70 * var(--v)); }
+.ie__curve { display: block; width: calc(260 * var(--v)); height: calc(260 * var(--v)); margin: calc(15 * var(--v)) auto 0; background: #000; border: 2px solid var(--t-edge); cursor: crosshair; touch-action: none; }
+.ie__textbox { position: fixed; z-index: 56; display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--v)); box-sizing: border-box; width: calc(350 * var(--v)); padding: calc(15 * var(--v)); background: #0d0c10; border: 2px solid var(--t-edge); font-family: "Cormorant Garamond", var(--serif); }
+.ie__textarea { box-sizing: border-box; width: 100%; resize: vertical; padding: calc(10 * var(--v)); font: 700 calc(20 * var(--v)) / calc(25 * var(--v)) "Cormorant Garamond", var(--serif); color: var(--t-bright); background: #000; border: 2px solid var(--t-light); outline: none; }
+.ie__toast { position: fixed; z-index: 62; left: 50%; bottom: calc(150 * var(--v)); transform: translateX(-50%); margin: 0; padding: calc(10 * var(--v)) calc(20 * var(--v)); pointer-events: none; white-space: nowrap; background: #0d0c10; border: 2px solid var(--t-edge); color: var(--t-bright); font: 700 calc(20 * var(--v)) / calc(30 * var(--v)) "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); }
+.ie__menu[hidden], .ie__dialog[hidden], .ie__textbox[hidden], .ie__toast[hidden], .ie__ask[hidden] { display: none; }
+
+/* Personalizzazione ha solo due pallini: stanno ai due capi della fila, con il colore dalla parte del centro pagina
+   (così il ventaglio non copre il nome sotto). Questa fila parte nella colonna sinistra, al contrario del generatore */
+.ie__opts .ie__pals.ie__look { flex-direction: row-reverse; flex-wrap: nowrap; justify-content: space-between; width: calc(350 * var(--v)); }
+.ie.is-flipped .ie__opts .ie__pals.ie__look { flex-direction: row; }
+.ie .ie__palette { --dir: 1; }
+.ie.is-flipped .ie__palette { --dir: -1; }
+/* la freccia punta verso il bordo della sua colonna */
+#ie-side .ie__to-right, .ie.is-flipped #ie-side .ie__to-left { display: none; }
+#ie-side .ie__to-left, .ie.is-flipped #ie-side .ie__to-right { display: block; }
