@@ -28,8 +28,6 @@ window.TFS_I18N.strings["es-419"] = {
   "rb.listToLeft": "Lista a la izquierda",
   "mm.balloons": "Globos",
   "info.bkPnHover": "El número aparece solo mientras el mouse está sobre el marcapáginas.",
-  "info.cmZoomIn": "Acerca el mapa para trabajar en los detalles. También con la rueda del mouse o con dos dedos. (+)",
-  "info.cmZoomOut": "Aleja el mapa para ver más. También con la rueda del mouse o con dos dedos. (-)",
   "cm.helpView": "Elige un ejemplo y presiona Editar para cambiarlo",
   "mm.help.draw": "Dibuja con el mouse o con un lápiz óptico",
   "info.mgSelect": "Elige y mueve elementos, nombres, ríos y caminos. Traza un recuadro para seleccionar varios, haz doble clic en un nombre para reescribirlo, presiona Supr para eliminar.",

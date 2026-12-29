@@ -116,8 +116,6 @@
     rename: function () { var id = E.ids(E.sel.groups)[0]; if (id) E.edit({ group: id }); },
     tidy: E.tidy,
     center: E.center,
-    zoomin: function () { zoomBy(1.25); },
-    zoomout: function () { zoomBy(1 / 1.25); },
     branch: E.selectBranch,
     move: function () { E.panning = !E.panning; canvas.style.cursor = "default"; E.refresh(); },
     undo: function () { E.travel(E.history, E.future); },
@@ -130,7 +128,7 @@
     done: function () { setFull(false); }
   };
 
-  // lo zoom dei pulsanti tiene fermo il centro della lavagna
+  // lo zoom da tastiera (+ e −) tiene fermo il centro della lavagna
   function zoomBy(k) { var s = E.size(); E.zoom(k, s.w / 2, s.h / 2); }
   E.zoomBy = zoomBy;
 

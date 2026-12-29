@@ -14,25 +14,23 @@
   var styleBtns = Array.prototype.slice.call(page.querySelectorAll("[data-set]"));
 
   // ---------- le scelte nella colonna di fronte ----------
-  // Si vede il pannello aperto a mano (opened); altrimenti quello dello strumento in mano; con Seleziona, quello di ciò che è scelto
+  // Si vede il pannello aperto a mano (opened); altrimenti quello dello strumento in mano. Seleziona ha il suo, quello degli
+  // insiemi: le scelte di Nuvolette e Linee compaiono solo prendendo quegli strumenti (così è acceso un pulsante alla volta),
+  // e valgono anche per le nuvolette e la linea già scelte
   var opened = null, shownNow = null, listeners = [];
   var panels = Array.prototype.slice.call(page.querySelectorAll(".cm__ctx"));
   function wanted() {
     if (opened) return opened;
     if (E.tool === "shape") return "cm-fly-shape";
     if (E.tool === "line") return "cm-fly-line";
-    if (E.tool !== "select") return null;
-    if (E.ids(E.sel.groups).length) return "cm-fly-group";
-    if (E.sel.edge && E.edge(E.sel.edge)) return "cm-fly-line";
-    return E.selectedNodes().length ? "cm-fly-shape" : null;
+    return E.tool === "select" ? "cm-fly-group" : null;
   }
   function showPanel() {
     var id = E.isFull() ? wanted() : null;
     flyBtns.forEach(function (b) { b.setAttribute("aria-expanded", b.getAttribute("data-fly") === id ? "true" : "false"); });
-    // duplica ed elimina stanno sotto le scelte di Seleziona (non sotto quelle aperte a mano); senza niente sopra, niente divisore
+    // duplica ed elimina stanno sotto le scelte di Seleziona (non sotto quelle aperte a mano)
     var clip = page.querySelector(".cm__clip");
     clip.hidden = !E.isFull() || E.tool !== "select" || !!opened;
-    clip.classList.toggle("is-barred", !id);
     if (id === shownNow) return;
     shownNow = id;
     panels.forEach(function (p) { p.hidden = p.id !== id; });
@@ -51,7 +49,7 @@
       var id = b.getAttribute("data-fly");
       if (id === "cm-fly-line" || id === "cm-fly-shape") { opened = null; setTool(id === "cm-fly-line" ? "line" : "shape"); }
       else {
-        // testo e gruppi lavorano sulla selezione: forma e linea si spengono, resta acceso un solo strumento
+        // il testo lavora sulla selezione: forma e linea si spengono, resta acceso un solo strumento
         var next = opened === id ? null : id;
         if (next && (E.tool === "line" || E.tool === "shape")) setTool("select");
         E.openPanel(next);
