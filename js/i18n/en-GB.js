@@ -1,6 +1,10 @@
 /* Inglese britannico (di Londra): qui vanno solo le differenze rispetto all'americano (en-US.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["en-GB"] = {
+  "sf.macro": "Many universes, each with its own story.\nSome stay far apart.\nOthers, sooner or later, touch.",
+  "sf.soon": "Coming soon",
+  "sf.cord": "Pull the light cord",
+  "sf.mode": "Bookshelf",
   "bk.colourNote": "The colour tells the book apart, not the genre",
   "info.bkColourNote": "Here every book has a colour of its own; in Short stories it marks the genre instead.",
   "rb.desc.breathlessWords": "A simple ‘I love you.’",

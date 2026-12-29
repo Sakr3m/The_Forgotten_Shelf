@@ -1,0 +1,339 @@
+/* Esperienza dell'intro (solo home, js/shelf.js): scaffaliera, buio, torcia, cordino e Macroverso.
+   Riquadro di disegno 1920x910, come il resto del sito: 1 px di disegno = 0.05208vw. */
+
+.shelf[hidden] { display: none; }
+
+.shelf__stage,
+.shelf__cordlayer,
+.shelf__macro {
+  position: fixed;
+  left: 0;
+  top: var(--pad-y);
+  width: 100vw;
+  height: 47.39583vw;
+  pointer-events: none;
+}
+
+.shelf__wood {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Gli oggetti nei vani (disposizione provvisoria) ---------- */
+.shelf__item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.52083vw; /* 10 px */
+  width: 15.625vw; /* 300 px */
+  height: 8.85417vw; /* 170 px */
+  padding: 0 0 0.78125vw; /* 15 px */
+  border: 0;
+  background: none;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: 0.78125vw; /* 15 px */
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(var(--t-text-rgb), 0.8);
+  text-shadow: 0 0 5px #000;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.25s ease, filter 0.25s ease;
+}
+
+.shelf__item svg {
+  width: 4.16667vw; /* 80 px */
+  height: 4.16667vw;
+  fill: rgba(var(--t-main-rgb), 0.12);
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.shelf__item:hover,
+.shelf__item:focus-visible {
+  outline: none;
+  color: var(--t-bright);
+  filter: drop-shadow(0 0 10px rgba(var(--t-glow-rgb), 0.6));
+}
+
+.shelf:not([data-state="lit"]) .shelf__item { pointer-events: none; }
+
+/* ---------- Buio e torcia ---------- */
+.shelf__dark {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: #000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0s 0.5s;
+}
+
+/* la torcia compare in 1 s, poi si accende in mezzo secondo: fino ad allora è tutto nero */
+.shelf[data-state="torch"] .shelf__dark {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.shelf[data-state="torch"] .shelf__dark::before,
+.shelf[data-state="torch"] .shelf__dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.shelf[data-state="torch"] .shelf__dark {
+  background: radial-gradient(circle 12vw at var(--tx) var(--ty), rgba(0, 0, 0, 0.08) 0, rgba(0, 0, 0, 0.3) 45%, rgba(0, 0, 0, 0.8) 75%, #000 100%);
+}
+
+.shelf[data-state="torch"] .shelf__dark::before {
+  background: radial-gradient(circle 12vw at var(--tx) var(--ty), rgba(255, 200, 120, 0.09), transparent 100%);
+}
+
+.shelf[data-state="torch"] .shelf__dark::after {
+  background: #000;
+  animation: shelf-light 0.5s ease 1s forwards;
+}
+
+@keyframes shelf-light { to { opacity: 0; } }
+
+.shelf[data-state="macro"] .shelf__dark {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease;
+}
+
+.shelf__torch {
+  position: fixed;
+  z-index: 43;
+  left: calc(50% - 2.08333vw);
+  top: calc(var(--pad-y) + 39.0625vw); /* 750 px */
+  width: 4.16667vw; /* 80 px */
+  height: 8.33333vw; /* 160 px */
+  pointer-events: none;
+  transform: rotate(var(--turn, 0rad));
+  transform-origin: 50% 100%;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.shelf__torch svg { display: block; width: 100%; height: 100%; }
+.shelf__lens { fill: #3b342a; }
+
+.shelf[data-state="torch"] .shelf__torch {
+  visibility: visible;
+  animation: shelf-in 1s ease forwards;
+}
+
+.shelf[data-state="torch"] .shelf__lens {
+  animation: shelf-lens 0.5s ease 1s forwards;
+}
+
+@keyframes shelf-in { to { opacity: 1; } }
+@keyframes shelf-lens { to { fill: #ffe7b5; } }
+
+/* ---------- Cordino ---------- */
+.shelf__cordlayer { z-index: 2; }
+
+.shelf__cordlayer svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.shelf__string {
+  fill: none;
+  stroke: #a98a55;
+  stroke-width: 3;
+}
+
+.shelf__knob { fill: #c7a05a; }
+.shelf__fringe { stroke: #c7a05a; stroke-width: 2; fill: none; }
+
+.shelf__pull {
+  position: absolute;
+  left: 78.125vw; /* 1500 px */
+  top: 23.95833vw; /* 460 px */
+  width: 3.125vw; /* 60 px */
+  height: 5.20833vw; /* 100 px */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.shelf__pull:active { cursor: grabbing; }
+.shelf__pull:focus-visible { outline: 2px solid var(--t-light); }
+
+/* nel buio del Macroverso il cordino resta visibile, appena, sopra il nero */
+.shelf[data-state="macro"] .shelf__cordlayer {
+  z-index: 42;
+}
+
+.shelf[data-state="macro"] .shelf__cordlayer svg { opacity: 0.5; }
+
+/* ---------- Macroverso ---------- */
+.shelf__macro {
+  z-index: 41;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0s 0.5s;
+}
+
+.shelf[data-state="macro"] .shelf__macro {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s ease 0.5s;
+}
+
+.shelf__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: shelf-twinkle 4s ease-in-out infinite;
+}
+
+.shelf__sky--far { animation-delay: -2s; }
+
+@keyframes shelf-twinkle { 50% { opacity: 0.45; } }
+
+.shelf__nebula,
+.shelf__hit,
+.shelf__name {
+  position: absolute;
+  transition: left 0.75s ease, opacity 0.5s ease;
+}
+
+.shelf__nebula {
+  left: 32.55208vw; /* 625 px: 670x670 al centro */
+  top: 5.20833vw;
+  width: 34.89583vw;
+  height: 34.89583vw;
+}
+
+.shelf__hit {
+  left: 39.0625vw; /* 750 px */
+  top: 11.71875vw;
+  width: 21.875vw; /* 420 px */
+  height: 21.875vw;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.shelf[data-state="macro"] .shelf__hit { pointer-events: auto; }
+.shelf__hit:focus-visible { outline: 2px solid var(--t-light); }
+
+.shelf__name,
+.shelf__card h2 {
+  font-family: "Cormorant Garamond", var(--serif);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #f2ead9;
+}
+
+.shelf__name {
+  left: 32.55208vw;
+  top: 39.0625vw; /* 750 px */
+  width: 34.89583vw;
+  margin: 0;
+  padding-left: 0.3em;
+  text-align: center;
+  font-size: 1.5625vw; /* 30 px */
+  opacity: 0;
+}
+
+.shelf__macro.is-lit .shelf__name { opacity: 1; }
+
+.shelf__macro.is-open .shelf__nebula { left: 18.22917vw; } /* 350 px */
+.shelf__macro.is-open .shelf__hit { left: 24.73958vw; }
+.shelf__macro.is-open .shelf__name { opacity: 0; }
+
+.shelf__card {
+  position: absolute;
+  left: 55.20833vw; /* 1060 px */
+  top: 13.02083vw;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 20.83333vw; /* 400 px */
+  height: 20.83333vw;
+  padding: 1.5625vw 1.30208vw;
+  border: 2px solid #f2ead9;
+  background: rgba(5, 4, 8, 0.92);
+  box-shadow: 0 0 40px rgba(255, 190, 110, 0.18);
+  text-align: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  color: #f2ead9;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0s 0.5s;
+}
+
+.shelf__macro.is-open .shelf__card {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.5s ease 0.25s;
+}
+
+.shelf__card h2 { margin: 0; font-size: 1.5625vw; }
+.shelf__card p { margin: 0; font-size: 1.04167vw; line-height: 1.5; white-space: pre-line; }
+
+.shelf__close,
+.shelf__soon {
+  font: inherit;
+  background: none;
+  color: #f2ead9;
+}
+
+.shelf__close {
+  position: absolute;
+  top: 0.52083vw;
+  right: 0.52083vw;
+  width: 2.60417vw; /* 50 px */
+  height: 2.60417vw;
+  border: 0;
+  font-size: 1.5625vw;
+  cursor: pointer;
+}
+
+.shelf__soon {
+  width: 10.41667vw; /* 200 px */
+  height: 2.60417vw;
+  border: 2px solid #6d675c;
+  color: #8b8477;
+  font-size: 1.04167vw;
+}
+
+/* "Salta" sta sopra il buio e la torcia */
+.intro-skip { z-index: 44; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf__nebula,
+  .shelf__hit,
+  .shelf__name,
+  .shelf__card { transition: none; }
+  .shelf__sky { animation: none; }
+}

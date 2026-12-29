@@ -25,6 +25,8 @@
   var input = box.querySelector("input");
   var wrong = box.querySelector(".pass__wrong");
   var boxTimer = 0;
+  var onPass = null; // cosa fare con la password giusta
+  var opener = button; // dove torna il fuoco se si annulla
   var listTimer = 0;
 
   function show(el) {
@@ -42,11 +44,13 @@
     if (box.hidden) return;
     boxTimer = hide(box);
     // chi annulla torna sul pulsante; dopo la password giusta no, se no resterebbe cerchiato
-    if (backToButton) button.focus({ preventScroll: true });
+    if (backToButton) opener.focus({ preventScroll: true });
     else if (document.activeElement) document.activeElement.blur();
   }
 
-  function open() {
+  function open(from, then) {
+    opener = from;
+    onPass = then;
     window.clearTimeout(boxTimer);
     // testi nella lingua scelta in questo momento
     Array.prototype.forEach.call(box.querySelectorAll("[data-i18n]"), function (el) {
@@ -64,7 +68,7 @@
       list.parentNode.classList.remove("has-others");
       listTimer = hide(list);
     } else {
-      open();
+      open(button, showList);
     }
   });
 
@@ -78,11 +82,17 @@
     }
     input.value = "";
     close(false);
+    onPass();
+  });
+
+  function showList() {
     window.clearTimeout(listTimer);
     button.setAttribute("aria-expanded", "true");
     show(list);
     list.parentNode.classList.add("has-others");
-  });
+  }
+
+  window.TFS_ASK_PASS = open; // la usa anche il pallino dell'esperienza (js/intro-mode.js)
 
   // si chiude anche con Esc o con un clic sul fondo scuro
   box.addEventListener("click", function (e) { if (e.target === box) close(true); });

@@ -45,8 +45,7 @@
 
       // Esperienza dell'intro accesa (js/intro-mode.js): resta il buio, e dopo un po' compare "Salta"
       if (window.TFS_INTRO.isOn()) {
-        document.body.classList.add("is-void");
-        window.setTimeout(showSkip, cfg.intro.skipMs);
+        startShelf();
         return;
       }
 
@@ -66,12 +65,36 @@
   }
 
   var skip = document.getElementById("intro-skip");
-  function showSkip() { skip.hidden = false; }
+  var skipTimer = 0;
+  function hideSkip() {
+    window.clearTimeout(skipTimer);
+    skip.hidden = true;
+  }
+  // La scaffaliera (js/shelf.js) parte al buio; "Salta" compare dopo un po', se la luce non è stata trovata
+  function startShelf() {
+    skipTimer = window.setTimeout(function () { skip.hidden = false; }, cfg.intro.skipMs);
+    window.TFS_SHELF.start(function () {
+      hideSkip();
+      window.TFS_INTRO.done();
+    });
+  }
+  function leaveShelf(viaKeyboard) {
+    hideSkip();
+    window.TFS_SHELF.stop();
+    showMenu(viaKeyboard);
+  }
   skip.addEventListener("click", function (e) {
     window.TFS_INTRO.done();
-    skip.hidden = true;
-    document.body.classList.remove("is-void");
-    showMenu(e.detail === 0);
+    leaveShelf(e.detail === 0);
+  });
+
+  // Pallino premuto a sito già aperto: il menu lascia il posto alla scaffaliera, e viceversa
+  window.TFS_INTRO.onChange(function (on) {
+    if (!on) { leaveShelf(false); return; }
+    menu.classList.remove("is-visible");
+    menu.hidden = true;
+    if (document.activeElement) document.activeElement.blur();
+    startShelf();
   });
 
   // Selettore lingua, lettore, pallini e barra stanno fuori da #home, quindi i loro click non entrano qui
@@ -80,7 +103,7 @@
     if (e.key !== "Enter") return;
     // Tasti premuti su un pulsante, link, barra o cursore (selettore lingua, lettore, pallini, barra Muro dei Desideri)
     // servono a quel comando e non fanno entrare nel menu
-    if (e.target.closest && e.target.closest(".lang, .music, .round-link, .wall, button, a, input, select, textarea, [role=slider]")) return;
+    if (e.target.closest && e.target.closest(".shelf, .pass, .lang, .music, .round-link, .wall, button, a, input, select, textarea, [role=slider]")) return;
     e.preventDefault();
     enter(true);
   });
