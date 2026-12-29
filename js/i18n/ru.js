@@ -335,7 +335,7 @@ window.TFS_I18N.strings["ru"] = {
   "cm.title": "Карты",
   "cm.mind": "Ума",
   "cm.concept": "Понятий",
-  "cm.choose": "Нажмите кнопку, чтобы войти",
+  "cm.choose": "Нажмите кнопку или клавишу Enter, чтобы войти",
   "cm.blank": "Чистый лист",
   "cm.map": "Карта",
   "cm.mindMap": "Ума",

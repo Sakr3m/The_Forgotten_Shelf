@@ -335,7 +335,7 @@ window.TFS_I18N.strings["tr"] = {
   "cm.title": "Haritalar",
   "cm.mind": "Zihin",
   "cm.concept": "Kavram",
-  "cm.choose": "Girmek için bir düğmeye tıkla",
+  "cm.choose": "Girmek için bir düğmeye tıkla veya Enter'a bas",
   "cm.blank": "Boş sayfa",
   "cm.map": "Harita",
   "cm.mindMap": "Zihin",

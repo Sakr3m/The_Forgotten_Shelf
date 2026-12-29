@@ -28,6 +28,17 @@
     });
   });
 
+  // Invio dal benvenuto apre la mappa concettuale. Se il fuoco è su un comando (pulsanti, medaglioni, lingue, lettore)
+  // o c'è qualcosa di aperto, il tasto resta a loro
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || e.repeat || e.defaultPrevented || page.classList.contains("is-entered")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (document.body.classList.contains("has-window") || document.querySelector('[aria-expanded="true"]')) return;
+    if (e.target.closest && e.target.closest(".lang, .music, .round-link, .wall, button, a, input, select, textarea, [role=button], [role=slider], [role=dialog]")) return;
+    e.preventDefault();
+    enter("concept");
+  });
+
   // le scritte lunghe si rimpiccioliscono finché stanno nel loro medaglione. Il corpo scende a passi di 7 unità del disegno
   // (= 5 px a 1920), così resta sempre un multiplo di 5 px; i due medaglioni laterali usano lo stesso corpo (il più piccolo dei due)
   function fitWords() {
