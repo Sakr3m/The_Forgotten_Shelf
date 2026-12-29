@@ -148,7 +148,17 @@
       var a = path[i - 1], b = path[i], n = Math.max(1, Math.ceil(dist(a, b) / 4));
       for (var j = 1; j <= n; j++) pts.push([a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]);
     }
-    function blocked(q) { return (!dry(w, q) || (rivers && overRiver(w, q))) && !onBridge(w, q); }
+    // il canyon è largo: si controllano anche i suoi orli, non solo la mezzeria
+    var reach = M.barrierOf(path) === "canyon" ? 22 : 0;
+    function wet(q) {
+      if (!dry(w, q)) return true;
+      for (var k = 0; reach && k < 32; k++) { // due giri, a metà e sull'orlo, per non saltare le insenature strette
+        var far = k < 16 ? reach : reach / 2, ang = k * Math.PI / 8;
+        if (!dry(w, [q[0] + Math.cos(ang) * far, q[1] + Math.sin(ang) * far])) return true;
+      }
+      return false;
+    }
+    function blocked(q) { return (wet(q) || (rivers && overRiver(w, q))) && (reach > 0 || !onBridge(w, q)); }
     var bad = pts.map(blocked);
     if (bad.indexOf(true) < 0) return [path];
     var out = [], run = [];
