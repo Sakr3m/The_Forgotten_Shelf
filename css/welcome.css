@@ -1,5 +1,5 @@
 /* Scheda di benvenuto del link da condividere (js/welcome.js). Misure a 1920 di larghezza, tutto in vw.
-   Riquadro 700 x 550, uguale in tutte le lingue. I colori sono quelli del tema della pagina (--t-*). */
+   Riquadro 700 x 600, uguale in tutte le lingue. I colori sono quelli del tema della pagina (--t-*). */
 
 .wc {
   position: fixed;
@@ -27,7 +27,7 @@ body.has-welcome > #info { z-index: 50; }
   justify-content: center;
   gap: 1.5625vw; /* 30 px */
   width: 36.45833vw; /* 700 px */
-  height: 28.64583vw; /* 550 px */
+  height: 31.25vw; /* 600 px */
   padding: 2.60417vw; /* 50 px */
   text-align: center;
   font-family: "Cormorant Garamond", var(--serif);

@@ -1677,6 +1677,8 @@ window.TFS_I18N.strings["de"] = {
   "info.rlForget": "Löscht den Verlauf. Die Titel auf dem Rad bleiben unverändert.",
   "wc.title": "Willkommen bei The Forgotten Shelf",
   "wc.line1": "Der Kartengenerator gehört dir: Erschaffe deine Welt, bearbeite sie und nimm sie mit, wohin du willst.",
+  "wc.use": "Die Karten darfst du auch kommerziell nutzen.",
+  "wc.onlypc": "Vorerst nur für den PC.",
   "wc.line2": "The Forgotten Shelf ist seit Dezember im Aufbau und noch nicht fertig. Wenn er dir gefällt, teile ihn mit allen, die gern Geschichten erfinden; ein Kaffee hilft beim Wachsen.",
   "wc.more": "Und wenn du schon hier bist, schau dich auch auf den anderen Seiten im Regal um.",
   "wc.temp": "Dieser Hinweis ist vorübergehend, für alle, die über Werbelinks aus den sozialen Netzwerken kommen: Er erscheint nur beim ersten Mal.",

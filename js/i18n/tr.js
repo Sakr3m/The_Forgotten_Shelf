@@ -1677,6 +1677,8 @@ window.TFS_I18N.strings["tr"] = {
   "info.rlForget": "Geçmişi siler. Çarktaki başlıklar değişmez.",
   "wc.title": "The Forgotten Shelf'e hoş geldin",
   "wc.line1": "Harita Oluşturucu senin: dünyanı yarat, üzerinde oyna ve istediğin yere götür.",
+  "wc.use": "Haritaları ticari amaçla da kullanabilirsin.",
+  "wc.onlypc": "Şimdilik yalnızca bilgisayar için.",
   "wc.line2": "The Forgotten Shelf aralık ayından beri yapım aşamasında. Beğendiysen, hikâye uydurmayı sevenlerle paylaş; bir kahve büyümesine yardım eder.",
   "wc.more": "Hazır gelmişken raftaki diğer sayfalara da göz at.",
   "wc.temp": "Bu duyuru geçicidir ve sosyal medyadaki tanıtım bağlantılarından gelenler içindir: yalnızca ilk seferde görünür.",

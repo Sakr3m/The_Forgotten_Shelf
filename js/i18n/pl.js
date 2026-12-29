@@ -1677,6 +1677,8 @@ window.TFS_I18N.strings["pl"] = {
   "info.rlForget": "Czyści historię. Tytuły na kole się nie zmieniają.",
   "wc.title": "Witaj w The Forgotten Shelf",
   "wc.line1": "Generator map jest twój: stwórz swój świat, dopracuj go i zabierz, dokąd chcesz.",
+  "wc.use": "Map możesz używać także komercyjnie.",
+  "wc.onlypc": "Na razie tylko na PC.",
   "wc.line2": "The Forgotten Shelf powstaje od grudnia i wciąż jest w budowie. Jeśli ci się podoba, udostępnij go tym, którzy lubią wymyślać historie; kawa pomaga mu rosnąć.",
   "wc.more": "A skoro już tu jesteś, zajrzyj też na inne strony na półce.",
   "wc.temp": "To tymczasowy komunikat dla osób, które trafiają tu z linków promocyjnych w mediach społecznościowych: pojawia się tylko za pierwszym razem.",

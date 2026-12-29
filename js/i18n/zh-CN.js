@@ -1677,6 +1677,8 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.rlForget": "清空记录。转盘上的标题不变。",
   "wc.title": "欢迎来到 The Forgotten Shelf",
   "wc.line1": "地图生成器交给你了：创造你的世界，细细修改，带到任何你想去的地方。",
+  "wc.use": "地图也可以用于商业用途。",
+  "wc.onlypc": "目前仅支持电脑。",
   "wc.line2": "The Forgotten Shelf 从十二月开始建设，目前仍在制作中。如果喜欢，请分享给爱编故事的人；一杯咖啡能帮助它成长。",
   "wc.more": "既然来了，也去书架上的其他页面逛逛吧。",
   "wc.temp": "这是一条临时提示，给通过社交媒体推广链接来访的朋友：只在第一次出现。",

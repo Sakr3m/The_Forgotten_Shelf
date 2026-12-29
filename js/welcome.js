@@ -14,7 +14,7 @@
 
   var mobile = window.TFS_DEVICE.isMobile;
   // Da PC la scheda compare solo la prima volta (su telefono resta: al suo posto ci sarebbe solo l'avviso "solo desktop")
-  var SEEN = "tfs.welcome";
+  var SEEN = "tfs.welcome2"; // cambiare il nome fa rivedere la scheda a tutti
   try {
     if (!mobile && window.localStorage.getItem(SEEN)) return;
   } catch (e) { /* niente memoria: si mostra ogni volta */ }
@@ -29,6 +29,8 @@
     '<button class="wc__close" id="wc-close" type="button" data-i18n-label="wc.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>',
     '<h2 class="wc__title" id="wc-title" data-i18n="wc.title"></h2>',
     '<p class="wc__text" data-i18n="wc.line1"></p>',
+    // uso commerciale per tutti; "solo PC" solo da computer (su telefono lo dice già wc.pc)
+    '<p class="wc__text"><span data-i18n="wc.use"></span>' + (mobile ? "" : ' <span data-i18n="wc.onlypc"></span>') + '</p>',
     mobile ? '<p class="wc__text wc__text--pc" data-i18n="wc.pc"></p>' : "",
     '<p class="wc__text" data-i18n="wc.line2"></p>',
     '<p class="wc__text" data-i18n="wc.more"></p>',
