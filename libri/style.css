@@ -958,7 +958,7 @@
 /* Copertina illustrata del Custode (file su R2). L'immagine ha già il titolo, quindi il riquadro inciso
    sparisce; il dorso resta sopra. */
 .bk__book[data-cover="custode"] .bk__cover {
-  background: url("https://pub-aa19d398c5bf478da6fc87b5e4f65f2e.r2.dev/Libri/Il%20Custode%20del%20Vuoto/Cover.jpg") center / cover no-repeat, var(--cover);
+  background: url("https://pub-aa19d398c5bf478da6fc87b5e4f65f2e.r2.dev/Libri/Il%20Custode%20del%20Vuoto/Cover.jpg?v=20261229b") center / cover no-repeat, var(--cover);
 }
 .bk__book[data-cover="custode"] .bk__cover .bk__plate { visibility: hidden; }
 
