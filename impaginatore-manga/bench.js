@@ -240,14 +240,13 @@
 
   // ---------- ventagli ----------
   // i ventagli del banco sono colonne, come gli elementi del Generatore di mappe: sotto il nome, a due a due,
-  // al centro della colonna. Il primo di ogni coppia è quello verso il centro della pagina: a lati scambiati si specchia.
+  // al centro della colonna. L'ordine sinistra-destra non cambia a lati scambiati.
   // Restituisce la fascia che occupano: lì sotto non deve trasparire niente
   function table(f, head) {
     var r = head.getBoundingClientRect(), u = r.width / 50, col = f.closest(".im__col").getBoundingClientRect();
     var off = Math.round((col.left + col.width / 2 - r.left - r.width / 2) / u), from = 105, step = 65, petals = all(".im__petal", f);
-    var side = page.classList.contains("is-flipped") ? -1 : 1;
     petals.forEach(function (b, i) {
-      b.style.setProperty("--x", off + side * (i % 2 ? 50 : -50));
+      b.style.setProperty("--x", off + (i % 2 ? 50 : -50));
       b.style.setProperty("--y", from + Math.floor(i / 2) * step);
     });
     f.setAttribute("data-sheet", "down"); // il fumetto Info sta sul singolo pallino (js/info.js)

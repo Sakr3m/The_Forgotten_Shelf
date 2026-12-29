@@ -650,7 +650,6 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg.is-flipped .mg__rail .mg__set { flex-direction: row-reverse; }
 .mg.is-flipped .mg__xform { direction: rtl; }
 /* le scorciatoie restano sempre a sinistra della "i" */
-.mg.is-flipped .mg__rail--info .mg__set:has(> #mg-info) { flex-direction: row; }
 /* la Rosa dei venti è il quinto ornamento, da sola in mezzo */
 #mg-decos > #mg-rose { grid-column: 1 / -1; justify-self: center; }
 .mg.is-entered.is-editing.is-flipped .mg__stage { padding-left: calc(250 * var(--v)); padding-right: calc(350 * var(--v)); }

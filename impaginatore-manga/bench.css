@@ -113,6 +113,5 @@
 .im__opts--right button:disabled { opacity: 0.25; cursor: default; box-shadow: none; }
 
 /* scorciatoie da tastiera: sempre a sinistra della "i"; il pallino è un'azione, quindi resta acceso */
-.im.is-flipped .im__col .im__row:has(> #im-info) { flex-direction: row; }
 .im__col #im-keys[aria-pressed="false"] { color: var(--t-bright); border-color: var(--t-light); }
 .im__col #im-keys[aria-pressed="false"] svg { opacity: 1; }

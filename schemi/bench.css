@@ -94,6 +94,4 @@
 .cm__col #cm-info[aria-pressed="true"] { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); }
 .cm__col #cm-info[aria-pressed="true"] > * { opacity: 1; }
 
-/* scorciatoie da tastiera: sempre a sinistra della "i"; il pallino è un'azione, quindi resta acceso */
-.cm.is-flipped .cm__col .cm__row:has(> #cm-keys) { flex-direction: row; }
 .cm__col #cm-keys { color: var(--t-bright); border-color: var(--t-light); }

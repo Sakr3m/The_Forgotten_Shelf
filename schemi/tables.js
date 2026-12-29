@@ -9,15 +9,13 @@
   function all(q, root) { return Array.prototype.slice.call((root || page).querySelectorAll(q)); }
   var wraps = all(".cm__fanw");
 
-  // posti dei pallini sotto quello di partenza (il primo di ogni coppia è quello verso il centro della pagina: a lati
-  // scambiati si specchia); restituisce la fascia che occupano: lì sotto non deve trasparire niente
+  // posti dei pallini sotto quello di partenza (l'ordine sinistra-destra non cambia a lati scambiati); restituisce la fascia che occupano: lì sotto non deve trasparire niente
   function table(f, head) {
     var r = head.getBoundingClientRect(), u = r.width / 50, col = f.closest(".cm__col").getBoundingClientRect();
     var off = Math.round((col.left + col.width / 2 - r.left - r.width / 2) / u), from = 105, step = 65, petals = all(".cm__petal", f);
-    var side = page.classList.contains("is-flipped") ? -1 : 1;
     petals.forEach(function (b, i) {
       var alone = i === petals.length - 1 && !(i % 2); // l'ultimo spaiato sta al centro
-      b.style.setProperty("--x", off + side * (alone ? 0 : i % 2 ? 50 : -50));
+      b.style.setProperty("--x", off + (alone ? 0 : i % 2 ? 50 : -50));
       b.style.setProperty("--y", from + Math.floor(i / 2) * step);
     });
     f.setAttribute("data-sheet", "down"); // il fumetto Info sta sul singolo pallino (js/info.js)
