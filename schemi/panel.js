@@ -146,7 +146,7 @@
       if (act === "redo") off = !E.future[E.state.mode].length;
       if (act === "delete") off = !edges.length && !nodes.length && !groups.length;
       if (act === "dup" || act === "group" || act === "branch") off = !nodes.length;
-      if (act === "ungroup" || act === "fold" || act === "rename") off = !groups.length;
+      if (act === "ungroup" || act === "rename") off = !groups.length;
       b.disabled = off;
     });
     flyBtns.forEach(function (b) {
@@ -176,8 +176,6 @@
       if (prop === "pos" || prop === "always") b.disabled = !groups.length;
     });
     showSize(now.s);
-    var fold = document.getElementById("cm-fold");
-    fold.setAttribute("aria-label", E.t(groups.length && groups.every(function (q) { return q.closed; }) ? "cm.open" : "cm.close"));
     showPanel();
     if (E.paintTables) E.paintTables();
     E.nameBench();

@@ -109,10 +109,6 @@
     dup: E.duplicate,
     group: E.makeGroup,
     ungroup: E.ungroup,
-    fold: function () {
-      var list = E.ids(E.sel.groups).map(E.group).filter(Boolean);
-      if (list.length) E.apply(list, "closed", !list.every(function (q) { return q.closed; }));
-    },
     rename: function () { var id = E.ids(E.sel.groups)[0]; if (id) E.edit({ group: id }); },
     tidy: E.tidy,
     center: E.center,

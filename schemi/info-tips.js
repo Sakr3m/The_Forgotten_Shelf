@@ -79,7 +79,6 @@ window.TFS_INFO_TIPS = [
   ['#cm-textsize', "cmSize"],
   ['[data-act="group"]', "cmMake"],
   ['[data-act="ungroup"]', "cmUngroup"],
-  ['[data-act="fold"]', "cmFold"],
   ['[data-act="rename"]', "cmRename"],
   ['[data-set="pos"][data-value="top"]', "cmPosTop"],
   ['[data-set="pos"][data-value="bottom"]', "cmPosBottom"],

@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../css/steam.css?v=20261231invio2">
   <link rel="stylesheet" href="../css/keys.css?v=20261231fluida">
   <link rel="stylesheet" href="style.css?v=20261231margini">
-  <link rel="stylesheet" href="bench.css?v=20261229banco">
+  <link rel="stylesheet" href="bench.css?v=20261229file">
 </head>
 <body data-shell="game" data-font-ebg>
   <script src="../js/shell.js?v=20261231cartello"></script>
@@ -185,22 +185,22 @@
     <div class="cm__col cm__col--tools">
       <div class="cm__group">
         <div class="cm__row">
-          <button class="cm__pal" type="button" data-act="tool-select" aria-pressed="true" data-i18n-label="cm.select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 10h-7l-3 7z"/></svg></button>
           <button class="cm__pal" type="button" data-act="tool-move" aria-pressed="false" data-i18n-label="mg.move"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button>
+          <button class="cm__pal" type="button" data-act="tool-select" aria-pressed="true" data-i18n-label="cm.select"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 10h-7l-3 7z"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <div class="cm__sep" aria-hidden="true"></div>
+        <div class="cm__row">
           <button class="cm__pal" type="button" id="cm-find" aria-expanded="false" data-fly="cm-search" aria-controls="cm-search" data-i18n-label="cm.find"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a6 6 0 1 0 12 0a6 6 0 1 0-12 0M14.500 14.500L20 20"/></svg></button>
-        </div>
-        <p class="cm__name" aria-hidden="true"></p>
-        <div class="cm__sep" aria-hidden="true"></div>
-        <div class="cm__row">
-          <button class="cm__pal" type="button" data-fly="cm-fly-shape" aria-expanded="false" aria-controls="cm-fly-shape" data-i18n-label="cm.shapes"><svg id="cm-ico-shape" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
-          <button class="cm__pal" type="button" data-fly="cm-fly-line" aria-expanded="false" aria-controls="cm-fly-line" data-i18n-label="cm.lines"><svg id="cm-ico-line" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
-          <button class="cm__pal" type="button" data-fly="cm-fly-text" aria-expanded="false" aria-controls="cm-fly-text" data-i18n-label="cm.text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button>
-        </div>
-        <p class="cm__name" aria-hidden="true"></p>
-        <div class="cm__sep" aria-hidden="true"></div>
-        <div class="cm__row">
-          <button class="cm__pal" type="button" data-act="branch" data-i18n-label="cm.branch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a2.500 2.500 0 1 0 5 0a2.500 2.500 0 1 0-5 0M8 11l7-5M8 13l7 5M15 3h6v5h-6zM15 16h6v5h-6z"/></svg></button>
           <button class="cm__pal" type="button" data-act="center" data-i18n-label="cm.center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M12 10v4M10 12h4"/></svg></button>
+          <button class="cm__pal" type="button" data-act="branch" data-i18n-label="cm.branch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a2.500 2.500 0 1 0 5 0a2.500 2.500 0 1 0-5 0M8 11l7-5M8 13l7 5M15 3h6v5h-6zM15 16h6v5h-6z"/></svg></button>
+        </div>
+        <p class="cm__name" aria-hidden="true"></p>
+        <div class="cm__sep" aria-hidden="true"></div>
+        <div class="cm__row">
+          <button class="cm__pal" type="button" data-fly="cm-fly-text" aria-expanded="false" aria-controls="cm-fly-text" data-i18n-label="cm.text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button>
+          <button class="cm__pal" type="button" data-fly="cm-fly-line" aria-expanded="false" aria-controls="cm-fly-line" data-i18n-label="cm.lines"><svg id="cm-ico-line" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+          <button class="cm__pal" type="button" data-fly="cm-fly-shape" aria-expanded="false" aria-controls="cm-fly-shape" data-i18n-label="cm.shapes"><svg id="cm-ico-shape" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
         </div>
         <p class="cm__name" aria-hidden="true"></p>
         <div class="cm__sep" aria-hidden="true"></div>
@@ -307,11 +307,7 @@
         </div>
         <p class="cm__name" aria-hidden="true"></p>
         <div class="cm__row">
-          <button class="cm__pal" type="button" id="cm-fold" data-act="fold" data-i18n-label="cm.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/></svg></button>
           <button class="cm__pal" type="button" data-act="rename" data-i18n-label="cm.rename"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button>
-        </div>
-        <p class="cm__name" aria-hidden="true"></p>
-        <div class="cm__row">
           <div class="cm__fanw"><button class="cm__pal" type="button" id="cm-f-pos" data-fan aria-expanded="false" data-i18n-label="cm.namePos"></button>
             <button class="cm__pal cm__petal" type="button" role="radio" data-set="pos" data-value="top" data-i18n-label="cm.pos.top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M4 9h16v11H4z"/></svg></button>
             <button class="cm__pal cm__petal" type="button" role="radio" data-set="pos" data-value="bottom" data-i18n-label="cm.pos.bottom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4zM6 20h12"/></svg></button>
@@ -375,7 +371,7 @@
 
   <script src="../js/fonts.js?v=20261231invio2"></script>
   <script src="../js/transition.js?v=20261231invio2"></script>
-  <script src="../js/i18n.js?v=20261229banco"></script>
+  <script src="../js/i18n.js?v=20261229file"></script>
   <script src="../js/lang.js?v=20261231invio2"></script>
   <script src="../js/config.js?v=20261231turista"></script>
   <script src="../js/device.js?v=20261231invio2"></script>
@@ -397,15 +393,15 @@
   <script src="write.js?v=20261231invio2"></script>
   <script src="view.js?v=20261231invio2"></script>
   <script src="input.js?v=20261231banco"></script>
-  <script src="panel.js?v=20261229banco"></script>
+  <script src="panel.js?v=20261229file"></script>
   <script src="tables.js?v=20261231specchio"></script>
   <script src="../js/swap.js?v=20261231fluido"></script>
-  <script src="gallery.js?v=20261229banco"></script>
+  <script src="gallery.js?v=20261229file"></script>
   <script src="../js/pdf.js?v=20261231invio2"></script>
   <script src="export.js?v=20261231invio2"></script>
   <script src="search.js?v=20261231invio2"></script>
   <script src="editor.js?v=20261231banco"></script>
-  <script src="info-tips.js?v=20261229banco"></script>
+  <script src="info-tips.js?v=20261229file"></script>
   <script src="../js/info.js?v=20261231banco"></script>
 <script src="keys-list.js?v=20261231banco"></script>
   <script src="../js/keys.js?v=20261231agtasti"></script>
