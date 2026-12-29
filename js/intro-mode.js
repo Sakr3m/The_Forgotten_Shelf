@@ -1,6 +1,6 @@
 /* Pallino della home: accende e spegne l'esperienza dell'intro (buio, torcia, scaffaliera: js/shelf.js).
-   Finché config.js ha intro.ready = false il pallino resta barrato per tutti: solo con la password (la stessa delle
-   sezioni nascoste, js/others.js) si sblocca in quel browser, e da lì è un interruttore normale.
+   Finché config.js ha intro.ready = false il pallino resta barrato per tutti: per accenderla serve ogni volta la password
+   (la stessa delle sezioni nascoste, js/others.js). Spegnerla è libero; accesa resta tale anche ricaricando la pagina.
    Quando sarà pubblica (ready = true): mai vista è accesa e dopo la prima volta si spegne da sola; riaccesa dal
    visitatore resta accesa finché non la spegne lui. La scelta si ricorda nel browser. Va caricato prima di js/home.js. */
 
@@ -35,7 +35,8 @@
   button.setAttribute("data-i18n-label", "sf.mode");
   button.setAttribute("aria-label", window.TFS_T("sf.mode"));
   button.addEventListener("click", function () {
-    if (allowed()) { set(!isOn()); return; }
+    // spegnere è libero; finché non è pubblica, per accenderla la password serve ogni volta
+    if (isOn() || ready) { set(!isOn()); return; }
     if (!window.TFS_ASK_PASS) return;
     window.TFS_ASK_PASS(button, function () {
       unlocked = true;
