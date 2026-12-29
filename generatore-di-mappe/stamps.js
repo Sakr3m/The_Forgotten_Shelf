@@ -162,10 +162,21 @@ window.TFS_MAP = window.TFS_MAP || {};
       lines(g, [[-24, -2, -12, -13, 0, -16, 12, -13, 24, -2], [-12, -13, -12, -6], [0, -16, 0, -8], [12, -13, 12, -6]]);
     },
     ship: function (g, c, v, kind) {
-      if (kind === "wreck") { // il relitto spezzato
-        poly(g, [-22, -8, -12, -12, -8, -5, -2, -7, 0, 4, -14, 4], c.roof, c.ink);
-        poly(g, [8, -4, 14, -10, 24, -12, 20, 4, 10, 4], c.roof, c.ink);
-        lines(g, [[-8, -6, -14, -30], [-18, -24, -8, -27], [-24, 8, -14, 6, -4, 8], [6, 8, 16, 6, 26, 8]]);
+      if (kind === "wreck") { // il relitto spezzato: prua coricata, costole a nudo, poppa col castello e vela a brandelli
+        lines(g, [[-8, -5, -16, -34], [-26, -26, -5, -32], [-16, -34, -28, -9], [-16, -34, 2, -10]]);
+        poly(g, [-24, -26, -7, -31, -6, -17, -10, -21, -12, -13, -15, -19, -19, -15, -20, -20, -23, -17], c.fill, c.ink);
+        poly(g, [-16, -34, -9, -36, -11, -34, -8, -32, -15, -31], c.roof, c.ink);
+        poly(g, [-30, -13, -22, -9, -13, -8, -7, -9, -9, -5, -3, -4, -7, -1, -2, 2, -6, 5, -18, 4, -26, -3], c.roof, c.ink);
+        poly(g, [9, -5, 13, -10, 16, -9, 17, -15, 28, -16, 28, -12, 31, -13, 29, 0, 21, 6, 10, 4], c.roof, c.ink);
+        lines(g, [[-27, -7, -18, -2, -5, -2], [12, -1, 20, 2, 29, -4], [-30, -13, -38, -19], [18, -15, 18, -19, 27, -20, 27, -16]]);
+        lines(g, [[0, 5, -3, -1, -1, -9], [4, 6, 2, 0, 5, -7], [8, 5, 6, 0, 9, -5]]);
+        [[-20, -3], [-13, -1], [20, -8], [25, -9]].forEach(function (p) {
+          g.beginPath();
+          g.arc(p[0], p[1], 1.2, 0, Math.PI * 2);
+          g.fillStyle = c.ink;
+          g.fill();
+        });
+        lines(g, [[-34, 7, -26, 5, -18, 8, -10, 6], [6, 8, 14, 6, 22, 9, 32, 6], [-5, 12, 3, 10], [-24, 13, -18, 12], [28, 11, 33, 9], [13, 13, 20, 12]]);
         return;
       }
       var wake = [[-22, 8, -16, 6, -10, 8], [6, 8, 12, 6, 18, 8]];
@@ -397,74 +408,179 @@ window.TFS_MAP = window.TFS_MAP || {};
       lines(g, [[-15, -9, 10, -7], [-15, -20, 10, -18], [-11, -30, 12, -26], [11, -43, 13, -39], [20, -35, 16, -35], [19, -29, 16, -32], [-27, -5, -20, -8], [25, -6, 31, -10]]);
     },
     waterfall: function (g, c) {
-      poly(g, [-28, 6, -22, -24, 22, -24, 28, 6], c.fill, c.ink);
-      poly(g, [-7, -24, 7, -24, 10, 6, -10, 6], c.shade, c.ink);
-      lines(g, [[-3, -22, -4, 3], [2, -20, 3, 4], [-19, -16, -15, 2], [17, -18, 21, 1], [-18, 10, -10, 8, -2, 11, 6, 8, 16, 10]]);
+      // due spalle di roccia, il doppio salto e la pozza tra i massi
+      poly(g, [-10, -27, 10, -28, 12, 0, -12, 0], c.shade, c.ink);
+      poly(g, [-32, 6, -27, -14, -22, -31, -15, -29, -8, -32, -7, -16, -12, -6, -10, 6], c.fill, c.ink);
+      poly(g, [8, -32, 17, -34, 23, -27, 29, -14, 34, 6, 10, 6, 13, -8, 8, -15], c.fill, c.ink);
+      poly(g, [-22, -31, -17, -18, -21, -6, -18, 6, -10, 6, -12, -6, -7, -16, -8, -32, -15, -29], c.shade, null);
+      poly(g, [23, -27, 29, -14, 34, 6, 25, 6, 23, -8, 18, -16], c.shade, null);
+      lines(g, [[-22, -31, -17, -18, -21, -6, -18, 4], [-27, -14, -24, -9, -25, -1], [23, -27, 18, -16, 23, -8, 25, 4], [17, -20, 15, -11], [-15, -22, -13, -16], [-30, -1, -24, 0], [28, -3, 22, -1]]);
+      poly(g, [-5, -30, 5, -30, 7, -15, -7, -15], c.fill, c.ink);
+      poly(g, [-7, -13, 7, -13, 10, 6, -10, 6], c.fill, c.ink);
+      lines(g, [[-2, -28, -3, -17], [2, -26, 3, -16], [-3, -11, -5, 3], [1, -12, 2, 4], [5, -9, 6, 2]]);
+      lines(g, [[-9, -15, -6, -12, -3, -15, 0, -12, 3, -15, 6, -12, 9, -15], [-13, 6, -8, 3, -4, 7, 0, 4, 4, 7, 8, 3, 13, 6], [-18, 11, -8, 10], [-3, 13, 9, 12], [13, 9, 21, 10]]);
+      [[-26, 8, 6], [25, 9, 7], [-17, 11, 4], [18, 12, 3.5]].forEach(function (q) {
+        poly(g, [q[0] - q[2], q[1], q[0] - q[2] * 0.6, q[1] - q[2] * 0.7, q[0] + q[2] * 0.3, q[1] - q[2], q[0] + q[2], q[1]], c.fill, c.ink);
+      });
+      [[-24, -31, 1], [-17, -33, 0.8], [19, -36, 0.9], [27, -26, 0.7]].forEach(function (q) {
+        poly(g, [q[0] - 4 * q[2], q[1], q[0], q[1] - 11 * q[2], q[0] + 4 * q[2], q[1]], c.leaf, c.ink);
+      });
     },
     oasis: function (g, c) {
-      g.beginPath();
-      g.ellipse(0, 4, 18, 7, 0, 0, Math.PI * 2);
-      g.fillStyle = c.shade;
-      g.fill();
-      g.stroke();
-      [[-14, -2, 1], [13, -4, -1]].forEach(function (p) {
-        var x = p[0], y = p[1], t = y - 22;
-        lines(g, [[x, y, x + 2 * p[2], y - 12, x, t], [x, t, x - 10, t + 3], [x, t, x - 7, t - 6], [x, t, x + 8, t - 6], [x, t, x + 11, t + 3]]);
-      });
-    },
-    portal: function (g, c) {
-      poly(g, [-18, 4, -18, 0, 18, 0, 18, 4], c.fill, c.ink);
-      [[14, c.fill], [8, c.shade]].forEach(function (q) {
-        g.beginPath();
-        g.moveTo(-q[0], 0);
-        g.lineTo(-q[0], -22);
-        g.arc(0, -22, q[0], Math.PI, Math.PI * 2);
-        g.lineTo(q[0], 0);
-        g.fillStyle = q[1];
-        g.fill();
-        g.stroke();
-      });
-      lines(g, [[0, -10, -4, -16, 0, -22, 4, -16, 0, -13]]);
-    },
-    whirlpool: function (g) {
-      g.beginPath();
-      for (var i = 0; i <= 60; i++) {
-        var a = i * 0.32, d = 1.5 + i * 0.45;
-        g[i ? "lineTo" : "moveTo"](Math.cos(a) * d, Math.sin(a) * d * 0.5);
-      }
-      g.stroke();
-    },
-    reef: function (g, c) {
-      poly(g, [-20, 3, -15, -7, -10, 3], c.fill, c.ink);
-      poly(g, [-6, 1, 1, -14, 8, 1], c.fill, c.ink);
-      poly(g, [10, 5, 15, -5, 21, 5], c.fill, c.ink);
-      lines(g, [[-24, 6, -16, 5], [-8, 6, 0, 5], [6, 9, 14, 8], [18, 8, 25, 7]]);
-    },
-    cemetery: function (g, c) {
-      [[-16, -4], [0, -7], [15, -3], [-8, 8], [9, 9]].forEach(function (p, i) {
-        if (i % 2) lines(g, [[p[0], p[1], p[0], p[1] - 14], [p[0] - 4, p[1] - 10, p[0] + 4, p[1] - 10]]);
-        else {
+      function palm(x, y, h, k) {
+        var tx = x + 3 * k, ty = y - h;
+        poly(g, [x - 1.8, y, tx - 1.2, ty, tx + 1.2, ty, x + 1.8, y], c.fill, c.ink);
+        for (var i = 1; i < 6; i++) lines(g, [[x - 1.6 + 3 * k * i / 7, y - h * i / 6, x + 1.6 + 3 * k * i / 7, y - h * i / 6 - 1]]);
+        [[-13, 4], [-10, -6], [0, -9], [11, -5], [13, 5]].forEach(function (f) {
           g.beginPath();
-          g.moveTo(p[0] - 4.5, p[1]);
-          g.lineTo(p[0] - 4.5, p[1] - 8);
-          g.arc(p[0], p[1] - 8, 4.5, Math.PI, Math.PI * 2);
-          g.lineTo(p[0] + 4.5, p[1]);
-          g.closePath();
-          g.fillStyle = c.fill;
+          g.moveTo(tx, ty);
+          g.quadraticCurveTo(tx + f[0] * 0.5, ty + f[1] - 4, tx + f[0], ty + f[1]);
+          g.quadraticCurveTo(tx + f[0] * 0.5, ty + f[1] * 0.3, tx, ty);
+          g.fillStyle = c.leaf;
           g.fill();
           g.stroke();
-        }
-      });
-      lines(g, [[-25, 2, -18, 1], [18, 4, 26, 3]]);
-    },
-    battlefield: function (g, c) {
-      lines(g, [[-14, 6, 12, -22], [14, 6, -12, -22], [-12, -1, -5, 6], [12, -1, 5, 6], [-22, 6, -22, -20]]);
-      poly(g, [-22, -20, -11, -17, -22, -13], c.roof, c.ink);
+        });
+      }
       g.beginPath();
-      g.arc(17, 3, 6, 0, Math.PI * 2);
+      g.ellipse(0, 3, 25, 11, 0, 0, Math.PI * 2);
       g.fillStyle = c.fill;
       g.fill();
       g.stroke();
+      palm(-12, -3, 22, -1);
+      palm(9, -5, 26, 1);
+      g.beginPath();
+      g.ellipse(0, 4, 17, 6.5, 0, 0, Math.PI * 2);
+      g.fillStyle = c.shade;
+      g.fill();
+      g.stroke();
+      lines(g, [[-10, 3, -2, 3], [3, 6, 11, 6], [1, 1, 7, 1], [-17, 4, -19, -3], [-15, 6, -15, -1], [-13, 7, -11, 1], [17, 3, 19, -4], [15, 5, 15, -1], [-28, 10, -23, 9], [22, 13, 29, 12], [-8, 14, -4, 14]]);
+      palm(21, 7, 15, 1);
+    },
+    portal: function (g, c) {
+      function arch(r, y0) {
+        g.beginPath();
+        g.moveTo(-r, y0);
+        g.lineTo(-r, -21);
+        g.arc(0, -21, r, Math.PI, Math.PI * 2);
+        g.lineTo(r, y0);
+      }
+      poly(g, [-23, 8, -23, 4, 23, 4, 23, 8], c.shade, c.ink);
+      poly(g, [-19, 4, -19, 0, 19, 0, 19, 4], c.fill, c.ink);
+      arch(15, 0);
+      g.fillStyle = c.fill;
+      g.fill();
+      g.stroke();
+      arch(9, 0);
+      g.fillStyle = c.shade;
+      g.fill();
+      g.stroke();
+      for (var i = 1; i < 7; i++) {
+        var a = Math.PI + i * Math.PI / 7;
+        lines(g, [[Math.cos(a) * 9, -21 + Math.sin(a) * 9, Math.cos(a) * 15, -21 + Math.sin(a) * 15]]);
+      }
+      lines(g, [[-15, -7, -9, -7], [-15, -14, -9, -14], [-15, -21, -9, -21], [9, -7, 15, -7], [9, -14, 15, -14], [9, -21, 15, -21]]);
+      g.beginPath();
+      for (var t = 0; t <= 44; t++) {
+        var an = t * 0.3, d = 0.4 + t * 0.17;
+        g[t ? "lineTo" : "moveTo"](Math.cos(an) * d, -16 + Math.sin(an) * d * 1.25);
+      }
+      g.stroke();
+      [[-21, 8, 12], [21, 9, 10]].forEach(function (q) {
+        poly(g, [q[0] - 3, q[1], q[0] - 2.5, q[1] - q[2], q[0], q[1] - q[2] - 3, q[0] + 2.5, q[1] - q[2], q[0] + 3, q[1]], c.fill, c.ink);
+        lines(g, [[q[0] - 1, q[1] - q[2] + 1, q[0] + 1, q[1] - q[2] + 3, q[0] - 1, q[1] - q[2] + 5]]);
+      });
+      lines(g, [[-18, -34, -21, -37], [-7, -41, -8, -45], [7, -41, 8, -45], [18, -34, 21, -37]]);
+    },
+    whirlpool: function (g, c) {
+      g.beginPath();
+      g.ellipse(0, 0, 6, 2.6, 0, 0, Math.PI * 2);
+      g.fillStyle = c.ink;
+      g.fill();
+      for (var arm = 0; arm < 4; arm++) {
+        g.beginPath();
+        for (var i = 0; i <= 22; i++) {
+          var t = i / 22, a = arm * Math.PI / 2 + t * 4, d = 6 + t * 24;
+          g[i ? "lineTo" : "moveTo"](Math.cos(a) * d, Math.sin(a) * d * 0.5);
+        }
+        g.stroke();
+      }
+      lines(g, [[-34, -6, -31, -9, -28, -6], [27, 10, 30, 7, 33, 10], [-24, 15, -21, 12, -18, 15], [20, -14, 23, -17, 26, -14]]);
+      lines(g, [[-18, -5, -11, -8], [12, 7, 19, 5]]);
+    },
+    reef: function (g, c) {
+      function stack(x, y, w, h) {
+        poly(g, [x - w / 2, y, x - w * 0.3, y - h * 0.6, x - w * 0.12, y - h * 0.55, x + w * 0.05, y - h, x + w * 0.24, y - h * 0.62, x + w / 2, y], c.fill, c.ink);
+        poly(g, [x + w * 0.05, y - h, x + w * 0.24, y - h * 0.62, x + w / 2, y, x + w * 0.08, y, x + w * 0.14, y - h * 0.4], c.shade, null);
+        lines(g, [[x + w * 0.05, y - h, x + w * 0.14, y - h * 0.4, x + w * 0.08, y - 1], [x - w * 0.2, y - h * 0.3, x - w * 0.14, y - 2]]);
+        lines(g, [[x - w * 0.7, y + 2, x - w * 0.4, y, x - w * 0.15, y + 3, x + w * 0.15, y + 1, x + w * 0.4, y + 3, x + w * 0.7, y + 1]]);
+      }
+      stack(-6, -4, 10, 14);
+      stack(8, -1, 15, 27);
+      stack(-17, 3, 12, 16);
+      stack(20, 6, 9, 11);
+      stack(-2, 10, 11, 10);
+      lines(g, [[-32, 10, -26, 10], [24, 14, 31, 13], [-18, 15, -10, 15], [-16, -23, -13, -25, -12, -23, -11, -25, -8, -23], [18, -20, 20, -21.5, 21, -20, 22, -21.5, 24, -20]]);
+    },
+    cemetery: function (g, c) {
+      function grave(x, y, i) {
+        if (i % 3 === 2) { lines(g, [[x, y, x, y - 9], [x - 2.8, y - 6.5, x + 2.8, y - 6.5]]); return; }
+        g.beginPath();
+        g.moveTo(x - 2.8, y);
+        g.lineTo(x - 2.8, y - 5);
+        g.arc(x, y - 5, 2.8, Math.PI, Math.PI * 2);
+        g.lineTo(x + 2.8, y);
+        g.closePath();
+        g.fillStyle = c.fill;
+        g.fill();
+        g.stroke();
+        lines(g, [[x - 1.4, y - 4.5, x + 1.4, y - 4.5]]);
+      }
+      poly(g, [-27, -11, 27, -12, 31, 12, -32, 13], null, c.ink);
+      // la cappella
+      poly(g, [-8, -8, -8, -20, -1, -28, 6, -20, 6, -8], c.fill, c.ink);
+      poly(g, [6, -20, 12, -22, 12, -10, 6, -8], c.shade, c.ink);
+      poly(g, [-1, -28, 5, -31, 13, -21, 7, -19], c.roof, c.ink);
+      lines(g, [[-1, -28, -1, -35], [-3.5, -32.5, 1.5, -32.5], [-3.5, -8, -3.5, -13, -1, -16, 1.5, -13, 1.5, -8]]);
+      // il cipresso
+      g.beginPath();
+      g.ellipse(-20, -18, 4.5, 11, 0, 0, Math.PI * 2);
+      g.fillStyle = c.leaf;
+      g.fill();
+      g.stroke();
+      lines(g, [[-20, -7, -20, -4], [21, -6, 21, -22, 17, -28], [21, -16, 27, -23], [21, -20, 23, -29]]);
+      [-20, -12, 10, 18, 25].forEach(function (x, i) { grave(x, -1, i + 1); });
+      [-23, -15, -7, 7, 15, 23].forEach(function (x, i) { grave(x, 9, i); });
+      lines(g, [[-32, 13, -5, 13], [5, 12.5, 31, 12], [-5, 15, -5, 6], [5, 14, 5, 5], [-2, 13, -2, 8], [0, 13, 0, 7], [2, 13, 2, 8], [-5, 9, 5, 9]]);
+    },
+    battlefield: function (g, c) {
+      function banner(x, y, lean) {
+        lines(g, [[x, y, x + lean, y - 28], [x + lean - 5, y - 26, x + lean + 6, y - 27]]);
+        poly(g, [x + lean - 4, y - 26, x + lean + 5, y - 27, x + lean + 6, y - 14, x + lean + 3, y - 17, x + lean + 1, y - 12, x + lean - 2, y - 16, x + lean - 4, y - 13], c.roof, c.ink);
+      }
+      function wheel(x, y, r) {
+        g.beginPath();
+        g.arc(x, y, r, 0, Math.PI * 2);
+        g.fillStyle = c.fill;
+        g.fill();
+        g.stroke();
+        for (var i = 0; i < 4; i++) lines(g, [[x - Math.cos(i * Math.PI / 4) * r, y - Math.sin(i * Math.PI / 4) * r, x + Math.cos(i * Math.PI / 4) * r, y + Math.sin(i * Math.PI / 4) * r]]);
+      }
+      banner(-22, 0, -4);
+      banner(22, -3, 5);
+      wheel(-9, -5, 5);
+      poly(g, [-13, -1, 14, -6, 15, -3, -12, 2], c.fill, c.ink);
+      poly(g, [0, 1, -5, -19, -2, -20, 3, 0], c.fill, c.ink);
+      lines(g, [[-5, -19, -13, -12, -15, -7], [-5, -19, -8, -22], [-2, -20, 0, -23]]);
+      wheel(10, 3, 6);
+      [[-7, 13, 5], [18, 12, 4]].forEach(function (q) {
+        g.beginPath();
+        g.ellipse(q[0], q[1], q[2], q[2] * 0.75, 0, 0, Math.PI * 2);
+        g.fillStyle = c.fill;
+        g.fill();
+        g.stroke();
+        lines(g, [[q[0] - q[2] + 1, q[1], q[0] + q[2] - 1, q[1]], [q[0], q[1] - q[2] * 0.6, q[0], q[1] + q[2] * 0.6]]);
+      });
+      lines(g, [[-24, 12, -18, 1], [-22.5, 2, -16.5, 5], [27, 8, 31, -2], [28, -1, 33, 1], [-30, 6, -28, 0], [-31, 0, -28, 1.5, -27, -1], [3, 16, 5, 10], [2, 10, 5, 11.5, 7, 9], [-33, 14, -20, 9], [-16, 16, -12, 16], [26, 16, 32, 15]]);
     },
     monastery: function (g, c) {
       house(g, c, -16, 0, 14, 10);
@@ -487,30 +603,41 @@ window.TFS_MAP = window.TFS_MAP || {};
       poly(g, [0, -34, 12, -30, 0, -26], c.roof, c.ink);
     },
     marker: function (g, c, v, kind) {
-      if (kind === "x" || !kind) {
-        g.lineWidth = 4;
-        lines(g, [[-9, -8, 9, 6], [9, -8, -9, 6]]);
+      function mound(w) {
+        g.beginPath();
+        g.ellipse(0, 1, w, w * 0.45, 0, 0, Math.PI * 2);
+        g.fillStyle = c.shade;
+        g.fill();
+        g.stroke();
+      }
+      if (kind === "x" || !kind) { // la X del tesoro: due pennellate grosse
+        poly(g, [-11, -6, -7, -10, 0, -4, 8, -10, 11, -6, 4, -1, 11, 6, 7, 9, 0, 2, -8, 9, -11, 5, -4, -1], c.roof, c.ink);
+        lines(g, [[-16, 9, -12, 10], [12, 10, 17, 9], [-3, 11, 3, 11]]);
         return;
       }
-      g.beginPath();
-      g.moveTo(0, 1);
-      g.arc(0, -19, 11, Math.PI * 0.8, Math.PI * 0.2);
-      g.closePath();
-      g.fillStyle = c.fill;
-      g.fill();
-      g.stroke();
-      if (kind === "pin") {
+      mound(8);
+      if (kind === "pin") { // lo stendardo
+        lines(g, [[0, 1, 0, -31]]);
+        poly(g, [0, -30, 8, -31, 17, -28, 13, -23, 17, -18, 8, -20, 0, -19], c.roof, c.ink);
         g.beginPath();
-        g.arc(0, -19, 4, 0, Math.PI * 2);
+        g.arc(0, -32.5, 1.8, 0, Math.PI * 2);
         g.fillStyle = c.ink;
         g.fill();
         return;
       }
+      poly(g, [-1.5, 1, -1.5, -9, 1.5, -9, 1.5, 1], c.fill, c.ink);
+      [[12, c.shade], [9, c.fill]].forEach(function (q) {
+        g.beginPath();
+        g.arc(0, -20, q[0], 0, Math.PI * 2);
+        g.fillStyle = q[1];
+        g.fill();
+        g.stroke();
+      });
       g.fillStyle = c.ink;
       g.font = "700 14px 'Cormorant Garamond', serif";
       g.textAlign = "center";
       g.textBaseline = "middle";
-      g.fillText(kind === "num" ? "1" : kind.slice(1), 0, -18.4);
+      g.fillText(kind === "num" ? "1" : kind.slice(1), 0, -19.4);
     },
     serpent: function (g, c, v, kind) {
       function eye(x, y) { g.beginPath(); g.arc(x, y, 1.3, 0, Math.PI * 2); g.fillStyle = c.ink; g.fill(); }

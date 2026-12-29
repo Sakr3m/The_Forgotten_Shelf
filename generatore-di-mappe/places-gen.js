@@ -15,6 +15,10 @@
     function room(x, y, d) {
       w.stamps = w.stamps.filter(function (s) { return !WILD[s.t] || Math.hypot(s.x - x, (s.y - y) * (s.y > y ? 0.85 : 1.3)) >= d; });
     }
+    // due canyon non si incrociano né si sfiorano
+    function cracked(x, y) {
+      return w.roads.some(function (p) { return M.barrierOf(p) === "canyon" && p.some(function (q) { return Math.hypot(q[0] - x, q[1] - y) < 90; }); });
+    }
     function place(type, score, gap, clear, tries) {
       var at = t.best(function (x, y, d, k) { return t.riverAt(x, y) < 48 ? 0 : score(x, y, d, k); }, gap, tries || 500);
       if (!at) return null;
@@ -40,7 +44,7 @@
         var steps = 7 + Math.floor(r() * 6);
         for (var n = 0; n < steps; n++) {
           var k = t.kindAt(x, y);
-          if (!inMap(x, y) || !t.dry(k) || !ground(x, y, 24) || t.riverAt(x, y) < 55 || !t.lone(x, y, 55)) break;
+          if (!inMap(x, y) || !t.dry(k) || !ground(x, y, 24) || t.riverAt(x, y) < 55 || !t.lone(x, y, 55) || cracked(x, y)) break;
           path.push([Math.round(x), Math.round(y)]);
           a += (r() - 0.5) * 0.9;
           x += Math.cos(a) * 22;

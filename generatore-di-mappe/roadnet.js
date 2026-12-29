@@ -82,6 +82,22 @@
       return true;
     }
 
+    // nei canyon non si passa; lungo le mura le strade non corrono (le attraversano, e lì si apre la porta)
+    w.roads.forEach(function (road) {
+      var kind = M.barrierOf(road);
+      if (!kind) return;
+      M.curve(road).forEach(function (p, k, all) {
+        var a = all[Math.max(0, k - 1)];
+        for (var u = 0; u <= 1; u += 0.25) {
+          var x = a[0] + (p[0] - a[0]) * u, y = a[1] + (p[1] - a[1]) * u;
+          each(x - 16, y - 16, x + 16, y + 16, function (c, px, py) {
+            var d = Math.hypot(px - x, py - y);
+            if (kind === "canyon" && d < 17) solid[c] = 1;
+            else if (kind === "wall" && d < 15) near[c] = Math.max(near[c], 2.5);
+          });
+        }
+      });
+    });
     // ---------- la griglia delle ricerche ----------
     var cols = Math.floor(w.W / STEP) + 1, rows = Math.floor(w.H / STEP) + 1, n = cols * rows;
     var free = new Uint8Array(n), thin = new Uint8Array(n), price = new Float32Array(n), links = [];
@@ -248,22 +264,6 @@
     }
 
     // ---------- i luoghi ----------
-    // nei canyon non si passa; lungo le mura le strade non corrono (le attraversano, e lì si apre la porta)
-    w.roads.forEach(function (road) {
-      var kind = M.barrierOf(road);
-      if (!kind) return;
-      M.curve(road).forEach(function (p, k, all) {
-        var a = all[Math.max(0, k - 1)];
-        for (var u = 0; u <= 1; u += 0.25) {
-          var x = a[0] + (p[0] - a[0]) * u, y = a[1] + (p[1] - a[1]) * u;
-          each(x - 16, y - 16, x + 16, y + 16, function (c, px, py) {
-            var d = Math.hypot(px - x, py - y);
-            if (kind === "canyon" && d < 13) solid[c] = 1;
-            else if (kind === "wall" && d < 15) near[c] = Math.max(near[c], 2.5);
-          });
-        }
-      });
-    });
     var places = stamps.filter(function (s) { return ORDER[s.t] !== undefined; })
       .sort(function (a, b) { return ORDER[a.t] - ORDER[b.t]; });
     function dry(x, y) { var k = at(x, y); return M.heightAt(w, x, y) >= M.SEA && M.heightAt(w, x - 4, y) >= M.SEA && M.heightAt(w, x + 4, y) >= M.SEA &&

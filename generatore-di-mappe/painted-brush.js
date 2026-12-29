@@ -192,7 +192,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   // nessuna ombra portata per ciò che è piatto, sta nell'acqua o ha già la sua
   var FLAT = { dunes: 1, swamp: 1, seavolcano: 1, serpent: 1, ship: 1, crater: 1, flydrake: 1, whirlpool: 1, reef: 1, marker: 1 };
   // ciò che è fatto del terreno stesso: niente contorno d'inchiostro, che lo farebbe sembrare appoggiato sopra
-  var SOIL = { dunes: 1, swamp: 1, crater: 1, oasis: 1, whirlpool: 1, reef: 1 };
+  var SOIL = { dunes: 1, swamp: 1, crater: 1, whirlpool: 1 };
   var grainTile = null;
   function grain() {
     if (grainTile) return grainTile;

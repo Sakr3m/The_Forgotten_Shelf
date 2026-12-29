@@ -874,6 +874,7 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   var art = { serpent: serpent, drake: drake, flydrake: flydrake, sandworm: sandworm, dragon: dragon, sacredtree: sacredtree,
     crater: crater, tumulus: tumulus, obelisk: obelisk, colossus: colossus, ship: ship };
+  Object.assign(M.kit, { soft: soft, foam: foam, wash: wash, curve: curve, hullPlanks: planks, rope: rope, sail: sail });
   Object.keys(art).forEach(function (k) { M.DRAW[k] = art[k]; });
   var boats = M.DRAW.ship; // il relitto sta tra le barche, disegnato in painted-places.js
   M.DRAW.ship = function (g, v, snow, kind) { if (kind === "wreck") M.kit.wreck(g, M.rng(v + 149)); else boats(g, v, snow, kind); };
