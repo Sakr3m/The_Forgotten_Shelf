@@ -12,7 +12,7 @@
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
-  <link rel="stylesheet" href="../css/fonts.css?v=20261231invio2">
+  <link rel="stylesheet" href="../css/fonts.css?v=20261231titolo">
   <link rel="stylesheet" href="../css/base.css?v=20261231margini">
   <link rel="stylesheet" href="../css/home.css?v=20261231margini">
   <link rel="stylesheet" href="../css/lang.css?v=20261231margini">
@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="../css/timeline.css?v=20261231invio2">
   <link rel="stylesheet" href="../css/steam.css?v=20261231invio2">
   <link rel="stylesheet" href="../css/listbar.css?v=20261231lbar">
-  <link rel="stylesheet" href="style.css?v=20261231mezzo">
+  <link rel="stylesheet" href="style.css?v=20261231titolo">
   <link rel="stylesheet" href="reader.css?v=20261231retro">
   <link rel="stylesheet" href="feather.css?v=20261231invio2">
 </head>
@@ -110,6 +110,8 @@
       <div class="bk__flip">
         <div class="bk__cover">
           <div class="bk__spine" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <!-- titolo scritto sopra la copertina illustrata (l'immagine è senza): segue la lingua del sito -->
+          <p class="bk__covertitle" data-i18n="menu.keeper">The Keeper of the Void</p>
           <button class="bk__open" id="bk-open" type="button" data-i18n-label="bk.open" aria-label="Open the book"></button>
           <div class="bk__plate">
             <svg class="bk__corner bk__corner--tl" viewBox="0 0 90 90"><path d="M2 2H88C74 8 62 9 52 9C55 20 47 27 40 23C34 19 37 12 43 14M2 2V88C8 74 9 62 9 52C20 55 27 47 23 40C19 34 12 37 14 43M9 9C24 12 30 20 31 31C20 30 12 24 9 9Z"/><circle cx="39" cy="39" r="2.5"/></svg>

@@ -961,6 +961,43 @@
   background: url("https://pub-aa19d398c5bf478da6fc87b5e4f65f2e.r2.dev/Libri/Il%20Custode%20del%20Vuoto/Cover.jpg") center / cover no-repeat, var(--cover);
 }
 .bk__book[data-cover="custode"] .bk__cover .bk__plate { visibility: hidden; }
+
+/* Il titolo sopra l'immagine: stesso carattere, posto e grana della scritta disegnata, uguale grandezza in tutte le
+   lingue. Misure a 1920 px: righe alte 56 px, la prima con le maiuscole a 75 px dal bordo alto. */
+.bk__covertitle { display: none; }
+.bk__book[data-cover="custode"] .bk__covertitle {
+  display: block;
+  position: absolute;
+  top: 2.44792vw;      /* 47 px: 67 meno il margine per gli accenti */
+  padding: 1.04167vw 0; /* 20 px: la grana colora solo dentro il riquadro, gli accenti devono starci */
+  left: -5%;
+  width: 110%;         /* prima di essere stretta: le lettere sono un poco più alte che larghe */
+  margin: 0;
+  scale: 0.87 1;
+  font-family: "Titolo Custode", serif;
+  font-size: 2.5vw;      /* 48 px */
+  word-spacing: 0.08em;
+  line-height: 2.91667vw; /* 56 px */
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  font-synthesis: none;
+  pointer-events: none;
+  color: transparent;
+  -webkit-text-stroke: 0.06771vw transparent; /* ingrossa di poco: la grana riempie anche il tratto */
+  background: url("grana-titolo.jpg") 0 0 / 7.8125vw;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0.10417vw 0.15625vw rgba(0, 0, 0, 0.7));
+}
+.bk__book[data-cover="custode"] .bk__covertitle:lang(ru) { scale: 1; left: 0; width: 100%; font-size: 2.5vw; font-weight: 500; }
+.bk__book[data-cover="custode"] .bk__covertitle:lang(ja) { font-family: "Titolo Custode ja", serif; }
+.bk__book[data-cover="custode"] .bk__covertitle:lang(ko) { font-family: "Titolo Custode ko", serif; word-break: keep-all; }
+.bk__book[data-cover="custode"] .bk__covertitle:lang(zh-CN) { font-family: "Titolo Custode zh-cn", serif; }
+.bk__book[data-cover="custode"] .bk__covertitle:lang(zh-TW) { font-family: "Titolo Custode zh-tw", serif; }
+.bk__book[data-cover="custode"] .bk__covertitle:lang(ja),
+.bk__book[data-cover="custode"] .bk__covertitle:lang(ko),
+.bk__book[data-cover="custode"] .bk__covertitle:lang(zh) { scale: 1; left: 0; width: 100%; font-size: 2.91667vw; line-height: 3.22917vw; }
 /* Pelle e retro con i colori del muro di sinistra dell'immagine: bruno quasi a tinta unita, ad acquerello. */
 .bk__book[data-cover="custode"] { --cover: #2b2317; --cover-light: rgba(150, 124, 86, 0.22); --tool-rgb: 214, 199, 166; --tool: rgb(214, 199, 166); }
 .bk__book[data-cover="custode"] .bk__rear-board {
