@@ -98,7 +98,9 @@
     currentFlag.appendChild(makeFlagBox(findLang(code).flag).firstChild);
   }
 
-  var current = loadSaved() || I18N.defaultLang;
+  // Le pagine di una singola opera in una lingua precisa (tools/build-seo.js) partono da quella, senza salvarla
+  var work = window.TFS_WORK || {};
+  var current = work.lang || loadSaved() || I18N.defaultLang;
 
   // Pallini delle varianti (visibili solo se la lingua attuale ne ha più di una)
   function renderVariants(code) {

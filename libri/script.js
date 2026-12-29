@@ -302,4 +302,14 @@
   document.addEventListener("tfs:lang", reading.refresh);
   paintQuotes();
   reading.applyQuiet();
+
+  // Indirizzo di un singolo capitolo (tools/build-seo.js): si entra direttamente col libro chiuso su quel capitolo
+  var work = window.TFS_WORK;
+  if (work) {
+    var option = function (picker, key) { return picker.menu.querySelector('[data-key="' + key + '"]'); };
+    enter();
+    choose(bookPicker, option(bookPicker, work.id));
+    choose(chapterPicker, option(chapterPicker, work.chapter));
+    showBook();
+  }
 })();

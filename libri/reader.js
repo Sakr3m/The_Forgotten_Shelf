@@ -766,7 +766,7 @@ window.TFS_BOOK = function (o) {
     show(0);
     finish.load();
     if (!file) return;
-    fetch(file)
+    fetch((window.TFS_DIR || "") + file)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (json) {
         if (loaded !== file) return;

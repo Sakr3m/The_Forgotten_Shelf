@@ -427,7 +427,7 @@
   var reading = null; // lati, grandezza e lettura tranquilla (vedi in fondo)
 
   function loadText(s) {
-    fetch(s.testo, { cache: "no-cache" })
+    fetch((window.TFS_DIR || "") + s.testo, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         if (current !== s.id) return; // nel frattempo se n'è aperto un altro
@@ -556,11 +556,13 @@
   });
   paintQuotes();
 
-  fetch("racconti.json", { cache: "no-cache" })
+  fetch((window.TFS_DIR || "") + "racconti.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (data) {
       stories = (data && data.racconti) || [];
       render();
+      // indirizzo di un singolo racconto: si entra direttamente e lo si apre
+      if (window.TFS_WORK) { enter(); openStory(window.TFS_WORK.id); }
     })
     .catch(function () { /* senza elenco la pagina resta con la sola riflessione */ });
 })();

@@ -26,7 +26,9 @@
 
   // Scheda del browser: "<titolo pagina> | The Forgotten Shelf", aggiornata al cambio lingua
   function updateTabTitle() {
-    document.title = title.textContent + " | The Forgotten Shelf";
+    var work = window.TFS_WORK; // pagina di una singola opera: la scheda porta il suo titolo
+    var name = work ? window.TFS_T(work.titleKey) + (work.subKey ? " - " + window.TFS_T(work.subKey) : "") : title.textContent;
+    document.title = name + " | The Forgotten Shelf";
   }
   updateTabTitle();
   new MutationObserver(updateTabTitle).observe(title, { childList: true, characterData: true, subtree: true });
