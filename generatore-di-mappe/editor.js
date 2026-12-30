@@ -76,8 +76,9 @@
   // Controlla un salvataggio (anche un file scelto dal visitatore): se qualcosa non torna, lancia un errore
   function unpack(d) {
     if (!d || d.app !== "tfs-map" || !M.SHAPES[d.shape]) throw new Error("file");
-    var W = M.SHAPES[d.shape][0], H = M.SHAPES[d.shape][1], cols = W / M.CELL + 1, rows = H / M.CELL + 1;
-    var s = atob(d.h);
+    var s = atob(d.h), size = M.SHAPES[d.shape], old = M.OLD_SHAPES[d.shape];
+    if (old && s.length === (old[0] / M.CELL + 1) * (old[1] / M.CELL + 1)) size = old;
+    var W = size[0], H = size[1], cols = W / M.CELL + 1, rows = H / M.CELL + 1;
     if (s.length !== cols * rows) throw new Error("size");
     var h = new Float32Array(s.length);
     for (var i = 0; i < s.length; i++) h[i] = s.charCodeAt(i) / 255;

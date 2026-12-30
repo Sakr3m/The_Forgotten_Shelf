@@ -9,7 +9,10 @@ window.TFS_MAP = window.TFS_MAP || {};
   var SEA = 0.5;
   M.CELL = CELL;
   M.SEA = SEA;
-  M.SHAPES = { wide: [1500, 1000], square: [1200, 1200], tall: [900, 1200] };
+  // orizzontale come uno schermo (16:9), verticale come storie e video dei social (9:16)
+  M.SHAPES = { wide: [1600, 900], square: [1200, 1200], tall: [900, 1600] };
+  // le misure di prima: le mappe già salvate si riaprono com'erano (editor.js)
+  M.OLD_SHAPES = { wide: [1500, 1000], tall: [900, 1200] };
 
   function rng(seed) { // mulberry32
     var a = seed >>> 0;
