@@ -561,6 +561,18 @@
 [data-book="chiamato"] { --book: #c0486a; --book-soft: rgba(192, 72, 106, 0.28); } /* bordeaux */
 [data-book="piano"]    { --book: #e0a93b; --book-soft: rgba(224, 169, 59, 0.28); } /* ambra */
 
+/* Il Chiamato e L'Ultimo Piano non sono ancora usciti: titolo sfocato (nella lista, sulla copertina e nel menu).
+   Per scoprirne uno basta togliere le sue righe da qui. */
+.bk__card[data-book="chiamato"] .bk__card-title,
+.bk__card[data-book="piano"] .bk__card-title,
+.bk__option[data-cover="chiamato"],
+.bk__option[data-cover="piano"],
+.bk__book[data-cover="chiamato"] #bk-name-text,
+.bk__book[data-cover="piano"] #bk-name-text {
+  filter: blur(0.52083vw); /* 10 px */
+  user-select: none;
+}
+
 /* la riga sotto "Libri" che lo spiega */
 .bk__note {
   margin: 0 0 1.04167vw; /* 20 px */

@@ -20,6 +20,7 @@ window.TFS_I18N.strings["en-GB"] = {
   "rb.story.newHireDiary": "Diary of a New Starter",
   "music.persist": "Keep playing when you change page",
   "menu.mangaLayout": "Manga Page Layout Maker",
+  "wc.mm.line1": "The Manga Page Layout Maker is yours: pick your panels, draw, add balloons and take your pages with you.",
   "bk.resetPos": "Always start centred",
   "info.bkMarkMenu": "Shape, colour and transparency of your ribbon.",
   "info.bkPaper": "The paper of the book, in three colours.",

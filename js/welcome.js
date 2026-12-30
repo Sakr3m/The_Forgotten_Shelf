@@ -12,9 +12,15 @@
     ["#wc-close", "wcClose"]
   ]);
 
+  // La pagina può avere testi suoi: window.TFS_WELCOME = "bk" (Libri) o "mm" (Impaginatore Manga). Senza, quelli delle mappe.
+  var page = window.TFS_WELCOME || "";
+  var own = page ? page + "." : "";
+  // la riga sugli usi delle creazioni: nei Libri non c'è (non è roba che il visitatore crea)
+  var use = page === "bk" ? "" : '<span data-i18n="wc.' + own + 'use"></span>';
+
   var mobile = window.TFS_DEVICE.isMobile;
   // Da PC la scheda compare solo la prima volta (su telefono resta: al suo posto ci sarebbe solo l'avviso "solo desktop")
-  var SEEN = "tfs.welcome2"; // cambiare il nome fa rivedere la scheda a tutti
+  var SEEN = "tfs.welcome2" + (page ? "." + page : ""); // una volta per pagina; cambiare il nome fa rivedere la scheda a tutti
   try {
     if (!mobile && window.localStorage.getItem(SEEN)) return;
   } catch (e) { /* niente memoria: si mostra ogni volta */ }
@@ -28,11 +34,11 @@
     '<div class="wc__card" role="dialog" aria-modal="true" aria-labelledby="wc-title" tabindex="-1">',
     '<button class="wc__close" id="wc-close" type="button" data-i18n-label="wc.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>',
     '<h2 class="wc__title" id="wc-title" data-i18n="wc.title"></h2>',
-    '<p class="wc__text" data-i18n="wc.line1"></p>',
+    '<p class="wc__text" data-i18n="wc.' + own + 'line1"></p>',
     // uso commerciale per tutti; "solo PC" solo da computer (su telefono lo dice già wc.pc)
-    '<p class="wc__text"><span data-i18n="wc.use"></span>' + (mobile ? "" : ' <span data-i18n="wc.onlypc"></span>') + '</p>',
+    '<p class="wc__text">' + use + (mobile ? "" : ' <span data-i18n="wc.onlypc"></span>') + '</p>',
     mobile ? '<p class="wc__text wc__text--pc" data-i18n="wc.pc"></p>' : "",
-    '<p class="wc__text" data-i18n="wc.line2"></p>',
+    '<p class="wc__text" data-i18n="wc.' + own + 'line2"></p>',
     '<p class="wc__text" data-i18n="wc.more"></p>',
     mobile ? "" : '<p class="wc__temp" data-i18n="wc.temp"></p>',
     '<div class="wc__actions">',
