@@ -427,7 +427,7 @@
   var reading = null; // lati, grandezza e lettura tranquilla (vedi in fondo)
 
   function loadText(s) {
-    fetch((window.TFS_DIR || "") + s.testo, { cache: "no-cache" })
+    var loading = fetch((window.TFS_DIR || "") + s.testo, { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
         if (current !== s.id) return; // nel frattempo se n'è aperto un altro
@@ -436,6 +436,7 @@
         els.end.hidden = false;
         els.done.hidden = false;
         fitEnd();
+        document.dispatchEvent(new Event("tfs:work-ready")); // link diretto: ora si può mostrare (js/fonts.js)
       })
       .catch(function () {
         if (current !== s.id) return;
@@ -443,7 +444,9 @@
         els.end.hidden = true;
         els.done.hidden = true;
         els.rbody.appendChild(make("p", "rb__placeholder", "rb.placeholder"));
+        document.dispatchEvent(new Event("tfs:work-ready"));
       });
+    if (window.TFS_PENDING) window.TFS_PENDING.push(loading); // al cambio lingua si aspetta anche il testo (js/lang.js)
   }
 
   /* ----- eventi ----- */

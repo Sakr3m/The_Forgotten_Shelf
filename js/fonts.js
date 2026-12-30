@@ -7,11 +7,24 @@
   var root = document.documentElement;
   var MAX_WAIT_MS = 3000;
 
+  // Link diretto a un racconto o a un capitolo: niente intro, la dissolvenza (0,5 s) parte a caricamento finito, testo compreso
+  function revealWork() {
+    var body = document.body;
+    body.style.transition = "none";
+    root.classList.remove("fonts-loading");
+    if (document.getAnimations && window.CSSTransition) { // ciò che stava comparendo sotto va subito al suo posto
+      document.getAnimations().forEach(function (a) { if (a instanceof window.CSSTransition) a.finish(); });
+    }
+    if (!body.animate) { body.style.transition = ""; return; }
+    body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: "ease" }).onfinish = function () { body.style.transition = ""; };
+  }
+
   // La classe si toglie dopo che il browser ha disegnato almeno un fotogramma con la pagina ancora trasparente:
   // così la dissolvenza (css/base.css, --fade-ms) parte sempre, anche se i font sono già in cache
   function reveal() {
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
+        if (window.TFS_WORK) { revealWork(); return; }
         root.classList.remove("fonts-loading");
       });
     });
@@ -76,6 +89,10 @@
   if (window.TFS_LOAD) loads.concat(later).forEach(window.TFS_LOAD.add);
 
   var done = Promise.all(loads).catch(function () {});
+  if (window.TFS_WORK) {
+    var text = new Promise(function (resolve) { document.addEventListener("tfs:work-ready", resolve, { once: true }); });
+    done = Promise.all([done, text]);
+  }
   var timeout = new Promise(function (resolve) {
     setTimeout(resolve, MAX_WAIT_MS);
   });

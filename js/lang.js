@@ -235,9 +235,31 @@
     I18N.load(code, function (ok) {
       if (!ok || asked !== code) return;
       save(code); // prima si salva: l'elenco usa la variante ricordata per mostrare la bandiera giusta
-      apply(code);
-      if (after) after();
+      if (code === current) { apply(code); if (after) after(); return; }
+      fadeApply(code, after);
     });
+  }
+
+  // Cambio lingua: la pagina si nasconde, cambia i testi (e aspetta quelli da scaricare e i font, al massimo 3 s) e ricompare in 0,25 s
+  function fadeApply(code, after) {
+    var body = document.body;
+    body.style.transition = "none";
+    body.style.opacity = "0";
+    window.TFS_PENDING = []; // le pagine ci mettono i testi che stanno scaricando
+    apply(code);
+    if (after) after();
+    window.setTimeout(function () {
+      void body.offsetHeight; // con i testi nuovi disegnati partono i download dei font che servono
+      var ready = (window.TFS_PENDING || []).concat(document.fonts ? [document.fonts.ready] : []);
+      var limit = new Promise(function (resolve) { window.setTimeout(resolve, 3000); });
+      var show = function () {
+        if (asked !== code || body.style.opacity !== "0") return;
+        body.style.opacity = "";
+        if (!body.animate) { body.style.transition = ""; return; }
+        body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: "ease" }).onfinish = function () { body.style.transition = ""; };
+      };
+      Promise.race([Promise.all(ready), limit]).then(show, show);
+    }, 0);
   }
 
   function chooseGroup(id) {

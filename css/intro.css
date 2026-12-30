@@ -47,17 +47,10 @@ html:not(.fonts-loading) .home__hint {
 }
 
 /* Nella home il suggerimento sta 50 px sotto la parte più bassa del titolo, come nelle altre pagine (il riquadro del titolo ha spazio sotto le lettere) */
+.home__content .home__hint { margin-top: 1.19792vw; /* 23 px: 50 px visibili sotto il titolo */ }
 
-/* "Clicca per entrare": in tutte le pagine stessa altezza, stesso font, stessa grandezza (20 px) e stesso colore, qualunque sia il tema.
-   Sta a 240 px sotto il centro della finestra (a 1920x1080 comincia a 780 px), sotto il titolo più basso; la barretta di caricamento la segue. */
-body .home__hint.home__hint {
-  position: fixed;
-  top: calc(50% + 12.5vw);
-  left: 50%;
-  margin: 0;
-  width: max-content;
-  transform: translateX(-50%);
-}
+/* "Clicca per entrare": in tutte le pagine stesso font, stessa grandezza (20 px) e stesso colore, qualunque sia il tema.
+   L'altezza la decide ogni pagina: le lettere stanno 50 px visibili sotto il logo. La barretta di caricamento la segue. */
 body .home__hint.home__hint,
 body .ng__hint-text.ng__hint-text {
   font-family: Georgia, "Times New Roman", serif;

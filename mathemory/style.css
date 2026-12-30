@@ -79,6 +79,11 @@
 }
 
 /* 70 px tra le lettere del titolo e la scritta */
+.ma__hint-box .home__hint {
+  top: 0;
+  margin-top: calc(-13 * var(--p)); /* "Clicca per entrare" sta 50 px sotto la parte più bassa del logo, in tutte le pagine */
+}
+
 .ma.is-entered .ma__welcome {
   opacity: 0;
   visibility: hidden;

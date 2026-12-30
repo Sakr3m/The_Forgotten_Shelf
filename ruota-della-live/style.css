@@ -20,6 +20,7 @@
   transition: opacity var(--fade-ms) ease, visibility 0s linear var(--fade-ms);
   text-align: center;
 }
+.rl__hint-box .home__hint { margin-top: 0; }
 .rl.is-entered .rl__hint-box { opacity: 0; visibility: hidden; }
 
 .rl__ui {

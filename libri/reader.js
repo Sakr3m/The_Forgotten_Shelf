@@ -772,7 +772,11 @@ window.TFS_BOOK = function (o) {
         if (loaded !== file) return;
         data = json;
         // le misure valgono solo con il carattere già arrivato
-        fontsReady().then(rebuild, rebuild);
+        function show() {
+          rebuild();
+          document.dispatchEvent(new Event("tfs:work-ready")); // link diretto: ora si può mostrare (js/fonts.js)
+        }
+        fontsReady().then(show, show);
       })
       .catch(function () { loaded = null; });
   }
