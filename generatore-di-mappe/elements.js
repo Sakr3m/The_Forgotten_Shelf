@@ -74,6 +74,7 @@
     p.levels.forEach(function (level) { mine = mine.concat(all(level, '[data-opt="tool"] .mg__petal[data-value="' + o[p.last] + '"]:not([data-more])')); });
     var one = mine.filter(function (b) { var k = b.getAttribute("data-kind"); return !k || k === o["v_" + o[p.last]]; })[0] || mine[0];
     o.tool = one ? o[p.last] : p.first;
+    if (one && one.getAttribute("data-kind")) o["v_" + o.tool] = one.getAttribute("data-kind");
     E.refresh();
     E.save();
   };

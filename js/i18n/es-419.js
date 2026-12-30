@@ -1,8 +1,6 @@
 /* Spagnolo latinoamericano: solo le differenze rispetto allo spagnolo di Spagna (es.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["es-419"] = {
-  "mg.vPin": "Alfiler",
-  "info.mgvMarkerPin": "Un alfiler para señalar un lugar exacto.",
   "cm.choose": "Haz clic en un botón o presiona Enter para ingresar",
   "mg.noteUse": "También puedes usar los mapas con fines comerciales. Si quieres, comparte y apoya el proyecto.",
   "rb.share": "Si esta historia te dejó algo, compártela y apoya el proyecto.",

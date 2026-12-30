@@ -254,7 +254,12 @@
   }
 
   M.drawBarrier = function (g, kind, pts, color, painted) {
-    (kind === "wall" ? wall : canyon)(g, pts, color, painted);
+    var k = kind === "wall" ? 1 + (M.widthOf(pts) - 1) * 0.25 : 1; // le mura crescono con la grandezza scelta
+    if (k === 1) return (kind === "wall" ? wall : canyon)(g, pts, color, painted);
+    g.save();
+    g.scale(k, k);
+    wall(g, pts.map(function (p) { return [p[0] / k, p[1] / k]; }), color, painted);
+    g.restore();
   };
 
   M.byDepth = function (paths) {

@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="../css/steam.css?v=20261231invio2">
   <link rel="stylesheet" href="../css/bench.css?v=20261231margini">
   <link rel="stylesheet" href="../css/welcome.css?v=20261229uso">
-  <link rel="stylesheet" href="style.css?v=20261229lati">
+  <link rel="stylesheet" href="style.css?v=20261231menu">
 </head>
 <body data-shell="game" data-theme="pure">
   <!-- il colore scelto in Personalizzazione, subito, prima che la pagina si disegni (senza data-theme vale l'oro) -->
@@ -174,7 +174,7 @@
     </div>
     <!-- banco di lavoro: a sinistra gli strumenti che disegnano, a destra pennello, gomma e comandi -->
     <div class="mg__rail mg__rail--left" id="mg-rail">
-      <!-- righe dal bordo verso la mappa: gomma, sposta, seleziona; mari e terra; fiume, strada, elementi; ornamenti, regni, nomi; stagioni e livelli; annulla e ripeti -->
+      <!-- righe dal bordo verso la mappa: gomma, sposta, seleziona; nomi, terra e mare; collegamenti ed elementi; segnaposto, ornamenti, regni; rigenera, livelli, stagioni; annulla, tutto mare, ripeti -->
       <div class="mg__set">
         <div class="mg__group" data-opt="tool" role="group">
           <button class="mg__pal" type="button" data-value="erase" data-i18n-label="mg.erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15l9-10 7 6-8 9H8zM9 10l7 6M12 20h9"/></svg></button>
@@ -183,7 +183,9 @@
         </div>
       </div>
       <div class="mg__set">
-        <button class="mg__pal" type="button" id="mg-blank" data-i18n-label="mg.blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM7 10c2-2 3-2 5 0s3 2 5 0M7 15c2-2 3-2 5 0s3 2 5 0"/></svg></button>
+        <div class="mg__group" data-opt="tool" role="group">
+          <button class="mg__pal" type="button" data-value="name" data-i18n-label="mg.name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button>
+        </div>
         <button class="mg__pal" type="button" id="mg-paint" data-i18n-label="mg.paint" aria-expanded="false" aria-controls="mg-grounds mg-waters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l6 6-5 1-4-4zM3 15l4-3 4 3M3 20c3-3 4 3 7 0s4 3 7 0 3 0 4 0"/></svg></button>
         <button class="mg__pal" type="button" id="mg-shape" data-i18n-label="mg.addShape" aria-expanded="false" aria-controls="mg-v-land mg-v-sea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l4-6 6 2 1 4M18 4v7M14.500 7.500h7M3 16c3-3 4 3 7 0s4 3 7 0 3 0 4 0M3 21c3-3 4 3 7 0s4 3 7 0 3 0 4 0"/></svg></button>
       </div>
@@ -193,18 +195,20 @@
         <button class="mg__pal" type="button" id="mg-nature" data-i18n-label="mg.addNature" aria-expanded="false" aria-controls="mg-v-nature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l6-10 4 6 2-3 5 7zM18 4v6M15 7h6"/></svg></button>
       </div>
       <div class="mg__set">
+        <button class="mg__pal" type="button" id="mg-mark" data-i18n-label="mg.marker" aria-expanded="false" aria-controls="mg-v-marker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM9.500 7.500l5 5M14.500 7.500l-5 5"/></svg></button>
         <button class="mg__pal" type="button" id="mg-decor" data-i18n-label="mg.decor" aria-expanded="false" aria-controls="mg-decos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button>
         <div class="mg__group" data-opt="tool" role="group">
           <button class="mg__pal" type="button" data-value="realm" data-i18n-label="mg.realm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h12l-3 4 3 4H6"/></svg></button>
-          <button class="mg__pal" type="button" data-value="name" data-i18n-label="mg.name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button>
         </div>
       </div>
       <div class="mg__set">
-        <button class="mg__pal" type="button" id="mg-time" data-i18n-label="mg.time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></button>
+        <button class="mg__pal" type="button" id="mg-regen" data-i18n-label="mg.regen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-4M4 13a8 8 0 0 0 14.500 4M5 3v4.500h4.500M19 21v-4.500h-4.500"/></svg></button>
         <button class="mg__pal" type="button" id="mg-layers" data-i18n-label="mg.layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></button>
+        <button class="mg__pal" type="button" id="mg-time" data-i18n-label="mg.time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></button>
       </div>
       <div class="mg__set">
         <button class="mg__pal" type="button" id="mg-back" data-i18n-label="mg.undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button>
+        <button class="mg__pal" type="button" id="mg-blank" data-i18n-label="mg.blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM7 10c2-2 3-2 5 0s3 2 5 0M7 15c2-2 3-2 5 0s3 2 5 0"/></svg></button>
         <button class="mg__pal" type="button" id="mg-redo" data-i18n-label="cm.redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button>
       </div>
     </div>
@@ -230,9 +234,12 @@
       </div>
       <div class="mg__level mg__level--stack" id="mg-v-sea" data-for="shape" data-half="up" data-heads>
       </div>
-      <div class="mg__level" id="mg-v-links" data-for="links" data-half="down" data-heads>
+      <div class="mg__level mg__level--stack" id="mg-v-links" data-for="links" data-half="down" data-heads>
         <div class="mg__bwrap" id="mg-v-river">
           <button class="mg__pal" type="button" id="mg-link-river" data-i18n-label="mg.river" aria-expanded="false" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3c6 4-3 7 3 10s-2 6 3 8M12 3c6 4-2 7 4 10s-2 6 2 8"/></svg></button>
+        </div>
+        <div class="mg__bwrap" data-opt="tool" role="group">
+          <button class="mg__pal" type="button" id="mg-link-wall" data-value="wall" aria-pressed="false" data-i18n-label="mg.wall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8h3v3h3V8h3v3h3V8h3v3h3V8M3 21h18M3 16h18M9 16v5M15 11v5"/></svg></button>
         </div>
       </div>
       <div class="mg__bars" data-for="links">
@@ -308,22 +315,23 @@
           <button class="mg__pal mg__petal" type="button" data-value="cave" data-i18n-label="mg.cave" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l3-10 6-6 6 2 5 14zM9 20v-3a3 3 0 0 1 6 0v3"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="mine" data-i18n-label="mg.mine" style="--x:35;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4c5-2 11 0 16 6M13 6L4 20M2 20h20M15 20v-6h6v6"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="dunes" data-i18n-label="mg.dunes" style="--x:35;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c4-1 7-7 9-7s3 5 7 7M7 20c4-1 6-6 9-6s4 5 6 6"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="waterfall" data-i18n-label="mg.waterfall" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6v14M21 5h-6v14M12 6v11M3 21c3-2 4 2 6 0s4 2 6 0 4 2 6 0"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="canyon" data-i18n-label="mg.canyon" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h6l3 6-2 4 3 5M22 5h-7l-1 5 2 5-4 5"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="reef" data-i18n-label="mg.reef" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16l3-6 3 6M10 15l3-10 4 10M17 18l2-5 3 5M2 20c3-2 4 2 6 0s4 2 6 0 3 1 4 1"/></svg></button>
         </div>
         <div class="mg__bwrap" data-opt="tool" role="group">
-          <button class="mg__pal" type="button" id="mg-cat-wonders" data-i18n-label="mg.cat.places" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM12 7a2 2 0 1 0 .1 0"/></svg></button>
+          <button class="mg__pal" type="button" id="mg-cat-wonders" data-i18n-label="mg.cat.wonders" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.700 6.2.7-4.600 4.200 1.3 6.100-5.500-3.100-5.500 3.100 1.3-6.100L3.200 9.400l6.200-.7z"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="sacredtree" data-i18n-label="mg.sacredtree" style="--x:35;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 1 5 4 4 4 0 0 1-1 8H8a4 4 0 0 1-1-8 5 5 0 0 1 5-4M12 9v12M12 14l-3-3M12 14l3-3M8 21l4-3 4 3"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="crater" data-i18n-label="mg.crater" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14c0-3 4.500-5 10-5s10 2 10 5-4.500 5-10 5-10-2-10-5zM8 14l2-3 4 .5 2 3zM12 6V3M7 7L5 4M17 7l2-3"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="dragon" data-i18n-label="mg.dragon" style="--x:35;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-6 8-8 12-6l2-4 4 4v4l-5 1M6 14v6M9.500 12v7M13 11v7M16 7l-2-4M19 9l1-5"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="portal" data-i18n-label="mg.portal" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V10a7 7 0 0 1 14 0v11M9 21V11a3 3 0 0 1 6 0v10M3 21h18"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="waterfall" data-i18n-label="mg.waterfall" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6v14M21 5h-6v14M12 6v11M3 21c3-2 4 2 6 0s4 2 6 0 4 2 6 0"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="oasis" data-i18n-label="mg.oasis" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15c1-4 1-7 0-9M9 6C6 4 4 5 3 7M9 6c2-3 5-3 7-1M9 6c2 0 4 1 5 4M3 19c4-3 14-3 18 0-4 3-14 3-18 0z"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="ship" data-kind="wreck" data-var="ship:wreck" data-i18n-label="mg.vWreck" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6-2 2 8H6zM14 14l7-4-2 9h-4zM8 11L5 3M3 6l6-1"/></svg></button>
         </div>
         <div class="mg__bwrap" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-cat-green" data-i18n-label="mg.cat.forest" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14c-6 0-8-4-7-9 5-1 7 2 7 9zM12 14c0-5 2-8 7-8 1 5-1 8-7 8z"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="forest" data-more="forest" data-i18n-label="mg.forest" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="tree" data-more="tree" data-i18n-label="mg.tree" style="--x:35;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 12H6zM12 15v6"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="swamp" data-i18n-label="mg.swamp" style="--x:35;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6M15 18h6M7 21h10M12 17V6M12 17l-4-6M12 17l4-6M12 4v3"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="oasis" data-i18n-label="mg.oasis" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15c1-4 1-7 0-9M9 6C6 4 4 5 3 7M9 6c2-3 5-3 7-1M9 6c2 0 4 1 5 4M3 19c4-3 14-3 18 0-4 3-14 3-18 0z"/></svg></button>
           <button hidden data-of="forest" class="mg__pal mg__petal" type="button" data-value="forest" data-kind="broad" data-var="forest:broad" data-i18n-label="mg.vBroad" style="--x:20;--y:125"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4a5 5 0 1 0 .1 0M8 14v6M17 8a4 4 0 1 0 .1 0M17 16v4"/></svg></button>
           <button hidden data-of="forest" class="mg__pal mg__petal" type="button" data-value="forest" data-kind="pine" data-var="forest:pine" data-i18n-label="mg.vPine" style="--x:75;--y:100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3"/></svg></button>
           <button hidden data-of="forest" class="mg__pal mg__petal" type="button" data-value="forest" data-kind="snow" data-var="forest:snow" data-i18n-label="mg.vSnowy" style="--x:115;--y:50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l5 11H3zM8 14v6M17 8l4 9h-8zM17 17v3M5.500 8.500l2.500 2 2.500-2"/></svg></button>
@@ -360,17 +368,16 @@
           <button class="mg__pal mg__petal" type="button" data-value="sandworm" data-i18n-label="mg.sandworm" style="--x:35;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20c-1-9 1-15 9-17l4 5c-5 0-7 5-6 12M8 15h7M9 10h7M2 20h20"/></svg></button>
         </div>
         <div class="mg__bwrap" data-opt="tool" role="group">
-          <button class="mg__pal" type="button" id="mg-cat-sea" data-i18n-label="mg.cat.sea" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c0-9 2-14 7-13l-3 3c-1 2-1 6 0 10M10 18a3 3.500 0 0 1 6 0M18 18a2 2.500 0 0 1 4 0M2 21c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></button>
+          <button class="mg__pal" type="button" id="mg-cat-sea" data-i18n-label="mg.cat.sea" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c1-7 8-11 13-8 3 2 2.500 6-.5 6-2 0-2.500-2-1-3M15 7c4 0 7 3 7 8M2 19c2-2 3-2 5 0s3 2 5 0 3-2 5 0 3 2 5 0"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="serpent" data-kind="snake" data-var="serpent:snake" data-i18n-label="mg.vSerpent" style="--x:65;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c0-9 3-14 7-13M12 19a4 4 0 0 1 8 0M11 6l3 1-3 2"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="serpent" data-kind="kraken" data-var="serpent:kraken" data-i18n-label="mg.vKraken" style="--x:35;--y:-55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a4 5 0 0 1 8 0v2M8 11v2M9 13c0 5-3 3-5 6M12 13v7M15 13c0 5 3 3 5 6"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="serpent" data-kind="whale" data-var="serpent:whale" data-i18n-label="mg.vWhale" style="--x:35;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c0-9 12-9 14-1l4-4v7M3 17h15M8 7V4M8 7L6 5M8 7l2-2"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="whirlpool" data-i18n-label="mg.whirlpool" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a2 1.500 0 1 1 3 1c-2 2-7 1-7-2s5-5 9-3 5 7 0 10-13 2-15-3"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="reef" data-i18n-label="mg.reef" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16l3-6 3 6M10 15l3-10 4 10M17 18l2-5 3 5M2 20c3-2 4 2 6 0s4 2 6 0 3 1 4 1"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="whirlpool" data-i18n-label="mg.whirlpool" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.2 10.5L11.1 10.4 11.0 10.2 11.1 10.0 11.2 9.8 11.3 9.6 11.6 9.5 11.9 9.4 12.3 9.3 12.8 9.3 13.2 9.4 13.6 9.5 14.0 9.7 14.4 10.0 14.6 10.3 14.7 10.7 14.7 11.2 14.5 11.6 14.2 12.0 13.8 12.3 13.2 12.6 12.5 12.8 11.7 12.9 10.9 12.9 10.0 12.7 9.3 12.5 8.6 12.1 8.0 11.6 7.6 11.0 7.4 10.4 7.4 9.7 7.7 9.0 8.2 8.4 8.9 7.8 9.8 7.4 10.8 7.0 12.0 6.9 13.2 6.9 14.4 7.1 15.6 7.4 16.6 7.9 17.5 8.6 18.1 9.4 18.4 10.3 18.4 11.3 18.2 12.2 17.6 13.1 16.7 13.9 15.5 14.5 14.2 15.0 12.6 15.3 11.0 15.4 9.4 15.2 7.9 14.8 6.4 14.2 5.3 13.3 4.4 12.3 3.8 11.2 3.7 10.0 3.9 8.8 4.5 7.7 5.5 6.6 6.9 5.7 8.5 5.0 10.4 4.5 12.4 4.4 14.4 4.5 16.4 4.9 18.2 5.6 19.8 6.6 21.0 7.7 21.8 9.1 22.2 10.5M2 20.5c2-1.500 3-1.500 5 0s3 1.500 5 0 3-1.500 5 0 3 1.500 5 0"/></svg></button>
         </div>
       </div>
       <div class="mg__level mg__level--lead" id="mg-v-built" data-for="built" data-half="down">
         <div class="mg__bwrap mg__solo" data-opt="tool" role="group">
-          <button class="mg__pal" type="button" id="mg-cat-places" data-i18n-label="mg.cat.places" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM12 7a2 2 0 1 0 .1 0"/></svg></button>
+          <button class="mg__pal" type="button" id="mg-cat-places" data-i18n-label="mg.cat.places" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V9l2-2 1 2 2.500-3v15M13 21v-9a4 4 0 0 1 8 0v9M16 21v-7a1 1 0 0 1 2 0v7"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="temple" data-i18n-label="mg.temple" style="--x:70;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20v-9M10 20v-9M14 20v-9M19 20v-9M3 11h18L12 4z"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="ruins" data-i18n-label="mg.ruins" style="--x:-25;--y:70"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V7l2 2 2-3v14M15 20V5h4v15M13 5h8M3 20h18"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="stones" data-i18n-label="mg.stones" style="--x:70;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19v-7l2-2 2 2v7zM10 15V7l2-2 2 2v8zM17 19v-7l2-2 2 2v7z"/></svg></button>
@@ -379,6 +386,7 @@
           <button class="mg__pal mg__petal" type="button" data-value="colossus" data-i18n-label="mg.colossus" style="--x:-25;--y:-70"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21h12M8 21l1-7-1-5h6l-1 5 1 7M11 6.500a2 2 0 1 0-.1 0M11 2.500V2M4 21V3M2.500 5L4 2l1.500 3M17 9.500a3 4 0 1 0 .1 0"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="cemetery" data-i18n-label="mg.cemetery" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a3 3 0 0 1 6 0v8M17 20V6M14 10h6M2 20h20"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="battlefield" data-i18n-label="mg.battlefield" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L18 5M19 19L6 5M5 13l6 6M19 13l-6 6"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="portal" data-i18n-label="mg.portal" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V10a7 7 0 0 1 14 0v11M9 21V11a3 3 0 0 1 6 0v10M3 21h18"/></svg></button>
         </div>
         <div class="mg__bwrap" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-cat-homes" data-i18n-label="mg.cat.homes" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V11l5-4 5 4v9zM13 20v-7l4-3 4 3v7M2 20h20"/></svg></button>
@@ -387,8 +395,6 @@
           <button class="mg__pal mg__petal" type="button" data-value="castle" data-i18n-label="mg.castle" style="--x:80;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h3v3h3V5h4v3h3V5h3v15zM10 20v-5a2 2 0 0 1 4 0v5"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="camp" data-i18n-label="mg.camp" style="--x:5;--y:80"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19L12 5l9 14zM12 19v-6M2 19h20"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="port" data-i18n-label="mg.port" style="--x:60;--y:55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14h20M5 14v6M12 14v6M19 14v6M13 11h8l-2 3h-4zM16 11V3l4 6h-4"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="monastery" data-i18n-label="mg.monastery" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-8h16v8M8 13a4 4 0 0 1 8 0M12 9V3M10 5h4M10 21v-4h4v4"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="fort" data-i18n-label="mg.fort" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l2-3 2 3 2-3 2 3 2-3 2 3 2-3 2 3 2-3 0 15zM10 21v-6h4v6"/></svg></button>
         </div>
         <div class="mg__bwrap" data-opt="tool" role="group">
           <button class="mg__pal" type="button" id="mg-cat-works" data-i18n-label="mg.cat.works" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l1-9h4l1 9M7 21h10M12 10L5 3M12 10l7-7M12 10l-5 5M12 10l5 5"/></svg></button>
@@ -396,7 +402,8 @@
           <button class="mg__pal mg__petal" type="button" data-value="mill" data-i18n-label="mg.mill" style="--x:5;--y:65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l1-10h4l1 10zM5 4l14 12M19 4L5 16"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="lighthouse" data-i18n-label="mg.lighthouse" style="--x:55;--y:-30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21l1-12h4l1 12zM10 9V6l2-2 2 2v3M6 6H3M18 6h3"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="belltower" data-i18n-label="mg.belltower" style="--x:5;--y:-65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V10l4-4 4 4v11zM10 6V2M8 4h4M14 21v-7h6v7"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="wall" data-i18n-label="mg.wall" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8h3v3h3V8h3v3h3V8h3v3h3V8M3 21h18M3 16h18M9 16v5M15 11v5"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="monastery" data-i18n-label="mg.monastery" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-8h16v8M8 13a4 4 0 0 1 8 0M12 9V3M10 5h4M10 21v-4h4v4"/></svg></button>
+          <button class="mg__pal mg__petal" type="button" data-value="fort" data-i18n-label="mg.fort" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l2-3 2 3 2-3 2 3 2-3 2 3 2-3 2 3 2-3 0 15zM10 21v-6h4v6"/></svg></button>
         </div>
       </div>
       <div class="mg__bars" data-for="built">
@@ -409,15 +416,17 @@
           <button class="mg__pal mg__petal" type="button" data-value="ship" data-kind="galley" data-var="ship:galley" data-i18n-label="mg.vGalley" style="--x:5;--y:-65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h18l2-3v5l-3 3H5zM5 18l-2 3M9 18l-2 3M13 18l-2 3M17 18l-2 3M11 13V4h7v6h-7"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="ship" data-kind="fishing" data-var="ship:fishing" data-i18n-label="mg.vFishing" style="--x:55;--y:30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-3 5H6zM7 15V9h6v6M15 15V4l6 7M10 9V6"/></svg></button>
           <button class="mg__pal mg__petal" type="button" data-value="ship" data-kind="row" data-var="ship:row" data-i18n-label="mg.vRow" style="--x:5;--y:65"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2 8 16 8 18 0zM8 12l-5 8M16 12l5 8"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="ship" data-kind="wreck" data-var="ship:wreck" data-i18n-label="mg.vWreck" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6-2 2 8H6zM14 14l7-4-2 9h-4zM8 11L5 3M3 6l6-1"/></svg></button>
-        </div>
-        <div class="mg__bwrap" data-opt="tool" role="group">
-          <button class="mg__pal" type="button" id="mg-cat-marker" data-i18n-label="mg.marker" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM12 7v4"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="marker" data-kind="x" data-var="marker:x" data-i18n-label="mg.vCross" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="marker" data-kind="pin" data-var="marker:pin" data-i18n-label="mg.vPin" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM12 7v4"/></svg></button>
-          <button class="mg__pal mg__petal" type="button" data-value="marker" data-kind="num" data-var="marker:num" data-i18n-label="mg.vNumber" style="--x:0;--y:0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9l3-2v10"/></svg></button>
         </div>
       </div>
+      <div class="mg__level" id="mg-v-marker" data-for="marker" data-half="down" data-picked data-opt="tool" role="group">
+          <button class="mg__pal" type="button" data-value="marker" data-kind="x" data-var="marker:x" data-i18n-label="mg.vCross"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        <button class="mg__pal" type="button" data-value="marker" data-kind="pin" data-var="marker:pin" data-i18n-label="mg.vPin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM12 7v4"/></svg></button>
+        <button class="mg__pal" type="button" data-value="marker" data-kind="num" data-var="marker:num" data-i18n-label="mg.vNumber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9l3-2v10"/></svg></button>
+      </div>
+      <div class="mg__bars" data-for="marker">
+        <input class="mg__bar mg__bar--size" id="mg-bar-marker" type="range" min="1" max="9" step="1" value="1" data-size="marker" data-i18n-label="mg.size">
+      </div>
+      <div class="mg__level" data-for="marker"></div>
       <div class="mg__level" id="mg-timepop" data-for="time"></div>
       <div class="mg__level" id="mg-layerpop" data-for="layers" data-toggle></div>
       <div class="mg__bars" data-for="erase">
@@ -475,7 +484,7 @@
 
   <script src="../js/fonts.js?v=20261231invio2"></script>
   <script src="../js/transition.js?v=20261231invio2"></script>
-  <script src="../js/i18n.js?v=20261231disegni"></script>
+  <script src="../js/i18n.js?v=20261231menu"></script>
   <script src="../js/lang.js?v=20261229ciao"></script>
   <script src="../js/config.js?v=20261231turista"></script>
   <script src="../js/device.js?v=20261231invio2"></script>
@@ -489,50 +498,50 @@
   <script src="../js/size-bar.js?v=20261231invio2"></script>
   <script src="../js/store.js?v=20261231invio2"></script>
   <script src="biomes.js?v=20261231biomi"></script>
-  <script src="terrain.js?v=20261231disegni"></script>
-  <script src="stamps.js?v=20261231disegni"></script>
+  <script src="terrain.js?v=20261231menu"></script>
+  <script src="stamps.js?v=20261231menu"></script>
   <script src="layers.js?v=20261231invio2"></script>
-  <script src="region.js?v=20261231disegni"></script>
-  <script src="town.js?v=20261231disegni"></script>
+  <script src="region.js?v=20261231menu"></script>
+  <script src="town.js?v=20261231menu"></script>
   <script src="fonts.js?v=20261231invio2"></script>
-  <script src="render.js?v=20261231disegni"></script>
+  <script src="render.js?v=20261231menu"></script>
   <script src="painted.js?v=20261231biomi"></script>
-  <script src="painted-stamps.js?v=20261231disegni"></script>
-  <script src="painted-brush.js?v=20261231disegni"></script>
-  <script src="painted-land.js?v=20261231disegni"></script>
-  <script src="painted-towns.js?v=20261231disegni"></script>
-  <script src="painted-beasts.js?v=20261231disegni"></script>
-  <script src="painted-places.js?v=20261231disegni"></script>
-  <script src="barriers.js?v=20261231disegni"></script>
-  <script src="places-gen.js?v=20261231disegni"></script>
+  <script src="painted-stamps.js?v=20261231menu"></script>
+  <script src="painted-brush.js?v=20261231menu"></script>
+  <script src="painted-land.js?v=20261231menu"></script>
+  <script src="painted-towns.js?v=20261231menu"></script>
+  <script src="painted-beasts.js?v=20261231menu"></script>
+  <script src="painted-places.js?v=20261231menu"></script>
+  <script src="barriers.js?v=20261231menu"></script>
+  <script src="places-gen.js?v=20261231menu"></script>
   <script src="brush.js?v=20261231invio2"></script>
   <script src="rivers.js?v=20261231invio2"></script>
   <script src="regions.js?v=20261231barre"></script>
   <script src="lettering.js?v=20261231invio2"></script>
-  <script src="decor.js?v=20261231disegni"></script>
-  <script src="paths.js?v=20261231disegni"></script>
-  <script src="roads.js?v=20261231disegni"></script>
-  <script src="water.js?v=20261231rive"></script>
-  <script src="footprint.js?v=20261231disegni"></script>
-  <script src="roadnet.js?v=20261231disegni"></script>
-  <script src="variants.js?v=20261231disegni"></script>
-  <script src="icons.js?v=20261231tondi"></script>
+  <script src="decor.js?v=20261231menu"></script>
+  <script src="paths.js?v=20261231menu"></script>
+  <script src="roads.js?v=20261231menu"></script>
+  <script src="water.js?v=20261231menu"></script>
+  <script src="footprint.js?v=20261231menu"></script>
+  <script src="roadnet.js?v=20261231menu"></script>
+  <script src="variants.js?v=20261231menu"></script>
+  <script src="icons.js?v=20261231menu"></script>
   <script src="../js/swap.js?v=20261231fluido"></script>
-  <script src="editor.js?v=20261231disegni"></script>
-  <script src="select.js?v=20261231rotella"></script>
+  <script src="editor.js?v=20261231menu"></script>
+  <script src="select.js?v=20261231menu"></script>
   <script src="transform.js?v=20261231barre"></script>
   <script src="looks.js?v=20261231nomi4"></script>
-  <script src="places.js?v=20261231disegni"></script>
+  <script src="places.js?v=20261231menu"></script>
   <script src="pages.js?v=20261231invio2"></script>
   <script src="rules.js?v=20261231invio2"></script>
-  <script src="rail-panels.js?v=20261231disegni"></script>
-  <script src="elements.js?v=20261231barre"></script>
+  <script src="rail-panels.js?v=20261231menu"></script>
+  <script src="elements.js?v=20261231menu"></script>
   <script src="rail-captions.js?v=20261231invio2"></script>
-  <script src="bars.js?v=20261231rotella"></script>
+  <script src="bars.js?v=20261231menu"></script>
   <script src="intro.js?v=20261231barre"></script>
   <script src="keys-list.js?v=20261231scorciatoie"></script>
   <script src="../js/keys.js?v=20261231agtasti"></script>
-  <script src="info-tips.js?v=20261231disegni"></script>
+  <script src="info-tips.js?v=20261231menu"></script>
   <script src="../js/welcome.js?v=20261229uso"></script>
   <script src="../js/info.js?v=20261231file7"></script>
 <script src="../js/icon-fit.js?v=20261231venti"></script>

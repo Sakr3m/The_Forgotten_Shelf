@@ -692,7 +692,7 @@ window.TFS_MAP = window.TFS_MAP || {};
 
   M.STAMPS = Object.keys(draw);
   // gli elementi naturali stanno in un pannello, quelli fatti dall'uomo nell'altro (i ponti stanno nelle reti di collegamento)
-  M.NATURAL = { mountain: true, hill: true, volcano: true, seavolcano: true, forest: true, tree: true, swamp: true, serpent: true, cave: true, mine: true, dunes: true, sacredtree: true, dragon: true, crater: true, drake: true, flydrake: true, sandworm: true, waterfall: true, oasis: true, portal: true, whirlpool: true, reef: true, canyon: true };
+  M.NATURAL = { mountain: true, hill: true, volcano: true, seavolcano: true, forest: true, tree: true, swamp: true, serpent: true, cave: true, mine: true, dunes: true, sacredtree: true, dragon: true, crater: true, drake: true, flydrake: true, sandworm: true, waterfall: true, oasis: true, whirlpool: true, reef: true, canyon: true };
   M.AFLOAT = { ship: true, bridge: true, port: true, serpent: true, seavolcano: true, flydrake: true, whirlpool: true, reef: true, marker: true }; // possono stare sull'acqua
   M.SEA_ONLY = { ship: true, serpent: true, seavolcano: true, whirlpool: true, reef: true };   // stanno solo in mare: se sotto arriva la terra spariscono
   M.DRY_ONLY = { drake: true, sandworm: true }; // creature di terra: non si lasciano spostare dove non possono stare

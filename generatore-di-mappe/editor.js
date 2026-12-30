@@ -16,9 +16,9 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "1", textSize: "25", font: F.DEFAULT, biome: "meadow", seaBiome: "w_sea", compass: "1", art: "painted", density: "one", road: "trail", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "hill", lastBuilt: "camp", lastLink: "river", lastPaint: "ground", lastShape: "land", v_realm: "r1", realmMode: "smart", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "1", textSize: "25", font: F.DEFAULT, biome: "meadow", seaBiome: "w_sea", compass: "1", art: "painted", density: "one", road: "trail", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "hill", lastBuilt: "camp", v_marker: "x", blankFrom: "", lastLink: "river", lastPaint: "ground", lastShape: "land", v_realm: "r1", realmMode: "smart", gen: null };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
-  ["shape", "paint", "erase", "realm", "links", "built", "other"].forEach(function (k) { opts["size_" + k] = "1"; });
+  ["shape", "paint", "erase", "realm", "links", "built", "marker", "other"].forEach(function (k) { opts["size_" + k] = "1"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
   var editing = false; // vero solo nel banco di lavoro: fuori la mappa si genera e basta
   var world = null;
@@ -448,18 +448,21 @@
       save();
     });
   });
+  // in quale dei due pannelli sta un elemento: il relitto è fra le attrazioni, le altre navi fra gli artificiali
+  function natural(tool) { return tool === "ship" ? opts.v_ship === "wreck" : !!M.NATURAL[tool]; }
   function sizeGroup(tool) {
-    if (tool === "river" || tool === "road" || tool === "bridge") return "links"; // fiumi, strade e ponti: una misura loro
-    if ((M.STAMPS.indexOf(tool) >= 0 || tool === "wall") && !M.NATURAL[tool]) return "built";
+    if (tool === "river" || tool === "road" || tool === "bridge" || tool === "wall") return "links"; // fiumi, strade, ponti e mura: una misura loro
+    if (tool === "marker") return "marker";
+    if (M.STAMPS.indexOf(tool) >= 0 && !natural(tool)) return "built";
     if (WATERS[tool] !== undefined || GROUNDS[tool]) return "paint"; // terra e acqua hanno una misura sola
     if (tool === "land" || tool === "sea") return "shape";
     return tool === "erase" || tool === "realm" ? tool : "other";
   }
   function refresh() {
     opts.size = opts["size_" + sizeGroup(opts.tool)];
-    if ((M.STAMPS.indexOf(opts.tool) >= 0 && opts.tool !== "bridge") || M.isBarrier(opts.tool)) opts[M.NATURAL[opts.tool] ? "lastNature" : "lastBuilt"] = opts.tool;
+    if ((M.STAMPS.indexOf(opts.tool) >= 0 && opts.tool !== "bridge" && opts.tool !== "marker") || opts.tool === "canyon") opts[natural(opts.tool) ? "lastNature" : "lastBuilt"] = opts.tool;
     if (GROUNDS[opts.tool]) { opts.lastGround = opts.tool; opts.lastPaint = "ground"; }
-    if (opts.tool === "river" || opts.tool === "road" || opts.tool === "bridge") opts.lastLink = opts.tool;
+    if (opts.tool === "river" || opts.tool === "road" || opts.tool === "bridge" || opts.tool === "wall") opts.lastLink = opts.tool;
     if (WATERS[opts.tool] !== undefined) { opts.lastWater = opts.tool; opts.lastPaint = "water"; }
     if (opts.tool === "land" || opts.tool === "sea") opts.lastShape = opts.tool;
     M.showCompass = opts.compass !== "0";
@@ -608,10 +611,15 @@
   document.getElementById("mg-done").addEventListener("click", function () { setEditing(false); });
   document.getElementById("mg-back").addEventListener("click", undoLast);
   document.getElementById("mg-redo").addEventListener("click", redoLast);
+  // una mappa nuova con le stesse scelte, senza uscire dal banco di lavoro ("Annulla" riporta quella di prima)
+  document.getElementById("mg-regen").addEventListener("click", function () {
+    generate(world && world.content === "bare" && opts.blankFrom ? { content: opts.blankFrom } : null);
+  });
   // foglio bianco: tutto mare, per disegnare il proprio mondo da zero
   document.getElementById("mg-blank").addEventListener("click", function () {
     confirmLoss(function () {
       snapshot();
+      if (world.content !== "bare") opts.blankFrom = world.content; // "Rigenera" riparte da lì, non dal mare vuoto
       world.h.fill(0.3);
       world.paint = null;
       world.coast = null;

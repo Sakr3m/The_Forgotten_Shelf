@@ -61,10 +61,10 @@
         place("oasis", function (px, py, d, k) {
           return k === 3 && d >= 7 && t.count({ oasis: 1 }, px, py, 220) === 0 && t.kindAt(px - 30, py) === 3 && t.kindAt(px + 30, py) === 3 ? 1 : 0; }, 70, 45, 900);
       }
-      if (r() < 0.12 + t.big * 0.14) place("portal", function (px, py, d) { return d >= 6 && t.home(px, py) > 140 ? 1 : 0; }, 75, 45);
     }
 
     if (t.built) {
+      if (r() < 0.12 + t.big * 0.14) place("portal", function (px, py, d) { return d >= 6 && t.home(px, py) > 140 ? 1 : 0; }, 75, 45);
       // le mura di frontiera: un tratto solo, tutto all'asciutto, meglio se chiude il passo tra le alture
       if (t.big > 0.55 && r() < 0.6) wall();
       // il forte sta dietro alle mura; senza mura, di guardia in una terra lontana dalle città

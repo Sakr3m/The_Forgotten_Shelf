@@ -712,6 +712,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__level.mg__level--stack > :nth-child(n + 2):not(.mg__cap) { margin-top: calc(50 * var(--v)); }
 .mg__level.mg__level--lead > .mg__solo { grid-column: 1 / -1; justify-self: center; }
 .mg__level.mg__level--lead > :nth-child(2) { margin-top: calc(50 * var(--v)); }
+/* grotte e attrazioni hanno tre file di pallini: la fila delle montagne scende per non toccarle */
+#mg-panel #mg-v-nature2 > .mg__bwrap, #mg-panel #mg-v-nature2 > .mg__cap { position: relative; top: calc(50 * var(--v)); left: 0; }
 .mg__level.mg__level--lead > .mg__bwrap:nth-child(3) { grid-column: auto; justify-self: auto; }
 
 .mg__bar { -webkit-appearance: none; appearance: none; display: block; width: calc(150 * var(--v)); height: calc(15 * var(--v)); margin: 0; padding: 0; background: transparent; cursor: pointer; direction: ltr; transition: opacity 0.25s ease; }

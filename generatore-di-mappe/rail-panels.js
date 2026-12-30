@@ -13,13 +13,15 @@
     land: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l5-5 8 2 3 7-6 7-8-2zM12 9v6M9 12h6"/></svg>',
     sea: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-3 4-3 6 0s3 3 6 0 3-3 6 0M3 15c3-3 4-3 6 0s3 3 6 0 3-3 6 0"/></svg>'
   };
-  var OPENERS = { "mg-build": "built", "mg-nature": "nature", "mg-paint": "paint", "mg-shape": "shape", "mg-decor": "decor", "mg-links": "links", "mg-time": "time", "mg-layers": "layers" };
+  var OPENERS = { "mg-build": "built", "mg-nature": "nature", "mg-paint": "paint", "mg-shape": "shape", "mg-decor": "decor", "mg-links": "links", "mg-mark": "marker", "mg-time": "time", "mg-layers": "layers" };
   var section = "", shown = "", tool = "", fading = 0;
 
   function sectionOf(t) {
     if (GROUNDS.indexOf(t) >= 0 || t.indexOf("w_") === 0) return "paint"; // terra e mare nello stesso pannello, terra sopra
     if (t === "land" || t === "sea") return "shape";
-    if (t === "river" || t === "road" || t === "bridge") return "links";
+    if (t === "river" || t === "road" || t === "bridge" || t === "wall") return "links";
+    if (t === "marker") return "marker";
+    if (t === "ship" && E.opts().v_ship === "wreck") return "nature"; // il relitto è fra le attrazioni
     if (M.STAMPS.indexOf(t) >= 0 || M.isBarrier(t)) return M.NATURAL[t] ? "nature" : "built";
     return t === "realm" || t === "erase" ? t : "";
   }
@@ -95,6 +97,9 @@
     } else if (own === "paint") {
       // si riprende l'ultimo colore usato (di terra o di mare) e si è subito pronti a dipingere
       pickPaint(E.opts().lastPaint);
+      section = own;
+    } else if (own === "marker") {
+      takeLine("marker");
       section = own;
     } else if (own === "shape") {
       takeLine(E.opts().lastShape);
@@ -302,10 +307,33 @@
       l.head.classList.toggle("is-on", l.tool === tool);
       l.head.setAttribute("aria-pressed", l.tool === tool ? "true" : "false");
     });
-    links.classList.toggle("is-on", tool === "river" || tool === "road" || tool === "bridge");
+    var fence = document.getElementById("mg-link-wall"); // le mura non hanno versioni: un pallino solo
+    fence.classList.toggle("is-on", tool === "wall");
+    links.classList.toggle("is-on", tool === "river" || tool === "road" || tool === "bridge" || tool === "wall");
     all(lines[2].head.parentNode, "[data-kind]").forEach(function (b) {
       b.setAttribute("aria-pressed", tool === "bridge" && b.getAttribute("data-kind") === E.opts().v_bridge ? "true" : "false");
     });
+  });
+
+  // i segnaposto: il pallino della colonna mostra quello in mano
+  var mark = document.getElementById("mg-mark"), markIcon = mark.innerHTML, marks = all(document.getElementById("mg-v-marker"), "[data-kind]");
+  marks.forEach(function (b) {
+    var html = M.iconFor("marker", b.getAttribute("data-kind"));
+    if (html) b.innerHTML = html + '<span class="mg__lbl" aria-hidden="true"></span>';
+    b.addEventListener("click", function () { E.opts().v_marker = b.getAttribute("data-kind"); }); // prima che il banco prenda lo strumento
+  });
+  M.docked.push(function () {
+    var held = E.opts().tool === "marker", one = null;
+    marks.forEach(function (b) {
+      var on = held && b.getAttribute("data-kind") === E.opts().v_marker;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var name = b.querySelector(".mg__lbl");
+      if (name) name.textContent = window.TFS_T(b.getAttribute("data-i18n-label"));
+      if (on) one = b;
+    });
+    var label = mark.querySelector(".mg__lbl"), html = one ? one.firstElementChild.outerHTML : markIcon.replace(/<span[^]*$/, "");
+    mark.innerHTML = html + (label ? label.outerHTML : "");
+    mark.classList.toggle("is-on", held);
   });
 
   var grid = document.getElementById("mg-grid");

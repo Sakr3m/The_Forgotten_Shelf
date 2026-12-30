@@ -20,6 +20,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     g.translate(200, 250);
     g.scale(3, 3);
     g.lineCap = g.lineJoin = "round";
+    if (type === "canyon") return gorge();
     if (!M.drawThing(g, { t: type, x: 0, y: 0, s: 1, v: 5, k: type === "hill" || type === "sacredtree" ? "icon" : kind })) return ""; // la collina sfuma nel terreno: nell'icona è piena
     var d = g.getImageData(0, 0, 400, 400).data, x1 = 400, y1 = 400, x2 = 0, y2 = 0;
     for (var y = 0; y < 400; y++) for (var x = 0; x < 400; x++) {
@@ -34,6 +35,39 @@ window.TFS_MAP = window.TFS_MAP || {};
     out.width = out.height = 68;
     var k = Math.min(64 / (x2 - x1 + 1), 64 / (y2 - y1 + 1)), w = (x2 - x1 + 1) * k, h = (y2 - y1 + 1) * k;
     out.getContext("2d").drawImage(big, x1, y1, x2 - x1 + 1, y2 - y1 + 1, (68 - w) / 2, (68 - h) / 2, w, h);
+    return img(out);
+  }
+
+  // il canyon è un tracciato e sulla mappa si vede dall'alto: nel tondo, piccolo, si riconosce la gola vista di fronte
+  function gorge() {
+    var out = document.createElement("canvas");
+    out.width = out.height = 68;
+    var g = out.getContext("2d");
+    g.lineJoin = "round";
+    function poly(p, fill, edge) {
+      g.beginPath();
+      p.forEach(function (q, i) { g[i ? "lineTo" : "moveTo"](q[0], q[1]); });
+      g.closePath();
+      g.fillStyle = fill;
+      g.fill();
+      if (edge) { g.strokeStyle = edge; g.lineWidth = 1.6; g.stroke(); }
+    }
+    function down(a, b) { var k = g.createLinearGradient(0, 10, 0, 64); k.addColorStop(0, a); k.addColorStop(1, b); return k; }
+    poly([[12, 16], [56, 16], [48, 44], [20, 44]], down("#b4603a", "#4a2114"));
+    poly([[20, 44], [48, 44], [58, 64], [10, 64]], "#a8734c");
+    g.beginPath();
+    g.moveTo(33, 43); g.bezierCurveTo(46, 50, 20, 55, 27, 64); g.lineTo(43, 64); g.bezierCurveTo(34, 55, 52, 50, 37, 43);
+    g.fillStyle = "#63c4e4";
+    g.fill();
+    poly([[2, 12], [24, 11], [29, 25], [21, 31], [28, 46], [15, 64], [2, 64]], down("#ec8b48", "#8c3a1c"), "#4f2210");
+    poly([[66, 12], [46, 9], [39, 24], [47, 33], [40, 47], [53, 64], [66, 64]], down("#d2713a", "#6e2c16"), "#4f2210");
+    poly([[2, 6], [23, 4], [24, 11], [2, 12]], "#f7d59a", "#4f2210");
+    poly([[66, 6], [47, 3], [46, 9], [66, 12]], "#eec283", "#4f2210");
+    g.strokeStyle = "rgba(255,214,150,0.8)";
+    g.lineWidth = 2.2;
+    [[[3, 27], [24, 26]], [[3, 45], [25, 43]], [[65, 26], [42, 25]], [[65, 46], [43, 45]]].forEach(function (l) {
+      g.beginPath(); g.moveTo(l[0][0], l[0][1]); g.lineTo(l[1][0], l[1][1]); g.stroke();
+    });
     return img(out);
   }
 
