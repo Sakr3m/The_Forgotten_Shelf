@@ -42,10 +42,6 @@
   transition: opacity var(--fade-ms, 1000ms) ease;
 }
 
-.sn__hint-box .home__hint {
-  margin-top: 0;
-}
-
 /* Dopo il click svanisce "Clicca per entrare" */
 .sn.is-entered .sn__hint-box {
   opacity: 0;

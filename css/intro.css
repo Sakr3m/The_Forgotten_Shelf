@@ -47,7 +47,25 @@ html:not(.fonts-loading) .home__hint {
 }
 
 /* Nella home il suggerimento sta 50 px sotto la parte più bassa del titolo, come nelle altre pagine (il riquadro del titolo ha spazio sotto le lettere) */
-.home__content .home__hint { margin-top: 1.61458vw; /* 31 px */ }
+
+/* "Clicca per entrare": in tutte le pagine stessa altezza, stesso font, stessa grandezza (20 px) e stesso colore, qualunque sia il tema.
+   Sta a 240 px sotto il centro della finestra (a 1920x1080 comincia a 780 px), sotto il titolo più basso; la barretta di caricamento la segue. */
+body .home__hint.home__hint {
+  position: fixed;
+  top: calc(50% + 12.5vw);
+  left: 50%;
+  margin: 0;
+  width: max-content;
+  transform: translateX(-50%);
+}
+body .home__hint.home__hint,
+body .ng__hint-text.ng__hint-text {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+}
 
 /* Messaggio mostrato a chi apre il sito da telefono/tablet */
 .device-error {
@@ -111,11 +129,11 @@ html.is-loaded body .ng__hint-text.ng__hint-text {
   min-height: 8px;
   margin-left: -7.8125vw;
   transform: translateY(-50%);
-  border: 2px solid rgba(var(--t-text-rgb), 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.45);
   border-radius: 0.52083vw;
   overflow: hidden;
   pointer-events: none;
-  box-shadow: 0 0 10px rgba(var(--t-halo-rgb), 0.35);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
   transition: opacity 0.25s ease;
 }
 
@@ -123,7 +141,7 @@ html.is-loaded body .ng__hint-text.ng__hint-text {
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--t-text);
+  background: #fff;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s ease;

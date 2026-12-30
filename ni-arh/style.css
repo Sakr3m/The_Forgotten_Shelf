@@ -152,7 +152,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(50% + calc(11.94295 * var(--u)) + 2.61406vw); /* punta degli ornamenti (scala col logo) + 50 px visibili fino alle lettere (in vw, come le altre pagine) */
+  top: calc(50% + 12.5vw); /* stessa altezza della scritta di tutte le pagine (css/intro.css) */
   margin: 0;
   text-align: center;
   transition: opacity var(--fade-ms) ease;
