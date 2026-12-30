@@ -1314,7 +1314,7 @@ window.TFS_I18N.strings["pt"] = {
   "info.keysClose": "Fecha a janela dos atalhos.",
   "info.youtube": "O canal no YouTube.",
   "sections.label": "Seções",
-  "info.social": "O canal do YouTube e o da Twitch.",
+  "info.social": "O servidor do Discord, o canal no YouTube e o da Twitch.",
   "info.sections": "Vá para outra seção sem voltar ao Início.",
   "info.twitch": "O canal da Twitch.",
   "info.coffee": "A página do Ko-fi, se quiser me pagar um café. O projeto agradece, e eu mais ainda.",

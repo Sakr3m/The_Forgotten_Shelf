@@ -1,4 +1,4 @@
-/* Pallini in basso: Discord, Video (YouTube e Twitch), Coffee, Sezioni (nella home: esperienza) e Home/Avviso a sinistra; scorciatoie, Info, Steam e Timeline a destra.
+/* Pallini in basso: Report, Social (Discord, YouTube e Twitch), Coffee, Sezioni (nella home: esperienza) e Home/Avviso a sinistra; scorciatoie, Info, Steam e Timeline a destra.
    Misure a 1920 di larghezza: pallino 50x50 px, distanza dal basso 30 px, dai bordi laterali 50 px,
    50 px tra un pallino e l'altro. Tutto è in vw, quindi scala con la risoluzione. */
 
@@ -22,8 +22,9 @@
 }
 
 /* Posizione a sinistra */
-.round-link--discord {
+.round-link--report {
   left: 2.60417vw; /* 50 px dal bordo */
+  padding: 0;
 }
 
 .round-link--social {
@@ -32,12 +33,12 @@
 }
 
 .round-link--coffee {
-  left: 13.02083vw; /* 250 px: 50 px dopo Video */
+  left: 13.02083vw; /* 250 px: 50 px dopo Social */
 }
 
-/* YouTube e Twitch: petali del pallino Video, a 15 px di nero dal pallino e tra loro (centri a 65 px, a 60 gradi) */
+/* Discord, YouTube e Twitch: petali del pallino Social, a ventaglio (raggio 65 px, a 60 gradi): 15 px di nero dal pallino e tra loro */
 .round-link.round-link--petal {
-  bottom: 4.49583vw;
+  bottom: calc(3.25521vw + var(--pad-y));
   background: #000;
   opacity: 0;
   visibility: hidden;
@@ -46,8 +47,9 @@
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s, color 0.25s ease, border-color 0.25s ease;
 }
 
-.round-link.round-link--youtube { left: 6.11979vw; }
-.round-link.round-link--twitch { left: 9.50521vw; }
+.round-link.round-link--discord { left: 4.87847vw; }
+.round-link.round-link--youtube { left: 7.8125vw; bottom: calc(4.94792vw + var(--pad-y)); }
+.round-link.round-link--twitch { left: 10.74653vw; }
 
 .round-link--social[aria-expanded="true"] ~ .round-link.round-link--petal {
   opacity: 1;

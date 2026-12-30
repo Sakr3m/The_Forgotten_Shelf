@@ -1314,7 +1314,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.keysClose": "Kısayol penceresini kapatır.",
   "info.youtube": "YouTube kanalı.",
   "sections.label": "Bölümler",
-  "info.social": "YouTube ve Twitch kanalları.",
+  "info.social": "Discord sunucusu, YouTube kanalı ve Twitch kanalı.",
   "info.sections": "Ana sayfaya dönmeden başka bir bölüme geçin.",
   "info.twitch": "Twitch kanalı.",
   "info.coffee": "Bana bir kahve ısmarlamak istersen Ko-fi sayfası. Proje teşekkür eder, ben daha da çok.",

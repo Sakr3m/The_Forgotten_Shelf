@@ -107,7 +107,7 @@
   }
 }
 
-/* Il pallino col lucchetto sta sopra Discord, a 50 px di nero (50 + 50 sopra il bordo dei pallini) */
+/* Il pallino col lucchetto sta sopra il pallino Report, a 50 px di nero (50 + 50 sopra il bordo dei pallini) */
 .round-link.round-link--lock {
   left: 2.60417vw;
   bottom: calc(6.77083vw + var(--pad-y)); /* 130 px */

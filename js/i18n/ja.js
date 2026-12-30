@@ -1314,7 +1314,7 @@ window.TFS_I18N.strings["ja"] = {
   "info.keysClose": "ショートカットのウィンドウを閉じます。",
   "info.youtube": "YouTubeチャンネル。",
   "sections.label": "セクション",
-  "info.social": "YouTube と Twitch のチャンネル。",
+  "info.social": "Discord サーバー、YouTubeチャンネル、Twitch チャンネル。",
   "info.sections": "ホームに戻らずに、ほかのセクションへ移れます。",
   "info.twitch": "Twitch チャンネル。",
   "info.coffee": "コーヒーをおごってもいいと思ったら Ko-fi ページへ。プロジェクトも感謝、私はもっと感謝。",

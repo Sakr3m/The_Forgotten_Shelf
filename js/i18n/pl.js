@@ -1314,7 +1314,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.keysClose": "Zamyka okno skrótów.",
   "info.youtube": "Kanał na YouTube.",
   "sections.label": "Działy",
-  "info.social": "Kanał na YouTube i na Twitchu.",
+  "info.social": "Serwer Discord oraz kanały na YouTube i Twitch.",
   "info.sections": "Stąd przejdziesz do innego działu bez powrotu na stronę główną.",
   "info.twitch": "Kanał Twitch.",
   "info.coffee": "Strona Ko-fi, jeśli masz ochotę postawić mi kawę. Projekt dziękuje, a ja jeszcze bardziej.",

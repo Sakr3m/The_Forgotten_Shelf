@@ -1314,7 +1314,7 @@ window.TFS_I18N.strings["ko"] = {
   "info.keysClose": "단축키 창을 닫습니다.",
   "info.youtube": "YouTube 채널.",
   "sections.label": "섹션",
-  "info.social": "YouTube 채널과 Twitch 채널.",
+  "info.social": "Discord 서버, YouTube 채널과 Twitch 채널.",
   "info.sections": "홈으로 돌아가지 않고 다른 섹션으로 이동합니다.",
   "info.twitch": "Twitch 채널.",
   "info.coffee": "커피 한 잔 사주고 싶다면 Ko-fi 페이지. 프로젝트가 고마워하고, 저는 더 고맙습니다.",

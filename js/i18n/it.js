@@ -1314,7 +1314,7 @@ window.TFS_I18N.strings["it"] = {
   "info.keysClose": "Chiude la finestra delle scorciatoie.",
   "info.youtube": "Il canale YouTube.",
   "sections.label": "Sezioni",
-  "info.social": "Il canale YouTube e quello Twitch.",
+  "info.social": "Il server Discord, il canale YouTube e quello Twitch.",
   "info.sections": "Da qui si passa a un'altra sezione senza tornare alla Home.",
   "info.twitch": "Il canale Twitch.",
   "info.coffee": "La pagina Ko-fi, se ti va di offrirmi un caffè. Il progetto ringrazia, io di più.",

@@ -1314,7 +1314,7 @@ window.TFS_I18N.strings["ru"] = {
   "info.keysClose": "Закрывает окно с сочетаниями клавиш.",
   "info.youtube": "Канал на YouTube.",
   "sections.label": "Разделы",
-  "info.social": "Канал на YouTube и канал на Twitch.",
+  "info.social": "Сервер Discord, канал на YouTube и канал Twitch.",
   "info.sections": "Отсюда можно перейти в другой раздел, не возвращаясь на главную.",
   "info.twitch": "Канал Twitch.",
   "info.coffee": "Страница Ko-fi, если захочется угостить меня кофе. Проект благодарит, а я тем более.",

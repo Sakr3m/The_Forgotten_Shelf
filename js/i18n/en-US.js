@@ -1314,7 +1314,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.keysClose": "Closes the shortcuts window.",
   "info.youtube": "The YouTube channel.",
   "sections.label": "Sections",
-  "info.social": "The YouTube channel and the Twitch one.",
+  "info.social": "The Discord server, the YouTube channel and the Twitch one.",
   "info.sections": "Move to another section without going back Home.",
   "info.twitch": "The Twitch channel.",
   "info.coffee": "The Ko-fi page, if you feel like buying me a coffee. The project says thanks, and so do I, even more.",

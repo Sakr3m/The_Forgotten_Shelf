@@ -1314,7 +1314,7 @@ window.TFS_I18N.strings["de"] = {
   "info.keysClose": "Schließt das Fenster mit den Tastenkürzeln.",
   "info.youtube": "Der YouTube-Kanal.",
   "sections.label": "Bereiche",
-  "info.social": "Der YouTube-Kanal und der Twitch-Kanal.",
+  "info.social": "Der Discord-Server, der YouTube-Kanal und der Twitch-Kanal.",
   "info.sections": "Von hier geht es in einen anderen Bereich, ohne Umweg über die Startseite.",
   "info.twitch": "Der Twitch-Kanal.",
   "info.coffee": "Die Ko-fi-Seite, falls du mir einen Kaffee spendieren magst. Das Projekt dankt, ich noch mehr.",

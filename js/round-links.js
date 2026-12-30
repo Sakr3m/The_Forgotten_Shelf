@@ -1,6 +1,6 @@
-/* Pallini Discord, YouTube, Twitch e Coffee: ognuno porta al link impostato in config.js (links.<data-link>).
+/* Pallini Discord, YouTube, Twitch e Coffee (links): ognuno porta al link impostato in config.js (links.<data-link>).
    Se il link non c'è ancora, il pallino resta spento e barrato e il click non fa nulla.
-   Due pallini aprono qualcosa sopra di sé: Video (YouTube e Twitch) e, nelle pagine interne, Sezioni.
+   Due pallini aprono qualcosa sopra di sé: Social (Discord, YouTube e Twitch) e, nelle pagine interne, Sezioni.
    Si chiude ripremendo il pallino, cliccando altrove, con Esc o aprendo l'altro. */
 
 (function () {
@@ -23,9 +23,9 @@
     }
   });
 
-  // Dirette (Video): senza né YouTube né Twitch resta spento e barrato, e non apre i petali
+  // Social: senza nessuno dei tre link resta spento e barrato, e non apre i petali
   var social = document.getElementById("social");
-  if (social && !links.youtube && !links.twitch) {
+  if (social && !links.discord && !links.youtube && !links.twitch) {
     social.classList.add("is-disabled");
     social.setAttribute("aria-disabled", "true");
   }

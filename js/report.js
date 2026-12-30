@@ -1,4 +1,4 @@
-/* Finestra "Report, bug e proposte" (solo home): il pallino sopra il lucchetto apre il modulo, che arriva su Discord
+/* Finestra "Report, bug e proposte" (tutte le pagine): il pallino in basso a sinistra apre il modulo, che arriva su Discord
    tramite il Worker Cloudflare (indirizzo in js/config.js; il webhook sta solo lì, come segreto). La nota scritta è
    obbligatoria, le immagini facoltative. Apertura e chiusura in js/overlay.js, testi report.*, aspetto in css/report.css. */
 
@@ -94,7 +94,9 @@
     }
     var data = new FormData();
     data.append("description", text);
-    data.append("page", "index.html");
+    // nelle pagine interne si manda il nome della cartella, nella home "index.html"
+    data.append("page", document.body.hasAttribute("data-shell") ?
+      window.location.pathname.replace(/index\.html$/, "").split("/").filter(Boolean).slice(-1)[0] || "" : "index.html");
     data.append("lang", document.documentElement.lang || "");
     data.append("userAgent", navigator.userAgent);
     data.append("website", els.trap.value); // campo nascosto: lo compilano solo i programmi automatici
@@ -164,10 +166,12 @@
       box.addEventListener("paste", function (e) {
         var files = Array.prototype.map.call((e.clipboardData || {}).items || [], function (i) { return i.kind === "file" ? i.getAsFile() : null; }).filter(Boolean);
         if (files.length) { e.preventDefault(); addFiles(files); }
+        e.stopPropagation(); // le pagine-strumento hanno il loro "incolla": non deve arrivargli
       });
-      root.addEventListener("dragover", function (e) { e.preventDefault(); });
+      root.addEventListener("dragover", function (e) { e.preventDefault(); e.stopPropagation(); });
       root.addEventListener("drop", function (e) {
         e.preventDefault();
+        e.stopPropagation();
         addFiles(Array.prototype.slice.call(e.dataTransfer.files));
       });
       ready();

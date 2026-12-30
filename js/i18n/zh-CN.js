@@ -1314,7 +1314,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.keysClose": "关闭快捷键窗口。",
   "info.youtube": "YouTube 频道。",
   "sections.label": "栏目",
-  "info.social": "YouTube 频道和 Twitch 频道。",
+  "info.social": "Discord 服务器、YouTube 频道和 Twitch 频道。",
   "info.sections": "无需返回首页，即可前往其他栏目。",
   "info.twitch": "Twitch 频道。",
   "info.coffee": "Ko-fi 页面，想请我喝杯咖啡的话。项目感谢你，我更感谢。",

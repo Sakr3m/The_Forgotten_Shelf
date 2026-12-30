@@ -24,19 +24,20 @@
   <link rel="stylesheet" href="css/base.css?v=20261231seo">
   <link rel="stylesheet" href="css/home.css?v=20261229editor">
   <link rel="stylesheet" href="css/menu.css?v=20261231invio2">
-  <link rel="stylesheet" href="css/others.css?v=20261229editor">
+  <link rel="stylesheet" href="css/others.css?v=20261231social">
   <link rel="stylesheet" href="css/lang.css?v=20261231dissolve">
-  <link rel="stylesheet" href="css/round-links.css?v=20261231margini">
+  <link rel="stylesheet" href="css/round-links.css?v=20261231social">
+  <link rel="stylesheet" href="css/frame.css?v=20261231social">
+  <link rel="stylesheet" href="css/report.css?v=20261231social">
   <link rel="stylesheet" href="css/footer.css?v=20261231margini">
   <link rel="stylesheet" href="css/music.css?v=20261231margini">
   <link rel="stylesheet" href="css/timeline.css?v=20261231invio2">
   <link rel="stylesheet" href="css/steam.css?v=20261231invio2">
-  <link rel="stylesheet" href="css/notice.css?v=20261231report">
-  <link rel="stylesheet" href="css/report.css?v=20261231report">
+  <link rel="stylesheet" href="css/notice.css?v=20261231social">
   <link rel="stylesheet" href="css/shelf.css?v=20261229video">
 </head>
 <body>
-  <script src="js/shell.js?v=20261231cartello"></script>
+  <script src="js/shell.js?v=20261231social"></script>
   <!-- Schermata del titolo -->
   <main class="scene home" id="home">
     <canvas id="sparkles" aria-hidden="true"></canvas>
@@ -55,10 +56,8 @@
   <button class="intro-skip" id="intro-skip" type="button" data-i18n="home.skip" hidden>Skip</button>
 
   <!-- Menu principale (compare dopo il click sulla home) -->
-  <!-- Pallino col lucchetto, sopra Discord: scambia i pulsanti del menu con le sezioni nascoste (js/others.js) -->
+  <!-- Pallino col lucchetto, sopra il pallino Report: scambia i pulsanti del menu con le sezioni nascoste (js/others.js) -->
   <button class="round-link round-link--lock" id="others-button" type="button" aria-expanded="false" aria-controls="others" data-i18n-label="menu.others"><svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M12 15v2"/></svg></button>
-  <!-- Pallino sopra il lucchetto, sempre acceso, solo nella home: report, bug e proposte (js/report.js) -->
-  <button class="round-link round-link--report" id="report-button" type="button" data-i18n-label="report.label"><svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4z"/><path d="M12 7v4M12 13.5v.01"/></svg></button>
   <nav class="scene menu" id="menu" data-i18n-label="menu.label" hidden>
     <div class="menu__buttons">
       <div class="menu__main" id="menu-main">
@@ -103,11 +102,11 @@
 
   <script src="js/fonts.js?v=20261231invio2"></script>
   <script src="js/transition.js?v=20261231invio2"></script>
-  <script src="js/i18n.js?v=20261231tre"></script>
+  <script src="js/i18n.js?v=20261231social"></script>
   <script src="js/shelf-nebula.js?v=20261229video"></script>
   <script src="js/shelf.js?v=20261229video"></script>
   <script src="js/lang.js?v=20261231dissolve"></script>
-  <script src="js/config.js?v=20261231report"></script>
+  <script src="js/config.js?v=20261231social"></script>
   <script src="js/device.js?v=20261231invio2"></script>
   <script src="js/sparkles.js?v=20261231invio2"></script>
   <script src="js/intro-mode.js?v=20261229pass"></script>
@@ -115,13 +114,13 @@
   <script src="js/menu.js?v=20261231invio2"></script>
   <script src="js/others.js?v=20261229editor"></script>
   <script src="js/legend.js?v=20261231invio2"></script>
-  <script src="js/round-links.js?v=20261229dirette"></script>
+  <script src="js/round-links.js?v=20261231social"></script>
   <script src="js/music.js?v=20261231invio2"></script>
   <script src="js/overlay.js?v=20261231invio2"></script>
+  <script src="js/report.js?v=20261231social"></script>
   <script src="js/timeline.js?v=20261231invio2"></script>
   <script src="js/steam.js?v=20261231invio2"></script>
   <script src="js/notice.js?v=20261231invio2"></script>
-  <script src="js/report.js?v=20261231tre"></script>
 <script src="js/icon-fit.js?v=20261231venti" data-fit=".round-link, #tv-side, #ag-side, #bk-side, #im-side, #cm-side, #tv-quiet, #bk-quiet, #bk-quotes, #bk-views .bk__pal, #ag-export, #ag-import, #im-png, #im-save, #im-open, .cm__pal[data-act='png'], .cm__pal[data-act='save'], .cm__pal[data-act='open']"></script>
 </body>
 </html>

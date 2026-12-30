@@ -1314,7 +1314,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.keysClose": "關閉快速鍵視窗。",
   "info.youtube": "YouTube 頻道。",
   "sections.label": "分區",
-  "info.social": "YouTube 頻道和 Twitch 頻道。",
+  "info.social": "Discord 伺服器、YouTube 頻道和 Twitch 頻道。",
   "info.sections": "不必回到首頁，就能前往其他分區。",
   "info.twitch": "Twitch 頻道。",
   "info.coffee": "Ko-fi 頁面，想請我喝杯咖啡的話。專案感謝你，我更感謝。",
