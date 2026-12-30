@@ -466,12 +466,12 @@
 
 .rb__rbody p,
 .rb__placeholder {
-  margin: 0 0 1.14583vw;
+  margin: 0 0 1.04167vw; /* 20 px tra un paragrafo e l'altro */
   font-family: "Newsreader", "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); /* solo il testo; senza cirillico, per il russo ripiega su EB Garamond */
   font-weight: 400;
   font-variant-numeric: lining-nums;
   font-size: calc(0.78125vw * var(--rb-zoom, 1)); /* 15, 20 o 25 px: la grandezza scelta in "Aspetto" */
-  line-height: 1.75;
+  line-height: calc(1.5625vw * var(--rb-zoom, 1) - 0.26042vw); /* interlinea 25, 35 o 45 px */
   color: var(--t-text);
 }
 

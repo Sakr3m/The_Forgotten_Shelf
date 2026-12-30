@@ -116,17 +116,14 @@ html.is-loaded body .ng__hint-text.ng__hint-text {
   position: fixed;
   left: 50%;
   z-index: 5;
-  box-sizing: border-box;
-  width: 15.625vw;
-  height: 0.52083vw;
-  min-height: 8px;
+  width: 15.625vw; /* 300 px */
+  height: 0.26042vw; /* 5 px */
+  min-height: 3px;
   margin-left: -7.8125vw;
   transform: translateY(-50%);
-  border: 2px solid rgba(255, 255, 255, 0.45);
-  border-radius: 0.52083vw;
   overflow: hidden;
+  background: #333;
   pointer-events: none;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
   transition: opacity 0.25s ease;
 }
 
