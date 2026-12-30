@@ -1,6 +1,7 @@
 /* Testi in cinese tradizionale (stesse chiavi di en-US.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["zh-TW"] = {
+  "load.label": "載入中",
   "lang.label": "語言",
   "coffee.label": "Coffee",
   "footer.wip": "製作中",

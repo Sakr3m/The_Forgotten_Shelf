@@ -1,6 +1,7 @@
 /* Testi in portoghese (Portogallo) (stesse chiavi di en-US.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["pt"] = {
+  "load.label": "Carregando",
   "lang.label": "Idioma",
   "coffee.label": "Coffee",
   "footer.wip": "Em construção",

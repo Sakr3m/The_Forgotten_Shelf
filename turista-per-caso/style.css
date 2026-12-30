@@ -5,10 +5,10 @@
 
 .tp__welcome { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(50 * var(--v)); text-align: center; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s; }
 .tp.is-entered .tp__welcome { opacity: 0; visibility: hidden; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms); }
-.tp__welcome .home__hint { margin: 0; line-height: calc(30 * var(--v)); }
+.tp__welcome .home__hint { margin: 0; width: auto; transform: none; line-height: calc(30 * var(--v)); }
 .tp__sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* nome e scritta d'ingresso stanno sopra il fumo; il nome lo scopre l'aereo (intro.js) */
-.tp__sign, .tp__welcome .home__hint { position: relative; top: 0; }
+.tp__sign, .tp__welcome .home__hint { position: relative; top: 0; left: 0; }
 .tp__sign { margin: 0; min-height: calc(120 * var(--v)); white-space: nowrap; font-size: calc(100 * var(--v)); font-weight: 700; line-height: calc(120 * var(--v)); color: var(--t-bright); text-shadow: 0 0 calc(20 * var(--v)) rgba(var(--t-glow-rgb), 0.6); clip-path: inset(50%); }
 .tp__plane { position: absolute; top: calc(-40 * var(--v)); left: calc(-60 * var(--v)); width: calc(120 * var(--v)); height: calc(80 * var(--v)); opacity: 0; fill: var(--t-bright); filter: drop-shadow(0 0 calc(10 * var(--v)) rgba(var(--t-glow-rgb), 0.8)); pointer-events: none; }
 

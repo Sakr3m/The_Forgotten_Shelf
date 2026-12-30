@@ -1,6 +1,7 @@
 /* Testi in polacco (stesse chiavi di en-US.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["pl"] = {
+  "load.label": "Wczytywanie",
   "lang.label": "Język",
   "coffee.label": "Coffee",
   "footer.wip": "Prace w toku",

@@ -1,6 +1,7 @@
 /* Testi in coreano (stesse chiavi di en-US.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["ko"] = {
+  "load.label": "불러오는 중",
   "lang.label": "언어",
   "coffee.label": "Coffee",
   "footer.wip": "제작 중",

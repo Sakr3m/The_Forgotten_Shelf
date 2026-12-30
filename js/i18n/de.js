@@ -1,6 +1,7 @@
 /* Testi in tedesco (stesse chiavi di en-US.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["de"] = {
+  "load.label": "Wird geladen",
   "lang.label": "Sprache",
   "coffee.label": "Coffee",
   "footer.wip": "In Arbeit",

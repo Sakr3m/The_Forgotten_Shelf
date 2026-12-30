@@ -1,0 +1,723 @@
+/* Agenda: dentro l'anta (intestazione, elenco dei promemoria, finestre, zoom). */
+
+/* ---------- Anta ---------- */
+.ag__door {
+  position: relative;
+  height: 90.2778%; /* 650 px dei 720 della scheda centrale */
+  display: flex;
+  flex-direction: column;
+  padding: calc(35 * var(--p)) calc(20 * var(--p)) calc(20 * var(--p));
+  border: 2px solid rgba(var(--t-main-rgb), 0.55);
+  border-radius: var(--ag-radius);
+  background: var(--ag-pbg);
+  box-shadow: var(--ag-glow-in);
+  opacity: 0.95;
+  transition: opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* filetto interno sottile, come i bordi doppi della pagina di Racconti brevi */
+.ag__door::before {
+  content: "";
+  display: var(--ag-inner);
+  position: absolute;
+  inset: calc(10 * var(--p));
+  border: 1px solid rgba(var(--t-main-rgb), 0.2);
+  pointer-events: none;
+}
+
+.ag__door--side:hover { opacity: 0.97; border-color: rgba(var(--t-light-rgb), 0.9); }
+
+.ag__door--center {
+  height: 100%;
+  opacity: 1;
+  padding: calc(40 * var(--p)) calc(20 * var(--p)) calc(30 * var(--p));
+  border-color: rgba(var(--t-main-rgb), 0.85);
+  box-shadow: var(--ag-glow-strong);
+}
+
+/* rombi sugli angoli (sporgono al massimo 15 px) */
+.ag__gem {
+  display: var(--ag-gem);
+  position: absolute;
+  width: calc(20 * var(--p));
+  height: calc(20 * var(--p));
+  background: rgba(var(--t-main-rgb), 0.95);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  pointer-events: none;
+}
+.ag__gem--tl { left: calc(-10 * var(--p)); top: calc(-10 * var(--p)); }
+.ag__gem--tr { right: calc(-10 * var(--p)); top: calc(-10 * var(--p)); }
+.ag__gem--bl { left: calc(-10 * var(--p)); bottom: calc(-10 * var(--p)); }
+.ag__gem--br { right: calc(-10 * var(--p)); bottom: calc(-10 * var(--p)); }
+
+/* ornamento in alto: rombo con 3 pallini per lato */
+.ag__orn {
+  position: absolute;
+  left: 50%;
+  top: calc(-10 * var(--p));
+  transform: translateX(-50%);
+  display: var(--ag-orn);
+  align-items: center;
+  gap: calc(5 * var(--p));
+  padding: 0 calc(10 * var(--p));
+  background: var(--ag-cut);
+  pointer-events: none;
+}
+.ag__orn i { width: calc(5 * var(--p)); height: calc(5 * var(--p)); border-radius: 50%; background: rgba(var(--t-main-rgb), 0.85); }
+.ag__orn b { width: calc(15 * var(--p)); height: calc(15 * var(--p)); background: var(--t-light); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.ag__door--side .ag__orn i:nth-child(-n+1), .ag__door--side .ag__orn i:nth-last-child(-n+1) { display: none; }
+
+/* ---------- Intestazione dell'anta: numero piccolo accanto a giorno e mese, per dare spazio ai promemoria ---------- */
+.ag__lab {
+  font-family: "Playfair Display SC", var(--btn-font, "Playfair Display SC"), var(--serif);
+  margin: 0;
+  text-align: center;
+  font-size: calc(15 * var(--p));
+  letter-spacing: calc(5 * var(--p));
+  padding-left: calc(5 * var(--p));
+  text-transform: uppercase;
+  color: rgba(var(--t-text-rgb), 0.88);
+}
+.ag__door--center .ag__lab { color: rgba(var(--t-text-rgb), 0.95); }
+
+.ag__hd {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: calc(5 * var(--p));
+  align-items: center;
+  justify-content: center;
+  gap: calc(15 * var(--p));
+  margin-top: calc(10 * var(--p));
+}
+.ag__door--center .ag__hd { gap: calc(20 * var(--p)); }
+
+.ag__num {
+  margin: 0;
+  font-family: "Playfair Display", "Cormorant Garamond", var(--serif);
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  font-size: calc(45 * var(--p));
+  line-height: 1;
+  color: var(--t-bright);
+  text-shadow: var(--ag-ts);
+}
+.ag__door--center .ag__num { font-size: calc(70 * var(--p)); }
+
+.ag__hdtxt { text-align: left; }
+.ag__wd {
+  font-family: "Playfair Display SC", var(--btn-font, "Playfair Display SC"), var(--serif);
+  margin: 0;
+  font-size: calc(15 * var(--p));
+  letter-spacing: calc(5 * var(--p));
+  text-transform: uppercase;
+  line-height: 1.15;
+  text-shadow: var(--ag-ts-s);
+}
+.ag__door--center .ag__wd { font-size: calc(25 * var(--p)); }
+
+.ag__my {
+  font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
+  font-weight: 400;
+  margin: 2px 0 0;
+  font-style: italic;
+  font-size: calc(15 * var(--p));
+  line-height: 1.25;
+  color: rgba(var(--t-text-rgb), 0.88);
+}
+.ag__door--center .ag__my { font-size: calc(20 * var(--p)); }
+
+/* Ante laterali: la freccia (con sotto il ripristino) sta dal lato esterno, all'altezza del giorno;
+   l'intestazione si sposta verso l'interno, cioè verso l'anta di oggi */
+.ag__hdrow {
+  display: flex;
+  align-items: center;
+}
+.ag__door--next .ag__hdrow { flex-direction: row-reverse; }
+.ag__hdcol { min-width: 0; margin-left: auto; margin-right: calc(10 * var(--p)); }
+.ag__door--next .ag__hdcol { margin-left: calc(10 * var(--p)); margin-right: auto; }
+
+.ag__nav {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(10 * var(--p));
+  width: calc(35 * var(--p));
+}
+
+.ag__arr {
+  position: relative;
+  width: calc(35 * var(--p));
+  height: calc(35 * var(--p));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ag__arr::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(15 * var(--p));
+  height: calc(15 * var(--p));
+  border-top: calc(5 * var(--p)) solid rgba(var(--t-text-rgb), 0.95);
+  border-right: calc(5 * var(--p)) solid rgba(var(--t-text-rgb), 0.95);
+  transition: border-color 0.25s ease, filter 0.25s ease;
+}
+.ag__door--prev .ag__arr::before { transform: translate(-30%, -50%) rotate(-135deg); }
+.ag__door--next .ag__arr::before { transform: translate(-70%, -50%) rotate(45deg); }
+.ag__arr:hover::before, .ag__arr:focus-visible::before { border-color: var(--t-bright); filter: drop-shadow(0 0 calc(5 * var(--p)) rgba(var(--t-halo-rgb), 0.8)); }
+.ag__arr:focus-visible { outline: none; }
+
+.ag__rst {
+  width: calc(30 * var(--p));
+  height: calc(30 * var(--p));
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(var(--t-text-rgb), 0.95);
+  background: transparent;
+  border: 2px solid rgba(var(--t-main-rgb), 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+.ag__rst svg { width: calc(15 * var(--p)); height: calc(15 * var(--p)); fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ag__rst:hover:not(:disabled), .ag__rst:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
+.ag__rst:disabled { opacity: 0.3; cursor: default; }
+
+.ag__sep {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 56%;
+  height: 1px;
+  margin: calc(15 * var(--p)) auto calc(10 * var(--p));
+  background: linear-gradient(90deg, transparent, rgba(var(--t-main-rgb), 0.7) 30%, rgba(var(--t-main-rgb), 0.7) 70%, transparent);
+}
+.ag__sep::after {
+  content: "";
+  display: var(--ag-sepdot);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(10 * var(--p));
+  height: calc(10 * var(--p));
+  background: rgba(var(--t-light-rgb), 0.9);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ag__todo {
+  margin: 0 0 calc(10 * var(--p));
+  text-align: center;
+  font-style: italic;
+  font-size: calc(20 * var(--p));
+  color: rgba(var(--t-text-rgb), 0.95);
+}
+.ag__todo .ag__n { font-style: normal; color: var(--t-bright); }
+
+/* ---------- Elenco dei promemoria ---------- */
+.ag__list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 calc(5 * var(--p)) 0 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--t-main-rgb), 0.45) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 25 * var(--p)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 25 * var(--p)), transparent);
+}
+
+.ag__it {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(10 * var(--p));
+  padding: calc(5 * var(--p)) calc(5 * var(--p));
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 400;
+  font-size: calc(15 * var(--p));
+  line-height: 1.3;
+  color: rgb(var(--ag-ink-rgb));
+}
+.ag__door--center .ag__it { font-size: calc(15 * var(--p)); padding: calc(10 * var(--p)) calc(5 * var(--p)); gap: calc(15 * var(--p)); }
+.ag__it + .ag__it { border-top: 1px solid rgba(var(--t-main-rgb), 0.12); }
+
+.ag__chk {
+  flex: none;
+  position: relative;
+  width: calc(15 * var(--p));
+  height: calc(15 * var(--p));
+  margin: calc(2.5 * var(--p)) 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ag__door--center .ag__chk { width: calc(20 * var(--p)); height: calc(20 * var(--p)); margin-top: calc(3 * var(--p)); }
+.ag__chk::before {
+  content: "";
+  position: absolute;
+  inset: var(--ag-chk-inset);
+  border: 2px solid rgba(var(--t-main-rgb), 0.85);
+  border-radius: var(--ag-chk-radius);
+  transform: var(--ag-chk-rot);
+  transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.ag__chk:hover::before { border-color: var(--t-bright); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.6); }
+.ag__it.is-done .ag__chk::before { background: rgba(var(--t-light-rgb), 0.95); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.45); }
+
+.ag__tm {
+  flex: none;
+  margin-top: calc(5 * var(--p));
+  min-width: 3.3em;
+  font-family: "Playfair Display", "EB Garamond", var(--serif);
+  font-weight: 700;
+  font-synthesis: none;
+  font-variant-numeric: lining-nums;
+  font-size: calc(10 * var(--p)); /* orario accanto al promemoria: 10 px nelle ante laterali, 15 in quella di oggi */
+  letter-spacing: 1px;
+  color: var(--t-light);
+}
+.ag__door--center .ag__tm { margin-top: 0; font-size: calc(15 * var(--p)); }
+
+.ag__grp {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--p));
+  margin: calc(10 * var(--p)) 0 2px;
+  padding: 0 calc(5 * var(--p));
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: calc(15 * var(--p));
+  letter-spacing: calc(5 * var(--p));
+  text-transform: uppercase;
+  color: rgba(var(--t-text-rgb), 0.88);
+}
+.ag__grp::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(var(--t-main-rgb), 0.3), transparent); }
+.ag__grp:first-child { margin-top: 0; }
+
+/* fasce senza promemoria (solo nell'anta di oggi) */
+.ag__none {
+  margin: 0;
+  padding: 0 calc(5 * var(--p)) calc(5 * var(--p)) calc(30 * var(--p));
+  list-style: none;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(18 * var(--p));
+  color: rgb(var(--ag-ink-rgb));
+}
+
+.ag__txt { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: text; }
+.ag__txt[contenteditable] { outline: none; box-shadow: 0 2px 0 var(--t-light); }
+.ag__it.is-done .ag__txt { color: rgba(var(--ag-ink-rgb), 0.55); text-decoration: line-through; text-decoration-color: rgba(var(--t-main-rgb), 0.55); }
+
+.ag__del {
+  flex: none;
+  width: calc(25 * var(--p));
+  height: calc(26 * var(--p)); /* alto come la riga di testo, cosi' X e pallino restano centrati sul promemoria */
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(var(--t-text-rgb), 0.78);
+  font: inherit;
+  font-size: calc(25 * var(--p));
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+.ag__door--side .ag__del { width: calc(20 * var(--p)); height: calc(19.5 * var(--p)); font-size: calc(20 * var(--p)); }
+.ag__it:hover .ag__del, .ag__del:focus-visible { opacity: 1; }
+.ag__del:hover { color: var(--t-bright); }
+
+.ag__empty {
+  margin: calc(20 * var(--p)) 0 0;
+  text-align: center;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(18 * var(--p));
+  color: rgb(var(--ag-ink-rgb));
+}
+
+/* ---------- Aggiungere un promemoria (in tutte e tre le ante: oggi, e il giorno mostrato a sinistra e a destra) ---------- */
+.ag__add {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--p));
+  margin-top: calc(15 * var(--p));
+  padding-top: calc(15 * var(--p));
+  border-top: 1px solid rgba(var(--t-main-rgb), 0.25);
+}
+.ag__add input {
+  flex: 1;
+  min-width: 0;
+  height: calc(40 * var(--p));
+  padding: calc(5 * var(--p)) calc(5 * var(--p));
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 400;
+  font-size: calc(20 * var(--p));
+  color: var(--ag-ink-strong);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid rgba(var(--t-main-rgb), 0.4);
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.ag__add input::placeholder { color: transparent; }
+
+/* il campo di testo sta in un contenitore: sopra c'è la scritta "Aggiungi un promemoria", al centro della riga */
+.ag__fw { position: relative; flex: 1; min-width: 0; display: flex; }
+.ag__fw input { width: 100%; text-align: center; }
+.ag__ph {
+  position: absolute;
+  left: calc(5 * var(--p));
+  right: calc(5 * var(--p));
+  top: 0;
+  bottom: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-style: italic;
+  font-size: calc(20 * var(--p));
+  color: rgba(var(--t-text-rgb), 0.8);
+}
+.ag__phi { flex: none; white-space: nowrap; transition: transform var(--dur, 1s) linear; }
+/* se non ci sta, parte da sinistra e scorre fino in fondo solo quando ci passa il mouse (non da sola) */
+.ag__ph.is-long { justify-content: flex-start; }
+.ag__fw:hover .ag__ph.is-long .ag__phi { transform: translateX(var(--sh, 0px)); }
+.ag__field:not(:placeholder-shown) + .ag__ph { display: none; }
+.ag__add input:focus { border-bottom-color: var(--t-light); box-shadow: 0 calc(5 * var(--p)) calc(10 * var(--p)) calc(-10 * var(--p)) rgba(var(--t-halo-rgb), 0.5); }
+.ag__add .ag__at {
+  flex: none;
+  width: calc(110 * var(--p));
+  padding: calc(5 * var(--p)) 2px;
+  font-size: calc(20 * var(--p));
+  text-align: center;
+}
+.ag__add .ag__at.is-empty { color: rgba(var(--t-text-rgb), 0.8); }
+
+/* con l'orario o la fascia da scegliere, il testo va su una riga (in tutte e tre le ante) e il resto sotto */
+.ag__stage[data-view="orari"] .ag__add,
+.ag__stage[data-view="fasce"] .ag__add { flex-wrap: wrap; }
+.ag__stage[data-view="orari"] .ag__fw,
+.ag__stage[data-view="fasce"] .ag__fw { flex: 1 1 100%; }
+.ag__stage[data-view="orari"] .ag__add .ag__at { flex: 1; width: auto; }
+.ag__stage[data-view="fasce"] .ag__add .ag__part { flex: 1; width: auto; }
+.ag__door--side .ag__add .ag__at { font-size: calc(15 * var(--p)); height: calc(35 * var(--p)); }
+
+/* scelta della fascia (solo nell'organizzazione mattina, pomeriggio, sera) */
+.ag__add .ag__part {
+  flex: none;
+  height: calc(40 * var(--p));
+  width: calc(170 * var(--p));
+  padding: calc(5 * var(--p)) 2px;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 400;
+  font-size: calc(20 * var(--p));
+  color: var(--ag-ink-strong);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid rgba(var(--t-main-rgb), 0.4);
+  outline: none;
+  cursor: pointer;
+  color-scheme: var(--ag-cs);
+}
+.ag__add .ag__part:focus { border-bottom-color: var(--t-light); }
+.ag__add .ag__part option { color: #111; background: #f3f3f3; }
+.ag__door--side .ag__add .ag__part { font-size: calc(15 * var(--p)); height: calc(35 * var(--p)); }
+
+.ag__stage[data-view="orari"] .ag__part,
+.ag__stage[data-view="obiettivi"] .ag__part,
+.ag__stage[data-view="obiettivi"] .ag__at,
+.ag__stage[data-view="fasce"] .ag__at { display: none; }
+
+.ag__add button {
+  flex: none;
+  position: relative;
+  width: calc(35 * var(--p));
+  height: calc(35 * var(--p));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+/* il "+" è disegnato con due linee, non con il carattere: così sta davvero al centro del pulsante (il glifo stava più in basso) */
+.ag__add button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(var(--t-main-rgb), 0.12);
+  background-image:
+    linear-gradient(var(--t-bright), var(--t-bright)),
+    linear-gradient(var(--t-bright), var(--t-bright));
+  background-position: center, center;
+  background-repeat: no-repeat;
+  background-size: calc(15 * var(--p)) calc(2 * var(--p)), calc(2 * var(--p)) calc(15 * var(--p));
+  border: 2px solid rgba(var(--t-main-rgb), 0.75);
+  border-radius: var(--ag-btn-radius);
+  clip-path: var(--ag-btn-clip);
+}
+.ag__add button:hover::before { background-color: rgba(var(--t-main-rgb), 0.3); }
+/* spento finché mancano il testo o l'orario/la fascia */
+.ag__add button:disabled { cursor: default; }
+.ag__add button:disabled::before { opacity: 0.35; }
+.ag__add button:disabled:hover::before { background-color: rgba(var(--t-main-rgb), 0.12); }
+
+/* ---------- Nota sotto le tre ante: i dati restano sul dispositivo ---------- */
+.ag__note {
+  position: absolute; /* sta nei 50 px tra le ante e i pulsanti in basso; fuori dal palco, così lo zoom non la tocca */
+  bottom: calc(80 * var(--v));
+  left: calc(50% - 510 * var(--p));
+  width: calc(1020 * var(--p));
+  --ag-note-rgb: var(--t-text-rgb); /* sta sul fondo scuro della pagina, non sulle ante */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease;
+  height: calc(50 * var(--v));
+  display: flex;
+  align-items: center;
+  gap: calc(15 * var(--p));
+  margin: 0;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: calc(20 * var(--p));
+  line-height: calc(25 * var(--p)); /* la nota è alta 25 px */
+  color: rgba(var(--ag-note-rgb), 0.8);
+}
+.ag__note .ag__ln { flex: 1; min-width: calc(30 * var(--p)); height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--ag-note-rgb), 0.55)); }
+.ag__note .ag__ln:last-child { background: linear-gradient(270deg, transparent, rgba(var(--ag-note-rgb), 0.55)); }
+.ag__note .ag__dm { flex: none; width: calc(10 * var(--p)); height: calc(10 * var(--p)); background: rgba(var(--ag-note-rgb), 0.9); transform: rotate(45deg); }
+.ag.is-entered .ag__note { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease 1s; }
+.ag__stage[data-aspect="base"] ~ .ag__note .ag__dm { border-radius: 50%; transform: none; }
+.ag__note .ag__tx { flex: none; max-width: 90%; display: flex; justify-content: center; white-space: nowrap; overflow: hidden; padding: 0 calc(5 * var(--p)); transition: width 1s ease-in-out; }
+/* due frasi a turno, come nel Generatore di mappe (script.js): 1 s per comparire, 3 s piena, 1 s per sparire */
+.ag.is-entered .ag__tx { animation: ag-note 5s ease-in-out var(--fade-ms, 1000ms) infinite; }
+@keyframes ag-note { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } }
+
+/* ---------- Quando si sposta un'anta laterale di un giorno ---------- */
+.ag__door.is-swap .ag__hdcol,
+.ag__door.is-swap .ag__sep,
+.ag__door.is-swap .ag__todo,
+.ag__door.is-swap .ag__list { animation: ag-swap 0.25s ease; }
+
+@keyframes ag-swap {
+  from { opacity: 0; transform: translateY(calc(10 * var(--p))); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag__door { transition: none; }
+  .ag__door.is-swap .ag__hdcol,
+  .ag__door.is-swap .ag__sep,
+  .ag__door.is-swap .ag__todo,
+  .ag__door.is-swap .ag__list { animation: none; }
+  .ag.is-entered .ag__stage, .ag.is-entered .ag__opts { transition: none; }
+  .ag__veil, .ag.is-zoomed .ag__veil, .ag__note { transition: none; }
+}
+
+
+/* ---------- Modalità zoom: pallino con la lente (interruttore, come la lettura tranquilla di Racconti brevi) ---------- */
+.ag__z[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
+.ag__z[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.45); }
+
+/* velo: copre tutta la pagina (pulsanti, lettore, lingue), sotto l'agenda ingrandita */
+.ag__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.75); /* niente backdrop-filter: lo sfocato si ricalcolava a ogni fotogramma (60 -> 12 fps) */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none; /* appena l'agenda torna piccola il velo non intercetta più i clic (altrimenti per mezzo secondo bloccherebbe i pulsanti) */
+  transition: opacity var(--ag-zoom-ms) var(--ag-zoom-ease), visibility 0s linear var(--ag-zoom-ms);
+}
+.ag.is-zoomed .ag__veil { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity var(--ag-zoom-ms) var(--ag-zoom-ease); }
+
+/* agenda ingrandita (misura decisa da script.js: 25 px dai bordi): le tre ante restano centrate sullo schermo e passano davanti a tutto */
+.ag__stage { transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms), transform var(--ag-zoom-ms) var(--ag-zoom-ease), z-index 0s linear var(--ag-zoom-ms), var(--ag-cols); }
+/* z-index: tornando piccola l'agenda resta davanti al velo fino a fine animazione (altrimenti il velo, ancora scuro, la coprirebbe di colpo: il "flash") */
+.ag.is-entered .ag__stage { transition: opacity var(--fade-ms, 1000ms) ease 1s, transform var(--ag-zoom-ms) var(--ag-zoom-ease), z-index 0s linear var(--ag-zoom-ms), var(--ag-cols); }
+.ag.is-zoomed .ag__stage {
+  z-index: 55;
+  transition: opacity var(--fade-ms, 1000ms) ease 1s, transform var(--ag-zoom-ms) var(--ag-zoom-ease), z-index 0s, var(--ag-cols); /* passando davanti al velo: subito */
+  transform: translateX(-50%) translateY(var(--ag-dy, 0px)) scale(var(--ag-s, 1));
+}
+
+/* ingrandite, le ante coprono del tutto la nota che resta ferma sotto */
+.ag.is-zoomed .ag__stage .ag__door { background-color: var(--ag-cut); }
+
+/* ---------- Conferma di eliminazione ---------- */
+.ag__ask {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+}
+.ag__ask[hidden] { display: none; }
+.ag__askbox {
+  width: calc(450 * var(--v));
+  max-width: 90vw;
+  padding: calc(35 * var(--v)) calc(35 * var(--v)) calc(30 * var(--v));
+  text-align: center;
+  background: #07070c;
+  border: 2px solid rgba(var(--t-main-rgb), 0.75);
+  box-shadow: 0 0 calc(50 * var(--v)) rgba(var(--t-glow-rgb), 0.18);
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  color: var(--t-text);
+}
+.ag__ask-q { margin: 0; font-size: calc(25 * var(--v)); line-height: 1.3; color: var(--t-bright); }
+.ag__ask-item {
+  margin: calc(15 * var(--v)) 0 0;
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(20 * var(--v));
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: 0.85;
+}
+.ag__ask-btns { display: flex; justify-content: center; gap: calc(20 * var(--v)); margin-top: calc(30 * var(--v)); }
+.ag__askbtn {
+  min-width: calc(150 * var(--v));
+  height: calc(50 * var(--v));
+  padding: 0 calc(20 * var(--v));
+  font-family: inherit;
+  font-weight: 700;
+  font-size: calc(20 * var(--v));
+  letter-spacing: 0.1em;
+  color: var(--t-text);
+  background: rgba(var(--t-main-rgb), 0.08);
+  border: 2px solid rgba(var(--t-main-rgb), 0.6);
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.ag__askbtn:hover, .ag__askbtn:focus-visible { color: var(--t-bright); border-color: var(--t-light); background: rgba(var(--t-main-rgb), 0.2); outline: none; }
+
+.ag__ask-note { margin: calc(15 * var(--v)) 0 0; font-size: calc(15 * var(--v)); line-height: 1.3; color: var(--t-text); opacity: 0.9; }
+.ag__ask-note:empty { display: none; }
+
+/* ---------- Pallino della ripetizione (accanto alla X): spento di base, acceso = il promemoria si ripete ogni giorno ---------- */
+.ag__rep {
+  flex: none;
+  position: relative;
+  width: calc(20 * var(--p));
+  height: calc(26 * var(--p));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.ag__door--side .ag__rep { width: calc(15 * var(--p)); height: calc(19.5 * var(--p)); }
+/* due frecce che girano in tondo: la forma è una maschera, così il colore segue lo stile scelto */
+.ag__rep::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(20 * var(--p));
+  height: calc(20 * var(--p));
+  transform: translate(-50%, -50%);
+  background: rgba(var(--t-main-rgb), 0.55);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11a8 8 0 0 1 14-4.300M19 3v4.500h-4.500M20 13a8 8 0 0 1-14 4.300M5 21v-4.500h4.500'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11a8 8 0 0 1 14-4.300M19 3v4.500h-4.500M20 13a8 8 0 0 1-14 4.300M5 21v-4.500h4.500'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background 0.25s ease;
+}
+.ag__rep:hover::before, .ag__rep:focus-visible::before { background: var(--t-bright); }
+.ag__door--side .ag__rep::before { width: calc(15 * var(--p)); height: calc(15 * var(--p)); }
+.ag__rep:focus-visible { outline: none; }
+
+/* ---------- "Sposta a domani" (freccia contro un muretto): compare al passaggio del mouse, solo sui promemoria non fatti ---------- */
+.ag__mv, .ag__when {
+  flex: none;
+  position: relative;
+  width: calc(20 * var(--p));
+  height: calc(26 * var(--p));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(var(--t-text-rgb), 0.78);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+.ag__mv svg, .ag__when svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(20 * var(--p)); height: calc(20 * var(--p)); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ag__door--side .ag__mv, .ag__door--side .ag__when { width: calc(15 * var(--p)); height: calc(19.5 * var(--p)); }
+.ag__door--side .ag__mv svg, .ag__door--side .ag__when svg { width: calc(15 * var(--p)); height: calc(15 * var(--p)); }
+.ag__it:hover .ag__mv, .ag__mv:focus-visible, .ag__it:hover .ag__when, .ag__when:focus-visible { opacity: 1; }
+.ag__mv:hover, .ag__when:hover { color: var(--t-bright); }
+/* con il dito (touch.js) i tasti del promemoria si vedono sempre */
+.ag.is-finger .ag__it .ag__mv, .ag.is-finger .ag__it .ag__rep, .ag.is-finger .ag__it .ag__del, .ag.is-finger .ag__it .ag__when { opacity: 1; }
+/* accesa: piena e con l'alone (sul pulsante, perché la maschera taglierebbe quello messo sulle frecce) */
+.ag__rep.is-on::before { background: var(--t-bright); }
+.ag__rep.is-on { filter: drop-shadow(0 0 calc(5 * var(--p)) rgba(var(--t-halo-rgb), 0.9)); }
+
+/* cornici, rombi e rotoli di questi stili sporgono dalle ante: si rientra di altrettanto, così ciò che si vede sta tra 180 e 820 */
+.ag__stage[data-aspect="tfs"] { top: calc(180 * var(--v) + 3.4 * var(--p)); bottom: calc(130 * var(--v) + 3.4 * var(--p)); }
+.ag__stage[data-aspect="niarh"],
+.ag__stage[data-aspect="storie"],
+.ag__stage[data-aspect="parch"] { top: calc(180 * var(--v) + 8 * var(--p)); bottom: calc(130 * var(--v) + 8 * var(--p)); }
+
+/* ---------- Correggere orario e fase ---------- */
+.ag__tm[data-tm] { cursor: pointer; }
+.ag__tm[data-tm]:hover, .ag__tm[data-tm]:focus-visible { outline: none; box-shadow: 0 2px 0 var(--t-light); }
+.ag__tmin {
+  flex: none;
+  align-self: flex-start;
+  width: calc(95 * var(--p));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--t-light);
+  border-radius: 0;
+  background: transparent;
+  outline: none;
+  color: var(--t-light);
+  color-scheme: var(--ag-cs);
+  font-family: "EB Garamond", var(--serif);
+  font-size: calc(15 * var(--p));
+}
+.ag__door--side .ag__tmin { width: calc(75 * var(--p)); font-size: calc(10 * var(--p)); }
+.ag__pick { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(10 * var(--p)); margin: 0; padding: calc(5 * var(--p)) 0 calc(10 * var(--p)); list-style: none; }
+.ag__pick button {
+  padding: calc(5 * var(--p)) calc(15 * var(--p));
+  border: 2px solid rgba(var(--t-main-rgb), 0.45);
+  border-radius: var(--ag-chk-radius);
+  background: transparent;
+  color: rgba(var(--t-text-rgb), 0.78);
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  font-size: calc(15 * var(--p));
+  cursor: pointer;
+}
+.ag__pick button:hover, .ag__pick button:focus-visible { border-color: var(--t-bright); color: var(--t-bright); }
+.ag__pick button[aria-pressed="true"] { border-color: var(--t-bright); color: var(--t-bright); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.6); }
+.ag__it.is-moved { animation: ag-moved 1.2s ease-out; }
+@keyframes ag-moved { from { background: rgba(var(--t-halo-rgb), 0.35); } to { background: transparent; } }

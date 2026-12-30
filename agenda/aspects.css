@@ -1,0 +1,232 @@
+/* Agenda: le tre ante e i loro aspetti (stili). */
+
+/* ---------- Le tre ante: ieri, oggi, domani ----------
+   Compare dopo il click, quando il foglio di oggi si è strappato. Larghezza 1000 px a 1920 (ante laterali 300, centrale 360).
+   L'anta di mezzo è sempre oggi; quelle laterali partono da ieri e domani e si allontanano con le frecce.
+   In alto e in basso è ancorato come Racconti brevi: i rombi in alto sporgono di 10 px e restano a 50 px dal lettore musicale
+   (che finisce a 130 px), la nota in fondo finisce a 50 px dai pulsanti in basso (che cominciano a 1000 su 1080).
+   Le distanze verticali usano --v (vw), così non cambiano con l'altezza della finestra; il resto scala con --p. */
+.ag {
+  --p: min(0.0520833vw, calc(var(--stage-h) / 1080)); /* 1 px a 1920x1080 */
+  --v: 0.0520833vw;                   /* 1 px a 1920, solo in larghezza */
+}
+
+/* Colore di base: bianco puro (body data-theme="pure"). Gli "aspetti" (data-aspect sull'anta, scelti col pallino a sinistra) cambiano
+   colori e forma ma mai i font; script.js sceglie anche il colore di tutta la pagina (lettore, pallini, barra) con data-theme sul body.
+   Qui sotto le variabili che gli aspetti ridefiniscono; i valori di base sono quelli del bianco con le cornici decorate. */
+.ag__stage {
+  --ag-ink-rgb: 255, 255, 255;          /* testo dei promemoria */
+  --ag-ink-strong: #ffffff;             /* testo che si scrive */
+  --ag-cut: #07070c;                    /* fondo dell'ornamento in alto e dei pulsanti sul bordo */
+  --ag-pbg: linear-gradient(180deg, rgba(var(--t-main-rgb), 0.075), rgba(var(--t-main-rgb), 0.02) 38%, rgba(0, 0, 0, 0.28));
+  --ag-glow-in: inset 0 0 calc(40 * var(--p)) rgba(var(--t-glow-rgb), 0.04);
+  --ag-glow-strong: inset 0 0 calc(60 * var(--p)) rgba(var(--t-glow-rgb), 0.07), 0 0 calc(50 * var(--p)) rgba(var(--t-glow-rgb), 0.12);
+  --ag-ts: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.55), 0 0 calc(20 * var(--p)) rgba(var(--t-glow-rgb), 0.25);
+  --ag-ts-s: 0 0 calc(5 * var(--p)) rgba(var(--t-halo-rgb), 0.3);
+  --ag-radius: 0px;
+  --ag-gem: block;                      /* rombi sugli angoli */
+  --ag-inner: block;                    /* filetto interno */
+  --ag-orn: flex;                       /* ornamento in alto */
+  --ag-sepdot: block;                   /* rombo sul filetto */
+  --ag-chk-rot: rotate(45deg);          /* casella: rombo o quadrato */
+  --ag-chk-radius: 0px;
+  --ag-chk-inset: 12%;
+  --ag-btn-clip: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  --ag-btn-radius: 0px;
+  --ag-cs: dark;
+}
+
+/* Ni'Arh: bronzo (il colore lo dà body data-theme="bronze") */
+.ag__stage[data-aspect="niarh"] {
+  --ag-ink-rgb: 232, 223, 196;
+  --ag-ink-strong: #f3ead0;
+}
+
+/* Storie (Storie senza cornice): avorio (body data-theme="white") e una cornice che si apre con le virgolette in alto a sinistra e si
+   chiude in basso a destra. Niente rombi, filetto interno e ornamento; caselle e pulsanti tondi */
+.ag__stage[data-aspect="storie"] {
+  --ag-ink-rgb: 234, 226, 206;
+  --ag-ink-strong: #f8f2e2;
+  --ag-radius: 0px;
+  --ag-gem: none;
+  --ag-inner: none;
+  --ag-orn: none;
+  --ag-sepdot: none;
+  --ag-chk-rot: none;
+  --ag-chk-radius: 50%;
+  --ag-chk-inset: 0%;
+  --ag-btn-clip: none;
+  --ag-btn-radius: 50%;
+}
+.ag__stage[data-aspect="storie"] .ag__door { border-width: 0; } /* la cornice la disegna ::before: così nella fessura delle virgolette non resta un segno scuro */
+.ag__stage[data-aspect="storie"] .ag__door::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(var(--t-main-rgb), 0.6);
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000, #000) calc(60 * var(--p)) 0 / calc(100% - calc(60 * var(--p))) calc(30 * var(--p)) no-repeat, linear-gradient(#000, #000) 0 calc(30 * var(--p)) / 100% calc(100% - calc(60 * var(--p))) no-repeat, linear-gradient(#000, #000) 0 100% / calc(100% - calc(60 * var(--p))) calc(30 * var(--p)) no-repeat;
+  mask: linear-gradient(#000, #000) calc(60 * var(--p)) 0 / calc(100% - calc(60 * var(--p))) calc(30 * var(--p)) no-repeat, linear-gradient(#000, #000) 0 calc(30 * var(--p)) / 100% calc(100% - calc(60 * var(--p))) no-repeat, linear-gradient(#000, #000) 0 100% / calc(100% - calc(60 * var(--p))) calc(30 * var(--p)) no-repeat;
+}
+.ag__stage[data-aspect="storie"] .ag__door::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: calc(-15 * var(--p));
+  background: rgb(var(--t-bright-rgb));
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 737'%3E%3Cpath d='M329 0Q351 0 369 13Q387 26 387 46Q387 54 383 64Q379 73 371 83Q302 164 270 229Q237 294 228 340Q219 387 221 413Q221 418 240 424Q259 429 284 442Q308 454 326 478Q345 502 345 544Q345 649 296 693Q248 737 168 737Q104 737 52 684Q0 632 0 537Q0 441 24 364Q49 286 90 223Q132 160 184 108Q237 57 293 12Q308 0 329 0ZM810 0Q832 0 850 13Q868 26 868 46Q868 54 864 64Q860 73 852 83Q783 164 750 229Q718 294 709 340Q700 387 702 413Q702 418 721 424Q740 429 764 442Q789 454 808 478Q826 502 826 544Q826 649 778 693Q729 737 649 737Q585 737 533 684Q481 632 481 537Q481 441 506 364Q530 286 572 223Q613 160 666 108Q718 57 774 12Q789 0 810 0Z'/%3E%3C/svg%3E") left calc(10 * var(--p)) top calc(5 * var(--p)) / calc(35 * var(--p)) calc(25 * var(--p)) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 737'%3E%3Cpath d='M58 737Q36 737 18 724Q0 711 0 691Q0 683 4 674Q8 664 16 654Q85 572 118 508Q150 443 159 396Q168 350 166 324Q166 319 147 314Q128 308 104 296Q79 283 60 259Q42 235 42 193Q42 88 90 44Q139 0 219 0Q284 0 336 52Q387 105 387 200Q387 296 362 374Q338 451 296 514Q255 577 202 628Q150 680 94 725Q79 737 58 737ZM539 737Q517 737 499 724Q481 711 481 691Q481 683 485 674Q489 664 497 654Q566 572 598 508Q631 443 640 396Q649 350 647 324Q647 319 628 314Q609 308 584 296Q560 283 542 259Q523 235 523 193Q523 88 572 44Q620 0 700 0Q765 0 816 52Q868 105 868 200Q868 296 844 374Q819 451 778 514Q736 577 684 628Q631 680 575 725Q560 737 539 737Z'/%3E%3C/svg%3E") right calc(5 * var(--p)) bottom 0 / calc(35 * var(--p)) calc(25 * var(--p)) no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 737'%3E%3Cpath d='M329 0Q351 0 369 13Q387 26 387 46Q387 54 383 64Q379 73 371 83Q302 164 270 229Q237 294 228 340Q219 387 221 413Q221 418 240 424Q259 429 284 442Q308 454 326 478Q345 502 345 544Q345 649 296 693Q248 737 168 737Q104 737 52 684Q0 632 0 537Q0 441 24 364Q49 286 90 223Q132 160 184 108Q237 57 293 12Q308 0 329 0ZM810 0Q832 0 850 13Q868 26 868 46Q868 54 864 64Q860 73 852 83Q783 164 750 229Q718 294 709 340Q700 387 702 413Q702 418 721 424Q740 429 764 442Q789 454 808 478Q826 502 826 544Q826 649 778 693Q729 737 649 737Q585 737 533 684Q481 632 481 537Q481 441 506 364Q530 286 572 223Q613 160 666 108Q718 57 774 12Q789 0 810 0Z'/%3E%3C/svg%3E") left calc(10 * var(--p)) top calc(5 * var(--p)) / calc(35 * var(--p)) calc(25 * var(--p)) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 868 737'%3E%3Cpath d='M58 737Q36 737 18 724Q0 711 0 691Q0 683 4 674Q8 664 16 654Q85 572 118 508Q150 443 159 396Q168 350 166 324Q166 319 147 314Q128 308 104 296Q79 283 60 259Q42 235 42 193Q42 88 90 44Q139 0 219 0Q284 0 336 52Q387 105 387 200Q387 296 362 374Q338 451 296 514Q255 577 202 628Q150 680 94 725Q79 737 58 737ZM539 737Q517 737 499 724Q481 711 481 691Q481 683 485 674Q489 664 497 654Q566 572 598 508Q631 443 640 396Q649 350 647 324Q647 319 628 314Q609 308 584 296Q560 283 542 259Q523 235 523 193Q523 88 572 44Q620 0 700 0Q765 0 816 52Q868 105 868 200Q868 296 844 374Q819 451 778 514Q736 577 684 628Q631 680 575 725Q560 737 539 737Z'/%3E%3C/svg%3E") right calc(5 * var(--p)) bottom 0 / calc(35 * var(--p)) calc(25 * var(--p)) no-repeat;
+}
+
+/* The Forgotten Shelf: oro, come la home (body senza data-theme). Niente rombi: agli angoli la stessa cornice ad arabesco dei pulsanti della home */
+.ag__stage[data-aspect="tfs"] {
+  --ag-ink-rgb: 232, 223, 196;
+  --ag-ink-strong: #f3ead0;
+  --ag-gem: none;
+  --ag-orn: none;
+  --ag-sepdot: none;
+}
+.ag__stage[data-aspect="tfs"] .ag__door::after {
+  content: "";
+  position: absolute;
+  font-size: calc(20 * var(--p));
+  inset: calc(-1.1em - 1px);
+  color: rgba(var(--t-main-rgb), 0.95);
+  background: currentColor;
+  filter: drop-shadow(0 0 0.25em rgba(var(--t-glow-rgb), 0.5));
+  pointer-events: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 0) scale(-1 1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(0 36) scale(1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 36) scale(-1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 0) scale(-1 1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(0 36) scale(1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cg transform='translate(36 36) scale(-1 -1)'%3E%3Cpath d='M4 27V13Q4 4 13 4H27' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M9 21V17Q9 9 17 9H21' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M4 0L8 4L4 8L0 4Z' fill='%23000'/%3E%3Ccircle cx='4' cy='31' r='1.4' fill='%23000'/%3E%3Ccircle cx='31' cy='4' r='1.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-size: 2.0833em 2.0833em;
+  mask-size: 2.0833em 2.0833em;
+  -webkit-mask-position: left 0.8685em top 0.8685em, right 0.8685em top 0.8685em, left 0.8685em bottom 0.8685em, right 0.8685em bottom 0.8685em;
+  mask-position: left 0.8685em top 0.8685em, right 0.8685em top 0.8685em, left 0.8685em bottom 0.8685em, right 0.8685em bottom 0.8685em;
+}
+
+/* Pergamena: ante di carta chiara con fibre e macchie, bordi bruciati e due rotoli, in alto e in basso, al posto di rombi e filetti. Inchiostro marrone. Il colore della pagina intorno resta un beige chiaro (body data-theme="parchment") */
+.ag__stage[data-aspect="parch"] {
+  --t-main-rgb: 112, 78, 42;
+  --t-text-rgb: 52, 32, 12;
+  --t-light-rgb: 150, 100, 48;
+  --t-bright-rgb: 58, 34, 12;
+  --t-glow-rgb: 150, 100, 48;
+  --t-halo-rgb: 150, 100, 48;
+  --t-main: rgb(var(--t-main-rgb));
+  --t-text: rgb(var(--t-text-rgb));
+  --t-light: rgb(var(--t-light-rgb));
+  --t-bright: rgb(var(--t-bright-rgb));
+  --t-glow: rgb(var(--t-glow-rgb));
+  --t-halo: rgb(var(--t-halo-rgb));
+  --t-edge: rgb(var(--t-main-rgb));
+  --ag-ink-rgb: 36, 20, 6;
+  --ag-ink-strong: #1c1005;
+  --ag-cut: #ead9b6;
+  --ag-pbg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .28 0 0 0 0 .1 .5 0 0 0 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .36 0 0 0 0 .14 .9 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"), radial-gradient(ellipse at 50% 40%, #f6ecd0, #eddcb6 65%, #dcc28f);
+  --ag-glow-in: inset 0 0 calc(30 * var(--p)) rgba(110, 70, 25, 0.28), inset 0 0 calc(8 * var(--p)) rgba(90, 55, 20, 0.25);
+  --ag-glow-strong: inset 0 0 calc(30 * var(--p)) rgba(110, 70, 25, 0.28), inset 0 0 calc(8 * var(--p)) rgba(90, 55, 20, 0.25), 0 calc(5 * var(--p)) calc(30 * var(--p)) rgba(0, 0, 0, 0.55);
+  --ag-radius: calc(5 * var(--p));
+  --ag-gem: none;
+  --ag-orn: none;
+  --ag-sepdot: none;
+  --ag-chk-rot: none;
+  --ag-chk-radius: calc(5 * var(--p));
+  --ag-chk-inset: 0%;
+  --ag-btn-clip: none;
+  --ag-btn-radius: 50%;
+  --ag-ts: none;
+  --ag-ts-s: none;
+  --ag-cs: light;
+}
+.ag__stage[data-aspect="parch"] ~ .ag__note { --ag-note-rgb: 205, 184, 146; }
+
+/* Default: bianco, bordi sottili e angoli morbidi, niente ornamenti (è il vecchio "minimale") */
+.ag__stage[data-aspect="base"] {
+  --ag-pbg: linear-gradient(180deg, rgba(var(--t-main-rgb), 0.05), rgba(0, 0, 0, 0.25));
+  --ag-glow-in: none;
+  --ag-glow-strong: 0 0 calc(40 * var(--p)) rgba(var(--t-glow-rgb), 0.1);
+  --ag-ts: none;
+  --ag-ts-s: none;
+  --ag-radius: calc(15 * var(--p));
+  --ag-gem: none;
+  --ag-inner: none;
+  --ag-orn: none;
+  --ag-sepdot: none;
+  --ag-chk-rot: none;
+  --ag-chk-radius: calc(5 * var(--p));
+  --ag-chk-inset: 0%;
+  --ag-btn-clip: none;
+  --ag-btn-radius: 50%;
+}
+
+/* i due rotoli della pergamena (usano gli stessi pseudo-elementi del filetto interno) */
+.ag__stage[data-aspect="parch"] .ag__door::before,
+.ag__stage[data-aspect="parch"] .ag__door::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: auto;
+  left: calc(-10 * var(--p));
+  right: calc(-10 * var(--p));
+  height: calc(20 * var(--p));
+  border: 0;
+  border-radius: calc(10 * var(--p));
+  background: linear-gradient(180deg, #8c6a36 0%, #c9aa6e 18%, #f1e3bf 42%, #e2cd9c 60%, #b99557 85%, #7d5b2b 100%);
+  box-shadow: 0 calc(3 * var(--p)) calc(8 * var(--p)) rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.ag__stage[data-aspect="parch"] .ag__door::before { top: calc(-10 * var(--p)); }
+.ag__stage[data-aspect="parch"] .ag__door::after { bottom: calc(-10 * var(--p)); }
+.ag__stage[data-aspect="parch"] .ag__door { border-color: rgba(112, 78, 42, 0.3); opacity: 1; }
+
+body[data-theme="parchment"] {
+  --t-main-rgb: 214, 190, 140;
+  --t-text-rgb: 214, 190, 140;
+  --t-light-rgb: 232, 210, 160;
+  --t-bright-rgb: 245, 230, 190;
+  --t-glow-rgb: 230, 200, 140;
+  --t-halo-rgb: 230, 200, 140;
+  --t-soft: #ecd9a8;
+  --t-dim: #b8a578;
+  --t-menu: #dcc690;
+  --t-edge-a: 1;
+}
+
+.ag {
+  --ag-cols: grid-template-columns 0.35s ease;         /* le ante che si allargano e si stringono */
+  --ag-zoom-ms: 500ms;                               /* durata dello zoom in e dello zoom out dell'agenda: mezzo secondo ciascuno */
+  --ag-zoom-ease: cubic-bezier(0.65, 0, 0.35, 1);    /* parte piano, corre al centro, rallenta alla fine */
+}
+
+.ag__stage {
+  position: absolute;
+  left: 50%;
+  top: calc(180 * var(--v)); /* 50 px sotto il lettore (che finisce a 130), come i 50 px tra la nota e i pallini in basso */
+  bottom: calc(130 * var(--v));
+  width: calc(1020 * var(--p));
+  z-index: 0; /* valore esplicito: così nel ritorno piccolo si può far scattare z-index solo a fine animazione (vedi .is-zoomed) */
+  transform: translateX(-50%) translateY(0px) scale(1);
+  transform-origin: 50% 50%; /* sempre lo stesso punto (centro delle ante), altrimenti allo zoom out salterebbe */
+  display: grid;
+  grid-template-columns: calc(200 * var(--p)) calc(590 * var(--p)) calc(200 * var(--p)); /* oggi largo, i lati stretti (doors.css) */
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: calc(15 * var(--p));
+  align-items: center;
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  color: rgba(var(--t-text-rgb), 1);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s linear var(--fade-ms, 1000ms);
+}
+
+/* compare quando il foglio di oggi è quasi caduto */
+.ag.is-entered .ag__stage {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade-ms, 1000ms) ease 1s;
+}
+

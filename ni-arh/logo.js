@@ -24,8 +24,9 @@ function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
 function loadMask(src, done) {
   var im = new Image();
-  im.onload = function () { done(im); };
-  im.onerror = function () { done(null); }; // senza maschera il logo si vede lo stesso, solo senza la luce che scorre
+  var arrived = window.TFS_LOAD ? window.TFS_LOAD.hold() : function () {};
+  im.onload = function () { arrived(); done(im); };
+  im.onerror = function () { arrived(); done(null); }; // senza maschera il logo si vede lo stesso, solo senza la luce che scorre
   im.src = src;
 }
 
@@ -41,10 +42,11 @@ if (!window.TFS_DEVICE.isMobile) loadMask("needle-glow-far.png", function (im) {
    disegnate sui livelli (mai lette pixel per pixel), quindi non serve il CORS. */
 function loadFromBucket(name, done) {
   var i = 0;
+  var arrived = window.TFS_LOAD ? window.TFS_LOAD.hold() : function () {};
   (function next() {
-    if (i >= LOGO.folders.length) { done(null); return; }
+    if (i >= LOGO.folders.length) { arrived(); done(null); return; }
     var im = new Image();
-    im.onload = function () { done(im); };
+    im.onload = function () { arrived(); done(im); };
     im.onerror = next;
     im.src = window.TFS_MEDIA(LOGO.folders[i++] + name);
   })();

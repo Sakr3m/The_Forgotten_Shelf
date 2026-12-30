@@ -1,6 +1,7 @@
 /* Testi in spagnolo (Spagna) (stesse chiavi di en-US.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["es"] = {
+  "load.label": "Cargando",
   "lang.label": "Idioma",
   "coffee.label": "Coffee",
   "footer.wip": "En construcción",

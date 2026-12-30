@@ -65,9 +65,15 @@
       });
     });
   });
+  // Giapponese, cinese e coreano: l'intro aspetta solo quello della lingua in uso, gli altri contano nella barretta
+  var lang = window.TFS_WORK && window.TFS_WORK.lang;
+  try { lang = lang || window.localStorage.getItem("tfs.lang"); } catch (e) { /* niente memoria */ }
+  var own = { ja: "JP", "zh-CN": "SC", "zh-TW": "TC", ko: "KR" }[lang];
+  var later = [];
   ["JP", "SC", "TC", "KR"].forEach(function (id) {
-    loads.push(document.fonts.load('700 20px "TFS Serif ' + id + '"', "\u56fd"));
+    (id === own ? loads : later).push(document.fonts.load('700 20px "TFS Serif ' + id + '"', "\u56fd"));
   });
+  if (window.TFS_LOAD) loads.concat(later).forEach(window.TFS_LOAD.add);
 
   var done = Promise.all(loads).catch(function () {});
   var timeout = new Promise(function (resolve) {
@@ -75,13 +81,11 @@
   });
   Promise.race([done, timeout]).then(reveal);
 
-  // Almendra (la storia scritta di Ni'Arh) non serve alla prima schermata: si scarica in sottofondo, senza far aspettare la pagina,
-  // e di solito è già pronta quando si sceglie la modalità di gioco
+  // Almendra (la storia scritta di Ni'Arh) non serve alla prima schermata: l'intro non la aspetta, ma conta nella barretta
   if (document.querySelector("[data-font-almendra]")) {
-    window.addEventListener("load", function () {
-      ["A", "\u0142"].forEach(function (sample) {
-        document.fonts.load('400 25px "Almendra"', sample).catch(function () {});
-      });
+    ["A", "\u0142"].forEach(function (sample) {
+      var almendra = document.fonts.load('400 25px "Almendra"', sample).catch(function () {});
+      if (window.TFS_LOAD) window.TFS_LOAD.add(almendra);
     });
   }
 })();

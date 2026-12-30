@@ -1,6 +1,7 @@
 /* Testi in giapponese (stesse chiavi di en-US.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["ja"] = {
+  "load.label": "読み込み中",
   "lang.label": "言語",
   "coffee.label": "Coffee",
   "footer.wip": "制作中",

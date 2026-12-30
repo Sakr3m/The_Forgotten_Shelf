@@ -1,6 +1,7 @@
 /* Testi in russo (stesse chiavi di en-US.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["ru"] = {
+  "load.label": "Загрузка",
   "lang.label": "Язык",
   "coffee.label": "Coffee",
   "footer.wip": "В разработке",

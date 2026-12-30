@@ -1,6 +1,7 @@
 /* Testi in turco (stesse chiavi di en-US.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["tr"] = {
+  "load.label": "Yükleniyor",
   "lang.label": "Dil",
   "coffee.label": "Coffee",
   "footer.wip": "Çalışmalar sürüyor",

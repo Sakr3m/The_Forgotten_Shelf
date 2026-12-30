@@ -57,11 +57,58 @@ window.TFS_I18N = {
   window.TFS_I18N.languages.forEach(function (l) { l.flag = base + l.flag; });
 })();
 
-// Carica i testi di tutte le lingue subito dopo questo file e prima degli script successivi (che li usano appena partono).
+// Si scarica solo la lingua in uso (più quella di riserva: en-GB si appoggia a en-US, es-419 a es); le altre quando si
+// scelgono. Subito dopo questo file e prima degli script successivi, che usano i testi appena partono.
 // La versione (?v=...) è quella scritta nell'HTML per i18n.js: cambiando quella si aggiornano anche le lingue.
 (function () {
+  var I18N = window.TFS_I18N;
   var src = document.currentScript.getAttribute("src");
-  document.write(window.TFS_I18N.languages.map(function (l) {
-    return '<script src="' + src.replace("i18n.js", "i18n/" + l.code + ".js") + '"><\/script>';
+
+  function find(code) {
+    return I18N.languages.filter(function (l) { return l.code === code; })[0];
+  }
+  function url(code) { return src.replace("i18n.js", "i18n/" + code + ".js"); }
+  function chain(code) { // la lingua e le sue riserve
+    var out = [];
+    while (code) { out.push(code); code = find(code).fallback; }
+    return out;
+  }
+
+  // Link di benvenuto (?ciao, js/welcome.js): a chi non ha mai scelto, la lingua del suo dispositivo (senza salvarla)
+  function deviceLang() {
+    if (!/[?&]ciao(&|=|$)/.test(window.location.search)) return null;
+    var want = (navigator.language || "").toLowerCase();
+    if (/^zh\b.*(tw|hk|mo|hant)/.test(want)) return "zh-TW";
+    if (/^es-(?!es)/.test(want)) return "es-419";
+    var found = I18N.languages.filter(function (l) { return l.code.toLowerCase() === want; })[0] ||
+      I18N.languages.filter(function (l) { return l.code.split("-")[0] === want.split("-")[0]; })[0];
+    return found ? found.code : null;
+  }
+
+  var saved = null;
+  try { saved = window.localStorage.getItem("tfs.lang"); } catch (e) { /* niente memoria */ }
+  // Le pagine di una singola opera in una lingua precisa (tools/build-seo.js) partono da quella
+  var work = window.TFS_WORK || {};
+  I18N.initial = work.lang || (find(saved) && saved) || deviceLang() || I18N.defaultLang;
+
+  // Scarica una lingua non ancora presente, poi done(true); done(false) se non arriva
+  I18N.load = function (code, done) {
+    var missing = chain(code).filter(function (c) { return !I18N.strings[c]; });
+    var left = missing.length;
+    var ok = true;
+    if (!left) return done(true);
+    missing.forEach(function (c) {
+      var script = document.createElement("script");
+      script.src = url(c);
+      script.onload = script.onerror = function (e) {
+        if (e.type === "error") { ok = false; script.remove(); }
+        if (--left === 0) done(ok);
+      };
+      document.head.appendChild(script);
+    });
+  };
+
+  document.write(chain(I18N.initial).map(function (c) {
+    return '<script src="' + url(c) + '"><\/script>';
   }).join(""));
 })();

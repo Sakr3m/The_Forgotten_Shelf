@@ -1,6 +1,7 @@
 /* Testi in inglese americano: è la lingua di riferimento, le altre hanno le stesse chiavi. L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["en-US"] = {
+  "load.label": "Loading",
   "lang.label": "Language",
   "coffee.label": "Coffee",
   "footer.wip": "Work in progress",

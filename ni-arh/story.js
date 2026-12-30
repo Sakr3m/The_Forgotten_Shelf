@@ -50,6 +50,9 @@ function load(panel) {
   return cache[panel.image];
 }
 
+// La prima immagine della storia si scarica già con la pagina (conta nella barretta di caricamento, js/preload.js)
+if (window.TFS_LOAD && !window.TFS_DEVICE.isMobile && STORY[0].image) window.TFS_LOAD.add(load(STORY[0]));
+
 // Mette l'immagine nel riquadro, ancora trasparente; done() quando si può far comparire
 var frameEl = document.querySelector(".ng__frame");
 function place(url, done) {

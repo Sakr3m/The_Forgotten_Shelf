@@ -54,11 +54,6 @@
     } catch (e) { /* ignora */ }
   }
 
-  function loadSaved() {
-    var saved = readStorage(STORAGE_KEY);
-    return isValid(saved) ? saved : null;
-  }
-
   function remembered() {
     try {
       return JSON.parse(readStorage(VARIANTS_KEY)) || {};
@@ -98,20 +93,7 @@
     currentFlag.appendChild(makeFlagBox(findLang(code).flag).firstChild);
   }
 
-  // Le pagine di una singola opera in una lingua precisa (tools/build-seo.js) partono da quella, senza salvarla
-  var work = window.TFS_WORK || {};
-  // Link di benvenuto (?ciao, js/welcome.js): a chi non ha mai scelto, la lingua del suo dispositivo (senza salvarla)
-  function deviceLang() {
-    if (!/[?&]ciao(&|=|$)/.test(window.location.search)) return null;
-    var want = (navigator.language || "").toLowerCase();
-    if (/^zh\b.*(tw|hk|mo|hant)/.test(want)) return "zh-TW";
-    if (/^es-(?!es)/.test(want)) return "es-419";
-    var found = I18N.languages.filter(function (l) { return l.code.toLowerCase() === want; })[0] ||
-      I18N.languages.filter(function (l) { return l.code.split("-")[0] === want.split("-")[0]; })[0];
-    return found ? found.code : null;
-  }
-
-  var current = work.lang || loadSaved() || deviceLang() || I18N.defaultLang;
+  var current = I18N.initial; // la sceglie js/i18n.js, che ne scarica i testi
 
   // Pallini delle varianti (visibili solo se la lingua attuale ne ha più di una). Compaiono e spariscono in
   // dissolvenza (0,25 s, css/lang.css); passando da una lingua all'altra, prima esce la vecchia fila e poi entra la nuova.
@@ -247,9 +229,15 @@
     if (returnFocus) button.focus();
   }
 
-  function choose(code) {
-    save(code); // prima si salva: l'elenco usa la variante ricordata per mostrare la bandiera giusta
-    apply(code);
+  var asked = current; // l'ultima scelta: se arrivano in ritardo i testi di una precedente, non contano
+  function choose(code, after) {
+    asked = code;
+    I18N.load(code, function (ok) {
+      if (!ok || asked !== code) return;
+      save(code); // prima si salva: l'elenco usa la variante ricordata per mostrare la bandiera giusta
+      apply(code);
+      if (after) after();
+    });
   }
 
   function chooseGroup(id) {
@@ -298,10 +286,12 @@
   variantsBox.addEventListener("click", function (e) {
     var dot = e.target.closest(".lang__variant");
     if (!dot) return;
-    choose(dot.getAttribute("data-lang"));
-    // il pallino viene ricostruito: la tastiera resta sul pallino scelto
-    var again = variantsBox.querySelector('[data-lang="' + dot.getAttribute("data-lang") + '"]');
-    if (again && document.activeElement === document.body) again.focus();
+    var code = dot.getAttribute("data-lang");
+    choose(code, function () {
+      // il pallino viene ricostruito: la tastiera resta sul pallino scelto
+      var again = variantsBox.querySelector('[data-lang="' + code + '"]');
+      if (again && document.activeElement === document.body) again.focus();
+    });
   });
 
   variantsBox.addEventListener("keydown", function (e) {
