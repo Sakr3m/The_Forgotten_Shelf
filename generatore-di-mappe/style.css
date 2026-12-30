@@ -713,6 +713,8 @@ html:not(.fonts-loading) .mg__r .mg__l {
 .mg__level.mg__level--lead > .mg__solo { grid-column: 1 / -1; justify-self: center; }
 .mg__level.mg__level--lead > :nth-child(2) { margin-top: calc(50 * var(--v)); }
 /* grotte e attrazioni hanno tre file di pallini: la fila delle montagne scende per non toccarle */
+/* il ventaglio delle mura sale fin sotto la barra: il gruppo di strade, ponti e mura sta un poco più in basso */
+#mg-panel #mg-v-links2 > .mg__bwrap, #mg-panel #mg-v-links2 > .mg__cap { position: relative; top: calc(10 * var(--v)); left: 0; }
 #mg-panel #mg-v-nature2 > .mg__bwrap, #mg-panel #mg-v-nature2 > .mg__cap { position: relative; top: calc(50 * var(--v)); left: 0; }
 .mg__level.mg__level--lead > .mg__bwrap:nth-child(3) { grid-column: auto; justify-self: auto; }
 

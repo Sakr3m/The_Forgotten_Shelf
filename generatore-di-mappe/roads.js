@@ -2,7 +2,7 @@
    alla strada quando la si sposta, la si taglia con la gomma o la si salva; senza tipo è il sentiero di sempre. */
 
 (function (M) {
-  var KINDS = ["path", "cobble", "setts", "cart", "trail", "wall", "canyon"];
+  var KINDS = ["path", "cobble", "setts", "cart", "trail", "wall", "canyon", "drywall", "palisade", "greatwall", "ruinwall", "darkwall"];
   M.ROAD_KINDS = KINDS;
   M.roadMark = function (pts, kind) {
     var k = KINDS.indexOf(kind);

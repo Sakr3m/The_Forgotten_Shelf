@@ -2,9 +2,10 @@
    così si spostano, si cancellano con la gomma, si salvano e non finiscono mai in acqua. */
 
 (function (M) {
-  var BARRIERS = { wall: 1, canyon: 1 };
+  // tutti i tipi di mura valgono "wall" per chi deve solo sapere che lì c'è un muro (strade, generatore, ordine di disegno)
+  var BARRIERS = { wall: "wall", drywall: "wall", palisade: "wall", greatwall: "wall", ruinwall: "wall", darkwall: "wall", canyon: "canyon" };
   M.isBarrier = function (kind) { return !!BARRIERS[kind]; };
-  M.barrierOf = function (path) { var k = path[0] && M.ROAD_KINDS[path[0][2]]; return BARRIERS[k] ? k : ""; };
+  M.barrierOf = function (path) { var k = path[0] && M.ROAD_KINDS[path[0][2]]; return BARRIERS[k] || ""; };
 
   // il tracciato a passi fitti e regolari
   function dense(pts, step) {
@@ -41,8 +42,14 @@
     g.lineWidth = width;
     g.stroke();
   }
+  var STONE = { tower: ["#f1e3bd", "#cdb489", "#77603f"], gallery: "#bda47a", roof: "#9a3f2a", roofLit: "#c0603c", roofDark: "#642417", flag: "#a32f24", hole: "#2a1a10",
+    lit: "#dcc79a", mid: "#c2a87c", shade: "#8c7150", top: "#efe0b4", merlon: "#e4d0a0", joint: "70,48,26", shine: "255,240,205", moss: "#6d7e34", base: "rgba(96,76,48,0.55)", ink: "rgba(44,27,14,0.88)" };
+  var DARK = { tower: ["#6d6478", "#3e3648", "#17121e"], gallery: "#4a4154", roof: "#2b1f38", roofLit: "#4c3668", roofDark: "#120b1a", flag: "#6c2a8c", hole: "#ff5a3c",
+    lit: "#5b5266", mid: "#453d50", shade: "#2a2433", top: "#6f667c", merlon: "#554c62", joint: "12,8,18", shine: "190,170,220", moss: "#7a2f8e", base: "rgba(38,28,48,0.6)", ink: "rgba(10,6,14,0.92)", spikes: true };
+
   // una torre tonda delle mura: fusto in muratura, ballatoio e tetto a cono con lo stendardo
-  function turret(g, x, y, painted, ink, flag) {
+  function turret(g, x, y, painted, ink, flag, S) {
+    S = S || STONE;
     var w = painted ? 0.65 : 1.3, i;
     if (painted) {
       g.fillStyle = "rgba(30,20,8,0.3)";
@@ -54,9 +61,9 @@
     var paint = "#ffffff";
     if (painted) {
       paint = g.createLinearGradient(x - 5.4, 0, x + 5.4, 0);
-      paint.addColorStop(0, "#f1e3bd");
-      paint.addColorStop(0.45, "#cdb489");
-      paint.addColorStop(1, "#77603f");
+      paint.addColorStop(0, S.tower[0]);
+      paint.addColorStop(0.45, S.tower[1]);
+      paint.addColorStop(1, S.tower[2]);
     }
     solid(g, body, paint, ink, w);
     if (painted) for (var c = 0; c < 5; c++) {
@@ -64,63 +71,196 @@
       line(g, [[x - 5.1, yy - 0.6], [x, yy + 0.6], [x + 5.1, yy - 0.6]], "rgba(70,48,26,0.5)", 0.35);
       for (i = 0; i < 3; i++) line(g, [[x - 3.4 + i * 3 + (c % 2) * 1.4, yy], [x - 3.4 + i * 3 + (c % 2) * 1.4, yy - 2.6]], "rgba(70,48,26,0.45)", 0.3);
     }
-    solid(g, [[x - 5.9, y - 16], [x - 5.9, y - 19.4], [x + 5.9, y - 19.4], [x + 5.9, y - 16]], painted ? "#bda47a" : "#ffffff", ink, w);
+    solid(g, [[x - 5.9, y - 16], [x - 5.9, y - 19.4], [x + 5.9, y - 19.4], [x + 5.9, y - 16]], painted ? S.gallery : "#ffffff", ink, w);
     if (painted) line(g, [[x - 5.6, y - 19], [x + 5.6, y - 19]], "rgba(255,244,214,0.8)", 0.6);
-    var roof = [[x - 6.6, y - 19.4], [x, y - 30], [x + 6.6, y - 19.4], [x, y - 18.2]];
-    solid(g, roof, painted ? "#9a3f2a" : "#ffffff", ink, w);
+    var tip = S.spikes ? 36 : 30, roof = [[x - 6.6, y - 19.4], [x, y - tip], [x + 6.6, y - 19.4], [x, y - 18.2]];
+    solid(g, roof, painted ? S.roof : "#ffffff", ink, w);
     if (painted) {
-      fill(g, [[x - 6.6, y - 19.4], [x, y - 30], [x - 1.5, y - 18.4]], "#c0603c");
-      fill(g, [[x + 6.6, y - 19.4], [x, y - 30], [x + 2, y - 18.4]], "#642417");
+      fill(g, [[x - 6.6, y - 19.4], [x, y - tip], [x - 1.5, y - 18.4]], S.roofLit);
+      fill(g, [[x + 6.6, y - 19.4], [x, y - tip], [x + 2, y - 18.4]], S.roofDark);
       line(g, [[x - 4.4, y - 22], [x, y - 21.2], [x + 4.4, y - 22]], "rgba(52,20,8,0.55)", 0.4);
       line(g, [[x - 2.3, y - 25.4], [x, y - 25], [x + 2.3, y - 25.4]], "rgba(52,20,8,0.55)", 0.4);
     }
     if (flag) {
-      line(g, [[x, y - 30], [x, y - 35.5]], ink, 0.8);
-      solid(g, [[x, y - 35.5], [x + 6.4, y - 34.4], [x + 4.4, y - 33.2], [x + 6.2, y - 31.8], [x, y - 32.4]], painted ? "#a32f24" : "#ffffff", ink, painted ? 0.35 : 0.9);
+      var up = y - tip;
+      line(g, [[x, up], [x, up - 5.5]], ink, 0.8);
+      solid(g, [[x, up - 5.5], [x + 6.4, up - 4.4], [x + 4.4, up - 3.2], [x + 6.2, up - 1.8], [x, up - 2.4]], painted ? S.flag : "#ffffff", ink, painted ? 0.35 : 0.9);
     }
-    g.fillStyle = painted ? "#2a1a10" : ink;
+    g.fillStyle = painted ? S.hole : ink;
     g.fillRect(x - 0.7, y - 12.4, 1.4, 3.6);
     g.fillRect(x - 0.6, y - 6.4, 1.2, 2.6);
   }
 
-  function wall(g, pts, color, painted) {
-    var p = dense(pts, 4), ink = painted ? "rgba(44,27,14,0.88)" : color, h = 11.5, i;
+  function wall(g, pts, color, painted, S) {
+    S = S || STONE;
+    var p = dense(pts, 4), ink = painted ? S.ink : color, h = 11.5, i;
     var towers = [0, p.length - 1];
     for (i = 15; i < p.length - 9; i += 15) towers.push(i);
     if (painted) {
       line(g, p.map(function (q) { return [q[0] + 6, q[1] + 3.6]; }), "rgba(30,20,8,0.22)", 9);
-      line(g, p, "rgba(96,76,48,0.55)", 6); // il basamento
+      line(g, p, S.base, 6); // il basamento
     }
     var order = [];
     for (i = 1; i < p.length; i++) order.push({ y: (p[i][1] + p[i - 1][1]) / 2, i: i });
     order = order.concat(towers.map(function (t) { return { y: p[t][1] + 1, t: t }; })).sort(function (a, b) { return a.y - b.y; });
     order.forEach(function (o) {
-      if (o.t !== undefined) return turret(g, p[o.t][0], p[o.t][1], painted, ink, o.t === 0 || o.t === p.length - 1);
+      if (o.t !== undefined) return turret(g, p[o.t][0], p[o.t][1], painted, ink, o.t === 0 || o.t === p.length - 1, S);
       var a = p[o.i - 1], b = p[o.i], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
       var lean = dy / len * (dx >= 0 ? 1 : -1);
       var face = [[a[0], a[1]], [b[0], b[1]], [b[0], b[1] - h], [a[0], a[1] - h]];
-      fill(g, face, painted ? (lean > 0.35 ? "#dcc79a" : lean < -0.35 ? "#8c7150" : "#c2a87c") : "#ffffff");
-      line(g, face.concat([face[0]]), painted ? (lean > 0.35 ? "#dcc79a" : lean < -0.35 ? "#8c7150" : "#c2a87c") : "#ffffff", 0.5);
+      fill(g, face, painted ? (lean > 0.35 ? S.lit : lean < -0.35 ? S.shade : S.mid) : "#ffffff");
+      line(g, face.concat([face[0]]), painted ? (lean > 0.35 ? S.lit : lean < -0.35 ? S.shade : S.mid) : "#ffffff", 0.5);
       if (painted) {
         for (var c = 1; c < 4; c++) {
-          line(g, [[a[0], a[1] - h * c / 4], [b[0], b[1] - h * c / 4]], "rgba(70,48,26,0.5)", 0.35);
+          line(g, [[a[0], a[1] - h * c / 4], [b[0], b[1] - h * c / 4]], "rgba(" + S.joint + ",0.5)", 0.35);
           var u = ((o.i + c) % 2) ? 0.3 : 0.75, q = [a[0] + dx * u, a[1] + dy * u - h * (c - 1) / 4];
-          line(g, [q, [q[0], q[1] - h / 4]], "rgba(70,48,26,0.45)", 0.3);
-          if (rnd(o.i, c) < 0.35) fill(g, [[a[0], a[1] - h * (c - 1) / 4], [a[0] + dx * 0.6, a[1] + dy * 0.6 - h * (c - 1) / 4], [a[0] + dx * 0.6, a[1] + dy * 0.6 - h * c / 4], [a[0], a[1] - h * c / 4]], rnd(c, o.i) < 0.5 ? "rgba(255,240,205,0.3)" : "rgba(70,48,26,0.22)");
+          line(g, [q, [q[0], q[1] - h / 4]], "rgba(" + S.joint + ",0.45)", 0.3);
+          if (rnd(o.i, c) < 0.35) fill(g, [[a[0], a[1] - h * (c - 1) / 4], [a[0] + dx * 0.6, a[1] + dy * 0.6 - h * (c - 1) / 4], [a[0] + dx * 0.6, a[1] + dy * 0.6 - h * c / 4], [a[0], a[1] - h * c / 4]], rnd(c, o.i) < 0.5 ? "rgba(" + S.shine + ",0.3)" : "rgba(" + S.joint + ",0.22)");
         }
-        if (rnd(o.i, 9) < 0.25) fill(g, [[a[0], a[1]], [a[0] + 2.6, a[1] - 0.4], [a[0] + 1.4, a[1] - 2.4]], "#6d7e34");
+        if (rnd(o.i, 9) < 0.25) fill(g, [[a[0], a[1]], [a[0] + 2.6, a[1] - 0.4], [a[0] + 1.4, a[1] - 2.4]], S.moss);
       }
       line(g, [a, b], ink, painted ? 0.9 : 1.4);
       // il camminamento di ronda e i merli
       var top = [[a[0], a[1] - h], [b[0], b[1] - h], [b[0], b[1] - h - 2], [a[0], a[1] - h - 2]];
-      fill(g, top, painted ? "#efe0b4" : "#ffffff");
+      fill(g, top, painted ? S.top : "#ffffff");
       line(g, [top[0], top[1]], ink, painted ? 0.6 : 1.2);
       line(g, [top[3], top[2]], ink, painted ? 0.55 : 1.2);
       var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - h - 1.6;
-      solid(g, [[mx - 1.25, my], [mx - 1.25, my - 2.8], [mx + 1.25, my - 2.8], [mx + 1.25, my]], painted ? "#e4d0a0" : "#ffffff", ink, painted ? 0.45 : 1);
-      if (painted) line(g, [[mx - 1, my - 2.5], [mx + 1, my - 2.5]], "rgba(255,248,224,0.85)", 0.5);
+      var tooth = S.spikes ? [[mx - 1.4, my], [mx, my - 5.4], [mx + 1.4, my]] : [[mx - 1.25, my], [mx - 1.25, my - 2.8], [mx + 1.25, my - 2.8], [mx + 1.25, my]];
+      solid(g, tooth, painted ? S.merlon : "#ffffff", ink, painted ? 0.45 : 1);
+      if (painted && !S.spikes) line(g, [[mx - 1, my - 2.5], [mx + 1, my - 2.5]], "rgba(255,248,224,0.85)", 0.5);
     });
   }
+
+  // ombra a terra e tratti messi in ordine di profondità: quello che sta più in basso copre il resto
+  function shade(g, p, width) { line(g, p.map(function (q) { return [q[0] + 4.5, q[1] + 2.8]; }), "rgba(30,20,8,0.22)", width); }
+  function byY(p) { return p.map(function (q, i) { return i; }).sort(function (a, b) { return p[a][1] - p[b][1]; }); }
+
+  // palizzata: tronchi appuntiti uno accanto all'altro, legati da una corda
+  function stake(g, x, y, h, painted, ink, i) {
+    var body = [[x - 1.6, y], [x - 1.5, y - h], [x, y - h - 3.2], [x + 1.5, y - h], [x + 1.6, y]];
+    solid(g, body, painted ? (rnd(i, 3) < 0.5 ? "#8d5f37" : "#7c5030") : "#ffffff", ink, painted ? 0.5 : 1.1);
+    if (!painted) return;
+    fill(g, [[x - 1.3, y - 0.4], [x - 1.2, y - h], [x - 0.3, y - h - 2.2], [x - 0.3, y - 0.4]], "rgba(255,218,160,0.38)");
+    fill(g, [[x - 1.5, y - h], [x, y - h - 3.2], [x + 1.5, y - h], [x, y - h + 0.9]], "#d5ad74");
+    line(g, [[x + 0.5, y - 1], [x + 0.6, y - h * (0.4 + rnd(i, 4) * 0.4)]], "rgba(50,26,10,0.55)", 0.35);
+  }
+  function palisade(g, pts, color, painted) {
+    var p = dense(pts, 2.9), ink = painted ? "rgba(40,22,10,0.9)" : color;
+    if (painted) { shade(g, p, 5); line(g, p, "rgba(104,74,42,0.6)", 4.5); }
+    byY(p).forEach(function (i) {
+      var end = i === 0 || i === p.length - 1, h = (end ? 12.5 : 8.6) + rnd(i, 2) * 1.8;
+      stake(g, p[i][0], p[i][1], h, painted, ink, i);
+      var next = p[i + 1];
+      if (next && painted) {
+        line(g, [[p[i][0], p[i][1] - 5.6], [next[0], next[1] - 5.6]], "rgba(58,36,14,0.9)", 1.3);
+        line(g, [[p[i][0], p[i][1] - 6], [next[0], next[1] - 6]], "rgba(226,190,128,0.8)", 0.45);
+      }
+    });
+  }
+
+  // muretto a secco: pietre tonde una sull'altra, senza calce, con un po' d'erba ai piedi
+  function stone(g, x, y, rx, ry, painted, ink, tone) {
+    var a = [], n = 7, i;
+    for (i = 0; i < n; i++) {
+      var t = i / n * Math.PI * 2, k = 0.82 + rnd(i + x, y) * 0.32;
+      a.push([x + Math.cos(t) * rx * k, y + Math.sin(t) * ry * k]);
+    }
+    solid(g, a, painted ? tone : "#ffffff", ink, painted ? 0.45 : 1);
+    if (painted) fill(g, [a[3], a[4], a[5], a[6], [x, y - ry * 0.2]], "rgba(255,246,222,0.35)");
+  }
+  function drywall(g, pts, color, painted) {
+    var p = dense(pts, 3.4), ink = painted ? "rgba(52,40,26,0.85)" : color;
+    var tones = ["#b9ad96", "#a2957e", "#cbbfa5", "#8f8470"];
+    if (painted) { shade(g, p, 5); line(g, p, "rgba(96,86,52,0.5)", 5); }
+    byY(p).forEach(function (i) {
+      var x = p[i][0], y = p[i][1];
+      stone(g, x, y - 1.6, 2.6, 1.9, painted, ink, tones[Math.floor(rnd(i, 5) * 4)]);
+      stone(g, x + (rnd(i, 6) - 0.5) * 2, y - 4.4, 2.3, 1.7, painted, ink, tones[Math.floor(rnd(i, 7) * 4)]);
+      if (rnd(i, 8) < 0.6) stone(g, x + (rnd(i, 9) - 0.5) * 2, y - 6.6, 1.8, 1.3, painted, ink, tones[Math.floor(rnd(i, 10) * 4)]);
+      if (painted && rnd(i, 11) < 0.35) for (var k = -1; k <= 1; k++) line(g, [[x + 1, y + 0.4], [x + 1 + k * 1.4, y - 2.2]], "#66802f", 0.5);
+    });
+  }
+
+  // grande muraglia: alta, con il camminamento largo fra due file di merli e torri di guardia squadrate
+  function tower(g, x, y, painted, ink) {
+    var w = painted ? 0.6 : 1.3;
+    if (painted) { g.fillStyle = "rgba(30,20,8,0.3)"; g.beginPath(); g.ellipse(x + 6, y + 2, 12, 4, 0, 0, Math.PI * 2); g.fill(); }
+    solid(g, [[x - 8, y], [x - 7.4, y - 23], [x + 3, y - 23], [x + 3, y + 1.5]], painted ? "#d8c496" : "#ffffff", ink, w);
+    solid(g, [[x + 3, y + 1.5], [x + 3, y - 23], [x + 8.4, y - 25.5], [x + 9, y - 2]], painted ? "#8f7452" : "#ffffff", ink, w);
+    if (painted) for (var c = 1; c < 6; c++) line(g, [[x - 7.8, y - c * 3.8], [x + 3, y - c * 3.8 + 0.6], [x + 8.8, y - c * 3.8 - 2]], "rgba(70,48,26,0.45)", 0.35);
+    g.fillStyle = painted ? "#2a1a10" : ink;
+    [-5, -0.8].forEach(function (d) { g.fillRect(x + d, y - 18, 1.8, 4); });
+    g.fillRect(x - 3.4, y - 6, 3.2, 6);
+    solid(g, [[x - 10.5, y - 22.5], [x - 4, y - 31], [x + 6, y - 31], [x + 4.6, y - 22.5]], painted ? "#5d7064" : "#ffffff", ink, w);
+    solid(g, [[x + 4.6, y - 22.5], [x + 6, y - 31], [x + 11.5, y - 26]], painted ? "#384940" : "#ffffff", ink, w);
+    if (painted) {
+      line(g, [[x - 4, y - 31], [x + 6, y - 31]], "rgba(214,232,200,0.85)", 0.9);
+      for (var t = 0; t < 4; t++) line(g, [[x - 2.6 + t * 2.4, y - 30.6], [x - 8 + t * 3.6, y - 22.8]], "rgba(20,34,26,0.45)", 0.4);
+    }
+  }
+  function greatwall(g, pts, color, painted) {
+    var p = dense(pts, 4), ink = painted ? "rgba(44,27,14,0.85)" : color, h = 13, deep = 4.6, i;
+    var towers = [0, p.length - 1];
+    for (i = 24; i < p.length - 14; i += 24) towers.push(i);
+    if (painted) { shade(g, p, 12); line(g, p, "rgba(96,76,48,0.55)", 9); }
+    var order = [];
+    for (i = 1; i < p.length; i++) order.push({ y: (p[i][1] + p[i - 1][1]) / 2, i: i });
+    order = order.concat(towers.map(function (t) { return { y: p[t][1] + 2, t: t }; })).sort(function (a, b) { return a.y - b.y; });
+    function merlon(x, y) { solid(g, [[x - 1.2, y], [x - 1.2, y - 2.6], [x + 1.2, y - 2.6], [x + 1.2, y]], painted ? "#e4d0a0" : "#ffffff", ink, painted ? 0.4 : 0.9); }
+    order.forEach(function (o) {
+      if (o.t !== undefined) return tower(g, p[o.t][0], p[o.t][1], painted, ink);
+      var a = p[o.i - 1], b = p[o.i], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+      var lean = dy / len * (dx >= 0 ? 1 : -1), tone = painted ? (lean > 0.35 ? "#d6c193" : lean < -0.35 ? "#8c7150" : "#bea377") : "#ffffff";
+      var face = [[a[0], a[1]], [b[0], b[1]], [b[0], b[1] - h], [a[0], a[1] - h]];
+      fill(g, face, tone);
+      line(g, face.concat([face[0]]), tone, 0.5);
+      if (painted) for (var c = 1; c < 4; c++) line(g, [[a[0], a[1] - h * c / 4], [b[0], b[1] - h * c / 4]], "rgba(70,48,26,0.45)", 0.35);
+      line(g, [a, b], ink, painted ? 0.9 : 1.4);
+      var top = [[a[0], a[1] - h], [b[0], b[1] - h], [b[0], b[1] - h - deep], [a[0], a[1] - h - deep]];
+      fill(g, top, painted ? "#a99372" : "#ffffff");
+      line(g, top.concat([top[0]]), painted ? "#a99372" : "#ffffff", 0.4);
+      merlon((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - h - deep);
+      line(g, [top[3], top[2]], ink, painted ? 0.55 : 1.1);
+      line(g, [top[0], top[1]], ink, painted ? 0.6 : 1.1);
+      merlon((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - h + 0.6);
+    });
+  }
+
+  // mura in rovina: cime spezzate, brecce, monconi di torre, edera e massi caduti
+  function ruinwall(g, pts, color, painted) {
+    var p = dense(pts, 4), ink = painted ? "rgba(48,34,20,0.85)" : color, i;
+    function top(i) { var u = i / 4, a = Math.floor(u), f = u - a; return 2.5 + (rnd(a, 21) * (1 - f) + rnd(a + 1, 21) * f) * 9 + rnd(i, 22) * 2.4; }
+    function breach(i) { return rnd(Math.floor(i / 4), 23) < 0.2; }
+    if (painted) { shade(g, p, 6); line(g, p, "rgba(96,86,58,0.55)", 6); }
+    var order = [];
+    for (i = 1; i < p.length; i++) order.push(i);
+    order.sort(function (a, b) { return (p[a][1] + p[a - 1][1]) - (p[b][1] + p[b - 1][1]); });
+    order.forEach(function (i) {
+      var a = p[i - 1], b = p[i];
+      if (breach(i)) {
+        rock(g, (a[0] + b[0]) / 2 + (rnd(i, 24) - 0.5) * 6, (a[1] + b[1]) / 2 + rnd(i, 25) * 3, 1.2 + rnd(i, 26) * 1.6, painted ? "#b7a68a" : "#ffffff");
+        return;
+      }
+      var ha = top(i - 1), hb = top(i), dx = b[0] - a[0], dy = b[1] - a[1], lean = dy / (Math.hypot(dx, dy) || 1) * (dx >= 0 ? 1 : -1);
+      var face = [[a[0], a[1]], [b[0], b[1]], [b[0], b[1] - hb], [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - (ha + hb) / 2 - (rnd(i, 27) - 0.5) * 3], [a[0], a[1] - ha]];
+      var tone = painted ? (lean > 0.35 ? "#c9bb9c" : lean < -0.35 ? "#7d7159" : "#aa9c7e") : "#ffffff";
+      fill(g, face, tone);
+      line(g, face.concat([face[0]]), tone, 0.5);
+      if (painted) {
+        for (var c = 1; c < 4; c++) if (c * 3 < Math.min(ha, hb)) line(g, [[a[0], a[1] - c * 3], [b[0], b[1] - c * 3]], "rgba(60,48,28,0.45)", 0.35);
+        if (rnd(i, 28) < 0.3) for (var k = 0; k < 7; k++) dot(g, a[0] + rnd(i + k, 29) * 4, a[1] - rnd(i, 30 + k) * ha, 1 + rnd(k, i) * 0.9, k % 2 ? "#5d7a2e" : "#7f9a3c");
+      }
+      line(g, [face[4], face[3], face[2]], ink, painted ? 0.7 : 1.2);
+      line(g, [a, b], ink, painted ? 0.8 : 1.3);
+      if (breach(i - 1) || i === 1) line(g, [a, face[4]], ink, painted ? 0.7 : 1.2);
+      if (breach(i + 1) || i === p.length - 1) line(g, [b, face[2]], ink, painted ? 0.7 : 1.2);
+      if (rnd(i, 31) < 0.22) rock(g, b[0] + (rnd(i, 32) - 0.5) * 8, b[1] + 2 + rnd(i, 33) * 2, 0.9 + rnd(i, 34) * 1.3, painted ? "#b7a68a" : "#ffffff");
+    });
+  }
+
+  var STYLES = { wall: wall, drywall: drywall, palisade: palisade, greatwall: greatwall, ruinwall: ruinwall,
+    darkwall: function (g, pts, color, painted) { wall(g, pts, color, painted, DARK); }, canyon: canyon };
 
   // il canyon: l'orlo spezzato, le pareti a strati che scendono, il torrente in fondo, le crepe e i massi attorno
   function canyon(g, pts, color, painted) {
@@ -254,20 +394,16 @@
   }
 
   M.drawBarrier = function (g, kind, pts, color, painted) {
-    var k = kind === "wall" ? 1 + (M.widthOf(pts) - 1) * 0.25 : 1; // le mura crescono con la grandezza scelta
-    if (k === 1) return (kind === "wall" ? wall : canyon)(g, pts, color, painted);
+    var draw = STYLES[kind] || wall, k = kind === "canyon" ? 1 : 1 + (M.widthOf(pts) - 1) * 0.25; // le mura crescono con la grandezza scelta
     g.save();
     g.scale(k, k);
-    wall(g, pts.map(function (p) { return [p[0] / k, p[1] / k]; }), color, painted);
+    draw(g, k === 1 ? pts : pts.map(function (p) { return [p[0] / k, p[1] / k]; }), color, painted);
     g.restore();
   };
 
   M.byDepth = function (paths) {
     var rank = { canyon: 0, "": 1, wall: 2 };
     return paths.slice().sort(function (a, b) { return rank[M.barrierOf(a)] - rank[M.barrierOf(b)]; });
-  };
-  M.drawBarrier = function (g, kind, pts, color, painted) {
-    (kind === "wall" ? wall : canyon)(g, pts, color, painted);
   };
 
   // dove una strada attraversa le mura si apre una porta
@@ -276,6 +412,33 @@
     if (!den) return null;
     var t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den, u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den;
     return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? [a[0] + rx * t, a[1] + ry * t] : null;
+  }
+  // il varco nei muri senza arco: la terra battuta passa dall'altra parte
+  function passage(g, painted) { fill(g, [[-4.2, 3], [-3.6, -9.5], [3.6, -9.5], [4.2, 3]], painted ? "#dcc394" : "#ffffff"); }
+  function gate(g, style, painted, color) {
+    var ink = painted ? "rgba(44,27,14,0.85)" : color, dark = painted ? "#2a190e" : color;
+    var arch = [[-3.4, 1], [-3.4, -6], [-2, -8.4], [0, -9.4], [2, -8.4], [3.4, -6], [3.4, 1]];
+    if (style === "palisade") {
+      fill(g, [[-4, 1], [-4, -9], [4, -9], [4, 1]], dark);
+      [-6, -4, 4, 6].forEach(function (x, i) { stake(g, x, 1, 13, painted, ink, i); });
+      solid(g, [[-7, -9.4], [-7, -11.8], [7, -11.8], [7, -9.4]], painted ? "#6f4526" : "#ffffff", ink, painted ? 0.5 : 1.1);
+    } else if (style === "drywall") {
+      passage(g, painted);
+      [-5, 5].forEach(function (x) { [[0, 3], [-3.6, 2.7], [-6.8, 2.3], [-9.4, 1.7]].forEach(function (s) { stone(g, x, s[0], s[1], s[1] * 0.75, painted, ink, "#b9ad96"); }); });
+    } else if (style === "ruinwall") {
+      passage(g, painted);
+      rock(g, -6, 0, 3, painted ? "#b7a68a" : "#ffffff");
+      rock(g, 6, 1, 2.4, painted ? "#aa9c7e" : "#ffffff");
+    } else if (style === "greatwall") {
+      tower(g, -9, 0, painted, ink);
+      tower(g, 9, 0, painted, ink);
+      fill(g, arch, dark);
+    } else {
+      var S = style === "darkwall" ? DARK : STONE;
+      turret(g, -6.5, 0, painted, painted ? S.ink : color, false, S);
+      turret(g, 6.5, 0, painted, painted ? S.ink : color, false, S);
+      fill(g, arch, painted ? (style === "darkwall" ? "#d0402c" : "#2a190e") : color);
+    }
   }
   M.drawGates = function (g, paths, painted, color) {
     var walls = paths.filter(function (p) { return M.barrierOf(p) === "wall"; }), roads = paths.filter(function (p) { return !M.barrierOf(p); });
@@ -290,9 +453,7 @@
           g.save();
           g.translate(q[0], q[1]);
           g.scale(k, k);
-          turret(g, -6.5, 0, painted, painted ? "rgba(44,27,14,0.85)" : color);
-          turret(g, 6.5, 0, painted, painted ? "rgba(44,27,14,0.85)" : color);
-          fill(g, [[-3.4, 1], [-3.4, -6], [-2, -8.4], [0, -9.4], [2, -8.4], [3.4, -6], [3.4, 1]], painted ? "#2a190e" : color);
+          gate(g, M.ROAD_KINDS[w[0][2]], painted, color);
           g.restore();
         }
       });

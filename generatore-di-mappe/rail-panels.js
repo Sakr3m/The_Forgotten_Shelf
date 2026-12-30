@@ -290,11 +290,14 @@
 
   // fiume, strada e ponte: il pallino prende lo strumento e apre le sue versioni
   var links = document.getElementById("mg-links");
-  var lines = ["river", "road", "bridge"].map(function (t) {
+  var lines = ["river", "road", "bridge", "wall"].map(function (t) {
     var head = document.getElementById("mg-link-" + t), wrap = head.parentNode;
     var petals = all(wrap, "button").slice(1);
     if (t === "bridge") petals.forEach(function (b) { // il tipo va segnato prima che il pannello prenda lo strumento
       b.addEventListener("click", function () { E.opts().v_bridge = b.getAttribute("data-kind"); });
+    });
+    if (t === "wall") petals.forEach(function (b) {
+      b.addEventListener("click", function () { E.opts().v_wall = b.getAttribute("data-kind"); });
     });
     if (t !== "road") petals.forEach(function (b) { b.classList.add("mg__petal"); });
     head.addEventListener("click", function () { takeLine(t); });
@@ -307,8 +310,9 @@
       l.head.classList.toggle("is-on", l.tool === tool);
       l.head.setAttribute("aria-pressed", l.tool === tool ? "true" : "false");
     });
-    var fence = document.getElementById("mg-link-wall"); // le mura non hanno versioni: un pallino solo
-    fence.classList.toggle("is-on", tool === "wall");
+    all(lines[3].head.parentNode, "[data-kind]").forEach(function (b) {
+      b.setAttribute("aria-pressed", tool === "wall" && b.getAttribute("data-kind") === E.opts().v_wall ? "true" : "false");
+    });
     links.classList.toggle("is-on", tool === "river" || tool === "road" || tool === "bridge" || tool === "wall");
     all(lines[2].head.parentNode, "[data-kind]").forEach(function (b) {
       b.setAttribute("aria-pressed", tool === "bridge" && b.getAttribute("data-kind") === E.opts().v_bridge ? "true" : "false");

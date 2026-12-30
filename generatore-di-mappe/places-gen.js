@@ -107,7 +107,8 @@
       }
       if (!best) return;
       best.forEach(function (p) { room(p[0], p[1], 20); });
-      M.roadMark(best, "wall");
+      var style = r();
+      M.roadMark(best, style < 0.2 ? "ruinwall" : style < 0.4 ? "palisade" : style < 0.5 ? "drywall" : "wall");
       w.roads.push(best);
     }
   };

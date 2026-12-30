@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "1", textSize: "25", font: F.DEFAULT, biome: "meadow", seaBiome: "w_sea", compass: "1", art: "painted", density: "one", road: "trail", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "hill", lastBuilt: "camp", v_marker: "x", blankFrom: "", lastLink: "river", lastPaint: "ground", lastShape: "land", v_realm: "r1", realmMode: "smart", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "1", textSize: "25", font: F.DEFAULT, biome: "meadow", seaBiome: "w_sea", compass: "1", art: "painted", density: "one", road: "trail", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "hill", lastBuilt: "camp", v_marker: "x", v_wall: "wall", blankFrom: "", lastLink: "river", lastPaint: "ground", lastShape: "land", v_realm: "r1", realmMode: "smart", gen: null };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
   ["shape", "paint", "erase", "realm", "links", "built", "marker", "other"].forEach(function (k) { opts["size_" + k] = "1"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
@@ -1207,7 +1207,7 @@
       if (last && Math.hypot(p.x - last[0], p.y - last[1]) < 4) return;
       raw.push([p.x, p.y]);
       var line = drag.line, soft = M.livePath(raw);
-      if (tool !== "river") M.roadMark(soft, tool === "road" ? opts.road : tool);
+      if (tool !== "river") M.roadMark(soft, roadStyle(tool));
       M.widthMark(soft, WIDTH[opts.size]);
       if (tool !== "river") { layRoad(soft); redraw(); return; }
       line.length = 0;
@@ -1295,6 +1295,7 @@
     if (M.stroking) { M.stroking = false; redraw(); } // quello che si era rimandato durante il tratto si rifà adesso
   }
   // la strada che si sta disegnando: solo i pezzi all'asciutto (water.js), al posto di quelli di prima
+  function roadStyle(tool) { return tool === "road" ? opts.road : tool === "wall" ? opts.v_wall : tool; }
   function lift() {
     var old = drag.pieces || [];
     world.roads = world.roads.filter(function (r) { return old.indexOf(r) < 0; });
@@ -1310,7 +1311,7 @@
     if (drag.tool !== "river") {
       lift();
       var road = M.finishPath(world, drag.raw || [], drag.tool, null);
-      M.roadMark(road, drag.tool === "road" ? opts.road : drag.tool);
+      M.roadMark(road, roadStyle(drag.tool));
       M.widthMark(road, WIDTH[opts.size]);
       layRoad(road);
       if (!drag.pieces.length) {
