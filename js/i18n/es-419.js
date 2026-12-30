@@ -45,6 +45,7 @@ window.TFS_I18N.strings["es-419"] = {
   "info.cmHover": "El nombre aparece solo al pasar el mouse por encima.",
   "mg.namePrompt": "Escribe un nombre y presiona Enter",
   "notice.lead": "A esta estantería todavía le queda mucho por llenar. Con su apoyo puedo dedicarle más tiempo: algunas de las cosas que están a punto de leer llegarán mucho antes, y otras solo podrán llegar gracias a ustedes.",
+  "notice.mobileT": "En celular y iPad",
   "notice.petT": "Su pequeño monstruo",
   "notice.petD": "Para criarlo, cuidarlo y encariñarse con él.",
   "notice.toolsT": "A pedido de ustedes",

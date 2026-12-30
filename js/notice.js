@@ -5,10 +5,10 @@
 (function () {
   // Gruppi e voci: [titolo, descrizione]. Un valore con il punto è una chiave di traduzione, gli altri sono nomi propri.
   var GROUPS = [
-    ["notice.g1", [["notice.homeT", "notice.homeD"], ["Ni'Arh", "notice.niarhD"]]],
+    ["notice.g1", [["notice.homeT", "notice.homeD"], ["Ni'Arh", "notice.niarhD"], ["notice.mobileT", "notice.mobileD"]]],
     ["notice.g2", [["notice.booksT", "notice.booksD"], ["Timeline", "notice.timelineD"], ["notice.animeT", "notice.animeD"]]],
     ["notice.g3", [["notice.rhythmT", "notice.rhythmD"], ["notice.petT", "notice.petD"], ["notice.rpgT", "notice.rpgD"]]],
-    ["notice.g4", [["notice.toolsT", "notice.toolsD"]]],
+    ["notice.g4", [["notice.domainT", "notice.domainD"], ["notice.toolsT", "notice.toolsD"]]],
     ["notice.g5", [["Twitch", "notice.twitchD"], ["menu.gameDiaries", "notice.diaryD"]]],
     ["notice.g6", [["menu.commissions", "notice.bankD"], ["notice.moreT", "notice.moreD"]]]
   ];
