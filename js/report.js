@@ -3,7 +3,7 @@
    obbligatoria, le immagini facoltative. Apertura e chiusura in js/overlay.js, testi report.*, aspetto in css/report.css. */
 
 (function () {
-  var MAX_IMAGES = 4, MAX_SIDE = 1920, MAX_CHARS = 2000;
+  var MAX_IMAGES = 3, MAX_SIDE = 1920, MAX_CHARS = 2000;
   var images = []; // [{ blob, url }]
   var sending = false;
   var els = {};
