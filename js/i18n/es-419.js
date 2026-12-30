@@ -76,6 +76,7 @@ window.TFS_I18N.strings["es-419"] = {
   "ie.apply": "Aplicar",
   "ie.fg": "Color principal",
   "report.label": "Reportes, errores y propuestas",
+  "report.addImages": "Agregar imágenes",
   "info.report": "¿Un problema que reportar o una idea que proponer? Se escribe aquí.",
   "report.lead": "Aquí puedes reportar un problema o un error, o proponer cómo mejorar el sitio o alguna de sus secciones. Cada mensaje se tomará en cuenta lo antes posible.",
 };
