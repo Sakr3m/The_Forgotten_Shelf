@@ -18,7 +18,7 @@
    click lì). In quel caso il tasto play pulsa e la musica riparte al primo click o tasto premuto ovunque. */
 
 (function () {
-  if (window.TFS_DEVICE && window.TFS_DEVICE.isMobile) return; // il sito è solo desktop
+  if (window.TFS_DEVICE && window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone) return; // PC e versione telefono
 
   var root = document.getElementById("music");
   if (!root) return;

@@ -1,4 +1,4 @@
-/* Rilevamento dispositivo: il sito per ora è solo desktop. */
+/* Rilevamento dispositivo: il sito è per PC; la versione telefono arriva una pagina alla volta. */
 
 window.TFS_DEVICE = (function () {
   var ua = navigator.userAgent || "";
@@ -24,10 +24,37 @@ window.TFS_DEVICE = (function () {
 
   var isMobile = mobileUA || iPadOS || phoneAsDesktop || touchOnly;
 
-  // Il CSS usa questa classe per nascondere tutto ciò che non serve nella schermata di errore
+  // Pagine che hanno già la versione telefono (window.TFS_PHONE nel loro HTML). La scelta dipende dallo spazio:
+  // verticale sotto i 600 px = telefono; orizzontale da 1000x600 = versione PC; orizzontale più piccolo = "gira il
+  // dispositivo". I tablet in verticale non hanno ancora la loro versione.
+  var isPhone = false;
+  var isRotate = false;
+  var isTablet = false; // tablet in orizzontale: versione PC, ma si tocca
+  if (isMobile && window.TFS_PHONE) {
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    if (h >= w) isPhone = w < 600;
+    else if (w >= 1000 && h >= 600) { isMobile = false; isTablet = true; }
+    else isRotate = true;
+    // Girando il dispositivo si ricarica la versione giusta. Il telefono già caricato no: in orizzontale mostra
+    // solo l'invito a girarlo (racconti-brevi/phone.css) e tornando dritto si è dov'eri.
+    if (!isPhone) {
+      var portrait = h >= w;
+      window.addEventListener("resize", function () {
+        if ((window.innerHeight >= window.innerWidth) !== portrait) window.location.reload();
+      });
+    }
+  }
+
+  // Il CSS usa queste classi per la schermata di errore e per la versione telefono
   if (isMobile) document.documentElement.classList.add("is-mobile");
+  if (isPhone) document.documentElement.classList.add("is-phone");
+  if (isRotate) document.documentElement.classList.add("is-rotate");
 
   return {
-    isMobile: isMobile
+    isMobile: isMobile,
+    isPhone: isPhone,
+    isRotate: isRotate,
+    isTablet: isTablet
   };
 })();

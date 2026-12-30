@@ -8,7 +8,7 @@
   var errorBox = document.getElementById("device-error");
 
   // Solo desktop: da mobile si mostra l'errore e basta (il testo è tradotto da lang.js)
-  if (window.TFS_DEVICE.isMobile) {
+  if (window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone && !window.TFS_DEVICE.isRotate) {
     page.hidden = true;
     errorBox.hidden = false;
     return;

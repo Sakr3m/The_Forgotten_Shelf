@@ -1,6 +1,11 @@
 /* Inglese britannico (di Londra): qui vanno solo le differenze rispetto all'americano (en-US.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["en-GB"] = {
+  "rb.tap": "Tap to enter",
+  "rb.readBtn": "Read",
+  "rb.rotate": "Rotate your device",
+  "rb.menu": "Menu",
+  "rb.back": "Back",
   "sf.macro": "Many universes, each with its own story.\nSome stay far apart.\nOthers, sooner or later, touch.",
   "sf.soon": "Coming soon",
   "sf.cord": "Pull the light cord",

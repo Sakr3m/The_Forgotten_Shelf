@@ -119,7 +119,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     var main = document.querySelector("main");
-    if (main && !(window.TFS_DEVICE && window.TFS_DEVICE.isMobile)) {
+    if (main && !(window.TFS_DEVICE && window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone)) {
       Object.keys(EXTRA).forEach(function (key) {
         if (!main.classList.contains(key)) return;
         EXTRA[key].forEach(function (path) {
@@ -170,7 +170,7 @@
     if (finished) return;
     if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
     // lingua, pallini e collegamenti restano usabili
-    if (e.target.closest && e.target.closest(".lang, .round-link, a[href]")) return;
+    if (e.target.closest && e.target.closest(".lang, .round-link, .ph-keep, a[href]")) return;
     e.stopImmediatePropagation();
     e.preventDefault();
   }

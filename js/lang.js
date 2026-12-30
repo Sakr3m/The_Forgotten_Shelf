@@ -336,5 +336,7 @@
   // Per i testi creati dopo il caricamento (es. l'elenco dei racconti, che nasce da un file): le pagine chiedono la traduzione qui
   window.TFS_T = function (key) { return translate(current, key); };
 
+  window.TFS_CHOOSE_LANG = function (code) { choose(code); }; // selettore della versione telefono
+
   apply(current);
 })();

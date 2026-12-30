@@ -32,6 +32,7 @@
     window.TFS_BASE = "../../../";
     window.TFS_DIR = "../../";
     window.TFS_WORK = {"id":"newHireDiary","titleKey":"rb.story.newHireDiary","lang":"ja"};
+    window.TFS_PHONE = true; // questa pagina ha la versione telefono (js/device.js)
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
@@ -51,6 +52,7 @@
   <link rel="stylesheet" href="../../../css/steam.css?v=20261231steam">
   <link rel="stylesheet" href="../../../css/listbar.css?v=20261231lbar">
   <link rel="stylesheet" href="../../style.css?v=20261231barra">
+  <link rel="stylesheet" href="../../phone.css?v=20261231telefono">
 </head>
 <body data-shell="game" data-theme="white">
   <script src="../../../js/shell.js?v=20261231social"></script>
@@ -170,22 +172,23 @@
     </div>
   </main>
 
-  <script src="../../../js/preload.js?v=20261231carico"></script>
+  <script src="../../../js/preload.js?v=20261231telefono"></script>
   <script src="../../../js/fonts.js?v=20261231dissolve"></script>
   <script src="../../../js/transition.js?v=20261231invio2"></script>
-  <script src="../../../js/i18n.js?v=20261231carico"></script>
-  <script src="../../../js/lang.js?v=20261231dissolve"></script>
+  <script src="../../../js/i18n.js?v=20261231telefono"></script>
+  <script src="../../../js/lang.js?v=20261231telefono"></script>
   <script src="../../../js/config.js?v=20261231social"></script>
-  <script src="../../../js/device.js?v=20261231invio2"></script>
-  <script src="../../../js/page.js?v=20261231seo"></script>
+  <script src="../../../js/device.js?v=20261231telefono"></script>
+  <script src="../../../js/page.js?v=20261231telefono"></script>
   <script src="../../../js/fan-veil.js?v=20261231biomi"></script>
   <script src="../../../js/round-links.js?v=20261231social"></script>
-  <script src="../../../js/music.js?v=20261231invio2"></script>
+  <script src="../../../js/music.js?v=20261231telefono"></script>
   <script src="../../../js/overlay.js?v=20261231invio2"></script>
   <script src="../../../js/report.js?v=20261231social"></script>
   <script src="../../../js/timeline.js?v=20261231invio2"></script>
   <script src="../../../js/steam.js?v=20261231invio2"></script>
   <script src="../../../js/reading.js?v=20261231social"></script>
+  <script src="../../phone.js?v=20261231telefono"></script>
   <script src="../../end-spacing.js?v=20261231invio2"></script>
   <script src="../../../js/listbar.js?v=20261231lbar"></script>
   <script src="../../script.js?v=20261231dissolve"></script>
