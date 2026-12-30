@@ -1,21 +1,9 @@
 /* Finestra "Report, bug e proposte" (tutte le pagine). La cornice con gli arabeschi è quella dello stile
-   "The Forgotten Shelf", in comune con l'Avviso (css/frame.css). Logica in js/report.js. Misure a 1920 in vw, multiple di 5 px:
+   "The Forgotten Shelf", in comune con l'Avviso (css/frame.css).
+   I colori sono quelli della pagina (temi in css/base.css): oro, avorio, bronzo o bianco, come il pallino. Logica in js/report.js. Misure a 1920 in vw, multiple di 5 px:
    riquadro e testi hanno la stessa grandezza in ogni lingua. */
 
 .rp {
-  /* colori della home in tutte le pagine, anche dove il tema è un altro */
-  --t-main-rgb: 217, 197, 138;
-  --t-text-rgb: 217, 197, 138;
-  --t-light-rgb: 240, 216, 138;
-  --t-bright-rgb: 255, 246, 214;
-  --t-glow-rgb: 255, 200, 100;
-  --t-halo-rgb: 255, 220, 140;
-  --t-soft: #e9d594;
-  --t-dim: #bdb391;
-  --t-menu: #e0c878; /* testo dei pulsanti del menu */
-  --t-text: rgb(var(--t-text-rgb));
-  --t-light: rgb(var(--t-light-rgb));
-  --t-bright: rgb(var(--t-bright-rgb));
   position: fixed;
   inset: 0;
   z-index: 80;
