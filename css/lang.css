@@ -127,6 +127,16 @@
   gap: 1.25em;
   height: 3.125em; /* come il riquadro: 50 px a 1920 */
   white-space: nowrap;
+  transition: opacity 0.25s ease;
+}
+
+.lang__variants.is-off {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang__variants { transition: none; }
 }
 
 .lang__variant {

@@ -113,14 +113,45 @@
 
   var current = work.lang || loadSaved() || deviceLang() || I18N.defaultLang;
 
-  // Pallini delle varianti (visibili solo se la lingua attuale ne ha più di una)
+  // Pallini delle varianti (visibili solo se la lingua attuale ne ha più di una). Compaiono e spariscono in
+  // dissolvenza (0,25 s, css/lang.css); passando da una lingua all'altra, prima esce la vecchia fila e poi entra la nuova.
+  var FADE = 250;
+  var fadeTimer = 0;
+  var shownGroup = null; // lingua di cui si vedono i pallini (null = nessuno)
+  var started = false;   // al caricamento la fila c'è già: niente dissolvenza
+
   function renderVariants(code) {
     var group = groupOf(code);
+    var wanted = group.variants.length > 1 ? group.id : null;
+    window.clearTimeout(fadeTimer);
+
+    if (!started || wanted === shownGroup) { // stessa fila (o primo giro): si ridisegna subito
+      started = true;
+      fillVariants(code);
+      variantsBox.classList.remove("is-off");
+      return;
+    }
+    var swap = function () {
+      fillVariants(current);
+      if (variantsBox.hidden) return;
+      variantsBox.classList.add("is-off");
+      void variantsBox.offsetWidth; // così la dissolvenza in entrata parte davvero
+      variantsBox.classList.remove("is-off");
+    };
+    if (variantsBox.hidden) return swap();
+    variantsBox.classList.add("is-off");
+    fadeTimer = window.setTimeout(swap, FADE);
+  }
+
+  function fillVariants(code) {
+    var group = groupOf(code);
     variantsBox.textContent = "";
+    shownGroup = null;
     if (group.variants.length < 2) {
       variantsBox.hidden = true;
       return;
     }
+    shownGroup = group.id;
     group.variants.forEach(function (c) {
       var l = findLang(c);
       var item = document.createElement("button");
