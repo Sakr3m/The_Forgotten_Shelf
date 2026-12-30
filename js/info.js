@@ -23,6 +23,7 @@
     [".music", "music"],
     [".lang", "lang"],
     ["#discord", "discord"],
+    ["#report-button", "report"],
     ["#social", "social"],
     ["#sections", "sections"],
     ["#youtube", "youtube"],

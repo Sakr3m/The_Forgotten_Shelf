@@ -74,5 +74,8 @@ window.TFS_I18N.strings["es-419"] = {
   "ie.p.width": "Ancho",
   "ie.tool.clone": "Sello de clonación",
   "ie.apply": "Aplicar",
-  "ie.fg": "Color principal"
+  "ie.fg": "Color principal",
+  "report.label": "Reportes, errores y propuestas",
+  "info.report": "¿Un problema que reportar o una idea que proponer? Se escribe aquí.",
+  "report.lead": "Aquí puedes reportar un problema o un error, o proponer cómo mejorar el sitio o alguna de sus secciones. Cada mensaje se tomará en cuenta lo antes posible.",
 };

@@ -65,6 +65,11 @@ window.TFS_CONFIG = {
     totals: "https://the-forgotten-shelf.sl-eternal-lux.workers.dev/likes"
   },
 
+  // Report, bug e proposte dalla home (js/report.js): il Worker inoltra tutto su Discord
+  report: {
+    endpoint: "https://the-forgotten-shelf.sl-eternal-lux.workers.dev/report-bug"
+  },
+
   // Lettore musicale. I brani stanno su Cloudflare R2: per aggiungerne uno basta una riga qui sotto
   // (src = percorso del file nel bucket, es. "musica/brano.mp3", oppure indirizzo completo; title = nome del brano;
   // game = gioco o album, facoltativo).

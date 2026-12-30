@@ -1,0 +1,165 @@
+/* Finestra "Report, bug e proposte" (solo home) e il suo pallino. La cornice con gli arabeschi è quella dello stile
+   "The Forgotten Shelf", in comune con l'Avviso (css/notice.css). Logica in js/report.js. Misure a 1920 in vw, multiple di 5 px:
+   riquadro e testi hanno la stessa grandezza in ogni lingua. */
+
+/* Il pallino sta sopra il lucchetto, a 50 px di nero */
+.round-link.round-link--report {
+  left: 2.60417vw;
+  bottom: calc(11.97917vw + var(--pad-y)); /* 230 px */
+  padding: 0;
+}
+
+.rp {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.rp__box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 46.875vw;    /* 900 px */
+  height: 41.66667vw; /* 800 px */
+  max-height: calc(100vh - 3.125vw); /* 60 px */
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(var(--t-glow-rgb), 0.16), transparent 65%), #0b0b0e;
+  border: 2px solid rgba(var(--t-main-rgb), 0.85);
+  box-shadow: inset 0 0 3.125vw rgba(var(--t-glow-rgb), 0.07), 0 0 2.60417vw rgba(var(--t-glow-rgb), 0.12);
+  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
+  font-weight: 700;
+  color: var(--t-text);
+  text-align: center;
+}
+
+.rp__title {
+  margin: 2.60417vw 0 0; /* 50 px */
+  font-size: 1.82292vw;  /* 35 px */
+  line-height: 2.60417vw;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--t-bright);
+}
+
+.rp__lead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39.0625vw;  /* 750 px */
+  height: 6.25vw;    /* 120 px: quattro righe, per la lingua più lunga */
+  margin: 0.78125vw 0 0;
+  font-size: 1.04167vw; /* 20 px */
+  line-height: 1.5625vw;
+}
+
+.rp__text {
+  box-sizing: border-box;
+  width: 41.66667vw;  /* 800 px */
+  height: 13.02083vw; /* 250 px */
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-top: 0.78125vw;
+  padding: 0.78125vw 1.04167vw;
+  resize: none;
+  background: #000;
+  border: 2px solid rgba(var(--t-main-rgb), 0.65);
+  border-radius: 0;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.04167vw;
+  line-height: 1.5625vw;
+  color: var(--t-text);
+}
+.rp__text:focus { outline: none; border-color: var(--t-light); }
+.rp__text::placeholder { color: rgba(var(--t-text-rgb), 0.5); }
+
+.rp__note {
+  width: 41.66667vw;
+  margin: 0.52083vw 0 0;
+  font-size: 0.78125vw; /* 15 px */
+  line-height: 1.30208vw;
+  font-style: italic;
+  color: rgba(var(--t-text-rgb), 0.75);
+}
+
+.rp__images {
+  display: flex;
+  align-items: center;
+  gap: 1.04167vw; /* 20 px */
+  width: 41.66667vw;
+  height: 5.20833vw; /* 100 px */
+  margin-top: 1.04167vw;
+}
+
+.rp__thumbs { display: flex; gap: 0.78125vw; }
+
+.rp__thumb {
+  position: relative;
+  width: 5.20833vw; /* 100 px */
+  height: 5.20833vw;
+  border: 2px solid rgba(var(--t-main-rgb), 0.65);
+  box-sizing: border-box;
+}
+.rp__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.rp__remove {
+  position: absolute;
+  top: 0.26042vw;
+  right: 0.26042vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5625vw; /* 30 px */
+  height: 1.5625vw;
+  padding: 0;
+  background: #000;
+  border: 2px solid rgba(var(--t-main-rgb), 0.85);
+  border-radius: 50%;
+  color: var(--t-text);
+  cursor: pointer;
+}
+.rp__remove svg { width: 0.78125vw; height: 0.78125vw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+
+.rp__button {
+  flex: none;
+  width: 15.625vw;    /* 300 px */
+  height: 2.60417vw;  /* 50 px */
+  padding: 0;
+  background: #000;
+  border: 2px solid rgba(var(--t-main-rgb), 0.65);
+  border-radius: 0;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.04167vw;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t-text);
+  cursor: pointer;
+}
+.rp__button:hover,
+.rp__button:focus-visible,
+.rp__remove:hover,
+.rp__remove:focus-visible { outline: none; border-color: var(--t-light); color: var(--t-bright); }
+.rp__button:disabled,
+.rp__button[aria-disabled="true"] { color: rgba(var(--t-text-rgb), 0.4); border-color: rgba(var(--t-main-rgb), 0.3); }
+.rp__button:disabled { cursor: default; }
+
+.rp__send { margin-top: 1.04167vw; }
+
+.rp__status {
+  min-height: 1.30208vw; /* 25 px: il posto c'è sempre, il riquadro non si muove */
+  margin: 0.52083vw 0 0;
+  font-size: 1.04167vw;
+  line-height: 1.30208vw;
+  color: rgb(215, 100, 90);
+}
+.rp__status.is-good { color: var(--t-bright); }
+
+.rp__trap { position: absolute; left: -200vw; width: 1px; height: 1px; opacity: 0; }
+
+.is-mobile .rp { display: none; }
