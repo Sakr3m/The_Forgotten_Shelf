@@ -48,6 +48,7 @@ html.is-phone #ph {
 #ph.is-in .ph-intro { opacity: 0; visibility: hidden; }
 /* al primo ingresso ci sono solo la frase e le lingue: la musica parte al tocco */
 #ph:not(.is-entered) #ph-more, #ph:not(.is-entered) #ph-dock { opacity: 0; visibility: hidden; }
+#ph #ph-more, #ph #ph-dock { transition: opacity 0.25s; } /* compaiono in dissolvenza, non di colpo */
 #ph .ph-quote p { text-wrap: balance; font-size: 25px; line-height: 30px; font-style: italic; color: var(--t-bright); }
 #ph .ph-sign { align-self: stretch; margin: 15px -20px 0 0; font-size: 15px; line-height: 20px; text-align: right; } /* 30 dal bordo destro */
 /* il margine sotto annulla il suo ingombro: al centro dello schermo restano riflessione e firma */
