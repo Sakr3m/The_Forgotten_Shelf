@@ -196,7 +196,7 @@
   function paintNext() {
     var list = shown();
     var i = list.map(function (s) { return s.id; }).indexOf(current);
-    var next = i >= 0 ? list[i + 1] : null; // dopo l'ultimo dell'elenco (o del genere scelto) non c'è niente
+    var next = list.length > 1 ? list[(i + 1) % list.length] : null; // dopo l'ultimo si riparte dal primo, sempre dello stesso genere
     nextId = next && next.id;
     nextBox.hidden = !next;
     nextBox.textContent = "";
