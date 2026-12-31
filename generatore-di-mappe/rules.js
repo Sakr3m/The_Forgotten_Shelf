@@ -56,7 +56,9 @@
       next[k] = +s.value / 2;
       api.opts().gen = next;
       api.keep();
-      if (api.seed() !== undefined) api.regenerate(api.seed(), {}, show);
+      // (in verticale no: la regola vale dalla prossima "Genera")
+      if (api.seed() !== undefined && !window.TFS_DEVICE.isPhone) api.regenerate(api.seed(), {}, show);
+      else if (window.TFS_DEVICE.isPhone) show();
       // se si risponde "No" alla richiesta di conferma, la regola resta per la prossima mappa
       if (before === undefined) show();
     });

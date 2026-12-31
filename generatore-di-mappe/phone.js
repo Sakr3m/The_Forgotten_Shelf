@@ -1,6 +1,7 @@
 /* Generatore di mappe in verticale (telefono e tablet; la parte comune è ../js/phone.js). La mappa, la generazione e il
    salvataggio sono gli stessi del PC (editor.js e compagni): qui si spostano soltanto i loro pezzi. Sotto la mappa
-   "Genera" e il pallino che apre le impostazioni. Il banco di modifica in verticale non c'è. */
+   "Genera" e il pallino che apre le impostazioni;
+   le scelte valgono dalla "Genera" successiva (editor.js). Solo la rosa dei venti cambia subito. Il banco di modifica in verticale non c'è. */
 
 (function () {
   "use strict";
@@ -20,7 +21,14 @@
   var sheet = ui.el("div", { id: "mg-sheet" }, page);
   sheet.appendChild(page.querySelector(".mg__opts--left"));
   sheet.appendChild(page.querySelector(".mg__opts--right"));
-  sheet.appendChild(page.querySelector(".mg__note"));
+  // le due frasi a turno (privacy e uso delle mappe) stanno sopra i pulsanti, non nel riquadro
+  page.appendChild(page.querySelector(".mg__note"));
+
+  // in Personalizzazione finisce tutto in fondo: Scarica immagine si apre sotto File, le Regole sotto Personalizzazione
+  var right = sheet.querySelector(".mg__opts--right"), side = document.getElementById("mg-side-name");
+  var rest = side.nextElementSibling, look = document.getElementById("mg-compass").parentNode;
+  var rules = document.getElementById("mg-page-rules"), image = document.getElementById("mg-page-export");
+  [image, rest, look.previousElementSibling, look, side, rules].forEach(function (n) { right.appendChild(n); });
 
   var bar = ui.el("div", { id: "mg-bar" }, page);
   var generate = document.getElementById("mg-generate");
@@ -38,12 +46,15 @@
   sheet.addEventListener("scroll", function () { if (window.TFS_MAP && window.TFS_MAP.closePops) window.TFS_MAP.closePops(); }, { passive: true });
   cog.addEventListener("click", function () { show(!page.classList.contains("is-sheet")); });
   generate.addEventListener("click", function () { show(false); });
-  // Regole e Scarica immagine prendono il posto delle prime scelte: si torna in cima per vederle
-  document.addEventListener("mg:page", function () { sheet.scrollTo({ top: 0, behavior: "smooth" }); });
+  // aperte le Regole o Scarica immagine, il riquadro scorre fin lì
+  document.addEventListener("mg:page", function () {
+    var open = !rules.hidden ? rules : !image.hidden ? image : null;
+    if (open) sheet.scrollTo({ top: sheet.scrollTop + open.getBoundingClientRect().top - sheet.getBoundingClientRect().top - 10, behavior: "smooth" });
+  });
   // Rifare la mappa sul telefono richiede un attimo: prima si vede che sta lavorando, poi si esegue il clic
   var replay = false;
   window.addEventListener("click", function (e) {
-    var btn = e.target.closest && e.target.closest("#mg-generate, [data-opt=shape] button");
+    var btn = e.target.closest && e.target.closest("#mg-generate");
     if (!btn || replay) return;
     e.preventDefault();
     e.stopPropagation();
@@ -59,6 +70,4 @@
       }, 30);
     });
   }, true);
-  // chi torna al titolo ritrova la mappa
-  document.getElementById("ph-title").addEventListener("click", function () { show(false); });
 })();

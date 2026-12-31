@@ -123,7 +123,7 @@
     ["water", "mg.artWater", DOT("#cfe0d2", "#8fb0c0")],
     ["atlas", "mg.artAtlas", DOT("#c9a566", "#7a5a2c")],
     ["engrave", "mg.artEngrave", DOT("#f1e6cc", "#2a2018")]
-  ], function (v) { return { on: E.opts().style === "color" && E.opts().art === v }; }, function (v) { E.setArt(v); },
+  ], function (v) { return { on: E.pick("style") === "color" && E.pick("art") === v }; }, function (v) { E.setArt(v); },
     document.getElementById("mg-t-style"));
 
   // i livelli: ogni pallino gira tra libero, bloccato e nascosto (il terreno non si nasconde)

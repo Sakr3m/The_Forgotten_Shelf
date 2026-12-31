@@ -16,7 +16,7 @@
   var ask = document.getElementById("mg-ask");
 
   var F = window.TFS_MAP_FONTS;
-  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "1", textSize: "25", font: F.DEFAULT, biome: "meadow", seaBiome: "w_sea", compass: "1", art: "painted", density: "one", road: "trail", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "hill", lastBuilt: "camp", v_marker: "x", v_wall: "wall", blankFrom: "", lastLink: "river", lastPaint: "ground", lastShape: "land", v_realm: "r1", realmMode: "smart", gen: null };
+  var opts = { shape: "wide", type: "continent", content: "full", style: "color", styleSet: "", tool: "move", size: "1", textSize: "25", font: F.DEFAULT, biome: "meadow", seaBiome: "w_sea", compass: "1", art: "painted", density: "one", road: "trail", outSize: "std", outType: "png", lastWater: "w_sea", lastGround: "meadow", lastNature: "hill", lastBuilt: "camp", v_marker: "x", v_wall: "wall", blankFrom: "", lastLink: "river", lastPaint: "ground", lastShape: "land", v_realm: "r1", realmMode: "smart", gen: null, next: "" };
   // ogni sezione ricorda la sua grandezza; opts.size è quella dello strumento in mano
   ["shape", "paint", "erase", "realm", "links", "built", "marker", "other"].forEach(function (k) { opts["size_" + k] = "1"; });
   Object.keys(M.VARIANTS).forEach(function (k) { opts["v_" + k] = M.VARIANTS[k][0][0]; }); // la variante scelta di ogni strumento
@@ -326,6 +326,25 @@
   function undoLast() { travel(undo, redo); }
   function redoLast() { travel(redo, undo); }
 
+  // ---------- in verticale le scelte aspettano "Genera" ----------
+  // Sul telefono riquadro, territorio, elementi, tipologia e stile non cambiano la mappa che si vede: restano da parte
+  // (opts.next) e valgono dalla prossima "Genera". Sul PC si applicano subito.
+  var later = window.TFS_DEVICE.isPhone;
+  function waiting() {
+    try { return (later && JSON.parse(opts.next)) || {}; } catch (e) { return {}; }
+  }
+  function pick(key) { var n = waiting(); return n[key] !== undefined ? n[key] : opts[key]; }
+  function hold(change) {
+    opts.next = JSON.stringify(Object.assign(waiting(), change));
+    refresh();
+    save();
+  }
+  function drop(keys) { // una mappa arrivata da un codice o da un file vale più della scelta in attesa
+    var n = waiting();
+    keys.forEach(function (k) { delete n[k]; });
+    opts.next = JSON.stringify(n);
+  }
+
   // ---------- generare ----------
   function confirmLoss(then) {
     if (!edited) return then();
@@ -337,7 +356,8 @@
 
   function generate(change) {
     confirmLoss(function () {
-      Object.keys(change || {}).forEach(function (k) { opts[k] = change[k]; });
+      Object.assign(opts, change || {}, waiting());
+      opts.next = "";
       // la mappa di prima si può sempre recuperare con "Annulla"
       toTop();
       if (world) remember({ world: world, edited: edited });
@@ -351,6 +371,7 @@
   function regenerate(seed, change, done) {
     confirmLoss(function () {
       Object.keys(change || {}).forEach(function (k) { opts[k] = change[k]; });
+      drop(Object.keys(change || {}));
       toTop();
       if (world) remember({ world: world, edited: edited });
       edited = false;
@@ -478,7 +499,7 @@
       var named = label && label.classList.contains("mg__value");
       if (named) label.textContent = "";
       Array.prototype.forEach.call(box.querySelectorAll("button[data-value]"), function (b) {
-        var on = b.getAttribute("data-value") === opts[key];
+        var on = b.getAttribute("data-value") === pick(key);
         b.setAttribute(box.getAttribute("role") === "group" ? "aria-pressed" : "aria-checked", on ? "true" : "false");
         if (on && named) label.textContent = nameOf(b);
       });
@@ -554,10 +575,12 @@
       if (key === "shape" || key === "type") {
         var change = {};
         change[key] = value;
+        if (later) return hold(change);
         if (value !== opts[key]) generate(change);
         return;
       }
-      if (key === "content") return setContent(value);
+      if (key === "content") return later ? hold({ content: value }) : setContent(value);
+      if (later && key === "style") return hold({ style: value, styleSet: "1" });
       opts[key] = value;
       if (key === "size") opts["size_" + sizeGroup(opts.tool)] = value;
       if (key === "style") opts.styleSet = "1";
@@ -809,6 +832,7 @@
         edited = true;
         if (M.STYLES[d.style]) { opts.style = d.style; opts.styleSet = "1"; }
         if (M.ARTS.indexOf(d.art) >= 0) opts.art = d.art;
+        drop(["style", "art"]);
         setWorld(w);
         sync();
       });
@@ -1390,7 +1414,9 @@
     opts: function () { return opts; }, text: t, seeded: function (tool) { return !!SCATTER[tool]; }, refresh: refresh, exportImage: exportImage,
     editing: function () { return editing && !!world; }, enter: enter, back: back, flush: flush,
     depth: function () { return trail.length; },
+    pick: pick,
     setArt: function (art) {
+      if (later) return hold({ art: art, style: "color", styleSet: "1" });
       opts.art = art;
       opts.style = "color";
       opts.styleSet = "1";
