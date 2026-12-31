@@ -4,14 +4,14 @@
 
 .music {
   position: fixed;
-  top: calc(1.5625vw + var(--pad-y));    /* 30 px, come pallini e tendina lingua */
-  left: 2.60417vw;  /* 50 px dal bordo */
+  top: calc(calc(1.5625 * var(--vw)) + var(--pad-y));    /* 30 px, come pallini e tendina lingua */
+  left: calc(2.60417 * var(--vw));  /* 50 px dal bordo */
   z-index: 10;
   display: flex;
   flex-direction: column;
-  gap: 0.15625vw;   /* 3 px */
-  width: 18.22917vw; /* 350 px */
-  padding: 0.78125vw; /* 15 px dal bordo */
+  gap: calc(0.15625 * var(--vw));   /* 3 px */
+  width: calc(18.22917 * var(--vw)); /* 350 px */
+  padding: calc(0.78125 * var(--vw)); /* 15 px dal bordo */
   color: var(--t-text);
   background: rgba(0, 0, 0, 0.55);
   border: 2px solid var(--t-edge);
@@ -21,14 +21,14 @@
 .music__top {
   display: flex;
   align-items: center;
-  gap: 0.52083vw; /* 10 px */
+  gap: calc(0.52083 * var(--vw)); /* 10 px */
   min-width: 0;
 }
 
 .music__text {
   display: flex;
   align-items: baseline;
-  gap: 0.26042vw; /* 5 px */
+  gap: calc(0.26042 * var(--vw)); /* 5 px */
   min-width: 0;
   line-height: 1.2; /* titolo e gioco su una riga sola: il lettore resta alto 100 px, a 50 px dal corpo della pagina */
 }
@@ -43,13 +43,13 @@
 }
 
 .music__title {
-  font-size: 0.78125vw; /* 15 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
   letter-spacing: 0.06em;
   color: var(--t-soft);
 }
 
 .music__game {
-  font-size: 0.78125vw; /* 15 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
   letter-spacing: 0.08em;
   color: rgba(var(--t-text-rgb), 0.6);
 }
@@ -69,8 +69,8 @@
   justify-content: center;
   flex-shrink: 0;
   padding: 0;
-  width: 1.30208vw; /* 25 px */
-  height: 1.30208vw;
+  width: calc(1.30208 * var(--vw)); /* 25 px */
+  height: calc(1.30208 * var(--vw));
   color: var(--t-text);
   background: rgba(0, 0, 0, 0.4);
   border: 2px solid var(--t-edge);
@@ -87,8 +87,8 @@
 }
 
 /* icone dei comandi a misura fissa: 10 px, 15 nel play */
-.music__controls .music__btn svg { width: 0.52083vw; height: 0.52083vw; }
-.music__controls .music__play svg { width: 0.78125vw; height: 0.78125vw; }
+.music__controls .music__btn svg { width: calc(0.52083 * var(--vw)); height: calc(0.52083 * var(--vw)); }
+.music__controls .music__play svg { width: calc(0.78125 * var(--vw)); height: calc(0.78125 * var(--vw)); }
 
 .music__btn:hover,
 .music__btn:focus-visible {
@@ -104,8 +104,8 @@
 
 /* Pallino "continua cambiando pagina": acceso = oro pieno, spento = tenue */
 .music__pin {
-  width: 1.04167vw; /* 20 px */
-  height: 1.04167vw;
+  width: calc(1.04167 * var(--vw)); /* 20 px */
+  height: calc(1.04167 * var(--vw));
   color: rgba(var(--t-text-rgb), 0.55);
 }
 
@@ -123,7 +123,7 @@
 /* Barra di avanzamento: la parte cliccabile è alta 12 px, la linea visibile 3 px */
 .music__bar {
   position: relative;
-  height: 0.52083vw; /* 10 px */
+  height: calc(0.52083 * var(--vw)); /* 10 px */
   cursor: pointer;
   touch-action: none;
   outline: none;
@@ -135,7 +135,7 @@
   left: 0;
   right: 0;
   top: 50%;
-  height: 0.15625vw; /* 3 px */
+  height: calc(0.15625 * var(--vw)); /* 3 px */
   transform: translateY(-50%);
   background: rgba(var(--t-main-rgb), 0.3);
 }
@@ -145,7 +145,7 @@
   left: 0;
   top: 50%;
   width: 0;
-  height: 0.15625vw;
+  height: calc(0.15625 * var(--vw));
   transform: translateY(-50%);
   background: var(--t-main);
   box-shadow: 0 0 0.5em rgba(var(--t-glow-rgb), 0.6);
@@ -156,10 +156,10 @@
 .music__fill::after {
   content: "";
   position: absolute;
-  right: -0.26042vw;
+  right: calc(-0.26042 * var(--vw));
   top: 50%;
-  width: 0.52083vw; /* 10 px */
-  height: 0.52083vw;
+  width: calc(0.52083 * var(--vw)); /* 10 px */
+  height: calc(0.52083 * var(--vw));
   transform: translateY(-50%) scale(0);
   border-radius: 50%;
   background: var(--t-bright);
@@ -181,12 +181,12 @@
 .music__controls {
   display: flex;
   align-items: center;
-  gap: 0.52083vw; /* 10 px */
+  gap: calc(0.52083 * var(--vw)); /* 10 px */
 }
 
 .music__play {
-  width: 1.5625vw; /* 30 px */
-  height: 1.5625vw;
+  width: calc(1.5625 * var(--vw)); /* 30 px */
+  height: calc(1.5625 * var(--vw));
 }
 
 .music__icon-pause,
@@ -203,35 +203,35 @@
   -webkit-appearance: none;
   appearance: none;
   margin: 0 0 0 auto;
-  width: 5.20833vw; /* 100 px */
-  height: 0.78125vw; /* 15 px */
+  width: calc(5.20833 * var(--vw)); /* 100 px */
+  height: calc(0.78125 * var(--vw)); /* 15 px */
   background: transparent;
   cursor: pointer;
 }
 
 .music__volume::-webkit-slider-runnable-track {
-  height: 0.15625vw;
+  height: calc(0.15625 * var(--vw));
   background: rgba(var(--t-main-rgb), 0.4);
 }
 
 .music__volume::-moz-range-track {
-  height: 0.15625vw;
+  height: calc(0.15625 * var(--vw));
   background: rgba(var(--t-main-rgb), 0.4);
 }
 
 .music__volume::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 0.52083vw; /* 10 px */
-  height: 0.52083vw;
-  margin-top: -0.18229vw;
+  width: calc(0.52083 * var(--vw)); /* 10 px */
+  height: calc(0.52083 * var(--vw));
+  margin-top: calc(-0.18229 * var(--vw));
   border: 0;
   border-radius: 50%;
   background: var(--t-main);
 }
 
 .music__volume::-moz-range-thumb {
-  width: 0.52083vw;
-  height: 0.52083vw;
+  width: calc(0.52083 * var(--vw));
+  height: calc(0.52083 * var(--vw));
   border: 0;
   border-radius: 50%;
   background: var(--t-main);

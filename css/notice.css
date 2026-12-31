@@ -10,7 +10,7 @@
   align-items: flex-end;
   justify-content: center;
   /* il bordo basso del riquadro passa per il centro dei pallini Coffee e Avviso (55 px dal fondo), a ogni altezza della finestra */
-  padding-bottom: calc(2.86458vw + var(--pad-y)); /* come i pallini, anche a schermo intero */
+  padding-bottom: calc(calc(2.86458 * var(--vw)) + var(--pad-y)); /* come i pallini, anche a schermo intero */
   background: rgba(0, 0, 0, 0.9);
 }
 
@@ -18,12 +18,12 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 88.54167vw; /* 1700 px, misurato sulla lingua più lunga */
-  height: 44.27083vw; /* 850 px */
-  max-height: calc(var(--stage-h) - 3.125vw); /* 60 px: solo su finestre molto basse: allora il testo scorre */
+  width: calc(88.54167 * var(--vw)); /* 1700 px, misurato sulla lingua più lunga */
+  height: calc(44.27083 * var(--vw)); /* 850 px */
+  max-height: calc(var(--stage-h) - calc(3.125 * var(--vw))); /* 60 px: solo su finestre molto basse: allora il testo scorre */
   background: radial-gradient(ellipse at 50% 0%, rgba(var(--t-glow-rgb), 0.16), transparent 65%), #0b0b0e;
   border: 2px solid rgba(var(--t-main-rgb), 0.85); /* come l'anta di oggi nell'Agenda */
-  box-shadow: inset 0 0 3.125vw rgba(var(--t-glow-rgb), 0.07), 0 0 2.60417vw rgba(var(--t-glow-rgb), 0.12);
+  box-shadow: inset 0 0 calc(3.125 * var(--vw)) rgba(var(--t-glow-rgb), 0.07), 0 0 calc(2.60417 * var(--vw)) rgba(var(--t-glow-rgb), 0.12);
   font-family: "Cormorant Garamond", var(--serif);
   font-weight: 700;
   color: var(--t-text);
@@ -34,19 +34,19 @@
    cornice non traspare nemmeno quando la tazza si spegne. */
 .nt__gap {
   position: absolute;
-  bottom: calc(1.04167vw + var(--pad-y)); /* 20 px */
-  width: 3.64583vw; /* 70 px */
-  height: 3.64583vw;
+  bottom: calc(calc(1.04167 * var(--vw)) + var(--pad-y)); /* 20 px */
+  width: calc(3.64583 * var(--vw)); /* 70 px */
+  height: calc(3.64583 * var(--vw));
   border-radius: 50%;
   background: #000;
 }
 
 .nt__gap--coffee {
-  left: 12.5vw; /* 240 px */
+  left: calc(12.5 * var(--vw)); /* 240 px */
 }
 
 .nt__gap--notice {
-  left: 22.91667vw; /* 440 px */
+  left: calc(22.91667 * var(--vw)); /* 440 px */
 }
 
 .nt__box:focus {
@@ -59,17 +59,17 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 1.45833vw 2.5vw 1.5625vw; /* con il bordo da 2 px: in alto 30 dal bordo esterno, in basso 30 dal bordo interno, 50 ai lati */
+  padding: calc(1.45833 * var(--vw)) calc(2.5 * var(--vw)) calc(1.5625 * var(--vw)); /* con il bordo da 2 px: in alto 30 dal bordo esterno, in basso 30 dal bordo interno, 50 ai lati */
   scrollbar-width: thin;
   scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent;
 }
 
 .nt__title {
   margin: 0;
-  font-size: 2.08333vw;
-  line-height: 2.60417vw;
-  letter-spacing: 0.52083vw;
-  text-indent: 0.52083vw;
+  font-size: calc(2.08333 * var(--vw));
+  line-height: calc(2.60417 * var(--vw));
+  letter-spacing: calc(0.52083 * var(--vw));
+  text-indent: calc(0.52083 * var(--vw));
   text-transform: uppercase;
   color: var(--t-bright);
   text-shadow: 0 0 0.6em rgba(var(--t-halo-rgb), 0.7);
@@ -77,61 +77,61 @@
 
 .nt__lead {
   flex: none;
-  width: 72.9167vw;
-  height: 3.64583vw; /* due righe: stesso spazio in ogni lingua */
-  margin: 0.52083vw auto 0; /* 10 px sotto AVVISO, come prima */
-  font-size: 1.30208vw;
+  width: calc(72.9167 * var(--vw));
+  height: calc(3.64583 * var(--vw)); /* due righe: stesso spazio in ogni lingua */
+  margin: calc(0.52083 * var(--vw)) auto 0; /* 10 px sotto AVVISO, come prima */
+  font-size: calc(1.30208 * var(--vw));
   font-style: italic;
-  line-height: 1.82292vw;
+  line-height: calc(1.82292 * var(--vw));
 }
 
 .nt__rule {
   flex: none;
-  width: 20.8333vw;
-  height: 0.10417vw; /* 2 px, come i bordi */
-  margin: 1.5625vw auto; /* 30 px dalla frase alla linea e 30 px dalla linea ai riquadri */
+  width: calc(20.8333 * var(--vw));
+  height: calc(0.10417 * var(--vw)); /* 2 px, come i bordi */
+  margin: calc(1.5625 * var(--vw)) auto; /* 30 px dalla frase alla linea e 30 px dalla linea ai riquadri */
   background: linear-gradient(to right, transparent, var(--t-light), transparent);
 }
 
 .nt__groups {
   flex: none;
   display: grid;
-  grid-template-columns: repeat(3, 27.0833vw);
-  grid-template-rows: 14.58333vw 10.41667vw; /* 280 e 200 px: misurate sulla lingua più lunga, uguali in tutte */
-  gap: 1.04167vw;
-  width: 83.3333vw;
+  grid-template-columns: repeat(3, calc(27.0833 * var(--vw)));
+  grid-template-rows: calc(14.58333 * var(--vw)) calc(10.41667 * var(--vw)); /* 280 e 200 px: misurate sulla lingua più lunga, uguali in tutte */
+  gap: calc(1.04167 * var(--vw));
+  width: calc(83.3333 * var(--vw));
   margin: 0 auto;
 }
 
 .nt__group {
-  padding: 0.67708vw 0.9375vw; /* con il bordo da 2 px: 15 e 20 */
+  padding: calc(0.67708 * var(--vw)) calc(0.9375 * var(--vw)); /* con il bordo da 2 px: 15 e 20 */
   border: 2px solid rgba(var(--t-main-rgb), 0.35);
   background: rgba(var(--t-glow-rgb), 0.04);
 }
 
 .nt__group h3 {
-  margin: 0 0 0.26042vw;
-  font-size: 0.78125vw;
-  line-height: 1.04167vw;
-  letter-spacing: 0.26042vw;
+  margin: 0 0 calc(0.26042 * var(--vw));
+  font-size: calc(0.78125 * var(--vw));
+  line-height: calc(1.04167 * var(--vw));
+  letter-spacing: calc(0.26042 * var(--vw));
   text-transform: uppercase;
   color: rgba(var(--t-text-rgb), 0.7);
 }
 
 .nt__item {
-  margin: 0.52083vw 0 0;
-  line-height: 1.30208vw;
+  margin: calc(0.52083 * var(--vw)) 0 0;
+  line-height: calc(1.30208 * var(--vw));
 }
 
 .nt__item strong {
   display: block;
-  font-size: 1.04167vw;
+  font-size: calc(1.04167 * var(--vw));
   color: var(--t-bright);
 }
 
 .nt__item span {
   display: block;
-  font-size: 1.04167vw;
+  font-size: calc(1.04167 * var(--vw));
 }
 
 .nt__end {
@@ -141,16 +141,16 @@
 
 .nt__cta {
   margin: 0;
-  font-size: 1.5625vw;
-  line-height: 2.08333vw;
+  font-size: calc(1.5625 * var(--vw));
+  line-height: calc(2.08333 * var(--vw));
   color: var(--t-bright);
   text-shadow: 0 0 0.8em rgba(var(--t-halo-rgb), 0.8);
 }
 
 .nt__thanks {
-  margin: 0.26042vw 0 0;
-  font-size: 1.04167vw;
-  line-height: 1.19792vw; /* 23 px */
+  margin: calc(0.26042 * var(--vw)) 0 0;
+  font-size: calc(1.04167 * var(--vw));
+  line-height: calc(1.19792 * var(--vw)); /* 23 px */
 }
 
 .nt__sign {
@@ -158,8 +158,8 @@
   right: 0;
   bottom: 0;
   margin: 0;
-  font-size: 1.04167vw;
-  line-height: 1.19792vw; /* 23 px */
+  font-size: calc(1.04167 * var(--vw));
+  line-height: calc(1.19792 * var(--vw)); /* 23 px */
   font-style: italic;
 }
 
@@ -170,7 +170,7 @@
 }
 
 @keyframes nt-rise {
-  from { opacity: 0; transform: translateY(0.78125vw); }
+  from { opacity: 0; transform: translateY(calc(0.78125 * var(--vw))); }
   to   { opacity: 1; transform: none; }
 }
 

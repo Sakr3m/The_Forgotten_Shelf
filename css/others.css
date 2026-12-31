@@ -7,7 +7,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.60417vw; /* 50 px, come .menu__buttons */
+  gap: calc(2.60417 * var(--vw)); /* 50 px, come .menu__buttons */
   transition: opacity 0.25s ease;
 }
 
@@ -39,9 +39,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.04167vw; /* 20 px */
-  width: 28.64583vw;  /* 550 px */
-  height: 18.22917vw; /* 350 px */
+  gap: calc(1.04167 * var(--vw)); /* 20 px */
+  width: calc(28.64583 * var(--vw));  /* 550 px */
+  height: calc(18.22917 * var(--vw)); /* 350 px */
   margin: 0;
   background: #0b0b0e;
   border: 2px solid rgba(var(--t-main-rgb), 0.85);
@@ -52,32 +52,32 @@
 
 .pass__title {
   margin: 0;
-  font-size: 1.82292vw; /* 35 px */
-  line-height: 2.60417vw;
+  font-size: calc(1.82292 * var(--vw)); /* 35 px */
+  line-height: calc(2.60417 * var(--vw));
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 .pass__input,
 .pass__enter {
-  height: 2.60417vw; /* 50 px */
+  height: calc(2.60417 * var(--vw)); /* 50 px */
   border: 2px solid rgba(var(--t-main-rgb), 0.65);
   border-radius: 0;
   background: #000;
   font-family: inherit;
   font-weight: 700;
-  font-size: 1.04167vw; /* 20 px */
+  font-size: calc(1.04167 * var(--vw)); /* 20 px */
   color: var(--t-text);
   text-align: center;
 }
 
 .pass__input {
-  width: 18.22917vw; /* 350 px */
+  width: calc(18.22917 * var(--vw)); /* 350 px */
   letter-spacing: 0.3em;
 }
 
 .pass__enter {
-  width: 10.41667vw; /* 200 px */
+  width: calc(10.41667 * var(--vw)); /* 200 px */
   letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
@@ -92,10 +92,10 @@
 }
 
 .pass__wrong {
-  height: 1.04167vw; /* 20 px: il posto c'è sempre, così il riquadro non si muove */
+  height: calc(1.04167 * var(--vw)); /* 20 px: il posto c'è sempre, così il riquadro non si muove */
   margin: 0;
-  font-size: 0.78125vw; /* 15 px */
-  line-height: 1.04167vw;
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
+  line-height: calc(1.04167 * var(--vw));
   color: rgb(200, 80, 72);
 }
 
@@ -109,7 +109,7 @@
 
 /* Il pallino col lucchetto sta sopra il pallino Report, a 50 px di nero (50 + 50 sopra il bordo dei pallini) */
 .round-link.round-link--lock {
-  left: 2.60417vw;
-  bottom: calc(6.77083vw + var(--pad-y)); /* 130 px */
+  left: calc(2.60417 * var(--vw));
+  bottom: calc(calc(6.77083 * var(--vw)) + var(--pad-y)); /* 130 px */
   padding: 0;
 }

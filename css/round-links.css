@@ -4,14 +4,14 @@
 
 .round-link {
   position: fixed;
-  bottom: calc(1.5625vw + var(--pad-y));
+  bottom: calc(calc(1.5625 * var(--vw)) + var(--pad-y));
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  width: 2.60417vw; /* 50 px */
-  height: 2.60417vw;
+  width: calc(2.60417 * var(--vw)); /* 50 px */
+  height: calc(2.60417 * var(--vw));
   color: var(--t-text);
   background: rgba(0, 0, 0, 0.55);
   border: 2px solid var(--t-edge);
@@ -23,33 +23,33 @@
 
 /* Posizione a sinistra */
 .round-link--report {
-  left: 2.60417vw; /* 50 px dal bordo */
+  left: calc(2.60417 * var(--vw)); /* 50 px dal bordo */
   padding: 0;
 }
 
 .round-link--social {
-  left: 7.8125vw; /* 150 px: 50 px dopo Discord */
+  left: calc(7.8125 * var(--vw)); /* 150 px: 50 px dopo Discord */
   padding: 0;
 }
 
 .round-link--coffee {
-  left: 13.02083vw; /* 250 px: 50 px dopo Social */
+  left: calc(13.02083 * var(--vw)); /* 250 px: 50 px dopo Social */
 }
 
 /* Discord, YouTube e Twitch: petali del pallino Social, a ventaglio (raggio 65 px, a 60 gradi): 15 px di nero dal pallino e tra loro */
 .round-link.round-link--petal {
-  bottom: calc(3.25521vw + var(--pad-y));
+  bottom: calc(calc(3.25521 * var(--vw)) + var(--pad-y));
   background: #000;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(1.5vw);
+  transform: translateY(calc(1.5 * var(--vw)));
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s, color 0.25s ease, border-color 0.25s ease;
 }
 
-.round-link.round-link--discord { left: 4.87847vw; }
-.round-link.round-link--youtube { left: 7.8125vw; bottom: calc(4.94792vw + var(--pad-y)); }
-.round-link.round-link--twitch { left: 10.74653vw; }
+.round-link.round-link--discord { left: calc(4.87847 * var(--vw)); }
+.round-link.round-link--youtube { left: calc(7.8125 * var(--vw)); bottom: calc(calc(4.94792 * var(--vw)) + var(--pad-y)); }
+.round-link.round-link--twitch { left: calc(10.74653 * var(--vw)); }
 
 .round-link--social[aria-expanded="true"] ~ .round-link.round-link--petal {
   opacity: 1;
@@ -61,22 +61,22 @@
 
 /* Sezioni (pagine interne): il pallino e i suoi cartelli, 300 x 50, a 15 px di nero dal pallino e tra loro */
 .round-link--sections {
-  left: 18.22917vw; /* 350 px: 50 px dopo Ko-fi */
+  left: calc(18.22917 * var(--vw)); /* 350 px: 50 px dopo Ko-fi */
   padding: 0;
 }
 
 .sections {
   position: fixed;
-  left: 11.71875vw; /* 225 px: centrato sul pallino */
-  bottom: calc(4.94792vw + var(--pad-y)); /* 95 px: 15 sopra il pallino */
+  left: calc(11.71875 * var(--vw)); /* 225 px: centrato sul pallino */
+  bottom: calc(calc(4.94792 * var(--vw)) + var(--pad-y)); /* 95 px: 15 sopra il pallino */
   z-index: 11;
   display: flex;
   flex-direction: column;
-  gap: 0.78125vw; /* 15 px */
-  width: 15.625vw; /* 300 px */
+  gap: calc(0.78125 * var(--vw)); /* 15 px */
+  width: calc(15.625 * var(--vw)); /* 300 px */
   opacity: 0;
   visibility: hidden;
-  transform: translateY(0.78125vw);
+  transform: translateY(calc(0.78125 * var(--vw)));
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
 }
 
@@ -95,9 +95,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 2.60417vw; /* 50 px */
+  height: calc(2.60417 * var(--vw)); /* 50 px */
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 0.78125vw; /* 15 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -105,7 +105,7 @@
   white-space: nowrap;
   color: var(--t-text);
   background: var(--t-edge);
-  clip-path: polygon(0 0, calc(100% - 1.30208vw) 0, 100% 50%, calc(100% - 1.30208vw) 100%, 0 100%);
+  clip-path: polygon(0 0, calc(100% - calc(1.30208 * var(--vw))) 0, 100% 50%, calc(100% - calc(1.30208 * var(--vw))) 100%, 0 100%);
   transition: color 0.25s ease, background-color 0.25s ease;
 }
 
@@ -115,15 +115,15 @@
   inset: 0;
   z-index: -1;
   background: #000;
-  clip-path: polygon(0.10417vw 0.10417vw, calc(100% - 1.34521vw) 0.10417vw, calc(100% - 0.14731vw) 50%, calc(100% - 1.34521vw) calc(100% - 0.10417vw), 0.10417vw calc(100% - 0.10417vw));
+  clip-path: polygon(calc(0.10417 * var(--vw)) calc(0.10417 * var(--vw)), calc(100% - calc(1.34521 * var(--vw))) calc(0.10417 * var(--vw)), calc(100% - calc(0.14731 * var(--vw))) 50%, calc(100% - calc(1.34521 * var(--vw))) calc(100% - calc(0.10417 * var(--vw))), calc(0.10417 * var(--vw)) calc(100% - calc(0.10417 * var(--vw))));
 }
 
 .sections__item:nth-child(even) {
-  clip-path: polygon(1.30208vw 0, 100% 0, 100% 100%, 1.30208vw 100%, 0 50%);
+  clip-path: polygon(calc(1.30208 * var(--vw)) 0, 100% 0, 100% 100%, calc(1.30208 * var(--vw)) 100%, 0 50%);
 }
 
 .sections__item:nth-child(even)::before {
-  clip-path: polygon(1.34521vw 0.10417vw, calc(100% - 0.10417vw) 0.10417vw, calc(100% - 0.10417vw) calc(100% - 0.10417vw), 1.34521vw calc(100% - 0.10417vw), 0.14731vw 50%);
+  clip-path: polygon(calc(1.34521 * var(--vw)) calc(0.10417 * var(--vw)), calc(100% - calc(0.10417 * var(--vw))) calc(0.10417 * var(--vw)), calc(100% - calc(0.10417 * var(--vw))) calc(100% - calc(0.10417 * var(--vw))), calc(1.34521 * var(--vw)) calc(100% - calc(0.10417 * var(--vw))), calc(0.14731 * var(--vw)) 50%);
 }
 
 .sections__item:hover,
@@ -140,19 +140,19 @@
 /* In basso a destra: Timeline (pulsante allungato 150x50, a 50 px dal bordo) e Steam (pallino, a sinistra di Timeline), 50 px tra loro */
 .round-link--steam {
   left: auto;
-  right: 13.02083vw; /* 250 px: 50 + 150 (Timeline) + 50 */
+  right: calc(13.02083 * var(--vw)); /* 250 px: 50 + 150 (Timeline) + 50 */
 }
 
 /* Info (la "i"): a sinistra di Steam, sempre 50 px tra un pallino e l'altro */
 .round-link--info {
   left: auto;
-  right: 18.22917vw; /* 350 px: 250 (Steam) + 50 + 50 */
+  right: calc(18.22917 * var(--vw)); /* 350 px: 250 (Steam) + 50 + 50 */
 }
 
 /* Scorciatoie da tastiera: a sinistra della "i" */
 .round-link--keys {
   left: auto;
-  right: 23.4375vw; /* 450 px: 350 (Info) + 50 + 50 */
+  right: calc(23.4375 * var(--vw)); /* 450 px: 350 (Info) + 50 + 50 */
 }
 
 .round-link--info .round-link__icon {
@@ -166,11 +166,11 @@
 
 .round-link--timeline {
   left: auto;
-  right: 2.60417vw; /* 50 px dal bordo */
-  width: 7.8125vw; /* 150 px */
-  border-radius: 1.30208vw; /* estremi tondi */
+  right: calc(2.60417 * var(--vw)); /* 50 px dal bordo */
+  width: calc(7.8125 * var(--vw)); /* 150 px */
+  border-radius: calc(1.30208 * var(--vw)); /* estremi tondi */
   font-family: "Cormorant Garamond", var(--serif);
-  font-size: 0.78125vw; /* 15 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
   font-weight: 700;
   letter-spacing: 0.1em; /* 1,5 px */
   text-transform: uppercase;
@@ -181,7 +181,7 @@
 /* Pallino Home (pagine interne) o Avviso (schermata iniziale), a destra di Ko-fi */
 .round-link--home,
 .round-link--notice {
-  left: 23.4375vw; /* 450 px: 50 px dopo Ko-fi */
+  left: calc(23.4375 * var(--vw)); /* 450 px: 50 px dopo Ko-fi */
 }
 
 .round-link:not(.is-disabled):hover,
@@ -240,8 +240,8 @@ body[data-shell="page"]:not(.is-entered) .round-link--coffee:not(.is-disabled):f
 }
 
 .round-link__icon {
-  width: 1.30208vw; /* 25 px */
-  height: 1.30208vw;
+  width: calc(1.30208 * var(--vw)); /* 25 px */
+  height: calc(1.30208 * var(--vw));
 }
 
 /* Icone al tratto (tazza) */

@@ -210,7 +210,7 @@
             : { l: r.left, t: r.top, r: r.right, b: r.bottom };
         });
       });
-      var pad = window.innerWidth / 96;
+      var pad = window.TFS_DEVICE.box().w / 96;
       return !!box && mouse.x >= box.l - pad && mouse.x <= box.r + pad && mouse.y >= box.t - pad && mouse.y <= box.b + pad;
     }
 

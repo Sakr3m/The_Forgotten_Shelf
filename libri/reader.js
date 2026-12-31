@@ -268,7 +268,7 @@ window.TFS_BOOK = function (o) {
     set(scene, false);
     // dove vanno mi piace e capitolo successivo. Il testo non si tocca: se finisce su una pagina dispari, in quella di
     // fronte; se finisce su una pari, sotto il testo quando sta entro metà pagina, se no da soli nella pagina dopo
-    var px = window.innerWidth / 1920;
+    var px = window.TFS_DEVICE.box().w / 1920;
     // il posto che serve sotto il testo si misura sul fine capitolo vero (l'invito è lungo diversamente in ogni lingua)
     var sample = chapterEnd(false);
     inner.textContent = "";

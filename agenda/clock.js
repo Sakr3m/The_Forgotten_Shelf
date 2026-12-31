@@ -150,7 +150,8 @@
     var r = input.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight, gap = 10;
     var top = r.bottom + gap;
     if (top + h > window.innerHeight - gap) top = Math.max(gap, r.top - h - gap);
-    box.style.left = Math.min(Math.max(gap, r.left + r.width / 2 - w / 2), window.innerWidth - w - gap) + "px";
+    var page = window.TFS_DEVICE.box();
+    box.style.left = Math.min(Math.max(gap, r.left - page.x + r.width / 2 - w / 2), page.w - w - gap) + "px";
     box.style.top = top + "px";
   }
 

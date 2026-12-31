@@ -1,7 +1,7 @@
 /* Stili solo della pagina "Ruota della Live". Misure a 1920 px di larghezza, per --p (un pixel), multiple di 5; bordi da 2 px. */
 
 .rl {
-  --p: 0.0520833vw;
+  --p: calc(0.0520833 * var(--vw));
   --d: min(calc(700 * var(--p)), calc(var(--stage-h) - 430 * var(--p))); /* lato della ruota */
   cursor: pointer;
   user-select: none;

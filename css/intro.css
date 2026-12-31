@@ -13,9 +13,9 @@
   left: 50%;
   width: max-content;
   transform: translateX(-50%);
-  margin: 2.34375vw 0 0; /* 45 px sotto il riquadro del titolo */
+  margin: calc(2.34375 * var(--vw)) 0 0; /* 45 px sotto il riquadro del titolo */
   text-align: center;
-  font-size: 1.04167vw; /* 20 px a 1920 */
+  font-size: calc(1.04167 * var(--vw)); /* 20 px a 1920 */
   white-space: nowrap;
   letter-spacing: 0.34867em; /* 7 px: la scritta inglese è larga 265 px */
   line-height: 1.25; /* 25 px */
@@ -47,7 +47,7 @@ html:not(.fonts-loading) .home__hint {
 }
 
 /* Nella home il suggerimento sta 50 px sotto la parte più bassa del titolo, come nelle altre pagine (il riquadro del titolo ha spazio sotto le lettere) */
-.home__content .home__hint { margin-top: 1.19792vw; /* 23 px: 50 px visibili sotto il titolo */ }
+.home__content .home__hint { margin-top: calc(1.19792 * var(--vw)); /* 23 px: 50 px visibili sotto il titolo */ }
 
 /* "Clicca per entrare": in tutte le pagine stesso font, stessa grandezza (20 px) e stesso colore, qualunque sia il tema.
    L'altezza la decide ogni pagina: le lettere stanno 50 px visibili sotto il logo. La barretta di caricamento la segue. */
@@ -116,10 +116,10 @@ html.is-loaded body .ng__hint-text.ng__hint-text {
   position: fixed;
   left: 50%;
   z-index: 5;
-  width: 15.625vw; /* 300 px */
-  height: 0.26042vw; /* 5 px */
+  width: calc(15.625 * var(--vw)); /* 300 px */
+  height: calc(0.26042 * var(--vw)); /* 5 px */
   min-height: 3px;
-  margin-left: -7.8125vw;
+  margin-left: calc(-7.8125 * var(--vw));
   transform: translateY(-50%);
   overflow: hidden;
   background: #333;

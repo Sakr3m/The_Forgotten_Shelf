@@ -7,21 +7,21 @@
   left: 0;
   right: 0;
   /* stessa distanza dal bordo dei pallini in basso e della tendina lingue in alto */
-  bottom: calc(1.5625vw + var(--pad-y));
+  bottom: calc(calc(1.5625 * var(--vw)) + var(--pad-y));
   z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5625vw; /* 30 px tra la scritta e la barra */
+  gap: calc(1.5625 * var(--vw)); /* 30 px tra la scritta e la barra */
   pointer-events: none;
 }
 
 .site-footer p {
   margin: 0;
   /* il letter-spacing lascia spazio dopo l'ultima lettera: lo compenso per centrare bene */
-  padding-left: 0.26042vw; /* 5 px */
-  font-size: 0.78125vw; /* 15 px a 1920, scala con lo schermo */
-  letter-spacing: 0.26042vw; /* 5 px */
+  padding-left: calc(0.26042 * var(--vw)); /* 5 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px a 1920, scala con lo schermo */
+  letter-spacing: calc(0.26042 * var(--vw)); /* 5 px */
   line-height: 1.2;
   text-transform: uppercase;
   color: rgba(var(--t-text-rgb), 0.55);
@@ -54,9 +54,9 @@ body:not([data-shell="page"]):not(.is-entered) .site-footer p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 26.04167vw;  /* 500 px */
-  height: 2.60417vw;  /* 50 px */
-  padding: 0 1.30208vw; /* 25 px ai lati */
+  width: calc(26.04167 * var(--vw));  /* 500 px */
+  height: calc(2.60417 * var(--vw));  /* 50 px */
+  padding: 0 calc(1.30208 * var(--vw)); /* 25 px ai lati */
   background: rgba(0, 0, 0, 0.55);
   border: 2px solid rgba(var(--t-main-rgb), 0.3);
   color: rgba(var(--t-text-rgb), 0.5);
@@ -68,7 +68,7 @@ body:not([data-shell="page"]):not(.is-entered) .site-footer p {
 
 .wall__text {
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 0.78125vw; /* 15 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -77,8 +77,8 @@ body:not([data-shell="page"]):not(.is-entered) .site-footer p {
 
 .wall__icon {
   flex: none;
-  width: 1.30208vw; /* 25 px */
-  height: 1.30208vw;
+  width: calc(1.30208 * var(--vw)); /* 25 px */
+  height: calc(1.30208 * var(--vw));
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;

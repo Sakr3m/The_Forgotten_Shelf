@@ -28,7 +28,7 @@
 }
 
 .rb__welcome {
-  top: -1.56250vw; /* alzata di 30 px: il blocco (titolo + "Clicca per entrare") sta al centro della pagina */
+  top: calc(-1.56250 * var(--vw)); /* alzata di 30 px: il blocco (titolo + "Clicca per entrare") sta al centro della pagina */
   position: relative; /* la riflessione sta al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
 }
 
@@ -36,9 +36,9 @@
 .rb__hint-box {
   position: absolute;
   top: 100%;
-  left: -3.125vw; /* 60 px per lato: ci sta anche la frase più lunga (francese), che così resta centrata */
-  right: -3.125vw;
-  margin-top: -0.57292vw; /* -11 px dal riquadro della firma: "Clicca per entrare" sta 50 px sotto la parte più bassa del logo, in tutte le pagine */
+  left: calc(-3.125 * var(--vw)); /* 60 px per lato: ci sta anche la frase più lunga (francese), che così resta centrata */
+  right: calc(-3.125 * var(--vw));
+  margin-top: calc(-0.57292 * var(--vw)); /* -11 px dal riquadro della firma: "Clicca per entrare" sta 50 px sotto la parte più bassa del logo, in tutte le pagine */
   display: flex;
   justify-content: center;
   transition: opacity var(--fade-ms, 1000ms) ease;
@@ -54,10 +54,10 @@
 .rb__page {
   position: absolute;
   left: 50%;
-  top: 9.375vw;     /* 180 px: 50 px sotto il lettore musicale */
-  bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
-  width: 53.125vw; /* 1020 px: i filetti stanno a 50 px dal lettore musicale e dal blocco delle lingue */
-  margin-left: -26.5625vw;
+  top: calc(9.375 * var(--vw));     /* 180 px: 50 px sotto il lettore musicale */
+  bottom: calc(6.77083 * var(--vw)); /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
+  width: calc(53.125 * var(--vw)); /* 1020 px: i filetti stanno a 50 px dal lettore musicale e dal blocco delle lingue */
+  margin-left: calc(-26.5625 * var(--vw));
   pointer-events: none;
   background: linear-gradient(to bottom, transparent, rgba(var(--t-main-rgb), 0.035) 12%, rgba(var(--t-main-rgb), 0.035) 88%, transparent);
   opacity: 0;
@@ -70,7 +70,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 0.67708vw; /* filetto doppio: 2 px fuori, 1 px dopo 10 px di vuoto */
+  width: calc(0.67708 * var(--vw)); /* filetto doppio: 2 px fuori, 1 px dopo 10 px di vuoto */
   background:
     linear-gradient(rgba(var(--t-main-rgb), 0.6), rgba(var(--t-main-rgb), 0.6)) left / 2px 100% no-repeat,
     linear-gradient(rgba(var(--t-main-rgb), 0.25), rgba(var(--t-main-rgb), 0.25)) right / 1px 100% no-repeat;
@@ -142,18 +142,18 @@
 /* Intestazione: il pulsante "Racconti brevi" */
 .rb__head {
   position: absolute;
-  left: 11.71875vw;
-  top: 9.01042vw; /* 173 px: le lettere partono esattamente 50 px sotto il lettore musicale */
+  left: calc(11.71875 * var(--vw));
+  top: calc(9.01042 * var(--vw)); /* 173 px: le lettere partono esattamente 50 px sotto il lettore musicale */
   transform: translateX(-50%);
   margin: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.30208vw;
+  font-size: calc(1.30208 * var(--vw));
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--t-soft);
-  text-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45);
+  text-shadow: 0 0 calc(0.78125 * var(--vw)) rgba(var(--t-halo-rgb), 0.45);
   z-index: 3;
 }
 
@@ -175,7 +175,7 @@
 .rb__home:hover,
 .rb__home:focus-visible {
   color: var(--t-bright);
-  text-shadow: 0 0 1.04167vw rgba(var(--t-halo-rgb), 0.8);
+  text-shadow: 0 0 calc(1.04167 * var(--vw)) rgba(var(--t-halo-rgb), 0.8);
   outline: none;
 }
 
@@ -183,28 +183,28 @@
 .rb__tag {
   display: inline-block;
   box-sizing: border-box;
-  height: 1.04167vw; /* 20 px */
-  line-height: calc(1.04167vw - 2px);
-  margin: 0 0.26042vw 0 0;
-  padding: 0 0.46875vw;
+  height: calc(1.04167 * var(--vw)); /* 20 px */
+  line-height: calc(calc(1.04167 * var(--vw)) - 2px);
+  margin: 0 calc(0.26042 * var(--vw)) 0 0;
+  padding: 0 calc(0.46875 * var(--vw));
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   font-weight: 500;
-  font-size: 0.52083vw;
+  font-size: calc(0.52083 * var(--vw));
   text-align: center;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--genre-text);
   border: 1px solid currentColor;
-  border-radius: 0.52083vw;
+  border-radius: calc(0.52083 * var(--vw));
 }
 
 /* ---------- Colonna della lista ---------- */
 .rb__panel {
   position: absolute;
-  left: 2.60417vw;
-  top: 10.67708vw; /* 205 px: i pallini dei generi stanno sotto il titolo come quelli delle opzioni (34 px tra le scritte e il pallino) */
-  bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
-  width: 18.22917vw; /* 350 px: esattamente la larghezza del lettore musicale (da 50 a 400) */
+  left: calc(2.60417 * var(--vw));
+  top: calc(10.67708 * var(--vw)); /* 205 px: i pallini dei generi stanno sotto il titolo come quelli delle opzioni (34 px tra le scritte e il pallino) */
+  bottom: calc(6.77083 * var(--vw)); /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
+  width: calc(18.22917 * var(--vw)); /* 350 px: esattamente la larghezza del lettore musicale (da 50 a 400) */
   display: flex;
   flex-direction: column;
 }
@@ -214,15 +214,15 @@
 .rb__dots {
   display: flex;
   justify-content: center;
-  gap: 0.78125vw;
-  margin-top: 1.35417vw;
+  gap: calc(0.78125 * var(--vw));
+  margin-top: calc(1.35417 * var(--vw));
 }
 
 .rb__dot {
   position: relative;
   flex: none;
-  width: 1.5625vw;
-  height: 1.5625vw;
+  width: calc(1.5625 * var(--vw));
+  height: calc(1.5625 * var(--vw));
   padding: 0;
   background: var(--genre, var(--t-light));
   border: 2px solid transparent;
@@ -236,18 +236,18 @@
 .rb__dot.is-on {
   opacity: 1;
   border-color: var(--t-bright);
-  box-shadow: 0 0 0.78125vw var(--genre, rgba(var(--t-halo-rgb), 0.45));
+  box-shadow: 0 0 calc(0.78125 * var(--vw)) var(--genre, rgba(var(--t-halo-rgb), 0.45));
 }
 /* "Tutti" è bianco: da scelto diventa nero con il bordo bianco, così si vede che è acceso */
 .rb__dot[data-filter="all"].is-on { background: #000; }
 
 /* nome del genere: come il nome dell'opzione scelta a destra (20 px corsivo, 9 px sotto i pallini) */
 .rb__genre-name {
-  margin: 0.36458vw 0 1.14583vw; /* 7 px sotto i pallini (15 px visibili) e 22 px prima della lista (30 px visibili) */
+  margin: calc(0.36458 * var(--vw)) 0 calc(1.14583 * var(--vw)); /* 7 px sotto i pallini (15 px visibili) e 22 px prima della lista (30 px visibili) */
   text-align: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.04167vw;
-  line-height: 1.5625vw;
+  font-size: calc(1.04167 * var(--vw));
+  line-height: calc(1.5625 * var(--vw));
   font-style: italic;
   font-weight: 700;
   white-space: nowrap;
@@ -259,7 +259,7 @@
   flex: 1;
   min-height: 0;
   display: flex;
-  gap: 0.78125vw;
+  gap: calc(0.78125 * var(--vw));
 }
 
 .rb__plist {
@@ -270,15 +270,15 @@
 }
 
 .rb__plist::-webkit-scrollbar { display: none; }
-.rb__listwrap .rb__bar { position: relative; left: 0.13021vw; } /* 2,5 px: il cursore sta a 20 px dai racconti e finisce sul filo della colonna */
-.rb__ui.is-flipped .rb__listwrap .rb__bar { left: -0.13021vw; }
+.rb__listwrap .rb__bar { position: relative; left: calc(0.13021 * var(--vw)); } /* 2,5 px: il cursore sta a 20 px dai racconti e finisce sul filo della colonna */
+.rb__ui.is-flipped .rb__listwrap .rb__bar { left: calc(-0.13021 * var(--vw)); }
 
 
 .rb__row {
   display: block;
   width: 100%;
-  margin: 0 0 0.26042vw;
-  padding: 0.52083vw 0 0.625vw 0.9375vw;
+  margin: 0 0 calc(0.26042 * var(--vw));
+  padding: calc(0.52083 * var(--vw)) 0 calc(0.625 * var(--vw)) calc(0.9375 * var(--vw));
   text-align: left;
   color: var(--t-bright);
   background: transparent;
@@ -298,7 +298,7 @@
 .rb__row-title {
   display: block;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.04167vw;
+  font-size: calc(1.04167 * var(--vw));
   font-weight: 700;
   letter-spacing: 0.03em;
 }
@@ -306,23 +306,23 @@
 .rb__row-sub {
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   font-weight: 500;
-  font-size: 0.78125vw;
+  font-size: calc(0.78125 * var(--vw));
   letter-spacing: 0.05em;
   color: var(--t-dim);
 }
 
 /* ---------- Sommario: titolo a tutta larghezza, sotto il genere, poi il tempo in basso a destra ---------- */
-.rb__ui[data-view="index"] .rb__row { padding-right: 0.26042vw; }
+.rb__ui[data-view="index"] .rb__row { padding-right: calc(0.26042 * var(--vw)); }
 .rb__row-time { display: block; text-align: right; }
 .rb__ui[data-view="index"] .rb__row-title,
-.rb__ui[data-view="index"] .rb__row-time { line-height: 1.30208vw; } /* 25 px */
-.rb__ui[data-view="index"] .rb__row-genre { display: block; line-height: 1.04167vw; } /* 20 px */
+.rb__ui[data-view="index"] .rb__row-time { line-height: calc(1.30208 * var(--vw)); } /* 25 px */
+.rb__ui[data-view="index"] .rb__row-genre { display: block; line-height: calc(1.04167 * var(--vw)); } /* 20 px */
 
 .rb__time {
   flex: none;
   font-variant-numeric: lining-nums;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.04167vw;
+  font-size: calc(1.04167 * var(--vw));
   font-style: italic;
   font-weight: 700;
   color: var(--t-text);
@@ -335,7 +335,7 @@
 .rb__row-genre {
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   font-weight: 500;
-  font-size: 0.78125vw;
+  font-size: calc(0.78125 * var(--vw));
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--genre-text);
@@ -343,8 +343,8 @@
 
 /* ---------- Schede ---------- */
 .rb__ui[data-view="cards"] .rb__row {
-  margin-bottom: 0.52083vw;
-  padding: 0.78125vw;
+  margin-bottom: calc(0.52083 * var(--vw));
+  padding: calc(0.78125 * var(--vw));
   background-color: #101015;
   border-top: 1px solid #2c2c36;
   border-bottom: 1px solid #2c2c36;
@@ -353,23 +353,23 @@
 
 /* spunta dei racconti letti: in alto a destra della riga; nelle schede accanto al tempo */
 .rb__row { position: relative; }
-.rb__ok { display: none; position: absolute; top: 0.52083vw; right: 0.78125vw; width: 1.04167vw; height: 1.04167vw; fill: none; stroke: var(--t-bright); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rb__ok { display: none; position: absolute; top: calc(0.52083 * var(--vw)); right: calc(0.78125 * var(--vw)); width: calc(1.04167 * var(--vw)); height: calc(1.04167 * var(--vw)); fill: none; stroke: var(--t-bright); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .rb__row.is-read .rb__ok { display: block; }
-.rb__row.is-read > .rb__row-title { padding-right: 1.82292vw; } /* il titolo non finisce sotto la spunta */
-.rb__ui.is-flipped .rb__ok { right: 0.9375vw; }
-.rb__meta-right { display: flex; align-items: center; gap: 0.52083vw; }
+.rb__row.is-read > .rb__row-title { padding-right: calc(1.82292 * var(--vw)); } /* il titolo non finisce sotto la spunta */
+.rb__ui.is-flipped .rb__ok { right: calc(0.9375 * var(--vw)); }
+.rb__meta-right { display: flex; align-items: center; gap: calc(0.52083 * var(--vw)); }
 .rb__meta-right .rb__ok,
 .rb__ui.is-flipped .rb__meta-right .rb__ok { position: static; }
 
 .rb__meta { display: flex; justify-content: space-between; align-items: center; }
 .rb__tags { display: flex; }
-.rb__meta .rb__time { line-height: 1.04167vw; } /* alto quanto le tag, che così stanno a 15 px dal bordo della scheda */
-.rb__ui[data-view="cards"] .rb__row-title { margin: 0.52083vw 0 0.26042vw; font-size: 1.30208vw; }
+.rb__meta .rb__time { line-height: calc(1.04167 * var(--vw)); } /* alto quanto le tag, che così stanno a 15 px dal bordo della scheda */
+.rb__ui[data-view="cards"] .rb__row-title { margin: calc(0.52083 * var(--vw)) 0 calc(0.26042 * var(--vw)); font-size: calc(1.30208 * var(--vw)); }
 
 .rb__card-text {
   display: block;
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-size: 1.04167vw;
+  font-size: calc(1.04167 * var(--vw));
   font-style: italic;
   font-weight: 400;
   line-height: 1.35;
@@ -380,22 +380,22 @@
 .rb__reader {
   position: absolute;
   left: 50%;
-  top: 5.26042vw; /* 101 px: il titolo del racconto ha il centro alla stessa altezza di "Racconti brevi" */
-  bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
-  width: 47.13542vw; /* 905 px: testo largo 850 px (centrato nella pagina), 25 px di spazio e la barra di scorrimento da 5 px */
-  margin-left: -23.4375vw; /* -450 px: il testo (25 px dentro il riquadro) resta centrato, la barra sporge a destra */
-  padding: 2.60417vw 1.30208vw 2.08333vw 1.30208vw; /* 25 px a sinistra e 25 px a destra (poi la barra): dal testo alla barra */
+  top: calc(5.26042 * var(--vw)); /* 101 px: il titolo del racconto ha il centro alla stessa altezza di "Racconti brevi" */
+  bottom: calc(6.77083 * var(--vw)); /* 130 px: 50 px sopra i pulsanti in basso, come sono 50 px sotto il lettore musicale */
+  width: calc(47.13542 * var(--vw)); /* 905 px: testo largo 850 px (centrato nella pagina), 25 px di spazio e la barra di scorrimento da 5 px */
+  margin-left: calc(-23.4375 * var(--vw)); /* -450 px: il testo (25 px dentro il riquadro) resta centrato, la barra sporge a destra */
+  padding: calc(2.60417 * var(--vw)) calc(1.30208 * var(--vw)) calc(2.08333 * var(--vw)) calc(1.30208 * var(--vw)); /* 25 px a sinistra e 25 px a destra (poi la barra): dal testo alla barra */
   overflow-y: auto;
   /* due sfumature: il testo (sopra 40 px, sotto 60 px) e la striscia della barra di scorrimento (5 px a destra),
      che sfuma sopra e sotto allo stesso modo, per 60 px dalle estremità della sua corsa */
   -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - var(--rb-fade, 3.125vw)), transparent 100%),
-    linear-gradient(to bottom, transparent 0, transparent 2.60417vw, #000 calc(2.60417vw + 3.125vw), #000 calc(100% - 3.125vw), transparent 100%);
+    linear-gradient(to bottom, transparent 0, #000 calc(2.08333 * var(--vw)), #000 calc(100% - var(--rb-fade, calc(3.125 * var(--vw)))), transparent 100%),
+    linear-gradient(to bottom, transparent 0, transparent calc(2.60417 * var(--vw)), #000 calc(calc(2.60417 * var(--vw)) + calc(3.125 * var(--vw))), #000 calc(100% - calc(3.125 * var(--vw))), transparent 100%);
   mask-image:
-    linear-gradient(to bottom, transparent 0, #000 2.08333vw, #000 calc(100% - var(--rb-fade, 3.125vw)), transparent 100%),
-    linear-gradient(to bottom, transparent 0, transparent 2.60417vw, #000 calc(2.60417vw + 3.125vw), #000 calc(100% - 3.125vw), transparent 100%);
-  -webkit-mask-size: calc(100% - 0.26042vw) 100%, 0.26042vw 100%;
-  mask-size: calc(100% - 0.26042vw) 100%, 0.26042vw 100%;
+    linear-gradient(to bottom, transparent 0, #000 calc(2.08333 * var(--vw)), #000 calc(100% - var(--rb-fade, calc(3.125 * var(--vw)))), transparent 100%),
+    linear-gradient(to bottom, transparent 0, transparent calc(2.60417 * var(--vw)), #000 calc(calc(2.60417 * var(--vw)) + calc(3.125 * var(--vw))), #000 calc(100% - calc(3.125 * var(--vw))), transparent 100%);
+  -webkit-mask-size: calc(100% - calc(0.26042 * var(--vw))) 100%, calc(0.26042 * var(--vw)) 100%;
+  mask-size: calc(100% - calc(0.26042 * var(--vw))) 100%, calc(0.26042 * var(--vw)) 100%;
   -webkit-mask-position: left top, right top;
   mask-position: left top, right top;
   -webkit-mask-repeat: no-repeat;
@@ -404,12 +404,12 @@
 
 /* Colonna stretta (pallino in "Aspetto"): 650, 750 o 850 px con il testo da 15, 20 o 25 px (350 + 300 × grandezza),
    sempre centrata. Di base la colonna è quella piena */
-.rb__ui.is-narrow .rb__reader > * { width: calc(18.22917vw + 15.625vw * var(--rb-zoom, 1)); margin-left: auto; margin-right: auto; }
+.rb__ui.is-narrow .rb__reader > * { width: calc(calc(18.22917 * var(--vw)) + calc(15.625 * var(--vw)) * var(--rb-zoom, 1)); margin-left: auto; margin-right: auto; }
 
 /* Barra di scorrimento: 5 px; la corsa parte dall'altezza delle barrette (il lettore comincia 50 px sopra) */
-.rb__reader::-webkit-scrollbar { width: 0.26042vw; }
-.rb__reader::-webkit-scrollbar-track { background: transparent; margin-top: 2.60417vw; }
-.rb__reader::-webkit-scrollbar-thumb { background: rgba(var(--t-main-rgb), 0.5); border-radius: 0.15625vw; }
+.rb__reader::-webkit-scrollbar { width: calc(0.26042 * var(--vw)); }
+.rb__reader::-webkit-scrollbar-track { background: transparent; margin-top: calc(2.60417 * var(--vw)); }
+.rb__reader::-webkit-scrollbar-thumb { background: rgba(var(--t-main-rgb), 0.5); border-radius: calc(0.15625 * var(--vw)); }
 @supports not selector(::-webkit-scrollbar) {
   .rb__reader { scrollbar-width: thin; scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent; }
 }
@@ -420,13 +420,13 @@
 .rb__donebox { position: relative; height: 0; }
 .rb__done {
   position: absolute;
-  top: 1.5625vw; /* 30 px */
+  top: calc(1.5625 * var(--vw)); /* 30 px */
   right: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.60417vw; /* 50 px */
-  height: 2.60417vw;
+  width: calc(2.60417 * var(--vw)); /* 50 px */
+  height: calc(2.60417 * var(--vw));
   padding: 0;
   color: var(--t-bright);
   background: #000;
@@ -437,16 +437,16 @@
   transition: opacity 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 .rb__done[hidden] { display: none; }
-.rb__done svg { width: 1.30208vw; height: 1.30208vw; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.rb__done svg { width: calc(1.30208 * var(--vw)); height: calc(1.30208 * var(--vw)); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .rb__done:hover,
 .rb__done:focus-visible { opacity: 1; box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
 .rb__done:active { transform: scale(0.95); }
-.rb__done[aria-pressed="true"] { opacity: 1; color: #000; background: var(--t-bright); box-shadow: 0 0 0.78125vw rgba(var(--t-glow-rgb), 0.45); }
+.rb__done[aria-pressed="true"] { opacity: 1; color: #000; background: var(--t-bright); box-shadow: 0 0 calc(0.78125 * var(--vw)) rgba(var(--t-glow-rgb), 0.45); }
 
 .rb__rtitle {
-  margin: 1.04167vw 0 0; /* centro del titolo alla stessa altezza di "Racconti brevi" */
+  margin: calc(1.04167 * var(--vw)) 0 0; /* centro del titolo alla stessa altezza di "Racconti brevi" */
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.5625vw; /* 30 px */
+  font-size: calc(1.5625 * var(--vw)); /* 30 px */
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--t-bright);
@@ -454,9 +454,9 @@
 
 /* riga del copyright: sottile e discreta, a circa 10 px dal titolo */
 .rb__rights {
-  margin: 0.52083vw 0 2.03125vw; /* 20 px visibili dal titolo, 50 prima del testo */
+  margin: calc(0.52083 * var(--vw)) 0 calc(2.03125 * var(--vw)); /* 20 px visibili dal titolo, 50 prima del testo */
   font-family: "Source Sans 3", var(--btn-font, "Source Sans 3"), sans-serif; /* sobrio, "da nota di copyright" */
-  font-size: 0.78125vw; /* 15 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
   font-weight: 400;
   letter-spacing: 0.08em;
   line-height: 1.25;
@@ -466,12 +466,12 @@
 
 .rb__rbody p,
 .rb__placeholder {
-  margin: 0 0 1.04167vw; /* 20 px tra un paragrafo e l'altro */
+  margin: 0 0 calc(1.04167 * var(--vw)); /* 20 px tra un paragrafo e l'altro */
   font-family: "Newsreader", "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); /* solo il testo; senza cirillico, per il russo ripiega su EB Garamond */
   font-weight: 400;
   font-variant-numeric: lining-nums;
-  font-size: calc(0.78125vw * var(--rb-zoom, 1)); /* 15, 20 o 25 px: la grandezza scelta in "Aspetto" */
-  line-height: calc(1.5625vw * var(--rb-zoom, 1) - 0.26042vw); /* interlinea 25, 35 o 45 px */
+  font-size: calc(calc(0.78125 * var(--vw)) * var(--rb-zoom, 1)); /* 15, 20 o 25 px: la grandezza scelta in "Aspetto" */
+  line-height: calc(calc(1.5625 * var(--vw)) * var(--rb-zoom, 1) - calc(0.26042 * var(--vw))); /* interlinea 25, 35 o 45 px */
   color: var(--t-text);
 }
 
@@ -479,9 +479,9 @@
 
 /* riga di data (diari) e linea di separazione tra le pagine */
 .rb__rbody p.rb__date {
-  margin-bottom: 0.52083vw;
+  margin-bottom: calc(0.52083 * var(--vw));
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: calc(0.78125vw * var(--rb-zoom, 1)); /* come il testo: 15, 20 o 25 px */
+  font-size: calc(calc(0.78125 * var(--vw)) * var(--rb-zoom, 1)); /* come il testo: 15, 20 o 25 px */
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -489,7 +489,7 @@
 }
 
 .rb__rbody hr {
-  margin: 1.5625vw 0 1.5625vw;
+  margin: calc(1.5625 * var(--vw)) 0 calc(1.5625 * var(--vw));
   height: 0;
   border: 0;
   border-top: 1px solid rgba(var(--t-main-rgb), 0.3);
@@ -498,8 +498,8 @@
 /* ---------- Mi piace, alla fine del racconto: il cuore dentro la riga ----------
    50 px visibili sotto l'ultima riga del testo (le righe, a metà del cuore, cadono a 75) e 50 px sotto la scritta */
 .rb__rbody > :last-child { margin-bottom: 0; }
-.rb__end { display: flex; flex-direction: column; align-items: center; margin-top: 2.29167vw; /* 44 px: 50 visibili */ }
-.rb__endline { display: flex; align-items: center; gap: 1.04167vw; /* 20 px */ align-self: stretch; }
+.rb__end { display: flex; flex-direction: column; align-items: center; margin-top: calc(2.29167 * var(--vw)); /* 44 px: 50 visibili */ }
+.rb__endline { display: flex; align-items: center; gap: calc(1.04167 * var(--vw)); /* 20 px */ align-self: stretch; }
 .rb__endline::before,
 .rb__endline::after { content: ""; flex: 1; height: 2px; background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.6)); }
 .rb__endline::after { transform: scaleX(-1); }
@@ -509,8 +509,8 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 2.60417vw; /* 50 px */
-  height: 2.60417vw;
+  width: calc(2.60417 * var(--vw)); /* 50 px */
+  height: calc(2.60417 * var(--vw));
   padding: 0;
   color: var(--t-text);
   background: rgba(0, 0, 0, 0.55);
@@ -519,17 +519,17 @@
   cursor: pointer;
   transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
-.rb__like svg { width: 1.30208vw; height: 1.30208vw; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; transition: fill 0.25s ease, stroke 0.25s ease; }
+.rb__like svg { width: calc(1.30208 * var(--vw)); height: calc(1.30208 * var(--vw)); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; transition: fill 0.25s ease, stroke 0.25s ease; }
 .rb__like:hover,
 .rb__like:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; }
 .rb__like:active { transform: scale(0.95); }
 .rb__like[aria-pressed="true"] svg { fill: #d0353c; stroke: #d0353c; }
 
 .rb__like-name {
-  margin-top: 0.36458vw; /* 7 px: 15 px di nero tra il pallino e le lettere */
+  margin-top: calc(0.36458 * var(--vw)); /* 7 px: 15 px di nero tra il pallino e le lettere */
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.04167vw; /* 20 px, come le scritte sotto le opzioni */
-  line-height: 1.5625vw;
+  font-size: calc(1.04167 * var(--vw)); /* 20 px, come le scritte sotto le opzioni */
+  line-height: calc(1.5625 * var(--vw));
   font-style: italic;
   font-weight: 700;
   color: var(--t-bright);
@@ -538,11 +538,11 @@
 
 /* Invito sotto il mi piace: compare solo con il mouse (o il fuoco da tastiera) sul cuore, acceso o spento */
 .rb__share {
-  margin: 0.78125vw 0 0; /* 15 px sotto la scritta: 50 px sotto il pallino */
+  margin: calc(0.78125 * var(--vw)) 0 0; /* 15 px sotto la scritta: 50 px sotto il pallino */
   text-align: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.04167vw; /* 20 px */
-  line-height: 1.5625vw;
+  font-size: calc(1.04167 * var(--vw)); /* 20 px */
+  line-height: calc(1.5625 * var(--vw));
   font-style: italic;
   font-weight: 700;
   color: var(--t-text);
@@ -558,9 +558,9 @@
    I pallini sono come quelli in basso: 50 px, bordo 2 px, icona 25 px, 50 px tra uno e l'altro */
 .rb__opts {
   position: absolute;
-  left: 79.16667vw;  /* da 1520 a 1870 px */
-  top: 8.95833vw; /* 172 px: le lettere partono esattamente 50 px sotto il lettore musicale */
-  width: 18.22917vw;
+  left: calc(79.16667 * var(--vw));  /* da 1520 a 1870 px */
+  top: calc(8.95833 * var(--vw)); /* 172 px: le lettere partono esattamente 50 px sotto il lettore musicale */
+  width: calc(18.22917 * var(--vw));
   text-align: center;
   opacity: 0;
   visibility: hidden;
@@ -574,29 +574,29 @@
 .rb__opt-value {
   margin: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.04167vw; /* 20 px */
-  line-height: 1.5625vw;
+  font-size: calc(1.04167 * var(--vw)); /* 20 px */
+  line-height: calc(1.5625 * var(--vw));
   font-weight: 700;
   color: var(--t-bright);
   white-space: nowrap;
 }
 
 .rb__opt-title { letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; }
-.rb__opt-value { display: flex; justify-content: center; /* se la riga e' piu' larga della colonna esce da entrambi i lati, non solo a destra */ font-variant-numeric: lining-nums; height: 1.51042vw; margin-top: 0.72917vw; font-style: italic; color: var(--t-text); }
+.rb__opt-value { display: flex; justify-content: center; /* se la riga e' piu' larga della colonna esce da entrambi i lati, non solo a destra */ font-variant-numeric: lining-nums; height: calc(1.51042 * var(--vw)); margin-top: calc(0.72917 * var(--vw)); font-style: italic; color: var(--t-text); }
 
 .rb__pals {
   display: flex;
   justify-content: center;
-  gap: 2.60417vw; /* 50 px */
-  margin-top: 1.35417vw; /* 35 px visibili sotto il titolo */
+  gap: calc(2.60417 * var(--vw)); /* 50 px */
+  margin-top: calc(1.35417 * var(--vw)); /* 35 px visibili sotto il titolo */
 }
 
 .rb__pal {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.60417vw;
-  height: 2.60417vw;
+  width: calc(2.60417 * var(--vw));
+  height: calc(2.60417 * var(--vw));
   padding: 0;
   color: var(--t-text);
   background: rgba(0, 0, 0, 0.55);
@@ -607,8 +607,8 @@
 }
 
 .rb__pal svg {
-  width: 1.30208vw;
-  height: 1.30208vw;
+  width: calc(1.30208 * var(--vw));
+  height: calc(1.30208 * var(--vw));
   fill: none;
   stroke: currentColor;
   stroke-width: 1.4;
@@ -624,12 +624,12 @@
 .rb__view[aria-checked="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
 .rb__view[aria-checked="true"],
 .rb__quotes,
-.rb__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+.rb__side { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(0.78125 * var(--vw)) rgba(var(--t-halo-rgb), 0.45); }
 
 
 .rb__rule {
   height: 2px;
-  margin: 1.14583vw 0; /* 30 px visibili sopra e sotto */
+  margin: calc(1.14583 * var(--vw)) 0; /* 30 px visibili sopra e sotto */
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent);
 }
 
@@ -642,20 +642,20 @@
 .rb__quiet[aria-pressed="false"]:not(:hover):not(:focus-visible),
 .rb__narrow[aria-pressed="false"]:not(:hover):not(:focus-visible) { opacity: 0.5; }
 .rb__quiet[aria-pressed="true"],
-.rb__narrow[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+.rb__narrow[aria-pressed="true"] { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 calc(0.78125 * var(--vw)) rgba(var(--t-halo-rgb), 0.45); }
 
-.rb__zoom { position: relative; width: 2.60417vw; height: 2.60417vw; }
+.rb__zoom { position: relative; width: calc(2.60417 * var(--vw)); height: calc(2.60417 * var(--vw)); }
 
 .rb__fan {
   position: relative;
   z-index: 2;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.04167vw; /* 20 px */
+  font-size: calc(1.04167 * var(--vw)); /* 20 px */
   font-weight: 700;
 }
 /* il pallino chiuso mostra una A della grandezza scelta (15, 20 o 25 px) */
-.rb__fan[data-zoom="1.33"] { font-size: 1.30208vw; }
-.rb__fan[data-zoom="1.67"] { font-size: 1.5625vw; }
+.rb__fan[data-zoom="1.33"] { font-size: calc(1.30208 * var(--vw)); }
+.rb__fan[data-zoom="1.67"] { font-size: calc(1.5625 * var(--vw)); }
 
 /* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
 
@@ -664,8 +664,8 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 2.60417vw;
-  height: 2.60417vw;
+  width: calc(2.60417 * var(--vw));
+  height: calc(2.60417 * var(--vw));
   box-sizing: border-box;
   padding: 0;
   display: flex;
@@ -684,9 +684,9 @@
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s linear 0.25s, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.rb__size[data-zoom="1"]    { font-size: 1.04167vw; }
-.rb__size[data-zoom="1.33"] { font-size: 1.30208vw; }
-.rb__size[data-zoom="1.67"] { font-size: 1.5625vw; }
+.rb__size[data-zoom="1"]    { font-size: calc(1.04167 * var(--vw)); }
+.rb__size[data-zoom="1.33"] { font-size: calc(1.30208 * var(--vw)); }
+.rb__size[data-zoom="1.67"] { font-size: calc(1.5625 * var(--vw)); }
 
 .rb__zoom.is-open .rb__size {
   opacity: 1;
@@ -698,11 +698,11 @@
 .rb__zoom.is-open { --fan: 1; }
 .rb__zoom { --fan: 0; --dir: -1; }
 .rb__ui.is-flipped ~ .rb__opts .rb__zoom { --dir: 1; }
-.rb__size[data-zoom="1"]    { transform: translate(calc(var(--fan) * var(--dir) * 1.69271vw), calc(var(--fan) * 2.93186vw)); }
-.rb__size[data-zoom="1.33"] { transform: translate(calc(var(--fan) * var(--dir) * 3.38542vw), 0); }
-.rb__size[data-zoom="1.67"] { transform: translate(calc(var(--fan) * var(--dir) * 1.69271vw), calc(var(--fan) * -2.93186vw)); }
+.rb__size[data-zoom="1"]    { transform: translate(calc(var(--fan) * var(--dir) * calc(1.69271 * var(--vw))), calc(var(--fan) * calc(2.93186 * var(--vw)))); }
+.rb__size[data-zoom="1.33"] { transform: translate(calc(var(--fan) * var(--dir) * calc(3.38542 * var(--vw))), 0); }
+.rb__size[data-zoom="1.67"] { transform: translate(calc(var(--fan) * var(--dir) * calc(1.69271 * var(--vw))), calc(var(--fan) * calc(-2.93186 * var(--vw)))); }
 
-.rb__size[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.45); }
+.rb__size[aria-checked="true"] { color: var(--t-bright); border-color: var(--t-light); background: #2a2a33; box-shadow: 0 0 calc(0.78125 * var(--vw)) rgba(var(--t-halo-rgb), 0.45); }
 .rb__size:hover, .rb__size:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
 
 /* ---------- Lettura tranquilla: quello che non è testo sparisce (1 s) e torna al passaggio del mouse (mezzo secondo) ---------- */
@@ -716,18 +716,18 @@
 .rb__ui.is-flipped ~ .rb__opts .rb__to-left { display: block; }
 
 /* ---------- Lati scambiati: lista a destra, opzioni a sinistra ---------- */
-.rb__ui.is-flipped ~ .rb__opts { left: 2.60417vw; }
-.rb__ui.is-flipped .rb__head { left: 88.28125vw; }
-.rb__ui.is-flipped .rb__panel { left: 79.16667vw; }
+.rb__ui.is-flipped ~ .rb__opts { left: calc(2.60417 * var(--vw)); }
+.rb__ui.is-flipped .rb__head { left: calc(88.28125 * var(--vw)); }
+.rb__ui.is-flipped .rb__panel { left: calc(79.16667 * var(--vw)); }
 
 /* a destra la lista è specchiata (non le scritte): barra di scorrimento verso il centro, colori del genere verso l'esterno */
 .rb__ui.is-flipped .rb__listwrap { flex-direction: row-reverse; }
-.rb__ui.is-flipped .rb__row { padding-left: 0; padding-right: 0.9375vw; border-left: 0; border-right: 3px solid var(--genre); }
+.rb__ui.is-flipped .rb__row { padding-left: 0; padding-right: calc(0.9375 * var(--vw)); border-left: 0; border-right: 3px solid var(--genre); }
 .rb__ui.is-flipped .rb__row:hover,
 .rb__ui.is-flipped .rb__row:focus-visible,
 .rb__ui.is-flipped .rb__row.is-on { background-image: linear-gradient(to left, var(--genre-soft), transparent 90%); }
-.rb__ui.is-flipped[data-view="index"] .rb__row { padding-left: 0.26042vw; padding-right: 0.9375vw; }
-.rb__ui.is-flipped[data-view="cards"] .rb__row { padding: 0.78125vw; border-left: 1px solid #2c2c36; border-right: 3px solid var(--genre); }
+.rb__ui.is-flipped[data-view="index"] .rb__row { padding-left: calc(0.26042 * var(--vw)); padding-right: calc(0.9375 * var(--vw)); }
+.rb__ui.is-flipped[data-view="cards"] .rb__row { padding: calc(0.78125 * var(--vw)); border-left: 1px solid #2c2c36; border-right: 3px solid var(--genre); }
 
 /* Giapponese, cinese e coreano non hanno il corsivo: restano dritti, con un po' di spazio tra i segni */
 .rb__genre-name:lang(ja), .rb__genre-name:lang(zh), .rb__genre-name:lang(ko),
@@ -743,26 +743,26 @@
 @keyframes rb-glow {
   0%, 40%, 100% {
     color: rgba(var(--t-text-rgb), 0.9);
-    text-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.25);
+    text-shadow: 0 0 calc(0.52083 * var(--vw)) rgba(var(--t-halo-rgb), 0.25);
   }
   20% {
     color: var(--t-bright);
-    text-shadow: 0 0 0.78125vw rgba(var(--t-halo-rgb), 0.75), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.35);
+    text-shadow: 0 0 calc(0.78125 * var(--vw)) rgba(var(--t-halo-rgb), 0.75), 0 0 calc(1.5625 * var(--vw)) rgba(var(--t-glow-rgb), 0.35);
   }
 }
 
 /* Riflessione in prima persona, firmata a destra */
 .rb__intro {
-  width: 36.45833vw; /* 700 px: resta al centro, la colonna dei generi sta a sinistra */
+  width: calc(36.45833 * var(--vw)); /* 700 px: resta al centro, la colonna dei generi sta a sinistra */
   margin: 0;
   padding: 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-weight: 700;
-  font-size: 1.5625vw; /* 30 px */
+  font-size: calc(1.5625 * var(--vw)); /* 30 px */
   line-height: 1.5; /* 45 px */
   text-align: center;
   color: rgba(var(--t-text-rgb), 0.9);
-  text-shadow: 0 0 0.52083vw rgba(var(--t-halo-rgb), 0.25);
+  text-shadow: 0 0 calc(0.52083 * var(--vw)) rgba(var(--t-halo-rgb), 0.25);
 }
 
 .rb__intro p {
@@ -774,8 +774,8 @@
 
 /* La firma sta sotto, a destra, in tondo (non corsivo) */
 .rb__sign {
-  margin-top: 1.45833vw; /* 28 px: 40 visibili */
-  font-size: 1.30208vw; /* 25 px */
+  margin-top: calc(1.45833 * var(--vw)); /* 28 px: 40 visibili */
+  font-size: calc(1.30208 * var(--vw)); /* 25 px */
   font-style: normal;
   letter-spacing: 0.08em; /* 2 px */
   text-align: right;

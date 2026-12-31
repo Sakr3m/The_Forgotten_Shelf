@@ -52,7 +52,16 @@ window.TFS_DEVICE = (function () {
   if (isPhone) document.documentElement.classList.add("is-phone");
   if (isRotate) document.documentElement.classList.add("is-rotate");
 
+  // La parte di finestra che il sito occupa: tutta, tranne nelle finestre molto larghe e basse, dove sta al centro
+  // (css/base.css). Chi mette qualcosa in un punto letto dallo schermo toglie x e resta dentro w.
+  function box() {
+    var W = window.innerWidth, wide = window.matchMedia && window.matchMedia("(min-aspect-ratio: 192/91)").matches;
+    var w = wide && !document.body.classList.contains("ks-window") ? window.innerHeight * 192 / 91 : W;
+    return { x: (W - w) / 2, w: w };
+  }
+
   return {
+    box: box,
     isMobile: isMobile,
     isPhone: isPhone,
     isRotate: isRotate,

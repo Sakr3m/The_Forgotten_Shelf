@@ -75,7 +75,7 @@
       buttons.forEach(function (b) { b.setAttribute("aria-label", E.text(b.getAttribute("data-i18n-label"))); });
       var at = button.getBoundingClientRect();
       document.dispatchEvent(new CustomEvent("mg:fan", { detail: menu }));
-      menu.style.left = at.left + "px";
+      menu.style.left = at.left - window.TFS_DEVICE.box().x + "px";
       menu.style.top = at.top + "px";
       // si apre verso il centro della pagina
       menu.style.setProperty("--dir", at.left + at.width / 2 > window.innerWidth / 2 ? "-1" : "1");

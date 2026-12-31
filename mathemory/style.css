@@ -3,7 +3,7 @@
 .ma {
   /* --u = 1 px a 1920 di larghezza. --p è uguale, ma sugli schermi più bassi si stringe:
      il corpo centrale (770) sta sempre 50 sotto il lettore e 50 sopra i pulsanti in basso */
-  --u: 0.0520833vw;
+  --u: calc(0.0520833 * var(--vw));
   --p: min(var(--u), calc((100vh - 310 * var(--u)) / 770));
   cursor: pointer;
   user-select: none;
@@ -64,7 +64,7 @@
 
 /* ---------- Schermata iniziale ---------- */
 .ma__welcome {
-  top: -0.78125vw; /* alzata di 15 px: il blocco (titolo + "Clicca per entrare") sta al centro della pagina */
+  top: calc(-0.78125 * var(--vw)); /* alzata di 15 px: il blocco (titolo + "Clicca per entrare") sta al centro della pagina */
   position: relative;
   text-align: center;
   transition: opacity var(--fade-ms) ease, visibility 0s linear 0s;

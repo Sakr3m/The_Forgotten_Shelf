@@ -14,7 +14,8 @@
   function hintRect() { // dove sta davvero la scritta "Clicca per entrare"
     var r = document.createRange();
     r.selectNodeContents(welcome.querySelector(".home__hint"));
-    return r.getBoundingClientRect();
+    var at = r.getBoundingClientRect(), x = window.TFS_DEVICE.box().x; // nelle misure del sito
+    return { left: at.left - x, right: at.right - x, top: at.top, bottom: at.bottom, width: at.width, height: at.height };
   }
   var title = document.getElementById("page-title");
 
@@ -124,7 +125,7 @@
 
   function build() {
     cancelAnimationFrame(raf);
-    W = window.innerWidth;
+    W = window.TFS_DEVICE.box().w;
     H = window.innerHeight;
     field.textContent = "";
     var D = LENS * W;

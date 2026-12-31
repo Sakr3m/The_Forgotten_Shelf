@@ -15,7 +15,7 @@
   display: flex;
   justify-content: space-between;
   height: 100%;
-  padding: 2.60417vw 2.60417vw 6.77083vw; /* 50 px sopra e ai lati; sotto si ferma 50 px sopra il pallino Steam (130 px) */
+  padding: calc(2.60417 * var(--vw)) calc(2.60417 * var(--vw)) calc(6.77083 * var(--vw)); /* 50 px sopra e ai lati; sotto si ferma 50 px sopra il pallino Steam (130 px) */
 }
 
 .st__box:focus {
@@ -25,24 +25,24 @@
 .st__col {
   display: flex;
   flex-direction: column;
-  width: 31.25vw; /* 600 px */
+  width: calc(31.25 * var(--vw)); /* 600 px */
   min-height: 0;
 }
 
 .st__title {
-  margin: 0 0 0.78125vw; /* 15 px */
-  line-height: 1.30208vw; /* 25 px: con la barra dei segnalibri le schede vengono 60 esatte */
-  font-size: 1.30208vw;
+  margin: 0 0 calc(0.78125 * var(--vw)); /* 15 px */
+  line-height: calc(1.30208 * var(--vw)); /* 25 px: con la barra dei segnalibri le schede vengono 60 esatte */
+  font-size: calc(1.30208 * var(--vw));
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .st__list {
-  --gap: 0.52083vw; /* 10 px */
+  --gap: calc(0.52083 * var(--vw)); /* 10 px */
   display: grid;
   flex: 1;
   /* ogni scheda prende un decimo dell'altezza: 10 ci stanno su qualunque schermo, e con meno giochi restano uguali */
-  grid-auto-rows: minmax(2.86458vw, min(3.90625vw, calc((100% - 9 * var(--gap)) / 10))); /* tra 55 e 75 px */
+  grid-auto-rows: minmax(calc(2.86458 * var(--vw)), min(calc(3.90625 * var(--vw)), calc((100% - 9 * var(--gap)) / 10))); /* tra 55 e 75 px */
   align-content: start;
   gap: var(--gap);
   min-height: 0;
@@ -53,16 +53,16 @@
 
 .st__item {
   display: grid;
-  grid-template-columns: 4.94792vw 1fr auto; /* copertina 95 px */
+  grid-template-columns: calc(4.94792 * var(--vw)) 1fr auto; /* copertina 95 px */
   align-items: center;
-  gap: 0.78125vw; /* 15 px */
-  padding: 0.26042vw 0.78125vw 0.26042vw 0.26042vw;
+  gap: calc(0.78125 * var(--vw)); /* 15 px */
+  padding: calc(0.26042 * var(--vw)) calc(0.78125 * var(--vw)) calc(0.26042 * var(--vw)) calc(0.26042 * var(--vw));
   line-height: 1.1;
   color: inherit;
   text-decoration: none;
   background: #0b0b0e;
   border: 2px solid rgba(var(--t-main-rgb), 0.5);
-  border-radius: 0.52083vw;
+  border-radius: calc(0.52083 * var(--vw));
   transition: border-color 0.2s ease;
   /* nelle schede EB Garamond (in piccolo si legge meglio); i titoli delle colonne restano in Cormorant */
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
@@ -78,7 +78,7 @@
   width: 100%;
   aspect-ratio: 92 / 43;
   object-fit: cover;
-  border-radius: 0.3125vw;
+  border-radius: calc(0.3125 * var(--vw));
   background: #000;
 }
 
@@ -92,7 +92,7 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis; /* i titoli lunghi non allungano la scheda */
-  font-size: 1.04167vw;
+  font-size: calc(1.04167 * var(--vw));
   font-weight: 600;
 }
 
@@ -101,7 +101,7 @@
   white-space: nowrap;
   text-overflow: ellipsis; /* una riga sola: le schede restano uguali nelle due colonne */
   opacity: 0.7;
-  font-size: 0.78125vw;
+  font-size: calc(0.78125 * var(--vw));
   font-weight: 400;
 }
 
@@ -114,8 +114,8 @@
 
 .st__was {
   display: flex;
-  gap: 0.3125vw;
-  font-size: 0.78125vw;
+  gap: calc(0.3125 * var(--vw));
+  font-size: calc(0.78125 * var(--vw));
   font-weight: 400;
 }
 
@@ -129,12 +129,12 @@
 
 .st__now {
   color: #66c0f4; /* azzurro di Steam */
-  font-size: 1.04167vw;
+  font-size: calc(1.04167 * var(--vw));
   font-weight: 600;
 }
 
 .st__msg {
   margin: 0;
-  font-size: 1.04167vw;
+  font-size: calc(1.04167 * var(--vw));
   opacity: 0.7;
 }

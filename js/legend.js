@@ -30,11 +30,12 @@
   function place() {
     var r = label.getBoundingClientRect();
     var w = tip.offsetWidth;
-    var margin = window.innerWidth * 0.0104; // 20 px a 1920
+    var margin = window.TFS_DEVICE.box().w * 0.0104; // 20 px a 1920
     var left = r.left + r.width / 2 - w / 2;
-    left = Math.max(margin, Math.min(window.innerWidth - w - margin, left));
-    tip.style.left = left + "px";
-    tip.style.bottom = (window.innerHeight - r.top + window.innerWidth * 0.0078) + "px"; // 15 px sopra la scritta
+    var page = window.TFS_DEVICE.box();
+    left = Math.max(page.x + margin, Math.min(page.x + page.w - w - margin, left));
+    tip.style.left = left - page.x + "px";
+    tip.style.bottom = (window.innerHeight - r.top + window.TFS_DEVICE.box().w * 0.0078) + "px"; // 15 px sopra la scritta
     tip.style.setProperty("--ax", (r.left + r.width / 2 - left) + "px"); // la codina punta al centro della scritta
   }
 

@@ -68,7 +68,7 @@
 
   function measure() {
     var ratio = window.devicePixelRatio || 1;
-    W = window.innerWidth; H = window.innerHeight;
+    W = window.TFS_DEVICE.box().w; H = window.innerHeight;
     v = Math.min(W / 1920, H / 1080);
     sky.width = W * ratio; sky.height = H * ratio;
     g.setTransform(ratio, 0, 0, ratio, 0, 0);

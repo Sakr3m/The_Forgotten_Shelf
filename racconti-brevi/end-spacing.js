@@ -71,7 +71,7 @@ window.TFS_END_SPACING = function (els) {
     /* i tre spazi dentro la pagina */
     gaps: function () {
       [els.end, name, share].forEach(function (el) { el.style.marginTop = ""; });
-      var k = window.innerWidth / 1920, last = els.rbody.lastElementChild;
+      var k = window.TFS_DEVICE.box().w / 1920, last = els.rbody.lastElementChild;
       if (last) {
         var textEnd = baseline(last, true) + ink(last, lastLine(last)).down;
         shift(els.end, 50 * k - (Math.round(els.like.getBoundingClientRect().top) - textEnd));
@@ -84,7 +84,7 @@ window.TFS_END_SPACING = function (els) {
     /* spazio in più in fondo perché sotto le lettere dell'invito restino 50 px */
     bottom: function () {
       var under = els.end.getBoundingClientRect().bottom - (baseline(share, true) + ink(share, share.textContent).down);
-      return Math.max(0, 50 * window.innerWidth / 1920 + nudge(1) - under) + "px";
+      return Math.max(0, 50 * window.TFS_DEVICE.box().w / 1920 + nudge(1) - under) + "px";
     }
   };
 };

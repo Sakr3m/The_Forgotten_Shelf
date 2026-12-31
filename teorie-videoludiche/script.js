@@ -13,7 +13,8 @@
   function hintRect() { // dove sta davvero la scritta "Clicca per entrare"
     var r = document.createRange();
     r.selectNodeContents(welcome.querySelector(".home__hint"));
-    return r.getBoundingClientRect();
+    var at = r.getBoundingClientRect(), x = window.TFS_DEVICE.box().x; // nelle misure del sito
+    return { left: at.left - x, right: at.right - x, top: at.top, bottom: at.bottom, width: at.width, height: at.height };
   }
 
   var reduceMotion =
@@ -80,7 +81,7 @@
 
   function spawn() {
     if (entered || spots.length >= LIGHTS) return;
-    W = window.innerWidth;
+    W = window.TFS_DEVICE.box().w;
     H = window.innerHeight;
     var obs = obstacles(), x = 0, y = 0, idx = 0, lay = null, ok = false;
     var pad = 0.025 * W; // aria tra una frase e l'altra (e tra le frasi e le altre lucine)
@@ -157,13 +158,13 @@
     timers.forEach(clearTimeout);
     timers = [];
     later(function () { field.textContent = ""; spots = []; shown = []; }, reduceMotion ? 0 : cfg.transition.fadeMs);
-    W = window.innerWidth;
+    W = window.TFS_DEVICE.box().w;
     H = window.innerHeight;
   }
 
   // il corsivo Fraunces si scarica una volta sola, con le lettere che servono alla lingua; poi partono le lucine
   function start() {
-    W = window.innerWidth;
+    W = window.TFS_DEVICE.box().w;
     H = window.innerHeight;
     var all = "";
     for (var i = 1; i <= PHRASES; i++) all += T(i);
@@ -173,7 +174,7 @@
   start();
 
   var rt;
-  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (entered) return; W = window.innerWidth; H = window.innerHeight; reset(); }, 300); });
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (entered) return; W = window.TFS_DEVICE.box().w; H = window.innerHeight; reset(); }, 300); });
 
   // Vale tutta la pagina (come nella home e nelle altre pagine). Lingua, lettore, pallini e barra stanno fuori da #page.
   page.addEventListener("click", enter);

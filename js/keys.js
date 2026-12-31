@@ -96,7 +96,7 @@
   // niente impaginazione né ridisegno a ogni spostamento, così segue il mouse senza ritardo)
   var size = null; // misure lette una volta: all'inizio del trascinamento e a ogni ricollocazione
 
-  function measure() { size = { w: box.offsetWidth, h: box.offsetHeight, W: window.innerWidth, H: window.innerHeight }; }
+  function measure() { size = { w: box.offsetWidth, h: box.offsetHeight, W: window.TFS_DEVICE.box().w, H: window.innerHeight }; }
 
   function put(x, y) {
     var maxX = Math.max(0, size.W - size.w), maxY = Math.max(0, size.H - size.h);
@@ -119,7 +119,7 @@
       e.preventDefault();
       measure();
       var r = box.getBoundingClientRect();
-      from = { x: e.clientX - r.left, y: e.clientY - r.top };
+      from = { x: e.clientX - r.left + window.TFS_DEVICE.box().x, y: e.clientY - r.top };
       box.setPointerCapture(e.pointerId);
       box.classList.add("is-dragged");
     });

@@ -10,8 +10,8 @@
 
 /* 1000 px di larghezza: la zona dove si gioca. I pallini sono da 50 px, come quelli in basso a sinistra */
 .ng__track {
-  --node: 2.60417vw;      /* 50 px */
-  --run: 52.08333vw;      /* 1000 px */
+  --node: calc(2.60417 * var(--vw));      /* 50 px */
+  --run: calc(52.08333 * var(--vw));      /* 1000 px */
   --s: calc((var(--run) - var(--node)) / 3); /* passo tra un pallino e il successivo: A, B, C, D a distanza uguale */
   position: relative;
   width: var(--run);
@@ -45,7 +45,7 @@
 .ng__mk--l { stroke: #8a5a36; }
 .ng__node.is-gone, .ng__path.is-gone { display: none; }
 .ng__node--fight svg { transition: filter 0.25s ease; }
-.ng__board.is-ready .ng__node--fight.is-next:hover svg, .ng__board.is-ready .ng__node--fight.is-next:focus-visible svg { filter: drop-shadow(0 0 0.6vw rgba(var(--t-glow-rgb), 0.7)); }
+.ng__board.is-ready .ng__node--fight.is-next:hover svg, .ng__board.is-ready .ng__node--fight.is-next:focus-visible svg { filter: drop-shadow(0 0 calc(0.6 * var(--vw)) rgba(var(--t-glow-rgb), 0.7)); }
 .ng__board.is-ready .ng__node.ng__node--fight.is-next:hover, .ng__board.is-ready .ng__node.ng__node--fight.is-next:focus-visible { box-shadow: none; color: var(--t-bright); }
 .ng__node[style*="--n"] { left: calc(var(--s) * var(--n)); }
 .ng__board.is-ready .ng__node.is-next { pointer-events: auto; cursor: pointer; }
@@ -81,7 +81,7 @@
   pointer-events: none;
   transition: transform 1.4s ease-in-out;
 }
-.ng__pawn svg { display: block; width: 1.30208vw; height: 1.82292vw; /* 25 x 35 px */ overflow: visible; fill: #f3e2c8; stroke: #6e4c2c; stroke-width: 0.8; stroke-linejoin: round; }
+.ng__pawn svg { display: block; width: calc(1.30208 * var(--vw)); height: calc(1.82292 * var(--vw)); /* 25 x 35 px */ overflow: visible; fill: #f3e2c8; stroke: #6e4c2c; stroke-width: 0.8; stroke-linejoin: round; }
 /* la posizione della pedina la imposta lo script (placePawn / walkPawn), lungo il sentiero */
 .ng__pawn.is-moving .ng__pawn-body { animation: ng-hop 0.4667s ease-in-out 3; }
 @keyframes ng-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
@@ -98,33 +98,33 @@
 .ng__bubble {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 1.5625vw); /* 30 px sopra il cerchietto (la codina occupa gli ultimi 15 px) */
+  bottom: calc(100% + calc(1.5625 * var(--vw))); /* 30 px sopra il cerchietto (la codina occupa gli ultimi 15 px) */
   box-sizing: border-box;
-  width: 20.8333vw; /* 400 px */
-  height: 5.20833vw; /* 100 px: il nome di chi parla sopra, il testo sotto */
+  width: calc(20.8333 * var(--vw)); /* 400 px */
+  height: calc(5.20833 * var(--vw)); /* 100 px: il nome di chi parla sopra, il testo sotto */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.520833vw; /* 10 px */
-  padding: 0 0.78125vw; /* 15 px */
+  gap: calc(0.520833 * var(--vw)); /* 10 px */
+  padding: 0 calc(0.78125 * var(--vw)); /* 15 px */
   text-align: center;
   font-family: "TFS Comic", "Cormorant Garamond", var(--serif); /* da fumetto; fuori dal latino ricade sui font del sito */
-  font-size: 1.041667vw; /* 20 px */
+  font-size: calc(1.041667 * var(--vw)); /* 20 px */
   font-weight: 700;
   line-height: 1.25;
   color: var(--t-text);
   background: rgba(11, 8, 6, 0.95);
   border: 2px solid #6e4c2c;
-  box-shadow: 0 0 1.2vw rgba(var(--t-halo-rgb), 0.2);
+  box-shadow: 0 0 calc(1.2 * var(--vw)) rgba(var(--t-halo-rgb), 0.2);
   opacity: 0;
   visibility: hidden;
-  transform: translateX(-50%) translateY(0.4vw);
+  transform: translateX(-50%) translateY(calc(0.4 * var(--vw)));
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
   pointer-events: none;
   cursor: pointer;
 }
-.ng__bwho { font-size: 1.041667vw; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #d9a05f; }
+.ng__bwho { font-size: calc(1.041667 * var(--vw)); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #d9a05f; }
 .ng__bwho:empty { display: none; }
 .ng__bw { animation: ng-bw 0.2s ease both; }
 @keyframes ng-bw { from { opacity: 0; } to { opacity: 1; } }
@@ -134,9 +134,9 @@
   content: "";
   position: absolute;
   left: 50%;
-  bottom: -0.38vw;
-  width: 0.78125vw; /* 15 px */
-  height: 0.78125vw;
+  bottom: calc(-0.38 * var(--vw));
+  width: calc(0.78125 * var(--vw)); /* 15 px */
+  height: calc(0.78125 * var(--vw));
   background: #0b0806;
   border-right: 2px solid #6e4c2c;
   border-bottom: 2px solid #6e4c2c;
@@ -144,9 +144,9 @@
 }
 
 /* voce che arriva da sinistra (fuori campo): la vignetta sta 100 px piu' a sinistra e la codina punta al bordo sinistro */
-.ng__bubble.is-left { left: calc(50% - 5.20833vw); } /* 100 px */
+.ng__bubble.is-left { left: calc(50% - calc(5.20833 * var(--vw))); } /* 100 px */
 .ng__bubble.is-left::after {
-  left: -0.38vw;
+  left: calc(-0.38 * var(--vw));
   top: 50%;
   bottom: auto;
   border-right: 0;
@@ -156,14 +156,14 @@
 }
 
 /* modi della vignetta: sussurrato (tratteggiata, testo piccolo e spento), pensato (angoli tondi, corsivo, due cerchietti al posto della codina), urlato (testo grande e chiaro, bordo acceso, tremolio) */
-.ng__bubble.is-whisper { border-style: dashed; font-size: 0.833333vw; color: #8c7355; } /* testo 16 px */
+.ng__bubble.is-whisper { border-style: dashed; font-size: calc(0.833333 * var(--vw)); color: #8c7355; } /* testo 16 px */
 .ng__bubble.is-whisper::after { border-right-style: dashed; border-bottom-style: dashed; }
-.ng__bubble.is-thought { border-radius: 1.30208vw; font-style: italic; color: #a98f6b; } /* angoli 25 px */
+.ng__bubble.is-thought { border-radius: calc(1.30208 * var(--vw)); font-style: italic; color: #a98f6b; } /* angoli 25 px */
 .ng__bubble.is-thought::after,
 .ng__bubble.is-thought::before { content: ""; position: absolute; left: 50%; box-sizing: border-box; background: #0b0806; border: 2px solid #6e4c2c; border-radius: 50%; transform: translateX(-50%); }
-.ng__bubble.is-thought::after { bottom: -1.04167vw; width: 0.520833vw; height: 0.520833vw; } /* 20 px sotto il bordo, cerchio da 10 px */
-.ng__bubble.is-thought::before { bottom: -1.5625vw; width: 0.260417vw; height: 0.260417vw; } /* 30 px sotto il bordo, cerchio da 5 px */
-.ng__bubble.is-shout { font-size: 1.30208vw; color: #ecd3ae; border-color: #e6a064; } /* testo 25 px */
+.ng__bubble.is-thought::after { bottom: calc(-1.04167 * var(--vw)); width: calc(0.520833 * var(--vw)); height: calc(0.520833 * var(--vw)); } /* 20 px sotto il bordo, cerchio da 10 px */
+.ng__bubble.is-thought::before { bottom: calc(-1.5625 * var(--vw)); width: calc(0.260417 * var(--vw)); height: calc(0.260417 * var(--vw)); } /* 30 px sotto il bordo, cerchio da 5 px */
+.ng__bubble.is-shout { font-size: calc(1.30208 * var(--vw)); color: #ecd3ae; border-color: #e6a064; } /* testo 25 px */
 .ng__bubble.is-shout::after { border-color: #e6a064; }
 @media (prefers-reduced-motion: no-preference) {
   .ng__bubble.is-shout.is-in { animation: ng-shout 0.25s steps(2) infinite; }

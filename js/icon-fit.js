@@ -13,7 +13,7 @@
     if (b.matches(SKIP)) return;
     // il pallino che mostra la grandezza scelta: il suo punto resta piccolo, medio o grande
     if (b.querySelector('svg > circle[fill="currentColor"]:only-child') && b.closest("[role=radiogroup]")) return;
-    var unit = window.innerWidth / 1920;
+    var unit = window.TFS_DEVICE.box().w / 1920;
     if (Math.abs(b.offsetWidth - 50 * unit) > 2) return;
     Array.prototype.forEach.call(b.querySelectorAll("svg"), draw);
     Array.prototype.forEach.call(b.querySelectorAll("img"), picture);
@@ -48,7 +48,7 @@
       s.style.width = s.style.height = "";
     }
     Array.prototype.forEach.call(s.querySelectorAll("[data-fitw]"), function (e) { e.style.strokeWidth = ""; e.removeAttribute("data-fitw"); });
-    var unit = window.innerWidth / 1920;
+    var unit = window.TFS_DEVICE.box().w / 1920;
     var vb = s.viewBox.baseVal, shown = parseFloat(getComputedStyle(s).width), ink;
     try { ink = s.getBBox(); } catch (e) { return; }
     if (!vb || !vb.width || !shown || !(ink.width || ink.height)) return; // non ancora disegnato: si riprova dopo

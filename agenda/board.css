@@ -578,7 +578,7 @@
 .ag__ask[hidden] { display: none; }
 .ag__askbox {
   width: calc(450 * var(--v));
-  max-width: 90vw;
+  max-width: calc(90 * var(--vw));
   padding: calc(35 * var(--v)) calc(35 * var(--v)) calc(30 * var(--v));
   text-align: center;
   background: #07070c;

@@ -1,5 +1,5 @@
 /* Esperienza dell'intro (solo home, js/shelf.js): scaffaliera, buio, torcia, cordino e Macroverso.
-   Riquadro di disegno 1920x910, come il resto del sito: 1 px di disegno = 0.05208vw. */
+   Riquadro di disegno 1920x910, come il resto del sito: 1 px di disegno = calc(0.05208 * var(--vw)). */
 
 .shelf[hidden] { display: none; }
 
@@ -14,8 +14,8 @@ body.has-shelf .lang__button { background: #000; }
   position: fixed;
   left: 0;
   top: var(--pad-y);
-  width: 100vw;
-  height: 47.39583vw;
+  width: calc(100 * var(--vw));
+  height: calc(47.39583 * var(--vw));
   pointer-events: none;
 }
 
@@ -33,15 +33,15 @@ body.has-shelf .lang__button { background: #000; }
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.52083vw; /* 10 px */
-  width: 20.83333vw; /* 400 px */
-  height: 8.33333vw; /* 160 px */
-  padding: 0 0 0.78125vw; /* 15 px */
+  gap: calc(0.52083 * var(--vw)); /* 10 px */
+  width: calc(20.83333 * var(--vw)); /* 400 px */
+  height: calc(8.33333 * var(--vw)); /* 160 px */
+  padding: 0 0 calc(0.78125 * var(--vw)); /* 15 px */
   border: 0;
   background: none;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   font-weight: 700;
-  font-size: 0.78125vw; /* 15 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(var(--t-text-rgb), 0.8);
@@ -52,8 +52,8 @@ body.has-shelf .lang__button { background: #000; }
 }
 
 .shelf__item svg {
-  width: 4.16667vw; /* 80 px */
-  height: 4.16667vw;
+  width: calc(4.16667 * var(--vw)); /* 80 px */
+  height: calc(4.16667 * var(--vw));
   fill: rgba(var(--t-main-rgb), 0.12);
   stroke: currentColor;
   stroke-width: 1.2;
@@ -97,11 +97,11 @@ body.has-shelf .lang__button { background: #000; }
 }
 
 .shelf[data-state="torch"] .shelf__dark {
-  background: radial-gradient(circle 12vw at var(--tx) var(--ty), rgba(0, 0, 0, 0.08) 0, rgba(0, 0, 0, 0.3) 45%, rgba(0, 0, 0, 0.8) 75%, #000 100%);
+  background: radial-gradient(circle calc(12 * var(--vw)) at var(--tx) var(--ty), rgba(0, 0, 0, 0.08) 0, rgba(0, 0, 0, 0.3) 45%, rgba(0, 0, 0, 0.8) 75%, #000 100%);
 }
 
 .shelf[data-state="torch"] .shelf__dark::before {
-  background: radial-gradient(circle 12vw at var(--tx) var(--ty), rgba(255, 200, 120, 0.09), transparent 100%);
+  background: radial-gradient(circle calc(12 * var(--vw)) at var(--tx) var(--ty), rgba(255, 200, 120, 0.09), transparent 100%);
 }
 
 .shelf[data-state="torch"] .shelf__dark::after {
@@ -120,10 +120,10 @@ body.has-shelf .lang__button { background: #000; }
 .shelf__torch {
   position: fixed;
   z-index: 43;
-  left: calc(50% - 2.08333vw);
-  top: calc(var(--pad-y) + 39.0625vw); /* 750 px */
-  width: 4.16667vw; /* 80 px */
-  height: 8.33333vw; /* 160 px */
+  left: calc(50% - calc(2.08333 * var(--vw)));
+  top: calc(var(--pad-y) + calc(39.0625 * var(--vw))); /* 750 px */
+  width: calc(4.16667 * var(--vw)); /* 80 px */
+  height: calc(8.33333 * var(--vw)); /* 160 px */
   pointer-events: none;
   transform: rotate(var(--turn, 0rad));
   transform-origin: 50% 100%;
@@ -168,10 +168,10 @@ body.has-shelf .lang__button { background: #000; }
 
 .shelf__pull {
   position: absolute;
-  left: 91.92708vw; /* 1765 px */
-  top: 23.95833vw; /* 460 px */
-  width: 3.125vw; /* 60 px */
-  height: 5.20833vw; /* 100 px */
+  left: calc(91.92708 * var(--vw)); /* 1765 px */
+  top: calc(23.95833 * var(--vw)); /* 460 px */
+  width: calc(3.125 * var(--vw)); /* 60 px */
+  height: calc(5.20833 * var(--vw)); /* 100 px */
   padding: 0;
   border: 0;
   background: none;
@@ -226,10 +226,10 @@ body.has-shelf .lang__button { background: #000; }
 /* i video hanno il fondo nero: con "screen" il nero sparisce e sotto restano le stelle */
 .shelf__nebula {
   mix-blend-mode: screen;
-  left: 32.55208vw; /* 625 px: 670x670 al centro */
-  top: 5.20833vw;
-  width: 34.89583vw;
-  height: 34.89583vw;
+  left: calc(32.55208 * var(--vw)); /* 625 px: 670x670 al centro */
+  top: calc(5.20833 * var(--vw));
+  width: calc(34.89583 * var(--vw));
+  height: calc(34.89583 * var(--vw));
 }
 
 .shelf__anim {
@@ -245,10 +245,10 @@ body.has-shelf .lang__button { background: #000; }
 .shelf__anim--click { transition-duration: 0.2s; }
 
 .shelf__hit {
-  left: 39.0625vw; /* 750 px */
-  top: 11.71875vw;
-  width: 21.875vw; /* 420 px */
-  height: 21.875vw;
+  left: calc(39.0625 * var(--vw)); /* 750 px */
+  top: calc(11.71875 * var(--vw));
+  width: calc(21.875 * var(--vw)); /* 420 px */
+  height: calc(21.875 * var(--vw));
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -270,34 +270,34 @@ body.has-shelf .lang__button { background: #000; }
 }
 
 .shelf__name {
-  left: 32.55208vw;
-  top: 39.0625vw; /* 750 px */
-  width: 34.89583vw;
+  left: calc(32.55208 * var(--vw));
+  top: calc(39.0625 * var(--vw)); /* 750 px */
+  width: calc(34.89583 * var(--vw));
   margin: 0;
   padding-left: 0.3em;
   text-align: center;
-  font-size: 1.5625vw; /* 30 px */
+  font-size: calc(1.5625 * var(--vw)); /* 30 px */
   opacity: 0;
 }
 
 .shelf__macro.is-lit .shelf__name { opacity: 1; }
 
-.shelf__macro.is-open .shelf__nebula { left: 18.22917vw; } /* 350 px */
-.shelf__macro.is-open .shelf__hit { left: 24.73958vw; }
+.shelf__macro.is-open .shelf__nebula { left: calc(18.22917 * var(--vw)); } /* 350 px */
+.shelf__macro.is-open .shelf__hit { left: calc(24.73958 * var(--vw)); }
 .shelf__macro.is-open .shelf__name { opacity: 0; }
 
 .shelf__card {
   position: absolute;
-  left: 55.20833vw; /* 1060 px */
-  top: 13.02083vw;
+  left: calc(55.20833 * var(--vw)); /* 1060 px */
+  top: calc(13.02083 * var(--vw));
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  width: 20.83333vw; /* 400 px */
-  height: 20.83333vw;
-  padding: 1.5625vw 1.30208vw;
+  width: calc(20.83333 * var(--vw)); /* 400 px */
+  height: calc(20.83333 * var(--vw));
+  padding: calc(1.5625 * var(--vw)) calc(1.30208 * var(--vw));
   border: 2px solid #f2ead9;
   background: rgba(5, 4, 8, 0.92);
   box-shadow: 0 0 40px rgba(255, 190, 110, 0.18);
@@ -317,8 +317,8 @@ body.has-shelf .lang__button { background: #000; }
   transition: opacity 0.5s ease 0.25s;
 }
 
-.shelf__card h2 { margin: 0; font-size: 1.5625vw; }
-.shelf__card p { margin: 0; font-size: 1.04167vw; line-height: 1.5; white-space: pre-line; }
+.shelf__card h2 { margin: 0; font-size: calc(1.5625 * var(--vw)); }
+.shelf__card p { margin: 0; font-size: calc(1.04167 * var(--vw)); line-height: 1.5; white-space: pre-line; }
 
 .shelf__close,
 .shelf__soon {
@@ -329,21 +329,21 @@ body.has-shelf .lang__button { background: #000; }
 
 .shelf__close {
   position: absolute;
-  top: 0.52083vw;
-  right: 0.52083vw;
-  width: 2.60417vw; /* 50 px */
-  height: 2.60417vw;
+  top: calc(0.52083 * var(--vw));
+  right: calc(0.52083 * var(--vw));
+  width: calc(2.60417 * var(--vw)); /* 50 px */
+  height: calc(2.60417 * var(--vw));
   border: 0;
-  font-size: 1.5625vw;
+  font-size: calc(1.5625 * var(--vw));
   cursor: pointer;
 }
 
 .shelf__soon {
-  width: 10.41667vw; /* 200 px */
-  height: 2.60417vw;
+  width: calc(10.41667 * var(--vw)); /* 200 px */
+  height: calc(2.60417 * var(--vw));
   border: 2px solid #6d675c;
   color: #8b8477;
-  font-size: 1.04167vw;
+  font-size: calc(1.04167 * var(--vw));
 }
 
 /* "Salta" sta sopra il buio e la torcia */

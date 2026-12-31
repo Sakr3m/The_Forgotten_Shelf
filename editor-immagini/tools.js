@@ -727,7 +727,8 @@
       area.value = "";
     }
     box.hidden = false;
-    box.style.left = IE.clamp(e.clientX, 0, window.innerWidth - box.offsetWidth - 10) + "px";
+    var page = window.TFS_DEVICE.box();
+    box.style.left = IE.clamp(e.clientX - page.x, 0, page.w - box.offsetWidth - 10) + "px";
     box.style.top = IE.clamp(e.clientY + 40, 0, window.innerHeight - box.offsetHeight - 10) + "px";
     IE.changed("layers");
     window.setTimeout(function () { area.focus(); }, 0);

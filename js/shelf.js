@@ -449,7 +449,7 @@
   });
   pull.addEventListener("pointermove", function (e) {
     if (!dragging) return;
-    var d = (e.clientY - startY) * W / window.innerWidth;
+    var d = (e.clientY - startY) * W / window.TFS_DEVICE.box().w;
     moved = Math.max(moved, d);
     y = Math.max(0, Math.min(60, d));
   });
@@ -474,13 +474,13 @@
     dark.style.setProperty("--tx", at.x + "px");
     dark.style.setProperty("--ty", at.y + "px");
     var box = torch.getBoundingClientRect();
-    var bx = window.innerWidth / 2, by = parseFloat(window.getComputedStyle(torch).top) + torch.offsetHeight;
+    var bx = window.TFS_DEVICE.box().w / 2, by = parseFloat(window.getComputedStyle(torch).top) + torch.offsetHeight;
     if (box.width) torch.style.setProperty("--turn", Math.atan2(at.x - bx, Math.max(1, by - at.y)) + "rad");
     torchRaf = state === "torch" ? window.requestAnimationFrame(follow) : 0;
   }
   document.addEventListener("pointermove", function (e) {
     if (state !== "torch") return;
-    aim.x = e.clientX;
+    aim.x = e.clientX - window.TFS_DEVICE.box().x;
     aim.y = e.clientY;
   });
 
@@ -505,7 +505,7 @@
   // cielo del Macroverso: due veli di stelle che si alternano piano (css/shelf.css), disegnati una volta sola
   var skyDrawn = "";
   function paintSky() {
-    var w = window.innerWidth, h = Math.round(w * H / W);
+    var w = window.TFS_DEVICE.box().w, h = Math.round(w * H / W);
     if (skyDrawn === w + "x" + h) return;
     skyDrawn = w + "x" + h;
     var tint = ["#ffffff", "#cfd9ff", "#ffe9c9", "#e3d2ff"], k = w / W;
@@ -560,7 +560,7 @@
       paintWood();
       if (document.fonts) document.fonts.load('700 45px "Cormorant Garamond"').then(function () { drawn = 0; paintWood(); });
       drawCord();
-      aim.x = at.x = window.innerWidth / 2;
+      aim.x = at.x = window.TFS_DEVICE.box().w / 2;
       aim.y = at.y = window.innerHeight * 0.55;
       document.body.classList.remove("is-entered");
       go("torch");

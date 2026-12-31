@@ -241,7 +241,7 @@
     var f = 1, dy = 0;
     if (readOn && shown()) {
       var h = book.offsetHeight;
-      var out = window.innerWidth * 50 / 1920; // quanto il segnalibro sporge sopra il libro
+      var out = window.TFS_DEVICE.box().w * 50 / 1920; // quanto il segnalibro sporge sopra il libro
       f = (window.innerHeight - 50) / (h + out);
       dy = (window.innerHeight + out * f) / 2 - (book.offsetTop + h / 2);
     }

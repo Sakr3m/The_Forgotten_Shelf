@@ -38,7 +38,7 @@
   margin: 0;
   text-align: center;
   font-weight: 700;
-  font-size: 5.72917vw; /* 110 px a 1920, scala con lo schermo */
+  font-size: calc(5.72917 * var(--vw)); /* 110 px a 1920, scala con lo schermo */
   white-space: nowrap;
   letter-spacing: 0.08096em; /* 8,9 px: il titolo inglese è largo 1520 px */
   line-height: 1.09091; /* 120 px */
@@ -105,20 +105,20 @@
   position: fixed;
   z-index: 60;
   box-sizing: border-box;
-  width: 23.4375vw; /* 450 px */
-  padding: 0.78125vw 1.04167vw; /* 15 px 20 px */
+  width: calc(23.4375 * var(--vw)); /* 450 px */
+  padding: calc(0.78125 * var(--vw)) calc(1.04167 * var(--vw)); /* 15 px 20 px */
   font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
   font-style: italic;
   font-variant-numeric: lining-nums;
   font-weight: 400;
-  font-size: 0.78125vw; /* 15 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
   line-height: 1.5;
   text-align: left;
   color: var(--t-bright);
   background: #000;
   border: 1px solid var(--t-light);
-  border-radius: 0.52083vw;
-  box-shadow: 0 0 0.9375vw rgba(var(--t-halo-rgb), 0.35);
+  border-radius: calc(0.52083 * var(--vw));
+  box-shadow: 0 0 calc(0.9375 * var(--vw)) rgba(var(--t-halo-rgb), 0.35);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -136,8 +136,8 @@
 }
 
 .legend-tip p + p {
-  margin-top: 0.52083vw; /* 10 px */
-  padding-top: 0.52083vw;
+  margin-top: calc(0.52083 * var(--vw)); /* 10 px */
+  padding-top: calc(0.52083 * var(--vw));
   border-top: 1px solid rgba(var(--t-light-rgb), 0.35);
 }
 
@@ -146,10 +146,10 @@
   position: absolute;
   box-sizing: border-box;
   left: calc(var(--ax, 50%) - 1px);
-  bottom: -0.30208vw;
-  width: 0.52083vw;
-  height: 0.52083vw;
-  margin-left: -0.26042vw;
+  bottom: calc(-0.30208 * var(--vw));
+  width: calc(0.52083 * var(--vw));
+  height: calc(0.52083 * var(--vw));
+  margin-left: calc(-0.26042 * var(--vw));
   background: #000;
   border: 1px solid var(--t-light);
   border-top: 0;
@@ -168,7 +168,7 @@ body:lang(ko) .legend-tip {
 
 /* Pallino solo della home, tra Ko-fi e Avviso (nelle altre pagine lì sta il pallino Sezioni) */
 .round-link.round-link--mode {
-  left: 18.22917vw; /* 350 px: 50 px dopo Ko-fi */
+  left: calc(18.22917 * var(--vw)); /* 350 px: 50 px dopo Ko-fi */
   padding: 0;
 }
 
@@ -185,14 +185,14 @@ body.is-void .lang { display: none; }
 .intro-skip {
   position: fixed;
   left: 50%;
-  bottom: calc(1.5625vw + var(--pad-y)); /* 30 px */
+  bottom: calc(calc(1.5625 * var(--vw)) + var(--pad-y)); /* 30 px */
   transform: translateX(-50%);
   z-index: 10;
   box-sizing: border-box;
-  width: 13.02083vw; /* 250 px */
-  height: 2.60417vw; /* 50 px */
+  width: calc(13.02083 * var(--vw)); /* 250 px */
+  height: calc(2.60417 * var(--vw)); /* 50 px */
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 0.78125vw; /* 15 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;

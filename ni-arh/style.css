@@ -2,8 +2,8 @@
    Schermata del titolo con il logo (immagine su R2) e menu da videogioco. Misure in vw, riferimento 1920 px. */
 
 .ng {
-  /* 1 unità = 1vw a 1920x1080; se la finestra è più alta del 16:9 si rimpicciolisce per non sovrapporsi al piè di pagina */
-  --u: min(1vw, calc(var(--stage-h) * 0.01777778));
+  /* 1 unità = calc(1 * var(--vw)) a 1920x1080; se la finestra è più alta del 16:9 si rimpicciolisce per non sovrapporsi al piè di pagina */
+  --u: min(calc(1 * var(--vw)), calc(var(--stage-h) * 0.01777778));
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -152,7 +152,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(50% + calc(11.94295 * var(--u)) + 2.61406vw); /* punta degli ornamenti (scala col logo) + 50 px visibili fino alle lettere (in vw, come le altre pagine) */
+  top: calc(50% + calc(11.94295 * var(--u)) + calc(2.61406 * var(--vw))); /* punta degli ornamenti (scala col logo) + 50 px visibili fino alle lettere (in vw, come le altre pagine) */
   margin: 0;
   text-align: center;
   transition: opacity var(--fade-ms) ease;
@@ -168,7 +168,7 @@
 
 .ng__hint-text {
   display: inline-block;
-  font-size: 1.04167vw; /* 20 px: in vw (non in --u) così è identico a quello della home e di Racconti brevi in ogni finestra */
+  font-size: calc(1.04167 * var(--vw)); /* 20 px: in vw (non in --u) così è identico a quello della home e di Racconti brevi in ogni finestra */
   white-space: nowrap;
   letter-spacing: 0.34867em; /* 7 px */
   line-height: 1.25; /* 25 px */

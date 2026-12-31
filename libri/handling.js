@@ -32,7 +32,7 @@
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
   function zoomed() { return book.classList.contains("is-zoom"); }
-  function unit() { return window.innerWidth / 1920; }
+  function unit() { return window.TFS_DEVICE.box().w / 1920; }
   function save(key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* ignora */ } }
 
   /* ---------- i tre pallini ---------- */

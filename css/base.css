@@ -14,11 +14,20 @@ body {
   color: #e8dfc4;
 }
 
+/* La larghezza su cui si misura tutto: di norma quella della finestra (1vw). Nelle finestre più larghe e basse del
+   disegno (1920x910, es. ultrawide) comanda l'altezza, e la pagina resta al centro con il nero ai lati. */
+:root { --vw: min(1vw, 2.10989vh); }
+
+/* qui il body fa anche da riferimento per tutto ciò che è fisso (in JS: TFS_DEVICE.box) */
+@media (min-aspect-ratio: 192/91) {
+  html:not(.ks-window) body { width: calc(100 * var(--vw)); margin: 0 auto; transform: translateZ(0); }
+}
+
 /* Il sito non si allunga: la sua altezza è al massimo 910 px su 1920 (la finestra con la barra dei segnalibri).
    Lo spazio in più (senza barra, a schermo intero) si divide a metà, sopra e sotto: --pad-y. Chi è fisso allo
    schermo e attaccato in alto o in basso deve aggiungerlo alla sua distanza. */
 :root {
-  --pad-y: max(0px, (100vh - 47.39583vw) / 2);
+  --pad-y: max(0px, (100vh - calc(47.39583 * var(--vw))) / 2);
   --stage-h: calc(100vh - 2 * var(--pad-y));
 }
 
@@ -144,7 +153,7 @@ body {
   justify-content: center;
   width: 100%;
   height: 100%;
-  padding: 0 5vw;
+  padding: 0 calc(5 * var(--vw));
   background: radial-gradient(ellipse at center, #14141c 0%, #05050a 55%, #000 80%);
 }
 

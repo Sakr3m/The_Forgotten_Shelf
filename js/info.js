@@ -72,8 +72,9 @@
     var r = popFrom.getBoundingClientRect();
     var w = pop.offsetWidth;
     var h = pop.offsetHeight;
-    var left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
-    pop.style.left = left + "px";
+    var page = window.TFS_DEVICE.box();
+    var left = Math.min(Math.max(page.x + 8, r.left + r.width / 2 - w / 2), page.x + page.w - w - 8);
+    pop.style.left = left - page.x + "px";
     pop.style.top = Math.max(8, r.top - h - 14) + "px";
     pop.style.setProperty("--ax", Math.min(Math.max(14, r.left + r.width / 2 - left), w - 14) + "px"); // la codina punta al centro della "i"
   }
@@ -146,17 +147,17 @@
   // fumetto di un ventaglio: di fianco, oltre il pallino, con la codina all'altezza del centro di ciò che si indica.
   // Se tra ventaglio e bordo non c'è posto (i binari esterni dei banchi), va sotto (o sopra) il ventaglio, codina al centro
   function placeFan(fan) {
-    var W = window.innerWidth, H = window.innerHeight;
+    var page = window.TFS_DEVICE.box(), W = page.x + page.w, H = window.innerHeight; // W: il bordo destro del sito
     var h = fan.head.getBoundingClientRect();
     var p = spot.getBoundingClientRect();
     var cx = p.left + p.width / 2, cy = p.top + p.height / 2;
-    var right = h.left + h.width / 2 >= W / 2;
+    var right = h.left + h.width / 2 >= page.x + page.w / 2;
     var all = fan.parts.map(function (b) { return b.getBoundingClientRect(); });
     function most(side, f) { return f.apply(Math, all.map(function (r) { return r[side]; })); }
     var edge = right ? most("right", Math.max) : most("left", Math.min);
-    var room = (right ? W - edge : edge) - 12 - 8;
+    var room = (right ? W - edge : edge - page.x) - 12 - 8;
     var beside = room >= 120;
-    tip.style.maxWidth = beside ? Math.min(W * 0.15625, room) + "px" : "";
+    tip.style.maxWidth = beside ? Math.min(page.w * 0.15625, room) + "px" : "";
     tip.classList.remove("is-side-left", "is-side-right", "is-below");
     tip.style.left = "0px";
     tip.style.top = "0px";
@@ -167,9 +168,9 @@
       tip.classList.add(right ? "is-side-right" : "is-side-left");
       tip.style.setProperty("--ay", Math.min(Math.max(14, cy - top), th - 14) + "px");
     } else {
-      left = right ? W - 8 - w : 8;
+      left = right ? W - 8 - w : page.x + 8;
       // la codina deve poter arrivare al centro del pulsante
-      left = Math.max(8, Math.min(W - 8 - w, Math.max(cx + 14 - w, Math.min(left, cx - 14))));
+      left = Math.max(page.x + 8, Math.min(W - 8 - w, Math.max(cx + 14 - w, Math.min(left, cx - 14))));
       // un petalo nella metà alta si spiega da sopra: da sotto la codina sembrerebbe indicare il petalo più in basso
       var hi = most("top", Math.min), lo = most("bottom", Math.max);
       var below = lo + 12 + th <= H - 8 && !(cy < (hi + lo) / 2 - 5 && hi - th - 12 >= 8);
@@ -177,7 +178,7 @@
       tip.classList.toggle("is-below", below);
       tip.style.setProperty("--ax", (cx - left) + "px");
     }
-    tip.style.left = left + "px";
+    tip.style.left = left - page.x + "px";
     tip.style.top = top + "px";
     tip.classList.add("is-on");
   }
@@ -240,7 +241,8 @@
       // ovunque sia fermo il mouse. Il corpo può spostarsi di lato per restare nella pagina, la codina no.
       var q = spot.getBoundingClientRect();
       var ax = q.left + q.width / 2;
-      var left = Math.min(Math.max(8, ax - w / 2), window.innerWidth - w - 8);
+      var page = window.TFS_DEVICE.box();
+      var left = Math.min(Math.max(page.x + 8, ax - w / 2), page.x + page.w - w - 8);
       var below = r.top - h - 12 < 8 || !!sheet && sheet.getAttribute("data-sheet") === "up";
       var top = below ? r.bottom + 12 : r.top - h - 12;
       // elemento alto quasi quanto la finestra (le pagine in Modalità lettura): né sopra né sotto, si punta al suo centro
@@ -250,7 +252,7 @@
       }
       tip.classList.toggle("is-below", below);
       tip.style.setProperty("--ax", Math.min(Math.max(14, ax - left), w - 14) + "px");
-      tip.style.left = left + "px";
+      tip.style.left = left - page.x + "px";
       tip.style.top = top + "px";
       tip.classList.add("is-on");
     };

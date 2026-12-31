@@ -246,7 +246,7 @@
     var H = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) ;
     var k = Math.min((W - 4) / world.W, (H - 4) / world.H);
     // lo spazio libero tra il riquadro della mappa e quello che lo contiene è un multiplo di 5 px (a 1920), uguale dai due lati
-    var ten = window.TFS_DEVICE.isPhone ? 5 : 10 * window.innerWidth / 1920;
+    var ten = window.TFS_DEVICE.isPhone ? 5 : 10 * window.TFS_DEVICE.box().w / 1920;
     function step(size, max, box) {
       var n = box - Math.round((box - size - 4) / ten) * ten;
       if (n > max + 0.5) n -= ten;

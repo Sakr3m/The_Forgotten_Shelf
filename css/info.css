@@ -6,21 +6,21 @@
   position: fixed;
   z-index: 60;
   box-sizing: border-box;
-  max-width: 15.625vw; /* 300 px */
-  padding: 0.52083vw 0.78125vw; /* 10 px 15 px */
+  max-width: calc(15.625 * var(--vw)); /* 300 px */
+  padding: calc(0.52083 * var(--vw)) calc(0.78125 * var(--vw)); /* 10 px 15 px */
   font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif);
   font-style: italic;
   font-variant-numeric: lining-nums;
   font-weight: 400;
-  font-size: 0.78125vw; /* 15 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
   line-height: 1.5;
   text-align: left;
   white-space: pre-line; /* un \n nel testo va a capo */
   color: var(--t-bright);
   background: #000;
   border: 1px solid var(--t-light);
-  border-radius: 0.52083vw;
-  box-shadow: 0 0 0.9375vw rgba(var(--t-halo-rgb), 0.35);
+  border-radius: calc(0.52083 * var(--vw));
+  box-shadow: 0 0 calc(0.9375 * var(--vw)) rgba(var(--t-halo-rgb), 0.35);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -29,8 +29,8 @@
 
 /* Nota sotto la frase principale: staccata da un filetto, un po' più spenta */
 .info-tip__note {
-  margin-top: 0.52083vw; /* 10 px */
-  padding-top: 0.52083vw; /* 10 px */
+  margin-top: calc(0.52083 * var(--vw)); /* 10 px */
+  padding-top: calc(0.52083 * var(--vw)); /* 10 px */
   border-top: 1px solid rgba(var(--t-light-rgb), 0.35);
   color: rgba(var(--t-bright-rgb), 0.75);
 }
@@ -47,22 +47,22 @@
   position: fixed;
   z-index: 60;
   box-sizing: border-box;
-  width: 14.0625vw; /* 270 px */
-  padding: 0.625vw 0.78125vw; /* 12 px 15 px */
+  width: calc(14.0625 * var(--vw)); /* 270 px */
+  padding: calc(0.625 * var(--vw)) calc(0.78125 * var(--vw)); /* 12 px 15 px */
   font-family: "Playfair Display", var(--btn-font, "Playfair Display"), var(--serif); /* stesso font dei fumetti dei singoli elementi */
   font-style: italic;
   font-variant-numeric: lining-nums;
-  font-size: 0.78125vw; /* 15 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
   font-weight: 400;
   line-height: 1.25;
   text-align: center;
   color: var(--t-text);
   background: rgba(11, 8, 6, 0.95);
   border: 1px solid var(--t-light);
-  box-shadow: 0 0 1.2vw rgba(var(--t-halo-rgb), 0.2);
+  box-shadow: 0 0 calc(1.2 * var(--vw)) rgba(var(--t-halo-rgb), 0.2);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(0.4vw);
+  transform: translateY(calc(0.4 * var(--vw)));
   transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
   pointer-events: none;
   cursor: pointer;
@@ -79,9 +79,9 @@
   position: absolute;
   box-sizing: border-box;
   left: calc(var(--ax, 50%) - 1px); /* -1 px: la posizione parte dall'interno del bordo del fumetto */
-  bottom: -0.38vw;
-  width: 0.7vw;
-  height: 0.7vw;
+  bottom: calc(-0.38 * var(--vw));
+  width: calc(0.7 * var(--vw));
+  height: calc(0.7 * var(--vw));
   background: rgba(11, 8, 6, 0.95);
   border-right: 1px solid var(--t-light);
   border-bottom: 1px solid var(--t-light);
@@ -94,15 +94,15 @@
   position: absolute;
   box-sizing: border-box;
   left: calc(var(--ax, 50%) - 1px); /* -1 px: la posizione parte dall'interno del bordo del fumetto */
-  width: 0.52083vw;
-  height: 0.52083vw;
-  margin-left: -0.26042vw;
+  width: calc(0.52083 * var(--vw));
+  height: calc(0.52083 * var(--vw));
+  margin-left: calc(-0.26042 * var(--vw));
   background: #000;
   border: 1px solid var(--t-light);
   border-top: 0;
   border-left: 0;
   transform: rotate(45deg);
-  bottom: -0.30208vw;
+  bottom: calc(-0.30208 * var(--vw));
 }
 /* Fumetto di lato: la codina sta sul lato dell'elemento (--ay = posizione verticale della punta) */
 .info-tip.is-side-left::after,
@@ -110,10 +110,10 @@
   bottom: auto;
   top: calc(var(--ay, 50%) - 1px);
   margin-left: 0;
-  margin-top: -0.26042vw;
+  margin-top: calc(-0.26042 * var(--vw));
 }
 .info-tip.is-side-right::after {
-  left: -0.30208vw;
+  left: calc(-0.30208 * var(--vw));
   border: 1px solid var(--t-light);
   border-top: 0;
   border-right: 0;
@@ -121,7 +121,7 @@
 }
 .info-tip.is-side-left::after {
   left: auto;
-  right: -0.30208vw;
+  right: calc(-0.30208 * var(--vw));
   border: 1px solid var(--t-light);
   border-bottom: 0;
   border-left: 0;
@@ -129,7 +129,7 @@
 }
 .info-tip.is-below::after {
   bottom: auto;
-  top: -0.30208vw;
+  top: calc(-0.30208 * var(--vw));
   transform: rotate(225deg);
 }
 
@@ -169,5 +169,5 @@ body:lang(ko) .info-tip, body:lang(ko) .info-pop {
   font-family: var(--btn-font), var(--serif);
   font-style: normal;
   font-weight: 600;
-  font-size: 1.04167vw; /* 20 px: i font di queste lingue sono al 75%, così si vedono 15 px come nelle altre */
+  font-size: calc(1.04167 * var(--vw)); /* 20 px: i font di queste lingue sono al 75%, così si vedono 15 px come nelle altre */
 }

@@ -2,7 +2,7 @@
    Annulla e Ripeti stanno in alto a destra, alle stesse coordinate in tutte e tre le pagine, qualunque sia la lunghezza delle colonne.
    Misure riferite a 1920 px: pallini da 50 in colonne da 100, col nome sotto. */
 .tfs-corner {
-  --v: 0.0520833vw;
+  --v: calc(0.0520833 * var(--vw));
   display: none;
   position: fixed;
   top: calc(75 * var(--v) + var(--pad-y));

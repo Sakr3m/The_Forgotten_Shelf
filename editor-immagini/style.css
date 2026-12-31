@@ -14,7 +14,7 @@
 }
 
 .ie__welcome {
-  top: -1.82292vw; /* alzata di 35 px: il blocco (titolo + "Clicca per entrare") sta al centro della pagina */
+  top: calc(-1.82292 * var(--vw)); /* alzata di 35 px: il blocco (titolo + "Clicca per entrare") sta al centro della pagina */
   position: relative; /* titolo e filetto stanno al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
   text-align: center;
 }
@@ -40,23 +40,23 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.78125vw; /* 15 px */
-  min-height: 6.77083vw; /* 130 px: il posto del titolo è tenuto anche prima che le rune siano composte, così niente salti */
-  max-width: 90vw;
+  gap: calc(0.78125 * var(--vw)); /* 15 px */
+  min-height: calc(6.77083 * var(--vw)); /* 130 px: il posto del titolo è tenuto anche prima che le rune siano composte, così niente salti */
+  max-width: calc(90 * var(--vw));
   margin: 0 auto;
 }
 
 .ie__r {
-  width: 3.125vw; /* 60 px */
+  width: calc(3.125 * var(--vw)); /* 60 px */
   text-align: center;
 }
 
-.ie__r--sp { width: 2.60417vw; } /* 50 px: spazio fra le parole */
+.ie__r--sp { width: calc(2.60417 * var(--vw)); } /* 50 px: spazio fra le parole */
 
 .ie__r svg {
   display: block;
-  width: 2.34375vw;  /* 45 px */
-  height: 3.125vw; /* 60 px */
+  width: calc(2.34375 * var(--vw));  /* 45 px */
+  height: calc(3.125 * var(--vw)); /* 60 px */
   margin: 0 auto;
   fill: none;
   stroke: rgba(var(--t-main-rgb), 0.28);
@@ -66,19 +66,19 @@
 
 .ie__r .ie__l {
   display: block;
-  margin-top: 0.52083vw; /* 10 px */
+  margin-top: calc(0.52083 * var(--vw)); /* 10 px */
   font-family: "Philosopher", var(--btn-font, "Philosopher"), var(--serif); /* aste appuntite, in tono con le rune */
   font-weight: 700;
-  font-size: 2.60417vw; /* 50 px, come il titolo di prima */
+  font-size: calc(2.60417 * var(--vw)); /* 50 px, come il titolo di prima */
   line-height: 1.2;
   text-transform: uppercase;
   color: var(--t-bright);
-  text-shadow: 0 0 0.72917vw rgba(var(--t-halo-rgb), 0.6), 0 0 1.5625vw rgba(var(--t-glow-rgb), 0.3);
+  text-shadow: 0 0 calc(0.72917 * var(--vw)) rgba(var(--t-halo-rgb), 0.6), 0 0 calc(1.5625 * var(--vw)) rgba(var(--t-glow-rgb), 0.3);
 }
 
 @keyframes ie-rune {
   0%   { stroke: rgba(var(--t-main-rgb), 0.28); filter: none; }
-  25%  { stroke: rgb(var(--t-light-rgb)); filter: drop-shadow(0 0 0.36458vw rgba(var(--t-glow-rgb), 0.8)); }
+  25%  { stroke: rgb(var(--t-light-rgb)); filter: drop-shadow(0 0 calc(0.36458 * var(--vw)) rgba(var(--t-glow-rgb), 0.8)); }
   100% { stroke: rgba(var(--t-main-rgb), 0.28); filter: none; }
 }
 
@@ -108,9 +108,9 @@ html:not(.fonts-loading) .ie__r .ie__l {
 .ie__rule {
   position: relative;
   display: block;
-  width: 15.625vw; /* 300 px */
+  width: calc(15.625 * var(--vw)); /* 300 px */
   height: 1px;
-  margin: 1.5625vw auto 0; /* 30 px sotto il titolo */
+  margin: calc(1.5625 * var(--vw)) auto 0; /* 30 px sotto il titolo */
   background: linear-gradient(90deg, transparent, rgba(var(--t-main-rgb), 0.7) 30%, rgba(var(--t-main-rgb), 0.7) 70%, transparent);
 }
 
@@ -119,8 +119,8 @@ html:not(.fonts-loading) .ie__r .ie__l {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 0.52083vw; /* 10 px */
-  height: 0.52083vw;
+  width: calc(0.52083 * var(--vw)); /* 10 px */
+  height: calc(0.52083 * var(--vw));
   background: rgba(var(--t-light-rgb), 0.9);
   transform: translate(-50%, -50%) rotate(45deg);
 }
@@ -130,7 +130,7 @@ html:not(.fonts-loading) .ie__r .ie__l {
   top: 100%;
   left: 0;
   right: 0;
-  margin-top: 0.3125vw; /* 6 px dal filetto: "Clicca per entrare" sta 50 px sotto la parte più bassa del logo, in tutte le pagine */
+  margin-top: calc(0.3125 * var(--vw)); /* 6 px dal filetto: "Clicca per entrare" sta 50 px sotto la parte più bassa del logo, in tutte le pagine */
   display: flex;
   justify-content: center;
   transition: opacity var(--fade-ms, 1000ms) ease;
@@ -149,7 +149,7 @@ html:not(.fonts-loading) .ie__r .ie__l {
 
 /* ---------- Mappa e comandi (stesse posizioni dell'Agenda) ---------- */
 .ie {
-  --v: 0.0520833vw; /* 1 px a 1920 */
+  --v: calc(0.0520833 * var(--vw)); /* 1 px a 1920 */
 }
 
 .ie__stage,
@@ -181,7 +181,7 @@ html:not(.fonts-loading) .ie__r .ie__l {
 
 /* la stessa frase dell'Agenda, identica: righette, rombi, font e misure. Sta dentro i 50 px tra la mappa e i pulsanti in basso */
 .ie__note {
-  --p: min(0.0520833vw, 0.0925926vh);
+  --p: min(calc(0.0520833 * var(--vw)), 0.0925926vh);
   position: absolute;
   top: 100%;
   left: 50%;

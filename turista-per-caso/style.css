@@ -1,6 +1,6 @@
 /* Stili solo della pagina "Turista per caso". Misure nel disegno a 1920x1080: --v è un pixel di quel disegno. */
 
-.tp { --v: min(0.0520833vw, calc(var(--stage-h) / 1080)); font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.tp { --v: min(calc(0.0520833 * var(--vw)), calc(var(--stage-h) / 1080)); font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
 .tp.is-entered { cursor: default; }
 
 .tp__welcome { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(50 * var(--v)); text-align: center; transition: opacity var(--fade-ms, 1000ms) ease, visibility 0s; }

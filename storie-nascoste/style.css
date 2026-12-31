@@ -35,9 +35,9 @@
 /* "Clicca per entrare" (posizionato da css/home.css rispetto al riquadro qui sotto): la scritta sta al centro esatto della pagina */
 .sn__hint-box {
   position: absolute;
-  top: -0.65104vw; /* mezza riga (12,5 px) sopra il centro, così la scritta è centrata */
-  left: -50vw;
-  width: 100vw;
+  top: calc(-0.65104 * var(--vw)); /* mezza riga (12,5 px) sopra il centro, così la scritta è centrata */
+  left: calc(-50 * var(--vw));
+  width: calc(100 * var(--vw));
   height: 0;
   transition: opacity var(--fade-ms, 1000ms) ease;
 }
@@ -77,9 +77,9 @@
   top: 0;
   overflow: hidden;
   border-radius: 50%;
-  border: 0.15625vw solid rgba(var(--t-light-rgb), 0.8);
+  border: calc(0.15625 * var(--vw)) solid rgba(var(--t-light-rgb), 0.8);
   background: radial-gradient(ellipse at center, #0d0d13, #050508);
-  box-shadow: 0 0 1.77083vw rgba(var(--t-glow-rgb), 0.3), inset 0 0 2.08333vw rgba(0, 0, 0, 0.75);
+  box-shadow: 0 0 calc(1.77083 * var(--vw)) rgba(var(--t-glow-rgb), 0.3), inset 0 0 calc(2.08333 * var(--vw)) rgba(0, 0, 0, 0.75);
   will-change: transform;
 }
 
@@ -109,10 +109,10 @@
   font-family: "Alegreya", var(--btn-font, "Alegreya"), var(--serif); /* narrativo, ritmo calligrafico, con il cirillico: sarà anche il font del testo della pagina */
   font-style: normal;
   font-weight: 400;
-  font-size: 0.78125vw; /* 15 px; nella lente, ingrandite 1,5 volte, righe alte 34 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px; nella lente, ingrandite 1,5 volte, righe alte 34 px */
   line-height: 1.5;
   color: var(--t-bright);
-  text-shadow: 0 0 0.625vw rgba(var(--t-halo-rgb), 0.55);
+  text-shadow: 0 0 calc(0.625 * var(--vw)) rgba(var(--t-halo-rgb), 0.55);
   transition: opacity 1s ease;
 }
 
@@ -157,11 +157,11 @@ body:lang(ko) .sn__mag span {
   position: absolute;
   left: 0;
   right: 0;
-  top: 2.86458vw; /* 55 px */
+  top: calc(2.86458 * var(--vw)); /* 55 px */
   margin: 0;
   text-align: center;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.56250vw;
+  font-size: calc(1.56250 * var(--vw));
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -172,11 +172,11 @@ body:lang(ko) .sn__mag span {
 /* l'asta: la misura la dà ui.js, per stare attorno agli stendardi */
 .sn__rod {
   position: absolute;
-  top: 9.6875vw; /* 186 px: i pomelli partono 50 px sotto il lettore musicale */
-  height: 0.78125vw; /* 15 px */
-  border-radius: 0.39063vw;
+  top: calc(9.6875 * var(--vw)); /* 186 px: i pomelli partono 50 px sotto il lettore musicale */
+  height: calc(0.78125 * var(--vw)); /* 15 px */
+  border-radius: calc(0.39063 * var(--vw));
   background: linear-gradient(rgba(var(--t-light-rgb), 0.7), rgba(var(--t-light-rgb), 0.25));
-  box-shadow: 0 0.3125vw 0.9375vw rgba(0, 0, 0, 0.6);
+  box-shadow: 0 calc(0.3125 * var(--vw)) calc(0.9375 * var(--vw)) rgba(0, 0, 0, 0.6);
   z-index: 3;
   pointer-events: none;
 }
@@ -184,20 +184,20 @@ body:lang(ko) .sn__mag span {
 .sn__rod::after {
   content: "";
   position: absolute;
-  top: -0.3125vw;
-  width: 1.30208vw; /* 25 px */
-  height: 1.30208vw;
+  top: calc(-0.3125 * var(--vw));
+  width: calc(1.30208 * var(--vw)); /* 25 px */
+  height: calc(1.30208 * var(--vw));
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, var(--t-bright), rgba(var(--t-light-rgb), 0.45));
 }
-.sn__rod::before { left: -0.9375vw; }
-.sn__rod::after { right: -0.9375vw; }
+.sn__rod::before { left: calc(-0.9375 * var(--vw)); }
+.sn__rod::after { right: calc(-0.9375 * var(--vw)); }
 
 .sn__flags { position: absolute; inset: 0; pointer-events: none; }
 .sn__flag {
   position: absolute;
-  top: 10.26042vw; /* 197 px */
-  height: calc(var(--stage-h) - 17.03125vw - 0.10417vw); /* finiscono a 50 px dai pulsanti in basso (2 px in meno: ondeggiando si abbassano di tanto) */
+  top: calc(10.26042 * var(--vw)); /* 197 px */
+  height: calc(var(--stage-h) - calc(17.03125 * var(--vw)) - calc(0.10417 * var(--vw))); /* finiscono a 50 px dai pulsanti in basso (2 px in meno: ondeggiando si abbassano di tanto) */
   transform-origin: 50% 0;
   cursor: pointer;
   visibility: hidden;
@@ -208,9 +208,9 @@ body:lang(ko) .sn__mag span {
 .sn__cord {
   position: absolute;
   left: 50%;
-  top: -0.72917vw;
-  width: 0.10417vw;
-  height: 0.72917vw;
+  top: calc(-0.72917 * var(--vw));
+  width: calc(0.10417 * var(--vw));
+  height: calc(0.72917 * var(--vw));
   background: rgba(var(--t-light-rgb), 0.5);
 }
 .sn__cloth {
@@ -228,10 +228,10 @@ body:lang(ko) .sn__mag span {
   position: absolute;
   z-index: 2;
   pointer-events: none;
-  inset: 0.52083vw 0.52083vw 1.875vw;
-  border: 0.05208vw solid hsla(var(--h, 40), 50%, 65%, 0.45);
-  outline: 0.05208vw dashed hsla(var(--h, 40), 40%, 60%, 0.25);
-  outline-offset: -0.3125vw;
+  inset: calc(0.52083 * var(--vw)) calc(0.52083 * var(--vw)) calc(1.875 * var(--vw));
+  border: calc(0.05208 * var(--vw)) solid hsla(var(--h, 40), 50%, 65%, 0.45);
+  outline: calc(0.05208 * var(--vw)) dashed hsla(var(--h, 40), 40%, 60%, 0.25);
+  outline-offset: calc(-0.3125 * var(--vw));
 }
 .sn__cloth::after { /* orlo lungo il taglio in fondo: si vede bene dove finisce lo stendardo */
   content: "";
@@ -250,18 +250,18 @@ body:lang(ko) .sn__mag span {
   right: 0;
   bottom: 0;
   z-index: 1;
-  padding: 4.6875vw 0.625vw 4.375vw;
+  padding: calc(4.6875 * var(--vw)) calc(0.625 * var(--vw)) calc(4.375 * var(--vw));
   text-align: center;
   background: linear-gradient(transparent, rgba(4, 4, 8, 0.6) 60%, rgba(4, 4, 8, 0.25));
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 93%, 0 100%);
 }
 .sn__nm span {
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.5625vw; /* 30 px */
+  font-size: calc(1.5625 * var(--vw)); /* 30 px */
   font-weight: 700;
   line-height: 1.15;
   color: var(--t-bright);
-  text-shadow: 0 0.10417vw 0.625vw rgba(0, 0, 0, 0.8);
+  text-shadow: 0 calc(0.10417 * var(--vw)) calc(0.625 * var(--vw)) rgba(0, 0, 0, 0.8);
 }
 /* i pezzi dello stendardo strappato; il brandello in alto è il pulsante per tornare */
 .sn__piece { position: absolute; inset: 0; pointer-events: none; }
@@ -271,11 +271,11 @@ body:lang(ko) .sn__mag span {
 .sn__rlab {
   position: absolute;
   left: 50%;
-  top: 9.375vw; /* 180 px */
+  top: calc(9.375 * var(--vw)); /* 180 px */
   transform: translateX(-50%);
   white-space: nowrap;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.04167vw;
+  font-size: calc(1.04167 * var(--vw));
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -296,15 +296,15 @@ body:lang(ko) .sn__mag span {
   margin: 0;
   text-align: center;
   font-family: "Alegreya", var(--btn-font, "Alegreya"), var(--serif);
-  font-size: 1.30208vw; /* 25 px */
+  font-size: calc(1.30208 * var(--vw)); /* 25 px */
   line-height: 1.5;
   color: var(--t-dim);
   pointer-events: none;
   transition: opacity 0.5s ease;
 }
-.sn__pick { top: calc(var(--stage-h) - 6.45833vw); /* non ha un posto suo: sta dentro i 50 px sotto gli stendardi */ opacity: 0; }
+.sn__pick { top: calc(var(--stage-h) - calc(6.45833 * var(--vw))); /* non ha un posto suo: sta dentro i 50 px sotto gli stendardi */ opacity: 0; }
 .sn__ui[data-state="pick"] .sn__pick { opacity: 1; }
-.sn__msg { top: 50%; font-size: 1.30208vw; /* 25 px */ }
+.sn__msg { top: 50%; font-size: calc(1.30208 * var(--vw)); /* 25 px */ }
 .sn__msg:empty { display: none; }
 .sn__rod, .sn__flags { opacity: 1; }
 .sn__ui[data-state="empty"] .sn__rod { display: none; }
@@ -316,35 +316,35 @@ body:lang(ko) .sn__mag span {
   position: absolute;
   left: 0;
   right: 0;
-  top: 17.1875vw; /* 330 px: sotto al brandello */
-  bottom: 6.77083vw; /* 130 px: 50 px sopra i pulsanti in basso */
+  top: calc(17.1875 * var(--vw)); /* 330 px: sotto al brandello */
+  bottom: calc(6.77083 * var(--vw)); /* 130 px: 50 px sopra i pulsanti in basso */
   overflow-y: auto;
   scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(transparent, #000 1.5625vw, #000 calc(100% - 2.08333vw), transparent);
-  mask-image: linear-gradient(transparent, #000 1.5625vw, #000 calc(100% - 2.08333vw), transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 calc(1.5625 * var(--vw)), #000 calc(100% - calc(2.08333 * var(--vw))), transparent);
+  mask-image: linear-gradient(transparent, #000 calc(1.5625 * var(--vw)), #000 calc(100% - calc(2.08333 * var(--vw))), transparent);
 }
 .sn__sc::-webkit-scrollbar { display: none; }
-.sn__col { width: 57.29167vw; /* 1100 px */ margin: 0 auto; padding: 0.52083vw 0 3.125vw; }
+.sn__col { width: calc(57.29167 * var(--vw)); /* 1100 px */ margin: 0 auto; padding: calc(0.52083 * var(--vw)) 0 calc(3.125 * var(--vw)); }
 .sn__rtitle {
-  margin: 0 0 0.52083vw;
+  margin: 0 0 calc(0.52083 * var(--vw));
   font-family: "Alegreya", var(--btn-font, "Alegreya"), var(--serif);
-  font-size: 3.38542vw; /* 65 px */
+  font-size: calc(3.38542 * var(--vw)); /* 65 px */
   font-weight: 400;
   line-height: 1.15;
   color: var(--t-bright);
 }
-.sn__tabs { display: flex; flex-wrap: wrap; gap: 0.52083vw 1.5625vw; margin: 0.52083vw 0 0.3125vw; }
+.sn__tabs { display: flex; flex-wrap: wrap; gap: calc(0.52083 * var(--vw)) calc(1.5625 * var(--vw)); margin: calc(0.52083 * var(--vw)) 0 calc(0.3125 * var(--vw)); }
 .sn__tabs:empty { display: none; }
 .sn__tab {
-  padding: 0.20833vw 0;
+  padding: calc(0.20833 * var(--vw)) 0;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: 1.04167vw;
+  font-size: calc(1.04167 * var(--vw));
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--t-dim);
   background: transparent;
   border: 0;
-  border-bottom: 0.10417vw solid transparent;
+  border-bottom: calc(0.10417 * var(--vw)) solid transparent;
   cursor: pointer;
   transition: color 0.25s ease, border-color 0.25s ease;
 }
@@ -352,37 +352,37 @@ body:lang(ko) .sn__mag span {
 .sn__tab:focus-visible { color: var(--t-bright); outline: none; }
 .sn__tab[aria-selected="true"] { color: var(--t-bright); border-bottom-color: var(--t-light); }
 .sn__rline {
-  margin: 0.52083vw 0 1.5625vw;
+  margin: calc(0.52083 * var(--vw)) 0 calc(1.5625 * var(--vw));
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-size: 1.04167vw;
+  font-size: calc(1.04167 * var(--vw));
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--t-dim);
 }
 .sn__rbody p,
 .sn__placeholder {
-  margin: 0 0 1.04167vw;
+  margin: 0 0 calc(1.04167 * var(--vw));
   font-family: "Alegreya", var(--btn-font, "Alegreya"), var(--serif);
   font-style: normal;
   font-weight: 400;
-  font-size: 1.30208vw; /* 25 px */
+  font-size: calc(1.30208 * var(--vw)); /* 25 px */
   line-height: 1.8;
   color: var(--t-text);
 }
 .sn__placeholder { color: var(--t-dim); }
-.sn__rbody hr { width: 30%; margin: 1.5625vw auto; border: 0; border-top: 0.05208vw solid rgba(var(--t-light-rgb), 0.35); }
+.sn__rbody hr { width: 30%; margin: calc(1.5625 * var(--vw)) auto; border: 0; border-top: calc(0.05208 * var(--vw)) solid rgba(var(--t-light-rgb), 0.35); }
 
 /* piccola nota in alto: la scelta dei giochi nasce dall'esperienza di chi scrive */
 .sn__note {
   position: absolute;
   left: 50%;
-  top: 4.94792vw; /* 95 px: sotto al titolo, in alto al centro */
-  width: 57.29167vw; /* 1100 px */
-  margin: 0 0 0 -28.64583vw;
+  top: calc(4.94792 * var(--vw)); /* 95 px: sotto al titolo, in alto al centro */
+  width: calc(57.29167 * var(--vw)); /* 1100 px */
+  margin: 0 0 0 calc(-28.64583 * var(--vw));
   text-align: center;
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   font-style: italic;
-  font-size: 0.78125vw; /* 15 px */
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
   line-height: 1.4;
   color: var(--t-dim);
   pointer-events: none;

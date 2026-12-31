@@ -3,11 +3,11 @@
 .lang {
   position: fixed;
   /* 30px dall'alto e 50 px da destra a 1920 di larghezza, in proporzione su ogni schermo */
-  top: calc(1.5625vw + var(--pad-y));    /* 30 px */
-  right: 2.60417vw; /* 50 px dal bordo */
+  top: calc(calc(1.5625 * var(--vw)) + var(--pad-y));    /* 30 px */
+  right: calc(2.60417 * var(--vw)); /* 50 px dal bordo */
   z-index: 10;
   /* 16px a 1920 di larghezza; tutto il resto della tendina è in em, quindi scala con la risoluzione */
-  font-size: 0.83333vw;
+  font-size: calc(0.83333 * var(--vw));
   letter-spacing: 0.2em;
   text-transform: uppercase;
   /* altezza di riga fissa: con 'normal' i font CJK sono più alti e le caselle cambierebbero con la lingua */
@@ -20,8 +20,8 @@
   gap: 0.9375em; /* 15 px tra bandiera e codice */
   /* riquadro 150x50 px a 1920 di larghezza (il bordo destro resta fermo, cresce verso sinistra),
      uguale per tutte le lingue: cambia solo con la risoluzione */
-  width: 7.8125vw;   /* 150 px */
-  height: 2.60417vw; /* 50 px */
+  width: calc(7.8125 * var(--vw));   /* 150 px */
+  height: calc(2.60417 * var(--vw)); /* 50 px */
   margin: 0;
   padding: 0 1.22em 0 1.4375em; /* bandiera a 25 px dal bordo sinistro, freccia a 20 px da destra */
   font: inherit;
@@ -80,7 +80,7 @@
   align-items: center;
   gap: 0.8em;
   /* stessa altezza del riquadro principale */
-  height: 2.34375vw;
+  height: calc(2.34375 * var(--vw));
   padding: 0 1.3em;
   color: var(--t-dim);
   white-space: nowrap;

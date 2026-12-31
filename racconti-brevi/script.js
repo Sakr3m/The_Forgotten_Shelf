@@ -215,7 +215,7 @@
   // Le misure che dipendono dal testo si arrotondano a 5 px (a 1920): larghezza di titolo e tag, altezza delle righe.
   // Per le righe si ritocca il margine interno in basso, così il contenuto non si sposta
   function snapSizes() {
-    var step = window.innerWidth * 5 / 1920;
+    var step = window.TFS_DEVICE.box().w * 5 / 1920;
     function near(v) { return Math.round(v / step) * step; }
     var texts = [document.getElementById("rb-home")].concat(Array.prototype.slice.call(els.plist.querySelectorAll(".rb__tag")));
     texts.forEach(function (n) {

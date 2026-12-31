@@ -496,7 +496,8 @@
     });
     menu.hidden = false;
     var r = from.getBoundingClientRect();
-    menu.style.left = IE.clamp(r.left, 0, window.innerWidth - menu.offsetWidth - 10) + "px";
+    var page = window.TFS_DEVICE.box();
+    menu.style.left = IE.clamp(r.left - page.x, 0, page.w - menu.offsetWidth - 10) + "px";
     menu.style.top = r.bottom + 5 + "px";
     menu.querySelector("button").focus({ preventScroll: true });
   }

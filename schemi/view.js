@@ -11,7 +11,7 @@
   // ---------- vista ----------
   function size() { return { w: canvas.clientWidth, h: canvas.clientHeight }; }
   E.size = size;
-  function unit() { return window.innerWidth / 1920; }
+  function unit() { return window.TFS_DEVICE.box().w / 1920; }
   E.unit = unit;
   function scale() { return E.view.z * unit(); }
   E.scale = scale;
