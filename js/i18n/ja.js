@@ -1704,6 +1704,7 @@ window.TFS_I18N.strings["ja"] = {
   "info.mmxDelImage": "写真を外して、コマは空のまま残ります。",
   "menu.tourist": "偶然の旅人",
   "tp.drag": "ドラッグで地球を回し、ホイールで拡大、国をクリック",
+  "tp.touch": "ドラッグで地球を回し、二本指で拡大、国をタップ",
   "tp.close": "閉じる",
   "tp.when": "時代",
   "tp.see": "見どころ",

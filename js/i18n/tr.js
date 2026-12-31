@@ -1704,6 +1704,7 @@ window.TFS_I18N.strings["tr"] = {
   "info.mmxDelImage": "Fotoğrafı kaldırır, kare boş kalır.",
   "menu.tourist": "Tesadüfi Turist",
   "tp.drag": "Dünyayı çevirmek için sürükleyin, yakınlaştırmak için tekerleği kullanın, bir ülkeye tıklayın",
+  "tp.touch": "Dünyayı çevirmek için sürükleyin, iki parmakla yakınlaştırın, bir ülkeye dokunun",
   "tp.close": "Kapat",
   "tp.when": "Ne zaman",
   "tp.see": "Kaçırmayın",

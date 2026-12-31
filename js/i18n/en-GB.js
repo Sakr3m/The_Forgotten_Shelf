@@ -68,6 +68,7 @@ window.TFS_I18N.strings["en-GB"] = {
   "save.fail": "Saving failed: your changes will last only while this page is open. Download a copy to your device.",
   "info.saveWarn": "Shown only when the browser cannot save.",
   "tp.drag": "Drag to spin the world, scroll to zoom, click a country",
+  "tp.touch": "Drag to spin the world, pinch to zoom, tap a country",
   "tp.close": "Close",
   "tp.when": "When",
   "tp.see": "Do not miss",

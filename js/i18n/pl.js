@@ -1704,6 +1704,7 @@ window.TFS_I18N.strings["pl"] = {
   "info.mmxDelImage": "Zabiera zdjęcie i zostawia pusty kadr.",
   "menu.tourist": "Przypadkowy turysta",
   "tp.drag": "Przeciągnij, by obrócić świat, kółkiem przybliżasz, kliknij kraj",
+  "tp.touch": "Przeciągnij, by obrócić świat, dwoma palcami przybliżasz, dotknij kraju",
   "tp.close": "Zamknij",
   "tp.when": "Kiedy",
   "tp.see": "Koniecznie zobacz",

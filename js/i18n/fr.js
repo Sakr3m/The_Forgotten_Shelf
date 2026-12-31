@@ -1704,6 +1704,7 @@ window.TFS_I18N.strings["fr"] = {
   "info.mmxDelImage": "Retire la photo et laisse la case vide.",
   "menu.tourist": "Touriste par hasard",
   "tp.drag": "Faites glisser pour tourner le monde, molette pour zoomer, cliquez sur un pays",
+  "tp.touch": "Faites glisser pour tourner le monde, pincez pour zoomer, touchez un pays",
   "tp.close": "Fermer",
   "tp.when": "Quand",
   "tp.see": "À ne pas manquer",

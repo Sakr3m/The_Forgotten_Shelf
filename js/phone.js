@@ -337,7 +337,7 @@ window.TFS_PHONE_UI = function (page) {
      La chiude anche il tasto "indietro" del telefono */
   var WINDOWS = { "report-button": ".rp", "steam": ".st", "sections": ".sx" };
   // tra i cartelli restano solo le pagine che hanno la versione verticale (la pagina aperta l'ha già tolta js/round-links.js)
-  var VERTICAL = ["racconti", "libri", "generatoremappe", "agenda"];
+  var VERTICAL = ["racconti", "libri", "generatoremappe", "agenda", "turista"];
   var signs = document.getElementById("sections-list");
   Array.prototype.forEach.call(signs.querySelectorAll(".sections__item"), function (a) {
     if (VERTICAL.indexOf(a.getAttribute("data-page")) < 0) signs.removeChild(a);

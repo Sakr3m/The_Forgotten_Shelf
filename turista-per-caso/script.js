@@ -1,7 +1,7 @@
 /* Turista per caso sul computer: l'ingresso, il mappamondo (globo.js) e la cartina dei paesi (paese.js). */
 
 (function () {
-  if (window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isTablet) return;
+  if (window.TFS_DEVICE.isMobile) return; // in verticale ci pensa phone.js
 
   function el(id) { return document.getElementById(id); }
   var page = el("page"), entered = false;

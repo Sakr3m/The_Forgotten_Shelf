@@ -1704,6 +1704,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.mmxDelImage": "拿掉照片，保留空白画格。",
   "menu.tourist": "意外的旅客",
   "tp.drag": "拖动旋转地球，滚轮缩放，点击一个国家",
+  "tp.touch": "拖动旋转地球，双指缩放，点按一个国家",
   "tp.close": "关闭",
   "tp.when": "年代",
   "tp.see": "不可错过",

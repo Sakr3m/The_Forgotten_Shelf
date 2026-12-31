@@ -1704,6 +1704,7 @@ window.TFS_I18N.strings["de"] = {
   "info.mmxDelImage": "Entfernt das Foto, das Panel bleibt leer.",
   "menu.tourist": "Zufallstourist",
   "tp.drag": "Ziehen dreht die Welt, das Mausrad zoomt, ein Klick öffnet ein Land",
+  "tp.touch": "Ziehen dreht die Welt, zwei Finger zoomen, ein Tipp öffnet ein Land",
   "tp.close": "Schließen",
   "tp.when": "Wann",
   "tp.see": "Nicht verpassen",

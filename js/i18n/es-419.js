@@ -95,6 +95,7 @@ window.TFS_I18N.strings["es-419"] = {
   "save.fail": "No se pudo guardar: los cambios solo se conservan mientras la página esté abierta. Descarga una copia en tu dispositivo.",
   "info.saveWarn": "Aparece solo cuando el navegador no logra guardar.",
   "tp.drag": "Arrastra para girar el mundo, usa la rueda para acercarte, haz clic en un país",
+  "tp.touch": "Arrastra para girar el mundo, pellizca para acercarte, toca un país",
   "tp.close": "Cerrar",
   "tp.when": "Cuándo",
   "tp.see": "No te lo pierdas",

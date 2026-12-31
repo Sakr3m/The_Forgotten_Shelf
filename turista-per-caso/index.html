@@ -27,9 +27,11 @@
   <link rel="stylesheet" href="../css/timeline.css?v=20261231alto">
   <link rel="stylesheet" href="../css/steam.css?v=20261231alto">
   <link rel="stylesheet" href="paese.css?v=20261231paesi2">
+  <link rel="stylesheet" href="../css/phone.css?v=20261231lettura">
   <link rel="stylesheet" href="style.css?v=20261231paesi2">
+  <link rel="stylesheet" href="phone.css?v=20261231vert3">
   <script>
-    window.TFS_DESKTOP = true; // per ora solo computer (js/device.js)
+    window.TFS_PHONE = true; // questa pagina ha la versione verticale (js/device.js)
   </script>
 </head>
 <body data-shell="game" data-theme="pure">
@@ -40,7 +42,7 @@
     <div class="tp__welcome" id="tp-welcome">
       <canvas class="tp__sky" id="tp-sky" aria-hidden="true"></canvas>
       <p class="tp__sign" id="tp-sign"></p>
-      <p class="home__hint" data-i18n="home.hint">Click or press Enter to enter</p>
+      <div class="tp__hint-box"><p class="home__hint" data-i18n="home.hint">Click or press Enter to enter</p></div>
       <svg class="tp__plane" id="tp-plane" viewBox="0 0 64 40" aria-hidden="true"><path d="M62 20c0-2.5-4-4-9-4H40L26 2h-6l7 14H14L8 9H3l4 11-4 11h5l6-7h13l-7 14h6l14-14h13c5 0 9-1.5 9-4z"/></svg>
     </div>
 
@@ -74,8 +76,10 @@
   <script src="intro.js?v=20261231firma"></script>
   <script src="disegni.js?v=20261231paesi2"></script>
   <script src="paese.js?v=20261231paesi2"></script>
-  <script src="globo.js?v=20261231paesi2"></script>
-  <script src="script.js?v=20261231paesi2"></script>
+  <script src="globo.js?v=20261231vert3"></script>
+  <script src="script.js?v=20261231vert3"></script>
+  <script src="../js/phone.js?v=20261231vert3"></script>
+  <script src="phone.js?v=20261231vert3"></script>
 <script src="../js/icon-fit.js?v=20261231alto" data-fit=".round-link, #tv-side, #ag-side, #bk-side, #im-side, #cm-side, #tv-quiet, #bk-quiet, #bk-quotes, #bk-views .bk__pal, #ag-export, #ag-import, #im-png, #im-save, #im-open, .cm__pal[data-act='png'], .cm__pal[data-act='save'], .cm__pal[data-act='open']"></script>
 </body>
 </html>

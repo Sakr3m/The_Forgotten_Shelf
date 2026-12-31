@@ -176,6 +176,7 @@ window.TFS_GLOBO = function (o) {
       resize();
       if (country) country.resize();
     },
-    back: function () { if (country && country.shown()) country.back(); }
+    back: function () { if (country && country.shown()) country.back(); },
+    close: function () { if (country && country.shown()) country.close(); }
   };
 };

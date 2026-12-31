@@ -1704,6 +1704,7 @@ window.TFS_I18N.strings["en-US"] = {
   "info.mmxDelImage": "Takes the photo away and leaves the panel empty.",
   "menu.tourist": "Accidental Tourist",
   "tp.drag": "Drag to spin the world, scroll to zoom, click a country",
+  "tp.touch": "Drag to spin the world, pinch to zoom, tap a country",
   "tp.close": "Close",
   "tp.when": "When",
   "tp.see": "Do not miss",

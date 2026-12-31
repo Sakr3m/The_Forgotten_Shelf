@@ -1704,6 +1704,7 @@ window.TFS_I18N.strings["ko"] = {
   "info.mmxDelImage": "사진을 빼고 칸은 비워 둡니다.",
   "menu.tourist": "우연한 여행자",
   "tp.drag": "끌어서 지구를 돌리고, 휠로 확대하고, 나라를 클릭하세요",
+  "tp.touch": "끌어서 지구를 돌리고, 두 손가락으로 확대하고, 나라를 누르세요",
   "tp.close": "닫기",
   "tp.when": "시기",
   "tp.see": "놓치지 마세요",

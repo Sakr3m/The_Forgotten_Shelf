@@ -1704,6 +1704,7 @@ window.TFS_I18N.strings["pt"] = {
   "info.mmxDelImage": "Tira a foto e deixa o quadro vazio.",
   "menu.tourist": "Turista por acaso",
   "tp.drag": "Arraste para girar o mundo, use a roda para aproximar, clique num país",
+  "tp.touch": "Arraste para girar o mundo, junte os dedos para aproximar, toque num país",
   "tp.close": "Fechar",
   "tp.when": "Quando",
   "tp.see": "A não perder",
