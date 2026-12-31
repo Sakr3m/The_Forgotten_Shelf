@@ -52,6 +52,10 @@
     Array.prototype.forEach.call(ui.box.querySelectorAll(".ph-marked"), function (p) { p.classList.remove("ph-marked"); });
     var p = marked();
     if (p) p.classList.add("ph-marked");
+    // finché il libro non ha la piuma, una piuma pallida che lampeggia sul primo paragrafo mostra dove tenere premuto
+    Array.prototype.forEach.call(ui.box.querySelectorAll(".ph-quill"), function (q) { q.classList.remove("ph-quill"); });
+    var first = openBook && !markOf(openBook) && ui.box.querySelector("p");
+    if (first) first.classList.add("ph-quill");
   }
   function place(p) {
     var at = Array.prototype.indexOf.call(ui.box.children, p);

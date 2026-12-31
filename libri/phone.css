@@ -22,13 +22,16 @@ html.is-phone .ph-card[data-book], html.is-phone #ph-reader { --genre: var(--boo
 #ph-body p { position: relative; }
 #ph-body p.is-breath { margin-top: 40px; }
 #ph-body .ph-marked::before,
-#ph-body .is-pressing::before {
+#ph-body .is-pressing::before,
+#ph-body .ph-quill::before {
   content: ""; position: absolute; top: 5px; left: -20px; width: 15px; height: 25px; background: var(--genre-text);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 25'%3E%3Cpath d='M13 1C5 3 2 9 3 17C10 16 14 10 13 1ZM3 17L1 24L4 17Z'/%3E%3C/svg%3E") no-repeat center;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 25'%3E%3Cpath d='M13 1C5 3 2 9 3 17C10 16 14 10 13 1ZM3 17L1 24L4 17Z'/%3E%3C/svg%3E") no-repeat center;
 }
 #ph-body .is-pressing:not(.ph-marked)::before { animation: ph-feather 1s ease-in both; }
 @keyframes ph-feather { from { opacity: 0; } to { opacity: 0.6; } }
+#ph-body .ph-quill:not(.is-pressing)::before { animation: ph-quill 1.5s ease-in-out infinite; }
+@keyframes ph-quill { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.7; } }
 
 /* tablet: colore delle pagine scelto in orizzontale (carta e inchiostro di style.css) */
 #ph[data-paper="white"] #ph-scroll { --t-main-rgb: 43, 37, 28; --t-bright: #2b251c; background: #e9e0ca; }

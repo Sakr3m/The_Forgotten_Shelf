@@ -77,6 +77,17 @@ html.is-phone #page.ag .ag__door--center .ag__wd, html.is-phone #page.ag .ag__do
   html.is-phone #page.ag:has(.ag__fan[data-zoom="1.33"]) .ag__door .ag__plus { height: 30px; font-size: 15px; }
 }
 
+/* le freccette ai lati di oggi: solo un disegno che lampeggia (non si toccano), a 25 px dalla data */
+html.is-phone #page.ag.is-today .ag__door--center .ag__hd::before,
+html.is-phone #page.ag.is-today .ag__door--center .ag__hd::after {
+  content: ""; flex: none; width: 10px; height: 20px; margin: 0 15px; background: currentColor; pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2L2 10l6 8'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2L2 10l6 8'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: ag-swipe-hint 1.5s ease-in-out infinite;
+}
+html.is-phone #page.ag.is-today .ag__door--center .ag__hd::after { transform: scaleX(-1); }
+@keyframes ag-swipe-hint { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+
 /* con il dito: tasti dei promemoria più larghi */
 html.is-phone #page.ag .ag__door .ag__it { gap: 5px; }
 html.is-phone #page.ag .ag__door .ag__chk { width: 15px; height: 15px; margin-right: 5px; }

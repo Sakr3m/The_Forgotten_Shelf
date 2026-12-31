@@ -39,6 +39,11 @@
   }
   cog.addEventListener("click", function () { show(!page.classList.contains("is-sheet")); });
 
+  // su oggi, ai lati della data, le due freccette che invitano a strisciare (phone.css)
+  function paintHint() { page.classList.toggle("is-today", !A.offset()); }
+  window.addEventListener("ag:render", paintHint);
+  paintHint();
+
   // strisciando sull'anta: verso sinistra il giorno dopo, verso destra quello prima
   var x0 = null, y0 = 0;
   stage.addEventListener("touchstart", function (e) {
