@@ -170,14 +170,23 @@ body:lang(ko) .sn__mag span {
   pointer-events: none;
 }
 
-/* l'asta: la misura la dà ui.js, per stare attorno agli stendardi */
+/* l'asta: di ottone, con due ghiere per parte e i pomelli (20 px). Va dal bordo sinistro del lettore musicale
+   al bordo destro della tendina lingue (50 px dai lati, pomelli compresi); i pomelli partono 50 px sotto il lettore */
 .sn__rod {
   position: absolute;
-  top: calc(9.63542 * var(--vw)); /* 185 px: i pomelli partono 50 px sotto il lettore musicale */
-  height: calc(0.78125 * var(--vw)); /* 15 px */
-  border-radius: calc(0.39063 * var(--vw));
-  background: linear-gradient(rgba(var(--t-light-rgb), 0.7), rgba(var(--t-light-rgb), 0.25));
-  box-shadow: 0 calc(0.26042 * var(--vw)) calc(0.78125 * var(--vw)) rgba(0, 0, 0, 0.6);
+  left: calc(3.38542 * var(--vw));  /* 65 px: il pomello sporge di 15 */
+  right: calc(3.38542 * var(--vw));
+  top: calc(9.63542 * var(--vw));  /* 185 px */
+  height: calc(0.52083 * var(--vw)); /* 10 px */
+  background:
+    /* ghiere (5 px, a 15 e 25 px dalle estremità) */
+    linear-gradient(90deg,
+      transparent calc(0.78125 * var(--vw)), rgba(40, 28, 10, 0.65) 0 calc(1.04167 * var(--vw)), transparent 0 calc(1.30208 * var(--vw)), rgba(40, 28, 10, 0.65) 0 calc(1.56250 * var(--vw)),
+      transparent 0 calc(100% - calc(1.56250 * var(--vw))), rgba(40, 28, 10, 0.65) 0 calc(100% - calc(1.30208 * var(--vw))), transparent 0 calc(100% - calc(1.04167 * var(--vw))),
+      rgba(40, 28, 10, 0.65) 0 calc(100% - calc(0.78125 * var(--vw))), transparent 0),
+    /* il tondo del metallo: filo scuro, riflesso, corpo, ombra sotto */
+    linear-gradient(180deg, #2a2114 0%, #b99a5c 20%, #f4e3b0 35%, #a5874b 60%, #5a4726 85%, #1d160c 100%);
+  box-shadow: 0 calc(0.26042 * var(--vw)) calc(0.78125 * var(--vw)) rgba(0, 0, 0, 0.7);
   z-index: 3;
   pointer-events: none;
 }
@@ -186,10 +195,12 @@ body:lang(ko) .sn__mag span {
   content: "";
   position: absolute;
   top: calc(-0.26042 * var(--vw));
-  width: calc(1.30208 * var(--vw)); /* 25 px */
-  height: calc(1.30208 * var(--vw));
+  width: calc(1.04167 * var(--vw)); /* 20 px */
+  height: calc(1.04167 * var(--vw));
+  box-sizing: border-box;
+  border: 2px solid #6d5730;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--t-bright), rgba(var(--t-light-rgb), 0.45));
+  background: radial-gradient(circle at 35% 30%, #fff6d8, #c4a566 40%, #6a5329 75%, #2c2213);
 }
 .sn__rod::before { left: calc(-0.78125 * var(--vw)); }
 .sn__rod::after { right: calc(-0.78125 * var(--vw)); }
@@ -198,22 +209,36 @@ body:lang(ko) .sn__mag span {
 .sn__flag {
   position: absolute;
   top: calc(10.15625 * var(--vw)); /* 195 px */
-  height: calc(var(--stage-h) - calc(16.92708 * var(--vw)) - 2px); /* finiscono a 50 px dai pulsanti in basso (2 px in meno: ondeggiando si abbassano di tanto) */
+  height: calc(var(--stage-h) - calc(16.92708 * var(--vw)) - 1px); /* finiscono a 50 px dai pulsanti in basso (1 px in meno: ondeggiando si abbassano di tanto) */
   transform-origin: 50% 0;
   cursor: pointer;
   visibility: hidden;
   pointer-events: auto;
-  z-index: 2;
+  z-index: 4; /* i passanti stanno davanti all'asta */
 }
 .sn__flag:focus-visible { outline: none; }
-.sn__cord {
+.sn__cord { /* due passanti di stoffa che abbracciano l'asta */
   position: absolute;
-  left: 50%;
+  left: 0;
+  right: 0;
   top: calc(-0.78125 * var(--vw));
-  width: 2px;
-  height: calc(0.78125 * var(--vw));
-  background: rgba(var(--t-light-rgb), 0.5);
+  height: calc(1.04167 * var(--vw));
+  pointer-events: none;
 }
+.sn__cord::before,
+.sn__cord::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: calc(0.52083 * var(--vw));
+  height: 100%;
+  box-sizing: border-box;
+  border: 2px solid hsla(var(--h, 40), 45%, 55%, 0.8);
+  border-radius: calc(0.26042 * var(--vw)) calc(0.26042 * var(--vw)) 0 0;
+  background: hsl(var(--h, 40), 35%, 24%);
+}
+.sn__cord::before { left: calc(1.56250 * var(--vw)); }
+.sn__cord::after { right: calc(1.56250 * var(--vw)); }
 .sn__cloth {
   position: absolute;
   inset: 0;
@@ -229,7 +254,7 @@ body:lang(ko) .sn__mag span {
   position: absolute;
   z-index: 2;
   pointer-events: none;
-  inset: calc(0.52083 * var(--vw)) calc(0.52083 * var(--vw)) calc(1.82292 * var(--vw));
+  inset: calc(0.26042 * var(--vw)) calc(0.26042 * var(--vw)) calc(1.82292 * var(--vw));
   border: 2px solid hsla(var(--h, 40), 50%, 65%, 0.45);
   outline: 2px dashed hsla(var(--h, 40), 40%, 60%, 0.25);
   outline-offset: calc(-0.52083 * var(--vw)); /* 10 px */
@@ -251,16 +276,18 @@ body:lang(ko) .sn__mag span {
   right: 0;
   bottom: 0;
   z-index: 1;
-  padding: calc(4.68750 * var(--vw)) calc(0.52083 * var(--vw)) calc(4.42708 * var(--vw));
+  padding: calc(4.68750 * var(--vw)) calc(0.78125 * var(--vw)) calc(4.42708 * var(--vw));
   text-align: center;
   background: linear-gradient(transparent, rgba(4, 4, 8, 0.6) 60%, rgba(4, 4, 8, 0.25));
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 93%, 0 100%);
 }
 .sn__nm span {
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: calc(1.5625 * var(--vw)); /* 30 px */
+  display: block;
+  text-wrap: balance;
+  font-size: calc(1.04167 * var(--vw)); /* 20 px */
   font-weight: 700;
-  line-height: calc(1.82292 * var(--vw)); /* 35 px */
+  line-height: calc(1.30208 * var(--vw)); /* 25 px */
   color: var(--t-bright);
   text-shadow: 0 calc(0.10417 * var(--vw)) calc(0.625 * var(--vw)) rgba(0, 0, 0, 0.8);
 }
@@ -271,13 +298,15 @@ body:lang(ko) .sn__mag span {
 .sn__piece.sn__top:focus-visible { filter: brightness(1.6); outline: none; }
 .sn__rlab {
   position: absolute;
-  left: 50%;
-  top: calc(9.375 * var(--vw)); /* 180 px */
-  transform: translateX(-50%);
-  white-space: nowrap;
+  left: calc(0.52083 * var(--vw)); /* sta dentro il brandello, su più righe: fuori copriva il titolo del testo */
+  right: calc(0.52083 * var(--vw));
+  top: calc(3.38542 * var(--vw)); /* 65 px */
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 0 calc(0.52083 * var(--vw)) #000, 0 0 calc(0.26042 * var(--vw)) #000;
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: calc(1.04167 * var(--vw)); /* 20 px */
-  line-height: calc(1.30208 * var(--vw));
+  font-size: calc(0.78125 * var(--vw)); /* 15 px */
+  line-height: calc(1.04167 * var(--vw));
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;

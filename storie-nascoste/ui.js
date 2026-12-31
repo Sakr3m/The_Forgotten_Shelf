@@ -78,13 +78,11 @@
     flags = [];
     var n = sagas.length;
     if (!n) return;
-    // larghezza: fino a 270 px, meno se sono tanti (a multipli di 5); distanza fissa
-    var gap = 30;
-    var bw = Math.min(270, Math.floor((1640 - (n - 1) * gap) / n / 5) * 5);
+    // larghezza: 170 px, meno se sono tanti; lo spazio lungo l'asta (da 50 a 1870) si divide in parti uguali, a multipli di 5
+    var bw = Math.min(170, Math.floor((1820 - (n + 1) * 30) / n / 5) * 5);
+    var gap = Math.floor((1820 - n * bw) / (n + 1) / 5) * 5;
     var total = n * bw + (n - 1) * gap;
     var x0 = (1920 - total) / 2;
-    els.rod.style.left = vw(x0 - 30);
-    els.rod.style.width = vw(total + 60);
     sagas.forEach(function (s, i) {
       var f = document.createElement("div");
       f.className = "sn__flag";
@@ -169,9 +167,9 @@
     var up = jag.map(function (q) { return q[0].toFixed(1) + "% " + q[1] + "%"; });
     var down = up.slice(0).reverse().slice(0, 9);
     var mirror = jag.slice(0).reverse().slice(0, 9).map(function (q) { return (100 - q[0]).toFixed(1) + "% " + q[1] + "%"; });
-    var L1 = make("polygon(0 17%, 0 100%, 50% 93%, " + down.join(",") + ")");
-    var R1 = make("polygon(100% 17%, 100% 100%, 50% 93%, " + mirror.join(",") + ")");
-    var top = make("polygon(0 0, 100% 0, 100% 20%, 82% 25%, 64% 18%, 46% 27%, 28% 19%, 10% 26%, 0 21%)");
+    var L1 = make("polygon(0 13%, 0 100%, 50% 93%, " + down.join(",") + ")");
+    var R1 = make("polygon(100% 13%, 100% 100%, 50% 93%, " + mirror.join(",") + ")");
+    var top = make("polygon(0 0, 100% 0, 100% 15%, 82% 20%, 64% 13%, 46% 22%, 28% 14%, 10% 21%, 0 16%)");
     top.className = "sn__cloth sn__piece sn__top";
     top.setAttribute("role", "button");
     top.setAttribute("tabindex", "0");
