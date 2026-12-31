@@ -158,7 +158,8 @@ window.TFS_GLOBO = function (o) {
   load("110m");
   load("50m");
   // i paesi già lavorati hanno un file per uno, in luoghi/; gli altri stanno ancora insieme in luoghi.json
-  var LISTS = ["italia", "francia", "spagna", "germania", "regno-unito", "grecia"].map(function (n) { return json("luoghi/" + n + ".json"); });
+  var LISTS = ["italia", "francia", "spagna", "germania", "regno-unito", "grecia",
+    "portogallo", "austria", "svizzera", "paesi-bassi", "croazia"].map(function (n) { return json("luoghi/" + n + ".json"); });
   Promise.all([json("luoghi.json"), json("paesi.json")].concat(LISTS)).then(function (list) {
     Object.keys(list[1]).forEach(function (n) { codes[n] = list[1][n]; });
     var places = list[0].concat.apply(list[0], list.slice(2));

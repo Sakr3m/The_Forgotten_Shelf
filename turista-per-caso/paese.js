@@ -60,13 +60,13 @@ window.TFS_PAESE = function (holder, places) {
   var zoom = 1, pan = [0, 0], base = 0, origin = [0, 0], W = 0, H = 0, fingers = {};
 
   // per inquadrare si guardano il pezzo più grande e quelli vicini (Sicilia, Sardegna): i territori lontani
-  // (Guyana francese, Hawaii) non rimpiccioliscono tutto
+  // (Guyana francese, Hawaii, Madeira) non rimpiccioliscono tutto
   function main(f) {
     if (f.geometry.type !== "MultiPolygon") return f;
     var pieces = f.geometry.coordinates.map(function (c) { return { type: "Polygon", coordinates: c }; });
     var best = pieces.reduce(function (a, b) { return d3.geoArea(b) > d3.geoArea(a) ? b : a; });
     var middle = d3.geoCentroid(best);
-    var close = pieces.filter(function (p) { return d3.geoDistance(d3.geoCentroid(p), middle) < 0.2; });
+    var close = pieces.filter(function (p) { return d3.geoDistance(d3.geoCentroid(p), middle) < 0.14; });
     return { type: "Feature", geometry: { type: "MultiPolygon", coordinates: close.map(function (p) { return p.coordinates; }) } };
   }
   function fit() {
