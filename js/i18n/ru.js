@@ -185,6 +185,8 @@ window.TFS_I18N.strings["ru"] = {
   "bk.colour.ivory": "Истории без рамки",
   "bk.colour.gold": "The Forgotten Shelf",
   "bk.quotes": "Кавычки",
+  "bk.quotesAngle": "Ёлочки",
+  "bk.quotesCurly": "Лапки",
   "bk.paper": "Цвет страниц",
   "bk.paperWhite": "Белые страницы",
   "bk.paperOld": "Старые страницы",

@@ -185,6 +185,8 @@ window.TFS_I18N.strings["pt"] = {
   "bk.colour.ivory": "Histórias sem moldura",
   "bk.colour.gold": "The Forgotten Shelf",
   "bk.quotes": "Aspas",
+  "bk.quotesAngle": "Angulares",
+  "bk.quotesCurly": "Curvas",
   "bk.paper": "Cor das páginas",
   "bk.paperWhite": "Páginas brancas",
   "bk.paperOld": "Páginas antigas",

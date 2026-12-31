@@ -185,6 +185,8 @@ window.TFS_I18N.strings["it"] = {
   "bk.colour.ivory": "Storie senza cornice",
   "bk.colour.gold": "The Forgotten Shelf",
   "bk.quotes": "Virgolette",
+  "bk.quotesAngle": "Caporali",
+  "bk.quotesCurly": "Inglesi",
   "bk.paper": "Colore delle pagine",
   "bk.paperWhite": "Pagine bianche",
   "bk.paperOld": "Pagine antiche",

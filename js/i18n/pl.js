@@ -185,6 +185,8 @@ window.TFS_I18N.strings["pl"] = {
   "bk.colour.ivory": "Opowieści bez ram",
   "bk.colour.gold": "The Forgotten Shelf",
   "bk.quotes": "Cudzysłów",
+  "bk.quotesAngle": "Ostrokątny",
+  "bk.quotesCurly": "Apostrofowy",
   "bk.paper": "Kolor stron",
   "bk.paperWhite": "Białe strony",
   "bk.paperOld": "Stare strony",

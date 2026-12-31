@@ -185,6 +185,8 @@ window.TFS_I18N.strings["zh-CN"] = {
   "bk.colour.ivory": "无框故事",
   "bk.colour.gold": "The Forgotten Shelf",
   "bk.quotes": "引号",
+  "bk.quotesAngle": "尖引号",
+  "bk.quotesCurly": "弯引号",
   "bk.paper": "页面颜色",
   "bk.paperWhite": "白色页面",
   "bk.paperOld": "复古页面",

@@ -185,6 +185,8 @@ window.TFS_I18N.strings["tr"] = {
   "bk.colour.ivory": "Çerçevesiz hikâyeler",
   "bk.colour.gold": "The Forgotten Shelf",
   "bk.quotes": "Tırnak işaretleri",
+  "bk.quotesAngle": "Açılı",
+  "bk.quotesCurly": "Kıvrık",
   "bk.paper": "Sayfa rengi",
   "bk.paperWhite": "Beyaz sayfalar",
   "bk.paperOld": "Eski sayfalar",

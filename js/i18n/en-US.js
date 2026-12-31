@@ -185,6 +185,8 @@ window.TFS_I18N.strings["en-US"] = {
   "bk.colour.ivory": "Unframed stories",
   "bk.colour.gold": "The Forgotten Shelf",
   "bk.quotes": "Quotation marks",
+  "bk.quotesAngle": "Angle quotes",
+  "bk.quotesCurly": "Curly quotes",
   "bk.paper": "Page color",
   "bk.paperWhite": "White pages",
   "bk.paperOld": "Aged pages",

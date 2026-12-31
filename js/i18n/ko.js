@@ -185,6 +185,8 @@ window.TFS_I18N.strings["ko"] = {
   "bk.colour.ivory": "틀 없는 이야기",
   "bk.colour.gold": "The Forgotten Shelf",
   "bk.quotes": "따옴표",
+  "bk.quotesAngle": "겹화살괄호",
+  "bk.quotesCurly": "큰따옴표",
   "bk.paper": "페이지 색",
   "bk.paperWhite": "흰 페이지",
   "bk.paperOld": "낡은 페이지",

@@ -185,6 +185,8 @@ window.TFS_I18N.strings["fr"] = {
   "bk.colour.ivory": "Histoires sans cadre",
   "bk.colour.gold": "The Forgotten Shelf",
   "bk.quotes": "Guillemets",
+  "bk.quotesAngle": "Chevrons",
+  "bk.quotesCurly": "Anglais",
   "bk.paper": "Couleur des pages",
   "bk.paperWhite": "Pages blanches",
   "bk.paperOld": "Pages anciennes",

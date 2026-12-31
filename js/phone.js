@@ -390,9 +390,16 @@ window.TFS_PHONE_UI = function (page) {
     else el("span", {}, item).textContent = p[1];
   });
 
-  var sizeRow = el("div", { "class": "ph-trio" }, textSheet);
+  // impostazioni di lettura: per ogni gruppo il titolo, i pallini e sotto il nome di quello scelto, come nelle schede degli strumenti
+  var SIZE_NAMES = { "1": "rb.fontSmall", "1.33": "rb.fontMid", "1.67": "rb.fontBig" };
+  function group(key) {
+    text("h2", {}, key, textSheet);
+    return { row: el("div", { "class": "ph-trio" }, textSheet), name: el("p", {}, textSheet) };
+  }
+  function say(node, key) { node.setAttribute("data-i18n", key); node.textContent = tr(key); }
+  var sizes = group("rb.textSize");
   var sizeButtons = Object.keys(SIZES).sort().map(function (z) {
-    var b = pal("", { "1": "rb.fontSmall", "1.33": "rb.fontMid", "1.67": "rb.fontBig" }[z], "A", sizeRow);
+    var b = pal("", SIZE_NAMES[z], "A", sizes.row);
     b.removeAttribute("id");
     b.style.fontSize = SIZES[z][0];
     b.addEventListener("click", function () {
@@ -403,8 +410,9 @@ window.TFS_PHONE_UI = function (page) {
     b.tfsZoom = z;
     return b;
   });
-  el("span", { "class": "ph-sep", "aria-hidden": "true" }, sizeRow);
-  var quotesButton = pal("ph-quotes", "bk.quotes", "", sizeRow);
+  el("div", { "class": "ph-rule", "aria-hidden": "true" }, textSheet);
+  var marks = group("bk.quotes");
+  var quotesButton = pal("ph-quotes", "bk.quotes", "", marks.row);
   function quotesNow() {
     var p = box.querySelector("p[lang]");
     return window.TFS_READING.quoteStyle(p ? p.lang : document.documentElement.lang, quotes);
@@ -412,6 +420,8 @@ window.TFS_PHONE_UI = function (page) {
   function paintSizes() {
     sizeButtons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.tfsZoom === size)); });
     quotesButton.textContent = quotesNow() === "angle" ? "\u00ab\u00bb" : "\u201c\u201d";
+    say(sizes.name, SIZE_NAMES[size]);
+    say(marks.name, quotesNow() === "angle" ? "bk.quotesAngle" : "bk.quotesCurly");
   }
   quotesButton.addEventListener("click", function () {
     quotes = quotesNow() === "angle" ? "curly" : "angle";
@@ -431,9 +441,6 @@ window.TFS_PHONE_UI = function (page) {
     menu.style.setProperty("--b", (m - 2 * a) + "px");
     menu.style.left = (w - 224 - m) / 2 + "px";
     menu.style.right = full - w + (w - 224 - m) / 2 + "px";
-    var t = five(w - 220), g = Math.round(t / 20) * 5; // impostazioni di lettura
-    textSheet.style.setProperty("--g", g + "px");
-    textSheet.style.setProperty("--h", (t - 2 * g) + "px");
   }
   space();
   window.addEventListener("resize", space);

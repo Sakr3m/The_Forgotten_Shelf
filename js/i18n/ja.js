@@ -185,6 +185,8 @@ window.TFS_I18N.strings["ja"] = {
   "bk.colour.ivory": "枠のない物語",
   "bk.colour.gold": "The Forgotten Shelf",
   "bk.quotes": "引用符",
+  "bk.quotesAngle": "ギュメ",
+  "bk.quotesCurly": "ダブルクォート",
   "bk.paper": "ページの色",
   "bk.paperWhite": "白いページ",
   "bk.paperOld": "古いページ",
