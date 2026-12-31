@@ -316,7 +316,6 @@ window.TFS_I18N.strings["ja"] = {
   "rb.like": "いいね",
   "rb.share": "この物語が心に何かを残したなら、共有して、プロジェクトを応援してください。",
   "rb.tap": "タップして入る",
-  "rb.readBtn": "読む",
   "rb.rotate": "端末を回してください",
   "rb.menu": "メニュー",
   "rb.report": "報告",

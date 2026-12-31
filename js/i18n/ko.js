@@ -316,7 +316,6 @@ window.TFS_I18N.strings["ko"] = {
   "rb.like": "좋아요",
   "rb.share": "이 이야기가 마음에 무언가를 남겼다면, 공유하고 프로젝트를 응원해 주세요.",
   "rb.tap": "탭하여 입장",
-  "rb.readBtn": "읽기",
   "rb.rotate": "기기를 돌려 주세요",
   "rb.menu": "메뉴",
   "rb.report": "신고",

@@ -316,7 +316,6 @@ window.TFS_I18N.strings["tr"] = {
   "rb.like": "Beğen",
   "rb.share": "Bu öykü sende bir iz bıraktıysa, onu paylaş ve projeyi destekle.",
   "rb.tap": "Girmek için dokun",
-  "rb.readBtn": "Oku",
   "rb.rotate": "Cihazı çevir",
   "rb.menu": "Menü",
   "rb.report": "Bildir",

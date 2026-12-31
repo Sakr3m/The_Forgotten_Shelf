@@ -110,7 +110,7 @@
     else genreName.setAttribute("data-genre", filter);
     feed.textContent = "";
     shown().forEach(function (s) {
-      var card = el("article", { "class": "ph-card", "data-id": s.id, "data-genre": s.genere }, feed);
+      var card = el("article", { "class": "ph-card", "data-id": s.id, "data-genre": s.genere, role: "button", tabindex: "0" }, feed);
       el("div", { "class": "ph-art", "aria-hidden": "true" }, card); // qui andrà l'immagine del racconto
       var meta = el("div", { "class": "ph-meta" }, card);
       var line = el("span", {}, meta);
@@ -121,7 +121,6 @@
       el("span", { "class": "ph-time" }, meta).textContent = (s.minuti || "\u2013") + " " + tr("rb.min");
       el("h2", {}, card).textContent = tr("rb.story." + s.id);
       el("p", { "class": "ph-desc" }, card).textContent = tr("rb.desc." + s.id) || tr("rb.descSoon");
-      el("button", { type: "button", "class": "ph-go" }, card).textContent = tr("rb.readBtn");
     });
   }
   feed.addEventListener("click", function (e) {
@@ -350,6 +349,7 @@
     b.tfsZoom = z;
     return b;
   });
+  el("span", { "class": "ph-sep", "aria-hidden": "true" }, sizeRow);
   var quotesButton = pal("ph-quotes", "bk.quotes", "", sizeRow);
   function quotesNow() {
     var p = box.querySelector("p[lang]");

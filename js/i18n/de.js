@@ -316,7 +316,6 @@ window.TFS_I18N.strings["de"] = {
   "rb.like": "Gefällt mir",
   "rb.share": "Wenn dir diese Geschichte etwas mitgegeben hat, teile sie und unterstütze das Projekt.",
   "rb.tap": "Zum Eintreten tippen",
-  "rb.readBtn": "Lesen",
   "rb.rotate": "Gerät drehen",
   "rb.menu": "Menü",
   "rb.report": "Melden",

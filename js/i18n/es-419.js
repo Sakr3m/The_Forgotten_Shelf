@@ -5,7 +5,6 @@ window.TFS_I18N.strings["es-419"] = {
   "mg.noteUse": "También puedes usar los mapas con fines comerciales. Si quieres, comparte y apoya el proyecto.",
   "rb.share": "Si esta historia te dejó algo, compártela y apoya el proyecto.",
   "rb.tap": "Toca para ingresar",
-  "rb.readBtn": "Leer",
   "rb.rotate": "Gira tu dispositivo",
   "rb.menu": "Menú",
   "rb.report": "Reportar",

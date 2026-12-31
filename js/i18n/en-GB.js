@@ -2,7 +2,6 @@
 
 window.TFS_I18N.strings["en-GB"] = {
   "rb.tap": "Tap to enter",
-  "rb.readBtn": "Read",
   "rb.rotate": "Rotate your device",
   "rb.menu": "Menu",
   "rb.report": "Report",

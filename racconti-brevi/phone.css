@@ -94,7 +94,8 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
   -webkit-mask-image: linear-gradient(#000 calc(100% - 100px), transparent); mask-image: linear-gradient(#000 calc(100% - 100px), transparent);
 }
 .ph-card {
-  position: relative; overflow: hidden; min-height: 140px; margin-bottom: 10px; padding: 10px 15px; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; min-height: 152px; margin-bottom: 10px; /* uguali in tutte le lingue: titolo su due righe compreso */
+  padding: 10px 15px; cursor: pointer;
   border: 1px solid #2c2c36; border-left: 3px solid var(--genre); background: #101015;
 }
 .ph-art {
@@ -106,9 +107,8 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 .ph-meta { display: flex; justify-content: space-between; gap: 10px; font: 500 15px/20px "EB Garamond", var(--serif); text-transform: uppercase; }
 .ph-tag { color: var(--genre-text); }
 .ph-time { white-space: nowrap; font: italic 700 15px/20px "Cormorant Garamond", var(--serif); text-transform: none; color: var(--t-text); }
-#ph .ph-card h2 { font-size: 20px; line-height: 25px; color: var(--t-bright); }
-#ph .ph-desc { min-height: 40px; margin-bottom: 5px; font-size: 15px; line-height: 20px; font-style: italic; color: var(--t-dim); }
-#ph .ph-go { display: block; margin-left: auto; width: 80px; height: 30px; border: 2px solid var(--genre); border-radius: 15px; color: var(--genre-text); background: #000; }
+#ph .ph-card h2 { font-size: 25px; line-height: 30px; color: var(--t-bright); }
+#ph .ph-desc { min-height: 50px; font-size: 20px; line-height: 25px; font-style: italic; color: var(--t-dim); }
 
 /* ---------- lettura ---------- */
 #ph-reader { position: absolute; inset: 0; z-index: 4; background: #000; transform: translateX(100%); visibility: hidden; transition: transform 0.35s ease, visibility 0.35s; }
@@ -138,17 +138,14 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 #ph.is-quiet #ph-scroll { bottom: 0; -webkit-mask-image: none; mask-image: none; }
 
 /* ---------- lettore e menu in basso ---------- */
-#ph-dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; height: 80px; display: flex; align-items: center; padding: 15px 10px; background: #000; transition: opacity 0.25s; }
+#ph-dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; height: 80px; display: flex; align-items: center; gap: 10px; padding: 15px 10px; background: #000; transition: opacity 0.25s; }
 #ph .ph-play, #ph .ph-skip { width: 50px; height: 50px; flex: none; display: inline-flex; align-items: center; justify-content: center; }
 #ph .ph-play { border: 2px solid var(--t-text); border-radius: 50%; }
 #ph .ph-play:disabled, #ph .ph-skip:disabled { opacity: 0.4; }
 #ph .ph-skip svg { width: 15px; height: 15px; }
-/* l'icona "indietro" si vede a 10 px dal bordo; 25 px di nero da ciascuna icona al play. Aree da toccare sempre 50x50 */
-#ph #music-prev { margin-left: -10px; justify-content: flex-start; padding-left: 10px; }
-#ph #music-next { justify-content: flex-start; padding-left: 25px; }
 /* titolo e riga: insieme sono alti quanto il play e centrati con lui. La barra copre tutto il riquadro,
    così si trascina toccando sia il titolo sia la riga */
-#ph-track { position: relative; flex: 1; min-width: 0; height: 50px; margin: 0 0 0 10px; text-align: center; color: var(--t-dim); }
+#ph-track { position: relative; flex: 1; min-width: 0; height: 50px; margin: 0; text-align: center; color: var(--t-dim); }
 #ph-track .ph-music-title { position: absolute; top: 10px; left: 0; right: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 #ph-track .ph-music-bar {
   position: absolute; inset: 0; touch-action: none; cursor: pointer;
@@ -172,7 +169,7 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 }
 .ph-sheet.is-open { transform: none; visibility: visible; }
 #ph #ph-menu {
-  top: 70px; bottom: auto; left: 5px; right: 5px; border: 2px solid rgba(var(--t-main-rgb), 0.5); border-radius: 20px;
+  top: 70px; bottom: auto; left: 10px; right: 10px; border: 2px solid rgba(var(--t-main-rgb), 0.5); border-radius: 20px;
   transform: none; opacity: 0; transition: opacity 0.25s, visibility 0.25s;
 }
 #ph #ph-menu.is-open { opacity: 1; }
@@ -181,4 +178,5 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 .ph-item { display: flex; flex-direction: column; align-items: center; gap: 5px; color: inherit; text-decoration: none; }
 .ph-item.is-off { opacity: 0.35; }
 #ph .ph-item.is-off .ph-pal { background: linear-gradient(135deg, transparent calc(50% - 1px), var(--t-text) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)); }
-.ph-trio { display: flex; justify-content: center; gap: 20px; }
+.ph-trio { display: flex; justify-content: center; gap: 25px; }
+.ph-sep { width: 2px; height: 50px; flex: none; background: rgba(var(--t-main-rgb), 0.5); } /* grandezze | virgolette */

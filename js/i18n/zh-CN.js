@@ -316,7 +316,6 @@ window.TFS_I18N.strings["zh-CN"] = {
   "rb.like": "喜欢",
   "rb.share": "如果这个故事给你留下了什么，欢迎分享并支持本项目。",
   "rb.tap": "轻触进入",
-  "rb.readBtn": "阅读",
   "rb.rotate": "请旋转设备",
   "rb.menu": "菜单",
   "rb.report": "反馈",
