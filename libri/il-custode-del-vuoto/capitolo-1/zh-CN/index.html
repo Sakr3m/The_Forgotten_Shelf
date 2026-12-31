@@ -32,6 +32,7 @@
     window.TFS_BASE = "../../../../";
     window.TFS_DIR = "../../../";
     window.TFS_WORK = {"id":"menu.keeper","chapter":"bk.ch1","titleKey":"menu.keeper","subKey":"bk.ch1","lang":"zh-CN"};
+    window.TFS_PHONE = true; // questa pagina ha la versione verticale (js/device.js)
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
@@ -54,6 +55,8 @@
   <link rel="stylesheet" href="../../../style.css?v=20261230sfoca">
   <link rel="stylesheet" href="../../../reader.css?v=20261231retro">
   <link rel="stylesheet" href="../../../feather.css?v=20261231invio2">
+  <link rel="stylesheet" href="../../../../css/phone.css?v=20261231verticale">
+  <link rel="stylesheet" href="../../../phone.css?v=20261231verticale">
 </head>
 <body data-shell="game" data-theme="white">
   <script src="../../../../js/shell.js?v=20261231social"></script>
@@ -63,7 +66,7 @@
     <h1 class="bk__title" id="page-title" data-i18n="menu.books">Books</h1>
 
     <!-- Benvenuto: la scritta centrale (testo in js/i18n.js, chiave bk.intro) e il solito "Clicca per entrare" -->
-    <div class="bk__welcome">
+    <div class="bk__welcome" id="bk-welcome">
       <blockquote class="bk__intro" data-font-italic>
         <p data-i18n="bk.intro">When I start writing a book, it feels as if I were making a promise to a reader I don't know yet. All I have left to find out, page after page, is whether I'll manage to keep it.</p>
         <footer class="bk__sign">&mdash; Sakrem</footer>
@@ -325,7 +328,7 @@
   <script src="../../../../js/i18n.js?v=20261231telefono2"></script>
   <script src="../../../../js/lang.js?v=20261231telefono2"></script>
   <script src="../../../../js/config.js?v=20261231social"></script>
-  <script src="../../../../js/device.js?v=20261231telefono"></script>
+  <script src="../../../../js/device.js?v=20261231verticale"></script>
   <script src="../../../../js/page.js?v=20261231telefono"></script>
   <script src="../../../../js/fan-veil.js?v=20261231biomi"></script>
   <script src="../../../../js/round-links.js?v=20261231social"></script>
@@ -335,6 +338,8 @@
   <script src="../../../../js/timeline.js?v=20261231invio2"></script>
   <script src="../../../../js/steam.js?v=20261231invio2"></script>
   <script src="../../../../js/reading.js?v=20261231social"></script>
+  <script src="../../../../js/phone.js?v=20261231verticale"></script>
+  <script src="../../../phone.js?v=20261231verticale"></script>
   <script src="../../../feather.js?v=20261231invio2"></script>
   <script src="../../../ribbons.js?v=20261231frase"></script>
   <script src="../../../chapter-end.js?v=20261231capoff"></script>
