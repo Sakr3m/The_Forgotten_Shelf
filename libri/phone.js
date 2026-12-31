@@ -54,18 +54,17 @@
     if (p) p.classList.add("ph-marked");
     paintQuill();
   }
-  // Finché il libro non ha la piuma, una piuma pallida che lampeggia mostra dove tenere premuto: sta sul paragrafo più
-  // in alto tra quelli che si stanno leggendo e, se quello comincia già fuori vista, scende con la lettura (--quill)
+  // Finché il libro non ha la piuma, una piuma pallida che lampeggia mostra dove tenere premuto: sta solo a un capoverso,
+  // il più in alto tra quelli di cui si vede l'inizio
   function paintQuill() {
-    var top = ui.scroll.getBoundingClientRect().top + 10, now = null;
+    var view = ui.scroll.getBoundingClientRect(), now = null;
     if (openBook && !markOf(openBook)) now = Array.prototype.filter.call(ui.box.querySelectorAll("p"), function (p) {
-      return p.getBoundingClientRect().bottom > top + 30;
+      var at = p.getBoundingClientRect().top;
+      return at >= view.top && at <= view.bottom - 60;
     })[0] || null;
     var old = ui.box.querySelector(".ph-quill");
-    if (old && old !== now) { old.classList.remove("ph-quill"); old.style.removeProperty("--quill"); }
-    if (!now) return;
-    now.classList.add("ph-quill");
-    now.style.setProperty("--quill", Math.max(5, Math.round((top - now.getBoundingClientRect().top) / 5) * 5) + "px");
+    if (old && old !== now) old.classList.remove("ph-quill");
+    if (now) now.classList.add("ph-quill");
   }
   function place(p) {
     var at = Array.prototype.indexOf.call(ui.box.children, p);

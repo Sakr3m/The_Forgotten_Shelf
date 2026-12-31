@@ -31,7 +31,6 @@ html.is-phone .ph-card[data-book], html.is-phone #ph-reader { --genre: var(--boo
 #ph-body .is-pressing:not(.ph-marked)::before { animation: ph-feather 1s ease-in both; }
 @keyframes ph-feather { from { opacity: 0; } to { opacity: 0.6; } }
 #ph-body .ph-quill:not(.is-pressing)::before { animation: ph-quill 1.5s ease-in-out infinite; }
-#ph-body .ph-quill:not(.ph-marked)::before { top: var(--quill, 5px); }
 @keyframes ph-quill { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.7; } }
 
 /* tablet: colore delle pagine scelto in orizzontale (carta e inchiostro di style.css) */
