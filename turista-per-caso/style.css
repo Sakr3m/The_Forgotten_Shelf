@@ -16,8 +16,9 @@
 .tp__ui { position: fixed; inset: var(--pad-y) 0; opacity: 0; visibility: hidden; pointer-events: none; }
 .tp.is-entered .tp__ui { opacity: 1; visibility: visible; transition: opacity var(--fade-ms, 1000ms) ease var(--fade-ms, 1000ms), visibility 0s linear var(--fade-ms, 1000ms); }
 
-.tp__title { position: absolute; left: 0; right: 0; top: calc(50 * var(--v)); margin: 0; text-align: center; font-size: calc(50 * var(--v)); line-height: calc(60 * var(--v)); color: var(--t-text); }
-.tp__globe { position: absolute; left: 50%; top: calc(150 * var(--v)); width: calc(750 * var(--v)); height: calc(750 * var(--v)); transform: translateX(-50%); }
+/* il nome della sezione non si vede: resta solo per chi usa un lettore di schermo */
+.tp__title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tp__globe { position: absolute; left: 50%; top: calc(50 * var(--v)); width: calc(850 * var(--v)); height: calc(850 * var(--v)); transform: translateX(-50%); }
 .tp.is-entered .tp__globe { pointer-events: auto; }
 .tp__canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .tp__canvas.is-dragging { cursor: grabbing; }
