@@ -222,7 +222,14 @@ window.TFS_CM_DRAW = (function () {
     return [[a.x, a.y], [b.x, b.y]];
   }
   // estremi e percorso di una linea (null se sta tutta dentro un insieme chiuso)
+  // il risultato resta nella scena: si rifà solo quando la mappa cambia (editor: dirty)
   function edgeGeo(sc, e) {
+    var known = sc.geo || (sc.geo = new Map());
+    var geo = known.get(e);
+    if (geo === undefined) known.set(e, geo = measureEdge(sc, e));
+    return geo;
+  }
+  function measureEdge(sc, e) {
     var A = sc.targets[e.a], B = sc.targets[e.b];
     if (!A || !B || sc.rep[e.a] === sc.rep[e.b]) return null;
     var p = e.ap >= 0 && sc.rep[e.a].charAt(0) === "n" ? portOf(A, e.ap) : null;

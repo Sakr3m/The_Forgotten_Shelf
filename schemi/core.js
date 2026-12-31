@@ -170,6 +170,7 @@
   function save() { window.clearTimeout(saveTimer); saveTimer = window.setTimeout(flush, 400); }
   E.save = save;
   window.addEventListener("pagehide", flush);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) flush(); });
 
   // ---------- annulla e ripeti ----------
   function snapshot() { return JSON.stringify(E.doc); }
@@ -177,7 +178,7 @@
   function remember(before) {
     var h = E.history[E.state.mode];
     h.push(before || snapshot());
-    if (h.length > 100) h.shift();
+    if (h.length > (window.TFS_DEVICE.isTablet ? 30 : 100)) h.shift(); // sul tablet la memoria è poca
     E.future[E.state.mode] = [];
     delete E.doc.ex;
     E.doc.made = true;

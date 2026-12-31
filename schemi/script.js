@@ -12,6 +12,13 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.style.setProperty("--fade-ms", (reduceMotion ? 0 : cfg.transition.fadeMs) + "ms");
 
+  // sul tablet l'invito sotto il disegno chiede di toccare un pulsante, non lo schermo (js/device.js)
+  if (window.TFS_DEVICE.isTablet) {
+    var hint = document.querySelector(".cm__hint-box .home__hint");
+    hint.setAttribute("data-i18n", "cm.tapChoose");
+    hint.textContent = window.TFS_T("cm.tapChoose");
+  }
+
   function enter(mode) {
     if (page.classList.contains("is-entered")) return;
     document.dispatchEvent(new CustomEvent("cm:enter", { detail: mode }));
@@ -22,7 +29,7 @@
   Array.prototype.forEach.call(document.querySelectorAll(".cm__medal[data-mode]"), function (medal) {
     medal.addEventListener("click", function () { enter(medal.getAttribute("data-mode")); });
     medal.addEventListener("keydown", function (e) {
-      if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.key !== "Enter") return;
       e.preventDefault();
       enter(medal.getAttribute("data-mode"));
     });

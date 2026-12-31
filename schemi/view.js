@@ -225,7 +225,8 @@
     pending = true;
     window.requestAnimationFrame(function () {
       pending = false;
-      var s = size(), dpr = window.devicePixelRatio || 1, W = Math.round(s.w * dpr), H = Math.round(s.h * dpr);
+      var s = size(), dpr = Math.min(window.TFS_DEVICE.isTablet ? 1.5 : 2, window.devicePixelRatio || 1), // sul tablet la tela pesa meno
+         W = Math.round(s.w * dpr), H = Math.round(s.h * dpr);
       if (!W || !H) return;
       if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
       E.g.setTransform(1, 0, 0, 1, 0, 0);

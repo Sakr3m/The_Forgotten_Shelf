@@ -13,6 +13,9 @@
   var fading = false, busy = false;
   var set = { res: "2560", type: "png" };
 
+  // sul tablet la tela più grande (7680 px) supera quello che il dispositivo sa disegnare
+  if (window.TFS_DEVICE.isTablet) panel.querySelector('[data-res="7680"]').hidden = true;
+
   function each(attr, fn) { Array.prototype.forEach.call(panel.querySelectorAll("[data-" + attr + "]"), fn); }
 
   // quanto verrà grande l'immagine: il lato lungo è quello scelto, l'altro segue la forma della mappa

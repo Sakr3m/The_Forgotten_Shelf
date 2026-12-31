@@ -181,7 +181,9 @@
     E.nameBench();
     Array.prototype.forEach.call(E.exBox.children, function (b, i) { b.setAttribute("aria-checked", E.doc.ex === i); });
     E.nameRow(E.exBox);
-    help.textContent = !E.isFull() ? E.t("cm.helpView") : E.t(E.tool === "shape" ? "cm.helpShape" : E.tool === "line" ? "cm.helpDrawLine" : E.tool === "move" ? "cm.helpMove" : "cm.helpSelect");
+    // sul tablet le frasi parlano di tocchi, non di clic e rotella
+    var say = window.TFS_DEVICE.isTablet ? "cm.tap" : "cm.help";
+    help.textContent = !E.isFull() ? E.t("cm.helpView") : E.t(E.tool === "shape" ? say + "Shape" : E.tool === "line" ? "cm.helpDrawLine" : E.tool === "move" ? say + "Move" : say + "Select");
   }
   E.refresh = refresh;
 

@@ -96,5 +96,15 @@
     }
   });
   editBox.addEventListener("input", placeEdit);
+  function aboveKeyboard() {
+    var view = window.visualViewport;
+    if (!E.editing || !window.TFS_DEVICE.isTablet || !view) return;
+    var over = editBox.getBoundingClientRect().bottom + 10 - (view.offsetTop + view.height);
+    if (over <= 0) return;
+    E.view.y += over / E.scale();
+    placeEdit();
+    E.redraw();
+  }
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", aboveKeyboard);
   editBox.addEventListener("blur", function () { closeEdit(true); });
 })();
