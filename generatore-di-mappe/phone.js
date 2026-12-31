@@ -12,8 +12,6 @@
   });
   if (!ui) return;
 
-  window.TFS_MAP.light = true; // disegni alleggeriti (painted-stamps.js)
-
   var page = document.getElementById("page");
   var intro = ui.root.querySelector(".ph-intro");
   intro.addEventListener("click", function () { document.dispatchEvent(new Event("mg:tap")); });

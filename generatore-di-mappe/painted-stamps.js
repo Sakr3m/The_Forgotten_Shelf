@@ -347,7 +347,7 @@ window.TFS_MAP = window.TFS_MAP || {};
   }
 
   M.paintThings = function (g, w) {
-    var k = M.exportK || Math.max(0.75, Math.min(2, Math.ceil(g.getTransform().a * 4 - 0.2) / 4));
+    var k = M.exportK || Math.max(0.75, Math.min(M.light ? 1.5 : 2, Math.ceil(g.getTransform().a * 4 - 0.2) / 4));
     var seen = M.shown(w), season = M.season(w);
     var items = new Map();
     seen.stamps.forEach(function (s) {
@@ -459,9 +459,9 @@ window.TFS_MAP = window.TFS_MAP || {};
         return true;
       }
       // gli altri si dipingono una volta sola, alla scala che serve, e poi si ricopiano (M.sprite, in painted-brush.js)
-      // in verticale (M.light, phone.js) meno varianti e meno misure: molti meno disegni da dipingere e da tenere in memoria
+      // su telefono e tablet (M.light, editor.js) meno varianti e meno misure: molti meno disegni da dipingere e da tenere in memoria
       var m = g.getTransform(), size = Math.hypot(m.a, m.b) * s.s;
-      var k = Math.min(10, Math.max(1, Math.ceil(size * 2) / 2));
+      var k = Math.min(M.light ? 5 : 10, Math.max(1, Math.ceil(size * 2) / 2));
       var art = M.sprite(s.t, s.v % (M.light ? 8 : 60), snow || 0, s.k, k, s.r || 0, s.f ? 1 : 0, M.fall ? 1 : 0);
       g.scale(s.s, s.s);
       g.drawImage(art.canvas, art.x, art.y, art.w, art.h);

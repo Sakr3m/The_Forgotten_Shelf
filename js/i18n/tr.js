@@ -1131,6 +1131,7 @@ window.TFS_I18N.strings["tr"] = {
   "mg.k8": "8K",
   "mg.exportBusy": "Görüntü hazırlanıyor…",
   "mg.exportFail": "Cihaz bu kadar büyük bir görüntü oluşturamıyor",
+  "mg.slow": "Bu cihaz haritalarda zorlanıyor: yavaş çalışabilir",
   "mg.card": "Kart",
   "mg.placeName": "Yerin adı",
   "mg.placeNote": "Notlar: kim yaşıyor, neler oldu…",

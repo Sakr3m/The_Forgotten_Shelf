@@ -1131,6 +1131,7 @@ window.TFS_I18N.strings["pl"] = {
   "mg.k8": "8K",
   "mg.exportBusy": "Przygotowuję obraz…",
   "mg.exportFail": "Urządzenie nie może utworzyć tak dużego obrazu",
+  "mg.slow": "To urządzenie słabo radzi sobie z mapami: może działać wolno",
   "mg.card": "Karta",
   "mg.placeName": "Nazwa miejsca",
   "mg.placeNote": "Notatki: kto tu mieszka, co się stało…",

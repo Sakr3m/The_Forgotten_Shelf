@@ -1131,6 +1131,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "mg.k8": "8K",
   "mg.exportBusy": "正在生成图片…",
   "mg.exportFail": "此设备无法生成这么大的图片",
+  "mg.slow": "此设备处理地图较吃力，可能会变慢",
   "mg.card": "卡片",
   "mg.placeName": "地点名称",
   "mg.placeNote": "笔记：谁住这里，发生过什么…",

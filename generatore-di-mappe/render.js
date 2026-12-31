@@ -177,13 +177,14 @@ window.TFS_MAP = window.TFS_MAP || {};
       var zoom = g.getTransform().a;
       // tanti punti quanti ne mostra lo schermo (a scatti di un quarto, così ingrandendo non si ridipinge a ogni tacca)
       // per l'immagine da scaricare (M.exportK) il terreno si dipinge a tasselli, alla grandezza chiesta
-      var ground = M.exportK ? M.paintLarge(w, rev, M.exportK) : M.paintGround(w, rev, Math.max(0.75, Math.min(2, Math.ceil(zoom * 4 - 0.2) / 4)));
+      var ground = M.exportK ? M.paintLarge(w, rev, M.exportK) : M.paintGround(w, rev, Math.max(0.75, Math.min(M.light ? 1.5 : 2, Math.ceil(zoom * 4 - 0.2) / 4)));
       if (ground) {
         g.save();
         g.beginPath();
         g.rect(0, 0, w.W, w.H);
         g.clip();
         g.drawImage(ground, 0, 0, w.W, w.H);
+        if (M.exportK && M.light) ground.width = ground.height = 0; // l'immagine grande di passaggio non serve più
         M.paintThings(g, w);
         // sulla carta chiara la rosa dei venti si disegna scura
         var look = M.art === "atlas" || M.art === "engrave" ? Object.assign({}, M.PAINTED, { compass: "#4a3318" }) : M.PAINTED;

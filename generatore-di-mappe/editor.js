@@ -5,6 +5,9 @@
   if (window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone) return; // PC e versione verticale (phone.js)
 
   var M = window.TFS_MAP;
+  // Telefono e tablet (anche in orizzontale, con il banco di modifica): tutto più leggero, per non chiedere troppo
+  // al dispositivo. Meno punti sullo schermo, meno varianti dei disegni, meno passi da annullare e niente immagini enormi.
+  M.light = window.TFS_DEVICE.isPhone || window.TFS_DEVICE.isTablet;
   var KEY = "tfs-map-v1";
   var page = document.getElementById("page");
   var stage = document.getElementById("mg-stage");
@@ -251,7 +254,7 @@
     }
     frame.style.width = step(world.W * k, W, stage.clientWidth) + "px";
     frame.style.height = step(world.H * k, H, stage.clientHeight) + "px";
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var dpr = Math.min(M.light ? 1.5 : 2, window.devicePixelRatio || 1);
     canvas.width = Math.floor(world.W * k * dpr);
     canvas.height = Math.floor(world.H * k * dpr);
     redraw();
@@ -282,7 +285,7 @@
   // un passo nuovo: quello che si era annullato non si può più rifare
   function remember(entry) {
     undo.push(entry);
-    if (undo.length > 30) undo.shift();
+    if (undo.length > (M.light ? 10 : 30)) undo.shift();
     redo = [];
   }
   function snapshot() {
@@ -362,8 +365,25 @@
       toTop();
       if (world) remember({ world: world, edited: edited });
       edited = false;
+      var started = performance.now();
       setWorld(M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content, opts.gen));
       sync();
+      if (M.light) measure(started);
+    });
+  }
+
+  // Un telefono o un tablet che fa fatica viene avvisato (una volta per visita): se ha poca memoria o pochi
+  // processori, o se una mappa ci mette più di 6 secondi a comparire
+  var warned = false;
+  function measure(started) {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        var weak = navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2;
+        if (warned || !M.say || (!weak && performance.now() - started < 6000)) return;
+        warned = true;
+        M.say("mg.slow", true);
+        window.setTimeout(function () { M.say(""); }, 8000);
+      });
     });
   }
 
@@ -418,6 +438,7 @@
   var WATERS = { w_sea: 0, w_deep: 1, w_clear: 2, w_ice: 3, w_murk: 4, w_lava: 5 }; // i pennelli dell'acqua (world.water)
 
   // le scelte che descrivono la mappa seguono la mappa che si sta guardando
+
   function sync() {
     opts.shape = world.shape;
     opts.type = world.type;
@@ -789,8 +810,17 @@
     var long = Math.max(world.W, world.H), k = size === "k8" ? 7680 / long : size === "k4" ? 3840 / long : 2;
     return { k: k, w: Math.round(world.W * k), h: Math.round(world.H * k) };
   }
+  // Su telefono e tablet le immagini enormi fanno chiudere la pagina (il browser finisce la memoria): sul telefono
+  // resta la standard, sul tablet anche il 4K
+  if (M.light) {
+    (window.TFS_DEVICE.isPhone ? ["k4", "k8"] : ["k8"]).forEach(function (size) {
+      var b = document.querySelector('[data-opt="outSize"] [data-value="' + size + '"]');
+      if (b) b.parentNode.removeChild(b);
+    });
+  }
   // l'immagine alla risoluzione e nel formato scelti; done dice se il dispositivo ce l'ha fatta
   function exportImage(done) {
+    if (M.light && !document.querySelector('[data-opt="outSize"] [data-value="' + opts.outSize + '"]')) opts.outSize = "std";
     var k = pixels(opts.outSize).k, jpeg = opts.outType === "jpeg";
     closeName(true);
     var out = document.createElement("canvas");
@@ -808,6 +838,7 @@
       out.toBlob(function (blob) {
         if (!blob) return failed();
         download(blob, "the-forgotten-shelf-map-" + out.width + "x" + out.height + (jpeg ? ".jpg" : ".png"));
+        if (M.light) out.width = out.height = 0; // la tela grande si libera subito
         redraw();
         done(true);
       }, jpeg ? "image/jpeg" : "image/png", 0.92);

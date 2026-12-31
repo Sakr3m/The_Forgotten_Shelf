@@ -1131,6 +1131,7 @@ window.TFS_I18N.strings["ko"] = {
   "mg.k8": "8K",
   "mg.exportBusy": "이미지를 준비하는 중…",
   "mg.exportFail": "이 기기에서는 이렇게 큰 이미지를 만들 수 없습니다",
+  "mg.slow": "이 기기는 지도를 다루기 버거워 느려질 수 있습니다",
   "mg.card": "카드",
   "mg.placeName": "장소 이름",
   "mg.placeNote": "메모: 누가 살고, 무슨 일이…",
