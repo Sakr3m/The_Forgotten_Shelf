@@ -52,10 +52,20 @@
     Array.prototype.forEach.call(ui.box.querySelectorAll(".ph-marked"), function (p) { p.classList.remove("ph-marked"); });
     var p = marked();
     if (p) p.classList.add("ph-marked");
-    // finché il libro non ha la piuma, una piuma pallida che lampeggia sul primo paragrafo mostra dove tenere premuto
-    Array.prototype.forEach.call(ui.box.querySelectorAll(".ph-quill"), function (q) { q.classList.remove("ph-quill"); });
-    var first = openBook && !markOf(openBook) && ui.box.querySelector("p");
-    if (first) first.classList.add("ph-quill");
+    paintQuill();
+  }
+  // Finché il libro non ha la piuma, una piuma pallida che lampeggia mostra dove tenere premuto: sta sul paragrafo più
+  // in alto tra quelli che si stanno leggendo e, se quello comincia già fuori vista, scende con la lettura (--quill)
+  function paintQuill() {
+    var top = ui.scroll.getBoundingClientRect().top + 10, now = null;
+    if (openBook && !markOf(openBook)) now = Array.prototype.filter.call(ui.box.querySelectorAll("p"), function (p) {
+      return p.getBoundingClientRect().bottom > top + 30;
+    })[0] || null;
+    var old = ui.box.querySelector(".ph-quill");
+    if (old && old !== now) { old.classList.remove("ph-quill"); old.style.removeProperty("--quill"); }
+    if (!now) return;
+    now.classList.add("ph-quill");
+    now.style.setProperty("--quill", Math.max(5, Math.round((top - now.getBoundingClientRect().top) / 5) * 5) + "px");
   }
   function place(p) {
     var at = Array.prototype.indexOf.call(ui.box.children, p);
@@ -107,6 +117,7 @@
   ui.scroll.addEventListener("touchend", release);
   ui.scroll.addEventListener("touchcancel", release);
   ui.scroll.addEventListener("scroll", release, { passive: true });
+  ui.scroll.addEventListener("scroll", paintQuill, { passive: true });
   ui.scroll.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   document.addEventListener("click", function (e) {
     if (Date.now() >= swallow) return;
