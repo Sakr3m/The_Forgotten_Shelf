@@ -12,7 +12,7 @@
   align-items: center;
   gap: 1.04167vw; /* 20 px */
   width: 31.25vw; /* 600 px, uguale in tutte le lingue */
-  min-height: 4.16667vw; /* 80 px */
+  min-height: 5.20833vw; /* 100 px: stessa fascia del lettore musicale (stesso top, stessa altezza) */
   padding: 0.52083vw 0.78125vw 0.52083vw 1.04167vw; /* 10 15 10 20 px */
   font-size: 0.78125vw; /* 15 px */
   line-height: 1.5;
@@ -55,7 +55,7 @@
 
 /* versione verticale (telefono e tablet) */
 html.is-phone .save-warn {
-  top: 10px;
+  top: 80px; /* 10 px sotto menu e lingue, sopra la mappa (che parte da 210) */
   width: calc(100% - 20px);
   min-height: 80px;
   gap: 10px;
