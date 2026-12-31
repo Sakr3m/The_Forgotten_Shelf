@@ -55,7 +55,7 @@
 
 /* versione verticale (telefono e tablet) */
 html.is-phone .save-warn {
-  top: 80px; /* 10 px sotto menu e lingue, sopra la mappa (che parte da 210) */
+  top: 80px; /* 10 px sotto menu e lingue, sopra la mappa (chiuso con la X, la mappa è lì) */
   width: calc(100% - 20px);
   min-height: 80px;
   gap: 10px;
