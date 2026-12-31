@@ -43,6 +43,14 @@ html.is-phone #page.ag [data-aspect="tfs"] #ag-cog { top: 15px; left: 15px; }
 html.is-phone #page.ag [data-aspect="tfs"] .ag__lost[data-side] { top: 15px; right: 15px; }
 html.is-phone #page.ag .ag__door--center .ag__lost:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
 html.is-phone #page.ag #ag-sheet #ag-late { display: none; }
+/* la grandezza del testo: due "A" affiancate, come in Racconti brevi, senza ventaglio */
+html.is-phone #page.ag #ag-sheet .ag__zoom { width: auto; height: 50px; }
+html.is-phone #page.ag #ag-sheet .ag__fan { display: none; }
+html.is-phone #page.ag #ag-sheet .ag__petals { position: static; display: flex; gap: 50px; }
+html.is-phone #page.ag #ag-sheet .ag__size {
+  position: relative; top: auto; left: auto; flex: none; width: 50px; height: 50px; opacity: 1; visibility: inherit;
+  pointer-events: auto; transform: none;
+}
 
 html.is-phone #page.ag .ag__door--center .ag__wd, html.is-phone #page.ag .ag__door--center .ag__my { white-space: nowrap; }
 
