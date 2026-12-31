@@ -80,5 +80,6 @@ window.TFS_I18N.strings["en-GB"] = {
   "tp.type.museo": "Museums",
   "tp.type.castello": "Castles and towers",
   "tp.type.natura": "Nature",
-  "tp.type.borgo": "Villages"
+  "tp.type.monumento": "Monuments",
+  "tp.whole": "Show all"
 };

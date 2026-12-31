@@ -107,5 +107,6 @@ window.TFS_I18N.strings["es-419"] = {
   "tp.type.museo": "Museos",
   "tp.type.castello": "Castillos y torres",
   "tp.type.natura": "Naturaleza",
-  "tp.type.borgo": "Pueblitos"
+  "tp.type.monumento": "Monumentos",
+  "tp.whole": "Ver todo"
 };

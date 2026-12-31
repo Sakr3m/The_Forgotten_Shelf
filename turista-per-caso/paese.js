@@ -5,12 +5,12 @@
 window.TFS_PAESE = function (holder, places) {
   var TYPES = [
     ["tutti", '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>'],
+    ["monumento", '<path d="M9 21V8l3-5 3 5v13M6 21h12"/>'],
     ["rovine", '<path d="M4 21h16M6 21V8M18 21V8M4 8h16L12 3zM12 21v-9"/>'],
     ["chiesa", '<path d="M12 2v6M9 5h6M5 21v-9l7-5 7 5v9zM10 21v-5h4v5"/>'],
     ["museo", '<path d="M3 9l9-6 9 6zM5 11v8M10 11v8M14 11v8M19 11v8M3 21h18"/>'],
     ["castello", '<path d="M4 21V6h3v3h3V6h4v3h3V6h3v15zM10 21v-5h4v5"/>'],
-    ["natura", '<path d="M3 20l6-10 4 6 3-5 5 9z"/>'],
-    ["borgo", '<path d="M3 21v-9l5-5 5 5v9zM13 21v-6l4-4 4 4v6"/>']
+    ["natura", '<path d="M3 20l6-10 4 6 3-5 5 9z"/>']
   ];
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
   function el(tag, cls, parent) {
@@ -49,6 +49,14 @@ window.TFS_PAESE = function (holder, places) {
 
   var g = canvas.getContext("2d"), projection = d3.geoMercator(), path = d3.geoPath(projection, g);
   var country = null, type = "tutti", here = [], open = null;
+  var whole = el("button", "tp-whole", area);
+  whole.type = "button";
+  whole.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
+  whole.setAttribute("data-i18n-label", "tp.whole");
+  whole.setAttribute("aria-label", tr("tp.whole"));
+  whole.hidden = true;
+  whole.addEventListener("click", function () { showAll(); });
+  var MAX = 200, bunches = [];
   var zoom = 1, pan = [0, 0], base = 0, origin = [0, 0], W = 0, H = 0, fingers = {};
 
   // per inquadrare si guardano il pezzo più grande e quelli vicini (Sicilia, Sardegna): i territori lontani
@@ -80,26 +88,84 @@ window.TFS_PAESE = function (holder, places) {
     g.beginPath(); path(country);
     g.fillStyle = "rgba(" + rgb + ",0.14)"; g.fill();
     g.strokeStyle = "rgba(" + rgb + ",0.85)"; g.lineWidth = 1.5; g.stroke();
-    var seen = [], near = 20;
+    var seen = [], groups = [];
     here.forEach(function (p) {
-      var on = type === "tutti" || p.tipo === type;
-      p.pin.hidden = !on;
-      if (!on) return;
+      p.pin.hidden = true;
+      if (type !== "tutti" && p.tipo !== type) return;
       var xy = projection([p.lon, p.lat]);
-      seen.push({ pin: p.pin, x: xy[0], y: xy[1] });
+      if (xy[0] < -20 || xy[1] < -20 || xy[0] > W + 20 || xy[1] > H + 20) return;
+      var group = zoom < MAX && groups.filter(function (o) { return Math.hypot(o.x - xy[0], o.y - xy[1]) < 30; })[0];
+      if (group) group.list.push(p);
+      else groups.push({ x: xy[0], y: xy[1], list: [p] });
     });
+    var used = 0;
+    groups.forEach(function (o) {
+      if (o.list.length === 1) { seen.push({ p: o.list[0], x: o.x, y: o.y }); return; }
+      var b = bunches[used++] || bunch();
+      b.list = o.list;
+      b.textContent = o.list.length;
+      b.setAttribute("aria-label", o.list.map(function (p) { return texts(p).n; }).join(", "));
+      b.style.left = o.x + "px";
+      b.style.top = o.y + "px";
+      b.hidden = false;
+    });
+    for (; used < bunches.length; used++) bunches[used].hidden = true;
     // due luoghi troppo vicini si scostano quel tanto da poterli prendere entrambi
     for (var turn = 0; turn < 8; turn++) {
       seen.forEach(function (a, i) {
         seen.slice(i + 1).forEach(function (b) {
           var dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
-          if (d >= near) return;
-          var k = (near - d) / 2 / d;
+          if (d >= 20) return;
+          var k = (20 - d) / 2 / d;
           a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k;
         });
       });
     }
-    seen.forEach(function (s) { s.pin.style.left = s.x + "px"; s.pin.style.top = s.y + "px"; });
+    // un nome non copre altri nomi né altri pallini, e non esce dalla cartina
+    var taken = seen.concat(groups.filter(function (o) { return o.list.length > 1; })).map(function (s) { return [s.x - 10, s.y - 10, s.x + 10, s.y + 10]; });
+    seen.forEach(function (s) {
+      var pin = s.p.pin;
+      pin.hidden = false;
+      pin.style.left = s.x + "px";
+      pin.style.top = s.y + "px";
+      var label = pin.firstChild;
+      label.hidden = zoom < 4;
+      if (label.hidden) return;
+      label.textContent = texts(s.p).n;
+      var half = label.offsetWidth / 2, box = [s.x - half, s.y + 10, s.x + half, s.y + 30];
+      label.hidden = box[0] < 0 || box[2] > W || taken.some(function (t) { return box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1]; });
+      if (!label.hidden) taken.push(box);
+    });
+    whole.hidden = zoom === 1;
+  }
+
+  // ---------- i gruppi: cliccati, ci si avvicina finché si separano ----------
+  function bunch() {
+    var b = el("button", "tp-bunch", dots);
+    b.type = "button";
+    b.addEventListener("click", function () {
+      var was = zoom;
+      zoom = 1;
+      pan = [0, 0];
+      projection.scale(base).translate(origin);
+      var xs = b.list.map(function (p) { return projection([p.lon, p.lat])[0]; });
+      var ys = b.list.map(function (p) { return projection([p.lon, p.lat])[1]; });
+      var left = Math.min.apply(null, xs), right = Math.max.apply(null, xs);
+      var top = Math.min.apply(null, ys), bottom = Math.max.apply(null, ys);
+      var fill = Math.min(W * 0.6 / (right - left || 0.001), H * 0.6 / (bottom - top || 0.001));
+      zoom = Math.min(MAX, Math.max(was * 2, fill));
+      pan = [-((left + right) / 2 - W / 2) * zoom, -((top + bottom) / 2 - H / 2) * zoom];
+      closeSheet();
+      draw();
+    });
+    bunches.push(b);
+    return b;
+  }
+  function showAll() {
+    zoom = 1;
+    pan = [0, 0];
+    closeSheet();
+    draw();
   }
 
   // ---------- nome e disegno sotto il mouse ----------
@@ -165,7 +231,7 @@ window.TFS_PAESE = function (holder, places) {
   // ---------- trascinare e avvicinarsi (rotella o due dita) ----------
   function at(e) { var r = area.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
   function scaleAt(point, factor) {
-    var z = Math.max(1, Math.min(12, zoom * factor)), k = z / zoom;
+    var z = Math.max(1, Math.min(MAX, zoom * factor)), k = z / zoom;
     pan = [point[0] - W / 2 - (point[0] - W / 2 - pan[0]) * k, point[1] - H / 2 - (point[1] - H / 2 - pan[1]) * k];
     zoom = z;
     if (z === 1) pan = [0, 0];
@@ -216,11 +282,13 @@ window.TFS_PAESE = function (holder, places) {
       zoom = 1;
       pan = [0, 0];
       dots.textContent = "";
+      bunches = [];
       here = places.filter(function (p) { return p.paese === code; });
       here.forEach(function (p) {
         var b = el("button", "tp-pin", dots);
         b.type = "button";
         p.pin = b;
+        el("span", "tp-pin__name", b).hidden = true;
         b.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) hint(p); });
         b.addEventListener("mouseleave", function () { tip.hidden = true; });
         b.addEventListener("click", function () { sheet(p); });
@@ -235,7 +303,7 @@ window.TFS_PAESE = function (holder, places) {
       fit();
       draw();
     },
-    back: function () { if (!card.hidden) closeSheet(); else close(); },
+    back: function () { if (!card.hidden) closeSheet(); else if (zoom > 1) showAll(); else close(); },
     close: close,
     render: function (name) {
       if (!country) return;

@@ -17,6 +17,12 @@
 .tp-pin { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
 .tp-pin::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--t-bright); box-shadow: 0 0 10px 2px rgba(var(--t-glow-rgb), 0.8); }
 .tp-pin:hover::before, .tp-pin:focus-visible::before { inset: 0; }
+.tp-pin { font-family: inherit; }
+.tp-pin__name { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 15px; line-height: 20px; color: var(--t-bright); text-shadow: 0 0 5px #000, 0 0 5px #000; pointer-events: none; }
+.tp-pin__name[hidden], .tp-bunch[hidden], .tp-whole[hidden] { display: none; }
+.tp-bunch { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; box-sizing: border-box; padding: 0; border: 2px solid var(--t-bright); border-radius: 50%; background: #0d0c10; font-family: inherit; font-weight: 700; font-size: 15px; line-height: 25px; text-align: center; color: var(--t-bright); box-shadow: 0 0 10px 2px rgba(var(--t-glow-rgb), 0.6); cursor: pointer; pointer-events: auto; }
+.tp-whole { position: absolute; right: 10px; bottom: 10px; width: calc(50 * var(--u)); height: calc(50 * var(--u)); padding: 0; display: flex; align-items: center; justify-content: center; border: 2px solid var(--t-main); border-radius: 50%; background: #000; color: var(--t-bright); cursor: pointer; }
+.tp-whole svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2.5; }
 .tp-country__none { position: absolute; left: 0; right: 0; bottom: calc(20 * var(--u)); margin: 0; text-align: center; font-style: italic; font-size: calc(20 * var(--u)); line-height: calc(30 * var(--u)); color: var(--t-dim); }
 .tp-art { fill: none; stroke: var(--t-bright); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tp-tip { position: absolute; z-index: 3; box-sizing: border-box; width: calc(200 * var(--u)); padding: calc(10 * var(--u)); border: 2px solid var(--t-main); background: #0d0c10; text-align: center; font-size: calc(20 * var(--u)); line-height: calc(25 * var(--u)); color: var(--t-bright); pointer-events: none; }

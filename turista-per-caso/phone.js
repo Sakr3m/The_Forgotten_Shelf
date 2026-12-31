@@ -29,7 +29,7 @@
   });
   window.addEventListener("resize", function () { if (started) globe.resize(); });
 
-  // il tasto "indietro" del telefono chiude la cartina invece di lasciare la pagina
+  // il tasto "indietro" del telefono fa un passo alla volta (scheda, vista intera, cartina) invece di lasciare la pagina
   var pushed = false;
   new MutationObserver(function () {
     var open = stage.classList.contains("has-country");
@@ -38,7 +38,8 @@
   }).observe(stage, { attributes: true, attributeFilter: ["class"] });
   window.addEventListener("popstate", function () {
     if (!pushed) return;
-    pushed = false;
-    globe.close();
+    globe.back();
+    if (stage.classList.contains("has-country")) window.history.pushState({ tp: 1 }, "");
+    else pushed = false;
   });
 })();

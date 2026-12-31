@@ -157,10 +157,11 @@ window.TFS_GLOBO = function (o) {
 
   load("110m");
   load("50m");
-  Promise.all([json("luoghi.json"), json("paesi.json")]).then(function (list) {
+  Promise.all([json("luoghi.json"), json("paesi.json"), json("luoghi-italia.json")]).then(function (list) {
     Object.keys(list[1]).forEach(function (n) { codes[n] = list[1][n]; });
-    list[0].forEach(function (p) { filled[p.paese] = true; });
-    country = window.TFS_PAESE(o.holder, list[0]);
+    var places = list[0].concat(list[2]);
+    places.forEach(function (p) { filled[p.paese] = true; });
+    country = window.TFS_PAESE(o.holder, places);
     redraw();
   });
   new MutationObserver(function () {
