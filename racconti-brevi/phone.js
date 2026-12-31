@@ -274,9 +274,9 @@
     progress.style.width = Math.min(100, scroll.scrollTop / textEnd * 100) + "%";
   });
 
-  /* al racconto successivo si passa solo tenendo tirato il fondo col dito per 2,5 secondi (una barretta mostra quanto manca):
+  /* al racconto successivo si passa solo tenendo tirato il fondo col dito per 1,5 secondi (una barretta mostra quanto manca):
      uno scorrimento lanciato per gioco, o il dito tolto prima, non cambiano pagina */
-  var HOLD = 2500, PULL = 30;
+  var HOLD = 1500, PULL = 30;
   var anchor = null, started = 0, frame = 0;
   function atBottom() { return scroll.scrollTop >= scroll.scrollHeight - scroll.clientHeight - 2; }
   function release() {
