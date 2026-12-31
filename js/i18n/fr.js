@@ -1201,6 +1201,7 @@ window.TFS_I18N.strings["fr"] = {
   "menu.called": "L’Appelé",
   "wall.label": "Mur des Souhaits",
   "home.label": "Accueil",
+  "rb.home": "Accueil",
   "notice.label": "Annonce",
   "notice.lead": "Cette étagère a encore beaucoup de place à remplir. Grâce à votre soutien, je peux lui consacrer plus de temps : certaines des choses que vous allez lire arriveront bien plus tôt, et d'autres ne pourront voir le jour que grâce à vous.",
   "notice.g1": "À la une",

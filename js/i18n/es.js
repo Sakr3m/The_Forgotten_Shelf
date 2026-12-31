@@ -1201,6 +1201,7 @@ window.TFS_I18N.strings["es"] = {
   "menu.called": "El Llamado",
   "wall.label": "Muro de Deseos",
   "home.label": "Inicio",
+  "rb.home": "Inicio",
   "notice.label": "Aviso",
   "notice.lead": "A esta estantería todavía le queda mucho por llenar. Con vuestro apoyo puedo dedicarle más tiempo: algunas de las cosas que estáis a punto de leer llegarán mucho antes, y otras solo podrán llegar gracias a vosotros.",
   "notice.g1": "En primer plano",

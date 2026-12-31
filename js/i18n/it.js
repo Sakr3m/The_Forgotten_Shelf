@@ -1201,6 +1201,7 @@ window.TFS_I18N.strings["it"] = {
   "menu.called": "Il Chiamato",
   "wall.label": "Muro dei Desideri",
   "home.label": "Home",
+  "rb.home": "Home",
   "notice.label": "Avviso",
   "notice.lead": "Questo scaffale ha ancora molto da riempire. Con il vostro sostegno posso dedicargli più tempo: alcune delle cose che state per leggere arriveranno molto prima, e altre potranno arrivare solo grazie a voi.",
   "notice.g1": "In primo piano",

@@ -1201,6 +1201,7 @@ window.TFS_I18N.strings["ko"] = {
   "menu.called": "부름받은 자",
   "wall.label": "소원의 벽",
   "home.label": "홈",
+  "rb.home": "홈",
   "notice.label": "알림",
   "notice.lead": "이 책장에는 아직 채울 자리가 많습니다. 여러분의 응원이 있으면 더 많은 시간을 쏟을 수 있습니다. 지금부터 읽게 될 것 가운데 일부는 훨씬 빨리 찾아오고, 일부는 여러분 덕분에만 만들 수 있습니다.",
   "notice.g1": "주요 소식",

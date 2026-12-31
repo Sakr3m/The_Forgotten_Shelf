@@ -1201,6 +1201,7 @@ window.TFS_I18N.strings["zh-TW"] = {
   "menu.called": "受召者",
   "wall.label": "願望牆",
   "home.label": "首頁",
+  "rb.home": "首頁",
   "notice.label": "公告",
   "notice.lead": "這座書架還有很多空位等著填滿。有了大家的支持，我就能投入更多時間：接下來讀到的內容裡，有些會早得多地與你見面，還有些只有靠大家的支持才能實現。",
   "notice.g1": "重點",

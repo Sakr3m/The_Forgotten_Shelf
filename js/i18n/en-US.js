@@ -1201,6 +1201,7 @@ window.TFS_I18N.strings["en-US"] = {
   "menu.called": "The Called One",
   "wall.label": "Wall of Wishes",
   "home.label": "Home",
+  "rb.home": "Home",
   "notice.label": "Notice",
   "notice.lead": "This shelf still has plenty of room to fill. With your support I can give it more time: some of the things you are about to read will arrive much sooner, and others can only arrive thanks to you.",
   "notice.g1": "Front and center",

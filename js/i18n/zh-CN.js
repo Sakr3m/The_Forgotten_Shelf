@@ -1201,6 +1201,7 @@ window.TFS_I18N.strings["zh-CN"] = {
   "menu.called": "受召者",
   "wall.label": "心愿墙",
   "home.label": "主页",
+  "rb.home": "主页",
   "notice.label": "公告",
   "notice.lead": "这个书架还有很多空位等着填满。有了大家的支持，我就能投入更多时间：接下来读到的内容里，有些会早得多地与你见面，还有些只有靠大家的支持才能实现。",
   "notice.g1": "重点",

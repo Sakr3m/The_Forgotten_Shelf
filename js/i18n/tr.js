@@ -1201,6 +1201,7 @@ window.TFS_I18N.strings["tr"] = {
   "menu.called": "Çağrılan",
   "wall.label": "Dilek Duvarı",
   "home.label": "Ana sayfa",
+  "rb.home": "Ana sayfa",
   "notice.label": "Duyuru",
   "notice.lead": "Bu rafta doldurulacak daha çok yer var. Desteğinizle ona daha fazla zaman ayırabilirim: birazdan okuyacaklarınızın bazıları çok daha erken gelecek, bazıları ise yalnızca sizin sayenizde mümkün olacak.",
   "notice.g1": "Öne çıkanlar",

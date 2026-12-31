@@ -320,7 +320,7 @@
 
   // I pallini del sito, senza Informazioni (in verticale non c'è). Spenti e barrati quelli che al telefono non hanno ancora la loro versione
   [
-    ["home-link", "home.label"], ["sections", "sections.label"], ["social", "Social"], ["coffee", "coffee.label"],
+    ["home-link", "rb.home"], ["sections", "sections.label"], ["social", "Social"], ["coffee", "coffee.label"],
     ["report-button", "rb.report"], ["steam", "Steam"], ["timeline", "Timeline"]
   ].forEach(function (p) {
     var source = document.getElementById(p[0]);
@@ -367,6 +367,21 @@
     write("tfs.rb.quotes", quotes);
     paintSizes();
   });
+
+  // spazi dei pannelli: multipli di 5; l'avanzo (pochi px) va ai lati dello schermo, mai tra pallino e bordo
+  function five(v) { return Math.floor(v / 5) * 5; }
+  function space() {
+    var w = root.clientWidth;
+    var m = five(w - 244), a = Math.ceil(m / 15) * 5; // menu: 244 = 10 + 10 ai lati, 4 pallini, 10 + 10 dentro, 4 di bordo
+    menu.style.setProperty("--a", a + "px");
+    menu.style.setProperty("--b", (m - 2 * a) + "px");
+    menu.style.left = menu.style.right = (w - 224 - m) / 2 + "px";
+    var t = five(w - 220), g = Math.round(t / 20) * 5; // impostazioni di lettura
+    textSheet.style.setProperty("--g", g + "px");
+    textSheet.style.setProperty("--h", (t - 2 * g) + "px");
+  }
+  space();
+  window.addEventListener("resize", space);
 
   function sheet(target) {
     [menu, textSheet].forEach(function (s) { s.classList.toggle("is-open", s === target); });
