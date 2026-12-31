@@ -312,7 +312,7 @@
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: calc(18 * var(--p));
+  font-size: calc(20 * var(--p));
   color: rgb(var(--ag-ink-rgb));
 }
 
@@ -332,9 +332,7 @@
   border: 0;
   background: transparent;
   color: rgba(var(--t-text-rgb), 0.78);
-  font: inherit;
-  font-size: calc(25 * var(--p));
-  line-height: 1;
+  font-size: calc(25 * var(--p)); /* la X è disegnata grande quanto il carattere (.x-mark, ../css/base.css) */
   cursor: pointer;
   opacity: 0;
   transition: opacity 0.25s ease, color 0.25s ease;
@@ -349,7 +347,7 @@
   font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: calc(18 * var(--p));
+  font-size: calc(20 * var(--p));
   color: rgb(var(--ag-ink-rgb));
 }
 

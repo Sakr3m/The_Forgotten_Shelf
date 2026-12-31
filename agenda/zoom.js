@@ -34,6 +34,7 @@ window.TFS_AG_ZOOM = function (A) {
   }
   window.addEventListener("resize", fitZoom);
   function setZoomed(on) {
+    if (window.TFS_DEVICE.isPhone) return; // in verticale l'agenda è già a tutto schermo
     if (on) fitZoom();
     page.classList.toggle("is-zoomed", on);
     stage.setAttribute("data-zoomed", on ? "1" : "0");

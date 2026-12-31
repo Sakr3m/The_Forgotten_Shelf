@@ -32,13 +32,15 @@
   <link rel="stylesheet" href="../css/steam.css?v=20261231alto">
   <link rel="stylesheet" href="style.css?v=20261231alto">
   <link rel="stylesheet" href="aspects.css?v=20261231alto">
-  <link rel="stylesheet" href="options.css?v=20261231carico">
-  <link rel="stylesheet" href="board.css?v=20261231lista">
+  <link rel="stylesheet" href="options.css?v=20261231agenda">
+  <link rel="stylesheet" href="board.css?v=20261231agenda">
   <link rel="stylesheet" href="carry.css?v=20261231lista">
   <link rel="stylesheet" href="clock.css?v=20261231invio2">
   <link rel="stylesheet" href="doors.css?v=20261231lista">
+  <link rel="stylesheet" href="../css/phone.css?v=20261231gira">
+  <link rel="stylesheet" href="phone.css?v=20261231agenda">
   <script>
-    window.TFS_DESKTOP = true; // per ora solo computer (js/device.js)
+    window.TFS_PHONE = true; // questa pagina ha la versione verticale (js/device.js)
   </script>
 </head>
 <body data-shell="game" data-theme="pure">
@@ -49,7 +51,7 @@
     <h1 class="ag__title" id="page-title" data-i18n="menu.agenda">Agenda</h1>
 
     <!-- Benvenuto: il "foglio di oggi" (numero, giorno, mese e quante cose ci sono da fare, scritti da script.js) e il solito "Clicca per entrare" -->
-    <div class="ag__welcome">
+    <div class="ag__welcome" id="ag-welcome">
       <div class="ag__leaf" id="ag-leaf" data-font-italic data-font-numerals data-font-extra="Playfair Display SC|700|normal;Playfair Display|400|italic">
         <p class="ag__day" id="ag-day"></p>
         <p class="ag__weekday" id="ag-weekday"></p>
@@ -174,17 +176,19 @@
   <script src="../js/timeline.js?v=20261231invio2"></script>
   <script src="../js/steam.js?v=20261231invio2"></script>
   <script src="clock.js?v=20261231lista"></script>
-  <script src="data.js?v=20261231lista"></script>
-  <script src="zoom.js?v=20261231lista"></script>
+  <script src="data.js?v=20261231agenda"></script>
+  <script src="zoom.js?v=20261231agenda"></script>
   <script src="edit.js?v=20261231lista"></script>
-  <script src="script.js?v=20261231lista"></script>
-  <script src="carry.js?v=20261231lista"></script>
-  <script src="file.js?v=20261231lista"></script>
-  <script src="touch.js?v=20261231lista"></script>
+  <script src="script.js?v=20261231agenda"></script>
+  <script src="carry.js?v=20261231agenda"></script>
+  <script src="file.js?v=20261231agenda"></script>
+  <script src="touch.js?v=20261231agenda"></script>
   <script src="keys-list.js?v=20261231agtasti"></script>
   <script src="../js/keys.js?v=20261231alto"></script>
   <script src="info-tips.js?v=20261231lista"></script>
   <script src="../js/info.js?v=20261231alto"></script>
-<script src="../js/icon-fit.js?v=20261231alto" data-fit=".round-link, #ag-views .ag__pal, #ag-aspects .ag__pal, .ag__corner, #ag-late-btn, #ag-z, #tv-side, #ag-side, #bk-side, #im-side, #cm-side, #tv-quiet, #bk-quiet, #bk-quotes, #bk-views .bk__pal, #ag-export, #ag-import, #im-png, #im-save, #im-open, .cm__pal[data-act='png'], .cm__pal[data-act='save'], .cm__pal[data-act='open']"></script>
+<script src="../js/phone.js?v=20261231gira"></script>
+<script src="phone.js?v=20261231agenda"></script>
+<script src="../js/icon-fit.js?v=20261231alto" data-fit=".round-link, #ag-bar .ag__pal, #ag-views .ag__pal, #ag-aspects .ag__pal, .ag__corner, #ag-late-btn, #ag-z, #tv-side, #ag-side, #bk-side, #im-side, #cm-side, #tv-quiet, #bk-quiet, #bk-quotes, #bk-views .bk__pal, #ag-export, #ag-import, #im-png, #im-save, #im-open, .cm__pal[data-act='png'], .cm__pal[data-act='save'], .cm__pal[data-act='open']"></script>
 </body>
 </html>

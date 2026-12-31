@@ -1,7 +1,7 @@
 /* Agenda: recuperare le cose non fatte dei giorni passati.
    I dati e il disegno delle ante stanno in script.js (window.TFS_AGENDA). */
 (function () {
-  if (window.TFS_DEVICE.isMobile) return;
+  if (window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone) return; // PC e versione verticale (phone.js)
 
   var A = window.TFS_AGENDA;
   var page = document.getElementById("page");

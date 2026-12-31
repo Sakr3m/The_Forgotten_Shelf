@@ -1,7 +1,7 @@
 /* Agenda: le colonne di opzioni ai due lati. */
 
 /* ---------- Opzioni, ai due lati: stesse misure e stesso punto della pagina di Racconti brevi ----------
-   Due colonne larghe 350 px a 50 px dal bordo (a sinistra l'aspetto, a destra l'organizzazione), con il titolo a 173 px dall'alto.
+   Due colonne larghe 350 px a 50 px dal bordo (a sinistra organizzazione e stile, a destra personalizzazione, zoom e file), con il titolo a 173 px dall'alto.
    Pallini come quelli in basso: 50 px, bordo 2 px, icona 25 px, 50 px tra uno e l'altro; sotto il pallino scelto c'è il suo nome, in corsivo. */
 .ag__opts {
   position: absolute;
@@ -101,8 +101,6 @@
   font-weight: 700;
 }
 .ag__fan[data-zoom="1.33"] { font-size: calc(30 * var(--v)); }
-
-/* area invisibile che tiene aperto il ventaglio mentre il mouse va dal pallino alle scelte */
 
 .ag__size {
   position: absolute;

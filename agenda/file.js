@@ -1,6 +1,6 @@
 /* Agenda: salva i promemoria in un file e li ricarica. Il file resta sul dispositivo di chi usa il sito. */
 (function () {
-  if (window.TFS_DEVICE.isMobile) return;
+  if (window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone) return; // PC e versione verticale (phone.js)
 
   var A = window.TFS_AGENDA;
   function el(id) { return document.getElementById(id); }

@@ -1,10 +1,10 @@
 /* Logica solo della pagina "Agenda" (controllo dispositivo e titolo della scheda sono in ../js/page.js).
-   Prima il benvenuto: il foglio di oggi al centro e "Clicca per entrare". Il click (o Invio/Spazio) fa svanire
+   Prima il benvenuto: il foglio di oggi al centro e "Clicca per entrare". Il click (o Invio) fa svanire
    "Clicca per entrare" e comparire lettore, pallini e barra (prima c'è solo la lingua); il foglio si strappa e compaiono le tre ante
    (ieri, oggi, domani) con i promemoria. */
 
 (function () {
-  if (window.TFS_DEVICE.isMobile) return;
+  if (window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone) return; // PC e versione verticale (phone.js)
 
   var cfg = window.TFS_CONFIG;
   var page = document.getElementById("page");
@@ -100,6 +100,7 @@
   var back = 1;    // quanti giorni indietro sta l'anta di sinistra (1 = ieri)
   var ahead = 1;   // quanti giorni avanti sta l'anta di destra (1 = domani)
   var days = {};   // la data mostrata da ogni anta
+  var offset = 0;  // in verticale c'è solo l'anta di mezzo, che scorre i giorni (phone.js); sul PC resta su oggi
 
   function paintCount(el, d, items) {
     var dk = keyOf(d);
@@ -350,7 +351,7 @@
 
   function render() {
     var today = startOfDay(new Date());
-    days = { prev: addDays(today, -back), center: today, next: addDays(today, ahead) };
+    days = { prev: addDays(today, -back), center: addDays(today, offset), next: addDays(today, ahead) };
     fixTexts();
     paintOptions();
     ROLES.forEach(paintDoor);
@@ -465,7 +466,11 @@
     prefs: prefs, savePrefs: savePrefs, paintOptions: paintOptions,
     save: function () { save(S.data); renderAll(); },
     keyOf: keyOf, dayOf: dayOf, format: format, uid: uid,
-    today: function () { return doors.center; }
+    today: function () { return doors.center; },
+    // versione verticale
+    enter: function () { enter(); },
+    offset: function () { return offset; },
+    go: function (n) { offset = n ? offset + n : 0; render(); swap("center"); } // 0: torna a oggi
   };
 
   // ---------- Ingresso ----------
