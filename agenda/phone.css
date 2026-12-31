@@ -33,8 +33,13 @@ html.is-phone #page.ag .ag__door--center .ag__lab { line-height: 50px; }
 html.is-phone #page.ag .ag__door--center .ag__hd { position: relative; flex-wrap: nowrap; min-height: 50px; margin-top: 10px; padding: 0 55px; gap: 10px; }
 html.is-phone #page.ag .ag__door .ag__pal { position: absolute; width: 50px; height: 50px; margin: 0; }
 html.is-phone #page.ag .ag__door .ag__pal svg { width: 20px; height: 20px; stroke-width: 2; }
-html.is-phone #page.ag #ag-day-prev { left: 0; top: calc(50% - 25px); }
-html.is-phone #page.ag #ag-day-next { right: 0; top: calc(50% - 25px); }
+/* le frecce del giorno sono piccole come il visto dei Racconti brevi (30 px, con il dito ne prendono 50) e stanno
+   sotto il centro dei pallini negli angoli */
+html.is-phone #page.ag .ag__door .ag__hd .ag__pal { width: 30px; height: 30px; top: calc(50% - 15px); }
+html.is-phone #page.ag .ag__door .ag__hd .ag__pal::after { content: ""; position: absolute; inset: -12px; }
+html.is-phone #page.ag .ag__door .ag__hd .ag__pal svg { width: 15px; height: 15px; }
+html.is-phone #page.ag #ag-day-prev { left: 10px; }
+html.is-phone #page.ag #ag-day-next { right: 10px; }
 html.is-phone #page.ag .ag__door #ag-cog, html.is-phone #page.ag .ag__door--center .ag__lost { top: 10px; }
 html.is-phone #page.ag #ag-cog { left: 10px; }
 html.is-phone #page.ag .ag__door--center .ag__lost[data-side] { right: 10px; }
