@@ -153,23 +153,6 @@ body:lang(ko) .sn__mag span {
 .sn__ui[data-state="tear"] .sn__glow,
 .sn__ui[data-state="read"] .sn__glow { opacity: 1; }
 
-.sn__head {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(2.86458 * var(--vw)); /* 55 px */
-  margin: 0;
-  text-align: center;
-  font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: calc(1.56250 * var(--vw));
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--t-light);
-  line-height: calc(1.82292 * var(--vw)); /* 35 px */
-  pointer-events: none;
-}
-
 /* l'asta: di ottone, con due ghiere per parte e i pomelli (20 px). Va dal bordo sinistro del lettore musicale
    al bordo destro della tendina lingue (50 px dai lati, pomelli compresi); i pomelli partono 50 px sotto il lettore */
 .sn__rod {
@@ -333,7 +316,14 @@ body:lang(ko) .sn__mag span {
   pointer-events: none;
   transition: opacity 0.5s ease;
 }
-.sn__pick { top: calc(var(--stage-h) - calc(6.25000 * var(--vw))); /* non ha un posto suo: sta dentro i 50 px sotto gli stendardi */ opacity: 0; }
+.sn__pick { /* sopra l'asta, a 20 px */
+  top: calc(7.29167 * var(--vw)); /* 140 px */
+  font-family: "Philosopher", var(--btn-font, "Philosopher"), var(--serif);
+  font-weight: 700;
+  font-size: calc(1.04167 * var(--vw)); /* 20 px */
+  line-height: calc(1.30208 * var(--vw));
+  opacity: 0;
+}
 .sn__ui[data-state="pick"] .sn__pick { opacity: 1; }
 .sn__msg { top: 50%; font-size: calc(1.30208 * var(--vw)); /* 25 px */ }
 .sn__msg:empty { display: none; }
@@ -405,11 +395,11 @@ body:lang(ko) .sn__mag span {
 .sn__placeholder { color: var(--t-dim); }
 .sn__rbody hr { width: 30%; margin: calc(1.5625 * var(--vw)) auto; border: 0; border-top: 2px solid rgba(var(--t-light-rgb), 0.35); }
 
-/* piccola nota in alto: la scelta dei giochi nasce dall'esperienza di chi scrive */
+/* piccola nota sotto gli stendardi, a metà dei 50 px che li separano dai pulsanti: la scelta dei giochi nasce dall'esperienza di chi scrive */
 .sn__note {
   position: absolute;
   left: 50%;
-  top: calc(4.94792 * var(--vw)); /* 95 px: sotto al titolo, in alto al centro */
+  top: calc(var(--stage-h) - calc(5.98958 * var(--vw))); /* il centro della riga sta 25 px sotto gli stendardi */
   width: calc(57.29167 * var(--vw)); /* 1100 px */
   margin: 0 0 0 calc(-28.64583 * var(--vw));
   text-align: center;
