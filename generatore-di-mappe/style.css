@@ -46,6 +46,7 @@
   margin: 0 auto;
 }
 
+.mg__word { display: contents; } /* serve solo in verticale: la parola non si spezza */
 .mg__r {
   width: 3.125vw; /* 60 px */
   text-align: center;

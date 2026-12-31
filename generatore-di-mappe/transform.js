@@ -3,7 +3,7 @@
 
 (function () {
   "use strict";
-  if (window.TFS_DEVICE.isMobile) return;
+  if (window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone) return; // PC e versione verticale (phone.js)
 
   var E = window.TFS_MAP_ED, S = window.TFS_MAP_SEL;
   var panel = document.getElementById("mg-xform");

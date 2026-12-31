@@ -18,6 +18,7 @@
   // la riga sugli usi delle creazioni: nei Libri non c'è (non è roba che il visitatore crea)
   var use = page === "bk" ? "" : '<span data-i18n="wc.' + own + 'use"></span>';
 
+  if (window.TFS_DEVICE.isPhone) return; // in verticale non c'è
   var mobile = window.TFS_DEVICE.isMobile;
   // Da PC la scheda compare solo la prima volta (su telefono resta: al suo posto ci sarebbe solo l'avviso "solo desktop")
   var SEEN = "tfs.welcome2" + (page ? "." + page : ""); // una volta per pagina; cambiare il nome fa rivedere la scheda a tutti

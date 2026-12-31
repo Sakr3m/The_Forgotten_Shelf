@@ -2,7 +2,7 @@
    Il titolo è scritto dalle rune; il click (o Invio) fa svanire il benvenuto e compaiono mappa, comandi, lettore e pallini. */
 
 (function () {
-  if (window.TFS_DEVICE.isMobile) return;
+  if (window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone) return; // PC e versione verticale (phone.js)
 
   var cfg = window.TFS_CONFIG;
   var page = document.getElementById("page");
@@ -43,19 +43,25 @@
     var first = document.documentElement.classList.contains("fonts-loading");
     runes.style.setProperty("--mg-base", first ? "var(--fade-ms, 1000ms)" : "0ms");
     runes.textContent = "";
-    var i = 0;
+    var i = 0, word = null, longest = 1;
     Array.from(text).forEach(function (ch) {
       var cell = document.createElement("span");
       if (/\s/.test(ch)) {
         cell.className = "mg__r mg__r--sp";
-      } else {
-        cell.className = "mg__r";
-        cell.style.setProperty("--i", i++);
-        cell.innerHTML = '<svg viewBox="0 0 60 84"><path d="' + runePath(ch) + '"/></svg><span class="mg__l"></span>';
-        cell.lastChild.textContent = ch;
+        runes.appendChild(cell);
+        word = null;
+        return;
       }
-      runes.appendChild(cell);
+      if (!word) { word = runes.appendChild(document.createElement("span")); word.className = "mg__word"; }
+      cell.className = "mg__r";
+      cell.style.setProperty("--i", i++);
+      cell.innerHTML = '<svg viewBox="0 0 60 84"><path d="' + runePath(ch) + '"/></svg><span class="mg__l"></span>';
+      cell.lastChild.textContent = ch;
+      word.appendChild(cell);
+      longest = Math.max(longest, word.childElementCount);
     });
+    // in verticale la parola più lunga deve stare nello schermo (phone.css)
+    runes.setAttribute("data-long", longest <= 9 ? "s" : longest <= 11 ? "m" : "l");
   }
 
   buildRunes();
@@ -77,6 +83,7 @@
 
   // Vale tutta la pagina (come nella home e nelle altre pagine). Lingua, lettore, pallini e barra stanno fuori da #page.
   page.addEventListener("click", enter); // il primo click entra; i successivi non fanno niente
+  document.addEventListener("mg:tap", enter); // in verticale il benvenuto sta fuori da #page (phone.js)
   document.addEventListener("keydown", function (e) {
     if (entered || e.key !== "Enter") return;
     if (e.target.closest && e.target.closest(".lang, .music, .round-link, .wall, button, a, input, select, textarea, [role=slider]")) return;

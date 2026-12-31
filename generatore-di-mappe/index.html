@@ -11,6 +11,7 @@
   <link rel="preload" href="../assets/fonts/cormorant-garamond-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     window.TFS_BASE = "../";
+    window.TFS_PHONE = true; // questa pagina ha la versione verticale (js/device.js)
     document.documentElement.classList.add("fonts-loading");
     setTimeout(function () { document.documentElement.classList.remove("fonts-loading"); }, 3500);
   </script>
@@ -31,7 +32,9 @@
   <link rel="stylesheet" href="../css/steam.css?v=20261231steam">
   <link rel="stylesheet" href="../css/bench.css?v=20261231margini">
   <link rel="stylesheet" href="../css/welcome.css?v=20261229uso">
-  <link rel="stylesheet" href="style.css?v=20261231forme">
+  <link rel="stylesheet" href="style.css?v=20261231verticale">
+  <link rel="stylesheet" href="../css/phone.css?v=20261231verticale">
+  <link rel="stylesheet" href="phone.css?v=20261231verticale">
 </head>
 <body data-shell="game" data-theme="pure">
   <!-- il colore scelto in Personalizzazione, subito, prima che la pagina si disegni (senza data-theme vale l'oro) -->
@@ -47,7 +50,7 @@
 
   <main class="scene page mg" id="page">
     <!-- Benvenuto: il titolo della pagina (anche titolo della scheda del browser, js/page.js; sulla pagina si vede scritto dalle rune) e il solito "Clicca per entrare" -->
-    <div class="mg__welcome">
+    <div class="mg__welcome" id="mg-welcome">
       <h1 class="mg__title" id="page-title" data-font-extra="Philosopher|700|normal" data-i18n="menu.mapGenerator">Map Generator</h1>
       <!-- Il titolo si "scrive" da solo: una runa per ogni lettera si accende e sotto compare la lettera (le crea script.js dal testo del titolo) -->
       <div class="mg__runes" id="mg-runes" aria-hidden="true"></div>
@@ -522,7 +525,7 @@
   <script src="painted-land.js?v=20261231forme"></script>
   <script src="painted-towns.js?v=20261231forme"></script>
   <script src="painted-beasts.js?v=20261231forme"></script>
-  <script src="painted-places.js?v=20261231forme"></script>
+  <script src="painted-places.js?v=20261231verticale"></script>
   <script src="barriers.js?v=20261231forme"></script>
   <script src="places-gen.js?v=20261231forme"></script>
   <script src="brush.js?v=20261231invio2"></script>
@@ -538,23 +541,25 @@
   <script src="variants.js?v=20261231forme"></script>
   <script src="icons.js?v=20261231forme"></script>
   <script src="../js/swap.js?v=20261231fluido"></script>
-  <script src="editor.js?v=20261231forme"></script>
-  <script src="select.js?v=20261231forme"></script>
-  <script src="transform.js?v=20261231barre"></script>
-  <script src="looks.js?v=20261231nomi4"></script>
-  <script src="places.js?v=20261231forme"></script>
-  <script src="pages.js?v=20261231invio2"></script>
-  <script src="rules.js?v=20261231invio2"></script>
-  <script src="rail-panels.js?v=20261231forme"></script>
-  <script src="elements.js?v=20261231forme"></script>
-  <script src="rail-captions.js?v=20261231invio2"></script>
-  <script src="bars.js?v=20261231forme"></script>
-  <script src="intro.js?v=20261231barre"></script>
+  <script src="editor.js?v=20261231verticale"></script>
+  <script src="select.js?v=20261231verticale"></script>
+  <script src="transform.js?v=20261231verticale"></script>
+  <script src="looks.js?v=20261231verticale"></script>
+  <script src="places.js?v=20261231verticale"></script>
+  <script src="pages.js?v=20261231verticale"></script>
+  <script src="rules.js?v=20261231verticale"></script>
+  <script src="rail-panels.js?v=20261231verticale"></script>
+  <script src="elements.js?v=20261231verticale"></script>
+  <script src="rail-captions.js?v=20261231verticale"></script>
+  <script src="bars.js?v=20261231verticale"></script>
+  <script src="intro.js?v=20261231verticale"></script>
   <script src="keys-list.js?v=20261231scorciatoie"></script>
   <script src="../js/keys.js?v=20261231agtasti"></script>
   <script src="info-tips.js?v=20261231forme"></script>
-  <script src="../js/welcome.js?v=20261230pagine"></script>
+  <script src="../js/welcome.js?v=20261231verticale"></script>
   <script src="../js/info.js?v=20261231social"></script>
+<script src="../js/phone.js?v=20261231verticale"></script>
+<script src="phone.js?v=20261231verticale"></script>
 <script src="../js/icon-fit.js?v=20261231venti"></script>
 </body>
 </html>

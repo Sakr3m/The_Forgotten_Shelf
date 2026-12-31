@@ -61,8 +61,8 @@ window.TFS_PHONE_UI = function (page) {
   /* ---------- ingresso ---------- */
   var intro = document.getElementById(page.welcome);
   intro.className = "ph-intro";
-  intro.querySelector(page.quote).className = "ph-quote";
-  intro.querySelector(page.sign).className = "ph-sign";
+  if (page.quote) intro.querySelector(page.quote).className = "ph-quote";
+  if (page.sign) intro.querySelector(page.sign).className = "ph-sign";
   intro.querySelector(page.hint).className = "ph-hint";
   var hint = intro.querySelector(".home__hint");
   hint.setAttribute("data-i18n", "rb.tap");

@@ -3,7 +3,7 @@
 
 (function () {
   "use strict";
-  if (window.TFS_DEVICE.isMobile) return;
+  if (window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone) return; // PC e versione verticale (phone.js)
 
   var M = window.TFS_MAP, api = M.rulesApi;
   var SHAPES = ["wide", "square", "tall"], TYPES = ["continent", "peninsula", "island", "archipelago"];

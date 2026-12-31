@@ -4,7 +4,7 @@
 
 (function () {
   "use strict";
-  if (window.TFS_DEVICE.isMobile) return;
+  if (window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone) return; // PC e versione verticale (phone.js)
 
   var M = window.TFS_MAP, E = window.TFS_MAP_ED;
   function all(root, q) { return Array.prototype.slice.call(root.querySelectorAll(q)); }

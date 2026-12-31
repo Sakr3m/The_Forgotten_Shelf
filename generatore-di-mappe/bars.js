@@ -3,7 +3,7 @@
 
 (function () {
   "use strict";
-  if (window.TFS_DEVICE.isMobile) return;
+  if (window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone) return; // PC e versione verticale (phone.js)
 
   var M = window.TFS_MAP, E = window.TFS_MAP_ED;
   var DENSITY = ["one", "low", "mid", "high"], DENSITY_KEY = { one: "mg.scatter.one", low: "mg.scatter.low", mid: "mg.scatter.mid", high: "mg.scatter.high" };

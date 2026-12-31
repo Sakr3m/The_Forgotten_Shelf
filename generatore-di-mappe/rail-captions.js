@@ -3,7 +3,7 @@
 
 (function () {
   "use strict";
-  if (window.TFS_DEVICE.isMobile) return;
+  if (window.TFS_DEVICE.isMobile && !window.TFS_DEVICE.isPhone) return; // PC e versione verticale (phone.js)
 
   Array.prototype.forEach.call(document.querySelectorAll(".mg__rail .mg__set, .mg__rail .mg__level, #mg-xform"), function (row) {
     var cap = row.appendChild(document.createElement("p")), over = null;
