@@ -58,6 +58,9 @@ html.is-phone body #page.mg.is-entered .mg__note { opacity: 1; transition-delay:
 #page.mg .mg__note .mg__ln, #page.mg .mg__note .mg__dm { display: none; }
 #page.mg .mg__note .mg__tx { flex: 1; max-width: 100%; padding: 0; white-space: normal; transition: none; }
 
+/* il codice mappa in verticale non c'è (e nemmeno la riga che lo divideva dalle barre) */
+#mg-sheet #mg-page-rules .mg__sep, #mg-sheet #mg-page-rules .mg__codehead, #mg-sheet #mg-code, #mg-sheet #mg-code-said { display: none; }
+
 html.is-phone .mg__toast { max-width: calc(100% - 20px); box-sizing: border-box; white-space: normal; width: max-content; text-align: center; font-size: 15px; line-height: 20px; }
 html.is-phone .mg__ask { pointer-events: auto; padding: 0 10px; }
 
