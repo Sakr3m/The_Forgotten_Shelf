@@ -120,14 +120,14 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
   position: absolute; top: 75px; left: 0; right: 0; bottom: 80px; overflow-y: auto; overscroll-behavior: contain; padding: 23px 25px 0; scrollbar-width: none; /* 23, 8, 39 (e 1, 9 più sotto e nelle schede): compensati sulle lettere, si vedono multipli di 5 */
   -webkit-mask-image: linear-gradient(#000 calc(100% - 50px), transparent); mask-image: linear-gradient(#000 calc(100% - 50px), transparent);
 }
-/* "L'ho letto": pallino da 30 a sinistra del titolo (posto: phone.js). Il titolo gli lascia 55 per parte, così
+/* "L'ho letto": pallino da 30 a sinistra del titolo (posto: phone.js). Il titolo gli lascia 45 per parte, così
    resta al centro; il dito ha comunque 50x50 */
 #ph-donebox { position: relative; height: 0; }
 #ph #ph-done { position: absolute; width: 30px; height: 30px; }
 #ph #ph-done::after { content: ""; position: absolute; inset: -12px; }
 #ph #ph-done svg { width: 15px; height: 15px; }
 #ph #ph-done[hidden] { display: none; }
-#ph #ph-scroll.has-done h1 { padding: 0 55px; }
+#ph #ph-scroll.has-done h1 { padding: 0 45px; }
 .ph-right { display: flex; align-items: center; gap: 10px; }
 #ph .ph-right svg { color: var(--t-bright); }
 #ph #ph-scroll h1 { font-size: 25px; line-height: 30px; text-align: center; color: var(--t-bright); }
