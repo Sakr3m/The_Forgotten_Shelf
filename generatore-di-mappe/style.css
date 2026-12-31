@@ -14,7 +14,7 @@
 }
 
 .mg__welcome {
-  top: calc(-1.04167 * var(--vw)); /* alzata di 20 px: il blocco (titolo + "Clicca per entrare") sta al centro della pagina */
+  top: calc(-0.67708 * var(--vw)); /* alzata di 13 px: il blocco (titolo + "Clicca per entrare") sta al centro della pagina */
   position: relative; /* titolo e filetto stanno al centro esatto della pagina; "Clicca per entrare" è appeso sotto, fuori dal calcolo */
   text-align: center;
 }
@@ -111,7 +111,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
   display: block;
   width: calc(15.625 * var(--vw)); /* 300 px */
   height: 1px;
-  margin: calc(1.06771 * var(--vw)) auto 0; /* 25 px di nero tra le lettere del titolo e il segno al centro del filetto */
+  margin: calc(0.70313 * var(--vw)) auto 0; /* compensato: il segno del filetto sta a metà dei 50 px tra titolo e "Clicca per entrare" */
   background: linear-gradient(90deg, transparent, rgba(var(--t-main-rgb), 0.7) 30%, rgba(var(--t-main-rgb), 0.7) 70%, transparent);
 }
 
@@ -136,7 +136,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
   top: 100%;
   left: 0;
   right: 0;
-  margin-top: calc(-1.01563 * var(--vw)); /* compensato: 25 px di nero tra il segno del filetto e "Clicca per entrare" */
+  margin-top: calc(-1.38021 * var(--vw)); /* compensato: 50 px di nero in tutto dalle lettere del titolo alla scritta */
   display: flex;
   justify-content: center;
   transition: opacity var(--fade-ms, 1000ms) ease;
