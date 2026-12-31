@@ -319,6 +319,7 @@ window.TFS_I18N.strings["ja"] = {
   "rb.readBtn": "読む",
   "rb.rotate": "端末を回してください",
   "rb.menu": "メニュー",
+  "rb.report": "報告",
   "rb.back": "戻る",
   "rb.hint": "クリックするか Enter キーで入る",
   "rb.story.favoritePlace": "お気に入りの場所",

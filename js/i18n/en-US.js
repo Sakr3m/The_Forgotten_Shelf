@@ -320,6 +320,7 @@ window.TFS_I18N.strings["en-US"] = {
   "rb.readBtn": "Read",
   "rb.rotate": "Rotate your device",
   "rb.menu": "Menu",
+  "rb.report": "Report",
   "rb.back": "Back",
   "rb.hint": "Click or press Enter to enter",
   "rb.story.favoritePlace": "The Favorite Place",

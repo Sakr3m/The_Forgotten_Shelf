@@ -319,6 +319,7 @@ window.TFS_I18N.strings["pt"] = {
   "rb.readBtn": "Ler",
   "rb.rotate": "Gire o dispositivo",
   "rb.menu": "Menu",
+  "rb.report": "Reportar",
   "rb.back": "Voltar",
   "rb.hint": "Clica ou prime Enter para entrar",
   "rb.story.favoritePlace": "O Lugar Preferido",

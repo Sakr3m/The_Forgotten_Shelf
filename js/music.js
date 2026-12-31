@@ -272,6 +272,7 @@
   // ---------- avvio ----------
   var vol = parseFloat(read(KEY_VOLUME));
   if (isNaN(vol)) vol = 0.5;
+  if (window.TFS_DEVICE && window.TFS_DEVICE.isPhone) vol = 1; // al telefono il volume si regola coi suoi tasti
   vol = Math.min(1, Math.max(0, vol));
   audio.volume = vol;
   el.volume.value = String(vol);

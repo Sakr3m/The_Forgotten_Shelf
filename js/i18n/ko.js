@@ -319,6 +319,7 @@ window.TFS_I18N.strings["ko"] = {
   "rb.readBtn": "읽기",
   "rb.rotate": "기기를 돌려 주세요",
   "rb.menu": "메뉴",
+  "rb.report": "신고",
   "rb.back": "뒤로",
   "rb.hint": "클릭하거나 Enter 키를 눌러 입장",
   "rb.story.favoritePlace": "가장 좋아하는 장소",

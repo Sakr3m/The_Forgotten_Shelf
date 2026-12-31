@@ -5,7 +5,6 @@
 (function () {
   var device = window.TFS_DEVICE;
   var body = document.body;
-  var I18N = window.TFS_I18N;
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
   function el(tag, attrs, parent) {
@@ -64,20 +63,6 @@
 
   function enter() { root.classList.add("is-in"); }
   intro.addEventListener("click", enter); // finché carica, il clic lo ferma js/preload.js
-
-  /* ---------- lingua, sempre in alto ---------- */
-  var pill = el("label", { "class": "ph-keep", id: "ph-lang" }, root);
-  var code = el("span", {}, pill);
-  var select = named(el("select", {}, pill), "lang.label");
-  I18N.languages.forEach(function (l) { el("option", { value: l.code }, select).textContent = l.name; });
-  select.addEventListener("change", function () { window.TFS_CHOOSE_LANG(select.value); });
-  function paintLang() {
-    var now = document.documentElement.lang;
-    var lang = I18N.languages.filter(function (l) { return l.code === now; })[0];
-    var group = I18N.groups.filter(function (g) { return g.variants.indexOf(now) >= 0; })[0];
-    select.value = now;
-    code.textContent = (lang && lang.tag) || (group && group.code) || "";
-  }
 
   /* ---------- scaffale ---------- */
   var GENRES = ["psychological", "romance", "horror", "legend", "elegy", "thriller", "surreal"];
@@ -251,7 +236,8 @@
     end.hidden = true;
     reader.setAttribute("data-genre", s.genere);
     root.classList.add("is-reading");
-    root.classList.remove("is-quiet");
+    body.classList.add("ph-reading"); // la tendina della lingua sta fuori da #ph
+    quiet(false);
     scroll.scrollTop = 0;
     progress.style.width = "0";
     if (!pushed && window.history.pushState) { window.history.pushState({ ph: 1 }, ""); pushed = true; }
@@ -261,7 +247,13 @@
   function hideReader() {
     current = null;
     pushed = false;
-    root.classList.remove("is-reading", "is-quiet");
+    root.classList.remove("is-reading");
+    body.classList.remove("ph-reading");
+    quiet(false);
+  }
+  function quiet(on) {
+    root.classList.toggle("is-quiet", on);
+    body.classList.toggle("ph-quiet", on);
   }
   function close() {
     if (pushed) window.history.back();
@@ -271,7 +263,7 @@
   back.addEventListener("click", close);
   nextBox.addEventListener("click", function () { open(nextId); });
 
-  box.addEventListener("click", function () { root.classList.toggle("is-quiet"); });
+  box.addEventListener("click", function () { quiet(!root.classList.contains("is-quiet")); });
 
   // avanzamento; in fondo, continuando a scorrere, si apre il racconto successivo
   var nextTimer = 0;
@@ -296,20 +288,20 @@
 
   /* ---------- lettore e menu, sempre in basso ---------- */
   var dock = el("div", { "class": "ph-keep", id: "ph-dock" }, root);
-  var play = document.getElementById("music-play");
-  play.className = "ph-pal";
-  dock.appendChild(play);
+  function control(id, className) {
+    var b = document.getElementById(id);
+    b.className = className;
+    dock.appendChild(b);
+  }
+  control("music-prev", "ph-skip");
+  control("music-play", "ph-play");
+  control("music-next", "ph-skip");
   var track = el("div", { id: "ph-track" }, dock);
   ["music-title", "music-bar"].forEach(function (id) {
     var n = document.getElementById(id);
     n.className = "ph-" + id;
     track.appendChild(n);
   });
-  var volume = document.getElementById("music-volume");
-  volume.className = "ph-volume";
-  dock.appendChild(volume);
-  var volumeButton = pal("ph-vol", "music.volume", icon("M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 0 1 0 6"), dock);
-  volumeButton.addEventListener("click", function () { dock.classList.toggle("is-volume"); });
   var more = pal("ph-more", "rb.menu", icon("M4 7h16M4 12h16M4 17h16"), dock);
 
   var shade = el("div", { "class": "ph-keep", id: "ph-shade" }, root);
@@ -319,7 +311,7 @@
   // Gli stessi pallini del sito. Spenti e barrati quelli che al telefono non hanno ancora la loro versione
   [
     ["home-link", "home.label"], ["sections", "sections.label"], ["social", "Social"], ["coffee", "coffee.label"],
-    ["report-button", "report.label"], ["steam", "Steam"], ["timeline", "Timeline"], ["info", "info.label"]
+    ["report-button", "rb.report"], ["steam", "Steam"], ["timeline", "Timeline"], ["info", "info.label"]
   ].forEach(function (p) {
     var source = document.getElementById(p[0]);
     if (!source) return;
@@ -373,11 +365,23 @@
   aa.addEventListener("click", function () { paintSizes(); sheet(textSheet); });
   shade.addEventListener("click", function () { sheet(null); });
 
+  // le larghezze date dal testo (titolo, invito a entrare) vanno al multiplo di 5
+  function snap() {
+    [title, hint].forEach(function (n) {
+      n.style.width = "";
+      var w = n.getBoundingClientRect().width;
+      if (w) n.style.width = Math.ceil(w / 5 - 0.01) * 5 + "px"; // in su, così il testo non va a capo
+    });
+  }
+  document.addEventListener("tfs:lang", function () { window.setTimeout(snap, 0); });
+  if (document.fonts) {
+    document.fonts.ready.then(snap);
+    if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", snap);
+  }
+
   /* ---------- avvio e cambio lingua ---------- */
   setSize(size);
-  paintLang();
   new MutationObserver(function () {
-    paintLang();
     paintShelf();
     var s = current && find(current);
     if (s) fill(s);
