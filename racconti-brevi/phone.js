@@ -66,7 +66,8 @@
   hint.textContent = tr("rb.tap");
   root.appendChild(intro);
 
-  function enter() { root.classList.add("is-in"); }
+  // is-entered resta anche tornando alla frase dal titolo: menu e lettore non spariscono più
+  function enter() { root.classList.add("is-in", "is-entered"); }
   intro.addEventListener("click", enter); // finché carica, il clic lo ferma js/preload.js
 
   /* ---------- scaffale ---------- */

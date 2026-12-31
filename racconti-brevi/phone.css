@@ -46,6 +46,8 @@ html.is-phone #ph {
   padding: 70px 50px; background: #000; text-align: center; cursor: pointer; transition: opacity 0.5s ease, visibility 0.5s;
 }
 #ph.is-in .ph-intro { opacity: 0; visibility: hidden; }
+/* al primo ingresso ci sono solo la frase e le lingue: la musica parte al tocco */
+#ph:not(.is-entered) #ph-more, #ph:not(.is-entered) #ph-dock { opacity: 0; visibility: hidden; }
 #ph .ph-quote p { text-wrap: balance; font-size: 25px; line-height: 30px; font-style: italic; color: var(--t-bright); }
 #ph .ph-sign { align-self: stretch; margin: 15px -20px 0 0; font-size: 15px; line-height: 20px; text-align: right; } /* 30 dal bordo destro */
 /* il margine sotto annulla il suo ingombro: al centro dello schermo restano riflessione e firma */
@@ -94,8 +96,8 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
   -webkit-mask-image: linear-gradient(#000 calc(100% - 100px), transparent); mask-image: linear-gradient(#000 calc(100% - 100px), transparent);
 }
 .ph-card {
-  display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; min-height: 182px; margin-bottom: 10px; /* uguali in tutte le lingue: titolo su due righe compreso */
-  padding: 10px 15px; cursor: pointer;
+  position: relative; overflow: hidden; margin-bottom: 10px; /* alta quanto il testo */
+  padding: 10px 15px 8px; cursor: pointer; /* con l'aria delle righe si vedono 15 px sopra e sotto le lettere */
   border: 1px solid #2c2c36; border-left: 3px solid var(--genre); background: #101015;
 }
 /* bagliore del colore del genere dall'angolo; qui andrà poi l'immagine del racconto */
@@ -193,12 +195,9 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 
 html.is-phone .rp:not([hidden]) { display: block; overflow-y: auto; padding: 70px 10px 20px; }
 html.is-phone .rp__box { box-sizing: border-box; width: 100%; height: auto; max-height: none; padding: 20px 15px; }
-html.is-phone .rp__box::before { inset: 5px; }
-html.is-phone .rp__box::after {
-  inset: -10px; -webkit-mask-size: 20px 20px; mask-size: 20px 20px;
-  -webkit-mask-position: left 8px top 8px, right 8px top 8px, left 8px bottom 8px, right 8px bottom 8px;
-  mask-position: left 8px top 8px, right 8px top 8px, left 8px bottom 8px, right 8px bottom 8px;
-}
+/* bordo semplice, senza la cornice del PC */
+html.is-phone .rp__box { border: 2px solid var(--t-text); background: #000; }
+html.is-phone .rp__box::before, html.is-phone .rp__box::after { content: none; }
 html.is-phone .rp__title { margin: 0; font-size: 20px; line-height: 25px; }
 html.is-phone .rp__lead { width: 100%; height: auto; margin-top: 10px; font-size: 15px; line-height: 20px; }
 /* 20 px: sotto i 16 l'iPhone ingrandisce la pagina quando si scrive */
