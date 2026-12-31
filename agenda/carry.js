@@ -132,8 +132,10 @@
   // il pulsante in un angolo di Oggi, con quante ce ne sono
   var lost = button("ag__lost", undefined, showMissed);
   lost.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 3.5V8h4.5M12 8v4.5l3 2"/></svg><span></span>';
+  // in verticale c'è sempre, in alto a destra: spento finché non c'è niente di saltato
+  var phone = document.documentElement.classList.contains("is-phone");
   function paintLost() {
-    var on = A.prefs.late, door = A.today();
+    var on = phone ? "right" : A.prefs.late, door = A.today();
     if (!on) { if (lost.parentNode) lost.parentNode.removeChild(lost); return; }
     if (lost.parentNode !== door) door.appendChild(lost);
     lost.setAttribute("data-side", on);
@@ -141,6 +143,7 @@
     var n = missed().length;
     lost.lastChild.textContent = n || "";
     lost.lastChild.hidden = !n;
+    lost.disabled = phone && !n;
   }
 
   // ---------- L'interruttore in Personalizzazione ----------

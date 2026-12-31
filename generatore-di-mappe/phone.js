@@ -1,6 +1,6 @@
 /* Generatore di mappe in verticale (telefono e tablet; la parte comune è ../js/phone.js). La mappa, la generazione e il
    salvataggio sono gli stessi del PC (editor.js e compagni): qui si spostano soltanto i loro pezzi. Sotto la mappa
-   "Genera" e il pallino che apre le impostazioni;
+   il pallino che apre le impostazioni e "Genera";
    le scelte valgono dalla "Genera" successiva (editor.js). Solo la rosa dei venti cambia subito. Il banco di modifica in verticale non c'è. */
 
 (function () {
@@ -29,11 +29,11 @@
   [image, rest, look.previousElementSibling, look, side, rules].forEach(function (n) { right.appendChild(n); });
 
   var bar = ui.el("div", { id: "mg-bar" }, page);
-  var generate = document.getElementById("mg-generate");
-  bar.appendChild(generate);
   var cog = ui.el("button", { type: "button", "class": "mg__pal", id: "mg-cog", "aria-expanded": "false" }, bar);
   cog.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg>';
   ui.named(cog, "rb.look");
+  var generate = document.getElementById("mg-generate");
+  bar.appendChild(generate);
 
   function show(open) {
     if (!open && window.TFS_MAP && window.TFS_MAP.closePops) window.TFS_MAP.closePops();

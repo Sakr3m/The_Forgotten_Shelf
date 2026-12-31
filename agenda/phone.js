@@ -1,6 +1,7 @@
 /* Agenda in verticale (telefono e tablet; la parte comune è ../js/phone.js). Promemoria, salvataggio, finestre e orologio
    sono gli stessi del PC (script.js e compagni): qui si spostano soltanto i loro pezzi. C'è un'anta sola, quella di mezzo,
-   che scorre i giorni con le frecce ai lati del giorno o strisciando il dito; il pallino in alto a destra apre le impostazioni.
+   che scorre i giorni con le frecce ai lati del giorno o strisciando il dito; il pallino in alto a sinistra apre le impostazioni (di
+   fronte ci sono le task saltate, carry.js). Su un altro giorno l'etichetta in alto diventa il tasto che riporta a oggi.
    Non ci sono Modalità zoom né scambio dei lati. */
 
 (function () {
@@ -22,7 +23,7 @@
   var z = document.getElementById("ag-z").parentNode, name = document.getElementById("ag-z-name");
   [z.previousElementSibling, z, name, name.nextElementSibling].forEach(function (n) { n.classList.add("ag__nophone"); });
 
-  // dentro l'anta: giorno prima e dopo ai lati del giorno, le impostazioni nell'angolo in alto a destra
+  // dentro l'anta: giorno prima e dopo ai lati del giorno, le impostazioni nell'angolo in alto a sinistra
   var door = stage.querySelector(".ag__door--center");
   function round(box, id, key, path) {
     var b = ui.el("button", { type: "button", "class": "ag__pal", id: id }, box);
@@ -47,6 +48,21 @@
   prev.addEventListener("click", function () { go(-1); });
   next.addEventListener("click", function () { go(1); });
   cog.addEventListener("click", function () { show(!page.classList.contains("is-sheet")); });
+
+  // "Ieri", "Domani"...: toccandola si torna a oggi
+  var lab = door.querySelector(".ag__lab");
+  function paintBack() {
+    var away = A.offset() !== 0, lang = document.documentElement.lang || "en-US", word = "";
+    lab.classList.toggle("is-back", away);
+    if (!away) { ["role", "tabindex", "aria-label"].forEach(function (n) { lab.removeAttribute(n); }); return; }
+    try { word = new Intl.RelativeTimeFormat(lang, { numeric: "auto" }).format(0, "day"); } catch (e) { /* resta l'etichetta */ }
+    lab.setAttribute("role", "button");
+    lab.setAttribute("tabindex", "0");
+    if (word) lab.setAttribute("aria-label", word);
+  }
+  lab.addEventListener("click", function () { if (A.offset()) go(0); });
+  window.addEventListener("ag:render", paintBack);
+  paintBack();
 
   // strisciando sull'anta: verso sinistra il giorno dopo, verso destra quello prima
   var x0 = null, y0 = 0;
