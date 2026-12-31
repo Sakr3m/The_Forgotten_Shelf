@@ -108,7 +108,7 @@
     '</button>',
     '<nav class="sections" id="sections-list" data-i18n-label="sections.label">',
     '<h2 class="sections__title" data-i18n="sections.label"></h2>',
-    [["racconti", "menu.shortStories"], ["libri", "menu.books"], ["generatoremappe", "menu.mapGenerator"], ["agenda", "menu.agenda"], ["schemi", "menu.conceptMaps"], ["impaginatoremanga", "menu.mangaLayout"], ["turista", "menu.tourist"]]
+    [["racconti", "menu.shortStories"], ["libri", "menu.books"], ["generatoremappe", "menu.mapGenerator"], ["agenda", "menu.agenda"], ["schemi", "menu.conceptMaps"], ["impaginatoremanga", "menu.mangaLayout"]]
       .map(function (s) { return '<a class="sections__item" data-page="' + s[0] + '" data-i18n="' + s[1] + '"></a>'; }).join(""),
     '</nav>'
   ].join("\n");
