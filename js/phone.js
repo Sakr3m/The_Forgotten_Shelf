@@ -97,7 +97,7 @@ window.TFS_PHONE_UI = function (page) {
     done.setAttribute("aria-label", tr("rb.markRead"));
     placeDone();
   }
-  // il titolo resta al centro: il pallino va a 5 px dalle lettere, a metà della prima riga
+  // il titolo resta al centro: il pallino va a 25 px dalle lettere, a metà della prima riga
   function placeDone() {
     if (!mark || !h1.firstChild) return;
     var range = document.createRange();
@@ -106,7 +106,7 @@ window.TFS_PHONE_UI = function (page) {
     if (!lines.length) return;
     var left = Math.min.apply(null, Array.prototype.map.call(lines, function (r) { return r.left; }));
     var box = done.parentNode.getBoundingClientRect();
-    done.style.left = Math.floor(left - box.left) - 35 + "px";
+    done.style.left = Math.floor(left - box.left) - 55 + "px";
     done.style.top = Math.round(lines[0].top + lines[0].height / 2 - box.top) - 15 + "px";
   }
   window.addEventListener("resize", placeDone);
