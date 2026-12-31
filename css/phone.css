@@ -101,7 +101,7 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
   padding: 10px 15px 8px; cursor: pointer; /* con l'aria delle righe si vedono 15 px sopra e sotto le lettere */
   border: 1px solid #2c2c36; border-left: 3px solid var(--genre); background: #101015;
 }
-/* bagliore del colore del genere dall'angolo; qui andrà poi l'immagine del racconto */
+/* bagliore del colore del genere (dei libri: del libro) dall'angolo */
 .ph-art { position: absolute; inset: 0; opacity: 0.4; background: radial-gradient(120% 130% at 100% 0, var(--genre-text), transparent 65%); }
 .ph-card > :not(.ph-art) { position: relative; }
 .ph-meta { display: flex; justify-content: space-between; gap: 10px; font: 500 15px/20px "EB Garamond", var(--serif); text-transform: uppercase; }

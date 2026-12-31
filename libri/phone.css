@@ -4,7 +4,12 @@
 #ph-top #ph-note { margin-top: 3px; padding: 0 10px; font-size: 15px; line-height: 20px; font-style: italic; color: var(--t-dim); text-wrap: balance; }
 #ph-feed { top: 175px; }
 html.is-phone .ph-card[data-book], html.is-phone #ph-reader { --genre: var(--book, var(--t-text)); --genre-text: var(--book, var(--t-bright)); }
-.ph-book { cursor: default; padding-bottom: 15px; }
+.ph-book { display: flex; gap: 15px; cursor: default; padding-bottom: 15px; }
+.ph-info { flex: 1; min-width: 0; }
+/* copertina 3:4; 5 sopra: così è a 15 dal bordo, come le lettere del genere. Le immagini stanno su R2 (come sul PC) */
+.ph-cover { width: 105px; height: 140px; flex: none; margin-top: 5px; background: center / cover no-repeat; }
+@media (min-width: 390px) { .ph-cover { width: 120px; height: 160px; } }
+.ph-book[data-book="custode"] .ph-cover { background-image: url("https://pub-aa19d398c5bf478da6fc87b5e4f65f2e.r2.dev/Libri/Il%20Custode%20del%20Vuoto/Cover.jpg?v=20261229b"); }
 #ph .ph-card.ph-book h2 { margin-bottom: 10px; }
 .ph-book.is-soon h2 { filter: blur(10px); user-select: none; -webkit-user-select: none; } /* libri in arrivo: titolo sfocato, come sul PC */
 .ph-chapters { display: flex; flex-wrap: wrap; gap: 10px; }

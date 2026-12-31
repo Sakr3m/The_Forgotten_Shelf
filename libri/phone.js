@@ -145,9 +145,12 @@
       var book = o.getAttribute("data-key"), soon = o.getAttribute("data-soon");
       var card = el("article", { "class": "ph-card ph-book" + (soon ? " is-soon" : ""), "data-book": o.getAttribute("data-cover") }, ui.feed);
       el("div", { "class": "ph-art", "aria-hidden": "true" }, card);
-      el("span", { "class": "ph-tag" }, el("div", { "class": "ph-meta" }, card)).textContent = tr(GENRES[o.getAttribute("data-genre")]);
-      el("h2", {}, card).textContent = tr(book);
-      var row = el("div", { "class": "ph-chapters" }, card);
+      // a sinistra genere, titolo e capitoli; a destra il posto della copertina (vuoto e invisibile se non c'è ancora)
+      var info = el("div", { "class": "ph-info" }, card);
+      el("div", { "class": "ph-cover", "aria-hidden": "true" }, card);
+      el("span", { "class": "ph-tag" }, el("div", { "class": "ph-meta" }, info)).textContent = tr(GENRES[o.getAttribute("data-genre")]);
+      el("h2", {}, info).textContent = tr(book);
+      var row = el("div", { "class": "ph-chapters" }, info);
       if (soon) { // libri in arrivo: capitoli scritti spenti, non pulsanti
         var names = /^\d+$/.test(soon) ? Array.apply(null, Array(Number(soon))).map(function (x, i) { return roman(i + 1); }) : soon.split(" ");
         row.classList.add("is-soon");

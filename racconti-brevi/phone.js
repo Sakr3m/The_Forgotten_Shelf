@@ -73,7 +73,7 @@
     ui.feed.textContent = "";
     shown().forEach(function (s) {
       var card = el("article", { "class": "ph-card", "data-id": s.id, "data-genre": s.genere, role: "button", tabindex: "0" }, ui.feed);
-      el("div", { "class": "ph-art", "aria-hidden": "true" }, card); // qui andrà l'immagine del racconto
+      el("div", { "class": "ph-art", "aria-hidden": "true" }, card); // il colore del genere (css/phone.css)
       var meta = el("div", { "class": "ph-meta" }, card);
       var line = el("span", {}, meta);
       tags(s).forEach(function (g, i) {
