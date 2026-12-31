@@ -7,7 +7,6 @@ html.is-phone body { position: static; height: 100%; }
 html.is-phone { touch-action: pan-x pan-y; } /* si scorre, ma niente zoom con due dita o doppio tocco */
 html.is-phone body > .music,
 html.is-phone body > .round-link,
-html.is-phone body > .sections,
 html.is-phone body > .site-footer,
 html.is-phone #page { display: none; }
 
@@ -192,7 +191,7 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 /* grandezze | virgolette: la riga sta a metà dello spazio e, come i bordi, non conta nelle misure */
 .ph-sep { width: 2px; height: 50px; flex: none; margin: 0 calc(var(--h) / 2 - 1px); background: rgba(var(--t-main-rgb), 0.5); }
 
-/* ---------- finestre Segnala e Steam (css/report.css, css/steam.css): stesse finestre del PC, a misura di telefono ---------- */
+/* ---------- finestre Segnala, Steam e Sezioni (css/report.css, css/steam.css, css/round-links.css): stesse finestre del PC, a misura di telefono ---------- */
 .ph-x {
   position: fixed; top: 10px; left: 10px; z-index: 1; width: 50px; height: 50px; padding: 0; display: flex; align-items: center; justify-content: center;
   border: 2px solid var(--t-text); border-radius: 50%; background: #000; color: var(--t-text); cursor: pointer;
@@ -232,6 +231,26 @@ html.is-phone .st__name, html.is-phone .st__now { font-size: 15px; line-height: 
 html.is-phone .st__genres, html.is-phone .st__was { font-size: 15px; line-height: 20px; }
 html.is-phone .st__was { gap: 5px; }
 html.is-phone .st__msg { font-size: 15px; line-height: 20px; text-align: center; }
+
+/* Sezioni: i cartelli stradali del PC a tutto schermo, 300 x 50 con la punta di 25, 15 px di nero tra loro */
+html.is-phone body > .sections {
+  display: flex; inset: 0; z-index: 80; box-sizing: border-box; width: auto; overflow-y: auto; padding: 70px 10px 20px;
+  align-items: center; gap: 15px; background: #000; transform: none;
+}
+html.is-phone .sections .ph-signs-title {
+  order: -1; margin: 0 0 10px; font: 700 20px/25px "Cormorant Garamond", var(--serif); letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-bright);
+}
+html.is-phone .sections .sections__item {
+  flex: none; width: 300px; height: 50px; font-size: 15px;
+  clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 50%, calc(100% - 25px) 100%, 0 100%);
+}
+html.is-phone .sections .sections__item::before {
+  clip-path: polygon(2px 2px, calc(100% - 26px) 2px, calc(100% - 3px) 50%, calc(100% - 26px) calc(100% - 2px), 2px calc(100% - 2px));
+}
+html.is-phone .sections .sections__item:nth-child(even) { clip-path: polygon(25px 0, 100% 0, 100% 100%, 25px 100%, 0 50%); }
+html.is-phone .sections .sections__item:nth-child(even)::before {
+  clip-path: polygon(26px 2px, calc(100% - 2px) 2px, calc(100% - 2px) calc(100% - 2px), 26px calc(100% - 2px), 3px 50%);
+}
 
 /* ---------- domanda con due risposte ---------- */
 #ph-ask { text-align: center; }

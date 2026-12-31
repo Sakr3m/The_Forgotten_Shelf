@@ -322,9 +322,16 @@ window.TFS_PHONE_UI = function (page) {
   var menu = el("nav", { "class": "ph-keep ph-sheet", id: "ph-menu" }, root);
   var textSheet = el("div", { "class": "ph-keep ph-sheet", id: "ph-text" }, root);
 
-  /* finestre sopra la pagina: si aprono e si chiudono col pulsante del sito (nascosto al telefono); qui si aggiunge la X.
+  /* finestre sopra la pagina (Segnala, Steam, Sezioni): si aprono e si chiudono col pulsante del sito (nascosto al telefono); qui si aggiunge la X.
      La chiude anche il tasto "indietro" del telefono */
-  var WINDOWS = { "report-button": ".rp", "steam": ".st" };
+  var WINDOWS = { "report-button": ".rp", "steam": ".st", "sections": ".sections" };
+  // tra i cartelli restano solo le pagine che hanno la versione verticale (la pagina aperta l'ha già tolta js/round-links.js)
+  var VERTICAL = ["racconti", "libri", "generatoremappe", "agenda"];
+  var signs = document.getElementById("sections-list");
+  Array.prototype.forEach.call(signs.querySelectorAll(".sections__item"), function (a) {
+    if (VERTICAL.indexOf(a.getAttribute("data-page")) < 0) signs.removeChild(a);
+  });
+  text("p", { "class": "ph-signs-title" }, "sections.label", signs); // in fondo, così i cartelli restano alternati
   var openButton = null;
   function openWindow(source, selector) {
     sheet(null);
@@ -356,7 +363,7 @@ window.TFS_PHONE_UI = function (page) {
     var source = document.getElementById(p[0]);
     if (!source) return;
     var link = p[0] === "coffee" && cfg.links.coffee;
-    // Segnala e Steam aprono la finestra del sito (js/report.js, js/steam.js), rivista per il telefono in phone.css
+    // Segnala, Steam e Sezioni aprono quello che c'è sul PC (js/report.js, js/steam.js, js/round-links.js), rivisto in phone.css
     var opens = !!WINDOWS[p[0]] && !source.classList.contains("is-disabled");
     var on = link || opens;
     var item = el(link ? "a" : opens ? "button" : "span", { "class": "ph-item" + (on ? "" : " is-off") }, menu);
