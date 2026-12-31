@@ -11,6 +11,8 @@
   });
   if (!ui) return;
 
+  window.TFS_MAP.light = true; // disegni alleggeriti (painted-stamps.js)
+
   var page = document.getElementById("page");
   var intro = ui.root.querySelector(".ph-intro");
   intro.addEventListener("click", function () { document.dispatchEvent(new Event("mg:tap")); });
@@ -38,6 +40,25 @@
   generate.addEventListener("click", function () { show(false); });
   // Regole e Scarica immagine prendono il posto delle prime scelte: si torna in cima per vederle
   document.addEventListener("mg:page", function () { sheet.scrollTo({ top: 0, behavior: "smooth" }); });
+  // Rifare la mappa sul telefono richiede un attimo: prima si vede che sta lavorando, poi si esegue il clic
+  var replay = false;
+  window.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest("#mg-generate, [data-opt=shape] button");
+    if (!btn || replay) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (page.classList.contains("is-working")) return;
+    page.classList.add("is-working");
+    requestAnimationFrame(function () {
+      setTimeout(function () {
+        replay = true;
+        try { btn.click(); } finally {
+          replay = false;
+          requestAnimationFrame(function () { page.classList.remove("is-working"); });
+        }
+      }, 30);
+    });
+  }, true);
   // chi torna al titolo ritrova la mappa
   document.getElementById("ph-title").addEventListener("click", function () { show(false); });
 })();

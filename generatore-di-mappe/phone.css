@@ -13,6 +13,11 @@ html.is-phone body #page.mg.is-entered .mg__stage { left: 10px; right: 10px; top
 .mg.is-entered #mg-bar { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: var(--fade-ms, 1000ms); }
 html.is-phone #mg-bar .mg__gen { width: 220px; margin: 0; }
 
+/* mentre rifà la mappa: tutto si attenua e Genera pulsa (si anima la sola trasparenza, che va avanti anche a pagina occupata) */
+.mg.is-working .mg__stage, .mg.is-working #mg-sheet { filter: brightness(0.5); }
+.mg.is-working #mg-generate { animation: mg-working 0.8s ease-in-out infinite alternate; }
+@keyframes mg-working { from { opacity: 1; } to { opacity: 0.35; } }
+
 /* le impostazioni: un riquadro al posto della mappa, che scorre */
 #mg-sheet {
   position: absolute; left: 10px; right: 10px; top: 135px; bottom: 150px; box-sizing: border-box; max-width: 500px; margin: 0 auto; overflow-y: auto; overscroll-behavior: contain;

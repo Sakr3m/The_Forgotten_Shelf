@@ -227,7 +227,8 @@ window.TFS_MAP = window.TFS_MAP || {};
     return c;
   }
 
-  var sprites = new Map(), held = 0, LIMIT = 24e6; // pixel tenuti in memoria
+  function free(c) { if (c) c.width = c.height = 0; }
+  var sprites = new Map(), held = 0; // pixel tenuti in memoria
   // l'elemento dipinto una volta sola alla scala k, con la finitura; torna { canvas, x, y, w, h } in unità di mappa
   function render(t, v, snow, kind, k, turn, flip) {
     var side = turn ? [-110, -110, 110, 110] : [-80, -100, 100, 50];
@@ -266,6 +267,7 @@ window.TFS_MAP = window.TFS_MAP || {};
     }
     g.globalAlpha = 1;
     g.drawImage(body, 0, 0);
+    [body, dark, soft, line].forEach(free); // le tele di passaggio si liberano subito (iPhone ne regge poche)
     return { canvas: out, x: x, y: y, w: W / k, h: H / k };
   }
 
@@ -278,10 +280,12 @@ window.TFS_MAP = window.TFS_MAP || {};
     sprites.set(key, got);
     held += got.canvas.width * got.canvas.height;
     var old = sprites.keys();
-    while (held > LIMIT && sprites.size > 1) {
+    var limit = M.light ? 8e6 : 24e6;
+    while (held > limit && sprites.size > 1) {
       var first = old.next().value, gone = sprites.get(first);
       held -= gone.canvas.width * gone.canvas.height;
       sprites.delete(first);
+      free(gone.canvas);
     }
     return got;
   }
