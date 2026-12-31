@@ -66,5 +66,18 @@ window.TFS_I18N.strings["en-GB"] = {
   "ie.b.color": "Colour",
   "ie.p.color": "Colour",
   "save.fail": "Saving failed: your changes will last only while this page is open. Download a copy to your device.",
-  "info.saveWarn": "Shown only when the browser cannot save."
+  "info.saveWarn": "Shown only when the browser cannot save.",
+  "tp.drag": "Drag to spin the world, scroll to zoom, click a country",
+  "tp.close": "Close",
+  "tp.when": "When",
+  "tp.see": "Do not miss",
+  "tp.time": "Time for the visit",
+  "tp.none": "Places in this country are coming later.",
+  "tp.type.tutti": "All",
+  "tp.type.rovine": "Ancient sites",
+  "tp.type.chiesa": "Churches",
+  "tp.type.museo": "Museums",
+  "tp.type.castello": "Castles and towers",
+  "tp.type.natura": "Nature",
+  "tp.type.borgo": "Villages"
 };

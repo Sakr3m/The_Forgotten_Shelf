@@ -1,903 +1,1665 @@
 [
  {
   "id": "colosseo",
-  "lat": 41.8902,
-  "lon": 12.4922,
+  "paese": "380",
+  "lat": 41.89,
+  "lon": 12.492,
+  "tipo": "rovine",
+  "disegno": "colosseo",
   "foto": null,
   "testi": {
-   "it": [
-    "Colosseo",
-    "Roma, Italia",
-    "L'anfiteatro di Roma, inaugurato nell'80 d.C.: ancora oggi il simbolo della città."
-   ],
-   "en-US": [
-    "Colosseum",
-    "Rome, Italy",
-    "Rome's great amphitheater, opened in AD 80 and still the symbol of the city."
-   ],
-   "en-GB": [
-    "Colosseum",
-    "Rome, Italy",
-    "Rome's great amphitheatre, opened in AD 80 and still the symbol of the city."
-   ],
-   "es": [
-    "Coliseo",
-    "Roma, Italia",
-    "El gran anfiteatro de Roma, inaugurado en el año 80 y símbolo de la ciudad."
-   ],
-   "fr": [
-    "Colisée",
-    "Rome, Italie",
-    "Le grand amphithéâtre de Rome, inauguré en 80, toujours le symbole de la ville."
-   ],
-   "de": [
-    "Kolosseum",
-    "Rom, Italien",
-    "Roms großes Amphitheater, im Jahr 80 eröffnet und bis heute Wahrzeichen der Stadt."
-   ],
-   "pt": [
-    "Coliseu",
-    "Roma, Itália",
-    "O grande anfiteatro de Roma, inaugurado no ano 80 e ainda símbolo da cidade."
-   ],
-   "pl": [
-    "Koloseum",
-    "Rzym, Włochy",
-    "Wielki amfiteatr Rzymu, otwarty w 80 roku, do dziś symbol miasta."
-   ],
-   "tr": [
-    "Kolezyum",
-    "Roma, İtalya",
-    "Roma'nın 80 yılında açılan büyük amfitiyatrosu, bugün hâlâ kentin simgesi."
-   ],
-   "ru": [
-    "Колизей",
-    "Рим, Италия",
-    "Великий амфитеатр Рима, открытый в 80 году и до сих пор символ города."
-   ],
-   "zh-CN": [
-    "斗兽场",
-    "意大利 罗马",
-    "公元80年启用的罗马大型圆形剧场，至今仍是这座城市的象征。"
-   ],
-   "zh-TW": [
-    "競技場",
-    "義大利 羅馬",
-    "西元80年啟用的羅馬大型圓形劇場，至今仍是這座城市的象徵。"
-   ],
-   "ko": [
-    "콜로세움",
-    "이탈리아 로마",
-    "서기 80년에 문을 연 로마의 거대한 원형 경기장으로, 지금도 도시의 상징이다."
-   ],
-   "ja": [
-    "コロッセオ",
-    "イタリア ローマ",
-    "西暦80年に開場したローマの巨大な円形闘技場。今も街の象徴。"
-   ]
-  }
- },
- {
-  "id": "cestia",
-  "lat": 41.8765,
-  "lon": 12.4808,
-  "foto": null,
-  "testi": {
-   "it": [
-    "Piramide Cestia",
-    "Roma, Italia",
-    "Una vera piramide nel cuore di Roma: è la tomba di Gaio Cestio, di circa duemila anni fa."
-   ],
-   "en-US": [
-    "Pyramid of Cestius",
-    "Rome, Italy",
-    "A real pyramid in the heart of Rome: the tomb of Gaius Cestius, about two thousand years old."
-   ],
-   "es": [
-    "Pirámide Cestia",
-    "Roma, Italia",
-    "Una pirámide auténtica en pleno corazón de Roma: la tumba de Cayo Cestio, de hace unos dos mil años."
-   ],
-   "fr": [
-    "Pyramide de Cestius",
-    "Rome, Italie",
-    "Une vraie pyramide au cœur de Rome : la tombe de Caius Cestius, vieille d'environ deux mille ans."
-   ],
-   "de": [
-    "Cestius-Pyramide",
-    "Rom, Italien",
-    "Eine echte Pyramide mitten in Rom: das rund zweitausend Jahre alte Grab des Gaius Cestius."
-   ],
-   "pt": [
-    "Pirâmide de Céstio",
-    "Roma, Itália",
-    "Uma pirâmide verdadeira no coração de Roma: o túmulo de Caio Céstio, com cerca de dois mil anos."
-   ],
-   "pl": [
-    "Piramida Cestiusza",
-    "Rzym, Włochy",
-    "Prawdziwa piramida w sercu Rzymu: grobowiec Gajusza Cestiusza sprzed około dwóch tysięcy lat."
-   ],
-   "tr": [
-    "Cestius Piramidi",
-    "Roma, İtalya",
-    "Roma'nın kalbinde gerçek bir piramit: yaklaşık iki bin yıllık Gaius Cestius mezarı."
-   ],
-   "ru": [
-    "Пирамида Цестия",
-    "Рим, Италия",
-    "Настоящая пирамида в сердце Рима: гробница Гая Цестия, которой около двух тысяч лет."
-   ],
-   "zh-CN": [
-    "塞斯提伍斯金字塔",
-    "意大利 罗马",
-    "罗马市中心一座真正的金字塔：约两千年前盖乌斯·塞斯提伍斯的陵墓。"
-   ],
-   "zh-TW": [
-    "塞斯提烏斯金字塔",
-    "義大利 羅馬",
-    "羅馬市中心一座真正的金字塔：約兩千年前蓋烏斯·塞斯提烏斯的陵墓。"
-   ],
-   "ko": [
-    "케스티우스의 피라미드",
-    "이탈리아 로마",
-    "로마 한복판의 진짜 피라미드로, 약 2천 년 된 가이우스 케스티우스의 무덤이다."
-   ],
-   "ja": [
-    "ケスティウスのピラミッド",
-    "イタリア ローマ",
-    "ローマ中心部にある本物のピラミッド。約2000年前のガイウス・ケスティウスの墓。"
-   ]
+   "it": {
+    "n": "Colosseo",
+    "w": "Roma, Lazio",
+    "q": "Inaugurato nell'80 d.C.",
+    "p": [
+     "Arrivi dalla metro e te lo trovi davanti, enorme, color miele: è il momento in cui Roma smette di essere una cartolina. Questo anfiteatro accoglieva decine di migliaia di persone per i giochi dei gladiatori, e le arcate che vedi una sopra l'altra servivano a farle entrare e uscire in pochi minuti.",
+     "Dentro, affacciati dagli spalti: sotto l'arena scoperta si vede il labirinto di corridoi da cui salivano uomini e belve. Vieni all'apertura o nel tardo pomeriggio, quando il sole accende il travertino e la folla si dirada. La sera, illuminato dall'interno, merita una seconda passeggiata."
+    ],
+    "v": "Sotterranei e arena, con il biglietto che li comprende",
+    "t": "2 ore"
+   },
+   "en-US": {
+    "n": "Colosseum",
+    "w": "Rome, Italy",
+    "p": [
+     "Rome's great amphitheater, opened in AD 80 and still the symbol of the city."
+    ]
+   },
+   "en-GB": {
+    "n": "Colosseum",
+    "w": "Rome, Italy",
+    "p": [
+     "Rome's great amphitheatre, opened in AD 80 and still the symbol of the city."
+    ]
+   },
+   "es": {
+    "n": "Coliseo",
+    "w": "Roma, Italia",
+    "p": [
+     "El gran anfiteatro de Roma, inaugurado en el año 80 y símbolo de la ciudad."
+    ]
+   },
+   "fr": {
+    "n": "Colisée",
+    "w": "Rome, Italie",
+    "p": [
+     "Le grand amphithéâtre de Rome, inauguré en 80, toujours le symbole de la ville."
+    ]
+   },
+   "de": {
+    "n": "Kolosseum",
+    "w": "Rom, Italien",
+    "p": [
+     "Roms großes Amphitheater, im Jahr 80 eröffnet und bis heute Wahrzeichen der Stadt."
+    ]
+   },
+   "pt": {
+    "n": "Coliseu",
+    "w": "Roma, Itália",
+    "p": [
+     "O grande anfiteatro de Roma, inaugurado no ano 80 e ainda símbolo da cidade."
+    ]
+   },
+   "pl": {
+    "n": "Koloseum",
+    "w": "Rzym, Włochy",
+    "p": [
+     "Wielki amfiteatr Rzymu, otwarty w 80 roku, do dziś symbol miasta."
+    ]
+   },
+   "tr": {
+    "n": "Kolezyum",
+    "w": "Roma, İtalya",
+    "p": [
+     "Roma'nın 80 yılında açılan büyük amfitiyatrosu, bugün hâlâ kentin simgesi."
+    ]
+   },
+   "ru": {
+    "n": "Колизей",
+    "w": "Рим, Италия",
+    "p": [
+     "Великий амфитеатр Рима, открытый в 80 году и до сих пор символ города."
+    ]
+   },
+   "zh-CN": {
+    "n": "斗兽场",
+    "w": "意大利 罗马",
+    "p": [
+     "公元80年启用的罗马大型圆形剧场，至今仍是这座城市的象征。"
+    ]
+   },
+   "zh-TW": {
+    "n": "競技場",
+    "w": "義大利 羅馬",
+    "p": [
+     "西元80年啟用的羅馬大型圓形劇場，至今仍是這座城市的象徵。"
+    ]
+   },
+   "ko": {
+    "n": "콜로세움",
+    "w": "이탈리아 로마",
+    "p": [
+     "서기 80년에 문을 연 로마의 거대한 원형 경기장으로, 지금도 도시의 상징이다."
+    ]
+   },
+   "ja": {
+    "n": "コロッセオ",
+    "w": "イタリア ローマ",
+    "p": [
+     "西暦80年に開場したローマの巨大な円形闘技場。今も街の象徴。"
+    ]
+   }
   }
  },
  {
   "id": "pisa",
+  "paese": "380",
   "lat": 43.723,
-  "lon": 10.3966,
+  "lon": 10.397,
+  "tipo": "rovine",
+  "disegno": "pisa",
   "foto": null,
   "testi": {
-   "it": [
-    "Torre di Pisa",
-    "Pisa, Italia",
-    "Il campanile del Duomo, iniziato nel 1173 e famoso in tutto il mondo per la sua pendenza."
-   ],
-   "en-US": [
-    "Leaning Tower of Pisa",
-    "Pisa, Italy",
-    "The cathedral bell tower, begun in 1173 and world famous for its tilt."
-   ],
-   "es": [
-    "Torre de Pisa",
-    "Pisa, Italia",
-    "El campanario de la catedral, comenzado en 1173 y famoso en todo el mundo por su inclinación."
-   ],
-   "fr": [
-    "Tour de Pise",
-    "Pise, Italie",
-    "Le campanile de la cathédrale, commencé en 1173 et célèbre dans le monde entier pour son inclinaison."
-   ],
-   "de": [
-    "Schiefer Turm von Pisa",
-    "Pisa, Italien",
-    "Der 1173 begonnene Glockenturm des Doms, weltberühmt für seine Neigung."
-   ],
-   "pt": [
-    "Torre de Pisa",
-    "Pisa, Itália",
-    "O campanário da catedral, iniciado em 1173 e famoso no mundo todo pela inclinação."
-   ],
-   "pl": [
-    "Krzywa Wieża",
-    "Piza, Włochy",
-    "Dzwonnica katedry, rozpoczęta w 1173 roku i znana na całym świecie ze swojego przechyłu."
-   ],
-   "tr": [
-    "Pisa Kulesi",
-    "Pisa, İtalya",
-    "1173'te yapımına başlanan katedral çan kulesi, eğikliğiyle dünyaca ünlü."
-   ],
-   "ru": [
-    "Пизанская башня",
-    "Пиза, Италия",
-    "Колокольня собора, заложенная в 1173 году и известная всему миру своим наклоном."
-   ],
-   "zh-CN": [
-    "比萨斜塔",
-    "意大利 比萨",
-    "大教堂的钟楼，始建于1173年，因倾斜而闻名世界。"
-   ],
-   "zh-TW": [
-    "比薩斜塔",
-    "義大利 比薩",
-    "大教堂的鐘樓，始建於1173年，因傾斜而聞名世界。"
-   ],
-   "ko": [
-    "피사의 사탑",
-    "이탈리아 피사",
-    "1173년에 짓기 시작한 대성당의 종탑으로, 기울어진 모습으로 세계적으로 유명하다."
-   ],
-   "ja": [
-    "ピサの斜塔",
-    "イタリア ピサ",
-    "1173年に着工した大聖堂の鐘楼。その傾きで世界的に知られる。"
-   ]
+   "it": {
+    "n": "Torre di Pisa",
+    "w": "Pisa, Toscana",
+    "q": "Costruita tra il 1173 e il 1372",
+    "p": [
+     "In foto l'hai vista mille volte, eppure dal vivo fa un altro effetto: pende davvero, e tanto. È il campanile del Duomo, tutto marmo bianco e loggette leggere, e ha cominciato a inclinarsi già durante i lavori perché il terreno sotto è troppo morbido.",
+     "Salire la scala a chiocciola è un'esperienza curiosa: il corpo si sente spinto ora verso il muro, ora verso l'esterno. In cima ci sono le campane e tutta Pisa fino ai monti. Lasciati il tempo di sederti sul prato di Piazza dei Miracoli, con Duomo e Battistero accanto: all'ora del tramonto il marmo diventa rosa."
+    ],
+    "v": "La salita sulla torre: si sente la pendenza sotto i piedi",
+    "t": "2-3 ore per tutta la piazza"
+   },
+   "en-US": {
+    "n": "Leaning Tower of Pisa",
+    "w": "Pisa, Italy",
+    "p": [
+     "The cathedral bell tower, begun in 1173 and world famous for its tilt."
+    ]
+   },
+   "es": {
+    "n": "Torre de Pisa",
+    "w": "Pisa, Italia",
+    "p": [
+     "El campanario de la catedral, comenzado en 1173 y famoso en todo el mundo por su inclinación."
+    ]
+   },
+   "fr": {
+    "n": "Tour de Pise",
+    "w": "Pise, Italie",
+    "p": [
+     "Le campanile de la cathédrale, commencé en 1173 et célèbre dans le monde entier pour son inclinaison."
+    ]
+   },
+   "de": {
+    "n": "Schiefer Turm von Pisa",
+    "w": "Pisa, Italien",
+    "p": [
+     "Der 1173 begonnene Glockenturm des Doms, weltberühmt für seine Neigung."
+    ]
+   },
+   "pt": {
+    "n": "Torre de Pisa",
+    "w": "Pisa, Itália",
+    "p": [
+     "O campanário da catedral, iniciado em 1173 e famoso no mundo todo pela inclinação."
+    ]
+   },
+   "pl": {
+    "n": "Krzywa Wieża",
+    "w": "Piza, Włochy",
+    "p": [
+     "Dzwonnica katedry, rozpoczęta w 1173 roku i znana na całym świecie ze swojego przechyłu."
+    ]
+   },
+   "tr": {
+    "n": "Pisa Kulesi",
+    "w": "Pisa, İtalya",
+    "p": [
+     "1173'te yapımına başlanan katedral çan kulesi, eğikliğiyle dünyaca ünlü."
+    ]
+   },
+   "ru": {
+    "n": "Пизанская башня",
+    "w": "Пиза, Италия",
+    "p": [
+     "Колокольня собора, заложенная в 1173 году и известная всему миру своим наклоном."
+    ]
+   },
+   "zh-CN": {
+    "n": "比萨斜塔",
+    "w": "意大利 比萨",
+    "p": [
+     "大教堂的钟楼，始建于1173年，因倾斜而闻名世界。"
+    ]
+   },
+   "zh-TW": {
+    "n": "比薩斜塔",
+    "w": "義大利 比薩",
+    "p": [
+     "大教堂的鐘樓，始建於1173年，因傾斜而聞名世界。"
+    ]
+   },
+   "ko": {
+    "n": "피사의 사탑",
+    "w": "이탈리아 피사",
+    "p": [
+     "1173년에 짓기 시작한 대성당의 종탑으로, 기울어진 모습으로 세계적으로 유명하다."
+    ]
+   },
+   "ja": {
+    "n": "ピサの斜塔",
+    "w": "イタリア ピサ",
+    "p": [
+     "1173年に着工した大聖堂の鐘楼。その傾きで世界的に知られる。"
+    ]
+   }
+  }
+ },
+ {
+  "id": "cascata-delle-marmore",
+  "paese": "380",
+  "lat": 42.553,
+  "lon": 12.715,
+  "tipo": "natura",
+  "disegno": "marmore",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Cascata delle Marmore",
+    "w": "Terni, Umbria",
+    "q": "Creata dai Romani nel 271 a.C.",
+    "p": [
+     "Prima senti il rumore, poi l'aria si fa fresca, infine la vedi: un muro d'acqua che precipita per 165 metri in tre salti, in mezzo a un bosco fittissimo. Sembra opera della natura, invece la aprirono i Romani per prosciugare le paludi della piana di Rieti.",
+     "L'acqua viene rilasciata a orari precisi ed è uno spettacolo vedere il filo sottile diventare un boato. I sentieri portano in alto e in basso: il Balcone degli Innamorati è proprio sotto gli spruzzi, quindi porta una mantellina. Con il sole spesso compare l'arcobaleno."
+    ],
+    "v": "Il belvedere durante l'apertura dell'acqua",
+    "t": "Mezza giornata"
+   }
+  }
+ },
+ {
+  "id": "duomo-di-milano",
+  "paese": "380",
+  "lat": 45.464,
+  "lon": 9.192,
+  "tipo": "chiesa",
+  "disegno": "chiesa",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Duomo di Milano",
+    "w": "Milano, Lombardia",
+    "q": "Iniziato nel 1386",
+    "p": [
+     "Una montagna di marmo bianco e rosato in mezzo alla città, irta di guglie e popolata da migliaia di statue. I lavori cominciarono nel 1386 e andarono avanti per secoli: a guardarlo da vicino si scoprono santi, mostri, animali, volti che dalla piazza non si immaginano.",
+     "Dentro è una foresta di pilastri, con vetrate che colorano la penombra. Ma il regalo vero è sul tetto: si cammina tra gli archi e le guglie, a due passi dalla Madonnina dorata, e nelle giornate limpide all'orizzonte spuntano le Alpi."
+    ],
+    "v": "Le terrazze al tramonto",
+    "t": "2 ore"
+   }
+  }
+ },
+ {
+  "id": "basilica-di-san-marco",
+  "paese": "380",
+  "lat": 45.434,
+  "lon": 12.339,
+  "tipo": "chiesa",
+  "disegno": "chiesa",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Basilica di San Marco",
+    "w": "Venezia, Veneto",
+    "q": "Consacrata nel 1094",
+    "p": [
+     "Cinque cupole, archi, colonne di ogni colore: San Marco sembra arrivata dall'Oriente e posata sulla laguna. Per secoli i Veneziani l'hanno arricchita con marmi e tesori portati dai loro viaggi.",
+     "Quando entri alza subito gli occhi: le pareti e le cupole sono rivestite di mosaici a fondo d'oro che cambiano con la luce del giorno. Sali alla loggia per vedere da vicino i cavalli di bronzo e affacciarti sulla piazza. Il pavimento, ondulato come il mare, è un capolavoro anche lui."
+    ],
+    "v": "La loggia dei cavalli",
+    "t": "1 ora"
+   }
+  }
+ },
+ {
+  "id": "basilica-di-san-pietro",
+  "paese": "380",
+  "lat": 41.902,
+  "lon": 12.454,
+  "tipo": "chiesa",
+  "disegno": "chiesa",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Basilica di San Pietro",
+    "w": "Città del Vaticano",
+    "q": "Costruita tra il 1506 e il 1626",
+    "p": [
+     "Il colonnato del Bernini ti accoglie come due braccia aperte e già da lì la cupola di Michelangelo domina tutto. All'interno le proporzioni ingannano: quelle che sembrano statuette sono alte più di un uomo.",
+     "Appena entrato, a destra, c'è la Pietà di Michelangelo, di una delicatezza che ferma anche chi ha fretta. Poi sali sulla cupola: l'ultimo tratto è stretto e storto, ma in cima hai Roma intera ai piedi. La mattina presto è il momento migliore. Vestiti con spalle e ginocchia coperte."
+    ],
+    "v": "La salita sulla cupola",
+    "t": "2-3 ore"
+   }
+  }
+ },
+ {
+  "id": "uffizi",
+  "paese": "380",
+  "lat": 43.768,
+  "lon": 11.255,
+  "tipo": "museo",
+  "disegno": "museo",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Uffizi",
+    "w": "Firenze, Toscana",
+    "q": "Palazzo del 1560-1580",
+    "p": [
+     "Un lungo palazzo affacciato sull'Arno, nato per ospitare gli uffici del governo e diventato uno dei musei più amati al mondo. Passeggiando per i suoi corridoi pieni di statue incontri una dopo l'altra opere che conoscevi solo dai libri.",
+     "La Nascita di Venere e la Primavera di Botticelli lasciano senza parole, ma ci sono anche Leonardo, Michelangelo, Raffaello e la terribile Medusa di Caravaggio. Ogni tanto guarda fuori dalle finestre: il Ponte Vecchio visto da qui è un quadro in più. Prenota, la coda è seria."
+    ],
+    "v": "La sala di Botticelli",
+    "t": "3 ore"
+   }
+  }
+ },
+ {
+  "id": "museo-egizio",
+  "paese": "380",
+  "lat": 45.068,
+  "lon": 7.684,
+  "tipo": "museo",
+  "disegno": "museo",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Museo Egizio",
+    "w": "Torino, Piemonte",
+    "q": "Aperto nel 1824",
+    "p": [
+     "A Torino, lontanissimo dal Nilo, ti aspetta una delle raccolte egizie più ricche del mondo. Sarcofagi dipinti, mummie, papiri lunghi metri, ma anche le cose di tutti i giorni: il pane, i sandali, i vasetti dei cosmetici di persone vissute migliaia di anni fa.",
+     "La tomba dell'architetto Kha e della moglie Merit è emozionante, perché c'è tutto il loro corredo. La Galleria dei Re, con le grandi statue nella penombra, è il finale che resta in mente. Piace moltissimo anche ai bambini."
+    ],
+    "v": "La galleria dei Re",
+    "t": "2-3 ore"
+   }
+  }
+ },
+ {
+  "id": "pompei",
+  "paese": "380",
+  "lat": 40.751,
+  "lon": 14.487,
+  "tipo": "rovine",
+  "disegno": "rovine",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Pompei",
+    "w": "Pompei, Campania",
+    "q": "Sepolta nel 79 d.C.",
+    "p": [
+     "Non è un sito con qualche colonna: è una città intera, dove cammini sulle strade di duemila anni fa e vedi ancora i solchi dei carri. L'eruzione del Vesuvio del 79 d.C. l'ha coperta di cenere e ci ha conservato botteghe, forni, terme, scritte sui muri.",
+     "Entra nelle case con i cortili affrescati, raggiungi il teatro e il foro con il vulcano sullo sfondo. La Villa dei Misteri, con il suo rosso intenso, vale la camminata fin laggiù. Scarpe comode, acqua e cappello: d'estate ombra ce n'è poca."
+    ],
+    "v": "La Villa dei Misteri",
+    "t": "Mezza giornata"
+   }
+  }
+ },
+ {
+  "id": "valle-dei-templi",
+  "paese": "380",
+  "lat": 37.29,
+  "lon": 13.592,
+  "tipo": "rovine",
+  "disegno": "rovine",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Valle dei Templi",
+    "w": "Agrigento, Sicilia",
+    "q": "V secolo a.C.",
+    "p": [
+     "Un crinale dorato, il mare in lontananza e una fila di templi greci che da venticinque secoli guardano l'orizzonte. Qui sorgeva Akragas, una delle città più ricche della Sicilia antica.",
+     "Il Tempio della Concordia è quasi intatto ed è difficile credere alla sua età. Poco più in là un gigante di pietra giace a terra, e tutto intorno ulivi secolari e mandorli, che a fine inverno fioriscono di bianco. Vieni nel pomeriggio e resta fino a quando si accendono le luci."
+    ],
+    "v": "Il Tempio della Concordia al tramonto",
+    "t": "3 ore"
+   }
+  }
+ },
+ {
+  "id": "su-nuraxi",
+  "paese": "380",
+  "lat": 39.706,
+  "lon": 8.991,
+  "tipo": "rovine",
+  "disegno": "rovine",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Su Nuraxi",
+    "w": "Barumini, Sardegna",
+    "q": "Dal XV secolo a.C. circa",
+    "p": [
+     "Nel cuore della Sardegna, in mezzo alla campagna, spunta una fortezza di grandi blocchi di basalto messi uno sull'altro senza malta. È il nuraghe più famoso, con la torre centrale, il bastione e attorno le basi rotonde delle capanne del villaggio.",
+     "La visita guidata ti fa passare per scale e corridoi strettissimi, dove capisci quanto fossero abili quei costruttori, di cui sappiamo ancora poco. È uno di quei posti silenziosi che mettono addosso la voglia di fare domande."
+    ],
+    "v": "La visita guidata dentro il nuraghe",
+    "t": "1 ora e mezza"
+   }
+  }
+ },
+ {
+  "id": "reggia-di-caserta",
+  "paese": "380",
+  "lat": 41.073,
+  "lon": 14.327,
+  "tipo": "castello",
+  "disegno": "castello",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Reggia di Caserta",
+    "w": "Caserta, Campania",
+    "q": "Iniziata nel 1752",
+    "p": [
+     "I Borbone volevano una reggia da far impallidire le corti d'Europa e l'architetto Vanvitelli li accontentò: un palazzo gigantesco, con oltre mille stanze e uno scalone d'onore che da solo vale il viaggio.",
+     "Poi c'è il parco, una prospettiva d'acqua lunga chilometri, con vasche, fontane popolate di statue e in fondo la cascata che scende dalla collina. Il gruppo di Diana e Atteone è il più scenografico. Si può percorrere a piedi, in bicicletta o con la navetta."
+    ],
+    "v": "Il parco fino alla fontana di Diana",
+    "t": "Mezza giornata"
+   }
+  }
+ },
+ {
+  "id": "castel-del-monte",
+  "paese": "380",
+  "lat": 41.085,
+  "lon": 16.271,
+  "tipo": "castello",
+  "disegno": "castello",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Castel del Monte",
+    "w": "Andria, Puglia",
+    "q": "Intorno al 1240",
+    "p": [
+     "Solo su una collina della Murgia, chiaro contro il cielo, ha una forma che non si dimentica: un ottagono con una torre ottagonale a ogni angolo. Lo volle l'imperatore Federico II e ancora oggi si discute su a cosa servisse.",
+     "Dentro le sale si ripetono attorno al cortile, tra luce che cambia e silenzio, ed è facile capire perché abbia acceso tante leggende. Lo hai anche in tasca: è inciso sulla moneta italiana da un centesimo. Intorno, la campagna pugliese a perdita d'occhio."
+    ],
+    "v": "Il cortile ottagonale",
+    "t": "1 ora"
+   }
+  }
+ },
+ {
+  "id": "castello-di-miramare",
+  "paese": "380",
+  "lat": 45.702,
+  "lon": 13.712,
+  "tipo": "castello",
+  "disegno": "castello",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Castello di Miramare",
+    "w": "Trieste, Friuli-Venezia Giulia",
+    "q": "Costruito tra il 1856 e il 1860",
+    "p": [
+     "Bianco, a picco sul golfo di Trieste, sembra uscito da una favola di mare. Lo fece costruire Massimiliano d'Asburgo per viverci con la moglie Carlotta, ma la sua storia prese un'altra strada e lui non tornò più dal Messico.",
+     "Le stanze conservano gli arredi e lo studio pensato come la cabina di una nave. Fuori, un grande parco con alberi arrivati da mezzo mondo e terrazze sull'acqua. Il momento perfetto è il tramonto, visto dal lungomare di Barcola."
+    ],
+    "v": "Il parco sul golfo",
+    "t": "2 ore"
+   }
+  }
+ },
+ {
+  "id": "tre-cime-di-lavaredo",
+  "paese": "380",
+  "lat": 46.618,
+  "lon": 12.303,
+  "tipo": "natura",
+  "disegno": "natura",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Tre Cime di Lavaredo",
+    "w": "Dolomiti, Veneto e Alto Adige",
+    "q": "Naturale",
+    "p": [
+     "Tre colossi di roccia chiara che escono dai ghiaioni: sono l'immagine stessa delle Dolomiti. Dal lato del rifugio Auronzo sembrano quasi tranquille, ma girando l'angolo e vedendole da nord ti si ferma il fiato.",
+     "Il sentiero ad anello è lungo ma non difficile e regala un panorama diverso a ogni curva, con rifugi dove fermarsi per un piatto caldo. Verso sera la roccia si tinge di rosa e arancio. Vestiti a strati anche d'estate, il tempo cambia in fretta."
+    ],
+    "v": "Il giro completo dal rifugio Auronzo",
+    "t": "4 ore"
+   }
+  }
+ },
+ {
+  "id": "etna",
+  "paese": "380",
+  "lat": 37.751,
+  "lon": 14.994,
+  "tipo": "natura",
+  "disegno": "natura",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Etna",
+    "w": "Catania, Sicilia",
+    "q": "Naturale",
+    "p": [
+     "Un vulcano vivo, il più alto d'Europa, che fuma sopra Catania e il mare. Salendo si attraversano agrumeti, vigne e boschi, poi d'improvviso tutto diventa nero: colate di lava, crateri spenti, un paesaggio che sembra di un altro pianeta.",
+     "Funivia e mezzi fuoristrada portano in quota; con una guida ci si spinge più in alto, secondo l'attività del momento. In basso assaggia il vino nato su questa terra. Porta scarpe chiuse e una giacca: lassù fa freddo anche ad agosto."
+    ],
+    "v": "I crateri con una guida",
+    "t": "1 giornata"
+   }
+  }
+ },
+ {
+  "id": "grotte-di-frasassi",
+  "paese": "380",
+  "lat": 43.401,
+  "lon": 12.962,
+  "tipo": "natura",
+  "disegno": "natura",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Grotte di Frasassi",
+    "w": "Genga, Marche",
+    "q": "Scoperte nel 1971",
+    "p": [
+     "Sotto le colline delle Marche si apre un mondo che nessuno aveva visto fino al 1971. La prima sala è così grande che ci starebbe il Duomo di Milano, e stalattiti e stalagmiti formano torri, drappi, canne d'organo bianchissime.",
+     "Il percorso è comodo e illuminato con cura, tra laghetti immobili e cristalli che brillano. La temperatura resta attorno ai 14 gradi tutto l'anno: d'estate è un sollievo, ma una felpa serve. Fuori, la gola di Frasassi merita una sosta."
+    ],
+    "v": "L'Abisso Ancona",
+    "t": "1 ora e mezza"
+   }
+  }
+ },
+ {
+  "id": "matera-i-sassi",
+  "paese": "380",
+  "lat": 40.666,
+  "lon": 16.611,
+  "tipo": "borgo",
+  "disegno": "borgo",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Matera, i Sassi",
+    "w": "Matera, Basilicata",
+    "q": "Abitati fin dalla preistoria",
+    "p": [
+     "Case, scale, chiese e cortili scavati nella roccia e cresciuti uno sopra l'altro, dove il tetto di uno è la strada di un altro. I Sassi di Matera sono tra i luoghi abitati da più tempo al mondo, e passeggiarci sembra di stare in un presepe di tufo.",
+     "Perditi senza mappa tra Sasso Barisano e Sasso Caveoso, entra in una casa grotta e nelle chiese rupestri affrescate. La sera, con le luci accese, affacciati dal belvedere di Murgia Timone: è una di quelle viste che ci si porta a casa."
+    ],
+    "v": "Il belvedere di Murgia Timone",
+    "t": "1 giornata"
+   }
+  }
+ },
+ {
+  "id": "alberobello",
+  "paese": "380",
+  "lat": 40.785,
+  "lon": 17.237,
+  "tipo": "borgo",
+  "disegno": "borgo",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Alberobello",
+    "w": "Bari, Puglia",
+    "q": "Trulli dal XIV secolo in poi",
+    "p": [
+     "Centinaia di casette bianche con il tetto a cono di pietra grigia, pinnacoli in punta e strani simboli dipinti a calce. Sono i trulli, costruiti a secco, e tutti insieme fanno sembrare il paese uscito da un libro per bambini.",
+     "Il rione Monti è il più fotografato, con botteghe e terrazzini da cui vedere i tetti; l'Aia Piccola, dove la gente ci abita ancora, è più quieta. Vieni la mattina presto o dopo cena, quando le gite se ne sono andate."
+    ],
+    "v": "Il rione Monti la mattina presto",
+    "t": "3 ore"
+   }
+  }
+ },
+ {
+  "id": "cinque-terre",
+  "paese": "380",
+  "lat": 44.135,
+  "lon": 9.684,
+  "tipo": "borgo",
+  "disegno": "borgo",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Cinque Terre",
+    "w": "La Spezia, Liguria",
+    "q": "Borghi medievali",
+    "p": [
+     "Cinque borghi color pastello aggrappati alla scogliera: Monterosso, Vernazza, Corniglia, Manarola e Riomaggiore. Tra uno e l'altro vigne a terrazze strappate alla montagna e il mare sempre sotto.",
+     "Il treno li collega in pochi minuti, ma il bello sono i sentieri, con panorami che ripagano ogni gradino (controlla quali sono aperti). Fai il bagno a Monterosso, mangia focaccia e acciughe, aspetta il tramonto a Manarola. Fuori stagione sono ancora più belle."
+    ],
+    "v": "Vernazza vista dal sentiero",
+    "t": "1 giornata"
+   }
+  }
+ },
+ {
+  "id": "cestia",
+  "paese": "380",
+  "lat": 41.8765,
+  "lon": 12.4808,
+  "tipo": "rovine",
+  "disegno": "piramide",
+  "foto": null,
+  "testi": {
+   "it": {
+    "n": "Piramide Cestia",
+    "w": "Roma, Italia",
+    "p": [
+     "Una vera piramide nel cuore di Roma: è la tomba di Gaio Cestio, di circa duemila anni fa."
+    ]
+   },
+   "en-US": {
+    "n": "Pyramid of Cestius",
+    "w": "Rome, Italy",
+    "p": [
+     "A real pyramid in the heart of Rome: the tomb of Gaius Cestius, about two thousand years old."
+    ]
+   },
+   "es": {
+    "n": "Pirámide Cestia",
+    "w": "Roma, Italia",
+    "p": [
+     "Una pirámide auténtica en pleno corazón de Roma: la tumba de Cayo Cestio, de hace unos dos mil años."
+    ]
+   },
+   "fr": {
+    "n": "Pyramide de Cestius",
+    "w": "Rome, Italie",
+    "p": [
+     "Une vraie pyramide au cœur de Rome : la tombe de Caius Cestius, vieille d'environ deux mille ans."
+    ]
+   },
+   "de": {
+    "n": "Cestius-Pyramide",
+    "w": "Rom, Italien",
+    "p": [
+     "Eine echte Pyramide mitten in Rom: das rund zweitausend Jahre alte Grab des Gaius Cestius."
+    ]
+   },
+   "pt": {
+    "n": "Pirâmide de Céstio",
+    "w": "Roma, Itália",
+    "p": [
+     "Uma pirâmide verdadeira no coração de Roma: o túmulo de Caio Céstio, com cerca de dois mil anos."
+    ]
+   },
+   "pl": {
+    "n": "Piramida Cestiusza",
+    "w": "Rzym, Włochy",
+    "p": [
+     "Prawdziwa piramida w sercu Rzymu: grobowiec Gajusza Cestiusza sprzed około dwóch tysięcy lat."
+    ]
+   },
+   "tr": {
+    "n": "Cestius Piramidi",
+    "w": "Roma, İtalya",
+    "p": [
+     "Roma'nın kalbinde gerçek bir piramit: yaklaşık iki bin yıllık Gaius Cestius mezarı."
+    ]
+   },
+   "ru": {
+    "n": "Пирамида Цестия",
+    "w": "Рим, Италия",
+    "p": [
+     "Настоящая пирамида в сердце Рима: гробница Гая Цестия, которой около двух тысяч лет."
+    ]
+   },
+   "zh-CN": {
+    "n": "塞斯提伍斯金字塔",
+    "w": "意大利 罗马",
+    "p": [
+     "罗马市中心一座真正的金字塔：约两千年前盖乌斯·塞斯提伍斯的陵墓。"
+    ]
+   },
+   "zh-TW": {
+    "n": "塞斯提烏斯金字塔",
+    "w": "義大利 羅馬",
+    "p": [
+     "羅馬市中心一座真正的金字塔：約兩千年前蓋烏斯·塞斯提烏斯的陵墓。"
+    ]
+   },
+   "ko": {
+    "n": "케스티우스의 피라미드",
+    "w": "이탈리아 로마",
+    "p": [
+     "로마 한복판의 진짜 피라미드로, 약 2천 년 된 가이우스 케스티우스의 무덤이다."
+    ]
+   },
+   "ja": {
+    "n": "ケスティウスのピラミッド",
+    "w": "イタリア ローマ",
+    "p": [
+     "ローマ中心部にある本物のピラミッド。約2000年前のガイウス・ケスティウスの墓。"
+    ]
+   }
   }
  },
  {
   "id": "arena",
+  "paese": "380",
   "lat": 45.439,
   "lon": 10.9944,
+  "tipo": "rovine",
+  "disegno": "colosseo",
   "foto": null,
   "testi": {
-   "it": [
-    "Arena di Verona",
-    "Verona, Italia",
-    "Anfiteatro romano del I secolo che d'estate diventa un teatro d'opera all'aperto."
-   ],
-   "en-US": [
-    "Verona Arena",
-    "Verona, Italy",
-    "A first-century Roman amphitheater that becomes an open-air opera house in summer."
-   ],
-   "en-GB": [
-    "Verona Arena",
-    "Verona, Italy",
-    "A first-century Roman amphitheatre that becomes an open-air opera house in summer."
-   ],
-   "es": [
-    "Arena de Verona",
-    "Verona, Italia",
-    "Anfiteatro romano del siglo I que en verano se convierte en un teatro de ópera al aire libre."
-   ],
-   "fr": [
-    "Arènes de Vérone",
-    "Vérone, Italie",
-    "Un amphithéâtre romain du Ier siècle qui devient l'été un opéra en plein air."
-   ],
-   "de": [
-    "Arena von Verona",
-    "Verona, Italien",
-    "Römisches Amphitheater aus dem 1. Jahrhundert, das im Sommer zur Freiluftoper wird."
-   ],
-   "pt": [
-    "Arena de Verona",
-    "Verona, Itália",
-    "Anfiteatro romano do século I que no verão vira uma ópera ao ar livre."
-   ],
-   "pl": [
-    "Arena w Weronie",
-    "Werona, Włochy",
-    "Rzymski amfiteatr z I wieku, który latem zamienia się w operę pod gołym niebem."
-   ],
-   "tr": [
-    "Verona Arenası",
-    "Verona, İtalya",
-    "Yazın açık hava operasına dönüşen 1. yüzyıldan kalma Roma amfitiyatrosu."
-   ],
-   "ru": [
-    "Арена ди Верона",
-    "Верона, Италия",
-    "Римский амфитеатр I века, который летом становится оперой под открытым небом."
-   ],
-   "zh-CN": [
-    "维罗纳圆形剧场",
-    "意大利 维罗纳",
-    "建于一世纪的古罗马圆形剧场，夏季变身露天歌剧院。"
-   ],
-   "zh-TW": [
-    "維羅納圓形劇場",
-    "義大利 維羅納",
-    "建於一世紀的古羅馬圓形劇場，夏季變身露天歌劇院。"
-   ],
-   "ko": [
-    "베로나 아레나",
-    "이탈리아 베로나",
-    "1세기에 지은 로마 원형 경기장으로, 여름에는 야외 오페라 극장이 된다."
-   ],
-   "ja": [
-    "ヴェローナのアレーナ",
-    "イタリア ヴェローナ",
-    "1世紀の古代ローマ円形闘技場。夏には野外オペラの舞台になる。"
-   ]
+   "it": {
+    "n": "Arena di Verona",
+    "w": "Verona, Italia",
+    "p": [
+     "Anfiteatro romano del I secolo che d'estate diventa un teatro d'opera all'aperto."
+    ]
+   },
+   "en-US": {
+    "n": "Verona Arena",
+    "w": "Verona, Italy",
+    "p": [
+     "A first-century Roman amphitheater that becomes an open-air opera house in summer."
+    ]
+   },
+   "en-GB": {
+    "n": "Verona Arena",
+    "w": "Verona, Italy",
+    "p": [
+     "A first-century Roman amphitheatre that becomes an open-air opera house in summer."
+    ]
+   },
+   "es": {
+    "n": "Arena de Verona",
+    "w": "Verona, Italia",
+    "p": [
+     "Anfiteatro romano del siglo I que en verano se convierte en un teatro de ópera al aire libre."
+    ]
+   },
+   "fr": {
+    "n": "Arènes de Vérone",
+    "w": "Vérone, Italie",
+    "p": [
+     "Un amphithéâtre romain du Ier siècle qui devient l'été un opéra en plein air."
+    ]
+   },
+   "de": {
+    "n": "Arena von Verona",
+    "w": "Verona, Italien",
+    "p": [
+     "Römisches Amphitheater aus dem 1. Jahrhundert, das im Sommer zur Freiluftoper wird."
+    ]
+   },
+   "pt": {
+    "n": "Arena de Verona",
+    "w": "Verona, Itália",
+    "p": [
+     "Anfiteatro romano do século I que no verão vira uma ópera ao ar livre."
+    ]
+   },
+   "pl": {
+    "n": "Arena w Weronie",
+    "w": "Werona, Włochy",
+    "p": [
+     "Rzymski amfiteatr z I wieku, który latem zamienia się w operę pod gołym niebem."
+    ]
+   },
+   "tr": {
+    "n": "Verona Arenası",
+    "w": "Verona, İtalya",
+    "p": [
+     "Yazın açık hava operasına dönüşen 1. yüzyıldan kalma Roma amfitiyatrosu."
+    ]
+   },
+   "ru": {
+    "n": "Арена ди Верона",
+    "w": "Верона, Италия",
+    "p": [
+     "Римский амфитеатр I века, который летом становится оперой под открытым небом."
+    ]
+   },
+   "zh-CN": {
+    "n": "维罗纳圆形剧场",
+    "w": "意大利 维罗纳",
+    "p": [
+     "建于一世纪的古罗马圆形剧场，夏季变身露天歌剧院。"
+    ]
+   },
+   "zh-TW": {
+    "n": "維羅納圓形劇場",
+    "w": "義大利 維羅納",
+    "p": [
+     "建於一世紀的古羅馬圓形劇場，夏季變身露天歌劇院。"
+    ]
+   },
+   "ko": {
+    "n": "베로나 아레나",
+    "w": "이탈리아 베로나",
+    "p": [
+     "1세기에 지은 로마 원형 경기장으로, 여름에는 야외 오페라 극장이 된다."
+    ]
+   },
+   "ja": {
+    "n": "ヴェローナのアレーナ",
+    "w": "イタリア ヴェローナ",
+    "p": [
+     "1世紀の古代ローマ円形闘技場。夏には野外オペラの舞台になる。"
+    ]
+   }
   }
  },
  {
   "id": "eiffel",
+  "paese": "250",
   "lat": 48.8584,
   "lon": 2.2945,
+  "tipo": "castello",
+  "disegno": "torre",
   "foto": null,
   "testi": {
-   "it": [
-    "Torre Eiffel",
-    "Parigi, Francia",
-    "Costruita per l'Esposizione universale del 1889, doveva essere temporanea."
-   ],
-   "en-US": [
-    "Eiffel Tower",
-    "Paris, France",
-    "Built for the 1889 World's Fair, it was meant to be temporary."
-   ],
-   "es": [
-    "Torre Eiffel",
-    "París, Francia",
-    "Construida para la Exposición Universal de 1889, iba a ser temporal."
-   ],
-   "fr": [
-    "Tour Eiffel",
-    "Paris, France",
-    "Construite pour l'Exposition universelle de 1889, elle devait être temporaire."
-   ],
-   "de": [
-    "Eiffelturm",
-    "Paris, Frankreich",
-    "Für die Weltausstellung 1889 errichtet, sollte er eigentlich nur vorübergehend stehen."
-   ],
-   "pt": [
-    "Torre Eiffel",
-    "Paris, França",
-    "Construída para a Exposição Universal de 1889, era para ser temporária."
-   ],
-   "pl": [
-    "Wieża Eiffla",
-    "Paryż, Francja",
-    "Zbudowana na Wystawę Światową w 1889 roku, miała stać tylko tymczasowo."
-   ],
-   "tr": [
-    "Eyfel Kulesi",
-    "Paris, Fransa",
-    "1889 Dünya Fuarı için yapılan kulenin geçici olması planlanmıştı."
-   ],
-   "ru": [
-    "Эйфелева башня",
-    "Париж, Франция",
-    "Построена к Всемирной выставке 1889 года и должна была стать временной."
-   ],
-   "zh-CN": [
-    "埃菲尔铁塔",
-    "法国 巴黎",
-    "为1889年世界博览会而建，原本只打算临时保留。"
-   ],
-   "zh-TW": [
-    "艾菲爾鐵塔",
-    "法國 巴黎",
-    "為1889年世界博覽會而建，原本只打算暫時保留。"
-   ],
-   "ko": [
-    "에펠탑",
-    "프랑스 파리",
-    "1889년 만국 박람회를 위해 세웠으며, 원래는 임시 구조물이었다."
-   ],
-   "ja": [
-    "エッフェル塔",
-    "フランス パリ",
-    "1889年の万国博覧会のために建てられ、当初は仮設の予定だった。"
-   ]
+   "it": {
+    "n": "Torre Eiffel",
+    "w": "Parigi, Francia",
+    "p": [
+     "Costruita per l'Esposizione universale del 1889, doveva essere temporanea."
+    ]
+   },
+   "en-US": {
+    "n": "Eiffel Tower",
+    "w": "Paris, France",
+    "p": [
+     "Built for the 1889 World's Fair, it was meant to be temporary."
+    ]
+   },
+   "es": {
+    "n": "Torre Eiffel",
+    "w": "París, Francia",
+    "p": [
+     "Construida para la Exposición Universal de 1889, iba a ser temporal."
+    ]
+   },
+   "fr": {
+    "n": "Tour Eiffel",
+    "w": "Paris, France",
+    "p": [
+     "Construite pour l'Exposition universelle de 1889, elle devait être temporaire."
+    ]
+   },
+   "de": {
+    "n": "Eiffelturm",
+    "w": "Paris, Frankreich",
+    "p": [
+     "Für die Weltausstellung 1889 errichtet, sollte er eigentlich nur vorübergehend stehen."
+    ]
+   },
+   "pt": {
+    "n": "Torre Eiffel",
+    "w": "Paris, França",
+    "p": [
+     "Construída para a Exposição Universal de 1889, era para ser temporária."
+    ]
+   },
+   "pl": {
+    "n": "Wieża Eiffla",
+    "w": "Paryż, Francja",
+    "p": [
+     "Zbudowana na Wystawę Światową w 1889 roku, miała stać tylko tymczasowo."
+    ]
+   },
+   "tr": {
+    "n": "Eyfel Kulesi",
+    "w": "Paris, Fransa",
+    "p": [
+     "1889 Dünya Fuarı için yapılan kulenin geçici olması planlanmıştı."
+    ]
+   },
+   "ru": {
+    "n": "Эйфелева башня",
+    "w": "Париж, Франция",
+    "p": [
+     "Построена к Всемирной выставке 1889 года и должна была стать временной."
+    ]
+   },
+   "zh-CN": {
+    "n": "埃菲尔铁塔",
+    "w": "法国 巴黎",
+    "p": [
+     "为1889年世界博览会而建，原本只打算临时保留。"
+    ]
+   },
+   "zh-TW": {
+    "n": "艾菲爾鐵塔",
+    "w": "法國 巴黎",
+    "p": [
+     "為1889年世界博覽會而建，原本只打算暫時保留。"
+    ]
+   },
+   "ko": {
+    "n": "에펠탑",
+    "w": "프랑스 파리",
+    "p": [
+     "1889년 만국 박람회를 위해 세웠으며, 원래는 임시 구조물이었다."
+    ]
+   },
+   "ja": {
+    "n": "エッフェル塔",
+    "w": "フランス パリ",
+    "p": [
+     "1889年の万国博覧会のために建てられ、当初は仮設の予定だった。"
+    ]
+   }
   }
  },
  {
   "id": "michel",
+  "paese": "250",
   "lat": 48.636,
   "lon": -1.5115,
+  "tipo": "chiesa",
+  "disegno": "chiesa",
   "foto": null,
   "testi": {
-   "it": [
-    "Mont-Saint-Michel",
-    "Normandia, Francia",
-    "Un'abbazia in cima a un isolotto che le maree circondano d'acqua."
-   ],
-   "en-US": [
-    "Mont-Saint-Michel",
-    "Normandy, France",
-    "An abbey crowning a rocky islet that the tides surround with water."
-   ],
-   "es": [
-    "Mont-Saint-Michel",
-    "Normandía, Francia",
-    "Una abadía en lo alto de un islote que las mareas rodean de agua."
-   ],
-   "fr": [
-    "Mont-Saint-Michel",
-    "Normandie, France",
-    "Une abbaye au sommet d'un îlot que les marées entourent d'eau."
-   ],
-   "de": [
-    "Mont-Saint-Michel",
-    "Normandie, Frankreich",
-    "Eine Abtei auf einer Felseninsel, die von den Gezeiten umspült wird."
-   ],
-   "pt": [
-    "Mont-Saint-Michel",
-    "Normandia, França",
-    "Uma abadia no alto de uma ilhota que as marés cercam de água."
-   ],
-   "pl": [
-    "Mont-Saint-Michel",
-    "Normandia, Francja",
-    "Opactwo na szczycie skalistej wysepki, którą przypływy otaczają wodą."
-   ],
-   "tr": [
-    "Mont-Saint-Michel",
-    "Normandiya, Fransa",
-    "Gelgitlerin sularla çevirdiği bir adacığın tepesindeki manastır."
-   ],
-   "ru": [
-    "Мон-Сен-Мишель",
-    "Нормандия, Франция",
-    "Аббатство на вершине скалистого островка, который приливы окружают водой."
-   ],
-   "zh-CN": [
-    "圣米歇尔山",
-    "法国 诺曼底",
-    "小岛之巅的修道院，涨潮时四面环水。"
-   ],
-   "zh-TW": [
-    "聖米歇爾山",
-    "法國 諾曼第",
-    "小島之巔的修道院，漲潮時四面環水。"
-   ],
-   "ko": [
-    "몽생미셸",
-    "프랑스 노르망디",
-    "밀물이 들면 바다에 둘러싸이는 작은 바위섬 위의 수도원."
-   ],
-   "ja": [
-    "モン・サン＝ミシェル",
-    "フランス ノルマンディー",
-    "潮が満ちると海に囲まれる小島にそびえる修道院。"
-   ]
+   "it": {
+    "n": "Mont-Saint-Michel",
+    "w": "Normandia, Francia",
+    "p": [
+     "Un'abbazia in cima a un isolotto che le maree circondano d'acqua."
+    ]
+   },
+   "en-US": {
+    "n": "Mont-Saint-Michel",
+    "w": "Normandy, France",
+    "p": [
+     "An abbey crowning a rocky islet that the tides surround with water."
+    ]
+   },
+   "es": {
+    "n": "Mont-Saint-Michel",
+    "w": "Normandía, Francia",
+    "p": [
+     "Una abadía en lo alto de un islote que las mareas rodean de agua."
+    ]
+   },
+   "fr": {
+    "n": "Mont-Saint-Michel",
+    "w": "Normandie, France",
+    "p": [
+     "Une abbaye au sommet d'un îlot que les marées entourent d'eau."
+    ]
+   },
+   "de": {
+    "n": "Mont-Saint-Michel",
+    "w": "Normandie, Frankreich",
+    "p": [
+     "Eine Abtei auf einer Felseninsel, die von den Gezeiten umspült wird."
+    ]
+   },
+   "pt": {
+    "n": "Mont-Saint-Michel",
+    "w": "Normandia, França",
+    "p": [
+     "Uma abadia no alto de uma ilhota que as marés cercam de água."
+    ]
+   },
+   "pl": {
+    "n": "Mont-Saint-Michel",
+    "w": "Normandia, Francja",
+    "p": [
+     "Opactwo na szczycie skalistej wysepki, którą przypływy otaczają wodą."
+    ]
+   },
+   "tr": {
+    "n": "Mont-Saint-Michel",
+    "w": "Normandiya, Fransa",
+    "p": [
+     "Gelgitlerin sularla çevirdiği bir adacığın tepesindeki manastır."
+    ]
+   },
+   "ru": {
+    "n": "Мон-Сен-Мишель",
+    "w": "Нормандия, Франция",
+    "p": [
+     "Аббатство на вершине скалистого островка, который приливы окружают водой."
+    ]
+   },
+   "zh-CN": {
+    "n": "圣米歇尔山",
+    "w": "法国 诺曼底",
+    "p": [
+     "小岛之巅的修道院，涨潮时四面环水。"
+    ]
+   },
+   "zh-TW": {
+    "n": "聖米歇爾山",
+    "w": "法國 諾曼第",
+    "p": [
+     "小島之巔的修道院，漲潮時四面環水。"
+    ]
+   },
+   "ko": {
+    "n": "몽생미셸",
+    "w": "프랑스 노르망디",
+    "p": [
+     "밀물이 들면 바다에 둘러싸이는 작은 바위섬 위의 수도원."
+    ]
+   },
+   "ja": {
+    "n": "モン・サン＝ミシェル",
+    "w": "フランス ノルマンディー",
+    "p": [
+     "潮が満ちると海に囲まれる小島にそびえる修道院。"
+    ]
+   }
   }
  },
  {
   "id": "giza",
+  "paese": "818",
   "lat": 29.9792,
   "lon": 31.1342,
+  "tipo": "rovine",
+  "disegno": "piramide",
   "foto": null,
   "testi": {
-   "it": [
-    "Piramidi di Giza",
-    "Il Cairo, Egitto",
-    "Le tombe dei faraoni, in piedi da circa 4.500 anni alle porte del Cairo."
-   ],
-   "en-US": [
-    "Pyramids of Giza",
-    "Cairo, Egypt",
-    "The pharaohs' tombs, standing for about 4,500 years at the edge of Cairo."
-   ],
-   "es": [
-    "Pirámides de Guiza",
-    "El Cairo, Egipto",
-    "Las tumbas de los faraones, en pie desde hace unos 4500 años a las puertas de El Cairo."
-   ],
-   "fr": [
-    "Pyramides de Gizeh",
-    "Le Caire, Égypte",
-    "Les tombeaux des pharaons, debout depuis environ 4 500 ans aux portes du Caire."
-   ],
-   "de": [
-    "Pyramiden von Gizeh",
-    "Kairo, Ägypten",
-    "Die Gräber der Pharaonen, seit rund 4500 Jahren am Rand von Kairo."
-   ],
-   "pt": [
-    "Pirâmides de Gizé",
-    "Cairo, Egito",
-    "Os túmulos dos faraós, de pé há cerca de 4.500 anos às portas do Cairo."
-   ],
-   "pl": [
-    "Piramidy w Gizie",
-    "Kair, Egipt",
-    "Grobowce faraonów, stojące od około 4500 lat na skraju Kairu."
-   ],
-   "tr": [
-    "Gize Piramitleri",
-    "Kahire, Mısır",
-    "Firavunların yaklaşık 4.500 yıldır Kahire'nin kıyısında duran mezarları."
-   ],
-   "ru": [
-    "Пирамиды Гизы",
-    "Каир, Египет",
-    "Гробницы фараонов, стоящие уже около 4500 лет на окраине Каира."
-   ],
-   "zh-CN": [
-    "吉萨金字塔群",
-    "埃及 开罗",
-    "法老的陵墓，在开罗城边矗立了约4500年。"
-   ],
-   "zh-TW": [
-    "吉薩金字塔群",
-    "埃及 開羅",
-    "法老的陵墓，在開羅城邊矗立了約4500年。"
-   ],
-   "ko": [
-    "기자의 피라미드",
-    "이집트 카이로",
-    "카이로 외곽에 약 4,500년 동안 서 있는 파라오들의 무덤."
-   ],
-   "ja": [
-    "ギザのピラミッド",
-    "エジプト カイロ",
-    "カイロの郊外に約4500年立ち続けるファラオの墓。"
-   ]
+   "it": {
+    "n": "Piramidi di Giza",
+    "w": "Il Cairo, Egitto",
+    "p": [
+     "Le tombe dei faraoni, in piedi da circa 4.500 anni alle porte del Cairo."
+    ]
+   },
+   "en-US": {
+    "n": "Pyramids of Giza",
+    "w": "Cairo, Egypt",
+    "p": [
+     "The pharaohs' tombs, standing for about 4,500 years at the edge of Cairo."
+    ]
+   },
+   "es": {
+    "n": "Pirámides de Guiza",
+    "w": "El Cairo, Egipto",
+    "p": [
+     "Las tumbas de los faraones, en pie desde hace unos 4500 años a las puertas de El Cairo."
+    ]
+   },
+   "fr": {
+    "n": "Pyramides de Gizeh",
+    "w": "Le Caire, Égypte",
+    "p": [
+     "Les tombeaux des pharaons, debout depuis environ 4 500 ans aux portes du Caire."
+    ]
+   },
+   "de": {
+    "n": "Pyramiden von Gizeh",
+    "w": "Kairo, Ägypten",
+    "p": [
+     "Die Gräber der Pharaonen, seit rund 4500 Jahren am Rand von Kairo."
+    ]
+   },
+   "pt": {
+    "n": "Pirâmides de Gizé",
+    "w": "Cairo, Egito",
+    "p": [
+     "Os túmulos dos faraós, de pé há cerca de 4.500 anos às portas do Cairo."
+    ]
+   },
+   "pl": {
+    "n": "Piramidy w Gizie",
+    "w": "Kair, Egipt",
+    "p": [
+     "Grobowce faraonów, stojące od około 4500 lat na skraju Kairu."
+    ]
+   },
+   "tr": {
+    "n": "Gize Piramitleri",
+    "w": "Kahire, Mısır",
+    "p": [
+     "Firavunların yaklaşık 4.500 yıldır Kahire'nin kıyısında duran mezarları."
+    ]
+   },
+   "ru": {
+    "n": "Пирамиды Гизы",
+    "w": "Каир, Египет",
+    "p": [
+     "Гробницы фараонов, стоящие уже около 4500 лет на окраине Каира."
+    ]
+   },
+   "zh-CN": {
+    "n": "吉萨金字塔群",
+    "w": "埃及 开罗",
+    "p": [
+     "法老的陵墓，在开罗城边矗立了约4500年。"
+    ]
+   },
+   "zh-TW": {
+    "n": "吉薩金字塔群",
+    "w": "埃及 開羅",
+    "p": [
+     "法老的陵墓，在開羅城邊矗立了約4500年。"
+    ]
+   },
+   "ko": {
+    "n": "기자의 피라미드",
+    "w": "이집트 카이로",
+    "p": [
+     "카이로 외곽에 약 4,500년 동안 서 있는 파라오들의 무덤."
+    ]
+   },
+   "ja": {
+    "n": "ギザのピラミッド",
+    "w": "エジプト カイロ",
+    "p": [
+     "カイロの郊外に約4500年立ち続けるファラオの墓。"
+    ]
+   }
   }
  },
  {
   "id": "burj",
+  "paese": "784",
   "lat": 25.1972,
   "lon": 55.2744,
+  "tipo": "castello",
+  "disegno": "torre",
   "foto": null,
   "testi": {
-   "it": [
-    "Burj Khalifa",
-    "Dubai, Emirati Arabi Uniti",
-    "Con i suoi 828 metri, inaugurato nel 2010, è il grattacielo dei record."
-   ],
-   "en-US": [
-    "Burj Khalifa",
-    "Dubai, United Arab Emirates",
-    "At 828 meters, opened in 2010, it is the record-breaking skyscraper."
-   ],
-   "en-GB": [
-    "Burj Khalifa",
-    "Dubai, United Arab Emirates",
-    "At 828 metres, opened in 2010, it is the record-breaking skyscraper."
-   ],
-   "es": [
-    "Burj Khalifa",
-    "Dubái, Emiratos Árabes Unidos",
-    "Con sus 828 metros, inaugurado en 2010, es el rascacielos de los récords."
-   ],
-   "fr": [
-    "Burj Khalifa",
-    "Dubaï, Émirats arabes unis",
-    "Avec ses 828 mètres, inauguré en 2010, c'est le gratte-ciel des records."
-   ],
-   "de": [
-    "Burj Khalifa",
-    "Dubai, Vereinigte Arabische Emirate",
-    "828 Meter hoch und 2010 eröffnet: der Wolkenkratzer der Rekorde."
-   ],
-   "pt": [
-    "Burj Khalifa",
-    "Dubai, Emirados Árabes Unidos",
-    "Com 828 metros, inaugurado em 2010, é o arranha-céu dos recordes."
-   ],
-   "pl": [
-    "Burdż Chalifa",
-    "Dubaj, ZEA",
-    "Ma 828 metrów, otwarto go w 2010 roku: to wieżowiec rekordów."
-   ],
-   "tr": [
-    "Burç Halife",
-    "Dubai, Birleşik Arap Emirlikleri",
-    "2010'da açılan 828 metrelik rekorlar gökdeleni."
-   ],
-   "ru": [
-    "Бурдж-Халифа",
-    "Дубай, ОАЭ",
-    "Небоскрёб-рекордсмен высотой 828 метров, открытый в 2010 году."
-   ],
-   "zh-CN": [
-    "哈利法塔",
-    "阿联酋 迪拜",
-    "高828米，2010年启用，是屡创纪录的摩天大楼。"
-   ],
-   "zh-TW": [
-    "哈里發塔",
-    "阿聯 杜拜",
-    "高828公尺，2010年啟用，是屢創紀錄的摩天大樓。"
-   ],
-   "ko": [
-    "부르즈 할리파",
-    "아랍에미리트 두바이",
-    "2010년에 문을 연 높이 828m의 기록적인 초고층 빌딩."
-   ],
-   "ja": [
-    "ブルジュ・ハリファ",
-    "アラブ首長国連邦 ドバイ",
-    "高さ828メートル、2010年開業の記録破りの超高層ビル。"
-   ]
+   "it": {
+    "n": "Burj Khalifa",
+    "w": "Dubai, Emirati Arabi Uniti",
+    "p": [
+     "Con i suoi 828 metri, inaugurato nel 2010, è il grattacielo dei record."
+    ]
+   },
+   "en-US": {
+    "n": "Burj Khalifa",
+    "w": "Dubai, United Arab Emirates",
+    "p": [
+     "At 828 meters, opened in 2010, it is the record-breaking skyscraper."
+    ]
+   },
+   "en-GB": {
+    "n": "Burj Khalifa",
+    "w": "Dubai, United Arab Emirates",
+    "p": [
+     "At 828 metres, opened in 2010, it is the record-breaking skyscraper."
+    ]
+   },
+   "es": {
+    "n": "Burj Khalifa",
+    "w": "Dubái, Emiratos Árabes Unidos",
+    "p": [
+     "Con sus 828 metros, inaugurado en 2010, es el rascacielos de los récords."
+    ]
+   },
+   "fr": {
+    "n": "Burj Khalifa",
+    "w": "Dubaï, Émirats arabes unis",
+    "p": [
+     "Avec ses 828 mètres, inauguré en 2010, c'est le gratte-ciel des records."
+    ]
+   },
+   "de": {
+    "n": "Burj Khalifa",
+    "w": "Dubai, Vereinigte Arabische Emirate",
+    "p": [
+     "828 Meter hoch und 2010 eröffnet: der Wolkenkratzer der Rekorde."
+    ]
+   },
+   "pt": {
+    "n": "Burj Khalifa",
+    "w": "Dubai, Emirados Árabes Unidos",
+    "p": [
+     "Com 828 metros, inaugurado em 2010, é o arranha-céu dos recordes."
+    ]
+   },
+   "pl": {
+    "n": "Burdż Chalifa",
+    "w": "Dubaj, ZEA",
+    "p": [
+     "Ma 828 metrów, otwarto go w 2010 roku: to wieżowiec rekordów."
+    ]
+   },
+   "tr": {
+    "n": "Burç Halife",
+    "w": "Dubai, Birleşik Arap Emirlikleri",
+    "p": [
+     "2010'da açılan 828 metrelik rekorlar gökdeleni."
+    ]
+   },
+   "ru": {
+    "n": "Бурдж-Халифа",
+    "w": "Дубай, ОАЭ",
+    "p": [
+     "Небоскрёб-рекордсмен высотой 828 метров, открытый в 2010 году."
+    ]
+   },
+   "zh-CN": {
+    "n": "哈利法塔",
+    "w": "阿联酋 迪拜",
+    "p": [
+     "高828米，2010年启用，是屡创纪录的摩天大楼。"
+    ]
+   },
+   "zh-TW": {
+    "n": "哈里發塔",
+    "w": "阿聯 杜拜",
+    "p": [
+     "高828公尺，2010年啟用，是屢創紀錄的摩天大樓。"
+    ]
+   },
+   "ko": {
+    "n": "부르즈 할리파",
+    "w": "아랍에미리트 두바이",
+    "p": [
+     "2010년에 문을 연 높이 828m의 기록적인 초고층 빌딩."
+    ]
+   },
+   "ja": {
+    "n": "ブルジュ・ハリファ",
+    "w": "アラブ首長国連邦 ドバイ",
+    "p": [
+     "高さ828メートル、2010年開業の記録破りの超高層ビル。"
+    ]
+   }
   }
  },
  {
   "id": "taj",
+  "paese": "356",
   "lat": 27.1751,
   "lon": 78.0421,
+  "tipo": "chiesa",
+  "disegno": "chiesa",
   "foto": null,
   "testi": {
-   "it": [
-    "Taj Mahal",
-    "Agra, India",
-    "Il mausoleo di marmo bianco che l'imperatore Shah Jahan fece costruire per la moglie."
-   ],
-   "en-US": [
-    "Taj Mahal",
-    "Agra, India",
-    "The white marble mausoleum Emperor Shah Jahan built for his wife."
-   ],
-   "es": [
-    "Taj Mahal",
-    "Agra, India",
-    "El mausoleo de mármol blanco que el emperador Shah Jahan mandó construir para su esposa."
-   ],
-   "fr": [
-    "Taj Mahal",
-    "Agra, Inde",
-    "Le mausolée de marbre blanc que l'empereur Shah Jahan fit bâtir pour son épouse."
-   ],
-   "de": [
-    "Taj Mahal",
-    "Agra, Indien",
-    "Das Mausoleum aus weißem Marmor, das Kaiser Shah Jahan für seine Frau bauen ließ."
-   ],
-   "pt": [
-    "Taj Mahal",
-    "Agra, Índia",
-    "O mausoléu de mármore branco que o imperador Shah Jahan mandou erguer para a esposa."
-   ],
-   "pl": [
-    "Tadź Mahal",
-    "Agra, Indie",
-    "Mauzoleum z białego marmuru, które cesarz Szahdżahan wzniósł dla żony."
-   ],
-   "tr": [
-    "Tac Mahal",
-    "Agra, Hindistan",
-    "İmparator Şah Cihan'ın eşi için yaptırdığı beyaz mermer anıt mezar."
-   ],
-   "ru": [
-    "Тадж-Махал",
-    "Агра, Индия",
-    "Мавзолей из белого мрамора, построенный императором Шах-Джаханом для жены."
-   ],
-   "zh-CN": [
-    "泰姬陵",
-    "印度 阿格拉",
-    "沙贾汗皇帝为妻子建造的白色大理石陵墓。"
-   ],
-   "zh-TW": [
-    "泰姬瑪哈陵",
-    "印度 阿格拉",
-    "沙賈汗皇帝為妻子建造的白色大理石陵墓。"
-   ],
-   "ko": [
-    "타지마할",
-    "인도 아그라",
-    "샤 자한 황제가 아내를 위해 지은 흰 대리석 영묘."
-   ],
-   "ja": [
-    "タージ・マハル",
-    "インド アーグラ",
-    "皇帝シャー・ジャハーンが妃のために建てた白大理石の霊廟。"
-   ]
+   "it": {
+    "n": "Taj Mahal",
+    "w": "Agra, India",
+    "p": [
+     "Il mausoleo di marmo bianco che l'imperatore Shah Jahan fece costruire per la moglie."
+    ]
+   },
+   "en-US": {
+    "n": "Taj Mahal",
+    "w": "Agra, India",
+    "p": [
+     "The white marble mausoleum Emperor Shah Jahan built for his wife."
+    ]
+   },
+   "es": {
+    "n": "Taj Mahal",
+    "w": "Agra, India",
+    "p": [
+     "El mausoleo de mármol blanco que el emperador Shah Jahan mandó construir para su esposa."
+    ]
+   },
+   "fr": {
+    "n": "Taj Mahal",
+    "w": "Agra, Inde",
+    "p": [
+     "Le mausolée de marbre blanc que l'empereur Shah Jahan fit bâtir pour son épouse."
+    ]
+   },
+   "de": {
+    "n": "Taj Mahal",
+    "w": "Agra, Indien",
+    "p": [
+     "Das Mausoleum aus weißem Marmor, das Kaiser Shah Jahan für seine Frau bauen ließ."
+    ]
+   },
+   "pt": {
+    "n": "Taj Mahal",
+    "w": "Agra, Índia",
+    "p": [
+     "O mausoléu de mármore branco que o imperador Shah Jahan mandou erguer para a esposa."
+    ]
+   },
+   "pl": {
+    "n": "Tadź Mahal",
+    "w": "Agra, Indie",
+    "p": [
+     "Mauzoleum z białego marmuru, które cesarz Szahdżahan wzniósł dla żony."
+    ]
+   },
+   "tr": {
+    "n": "Tac Mahal",
+    "w": "Agra, Hindistan",
+    "p": [
+     "İmparator Şah Cihan'ın eşi için yaptırdığı beyaz mermer anıt mezar."
+    ]
+   },
+   "ru": {
+    "n": "Тадж-Махал",
+    "w": "Агра, Индия",
+    "p": [
+     "Мавзолей из белого мрамора, построенный императором Шах-Джаханом для жены."
+    ]
+   },
+   "zh-CN": {
+    "n": "泰姬陵",
+    "w": "印度 阿格拉",
+    "p": [
+     "沙贾汗皇帝为妻子建造的白色大理石陵墓。"
+    ]
+   },
+   "zh-TW": {
+    "n": "泰姬瑪哈陵",
+    "w": "印度 阿格拉",
+    "p": [
+     "沙賈汗皇帝為妻子建造的白色大理石陵墓。"
+    ]
+   },
+   "ko": {
+    "n": "타지마할",
+    "w": "인도 아그라",
+    "p": [
+     "샤 자한 황제가 아내를 위해 지은 흰 대리석 영묘."
+    ]
+   },
+   "ja": {
+    "n": "タージ・マハル",
+    "w": "インド アーグラ",
+    "p": [
+     "皇帝シャー・ジャハーンが妃のために建てた白大理石の霊廟。"
+    ]
+   }
   }
  },
  {
   "id": "guangzhou",
+  "paese": "156",
   "lat": 23.0282,
   "lon": 113.2378,
+  "tipo": "castello",
+  "disegno": "torre",
   "foto": null,
   "testi": {
-   "it": [
-    "Guangzhou Circle",
-    "Canton, Cina",
-    "Un palazzo a forma di anello, finito nel 2013 su progetto dell'italiano Joseph di Pasquale."
-   ],
-   "en-US": [
-    "Guangzhou Circle",
-    "Guangzhou, China",
-    "A ring-shaped building, completed in 2013 to a design by Italian architect Joseph di Pasquale."
-   ],
-   "es": [
-    "Guangzhou Circle",
-    "Cantón, China",
-    "Un edificio en forma de anillo, terminado en 2013 según el diseño del italiano Joseph di Pasquale."
-   ],
-   "fr": [
-    "Guangzhou Circle",
-    "Canton, Chine",
-    "Un immeuble en forme d'anneau, achevé en 2013 sur un projet de l'Italien Joseph di Pasquale."
-   ],
-   "de": [
-    "Guangzhou Circle",
-    "Guangzhou, China",
-    "Ein ringförmiges Gebäude, 2013 nach Plänen des Italieners Joseph di Pasquale fertiggestellt."
-   ],
-   "pt": [
-    "Guangzhou Circle",
-    "Cantão, China",
-    "Um edifício em forma de anel, concluído em 2013 com projeto do italiano Joseph di Pasquale."
-   ],
-   "pl": [
-    "Guangzhou Circle",
-    "Kanton, Chiny",
-    "Budynek w kształcie pierścienia, ukończony w 2013 roku według projektu Włocha Josepha di Pasquale."
-   ],
-   "tr": [
-    "Guangzhou Circle",
-    "Guangzhou, Çin",
-    "İtalyan Joseph di Pasquale'nin tasarladığı, 2013'te tamamlanan halka biçimli bina."
-   ],
-   "ru": [
-    "Guangzhou Circle",
-    "Гуанчжоу, Китай",
-    "Здание в форме кольца, построенное в 2013 году по проекту итальянца Джозефа ди Паскуале."
-   ],
-   "zh-CN": [
-    "广州圆大厦",
-    "中国 广州",
-    "圆环形大楼，2013年建成，由意大利建筑师约瑟夫·迪帕斯夸莱设计。"
-   ],
-   "zh-TW": [
-    "廣州圓大廈",
-    "中國 廣州",
-    "圓環形大樓，2013年落成，由義大利建築師約瑟夫·迪帕斯夸萊設計。"
-   ],
-   "ko": [
-    "광저우 원형 빌딩",
-    "중국 광저우",
-    "이탈리아 건축가 조셉 디 파스콸레가 설계해 2013년에 완공한 고리 모양 건물."
-   ],
-   "ja": [
-    "広州サークル",
-    "中国 広州",
-    "イタリアの建築家ジョゼフ・ディ・パスクアーレの設計で2013年に完成した輪の形のビル。"
-   ]
+   "it": {
+    "n": "Guangzhou Circle",
+    "w": "Canton, Cina",
+    "p": [
+     "Un palazzo a forma di anello, finito nel 2013 su progetto dell'italiano Joseph di Pasquale."
+    ]
+   },
+   "en-US": {
+    "n": "Guangzhou Circle",
+    "w": "Guangzhou, China",
+    "p": [
+     "A ring-shaped building, completed in 2013 to a design by Italian architect Joseph di Pasquale."
+    ]
+   },
+   "es": {
+    "n": "Guangzhou Circle",
+    "w": "Cantón, China",
+    "p": [
+     "Un edificio en forma de anillo, terminado en 2013 según el diseño del italiano Joseph di Pasquale."
+    ]
+   },
+   "fr": {
+    "n": "Guangzhou Circle",
+    "w": "Canton, Chine",
+    "p": [
+     "Un immeuble en forme d'anneau, achevé en 2013 sur un projet de l'Italien Joseph di Pasquale."
+    ]
+   },
+   "de": {
+    "n": "Guangzhou Circle",
+    "w": "Guangzhou, China",
+    "p": [
+     "Ein ringförmiges Gebäude, 2013 nach Plänen des Italieners Joseph di Pasquale fertiggestellt."
+    ]
+   },
+   "pt": {
+    "n": "Guangzhou Circle",
+    "w": "Cantão, China",
+    "p": [
+     "Um edifício em forma de anel, concluído em 2013 com projeto do italiano Joseph di Pasquale."
+    ]
+   },
+   "pl": {
+    "n": "Guangzhou Circle",
+    "w": "Kanton, Chiny",
+    "p": [
+     "Budynek w kształcie pierścienia, ukończony w 2013 roku według projektu Włocha Josepha di Pasquale."
+    ]
+   },
+   "tr": {
+    "n": "Guangzhou Circle",
+    "w": "Guangzhou, Çin",
+    "p": [
+     "İtalyan Joseph di Pasquale'nin tasarladığı, 2013'te tamamlanan halka biçimli bina."
+    ]
+   },
+   "ru": {
+    "n": "Guangzhou Circle",
+    "w": "Гуанчжоу, Китай",
+    "p": [
+     "Здание в форме кольца, построенное в 2013 году по проекту итальянца Джозефа ди Паскуале."
+    ]
+   },
+   "zh-CN": {
+    "n": "广州圆大厦",
+    "w": "中国 广州",
+    "p": [
+     "圆环形大楼，2013年建成，由意大利建筑师约瑟夫·迪帕斯夸莱设计。"
+    ]
+   },
+   "zh-TW": {
+    "n": "廣州圓大廈",
+    "w": "中國 廣州",
+    "p": [
+     "圓環形大樓，2013年落成，由義大利建築師約瑟夫·迪帕斯夸萊設計。"
+    ]
+   },
+   "ko": {
+    "n": "광저우 원형 빌딩",
+    "w": "중국 광저우",
+    "p": [
+     "이탈리아 건축가 조셉 디 파스콸레가 설계해 2013년에 완공한 고리 모양 건물."
+    ]
+   },
+   "ja": {
+    "n": "広州サークル",
+    "w": "中国 広州",
+    "p": [
+     "イタリアの建築家ジョゼフ・ディ・パスクアーレの設計で2013年に完成した輪の形のビル。"
+    ]
+   }
   }
  },
  {
   "id": "liberta",
+  "paese": "840",
   "lat": 40.6892,
   "lon": -74.0445,
+  "tipo": "museo",
+  "disegno": "statua",
   "foto": null,
   "testi": {
-   "it": [
-    "Statua della Libertà",
-    "New York, Stati Uniti",
-    "Dono della Francia, accoglie chi arriva nel porto di New York dal 1886."
-   ],
-   "en-US": [
-    "Statue of Liberty",
-    "New York, United States",
-    "A gift from France, greeting arrivals in New York harbor since 1886."
-   ],
-   "en-GB": [
-    "Statue of Liberty",
-    "New York, United States",
-    "A gift from France, greeting arrivals in New York harbour since 1886."
-   ],
-   "es": [
-    "Estatua de la Libertad",
-    "Nueva York, Estados Unidos",
-    "Regalo de Francia, recibe a quienes llegan al puerto de Nueva York desde 1886."
-   ],
-   "fr": [
-    "Statue de la Liberté",
-    "New York, États-Unis",
-    "Offerte par la France, elle accueille depuis 1886 ceux qui arrivent dans le port de New York."
-   ],
-   "de": [
-    "Freiheitsstatue",
-    "New York, USA",
-    "Ein Geschenk Frankreichs, das seit 1886 Ankommende im Hafen von New York begrüßt."
-   ],
-   "pt": [
-    "Estátua da Liberdade",
-    "Nova York, Estados Unidos",
-    "Presente da França, recebe desde 1886 quem chega ao porto de Nova York."
-   ],
-   "pl": [
-    "Statua Wolności",
-    "Nowy Jork, USA",
-    "Dar od Francji, od 1886 roku wita przybywających do portu w Nowym Jorku."
-   ],
-   "tr": [
-    "Özgürlük Heykeli",
-    "New York, ABD",
-    "Fransa'nın armağanı, 1886'dan beri New York limanına gelenleri karşılıyor."
-   ],
-   "ru": [
-    "Статуя Свободы",
-    "Нью-Йорк, США",
-    "Подарок Франции, с 1886 года встречающий прибывающих в гавань Нью-Йорка."
-   ],
-   "zh-CN": [
-    "自由女神像",
-    "美国 纽约",
-    "法国赠送的礼物，自1886年起迎接抵达纽约港的人们。"
-   ],
-   "zh-TW": [
-    "自由女神像",
-    "美國 紐約",
-    "法國贈送的禮物，自1886年起迎接抵達紐約港的人們。"
-   ],
-   "ko": [
-    "자유의 여신상",
-    "미국 뉴욕",
-    "프랑스가 선물한 상으로, 1886년부터 뉴욕 항에 들어오는 이들을 맞이한다."
-   ],
-   "ja": [
-    "自由の女神",
-    "アメリカ ニューヨーク",
-    "フランスからの贈り物。1886年からニューヨーク港を訪れる人を迎えている。"
-   ]
+   "it": {
+    "n": "Statua della Libertà",
+    "w": "New York, Stati Uniti",
+    "p": [
+     "Dono della Francia, accoglie chi arriva nel porto di New York dal 1886."
+    ]
+   },
+   "en-US": {
+    "n": "Statue of Liberty",
+    "w": "New York, United States",
+    "p": [
+     "A gift from France, greeting arrivals in New York harbor since 1886."
+    ]
+   },
+   "en-GB": {
+    "n": "Statue of Liberty",
+    "w": "New York, United States",
+    "p": [
+     "A gift from France, greeting arrivals in New York harbour since 1886."
+    ]
+   },
+   "es": {
+    "n": "Estatua de la Libertad",
+    "w": "Nueva York, Estados Unidos",
+    "p": [
+     "Regalo de Francia, recibe a quienes llegan al puerto de Nueva York desde 1886."
+    ]
+   },
+   "fr": {
+    "n": "Statue de la Liberté",
+    "w": "New York, États-Unis",
+    "p": [
+     "Offerte par la France, elle accueille depuis 1886 ceux qui arrivent dans le port de New York."
+    ]
+   },
+   "de": {
+    "n": "Freiheitsstatue",
+    "w": "New York, USA",
+    "p": [
+     "Ein Geschenk Frankreichs, das seit 1886 Ankommende im Hafen von New York begrüßt."
+    ]
+   },
+   "pt": {
+    "n": "Estátua da Liberdade",
+    "w": "Nova York, Estados Unidos",
+    "p": [
+     "Presente da França, recebe desde 1886 quem chega ao porto de Nova York."
+    ]
+   },
+   "pl": {
+    "n": "Statua Wolności",
+    "w": "Nowy Jork, USA",
+    "p": [
+     "Dar od Francji, od 1886 roku wita przybywających do portu w Nowym Jorku."
+    ]
+   },
+   "tr": {
+    "n": "Özgürlük Heykeli",
+    "w": "New York, ABD",
+    "p": [
+     "Fransa'nın armağanı, 1886'dan beri New York limanına gelenleri karşılıyor."
+    ]
+   },
+   "ru": {
+    "n": "Статуя Свободы",
+    "w": "Нью-Йорк, США",
+    "p": [
+     "Подарок Франции, с 1886 года встречающий прибывающих в гавань Нью-Йорка."
+    ]
+   },
+   "zh-CN": {
+    "n": "自由女神像",
+    "w": "美国 纽约",
+    "p": [
+     "法国赠送的礼物，自1886年起迎接抵达纽约港的人们。"
+    ]
+   },
+   "zh-TW": {
+    "n": "自由女神像",
+    "w": "美國 紐約",
+    "p": [
+     "法國贈送的禮物，自1886年起迎接抵達紐約港的人們。"
+    ]
+   },
+   "ko": {
+    "n": "자유의 여신상",
+    "w": "미국 뉴욕",
+    "p": [
+     "프랑스가 선물한 상으로, 1886년부터 뉴욕 항에 들어오는 이들을 맞이한다."
+    ]
+   },
+   "ja": {
+    "n": "自由の女神",
+    "w": "アメリカ ニューヨーク",
+    "p": [
+     "フランスからの贈り物。1886年からニューヨーク港を訪れる人を迎えている。"
+    ]
+   }
   }
  },
  {
   "id": "machu",
+  "paese": "604",
   "lat": -13.1631,
   "lon": -72.545,
+  "tipo": "rovine",
+  "disegno": "rovine",
   "foto": null,
   "testi": {
-   "it": [
-    "Machu Picchu",
-    "Cusco, Perù",
-    "La città inca del XV secolo, nascosta tra le montagne a circa 2.400 metri."
-   ],
-   "en-US": [
-    "Machu Picchu",
-    "Cusco, Peru",
-    "The fifteenth-century Inca city hidden in the mountains at about 2,400 meters."
-   ],
-   "en-GB": [
-    "Machu Picchu",
-    "Cusco, Peru",
-    "The fifteenth-century Inca city hidden in the mountains at about 2,400 metres."
-   ],
-   "es": [
-    "Machu Picchu",
-    "Cusco, Perú",
-    "La ciudad inca del siglo XV, escondida entre montañas a unos 2400 metros."
-   ],
-   "fr": [
-    "Machu Picchu",
-    "Cusco, Pérou",
-    "La cité inca du XVe siècle, cachée dans les montagnes à environ 2 400 mètres."
-   ],
-   "de": [
-    "Machu Picchu",
-    "Cusco, Peru",
-    "Die Inkastadt aus dem 15. Jahrhundert, verborgen in den Bergen auf rund 2400 Metern."
-   ],
-   "pt": [
-    "Machu Picchu",
-    "Cusco, Peru",
-    "A cidade inca do século XV, escondida nas montanhas a cerca de 2.400 metros."
-   ],
-   "pl": [
-    "Machu Picchu",
-    "Cuzco, Peru",
-    "Inkaskie miasto z XV wieku, ukryte w górach na wysokości około 2400 metrów."
-   ],
-   "tr": [
-    "Machu Picchu",
-    "Cusco, Peru",
-    "Dağların arasında, yaklaşık 2.400 metrede saklı 15. yüzyıl İnka kenti."
-   ],
-   "ru": [
-    "Мачу-Пикчу",
-    "Куско, Перу",
-    "Город инков XV века, скрытый в горах на высоте около 2400 метров."
-   ],
-   "zh-CN": [
-    "马丘比丘",
-    "秘鲁 库斯科",
-    "十五世纪的印加城市，隐藏在海拔约2400米的群山之中。"
-   ],
-   "zh-TW": [
-    "馬丘比丘",
-    "秘魯 庫斯科",
-    "十五世紀的印加城市，隱藏在海拔約2400公尺的群山之中。"
-   ],
-   "ko": [
-    "마추픽추",
-    "페루 쿠스코",
-    "해발 약 2,400m의 산속에 숨은 15세기 잉카 도시."
-   ],
-   "ja": [
-    "マチュ・ピチュ",
-    "ペルー クスコ",
-    "標高約2400メートルの山中に隠れた15世紀のインカの都市。"
-   ]
+   "it": {
+    "n": "Machu Picchu",
+    "w": "Cusco, Perù",
+    "p": [
+     "La città inca del XV secolo, nascosta tra le montagne a circa 2.400 metri."
+    ]
+   },
+   "en-US": {
+    "n": "Machu Picchu",
+    "w": "Cusco, Peru",
+    "p": [
+     "The fifteenth-century Inca city hidden in the mountains at about 2,400 meters."
+    ]
+   },
+   "en-GB": {
+    "n": "Machu Picchu",
+    "w": "Cusco, Peru",
+    "p": [
+     "The fifteenth-century Inca city hidden in the mountains at about 2,400 metres."
+    ]
+   },
+   "es": {
+    "n": "Machu Picchu",
+    "w": "Cusco, Perú",
+    "p": [
+     "La ciudad inca del siglo XV, escondida entre montañas a unos 2400 metros."
+    ]
+   },
+   "fr": {
+    "n": "Machu Picchu",
+    "w": "Cusco, Pérou",
+    "p": [
+     "La cité inca du XVe siècle, cachée dans les montagnes à environ 2 400 mètres."
+    ]
+   },
+   "de": {
+    "n": "Machu Picchu",
+    "w": "Cusco, Peru",
+    "p": [
+     "Die Inkastadt aus dem 15. Jahrhundert, verborgen in den Bergen auf rund 2400 Metern."
+    ]
+   },
+   "pt": {
+    "n": "Machu Picchu",
+    "w": "Cusco, Peru",
+    "p": [
+     "A cidade inca do século XV, escondida nas montanhas a cerca de 2.400 metros."
+    ]
+   },
+   "pl": {
+    "n": "Machu Picchu",
+    "w": "Cuzco, Peru",
+    "p": [
+     "Inkaskie miasto z XV wieku, ukryte w górach na wysokości około 2400 metrów."
+    ]
+   },
+   "tr": {
+    "n": "Machu Picchu",
+    "w": "Cusco, Peru",
+    "p": [
+     "Dağların arasında, yaklaşık 2.400 metrede saklı 15. yüzyıl İnka kenti."
+    ]
+   },
+   "ru": {
+    "n": "Мачу-Пикчу",
+    "w": "Куско, Перу",
+    "p": [
+     "Город инков XV века, скрытый в горах на высоте около 2400 метров."
+    ]
+   },
+   "zh-CN": {
+    "n": "马丘比丘",
+    "w": "秘鲁 库斯科",
+    "p": [
+     "十五世纪的印加城市，隐藏在海拔约2400米的群山之中。"
+    ]
+   },
+   "zh-TW": {
+    "n": "馬丘比丘",
+    "w": "秘魯 庫斯科",
+    "p": [
+     "十五世紀的印加城市，隱藏在海拔約2400公尺的群山之中。"
+    ]
+   },
+   "ko": {
+    "n": "마추픽추",
+    "w": "페루 쿠스코",
+    "p": [
+     "해발 약 2,400m의 산속에 숨은 15세기 잉카 도시."
+    ]
+   },
+   "ja": {
+    "n": "マチュ・ピチュ",
+    "w": "ペルー クスコ",
+    "p": [
+     "標高約2400メートルの山中に隠れた15世紀のインカの都市。"
+    ]
+   }
   }
  }
 ]

@@ -93,5 +93,18 @@ window.TFS_I18N.strings["es-419"] = {
   "info.report": "¿Un problema que reportar o una idea que proponer? Se escribe aquí.",
   "report.lead": "Aquí puedes reportar un problema o un error, o proponer cómo mejorar el sitio o alguna de sus secciones. Cada mensaje se tomará en cuenta lo antes posible.",
   "save.fail": "No se pudo guardar: los cambios solo se conservan mientras la página esté abierta. Descarga una copia en tu dispositivo.",
-  "info.saveWarn": "Aparece solo cuando el navegador no logra guardar."
+  "info.saveWarn": "Aparece solo cuando el navegador no logra guardar.",
+  "tp.drag": "Arrastra para girar el mundo, usa la rueda para acercarte, haz clic en un país",
+  "tp.close": "Cerrar",
+  "tp.when": "Cuándo",
+  "tp.see": "No te lo pierdas",
+  "tp.time": "Tiempo de visita",
+  "tp.none": "Los lugares de este país llegarán más adelante.",
+  "tp.type.tutti": "Todos",
+  "tp.type.rovine": "Sitios antiguos",
+  "tp.type.chiesa": "Iglesias",
+  "tp.type.museo": "Museos",
+  "tp.type.castello": "Castillos y torres",
+  "tp.type.natura": "Naturaleza",
+  "tp.type.borgo": "Pueblitos"
 };

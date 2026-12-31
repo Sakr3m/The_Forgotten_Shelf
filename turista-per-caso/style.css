@@ -27,19 +27,16 @@
 .tp__canvas.is-dragging { cursor: grabbing; }
 .tp__help { position: absolute; left: 0; right: 0; top: calc(920 * var(--v)); margin: 0; text-align: center; font-style: italic; font-size: calc(20 * var(--v)); line-height: calc(30 * var(--v)); color: var(--t-dim); }
 
-/* i puntini: un tondino pieno dentro un'area comoda da prendere */
-.tp__dots { position: absolute; inset: 0; pointer-events: none; }
-.tp__dot { position: absolute; width: calc(30 * var(--v)); height: calc(30 * var(--v)); margin: calc(-15 * var(--v)) 0 0 calc(-15 * var(--v)); padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; pointer-events: auto; }
-.tp__dot[hidden] { display: none; }
-.tp__dot::before { content: ""; position: absolute; inset: calc(10 * var(--v)); border-radius: 50%; background: var(--t-bright); box-shadow: 0 0 calc(10 * var(--v)) 2px rgba(var(--t-glow-rgb), 0.8); transition: inset 0.25s ease; }
-.tp__dot:hover::before, .tp__dot:focus-visible::before, .tp__dot.is-on::before { inset: calc(5 * var(--v)); }
+/* il nome del paese sotto il mouse */
+.tp__label { position: absolute; z-index: 1; transform: translate(-50%, calc(-100% - 15px)); padding: calc(5 * var(--v)) calc(15 * var(--v)); border: 2px solid var(--t-main); background: #0d0c10; white-space: nowrap; font-size: calc(20 * var(--v)); line-height: calc(25 * var(--v)); color: var(--t-bright); pointer-events: none; }
+.tp__label[hidden] { display: none; }
 
-/* la scheda: grandezza fissa, uguale in tutte le lingue */
-.tp__card { position: absolute; z-index: 3; box-sizing: border-box; width: calc(400 * var(--v)); height: calc(450 * var(--v)); padding: calc(15 * var(--v)); border: 2px solid var(--t-main); background: #0d0c10; box-shadow: 0 0 calc(30 * var(--v)) rgba(var(--t-glow-rgb), 0.25); text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
-.tp__card[hidden] { display: none; }
-.tp__card.is-on { opacity: 1; pointer-events: auto; }
-.tp__photo { display: flex; align-items: center; justify-content: center; height: calc(250 * var(--v)); border: 2px solid rgba(var(--t-main-rgb), 0.55); box-sizing: border-box; background: center / cover no-repeat; font-style: italic; font-size: calc(20 * var(--v)); color: var(--t-dim); }
-.tp__photo.has-photo span { display: none; }
-.tp__name { margin: calc(15 * var(--v)) 0 0; font-size: calc(30 * var(--v)); line-height: calc(35 * var(--v)); color: var(--t-bright); }
-.tp__where { margin: calc(5 * var(--v)) 0 0; font-style: italic; font-size: calc(20 * var(--v)); line-height: calc(25 * var(--v)); color: var(--t-dim); }
-.tp__text { margin: calc(10 * var(--v)) 0 0; font-size: calc(20 * var(--v)); line-height: calc(25 * var(--v)); color: var(--t-text); }
+/* la finestra del paese (le parti comuni stanno in paese.css) */
+.tp__ui.has-country .tp__help, .tp__ui.has-country .tp__globe { visibility: hidden; }
+.tp.is-entered .tp-country { pointer-events: auto; }
+.tp-country { --u: var(--v); left: 50%; top: calc(50 * var(--v)); width: calc(1100 * var(--v)); height: calc(900 * var(--v)); transform: translateX(-50%); }
+.tp-country__name { left: calc(30 * var(--v)); top: calc(20 * var(--v)); }
+.tp-country__x { right: calc(20 * var(--v)); top: calc(20 * var(--v)); }
+.tp-filters { position: absolute; left: calc(30 * var(--v)); top: calc(110 * var(--v)); display: flex; flex-direction: column; align-items: flex-start; gap: calc(15 * var(--v)); }
+.tp-map { left: calc(240 * var(--v)); top: calc(90 * var(--v)); width: calc(840 * var(--v)); height: calc(790 * var(--v)); }
+.tp-sheet { right: calc(20 * var(--v)); top: calc(90 * var(--v)); width: calc(600 * var(--v)); height: calc(790 * var(--v)); }

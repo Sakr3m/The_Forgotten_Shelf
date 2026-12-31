@@ -26,7 +26,8 @@
   <link rel="stylesheet" href="../css/music.css?v=20261231alto">
   <link rel="stylesheet" href="../css/timeline.css?v=20261231alto">
   <link rel="stylesheet" href="../css/steam.css?v=20261231alto">
-  <link rel="stylesheet" href="style.css?v=20261231firma">
+  <link rel="stylesheet" href="paese.css?v=20261231paesi2">
+  <link rel="stylesheet" href="style.css?v=20261231paesi2">
   <script>
     window.TFS_DESKTOP = true; // per ora solo computer (js/device.js)
   </script>
@@ -47,17 +48,9 @@
       <h1 class="tp__title" id="page-title" data-i18n="menu.tourist">Accidental Tourist</h1>
       <div class="tp__globe" id="tp-globe">
         <canvas class="tp__canvas" id="tp-canvas" role="img" data-i18n-label="menu.tourist"></canvas>
-        <div class="tp__dots" id="tp-dots"></div>
+        <span class="tp__label" id="tp-label" hidden></span>
       </div>
-      <p class="tp__help" data-i18n="tp.drag">Drag to spin the world, scroll to zoom in</p>
-
-      <!-- Scheda del luogo sotto il mouse (la riempie script.js con i dati di luoghi.json) -->
-      <article class="tp__card" id="tp-card" hidden>
-        <div class="tp__photo" id="tp-photo"><span data-i18n="tp.soon">Photo coming soon</span></div>
-        <h2 class="tp__name" id="tp-name"></h2>
-        <p class="tp__where" id="tp-where"></p>
-        <p class="tp__text" id="tp-text"></p>
-      </article>
+      <p class="tp__help" data-i18n="tp.drag">Drag to spin the world, scroll to zoom, click a country</p>
     </div>
   </main>
 
@@ -79,7 +72,10 @@
   <script src="lib/d3-geo.min.js"></script>
   <script src="lib/topojson-client.min.js"></script>
   <script src="intro.js?v=20261231firma"></script>
-  <script src="script.js?v=20261231alto"></script>
+  <script src="disegni.js?v=20261231paesi2"></script>
+  <script src="paese.js?v=20261231paesi2"></script>
+  <script src="globo.js?v=20261231paesi2"></script>
+  <script src="script.js?v=20261231paesi2"></script>
 <script src="../js/icon-fit.js?v=20261231alto" data-fit=".round-link, #tv-side, #ag-side, #bk-side, #im-side, #cm-side, #tv-quiet, #bk-quiet, #bk-quotes, #bk-views .bk__pal, #ag-export, #ag-import, #im-png, #im-save, #im-open, .cm__pal[data-act='png'], .cm__pal[data-act='save'], .cm__pal[data-act='open']"></script>
 </body>
 </html>

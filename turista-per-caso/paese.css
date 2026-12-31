@@ -1,0 +1,34 @@
+/* Turista per caso: la finestra del paese, parti comuni a computer e verticale. --u è il "pixel" della versione
+   (la mettono style.css e phone.css, che danno anche posti e grandezze dei riquadri). */
+
+.tp-country { position: absolute; z-index: 2; box-sizing: border-box; border: 2px solid var(--t-main); background: #0b0a0e; cursor: default; }
+.tp-country[hidden], .tp-filters[hidden], .tp-country__none[hidden], .tp-tip[hidden], .tp-sheet[hidden], .tp-pin[hidden] { display: none; }
+.tp-country__name { position: absolute; margin: 0; font-size: calc(40 * var(--u)); line-height: calc(50 * var(--u)); letter-spacing: 0.1em; text-transform: uppercase; color: var(--t-bright); }
+.tp-x { position: absolute; z-index: 2; width: calc(50 * var(--u)); height: calc(50 * var(--u)); padding: 0; display: flex; align-items: center; justify-content: center; border: 2px solid var(--t-main); border-radius: 50%; background: #000; color: var(--t-bright); cursor: pointer; }
+.tp-x svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2.5; }
+.tp-filter { display: flex; align-items: center; gap: calc(15 * var(--u)); padding: 0; border: 0; background: none; font-family: inherit; font-weight: 700; font-size: calc(20 * var(--u)); line-height: calc(25 * var(--u)); color: var(--t-text); cursor: pointer; opacity: 0.5; }
+.tp-filter i { display: flex; align-items: center; justify-content: center; width: calc(50 * var(--u)); height: calc(50 * var(--u)); box-sizing: border-box; border: 2px solid var(--t-main); border-radius: 50%; }
+.tp-filter svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.tp-filter:hover, .tp-filter[aria-pressed="true"] { opacity: 1; }
+.tp-filter[aria-pressed="true"] i { box-shadow: 0 0 calc(15 * var(--u)) rgba(var(--t-glow-rgb), 0.8); }
+.tp-map { position: absolute; overflow: hidden; }
+.tp-map canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.tp-map__dots { position: absolute; inset: 0; pointer-events: none; }
+.tp-pin { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+.tp-pin::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--t-bright); box-shadow: 0 0 10px 2px rgba(var(--t-glow-rgb), 0.8); }
+.tp-pin:hover::before, .tp-pin:focus-visible::before { inset: 0; }
+.tp-country__none { position: absolute; left: 0; right: 0; bottom: calc(20 * var(--u)); margin: 0; text-align: center; font-style: italic; font-size: calc(20 * var(--u)); line-height: calc(30 * var(--u)); color: var(--t-dim); }
+.tp-art { fill: none; stroke: var(--t-bright); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tp-tip { position: absolute; z-index: 3; box-sizing: border-box; width: calc(200 * var(--u)); padding: calc(10 * var(--u)); border: 2px solid var(--t-main); background: #0d0c10; text-align: center; font-size: calc(20 * var(--u)); line-height: calc(25 * var(--u)); color: var(--t-bright); pointer-events: none; }
+.tp-tip svg { display: block; width: 100%; height: calc(110 * var(--u)); margin-bottom: calc(5 * var(--u)); }
+.tp-sheet { position: absolute; z-index: 4; box-sizing: border-box; display: flex; flex-direction: column; padding: calc(20 * var(--u)); border: 2px solid var(--t-main); background: #0d0c10; text-align: center; }
+.tp-sheet > .tp-x { right: calc(30 * var(--u)); top: calc(30 * var(--u)); }
+.tp-sheet__art { flex: none; height: calc(220 * var(--u)); box-sizing: border-box; border: 2px solid rgba(var(--t-main-rgb), 0.55); background: center / cover no-repeat; }
+.tp-sheet__art svg { display: block; width: 100%; height: 100%; }
+.tp-sheet h3 { margin: calc(15 * var(--u)) 0 0; font-size: calc(30 * var(--u)); line-height: calc(35 * var(--u)); color: var(--t-bright); }
+.tp-sheet__where { margin: calc(5 * var(--u)) 0 0; font-style: italic; font-size: calc(20 * var(--u)); line-height: calc(25 * var(--u)); color: var(--t-dim); }
+.tp-sheet__text { flex: 1; min-height: 0; overflow-y: auto; margin-top: calc(15 * var(--u)); padding-right: calc(15 * var(--u)); text-align: left; font-size: calc(20 * var(--u)); line-height: calc(30 * var(--u)); color: var(--t-text); scrollbar-width: thin; scrollbar-color: rgba(var(--t-main-rgb), 0.5) transparent; }
+.tp-sheet__text p { margin: 0 0 calc(15 * var(--u)); }
+.tp-sheet dl { margin: 0; }
+.tp-sheet dt { margin-top: calc(10 * var(--u)); letter-spacing: 0.1em; text-transform: uppercase; color: var(--t-dim); }
+.tp-sheet dd { margin: 0; }
