@@ -358,7 +358,7 @@
   }
 
   function generate(change) {
-    confirmLoss(function () {
+    confirmLoss(function () { M.busy(function () {
       Object.assign(opts, change || {}, waiting());
       opts.next = "";
       // la mappa di prima si può sempre recuperare con "Annulla"
@@ -369,7 +369,7 @@
       setWorld(M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content, opts.gen));
       sync();
       if (M.light) measure(started);
-    });
+    }); });
   }
 
   // Un telefono o un tablet che fa fatica viene avvisato (una volta per visita): se ha poca memoria o pochi
@@ -389,7 +389,7 @@
 
   // La stessa mappa (stesso seme) con altre regole, oppure quella descritta da un codice
   function regenerate(seed, change, done) {
-    confirmLoss(function () {
+    confirmLoss(function () { M.busy(function () {
       Object.keys(change || {}).forEach(function (k) { opts[k] = change[k]; });
       drop(Object.keys(change || {}));
       toTop();
@@ -399,7 +399,7 @@
       sync();
       save();
       if (done) done();
-    });
+    }); });
   }
   M.rulesApi = {
     seed: function () { return world && world.seed; },
@@ -857,7 +857,7 @@
     f.text().then(function (text) {
       var d = JSON.parse(text), w = unpack(d);
       // se ci sono ritocchi a mano si chiede prima: il file sostituisce la mappa
-      confirmLoss(function () {
+      confirmLoss(function () { M.busy(function () {
         toTop();
         remember({ world: world, edited: edited });
         edited = true;
@@ -866,7 +866,7 @@
         drop(["style", "art"]);
         setWorld(w);
         sync();
-      });
+      }); });
     }).catch(function () {
       note.classList.add("is-alert"); // l'avviso sta fermo, senza alternarsi
       note.textContent = t("mg.badFile");
@@ -1473,6 +1473,7 @@
     // Prima finiscono le due dissolvenze (intro che esce, pagina che entra): generare la mappa blocca il disegno per un attimo.
     // Poi la si prepara e il riquadro compare quando è già disegnata (style.css).
     var shown = new Promise(function (done) { window.setTimeout(done, 2 * (parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue("--fade-ms")) || 0)); });
+    M.loading(true); // la rosa dei venti gira finché la mappa non è pronta
     Promise.all([load(), shown]).then(function () {
       if (!world) world = M.generate(Math.floor(Math.random() * 2147483647), opts.shape, opts.type, opts.content, opts.gen);
       opts.tool = "move";
@@ -1480,7 +1481,7 @@
       sync();
       // due fotogrammi: al primo la mappa si disegna, al secondo è sullo schermo
       window.requestAnimationFrame(function () {
-        window.requestAnimationFrame(function () { frame.classList.add("is-ready"); });
+        window.requestAnimationFrame(function () { frame.classList.add("is-ready"); M.loading(false); });
       });
     });
   });

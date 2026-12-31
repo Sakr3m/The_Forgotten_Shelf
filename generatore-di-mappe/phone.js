@@ -49,23 +49,4 @@
     var open = !rules.hidden ? rules : !image.hidden ? image : null;
     if (open) sheet.scrollTo({ top: sheet.scrollTop + open.getBoundingClientRect().top - sheet.getBoundingClientRect().top - 10, behavior: "smooth" });
   });
-  // Rifare la mappa sul telefono richiede un attimo: prima si vede che sta lavorando, poi si esegue il clic
-  var replay = false;
-  window.addEventListener("click", function (e) {
-    var btn = e.target.closest && e.target.closest("#mg-generate");
-    if (!btn || replay) return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (page.classList.contains("is-working")) return;
-    page.classList.add("is-working");
-    requestAnimationFrame(function () {
-      setTimeout(function () {
-        replay = true;
-        try { btn.click(); } finally {
-          replay = false;
-          requestAnimationFrame(function () { page.classList.remove("is-working"); });
-        }
-      }, 30);
-    });
-  }, true);
 })();

@@ -187,6 +187,13 @@ html:not(.fonts-loading) .mg__r .mg__l {
   box-shadow: 0 0 calc(40 * var(--v)) rgba(var(--t-glow-rgb), 0.14);
   opacity: 0; /* finché la mappa non è pronta */
 }
+/* mentre la mappa si prepara (loading.js): la mappa si scurisce e al centro gira la rosa dei venti */
+.mg__loading { position: absolute; left: 50%; top: 50%; z-index: 8; width: calc(50 * var(--v)); height: calc(50 * var(--v)); margin: calc(-25 * var(--v)) 0 0 calc(-25 * var(--v)); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; }
+.mg__stage.is-loading .mg__loading { opacity: 1; visibility: visible; }
+.mg__stage.is-loading .mg__frame { filter: brightness(0.5); }
+.mg__loading span { display: block; will-change: transform; animation: mg-rose 2s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
+.mg__loading svg { display: block; width: calc(50 * var(--v)); height: calc(50 * var(--v)); fill: none; stroke: var(--t-bright); stroke-width: 1.5; stroke-linejoin: round; }
+@keyframes mg-rose { to { transform: rotate(360deg); } }
 .mg__frame.is-ready { opacity: 1; transition: opacity var(--fade-ms, 1000ms) ease; }
 
 .mg__canvas {
