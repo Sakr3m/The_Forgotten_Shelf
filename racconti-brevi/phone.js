@@ -318,6 +318,32 @@
   var menu = el("nav", { "class": "ph-keep ph-sheet", id: "ph-menu" }, root);
   var textSheet = el("div", { "class": "ph-keep ph-sheet", id: "ph-text" }, root);
 
+  /* finestre sopra la pagina: si aprono e si chiudono col pulsante del sito (nascosto al telefono); qui si aggiunge la X.
+     La chiude anche il tasto "indietro" del telefono */
+  var WINDOWS = { "report-button": ".rp", "steam": ".st" };
+  var openButton = null;
+  function openWindow(source, selector) {
+    sheet(null);
+    source.click();
+    var win = document.querySelector("body > " + selector);
+    if (!win) return;
+    if (!win.querySelector(".ph-x")) {
+      var x = el("button", { type: "button", "class": "ph-x" }, win);
+      x.innerHTML = icon("M6 6l12 12M18 6L6 18");
+      named(x, "tl.close");
+      x.addEventListener("click", function () { window.history.back(); });
+    }
+    if (document.activeElement) document.activeElement.blur(); // niente tastiera che salta su da sola
+    openButton = source;
+    window.history.pushState({ phWindow: 1 }, "");
+  }
+  window.addEventListener("popstate", function () {
+    if (!openButton) return;
+    var b = openButton;
+    openButton = null;
+    b.click();
+  });
+
   // I pallini del sito, senza Informazioni (in verticale non c'è). Spenti e barrati quelli che al telefono non hanno ancora la loro versione
   [
     ["home-link", "rb.home"], ["sections", "sections.label"], ["social", "Social"], ["coffee", "coffee.label"],
@@ -325,9 +351,16 @@
   ].forEach(function (p) {
     var source = document.getElementById(p[0]);
     if (!source) return;
-    var on = p[0] === "coffee" && cfg.links.coffee;
-    var item = el(on ? "a" : "span", { "class": "ph-item" + (on ? "" : " is-off") }, menu);
-    if (on) { item.href = cfg.links.coffee; item.target = "_blank"; item.rel = "noopener"; }
+    var link = p[0] === "coffee" && cfg.links.coffee;
+    // Segnala e Steam aprono la finestra del sito (js/report.js, js/steam.js), rivista per il telefono in phone.css
+    var opens = !!WINDOWS[p[0]] && !source.classList.contains("is-disabled");
+    var on = link || opens;
+    var item = el(link ? "a" : opens ? "button" : "span", { "class": "ph-item" + (on ? "" : " is-off") }, menu);
+    if (link) { item.href = cfg.links.coffee; item.target = "_blank"; item.rel = "noopener"; }
+    if (opens) {
+      item.type = "button";
+      item.addEventListener("click", function () { openWindow(source, WINDOWS[p[0]]); });
+    }
     var round = el("span", { "class": "ph-pal" }, item);
     var svg = source.querySelector("svg");
     if (svg) round.appendChild(svg.cloneNode(true));
