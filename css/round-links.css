@@ -66,6 +66,8 @@
   padding: 0;
 }
 
+body > .sections { display: none; } /* prima della prima apertura i cartelli non sono ancora nella finestra */
+
 .sx {
   position: fixed;
   inset: 0;
