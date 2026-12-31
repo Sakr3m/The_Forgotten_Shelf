@@ -309,10 +309,10 @@
   var menu = el("nav", { "class": "ph-keep ph-sheet", id: "ph-menu" }, root);
   var textSheet = el("div", { "class": "ph-keep ph-sheet", id: "ph-text" }, root);
 
-  // Gli stessi pallini del sito. Spenti e barrati quelli che al telefono non hanno ancora la loro versione
+  // I pallini del sito, senza Informazioni e Steam (in verticale non ci sono). Spenti e barrati quelli che al telefono non hanno ancora la loro versione
   [
     ["home-link", "home.label"], ["sections", "sections.label"], ["social", "Social"], ["coffee", "coffee.label"],
-    ["report-button", "rb.report"], ["steam", "Steam"], ["timeline", "Timeline"], ["info", "info.label"]
+    ["report-button", "rb.report"], ["timeline", "Timeline"]
   ].forEach(function (p) {
     var source = document.getElementById(p[0]);
     if (!source) return;

@@ -31,8 +31,6 @@ html.is-phone #ph {
 #ph svg:not([class*="round-link"]) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #ph .round-link__icon--line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #ph .round-link__icon--solid { fill: currentColor; }
-#ph .info__bulb { display: none; }
-#ph .info__dot { fill: currentColor; stroke: none; }
 
 #ph .ph-pal {
   width: 50px; height: 50px; flex: none; display: inline-flex; align-items: center; justify-content: center;
