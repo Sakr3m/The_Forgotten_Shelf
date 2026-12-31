@@ -19,6 +19,7 @@ html.is-phone body #page.ag { --p: 1px; --v: 1px; display: block; position: stat
 
 /* ---------- l'anta: una sola, a tutto schermo ---------- */
 html.is-phone body #page.ag .ag__stage {
+  touch-action: pan-y;
   left: 10px; right: 10px; top: 75px; bottom: 130px; width: auto; max-width: 600px; margin: 0 auto; z-index: 3;
   transform: none; grid-template-columns: minmax(0, 1fr);
 }
@@ -27,19 +28,12 @@ html.is-phone #page.ag .ag__door--center { height: 100%; padding: 10px 10px 15px
 html.is-phone #page.ag .ag__stage[data-aspect="storie"] .ag__door--center { padding: 20px 15px 25px; }
 html.is-phone #page.ag .ag__stage[data-aspect="tfs"] .ag__door--center { padding: 15px 15px 20px; }
 
-/* in alto: l'etichetta del giorno tra i due angoli (a destra le impostazioni, a sinistra le task saltate),
-   sotto il giorno con le frecce ai lati */
+/* in alto: l'etichetta del giorno tra i due angoli (a sinistra le impostazioni, a destra le task saltate),
+   sotto il giorno */
 html.is-phone #page.ag .ag__door--center .ag__lab { line-height: 50px; }
-html.is-phone #page.ag .ag__door--center .ag__hd { position: relative; flex-wrap: nowrap; min-height: 50px; margin-top: 10px; padding: 0 55px; gap: 10px; }
-html.is-phone #page.ag .ag__door .ag__pal { position: absolute; width: 50px; height: 50px; margin: 0; }
-html.is-phone #page.ag .ag__door .ag__pal svg { width: 20px; height: 20px; stroke-width: 2; }
-/* le frecce del giorno sono piccole come il visto dei Racconti brevi (30 px, con il dito ne prendono 50) e stanno
-   sotto il centro dei pallini negli angoli */
-html.is-phone #page.ag .ag__door .ag__hd .ag__pal { width: 30px; height: 30px; top: calc(50% - 15px); }
-html.is-phone #page.ag .ag__door .ag__hd .ag__pal::after { content: ""; position: absolute; inset: -12px; }
-html.is-phone #page.ag .ag__door .ag__hd .ag__pal svg { width: 15px; height: 15px; }
-html.is-phone #page.ag #ag-day-prev { left: 10px; }
-html.is-phone #page.ag #ag-day-next { right: 10px; }
+html.is-phone #page.ag .ag__door--center .ag__hd { flex-wrap: nowrap; min-height: 50px; margin-top: 10px; gap: 10px; }
+html.is-phone #page.ag .ag__door #ag-cog { position: absolute; width: 50px; height: 50px; margin: 0; }
+html.is-phone #page.ag #ag-cog svg { width: 20px; height: 20px; stroke-width: 2; }
 html.is-phone #page.ag .ag__door #ag-cog, html.is-phone #page.ag .ag__door--center .ag__lost { top: 10px; }
 html.is-phone #page.ag #ag-cog { left: 10px; }
 html.is-phone #page.ag .ag__door--center .ag__lost[data-side] { right: 10px; }
@@ -49,18 +43,6 @@ html.is-phone #page.ag [data-aspect="tfs"] #ag-cog { top: 15px; left: 15px; }
 html.is-phone #page.ag [data-aspect="tfs"] .ag__lost[data-side] { top: 15px; right: 15px; }
 html.is-phone #page.ag .ag__door--center .ag__lost:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
 html.is-phone #page.ag #ag-sheet #ag-late { display: none; }
-
-/* su un altro giorno l'etichetta è il tasto per tornare a oggi, con la freccia di ritorno */
-html.is-phone #page.ag .ag__door--center .ag__lab.is-back {
-  position: relative; display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100% - 120px);
-  height: 40px; margin: 5px auto; padding: 0 15px; line-height: 20px; box-sizing: border-box; white-space: nowrap;
-  border: 2px solid var(--t-edge); border-radius: 20px; cursor: pointer;
-}
-html.is-phone #page.ag .ag__lab.is-back::before {
-  content: ""; flex: none; width: 15px; height: 15px; background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3'/%3E%3C/svg%3E") center / contain no-repeat;
-}
 
 html.is-phone #page.ag .ag__door--center .ag__wd, html.is-phone #page.ag .ag__door--center .ag__my { white-space: nowrap; }
 
