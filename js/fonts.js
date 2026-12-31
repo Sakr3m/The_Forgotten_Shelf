@@ -5,7 +5,9 @@
 
 (function () {
   var root = document.documentElement;
-  var MAX_WAIT_MS = 3000;
+  // In verticale (telefono, tablet dritto) l'intro aspetta di più: con la rete del telefono non deve comparire a metà
+  var upright = window.TFS_PHONE && navigator.maxTouchPoints > 0 && window.innerHeight >= window.innerWidth;
+  var MAX_WAIT_MS = upright ? 12000 : 3000;
 
   // Link diretto a un racconto o a un capitolo: niente intro, la dissolvenza (0,5 s) parte a caricamento finito, testo compreso
   function revealWork() {
@@ -96,7 +98,12 @@
   var timeout = new Promise(function (resolve) {
     setTimeout(resolve, MAX_WAIT_MS);
   });
-  Promise.race([done, timeout]).then(reveal);
+  // e mai prima che siano partiti tutti gli script: sono loro a comporre l'intro (rune, versione verticale)
+  var built = new Promise(function (resolve) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", resolve, { once: true });
+    else resolve();
+  });
+  Promise.all([Promise.race([done, timeout]), built]).then(reveal);
 
   // Almendra (la storia scritta di Ni'Arh) non serve alla prima schermata: l'intro non la aspetta, ma conta nella barretta
   if (document.querySelector("[data-font-almendra]")) {

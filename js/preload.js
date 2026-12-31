@@ -107,6 +107,11 @@
       var audio = new Audio();
       audio.preload = "auto";
       audio.oncanplaythrough = audio.onerror = resolve;
+      // iPhone e iPad non scaricano la musica prima di un tocco: si smette di aspettarla quando il browser si ferma
+      if (navigator.maxTouchPoints > 0 && window.matchMedia("(pointer: coarse)").matches) {
+        audio.onsuspend = resolve;
+        window.setTimeout(resolve, 5000);
+      }
       audio.src = window.TFS_MEDIA(list[0].src);
     }));
   }
