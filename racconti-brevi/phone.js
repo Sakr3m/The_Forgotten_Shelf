@@ -143,7 +143,7 @@
   var likeName = el("span", { id: "ph-like-name" }, end);
   text("p", {}, "rb.share", end);
   var nextBox = el("button", { type: "button", id: "ph-next" }, scroll);
-  var nextId = null, busy = true;
+  var nextId = null, busy = true, holdBar = null;
 
   // virgolette e grandezza: le stesse scelte della versione PC
   var quotes = read("tfs.rb.quotes");
@@ -196,7 +196,7 @@
   function paintNext() {
     var list = shown();
     var i = list.map(function (s) { return s.id; }).indexOf(current);
-    var next = list.length > 1 ? list[(i + 1) % list.length] : null;
+    var next = i >= 0 ? list[i + 1] : null; // dopo l'ultimo dell'elenco (o del genere scelto) non c'è niente
     nextId = next && next.id;
     nextBox.hidden = !next;
     nextBox.textContent = "";
@@ -205,6 +205,7 @@
     el("span", {}, nextBox).textContent = "\u2191";
     el("b", {}, nextBox).textContent = tr("rb.story." + next.id);
     el("span", {}, nextBox).textContent = (next.minuti || "\u2013") + " " + tr("rb.min");
+    holdBar = el("i", {}, el("span", { id: "ph-hold" }, nextBox));
   }
 
   function fill(s) {
@@ -268,18 +269,41 @@
 
   box.addEventListener("click", function () { quiet(!root.classList.contains("is-quiet")); });
 
-  // avanzamento; in fondo, continuando a scorrere, si apre il racconto successivo
-  var nextTimer = 0;
   scroll.addEventListener("scroll", function () {
-    var max = scroll.scrollHeight - scroll.clientHeight;
     var textEnd = Math.max(1, end.offsetTop - scroll.clientHeight);
     progress.style.width = Math.min(100, scroll.scrollTop / textEnd * 100) + "%";
-    window.clearTimeout(nextTimer);
-    if (busy || !nextId || scroll.scrollTop < max - 2) return;
-    nextTimer = window.setTimeout(function () {
-      if (current && scroll.scrollTop >= scroll.scrollHeight - scroll.clientHeight - 2) open(nextId);
-    }, 700);
   });
+
+  /* al racconto successivo si passa solo tenendo tirato il fondo col dito per 2,5 secondi (una barretta mostra quanto manca):
+     uno scorrimento lanciato per gioco, o il dito tolto prima, non cambiano pagina */
+  var HOLD = 2500, PULL = 30;
+  var anchor = null, started = 0, frame = 0;
+  function atBottom() { return scroll.scrollTop >= scroll.scrollHeight - scroll.clientHeight - 2; }
+  function release() {
+    window.cancelAnimationFrame(frame);
+    anchor = null;
+    started = 0;
+    nextBox.classList.remove("is-holding");
+    if (holdBar) holdBar.style.width = "0";
+  }
+  function tick(now) {
+    if (!current || !atBottom()) return release();
+    if (!started) started = now;
+    var done = Math.min(1, (now - started) / HOLD);
+    holdBar.style.width = done * 100 + "%";
+    if (done < 1) { frame = window.requestAnimationFrame(tick); return; }
+    release();
+    open(nextId);
+  }
+  scroll.addEventListener("touchmove", function (e) {
+    var y = e.touches[0].clientY;
+    if (busy || !nextId || e.touches.length > 1 || !atBottom()) return release();
+    if (anchor === null) { anchor = y; return; }
+    var holding = nextBox.classList.contains("is-holding");
+    if (!holding && anchor - y >= PULL) { nextBox.classList.add("is-holding"); frame = window.requestAnimationFrame(tick); }
+    else if (holding && anchor - y < PULL / 2) release(); // il dito è tornato indietro
+  }, { passive: true });
+  ["touchend", "touchcancel"].forEach(function (type) { scroll.addEventListener(type, release, { passive: true }); });
 
   // trascinando verso destra si torna allo scaffale (è il gesto al posto della freccia; vale anche "indietro" del telefono)
   var x0 = 0, y0 = 0;
