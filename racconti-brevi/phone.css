@@ -115,8 +115,8 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 /* ---------- lettura ---------- */
 #ph-reader { position: absolute; inset: 0; z-index: 4; background: #000; transform: translateX(100%); visibility: hidden; transition: transform 0.35s ease, visibility 0.35s; }
 #ph.is-reading #ph-reader { transform: none; visibility: visible; }
-#ph-rbar { position: absolute; top: 0; left: 0; right: 0; height: 70px; z-index: 2; display: flex; justify-content: space-between; padding: 10px 15px; background: #000; transition: opacity 0.25s; }
-#ph #ph-aa { position: absolute; top: 10px; left: 75px; }
+#ph-rbar { position: absolute; top: 0; left: 0; right: 0; height: 70px; z-index: 2; display: flex; justify-content: space-between; padding: 10px; background: #000; transition: opacity 0.25s; }
+#ph #ph-aa { position: absolute; top: 10px; left: 70px; }
 #ph-progress { position: absolute; top: 70px; left: 0; z-index: 2; width: 0; height: 5px; background: var(--genre); }
 #ph-scroll {
   position: absolute; top: 75px; left: 0; right: 0; bottom: 80px; overflow-y: auto; padding: 25px 25px 0; scrollbar-width: none;
@@ -140,14 +140,17 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 #ph.is-quiet #ph-scroll { bottom: 0; -webkit-mask-image: none; mask-image: none; }
 
 /* ---------- lettore e menu in basso ---------- */
-#ph-dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; height: 80px; display: flex; align-items: center; gap: 5px; padding: 15px; background: #000; transition: opacity 0.25s; }
+#ph-dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; height: 80px; display: flex; align-items: center; padding: 15px 10px; background: #000; transition: opacity 0.25s; }
 #ph .ph-play, #ph .ph-skip { width: 50px; height: 50px; flex: none; display: inline-flex; align-items: center; justify-content: center; }
 #ph .ph-play { border: 2px solid var(--t-text); border-radius: 50%; }
 #ph .ph-play:disabled, #ph .ph-skip:disabled { opacity: 0.4; }
 #ph .ph-skip svg { width: 15px; height: 15px; }
+/* l'icona "indietro" si vede a 10 px dal bordo; 25 px di nero da ciascuna icona al play. Aree da toccare sempre 50x50 */
+#ph #music-prev { margin-left: -10px; justify-content: flex-start; padding-left: 10px; }
+#ph #music-next { justify-content: flex-start; padding-left: 25px; }
 /* titolo e riga: insieme sono alti quanto il play e centrati con lui. La barra copre tutto il riquadro,
    così si trascina toccando sia il titolo sia la riga */
-#ph-track { position: relative; flex: 1; min-width: 0; height: 50px; margin: 0 0 0 5px; text-align: center; color: var(--t-dim); }
+#ph-track { position: relative; flex: 1; min-width: 0; height: 50px; margin: 0 0 0 10px; text-align: center; color: var(--t-dim); }
 #ph-track .ph-music-title { position: absolute; top: 10px; left: 0; right: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 #ph-track .ph-music-bar {
   position: absolute; inset: 0; touch-action: none; cursor: pointer;
@@ -159,7 +162,7 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 #ph #music-play[aria-pressed="true"] .music__icon-pause { display: block; }
 
 /* ---------- menu in alto a sinistra (in lettura lì ci sono "indietro" e "Aa") ---------- */
-#ph #ph-more { position: absolute; top: 10px; left: 15px; z-index: 7; }
+#ph #ph-more { position: absolute; top: 10px; left: 10px; z-index: 7; }
 #ph.is-reading #ph-more { visibility: hidden; }
 
 /* ---------- pannelli ---------- */
