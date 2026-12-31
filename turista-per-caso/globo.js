@@ -157,9 +157,11 @@ window.TFS_GLOBO = function (o) {
 
   load("110m");
   load("50m");
-  Promise.all([json("luoghi.json"), json("paesi.json"), json("luoghi-italia.json")]).then(function (list) {
+  // i paesi già lavorati hanno un file per uno, in luoghi/; gli altri stanno ancora insieme in luoghi.json
+  var LISTS = ["italia", "francia", "spagna", "germania", "regno-unito", "grecia"].map(function (n) { return json("luoghi/" + n + ".json"); });
+  Promise.all([json("luoghi.json"), json("paesi.json")].concat(LISTS)).then(function (list) {
     Object.keys(list[1]).forEach(function (n) { codes[n] = list[1][n]; });
-    var places = list[0].concat(list[2]);
+    var places = list[0].concat.apply(list[0], list.slice(2));
     places.forEach(function (p) { filled[p.paese] = true; });
     country = window.TFS_PAESE(o.holder, places);
     redraw();
