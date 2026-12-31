@@ -495,7 +495,6 @@ window.TFS_I18N.strings["it"] = {
   "mm.note": "Resta tutto sul tuo dispositivo. Le immagini che usi sono responsabilità tua.",
   "mm.noteUse": "Se l’Impaginatore Manga ti è utile, condividilo e sostieni il progetto.",
   "mm.confirm": "Il lavoro attuale andrà perso in parte o del tutto. Continuare?",
-  "mm.full": "Salvataggio non riuscito: salva il progetto in un file",
   "mm.badFile": "File non valido",
   "mm.tpl.one": "Pagina intera",
   "mm.tpl.two": "Due righe",
@@ -2014,5 +2013,8 @@ window.TFS_I18N.strings["it"] = {
   "ie.p.extent": "Estensione",
   "ie.p.dx": "Spostamento orizzontale",
   "ie.p.dy": "Spostamento verticale",
-  "ie.p.blur": "Morbidezza"
+  "ie.p.blur": "Morbidezza",
+  "mm.full": "Salvataggio non riuscito: salva il progetto in un file",
+  "save.fail": "Salvataggio non riuscito: le modifiche restano solo finché la pagina è aperta. Scarica una copia sul tuo dispositivo.",
+  "info.saveWarn": "Compare solo quando il browser non riesce a salvare."
 };

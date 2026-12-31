@@ -65,5 +65,7 @@ window.TFS_I18N.strings["en-GB"] = {
   "ie.b.color-burn": "Colour burn",
   "ie.b.color-dodge": "Colour dodge",
   "ie.b.color": "Colour",
-  "ie.p.color": "Colour"
+  "ie.p.color": "Colour",
+  "save.fail": "Saving failed: your changes will last only while this page is open. Download a copy to your device.",
+  "info.saveWarn": "Shown only when the browser cannot save."
 };

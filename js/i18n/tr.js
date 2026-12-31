@@ -494,7 +494,6 @@ window.TFS_I18N.strings["tr"] = {
   "mm.note": "Her şey cihazında kalır. Kullandığın görsellerden sen sorumlusun.",
   "mm.noteUse": "Manga sayfa düzenleyicisi işine yarıyorsa paylaş ve projeyi destekle.",
   "mm.confirm": "Mevcut çalışmanın bir kısmı veya tamamı kaybolacak. Devam edilsin mi?",
-  "mm.full": "Kaydedilemedi: projeni bir dosyaya aktar",
   "mm.badFile": "Geçersiz dosya",
   "mm.tpl.one": "Tam sayfa",
   "mm.tpl.two": "İki sıra",
@@ -2014,5 +2013,8 @@ window.TFS_I18N.strings["tr"] = {
   "ie.p.extent": "Yayılım",
   "ie.p.dx": "Yatay kayma",
   "ie.p.dy": "Dikey kayma",
-  "ie.p.blur": "Yumuşaklık"
+  "ie.p.blur": "Yumuşaklık",
+  "mm.full": "Kaydedilemedi: projeni bir dosyaya aktar",
+  "save.fail": "Kaydedilemedi: değişiklikler yalnızca bu sayfa açık kaldığı sürece durur. Cihazına bir kopya indir.",
+  "info.saveWarn": "Yalnızca tarayıcı kaydedemediğinde görünür."
 };

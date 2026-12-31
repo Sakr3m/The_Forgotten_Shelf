@@ -1,6 +1,7 @@
 /* Elementi di Schemi che il pulsante Info sa spiegare: [selettore, chiave] (testi: info.<chiave> in js/i18n/).
    Il benvenuto non ne ha; nel banco di lavoro si spiegano i pulsanti, non ciò che si disegna. */
 window.TFS_INFO_TIPS = [
+  [".save-warn", "saveWarn"],                        // avviso di salvataggio non riuscito
   ['.cm.is-entered:not(.is-full) .cm__canvas', "cmMap"],
   ['#cm-blank', "cmBlank"],
   ['.cm__opts [data-mode="mind"]', "cmMind"],

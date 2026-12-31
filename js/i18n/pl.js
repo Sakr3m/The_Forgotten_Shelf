@@ -494,7 +494,6 @@ window.TFS_I18N.strings["pl"] = {
   "mm.note": "Wszystko zostaje na twoim urządzeniu. Za używane obrazy odpowiadasz ty.",
   "mm.noteUse": "Jeśli kreator układów mangi ci się przydaje, udostępnij go i wesprzyj projekt.",
   "mm.confirm": "Obecna praca zostanie częściowo lub całkowicie utracona. Kontynuować?",
-  "mm.full": "Nie udało się zapisać: wyeksportuj projekt do pliku",
   "mm.badFile": "Nieprawidłowy plik",
   "mm.tpl.one": "Cała strona",
   "mm.tpl.two": "Dwa rzędy",
@@ -2014,5 +2013,8 @@ window.TFS_I18N.strings["pl"] = {
   "ie.p.extent": "Zasięg",
   "ie.p.dx": "Przesunięcie w poziomie",
   "ie.p.dy": "Przesunięcie w pionie",
-  "ie.p.blur": "Miękkość"
+  "ie.p.blur": "Miękkość",
+  "mm.full": "Nie udało się zapisać: wyeksportuj projekt do pliku",
+  "save.fail": "Nie udało się zapisać: zmiany przetrwają tylko, dopóki strona jest otwarta. Pobierz kopię na swoje urządzenie.",
+  "info.saveWarn": "Pojawia się tylko, gdy przeglądarka nie może zapisać."
 };

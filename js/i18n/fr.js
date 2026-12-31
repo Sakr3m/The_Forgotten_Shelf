@@ -494,7 +494,6 @@ window.TFS_I18N.strings["fr"] = {
   "mm.note": "Tout reste sur votre appareil. Vous êtes responsable des images utilisées.",
   "mm.noteUse": "Si la mise en page manga vous est utile, partagez-la et soutenez le projet.",
   "mm.confirm": "Une partie ou la totalité du travail actuel sera perdue. Continuer ?",
-  "mm.full": "Échec de l’enregistrement : exportez le projet dans un fichier",
   "mm.badFile": "Fichier non valide",
   "mm.tpl.one": "Pleine page",
   "mm.tpl.two": "Deux bandes",
@@ -2014,5 +2013,8 @@ window.TFS_I18N.strings["fr"] = {
   "ie.p.extent": "Étendue",
   "ie.p.dx": "Décalage horizontal",
   "ie.p.dy": "Décalage vertical",
-  "ie.p.blur": "Flou"
+  "ie.p.blur": "Flou",
+  "mm.full": "Échec de l’enregistrement : exportez le projet dans un fichier",
+  "save.fail": "Échec de l'enregistrement : les modifications ne durent que tant que la page est ouverte. Télécharge une copie sur ton appareil.",
+  "info.saveWarn": "S'affiche seulement quand le navigateur ne peut pas enregistrer."
 };

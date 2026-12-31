@@ -111,7 +111,7 @@ window.TFS_AG_ZOOM = function (A) {
   }
   // Fuori dall'agenda, "non vuoto" = pulsanti, link, campi e tutta l'area delle colonne delle opzioni (con le loro scritte), lingua, lettore, barra dei desideri,
   // piè di pagina, nota sotto le ante e conferma di eliminazione. Tutto il nero che resta è vuoto.
-  var NOT_EMPTY = "button, a, input, select, textarea, label, form, .ag__opts, .ag__note, .ag__ask, .ag__win, .lang, .music, .round-link, .wall, .site-footer, [role=radio], [role=slider]";
+  var NOT_EMPTY = "button, a, input, select, textarea, label, form, .ag__opts, .ag__note, .ag__ask, .ag__win, .save-warn, .lang, .music, .round-link, .wall, .site-footer, [role=radio], [role=slider]";
   // In fase di cattura (prima di tutti gli altri gestori), così un clic non fa due cose
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest(".tl, .st, .ks")) return; // finestre Timeline, Steam e scorciatoie

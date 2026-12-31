@@ -1,6 +1,7 @@
 /* Elementi dell'Agenda che il pulsante Info sa spiegare: [selettore, chiave] (testi: info.<chiave> in js/i18n/).
    Vale l'elemento più interno: la X di un promemoria spiega la X, non l'anta. */
 window.TFS_INFO_TIPS = [
+  [".save-warn", "saveWarn"],                        // avviso di salvataggio non riuscito
   ['.ag__pal[data-aspect="base"]', "agAspBase"],     // pallini dello Stile
   ['.ag__pal[data-aspect="tfs"]', "agAspTfs"],
   ['.ag__pal[data-aspect="niarh"]', "agAspNiarh"],

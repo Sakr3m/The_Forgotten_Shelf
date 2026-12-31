@@ -495,7 +495,6 @@ window.TFS_I18N.strings["en-US"] = {
   "mm.note": "Everything stays on your device. You are responsible for the images you use.",
   "mm.noteUse": "If the Manga Layout tool helps you, share it and support the project.",
   "mm.confirm": "Some or all of your current work will be lost. Continue?",
-  "mm.full": "Could not save: export your project to a file",
   "mm.badFile": "Invalid file",
   "mm.tpl.one": "Full page",
   "mm.tpl.two": "Two rows",
@@ -2014,5 +2013,8 @@ window.TFS_I18N.strings["en-US"] = {
   "ie.p.extent": "Reach",
   "ie.p.dx": "Horizontal offset",
   "ie.p.dy": "Vertical offset",
-  "ie.p.blur": "Softness"
+  "ie.p.blur": "Softness",
+  "mm.full": "Could not save: export your project to a file",
+  "save.fail": "Saving failed: your changes will last only while this page is open. Download a copy to your device.",
+  "info.saveWarn": "Shown only when the browser cannot save."
 };

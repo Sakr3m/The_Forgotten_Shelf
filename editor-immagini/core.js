@@ -339,7 +339,8 @@
     IE.pack(IE.blobOf).then(function (data) {
       data.dirty = IE.dirty;
       return window.TFS_STORE.set(KEY, data);
-    }).catch(function () { /* senza memoria il lavoro resta finché la pagina è aperta */ });
+    }).then(function () { window.TFS_SAVE_WARN(false); })
+      .catch(function () { window.TFS_SAVE_WARN(true); /* il lavoro resta finché la pagina è aperta */ });
   }
   IE.save = function () {
     window.clearTimeout(timer);

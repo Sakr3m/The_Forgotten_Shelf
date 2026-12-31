@@ -1,5 +1,6 @@
 /* Elementi del Generatore di mappe che il pulsante Info sa spiegare: [selettore, chiave] (testi: info.<chiave> in js/i18n/). */
 window.TFS_INFO_TIPS = [
+  [".save-warn", "saveWarn"],                        // avviso di salvataggio non riuscito
   ["#mg-generate", "mgGenerate"],
   ["[data-opt=\"shape\"] [data-value=\"wide\"]", "mgWide"],
   ["[data-opt=\"shape\"] [data-value=\"square\"]", "mgSquare"],

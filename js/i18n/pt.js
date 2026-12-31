@@ -494,7 +494,6 @@ window.TFS_I18N.strings["pt"] = {
   "mm.note": "Tudo fica no seu dispositivo. Você é responsável pelas imagens que usar.",
   "mm.noteUse": "Se o paginador de mangá te for útil, partilha-o e apoia o projeto.",
   "mm.confirm": "Parte ou todo o trabalho atual será perdido. Continuar?",
-  "mm.full": "Não foi possível salvar: exporte o projeto para um arquivo",
   "mm.badFile": "Arquivo inválido",
   "mm.tpl.one": "Página inteira",
   "mm.tpl.two": "Duas faixas",
@@ -2014,5 +2013,8 @@ window.TFS_I18N.strings["pt"] = {
   "ie.p.extent": "Extensão",
   "ie.p.dx": "Deslocamento horizontal",
   "ie.p.dy": "Deslocamento vertical",
-  "ie.p.blur": "Suavidade"
+  "ie.p.blur": "Suavidade",
+  "mm.full": "Não foi possível salvar: exporte o projeto para um arquivo",
+  "save.fail": "Falha ao salvar: as alterações ficam só enquanto a página estiver aberta. Baixe uma cópia no seu dispositivo.",
+  "info.saveWarn": "Aparece só quando o navegador não consegue salvar."
 };

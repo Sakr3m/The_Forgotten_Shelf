@@ -175,10 +175,14 @@
     var data = packAll();
     try { localStorage.setItem(KEY + "-opts", JSON.stringify(opts)); } catch (e) { /* niente */ }
     window.TFS_STORE.set(KEY, data).then(function () {
-      localStorage.removeItem(KEY); // la vecchia copia non serve più
+      window.TFS_SAVE_WARN(false);
+      try { localStorage.removeItem(KEY); } catch (e) { /* niente */ } // la vecchia copia non serve più
     }).catch(function () {
       // IndexedDB non disponibile: si ripiega sulla memoria piccola
-      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* la mappa resta finché la pagina è aperta */ }
+      try {
+        localStorage.setItem(KEY, JSON.stringify(data));
+        window.TFS_SAVE_WARN(false);
+      } catch (e) { window.TFS_SAVE_WARN(true); /* la mappa resta finché la pagina è aperta */ }
     });
   }
   window.addEventListener("pagehide", flush);

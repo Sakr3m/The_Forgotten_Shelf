@@ -45,7 +45,6 @@
     window.clearTimeout(saveTimer);
     saveTimer = window.setTimeout(flush, 250);
   }
-  function fail() { note.textContent = t("mm.full"); }
 
   // Due frasi a turno sotto il foglio, 5 secondi l'una (la dissolvenza è in style.css): prima quella sul dispositivo, poi condivisione e sostegno
   var NOTES = ["mm.note", "mm.noteUse"], noteAt = 0;
@@ -75,7 +74,8 @@
     window.clearTimeout(saveTimer);
     if (!project || !dirty) return;
     dirty = false;
-    store.set(KEY, project).catch(function () { dirty = true; fail(); });
+    store.set(KEY, project).then(function () { window.TFS_SAVE_WARN(false); })
+      .catch(function () { dirty = true; window.TFS_SAVE_WARN(true); });
   }
   window.addEventListener("pagehide", flush);
   document.addEventListener("visibilitychange", function () { if (document.hidden) flush(); });

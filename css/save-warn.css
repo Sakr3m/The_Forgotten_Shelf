@@ -1,0 +1,75 @@
+/* Avviso di salvataggio non riuscito (js/save-warn.js): in alto al centro, sopra i banchi di lavoro e sotto le nuvolette Info.
+   Misure a 1920 px, scritte in vw (px / 19,2). */
+
+.save-warn {
+  position: fixed;
+  z-index: 55;
+  top: calc(1.5625vw + var(--pad-y)); /* 30 px */
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 1.04167vw; /* 20 px */
+  width: 31.25vw; /* 600 px, uguale in tutte le lingue */
+  min-height: 4.16667vw; /* 80 px */
+  padding: 0.52083vw 0.78125vw 0.52083vw 1.04167vw; /* 10 15 10 20 px */
+  font-size: 0.78125vw; /* 15 px */
+  line-height: 1.5;
+  text-align: center;
+  color: var(--t-bright);
+  background: #000;
+  border: 2px solid var(--t-light);
+  border-radius: 0.52083vw;
+  box-shadow: 0 0 0.9375vw rgba(var(--t-halo-rgb), 0.35);
+}
+
+.save-warn p {
+  flex: 1;
+  margin: 0;
+}
+
+.save-warn__x {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.60417vw; /* 50 px */
+  height: 2.60417vw;
+  padding: 0;
+  color: var(--t-bright);
+  background: none;
+  border: 2px solid var(--t-light);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.save-warn__x svg {
+  width: 1.04167vw; /* 20 px */
+  height: 1.04167vw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* versione verticale (telefono e tablet) */
+html.is-phone .save-warn {
+  top: 10px;
+  width: calc(100% - 20px);
+  min-height: 80px;
+  gap: 10px;
+  padding: 10px 10px 10px 15px;
+  font-size: 15px;
+  border-radius: 10px;
+}
+
+html.is-phone .save-warn__x {
+  width: 50px;
+  height: 50px;
+}
+
+html.is-phone .save-warn__x svg {
+  width: 20px;
+  height: 20px;
+}

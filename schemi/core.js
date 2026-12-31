@@ -163,7 +163,9 @@
   function flush() {
     window.clearTimeout(saveTimer);
     if (!E.loaded) return;
-    try { localStorage.setItem(KEY, JSON.stringify(E.state)); } catch (e) { /* memoria piena: resta finché la pagina è aperta */ }
+    var failed = false;
+    try { localStorage.setItem(KEY, JSON.stringify(E.state)); } catch (e) { failed = true; /* memoria piena: resta finché la pagina è aperta */ }
+    window.TFS_SAVE_WARN(failed);
   }
   function save() { window.clearTimeout(saveTimer); saveTimer = window.setTimeout(flush, 400); }
   E.save = save;

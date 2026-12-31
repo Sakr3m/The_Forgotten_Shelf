@@ -494,7 +494,6 @@ window.TFS_I18N.strings["es"] = {
   "mm.note": "Todo se queda en tu dispositivo. Eres responsable de las imágenes que uses.",
   "mm.noteUse": "Si el maquetador de manga te resulta útil, compártelo y apoya el proyecto.",
   "mm.confirm": "Se perderá parte o todo el trabajo actual. ¿Continuar?",
-  "mm.full": "No se pudo guardar: exporta el proyecto a un archivo",
   "mm.badFile": "Archivo no válido",
   "mm.tpl.one": "Página entera",
   "mm.tpl.two": "Dos filas",
@@ -2014,5 +2013,8 @@ window.TFS_I18N.strings["es"] = {
   "ie.p.extent": "Extensión",
   "ie.p.dx": "Desplazamiento horizontal",
   "ie.p.dy": "Desplazamiento vertical",
-  "ie.p.blur": "Suavidad"
+  "ie.p.blur": "Suavidad",
+  "mm.full": "No se pudo guardar: exporta el proyecto a un archivo",
+  "save.fail": "No se ha podido guardar: los cambios solo se conservan mientras la página esté abierta. Descarga una copia en tu dispositivo.",
+  "info.saveWarn": "Aparece solo cuando el navegador no consigue guardar."
 };

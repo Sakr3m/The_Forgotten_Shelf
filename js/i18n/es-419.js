@@ -89,4 +89,6 @@ window.TFS_I18N.strings["es-419"] = {
   "report.addImages": "Agregar imágenes",
   "info.report": "¿Un problema que reportar o una idea que proponer? Se escribe aquí.",
   "report.lead": "Aquí puedes reportar un problema o un error, o proponer cómo mejorar el sitio o alguna de sus secciones. Cada mensaje se tomará en cuenta lo antes posible.",
+  "save.fail": "No se pudo guardar: los cambios solo se conservan mientras la página esté abierta. Descarga una copia en tu dispositivo.",
+  "info.saveWarn": "Aparece solo cuando el navegador no logra guardar."
 };

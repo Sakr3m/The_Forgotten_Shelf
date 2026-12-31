@@ -494,7 +494,6 @@ window.TFS_I18N.strings["de"] = {
   "mm.note": "Alles bleibt auf deinem Gerät. Für die verwendeten Bilder bist du selbst verantwortlich.",
   "mm.noteUse": "Wenn dir der Manga-Layouter nützt, teile ihn und unterstütze das Projekt.",
   "mm.confirm": "Deine aktuelle Arbeit geht ganz oder teilweise verloren. Fortfahren?",
-  "mm.full": "Speichern fehlgeschlagen: Exportiere das Projekt in eine Datei",
   "mm.badFile": "Ungültige Datei",
   "mm.tpl.one": "Ganze Seite",
   "mm.tpl.two": "Zwei Reihen",
@@ -2014,5 +2013,8 @@ window.TFS_I18N.strings["de"] = {
   "ie.p.extent": "Ausdehnung",
   "ie.p.dx": "Versatz horizontal",
   "ie.p.dy": "Versatz vertikal",
-  "ie.p.blur": "Weichheit"
+  "ie.p.blur": "Weichheit",
+  "mm.full": "Speichern fehlgeschlagen: Exportiere das Projekt in eine Datei",
+  "save.fail": "Speichern fehlgeschlagen: Die Änderungen bleiben nur, solange die Seite offen ist. Lade eine Kopie auf dein Gerät herunter.",
+  "info.saveWarn": "Erscheint nur, wenn der Browser nicht speichern kann."
 };

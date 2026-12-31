@@ -32,7 +32,9 @@
 
   function save(d) {
     memory = d;
-    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (e) { /* si resta in memoria */ }
+    var failed = false;
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (e) { failed = true; /* si resta in memoria */ }
+    window.TFS_SAVE_WARN(failed);
   }
 
   S.data = load();

@@ -494,7 +494,6 @@ window.TFS_I18N.strings["zh-CN"] = {
   "mm.note": "所有内容都保存在你的设备上。所用图片由你自行负责。",
   "mm.noteUse": "如果漫画排版工具对你有帮助，请分享它并支持本项目。",
   "mm.confirm": "当前作品将部分或全部丢失。要继续吗？",
-  "mm.full": "保存失败：请将项目导出为文件",
   "mm.badFile": "文件无效",
   "mm.tpl.one": "整页",
   "mm.tpl.two": "两行",
@@ -2014,5 +2013,8 @@ window.TFS_I18N.strings["zh-CN"] = {
   "ie.p.extent": "范围",
   "ie.p.dx": "水平偏移",
   "ie.p.dy": "垂直偏移",
-  "ie.p.blur": "柔和度"
+  "ie.p.blur": "柔和度",
+  "mm.full": "保存失败：请将项目导出为文件",
+  "save.fail": "保存失败：更改只在本页面打开期间保留。请下载一份副本到你的设备。",
+  "info.saveWarn": "仅在浏览器无法保存时出现。"
 };
