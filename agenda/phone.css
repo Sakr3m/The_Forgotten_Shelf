@@ -28,10 +28,10 @@ html.is-phone #page.ag .ag__door--center { height: 100%; padding: 10px 10px 15px
 html.is-phone #page.ag .ag__stage[data-aspect="storie"] .ag__door--center { padding: 20px 15px 25px; }
 html.is-phone #page.ag .ag__stage[data-aspect="tfs"] .ag__door--center { padding: 15px 15px 20px; }
 
-/* in alto: l'etichetta del giorno tra i due angoli (a sinistra le impostazioni, a destra le task saltate),
-   sotto il giorno */
-html.is-phone #page.ag .ag__door--center .ag__lab { line-height: 50px; }
-html.is-phone #page.ag .ag__door--center .ag__hd { flex-wrap: nowrap; min-height: 50px; margin-top: 10px; gap: 10px; }
+/* in alto una riga sola: ai bordi i due pallini (a sinistra le impostazioni, a destra le task saltate), in mezzo il
+   giorno: l'etichetta e, attaccata sotto, la data */
+html.is-phone #page.ag .ag__door--center .ag__lab { line-height: 15px; }
+html.is-phone #page.ag .ag__door--center .ag__hd { flex-wrap: nowrap; margin-top: 0; min-height: 35px; gap: 10px; }
 html.is-phone #page.ag .ag__door #ag-cog { position: absolute; width: 50px; height: 50px; margin: 0; }
 html.is-phone #page.ag #ag-cog svg { width: 20px; height: 20px; stroke-width: 2; }
 html.is-phone #page.ag .ag__door #ag-cog, html.is-phone #page.ag .ag__door--center .ag__lost { top: 10px; }
@@ -46,8 +46,8 @@ html.is-phone #page.ag #ag-sheet #ag-late { display: none; }
 
 html.is-phone #page.ag .ag__door--center .ag__wd, html.is-phone #page.ag .ag__door--center .ag__my { white-space: nowrap; }
 
-/* telefoni: due grandezze (ventaglio "A" nelle impostazioni). Di partenza la piccola; la grande è quella con
-   data-zoom="1.33". Sui tablet restano le misure del PC. */
+/* telefoni: due grandezze (ventaglio "A" nelle impostazioni). La data è sempre questa;
+   per i promemoria di partenza c'è la piccola, la grande è quella con data-zoom="1.33". Sui tablet restano le misure del PC. */
 @media (max-width: 599px) {
   html.is-phone #page.ag .ag__list { zoom: 1; }
   html.is-phone #page.ag .ag__door--center .ag__lab { font-size: 10px; }
@@ -62,10 +62,6 @@ html.is-phone #page.ag .ag__door--center .ag__wd, html.is-phone #page.ag .ag__do
   html.is-phone #page.ag .ag__door .ag__add input, html.is-phone #page.ag .ag__door .ag__ph { font-size: 10px; }
   html.is-phone #page.ag .ag__door .ag__plus { height: 20px; font-size: 10px; }
 
-  html.is-phone #page.ag:has(.ag__fan[data-zoom="1.33"]) .ag__door--center .ag__lab { font-size: 15px; }
-  html.is-phone #page.ag:has(.ag__fan[data-zoom="1.33"]) .ag__door--center .ag__num { font-size: 45px; }
-  html.is-phone #page.ag:has(.ag__fan[data-zoom="1.33"]) .ag__door--center .ag__wd { font-size: 15px; }
-  html.is-phone #page.ag:has(.ag__fan[data-zoom="1.33"]) .ag__door--center .ag__my { font-size: 15px; }
   html.is-phone #page.ag:has(.ag__fan[data-zoom="1.33"]) .ag__door--center .ag__todo { font-size: 15px; }
   html.is-phone #page.ag:has(.ag__fan[data-zoom="1.33"]) .ag__door .ag__grp { font-size: 15px; }
   html.is-phone #page.ag:has(.ag__fan[data-zoom="1.33"]) .ag__door .ag__none,
@@ -86,7 +82,20 @@ html.is-phone #page.ag.is-today .ag__door--center .ag__hd::after {
   animation: ag-swipe-hint 1.5s ease-in-out infinite;
 }
 html.is-phone #page.ag.is-today .ag__door--center .ag__hd::after { transform: scaleX(-1); }
+/* telefoni stretti: un po' più vicine alla data, per non toccare i pallini */
+@media (max-width: 374px) {
+  html.is-phone #page.ag.is-today .ag__door--center .ag__hd::before,
+  html.is-phone #page.ag.is-today .ag__door--center .ag__hd::after { margin: 0 5px; }
+}
 @keyframes ag-swipe-hint { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+
+/* tablet: la data è grande, i pallini stanno a metà della sua altezza */
+@media (min-width: 600px) {
+  html.is-phone #page.ag .ag__door--center .ag__lab { line-height: 20px; }
+  html.is-phone #page.ag .ag__door #ag-cog, html.is-phone #page.ag .ag__door--center .ag__lost { top: 30px; }
+  html.is-phone #page.ag [data-aspect="storie"] #ag-cog, html.is-phone #page.ag [data-aspect="storie"] .ag__lost[data-side] { top: 40px; }
+  html.is-phone #page.ag [data-aspect="tfs"] #ag-cog, html.is-phone #page.ag [data-aspect="tfs"] .ag__lost[data-side] { top: 35px; }
+}
 
 /* con il dito: tasti dei promemoria più larghi */
 html.is-phone #page.ag .ag__door .ag__it { gap: 5px; }
