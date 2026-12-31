@@ -114,13 +114,40 @@
     return el.animate(frames, opts);
   }
 
+  /* ---------- il vento ---------- */
+
+  // Un solo vento per tutti: soffia sempre da sinistra a destra, a folate, e passa da uno stendardo all'altro con un piccolo ritardo.
+  // Ognuno cede un po' di più o un po' di meno. Il panno si piega di sbieco (skewX): in alto resta attaccato all'asta, in basso si sposta.
+  var windy = [];
+  var windFrame = 0;
+
+  function gust(t) { // sempre positiva (da 0,1 a 1,7 gradi): non torna mai controvento
+    return 0.9 + 0.5 * Math.sin(t * 0.9) + 0.3 * Math.sin(t * 2.1 + 1);
+  }
+
+  function blow(now) {
+    var t = now / 1000;
+    windy.forEach(function (w) {
+      var ramp = Math.min(1, (now - w.from) / 1500); // appena caduto parte piano, senza scatti
+      var give = 0.75 + 0.25 * Math.abs(Math.sin(w.i * 2.4 + 1));
+      var deg = ramp * ramp * (3 - 2 * ramp) * (give * gust(t - w.i * 0.3) + 0.08 * Math.sin(t * 4.3 + w.i * 1.7));
+      w.el.style.transform = "skewX(" + deg.toFixed(3) + "deg)";
+    });
+    windFrame = windy.length ? requestAnimationFrame(blow) : 0;
+  }
+
   function sway(f, i) {
     if (reduceMotion) return;
     if (f._sw) f._sw.cancel();
-    f._sw = f.animate(
-      [{ transform: "rotate(-0.7deg)" }, { transform: "rotate(0.7deg)" }],
-      { duration: 5000 + i * 250, direction: "alternate", iterations: Infinity, easing: "ease-in-out", delay: -i * 500 }
-    );
+    var w = { el: f, i: i, from: performance.now() };
+    windy.push(w);
+    f._sw = {
+      cancel: function () {
+        windy = windy.filter(function (x) { return x !== w; });
+        f.style.transform = "";
+      }
+    };
+    if (!windFrame) windFrame = requestAnimationFrame(blow);
   }
 
   function drop(f, i, delay) {

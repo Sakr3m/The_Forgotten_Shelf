@@ -192,7 +192,7 @@ body:lang(ko) .sn__mag span {
 .sn__flag {
   position: absolute;
   top: calc(10.15625 * var(--vw)); /* 195 px */
-  height: calc(var(--stage-h) - calc(16.92708 * var(--vw)) - 1px); /* finiscono a 50 px dai pulsanti in basso (1 px in meno: ondeggiando si abbassano di tanto) */
+  height: calc(var(--stage-h) - calc(16.92708 * var(--vw))); /* finiscono a 50 px dai pulsanti in basso (il vento li piega di lato, non li allunga) */
   transform-origin: 50% 0;
   cursor: pointer;
   visibility: hidden;
