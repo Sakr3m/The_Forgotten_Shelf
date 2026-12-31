@@ -1209,3 +1209,9 @@
   font-display: swap;
   src: url("../assets/fonts/titolo-custode-zh-tw.woff2") format("woff2");
 }
+
+/* Turista per caso: il nome scritto dall'aereo in giapponese, coreano e cinese (Yuji Syuku, Nanum Pen Script, Ma Shan Zheng, SIL OFL):
+   solo i caratteri del nome. Latino e cirillico usano Great Vibes. Se il nome cambia, vanno rifatti. */
+@font-face { font-family: "TFS Hand JA"; font-weight: 400; font-display: swap; src: url("../assets/fonts/tp-hand-ja.woff2") format("woff2"); unicode-range: U+306E,U+4EBA,U+5076,U+65C5,U+7136; }
+@font-face { font-family: "TFS Hand KO"; font-weight: 400; font-display: swap; src: url("../assets/fonts/tp-hand-ko.woff2") format("woff2"); unicode-range: U+C5EC,U+C5F0,U+C6B0,U+C790,U+D55C,U+D589; }
+@font-face { font-family: "TFS Hand ZH"; font-weight: 400; font-display: swap; src: url("../assets/fonts/tp-hand-zh.woff2") format("woff2"); unicode-range: U+5916,U+5BA2,U+610F,U+65C5,U+7684; }

@@ -79,6 +79,7 @@
   function write() {
     sign.textContent = (window.TFS_T && window.TFS_T("menu.tourist")) || "";
     measure();
+    if (document.fonts && document.fonts.load) document.fonts.load('400 100px ' + window.getComputedStyle(sign).fontFamily, sign.textContent).then(measure);
   }
   function frame(now) {
     if (!start) start = now;
@@ -118,7 +119,13 @@
     write();
     if (!reduced) window.requestAnimationFrame(frame);
   }
-  if (document.fonts) document.fonts.ready.then(go); else go();
+  // il carattere a mano va chiesto prima: finché la scritta è vuota il browser non lo scarica, e il nome si misurerebbe con un altro
+  function ready() {
+    var family = window.getComputedStyle(sign).fontFamily, name = (window.TFS_T && window.TFS_T("menu.tourist")) || "";
+    if (!document.fonts || !document.fonts.load) return go();
+    document.fonts.load('400 100px ' + family, name).then(function () { return document.fonts.ready; }).then(go, go);
+  }
+  if (document.fonts) document.fonts.ready.then(ready); else ready();
   window.addEventListener("resize", function () { if (path) measure(); });
   new MutationObserver(function () { if (path) write(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
