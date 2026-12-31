@@ -86,6 +86,17 @@ window.TFS_PHONE_UI = function (page) {
   var aa = pal("ph-aa", "rb.textSize", "Aa", rbar);
   var progress = el("div", { id: "ph-progress" }, reader);
   var scroll = el("div", { id: "ph-scroll" }, reader);
+  // "L'ho letto" (Racconti brevi): pallino all'altezza del titolo, sul filo destro del testo
+  var done = el("button", { type: "button", id: "ph-done", "class": "ph-pal" }, el("div", { id: "ph-donebox" }, scroll));
+  done.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var mark = null; // { is: function, toggle: function } del testo aperto
+  function paintDone() {
+    done.hidden = !mark;
+    if (!mark) return;
+    done.setAttribute("aria-pressed", String(!!mark.is()));
+    done.setAttribute("aria-label", tr("rb.markRead"));
+  }
+  done.addEventListener("click", function () { mark.toggle(); paintDone(); });
   var h1 = el("h1", {}, scroll);
   var subtitle = el("p", { id: "ph-sub" }, scroll);
   var rights = el("p", { id: "ph-rights" }, scroll);
@@ -158,7 +169,7 @@ window.TFS_PHONE_UI = function (page) {
   }
 
   /* un testo: { attrs, title, sub, likeId, url, breaths: paragrafi preceduti da una riga vuota, next: { attrs, title,
-     meta, open } oppure null, loaded: function (box, scroll) } */
+     meta, open } oppure null, read: { is, toggle } (facoltativo), loaded: function (box, scroll) } */
   function fill(make) {
     var item = make();
     Object.keys(item.attrs).forEach(function (k) { reader.setAttribute(k, item.attrs[k]); });
@@ -167,6 +178,9 @@ window.TFS_PHONE_UI = function (page) {
     subtitle.hidden = !item.sub;
     rights.textContent = "\u00a9 2026 Sakrem \u00b7 " + tr("rb.rights");
     likeKey = item.likeId;
+    mark = item.read || null;
+    scroll.classList.toggle("has-done", !!mark);
+    paintDone();
     paintLike();
     paintNext(item.next);
     var loading = fetch((window.TFS_DIR || "") + item.url, { cache: "no-cache" })

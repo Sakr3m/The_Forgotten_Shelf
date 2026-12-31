@@ -1,6 +1,7 @@
 /* Libri, versione verticale: solo ciò che ha questa pagina (il resto è in ../css/phone.css) */
 
-#ph-note { min-height: 40px; padding: 0 10px; font-size: 15px; line-height: 20px; font-style: italic; color: var(--t-dim); text-wrap: balance; }
+/* 3 e 175: compensati sulle lettere, si vedono 25 di nero sopra la frase e 30 sotto */
+#ph-top #ph-note { margin-top: 3px; padding: 0 10px; font-size: 15px; line-height: 20px; font-style: italic; color: var(--t-dim); text-wrap: balance; }
 #ph-feed { top: 175px; }
 html.is-phone .ph-card[data-book], html.is-phone #ph-reader { --genre: var(--book, var(--t-text)); --genre-text: var(--book, var(--t-bright)); }
 .ph-book { cursor: default; padding-bottom: 15px; }
@@ -10,16 +11,18 @@ html.is-phone .ph-card[data-book], html.is-phone #ph-reader { --genre: var(--boo
 #ph .ph-chapters .has-mark { background: var(--t-bright); color: #000; }
 .ph-chapters.is-soon span { min-width: 30px; height: 20px; font-size: 15px; line-height: 20px; text-align: center; opacity: 0.4; }
 
-/* la piuma: il pallino sta nel lettore, solo durante la lettura; il segno nel margine del paragrafo */
-#ph #ph-feather { display: none; }
-#ph.is-reading #ph-feather { display: inline-flex; }
+/* la piuma: il segno nel margine sinistro del paragrafo; niente selezione del testo, il tocco lungo è suo */
+#ph-scroll { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 #ph-body p { position: relative; }
 #ph-body p.is-breath { margin-top: 40px; }
-#ph-body .ph-marked::before {
+#ph-body .ph-marked::before,
+#ph-body .is-pressing::before {
   content: ""; position: absolute; top: 5px; left: -20px; width: 15px; height: 25px; background: var(--genre-text);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 25'%3E%3Cpath d='M13 1C5 3 2 9 3 17C10 16 14 10 13 1ZM3 17L1 24L4 17Z'/%3E%3C/svg%3E") no-repeat center;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 25'%3E%3Cpath d='M13 1C5 3 2 9 3 17C10 16 14 10 13 1ZM3 17L1 24L4 17Z'/%3E%3C/svg%3E") no-repeat center;
 }
+#ph-body .is-pressing:not(.ph-marked)::before { animation: ph-feather 1s ease-in both; }
+@keyframes ph-feather { from { opacity: 0; } to { opacity: 0.6; } }
 
 /* tablet: colore della pagina scelto in orizzontale */
 #ph[data-paper] #ph-scroll { --t-main-rgb: 60, 45, 25; --t-text: #2a2118; --t-bright: #120d08; --t-dim: #5a4c3a; color: var(--t-text); }

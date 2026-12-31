@@ -1,5 +1,5 @@
 /* Libri, versione verticale: una scheda per libro con i suoi capitoli, lettura a scorrimento (il libro sfogliabile è
-   solo in orizzontale) e la piuma come segnalibro. Il resto è comune (../js/phone.js).
+   solo in orizzontale) e la piuma (tenendo premuto sul bordo del testo) come segnalibro. Il resto è comune (../js/phone.js).
 
    La piuma usa la stessa memoria del segnalibro del PC (reader.js, tfs.bk.mark): su tablet, girando lo schermo, si
    ritrova il segno nello stesso punto. */
@@ -39,9 +39,10 @@
     ui.write(MARK_KEY, JSON.stringify(all));
   }
 
+  /* Si tiene premuto un secondo sul bordo sinistro di un paragrafo e lì spunta la piuma. Tenendo premuto sulla piuma
+     si toglie; altrove, si chiede se spostarla. Scorrendo (o strisciando per chiudere) non succede nulla. */
+  var HOLD = 1000;
   var openBook = null, openChapter = null;
-  var feather = ui.pal("ph-feather", "bk.markMenu", "", ui.dock);
-  feather.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 7 9 7 16v1M20 4c0 8-5 12-13 12M4 20l3-3M13 10l-6 6"/></svg>';
 
   function marked() { // il paragrafo con la piuma, se è di questo capitolo
     var mark = openBook && markOf(openBook);
@@ -51,29 +52,64 @@
     Array.prototype.forEach.call(ui.box.querySelectorAll(".ph-marked"), function (p) { p.classList.remove("ph-marked"); });
     var p = marked();
     if (p) p.classList.add("ph-marked");
-    feather.setAttribute("aria-pressed", String(!!p));
-  }
-  function visible(p) {
-    var r = p.getBoundingClientRect(), s = ui.scroll.getBoundingClientRect();
-    return r.bottom > s.top && r.top < s.bottom;
-  }
-  function here() { // il primo paragrafo che comincia in vista; se uno solo occupa lo schermo, quello
-    var top = ui.scroll.getBoundingClientRect().top, list = ui.box.querySelectorAll("p");
-    for (var i = 0; i < list.length; i++) if (list[i].getBoundingClientRect().top >= top) return list[i];
-    return list[list.length - 1];
   }
   function place(p) {
     var at = Array.prototype.indexOf.call(ui.box.children, p);
     setMark(openBook, { chapter: openChapter, at: at });
     paintFeather();
   }
-  feather.addEventListener("click", function () {
-    var p = here(), old = marked();
-    if (!p) return;
-    if (old && visible(old)) ui.ask("bk.removeAsk", "bk.removeYes", function () { setMark(openBook, null); paintFeather(); });
+  function pressed(p) {
+    if (p === marked()) ui.ask("bk.removeAsk", "bk.removeYes", function () { setMark(openBook, null); paintFeather(); });
     else if (markOf(openBook)) ui.ask("bk.markAsk", "bk.markYes", function () { place(p); });
     else place(p);
-  });
+  }
+
+  // il paragrafo di cui si sta toccando il bordo: dal margine fino a 20 px dentro il testo
+  function edge(x, y) {
+    var left = ui.box.getBoundingClientRect().left;
+    if (x < left - 45 || x > left + 20) return null;
+    return Array.prototype.filter.call(ui.box.querySelectorAll("p"), function (p) {
+      var r = p.getBoundingClientRect();
+      return y >= r.top && y <= r.bottom;
+    })[0] || null;
+  }
+
+  var holding = null, timer = 0, sx = 0, sy = 0, swallow = 0; // swallow: il tocco lungo non deve valere anche come tocco
+  function release() {
+    window.clearTimeout(timer);
+    if (holding) holding.classList.remove("is-pressing");
+    holding = null;
+    if (swallow === Infinity) swallow = Date.now() + 400;
+  }
+  ui.scroll.addEventListener("touchstart", function (e) {
+    release();
+    swallow = 0;
+    if (e.touches.length > 1) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    holding = edge(sx, sy);
+    if (!holding) return;
+    holding.classList.add("is-pressing"); // la piuma affiora mentre si aspetta
+    timer = window.setTimeout(function () {
+      var p = holding;
+      release();
+      swallow = Infinity;
+      pressed(p);
+    }, HOLD);
+  }, { passive: true });
+  ui.scroll.addEventListener("touchmove", function (e) {
+    if (holding && (Math.abs(e.touches[0].clientX - sx) > 10 || Math.abs(e.touches[0].clientY - sy) > 10)) release();
+  }, { passive: true });
+  ui.scroll.addEventListener("touchend", release);
+  ui.scroll.addEventListener("touchcancel", release);
+  ui.scroll.addEventListener("scroll", release, { passive: true });
+  ui.scroll.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  document.addEventListener("click", function (e) {
+    if (Date.now() >= swallow) return;
+    swallow = 0;
+    e.stopPropagation();
+    e.preventDefault();
+  }, true);
 
   /* ---------- un capitolo, descritto nella lingua di adesso (js/phone.js) ---------- */
   function chapter(book, i, toMark) {

@@ -15,6 +15,11 @@
   var genreName = el("p", { id: "ph-genre" }, ui.top);
   var stories = [], filter = "all";
 
+  // letti: stessa memoria del PC (per id, non per lingua)
+  var read = {};
+  try { read = JSON.parse(ui.read("tfs.rb.read")) || {}; } catch (e) { read = {}; }
+  var CHECK = '<svg viewBox="0 0 24 24" role="img"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
   function tags(s) { return [s.genere].concat(s.tags || []); }
   function shown() {
     var coll = new Intl.Collator(document.documentElement.lang || "en");
@@ -34,6 +39,14 @@
       var next = list.length > 1 ? list[(i + 1) % list.length] : null;
       return {
         attrs: { "data-genre": s.genere }, title: tr("rb.story." + s.id), likeId: "rb-" + s.id, url: s.testo,
+        read: {
+          is: function () { return read[s.id]; },
+          toggle: function () {
+            if (read[s.id]) delete read[s.id];
+            else read[s.id] = 1;
+            ui.write("tfs.rb.read", JSON.stringify(read));
+          }
+        },
         next: next && { attrs: { "data-genre": next.genere }, title: tr("rb.story." + next.id), meta: minutes(next), open: story(next) }
       };
     };
@@ -67,7 +80,12 @@
         if (i) line.appendChild(document.createTextNode(" \u00b7 "));
         el("span", { "data-genre": g, "class": "ph-tag" }, line).textContent = tr(genreKey(g));
       });
-      el("span", { "class": "ph-time" }, meta).textContent = minutes(s);
+      var right = el("span", { "class": "ph-right" }, meta);
+      if (read[s.id]) {
+        right.innerHTML = CHECK;
+        right.firstChild.setAttribute("aria-label", tr("rb.read"));
+      }
+      el("span", { "class": "ph-time" }, right).textContent = minutes(s);
       el("h2", {}, card).textContent = tr("rb.story." + s.id);
       el("p", { "class": "ph-desc" }, card).textContent = tr("rb.desc." + s.id) || tr("rb.descSoon");
     });
