@@ -321,7 +321,6 @@ window.TFS_I18N.strings["it"] = {
   "rb.rotate": "Gira il dispositivo",
   "rb.menu": "Menu",
   "rb.report": "Segnala",
-  "rb.back": "Indietro",
   "rb.hint": "Clicca o premi Invio per entrare",
   "rb.story.favoritePlace": "Il Posto Preferito",
   "rb.story.breathlessWords": "Parole Senza Fiato",

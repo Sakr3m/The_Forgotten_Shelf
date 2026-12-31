@@ -9,7 +9,6 @@ window.TFS_I18N.strings["es-419"] = {
   "rb.rotate": "Gira tu dispositivo",
   "rb.menu": "Menú",
   "rb.report": "Reportar",
-  "rb.back": "Atrás",
   "rb.hint": "Haz clic o presiona Enter para ingresar",
   "info.bkColourNote": "Aquí cada libro tiene su propio color; en los Cuentos cortos, en cambio, marca el género.",
   "rb.desc.breathlessWords": "Un simple «te amo».",

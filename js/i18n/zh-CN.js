@@ -320,7 +320,6 @@ window.TFS_I18N.strings["zh-CN"] = {
   "rb.rotate": "请旋转设备",
   "rb.menu": "菜单",
   "rb.report": "反馈",
-  "rb.back": "返回",
   "rb.hint": "点击或按回车键进入",
   "rb.story.favoritePlace": "最爱之地",
   "rb.story.breathlessWords": "无息之言",

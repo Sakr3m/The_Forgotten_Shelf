@@ -6,7 +6,6 @@ window.TFS_I18N.strings["en-GB"] = {
   "rb.rotate": "Rotate your device",
   "rb.menu": "Menu",
   "rb.report": "Report",
-  "rb.back": "Back",
   "sf.macro": "Many universes, each with its own story.\nSome stay far apart.\nOthers, sooner or later, touch.",
   "sf.soon": "Coming soon",
   "sf.cord": "Pull the light cord",

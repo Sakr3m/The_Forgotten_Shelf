@@ -320,7 +320,6 @@ window.TFS_I18N.strings["ru"] = {
   "rb.rotate": "Поверните устройство",
   "rb.menu": "Меню",
   "rb.report": "Сообщить",
-  "rb.back": "Назад",
   "rb.hint": "Щёлкните или нажмите Enter, чтобы войти",
   "rb.story.favoritePlace": "Любимое место",
   "rb.story.breathlessWords": "Слова без дыхания",

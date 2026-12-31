@@ -132,7 +132,6 @@
   /* ---------- lettura ---------- */
   var reader = el("section", { id: "ph-reader", "data-font-ebg": "" }, root);
   var rbar = el("div", { id: "ph-rbar" }, reader);
-  var back = pal("ph-back", "rb.back", icon("M19 12H5M11 6l-6 6 6 6"), rbar);
   var aa = pal("ph-aa", "rb.textSize", "Aa", rbar);
   var progress = el("div", { id: "ph-progress" }, reader);
   var scroll = el("div", { id: "ph-scroll" }, reader);
@@ -265,7 +264,6 @@
     else hideReader();
   }
   window.addEventListener("popstate", hideReader);
-  back.addEventListener("click", close);
   nextBox.addEventListener("click", function () { open(nextId); });
 
   box.addEventListener("click", function () { quiet(!root.classList.contains("is-quiet")); });
@@ -283,7 +281,7 @@
     }, 700);
   });
 
-  // trascinando verso destra si torna allo scaffale
+  // trascinando verso destra si torna allo scaffale (è il gesto al posto della freccia; vale anche "indietro" del telefono)
   var x0 = 0, y0 = 0;
   reader.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   reader.addEventListener("touchend", function (e) {

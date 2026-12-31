@@ -320,7 +320,6 @@ window.TFS_I18N.strings["fr"] = {
   "rb.rotate": "Tournez l'appareil",
   "rb.menu": "Menu",
   "rb.report": "Signaler",
-  "rb.back": "Retour",
   "rb.hint": "Cliquez ou appuyez sur Entrée pour entrer",
   "rb.story.favoritePlace": "L'Endroit Préféré",
   "rb.story.breathlessWords": "Des Mots Sans Souffle",

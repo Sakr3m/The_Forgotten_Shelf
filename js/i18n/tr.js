@@ -320,7 +320,6 @@ window.TFS_I18N.strings["tr"] = {
   "rb.rotate": "Cihazı çevir",
   "rb.menu": "Menü",
   "rb.report": "Bildir",
-  "rb.back": "Geri",
   "rb.hint": "Girmek için tıkla veya Enter'a bas",
   "rb.story.favoritePlace": "Favori Yer",
   "rb.story.breathlessWords": "Nefessiz Sözler",
