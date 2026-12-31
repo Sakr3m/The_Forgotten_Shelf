@@ -296,6 +296,12 @@
   control("music-prev", "ph-skip");
   control("music-play", "ph-play");
   control("music-next", "ph-skip");
+  // icone ritagliate sul disegno: così la misura data dal CSS è quella che si vede
+  function crop(button, selector, viewBox) { button.querySelector(selector).setAttribute("viewBox", viewBox); }
+  crop(document.getElementById("music-prev"), "svg", "4.5 4 16 16");
+  crop(document.getElementById("music-next"), "svg", "3.5 4 16 16");
+  crop(document.getElementById("music-play"), ".music__icon-play", "5.5 4 16 16");
+  crop(document.getElementById("music-play"), ".music__icon-pause", "4 4 16 16");
   var track = el("div", { id: "ph-track" }, dock);
   ["music-title", "music-bar"].forEach(function (id) {
     var n = document.getElementById(id);
@@ -304,6 +310,7 @@
   });
   var more = pal("ph-more", "rb.menu", icon("M4 7h16M4 12h16M4 17h16"), root); // in alto a sinistra
   more.classList.add("ph-keep");
+  crop(more, "svg", "3 3 18 18"); // 20 px visibili
 
   var shade = el("div", { "class": "ph-keep", id: "ph-shade" }, root);
   var menu = el("nav", { "class": "ph-keep ph-sheet", id: "ph-menu" }, root);

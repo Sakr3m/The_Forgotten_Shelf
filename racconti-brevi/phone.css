@@ -42,19 +42,21 @@ html.is-phone #ph {
 /* ---------- ingresso ---------- */
 #ph .ph-intro {
   position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: center; align-items: center;
-  padding: 70px 30px; background: #000; text-align: center; cursor: pointer; transition: opacity 0.5s ease, visibility 0.5s;
+  padding: 70px 50px; background: #000; text-align: center; cursor: pointer; transition: opacity 0.5s ease, visibility 0.5s;
 }
 #ph.is-in .ph-intro { opacity: 0; visibility: hidden; }
-#ph .ph-quote p { text-wrap: balance; font-size: 20px; line-height: 30px; font-style: italic; color: var(--t-bright); }
-#ph .ph-sign { margin-top: 20px; font-size: 15px; line-height: 20px; text-align: right; }
-#ph .ph-hint { margin-top: 50px; height: 20px; }
+#ph .ph-quote p { text-wrap: balance; font-size: 25px; line-height: 30px; font-style: italic; color: var(--t-bright); }
+#ph .ph-sign { align-self: stretch; margin: 15px -20px 0 0; font-size: 15px; line-height: 20px; text-align: right; } /* 30 dal bordo destro */
+/* il margine sotto annulla il suo ingombro: al centro dello schermo restano riflessione e firma */
+#ph .ph-hint { margin: 40px -20px -60px; height: 20px; }
+@media (max-height: 699px) { #ph .ph-hint { margin: 20px -20px -40px; } } /* telefoni bassi */
 html.is-phone body #ph .ph-hint .home__hint.home__hint {
   position: static; transform: none; margin: 0 auto; padding: 0; font-size: 15px; line-height: 20px; letter-spacing: 0.1em; white-space: normal;
 }
 html.is-phone .load { width: 300px; height: 5px; margin-left: -150px; z-index: 6; }
 
 /* ---------- lingua in alto: la tendina del sito, con le varianti a sinistra (css/lang.css) ---------- */
-html.is-phone body .lang { top: 10px; right: 15px; font-size: 15px; line-height: 20px; transition: opacity 0.25s; }
+html.is-phone body .lang { top: 10px; right: 10px; font-size: 15px; line-height: 20px; transition: opacity 0.25s; }
 html.is-phone .lang .lang__button > span:not(.lang__chevron):not(.lang__flagbox),
 html.is-phone .lang .lang__option > span:not(.lang__flagbox),
 html.is-phone .lang .lang__variant-name { font-size: 15px; line-height: 20px; }
@@ -65,8 +67,8 @@ html.is-phone .lang .lang__button > span:not(.lang__chevron):not(.lang__flagbox)
 html.is-phone .lang .lang__option > span:not(.lang__flagbox),
 html.is-phone .lang .lang__variant-name { letter-spacing: 0.1em; }
 html.is-phone .lang .lang__chevron { flex: none; width: 5px; height: 5px; }
-html.is-phone .lang__button { width: 90px; height: 50px; gap: 5px; padding: 0 5px; }
-html.is-phone .lang__list { top: calc(100% + 5px); max-height: calc(100vh - 135px); max-height: calc(100dvh - 135px); padding: 5px 0; }
+html.is-phone .lang__button { width: 100px; height: 50px; gap: 5px; padding: 0 10px; }
+html.is-phone .lang__list { top: calc(100% + 5px); max-height: calc(100vh - 145px); max-height: calc(100dvh - 145px); padding: 5px 0; }
 html.is-phone .lang__option { height: 45px; gap: 10px; padding: 0 10px; }
 html.is-phone .lang__variants { right: calc(100% + 5px); gap: 5px; height: 50px; }
 html.is-phone .lang__variant { gap: 5px; min-height: 45px; }
@@ -90,7 +92,7 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 @media (max-width: 329px) { #ph-dots { gap: 5px; } }
 
 #ph-feed {
-  position: absolute; top: 195px; left: 0; right: 0; bottom: 70px; overflow-y: auto; padding: 0 15px 100px; scrollbar-width: none;
+  position: absolute; top: 195px; left: 0; right: 0; bottom: 80px; overflow-y: auto; padding: 0 15px 100px; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(#000 calc(100% - 100px), transparent); mask-image: linear-gradient(#000 calc(100% - 100px), transparent);
 }
 .ph-card {
@@ -117,7 +119,7 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 #ph #ph-aa { position: absolute; top: 10px; left: 75px; }
 #ph-progress { position: absolute; top: 70px; left: 0; z-index: 2; width: 0; height: 5px; background: var(--genre); }
 #ph-scroll {
-  position: absolute; top: 75px; left: 0; right: 0; bottom: 70px; overflow-y: auto; padding: 25px 25px 0; scrollbar-width: none;
+  position: absolute; top: 75px; left: 0; right: 0; bottom: 80px; overflow-y: auto; padding: 25px 25px 0; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(#000 calc(100% - 50px), transparent); mask-image: linear-gradient(#000 calc(100% - 50px), transparent);
 }
 #ph #ph-scroll h1 { font-size: 25px; line-height: 30px; text-align: center; color: var(--t-bright); }
@@ -138,14 +140,20 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 #ph.is-quiet #ph-scroll { bottom: 0; -webkit-mask-image: none; mask-image: none; }
 
 /* ---------- lettore e menu in basso ---------- */
-#ph-dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; height: 70px; display: flex; align-items: center; gap: 5px; padding: 10px 15px; background: #000; transition: opacity 0.25s; }
-#ph .ph-play, #ph .ph-skip { width: 45px; height: 45px; flex: none; display: inline-flex; align-items: center; justify-content: center; }
+#ph-dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; height: 80px; display: flex; align-items: center; gap: 5px; padding: 15px; background: #000; transition: opacity 0.25s; }
+#ph .ph-play, #ph .ph-skip { width: 50px; height: 50px; flex: none; display: inline-flex; align-items: center; justify-content: center; }
 #ph .ph-play { border: 2px solid var(--t-text); border-radius: 50%; }
 #ph .ph-play:disabled, #ph .ph-skip:disabled { opacity: 0.4; }
-#ph-track { flex: 1; min-width: 0; margin: 0 0 0 5px; text-align: center; color: var(--t-dim); }
-#ph-track .ph-music-title { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#ph-track .ph-music-bar { height: 5px; margin-top: 5px; background: rgba(var(--t-main-rgb), 0.25); touch-action: none; }
-#ph-track .ph-music-bar > div { width: 0; height: 100%; background: var(--t-bright); }
+#ph .ph-skip svg { width: 15px; height: 15px; }
+/* titolo e riga: insieme sono alti quanto il play e centrati con lui. La barra copre tutto il riquadro,
+   così si trascina toccando sia il titolo sia la riga */
+#ph-track { position: relative; flex: 1; min-width: 0; height: 50px; margin: 0 0 0 5px; text-align: center; color: var(--t-dim); }
+#ph-track .ph-music-title { position: absolute; top: 10px; left: 0; right: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+#ph-track .ph-music-bar {
+  position: absolute; inset: 0; touch-action: none; cursor: pointer;
+  background: linear-gradient(rgba(var(--t-main-rgb), 0.25), rgba(var(--t-main-rgb), 0.25)) 0 35px / 100% 5px no-repeat;
+}
+#ph-track .ph-music-bar > div { position: absolute; top: 35px; left: 0; width: 0; height: 5px; background: var(--t-bright); }
 #ph #music-play .music__icon-pause,
 #ph #music-play[aria-pressed="true"] .music__icon-play { display: none; }
 #ph #music-play[aria-pressed="true"] .music__icon-pause { display: block; }
