@@ -46,6 +46,7 @@ html.is-phone #ph {
   padding: 70px 50px; background: #000; text-align: center; cursor: pointer; transition: opacity 0.5s ease, visibility 0.5s;
 }
 #ph.is-in .ph-intro { opacity: 0; visibility: hidden; }
+@media (max-width: 374px) { #ph .ph-intro { padding-left: 40px; padding-right: 40px; } } /* telefoni stretti: niente parole rimaste sole */
 /* al primo ingresso ci sono solo la frase e le lingue: la musica parte al tocco */
 #ph:not(.is-entered) #ph-more, #ph:not(.is-entered) #ph-dock { opacity: 0; visibility: hidden; }
 #ph #ph-more, #ph #ph-dock { transition: opacity 0.25s; } /* compaiono in dissolvenza, non di colpo */

@@ -175,6 +175,7 @@
   if (work) { ui.enter(); ui.open(chapter(work.id, chapters.indexOf(work.chapter))); }
 
   // tablet: il colore della pagina scelto in orizzontale vale anche per la lettura in verticale
-  var paper = window.innerWidth >= 600 && ui.read("tfs.bk.paper");
+  // (senza una scelta sono bianche, come in orizzontale; "dark" è il nero di sempre)
+  var paper = window.innerWidth >= 600 && (ui.read("tfs.bk.paper") || "white");
   if (paper === "white" || paper === "old") ui.root.setAttribute("data-paper", paper);
 })();

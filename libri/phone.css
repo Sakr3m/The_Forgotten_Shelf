@@ -30,11 +30,13 @@ html.is-phone .ph-card[data-book], html.is-phone #ph-reader { --genre: var(--boo
 #ph-body .is-pressing:not(.ph-marked)::before { animation: ph-feather 1s ease-in both; }
 @keyframes ph-feather { from { opacity: 0; } to { opacity: 0.6; } }
 
-/* tablet: colore della pagina scelto in orizzontale */
-#ph[data-paper] #ph-scroll { --t-main-rgb: 60, 45, 25; --t-text: #2a2118; --t-bright: #120d08; --t-dim: #5a4c3a; color: var(--t-text); }
-#ph[data-paper="white"] #ph-scroll { background: #f4f1ea; }
-#ph[data-paper="old"] #ph-scroll { background: #e4d3ac; }
-#ph[data-paper] #ph-scroll { -webkit-mask-image: none; mask-image: none; }
+/* tablet: colore delle pagine scelto in orizzontale (carta e inchiostro di style.css) */
+#ph[data-paper="white"] #ph-scroll { --t-main-rgb: 43, 37, 28; --t-bright: #2b251c; background: #e9e0ca; }
+#ph[data-paper="old"] #ph-scroll { --t-main-rgb: 53, 38, 15; --t-bright: #35260f; background: #d3ba85; }
+#ph[data-paper] #ph-scroll {
+  --t-text: var(--t-bright); --t-dim: rgba(var(--t-main-rgb), 0.75); --genre-text: var(--t-bright);
+  color: var(--t-text); -webkit-mask-image: none; mask-image: none;
+}
 #ph[data-paper] #ph-scroll h1 { color: var(--t-bright); }
 #ph[data-paper] #ph-like { background: transparent; color: var(--t-text); }
 #ph[data-paper] #ph-like[aria-pressed="true"] { background: var(--t-bright); color: #fff; }
