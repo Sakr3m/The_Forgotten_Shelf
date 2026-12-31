@@ -4,6 +4,7 @@
 #ph-feed { top: 175px; }
 html.is-phone .ph-card[data-book], html.is-phone #ph-reader { --genre: var(--book, var(--t-text)); --genre-text: var(--book, var(--t-bright)); }
 .ph-book { cursor: default; padding-bottom: 15px; }
+.ph-book.is-soon h2 { filter: blur(10px); user-select: none; -webkit-user-select: none; } /* libri in arrivo: titolo sfocato, come sul PC */
 .ph-chapters { display: flex; flex-wrap: wrap; gap: 10px; }
 #ph .ph-chapters .ph-pal { position: relative; }
 #ph .ph-chapters .has-mark { background: var(--t-bright); color: #000; }

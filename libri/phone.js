@@ -107,7 +107,7 @@
     ui.feed.textContent = "";
     books.slice().sort(function (a, b) { return coll.compare(tr(a.getAttribute("data-key")), tr(b.getAttribute("data-key"))); }).forEach(function (o) {
       var book = o.getAttribute("data-key"), soon = o.getAttribute("data-soon");
-      var card = el("article", { "class": "ph-card ph-book", "data-book": o.getAttribute("data-cover") }, ui.feed);
+      var card = el("article", { "class": "ph-card ph-book" + (soon ? " is-soon" : ""), "data-book": o.getAttribute("data-cover") }, ui.feed);
       el("div", { "class": "ph-art", "aria-hidden": "true" }, card);
       el("span", { "class": "ph-tag" }, el("div", { "class": "ph-meta" }, card)).textContent = tr(GENRES[o.getAttribute("data-genre")]);
       el("h2", {}, card).textContent = tr(book);
