@@ -1,4 +1,4 @@
-/* Agenda: portare nell'organizzazione scelta i promemoria di oggi scritti in un'altra, e recuperare quelli saltati nei giorni passati.
+/* Agenda: recuperare le cose non fatte dei giorni passati.
    I dati e il disegno delle ante stanno in script.js (window.TFS_AGENDA). */
 (function () {
   if (window.TFS_DEVICE.isMobile) return;
@@ -49,7 +49,7 @@
     if (!win.hidden && e.key === "Escape" && el("ag-ask").hidden) closeWin();
   }, true); // prima della conferma: se è aperta lei, Esc chiude solo quella
 
-  // il campo che serve nell'organizzazione di adesso: l'orario, la fase oppure niente
+  // il campo che serve nell'organizzazione di adesso: l'orario, la fase oppure niente (tutti e due facoltativi)
   function fieldFor(it) {
     var view = A.prefs.view, f = null;
     if (view === "orari") {
@@ -58,118 +58,30 @@
       f.setAttribute("aria-label", t("ag.timeLabel"));
     } else if (view === "fasce") {
       f = node("select", "ag__w-part");
-      [["m", "ag.part.m"], ["p", "ag.part.p"], ["s", "ag.part.e"]].forEach(function (p) {
+      [["", "ag.noPart"], ["m", "ag.part.m"], ["p", "ag.part.p"], ["s", "ag.part.e"]].forEach(function (p) {
         var o = node("option", "", t(p[1]));
         o.value = p[0];
         f.appendChild(o);
       });
-      f.value = A.partOf(it) || "m";
+      f.value = it.part || "";
       f.setAttribute("aria-label", t("ag.partLabel"));
     }
     return f;
   }
-  // un orario vale solo se è scritto per intero
-  function filled(f) { return f.tagName === "SELECT" ? !!f.value : !!window.TFS_CLOCK.get(f); }
-  // porta il promemoria nell'organizzazione di adesso: se la sua copia c'è già si aggiorna, altrimenti si crea (l'originale resta dov'è)
-  function bring(it, field) {
-    var view = A.prefs.view;
-    var copy = A.family(it).filter(function (x) { return A.viewOf(x) === view; })[0];
-    if (!copy) {
-      copy = { id: A.uid(), g: it.g || it.id, view: view, text: it.text, date: it.date, time: "", part: "", done: it.done };
-      it.g = copy.g;
-      A.items().push(copy);
-    }
-    if (field && view === "orari") { copy.time = window.TFS_CLOCK.get(field); copy.part = ""; }
-    if (field && view === "fasce") copy.part = field.value;
-  }
-  function answered(it) {
-    it.seen = it.seen || {};
-    it.seen[A.prefs.view] = todayKey();
-  }
-
-  // ---------- Promemoria di oggi scritti in un'altra organizzazione ----------
-  function foreign() {
-    var view = A.prefs.view, day = todayKey(), got = {};
-    return A.items().filter(function (it) {
-      var g = it.g || it.id;
-      if (it.date !== day || it.rep || it.done || A.viewOf(it) === view || got[g]) return false;
-      if (it.seen && it.seen[view] === day) return false;
-      if (A.family(it).some(function (x) { return A.viewOf(x) === view; })) return false;
-      return (got[g] = true);
-    });
-  }
-  function check() {
-    if (!page.classList.contains("is-entered") || !win.hidden || !el("ag-ask").hidden) return;
-    var found = foreign();
-    if (!found.length) return;
-    openWin({ title: t("ag.carryAsk").replace("{n}", found.length), note: t("ag.carryNote") });
-    var no = button("ag__askbtn", t("ag.no"), function () {
-      found.forEach(answered);
-      closeWin();
-      A.save();
-    });
-    var yes = button("ag__askbtn ag__askbtn--yes", t("ag.yes"), function () {
-      if (A.prefs.view !== "obiettivi") return settle(found);
-      found.forEach(function (it) { answered(it); bring(it); }); // solo obiettivi: non c'è niente da impostare
-      closeWin();
-      A.save();
-    });
-    no.setAttribute("data-w", "no");
-    yes.setAttribute("data-w", "yes");
-    btns.appendChild(no);
-    btns.appendChild(yes);
-    no.focus();
-  }
-  // con orario o per fasi: uno per uno, con la X per lasciare fuori quelli che non si vogliono
-  function settle(found) {
-    openWin({ title: t("ag.carryTitle"), note: t("ag.carryNote") });
-    var ok;
-    var rows = found.map(function (it) {
-      var row = { it: it, field: fieldFor(it), out: false };
-      var li = node("li", "ag__w-row");
-      li.appendChild(node("span", "ag__w-text", it.text));
-      li.appendChild(row.field);
-      var skip = button("ag__w-btn ag__w-skip", null, function () {
-        row.out = !row.out;
-        li.classList.toggle("is-out", row.out);
-        row.field.disabled = row.out;
-        skip.setAttribute("aria-pressed", row.out ? "true" : "false");
-        ready();
-      });
-      skip.setAttribute("aria-label", t("ag.carrySkip"));
-      skip.setAttribute("aria-pressed", "false");
-      li.appendChild(skip);
-      row.field.addEventListener("input", ready);
-      list.appendChild(li);
-      return row;
-    });
-    function ready() { ok.disabled = rows.some(function (r) { return !r.out && !filled(r.field); }); }
-    btns.appendChild(button("ag__askbtn", t("ag.delNo"), closeWin)).setAttribute("data-w", "cancel");
-    ok = btns.appendChild(button("ag__askbtn ag__askbtn--yes", t("ag.import"), function () {
-      rows.forEach(function (r) {
-        answered(r.it);
-        if (!r.out) bring(r.it, r.field);
-      });
-      closeWin();
-      A.save();
-    }));
-    ok.setAttribute("data-w", "import");
-    ready();
-    var first = list.querySelector("input, select");
-    if (first) first.focus();
+  // scrive nel promemoria quello che si è scelto; un orario scritto a metà non cancella quello di prima
+  function take(it, field) {
+    if (!field) return;
+    if (field.tagName === "SELECT") { it.part = field.value; return; }
+    var value = window.TFS_CLOCK.get(field);
+    if (value || !field.value.trim()) it.time = value;
   }
 
   // ---------- Task saltate ----------
-  // quelle non fatte dei giorni passati, di qualunque organizzazione, una volta sola (quelle che si ripetono no)
+  // quelle non fatte dei giorni passati (quelle che si ripetono no)
   function missed() {
-    var day = todayKey(), got = {};
-    return A.items().filter(function (it) {
-      var g = it.g || it.id;
-      if (it.date >= day || it.rep || got[g]) return false;
-      // già fatta in un'altra organizzazione, o diventata una che si ripete: non è saltata
-      if (A.family(it).some(function (x) { return x.done || x.rep; })) return false;
-      return (got[g] = true);
-    }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    var day = todayKey();
+    return A.items().filter(function (it) { return it.date < day && !it.rep && !it.done; })
+      .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   }
   function showMissed() {
     var found = missed();
@@ -185,26 +97,25 @@
       day.min = day.value = todayKey();
       day.setAttribute("aria-label", t("ag.lateDay"));
       tools.appendChild(day);
-      var same = A.family(it).filter(function (x) { return A.viewOf(x) === A.prefs.view; })[0];
-      var field = fieldFor(same || it);
+      var field = fieldFor(it);
       if (field) tools.appendChild(field);
       var move = button("ag__w-btn ag__w-move", t("ag.lateMove"), function () {
         var to = day.value;
         if (!to || to < todayKey()) return;
-        A.family(it).forEach(function (x) { x.date = to; x.done = false; });
-        bring(it, field); // arriva sempre nell'organizzazione che si sta guardando
+        it.date = to;
+        it.done = false;
+        take(it, field);
         A.save();
         showMissed();
       });
       tools.appendChild(move);
-      var ready = function () { move.disabled = !day.value || day.value < todayKey() || !!(field && !filled(field)); };
+      var ready = function () { move.disabled = !day.value || day.value < todayKey(); };
       day.addEventListener("input", ready);
-      if (field) field.addEventListener("input", ready);
       ready();
       var del = button("ag__w-btn ag__w-del", null, function () {
         A.confirm({ question: t("ag.delAsk"), item: it.text, yesText: t("ag.delYes"), yes: function () {
-          var all = A.family(it), items = A.items();
-          all.forEach(function (x) { items.splice(items.indexOf(x), 1); });
+          var items = A.items();
+          items.splice(items.indexOf(it), 1);
           A.save();
           showMissed();
         } }, del);
@@ -265,10 +176,6 @@
   });
 
   window.addEventListener("ag:render", function () { paintSwitch(); paintLost(); });
-  window.addEventListener("ag:view", check);
-  // all'ingresso si aspetta che le ante siano comparse
-  window.addEventListener("ag:enter", function () { window.setTimeout(check, 2000); });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) window.setTimeout(check, 0); });
   new MutationObserver(closeWin).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   paintSwitch();
   paintLost();

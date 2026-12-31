@@ -146,11 +146,9 @@
   border: 2px solid rgba(var(--t-main-rgb), 0.6);
   cursor: pointer;
 }
-.ag__w-skip, .ag__w-del { padding: 0; font-size: calc(25 * var(--v)); border-radius: 50%; }
+.ag__w-del { padding: 0; font-size: calc(25 * var(--v)); border-radius: 50%; }
 .ag__w-btn:hover, .ag__w-btn:focus-visible { color: var(--t-bright); border-color: var(--t-light); outline: none; }
-.ag__w-btn:disabled, .ag__askbtn:disabled { opacity: 0.35; cursor: default; }
-.ag__w-row.is-out .ag__w-text { text-decoration: line-through; opacity: 0.5; }
-.ag__w-row.is-out select, .ag__w-row.is-out input { opacity: 0.35; }
+.ag__w-btn:disabled { opacity: 0.35; cursor: default; }
 
 /* ---------- Ogni quanti giorni si ripete: in file da 4 ---------- */
 .ag__every.ag__pick { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; }

@@ -8,7 +8,6 @@ window.TFS_AG_EDIT = function (A) {
     uid = S.uid,
     save = S.save,
     dayOf = S.dayOf,
-    family = S.family,
     doneOn = S.doneOn,
     repOn = S.repOn,
     PARTS = S.PARTS,
@@ -18,8 +17,7 @@ window.TFS_AG_EDIT = function (A) {
     ROLES = A.ROLES,
     t = A.t,
     render = A.render,
-    updateAdd = A.updateAdd,
-    partOf = A.partOf;
+    updateAdd = A.updateAdd;
 
   // ---------- Modifiche ai promemoria (in tutte e tre le ante) ----------
   function find(id) { return S.data.items.filter(function (it) { return it.id === id; })[0]; }
@@ -98,12 +96,12 @@ window.TFS_AG_EDIT = function (A) {
       var it = find(id);
       var text = el.textContent.replace(/\s+/g, " ").trim();
       if (cancelled || !text || !it) { el.textContent = before; return; }
-      family(it).forEach(function (x) { x.text = text; });
+      it.text = text;
       save(S.data);
       // un promemoria ripetuto compare in più ante: il testo nuovo va in tutte
       Array.prototype.forEach.call(stage.querySelectorAll(".ag__txt"), function (other) {
         var o = find(other.getAttribute("data-id"));
-        if (o && (o.g || o.id) === (it.g || it.id)) other.textContent = text;
+        if (o === it) other.textContent = text;
       });
     }
     el.addEventListener("keydown", keys);
@@ -156,7 +154,6 @@ window.TFS_AG_EDIT = function (A) {
         return;
       }
       it.time = value;
-      it.part = "";
       save(S.data);
       afterPress(function () { moved(id, role); });
     });
@@ -164,12 +161,12 @@ window.TFS_AG_EDIT = function (A) {
 
   function closePick() {
     Array.prototype.forEach.call(stage.querySelectorAll(".ag__pick"), function (p) { p.parentNode.removeChild(p); });
-    Array.prototype.forEach.call(stage.querySelectorAll(".ag__when, .ag__rep"), function (b) { b.setAttribute("aria-expanded", "false"); });
+    Array.prototype.forEach.call(stage.querySelectorAll(".ag__when, .ag__rep, .ag__plus[aria-expanded]"), function (b) { b.setAttribute("aria-expanded", "false"); });
   }
   // il riquadro delle scelte va sotto la riga del promemoria, e si mette in vista
   function openPick(btn, box) {
     btn.setAttribute("aria-expanded", "true");
-    var row = btn.parentNode;
+    var row = btn.closest(".ag__it");
     row.parentNode.insertBefore(box, row.nextSibling);
     var a = box.getBoundingClientRect(), b = row.parentNode.getBoundingClientRect();
     if (a.bottom > b.bottom) row.parentNode.scrollTop += a.bottom - b.bottom;
@@ -203,7 +200,6 @@ window.TFS_AG_EDIT = function (A) {
     if (it.rep && k > it.date && n !== (it.every || 1)) { // cambia il passo da qui in avanti: i giorni prima restano com'erano
       var next = JSON.parse(JSON.stringify(it));
       next.id = uid();
-      delete next.g;
       next.date = k;
       it.until = keyOf(addDays(dayOf(k), -1));
       S.data.items.splice(S.data.items.indexOf(it) + 1, 0, next);
@@ -228,14 +224,14 @@ window.TFS_AG_EDIT = function (A) {
       b.type = "button";
       b.setAttribute("data-set", pt.id);
       b.setAttribute("data-for", it.id);
-      b.setAttribute("aria-pressed", partOf(it) === pt.id ? "true" : "false");
+      b.setAttribute("aria-pressed", it.part === pt.id ? "true" : "false");
       b.textContent = t(pt.key);
       li.appendChild(b);
     });
     openPick(btn, li);
   }
   document.addEventListener("click", function (e) {
-    if (!e.target.closest(".ag__when, .ag__rep, .ag__pick")) closePick();
+    if (!e.target.closest(".ag__when, .ag__rep, .ag__pick, .ag__plus")) closePick();
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePick(); });
 
@@ -243,7 +239,27 @@ window.TFS_AG_EDIT = function (A) {
     var el = doors[role];
     var input = el.querySelector(".ag__field");
     var timeInput = el.querySelector(".ag__at");
-    var partSel = el.querySelector(".ag__part");
+    var form = el.querySelector(".ag__add");
+    var partBtns = Array.prototype.slice.call(form.querySelectorAll(".ag__pbtn"));
+    var part = ""; // la fase scelta per quello che si sta scrivendo
+
+    function pickPart(id) {
+      part = id;
+      partBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-part") === id ? "true" : "false"); });
+    }
+    partBtns.forEach(function (b) {
+      b.addEventListener("mousedown", function (e) { e.preventDefault(); }); // il cursore resta dov'era
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-part");
+        pickPart(part === id ? "" : id);
+      });
+    });
+    // orario e fase compaiono andando a scrivere, e restano finché c'è qualcosa di non aggiunto
+    form.addEventListener("focusin", function () { form.classList.add("is-open"); });
+    form.addEventListener("focusout", function (e) {
+      if (form.contains(e.relatedTarget) || input.value.trim() || timeInput.value || part) return;
+      form.classList.remove("is-open");
+    });
 
     el.querySelector(".ag__list").addEventListener("click", function (e) {
       var del = e.target.closest("[data-del]");
@@ -257,14 +273,12 @@ window.TFS_AG_EDIT = function (A) {
         var m = find(mv.getAttribute("data-move"));
         if (!m) return;
         var to = keyOf(addDays(A.days()[role], 1));
-        family(m).forEach(function (x) {
-          x.date = to;
-          x.done = false;
-          delete x.rep;
-          delete x.every;
-          delete x.until;
-          delete x.dd;
-        });
+        m.date = to;
+        m.done = false;
+        delete m.rep;
+        delete m.every;
+        delete m.until;
+        delete m.dd;
         save(S.data);
         render();
         return;
@@ -290,7 +304,7 @@ window.TFS_AG_EDIT = function (A) {
         var p = find(set.getAttribute("data-for"));
         if (!p) return;
         e.stopPropagation();
-        if (partOf(p) === set.getAttribute("data-set")) { closePick(); return; }
+        if (p.part === set.getAttribute("data-set")) { closePick(); return; }
         p.part = set.getAttribute("data-set");
         save(S.data);
         moved(p.id, role);
@@ -302,14 +316,11 @@ window.TFS_AG_EDIT = function (A) {
       if (!hit) return;
       var it = find(hit.getAttribute("data-id"));
       if (!it) return;
-      // la spunta vale per tutte le copie, anche se una sola si ripete
       var done = !doneOn(it, k);
-      family(it).forEach(function (x) {
-        if (x.rep) {
-          x.dd = x.dd || {};
-          if (done) x.dd[k] = true; else delete x.dd[k];
-        } else if (x === it || x.date === k) x.done = done;
-      });
+      if (it.rep) {
+        it.dd = it.dd || {};
+        if (done) it.dd[k] = true; else delete it.dd[k];
+      } else it.done = done;
       save(S.data);
       render();
     });
@@ -324,24 +335,23 @@ window.TFS_AG_EDIT = function (A) {
     timeInput.addEventListener("input", function () { timeInput.classList.toggle("is-empty", !timeInput.value); updateAdd(role); });
     timeInput.addEventListener("change", function () { updateAdd(role); });
     input.addEventListener("input", function () { updateAdd(role); });
-    partSel.addEventListener("change", function () { updateAdd(role); });
 
-    el.querySelector(".ag__add").addEventListener("submit", function (e) {
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
       var text = input.value.trim();
       if (!text || !updateAdd(role)) return;
       S.data.items.push({
         id: uid(),
-        view: prefs.view,
         text: text,
         date: keyOf(A.days()[role]),
-        time: prefs.view === "orari" ? window.TFS_CLOCK.get(timeInput) : "",
-        part: prefs.view === "fasce" ? partSel.value : "",
+        time: window.TFS_CLOCK.get(timeInput),
+        part: part,
         done: false
       });
       input.value = "";
       timeInput.value = "";
       timeInput.classList.add("is-empty");
+      pickPart("");
       save(S.data);
       render();
       var ul = el.querySelector(".ag__list");

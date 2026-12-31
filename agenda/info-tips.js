@@ -20,16 +20,14 @@ window.TFS_INFO_TIPS = [
   [".ag__when", "agWhen"],                           // cambia la fase di un promemoria
   [".ag__every", "agEvery"],                         // ogni quanti giorni
   [".ag__pick", "agPick"],                           // le tre fasi da scegliere
+  [".ag__plus[data-tm]", "agAddTime"],               // "+ orario" e "+ fase"
+  [".ag__plus[data-when]", "agAddPart"],
   [".ag__tm", "agTm"],                               // orario di un promemoria (si corregge sul posto)
   [".ag__tmin", "agTm"],
   ['.ag__corner[data-late="left"]', "agLateLeft"],    // task saltate: interruttore, angoli, pulsante in Oggi e finestra
   ['.ag__corner[data-late="right"]', "agLateRight"],
   ["#ag-late-btn", "agLate"],
   [".ag__lost", "agLost"],
-  ["#ag-win [data-w=\"no\"]", "agWinNo"],
-  ["#ag-win [data-w=\"yes\"]", "agWinYes"],
-  ["#ag-win [data-w=\"cancel\"]", "agWinCancel"],
-  ["#ag-win [data-w=\"import\"]", "agWinImport"],
   ["#ag-win [data-w=\"close\"]", "agWinClose"],
   [".ag__clock [data-fmt=\"24\"]", "agClock24"],       // l'orologio
   [".ag__clock [data-fmt=\"12\"]", "agClock12"],
@@ -43,16 +41,15 @@ window.TFS_INFO_TIPS = [
   [".ag__w-del", "agWinDel"],
   [".ag__w-time", "agTime"],
   [".ag__w-part", "agPart"],
-  [".ag__w-skip", "agWinSkip"],
   ["#ag-export", "agExport"],                        // salva e ricarica i promemoria
   ["#ag-import", "agImport"],
   [".ag__rep", "agRep"],                             // frecce della ripetizione
   [".ag__chk", "agChk"],                             // casella "fatto"
   [".ag__txt", "agTxt"],                             // testo del promemoria (si modifica sul posto)
   [".ag__fw", "agField"],                            // campo dove si scrive il promemoria
-  [".ag__at", "agTime"],                             // casella dell'orario (vista Con orario)
-  [".ag__part", "agPart"],                           // menu della fase del giorno (vista Fasi del giorno)
-  [".ag__add button", "agAdd"],                      // più (aggiungi)
+  [".ag__at", "agTime"],                             // casella dell'orario per quello che si scrive
+  [".ag__pbtn", "agPart"],                           // le fasi del giorno per quello che si scrive
+  [".ag__go", "agAdd"],                      // più (aggiungi)
   [".ag__door--prev .ag__arr", "agArrPrev"],         // frecce e ritorno dell'anta di sinistra...
   [".ag__door--next .ag__arr", "agArrNext"],         // ...e di destra
   [".ag__door--prev .ag__rst", "agRstPrev"],

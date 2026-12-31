@@ -23,10 +23,8 @@
     uid = S.uid,
     load = S.load,
     save = S.save,
-    viewOf = S.viewOf,
     itemsOf = S.itemsOf,
     dayOf = S.dayOf,
-    family = S.family,
     doneOn = S.doneOn,
     repOn = S.repOn,
     ASPECTS = S.ASPECTS,
@@ -83,7 +81,11 @@
       '<span class="ag__sep" aria-hidden="true"></span><p class="ag__todo"></p>' +
       '<ul class="ag__list"></ul>' +
       '<form class="ag__add" autocomplete="off"><span class="ag__fw"><input class="ag__field" type="text" maxlength="140" placeholder=" "><span class="ag__ph" aria-hidden="true"><span class="ag__phi"></span></span></span>' +
-      '<input class="ag__at ag__time-in is-empty" type="text" inputmode="none" maxlength="8" autocomplete="off" placeholder="--:--"><select class="ag__part"></select><button type="submit"></button></form>';
+      '<button class="ag__go" type="submit"></button>' +
+      // orario e fase, facoltativi: la riga compare quando si va a scrivere (edit.js)
+      '<div class="ag__more"><input class="ag__at ag__time-in is-empty" type="text" inputmode="none" maxlength="8" autocomplete="off" placeholder="--:--">' +
+      PARTS.slice(1).map(function (pt) { return '<button class="ag__pbtn" type="button" data-part="' + pt.id + '" aria-pressed="false"></button>'; }).join("") +
+      '</div></form>';
     stage.insertBefore(el, stage.firstChild);
     return el;
   }
@@ -111,16 +113,6 @@
 
   function byTime(a, b) { return a.time < b.time ? -1 : a.time > b.time ? 1 : 0; }
 
-  // la fascia di un promemoria: quella scelta, oppure (se ha un orario) quella dell'ora
-  function partOf(it) {
-    if (it.part) return it.part;
-    if (it.time) {
-      var h = parseInt(it.time, 10);
-      return h < 12 ? "m" : h < 18 ? "p" : "s";
-    }
-    return "";
-  }
-
   function paintList(el, d, role) {
     var items = itemsOf(d);
     var ul = el.querySelector(".ag__list");
@@ -141,7 +133,17 @@
     }
 
     var dk = keyOf(d);
-    function row(it, showTime) {
+    // "+ orario" o "+ fase": solo dove l'organizzazione lo chiede e il promemoria non ce l'ha
+    function plus(it, kind) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ag__plus";
+      b.setAttribute(kind === "time" ? "data-tm" : "data-when", it.id);
+      if (kind === "part") b.setAttribute("aria-expanded", "false");
+      b.textContent = t(kind === "time" ? "ag.addTime" : "ag.addPart");
+      return b;
+    }
+    function row(it) {
       var done = doneOn(it, dk);
       var li = document.createElement("li");
       li.className = "ag__it" + (done ? " is-done" : "");
@@ -151,7 +153,7 @@
       chk.setAttribute("aria-label", t(done ? "ag.markTodo" : "ag.markDone"));
       chk.setAttribute("data-id", it.id);
       li.appendChild(chk);
-      if (showTime && it.time) {
+      if (prefs.view === "orari" && it.time) {
         var tm = document.createElement("span");
         tm.className = "ag__tm";
         tm.textContent = window.TFS_CLOCK.format(it.time);
@@ -166,9 +168,16 @@
       txt.className = "ag__txt";
       txt.textContent = it.text;
       txt.setAttribute("data-id", it.id);
-      li.appendChild(txt);
+      var missing = prefs.view === "orari" && !it.time ? "time" : prefs.view === "fasce" && !it.part ? "part" : "";
+      if (missing) { // il pulsante sta sotto il testo
+        var body = document.createElement("span");
+        body.className = "ag__body";
+        body.appendChild(txt);
+        body.appendChild(plus(it, missing));
+        li.appendChild(body);
+      } else li.appendChild(txt);
       // nella vista a fasi: il pulsante che cambia la fase
-      if (prefs.view === "fasce") {
+      if (prefs.view === "fasce" && it.part) {
         var wh = document.createElement("button");
         wh.type = "button";
         wh.className = "ag__when";
@@ -210,24 +219,24 @@
     }
 
     if (prefs.view === "orari") {
-      // con orari: prima quelli a orario (in ordine), poi quelli "durante la giornata"
+      // con orari: prima quelli a orario (in ordine), poi quelli senza
       var timed = items.filter(function (it) { return it.time; }).sort(byTime);
       var plain = items.filter(function (it) { return !it.time; });
       if (timed.length) group(t("ag.timed"));
-      timed.forEach(function (it) { row(it, true); });
-      if (timed.length && plain.length) group(t("ag.allDay"));
-      plain.forEach(function (it) { row(it, true); });
+      timed.forEach(row);
+      if (plain.length) group(t("ag.noTime"));
+      plain.forEach(row);
     } else if (prefs.view === "obiettivi") {
-      // solo obiettivi: un elenco semplice, senza ore, nell'ordine in cui li scrivi
-      items.forEach(function (it) { row(it, false); });
+      // solo obiettivi: solo il testo, nell'ordine in cui li scrivi
+      items.forEach(row);
     } else {
-      // mattina, pomeriggio, sera: senza ore. Nell'anta di oggi si vedono sempre tutte le fasce, nelle laterali solo quelle con qualcosa
-      PARTS.forEach(function (pt) {
-        var g = items.filter(function (it) { return partOf(it) === pt.id; }).sort(byTime);
-        if (!g.length && role !== "center") return;
-        if (!pt.id) { g.forEach(function (it) { row(it, false); }); return; } // senza fascia (scritti in un'altra organizzazione): in cima, senza titolo
+      // mattina, pomeriggio, sera, poi quelli senza fase; l'orario qui non si vede.
+      // Nell'anta di oggi si vedono sempre le tre fasi, nelle laterali solo quelle con qualcosa
+      PARTS.slice(1).concat(PARTS[0]).forEach(function (pt) {
+        var g = items.filter(function (it) { return (it.part || "") === pt.id; }).sort(byTime);
+        if (!g.length && (role !== "center" || !pt.id)) return;
         group(t(pt.key), !g.length);
-        g.forEach(function (it) { row(it, false); });
+        g.forEach(row);
       });
     }
 
@@ -259,19 +268,10 @@
       var at = el.querySelector(".ag__at");
       at.title = t("ag.timeLabel");
       at.setAttribute("aria-label", t("ag.timeLabel"));
-      var sel = el.querySelector(".ag__part");
-      var cur = sel.value;
-      sel.textContent = "";
-      PARTS.slice(1).forEach(function (pt) { // niente "durante la giornata": qui si sceglie tra mattina, pomeriggio e sera
-        var o = document.createElement("option");
-        o.value = pt.id;
-        o.textContent = t(pt.key);
-        sel.appendChild(o);
+      PARTS.slice(1).forEach(function (pt) {
+        el.querySelector('.ag__pbtn[data-part="' + pt.id + '"]').textContent = t(pt.key);
       });
-      sel.value = cur || "m"; // di base: mattina
-      sel.title = t("ag.partLabel");
-      sel.setAttribute("aria-label", t("ag.partLabel"));
-      el.querySelector(".ag__add button").setAttribute("aria-label", t("ag.add"));
+      el.querySelector(".ag__go").setAttribute("aria-label", t("ag.add"));
     });
     doors.prev.querySelector(".ag__arr").setAttribute("aria-label", t("ag.earlier"));
     doors.next.querySelector(".ag__arr").setAttribute("aria-label", t("ag.later"));
@@ -345,7 +345,6 @@
       savePrefs();
       paintOptions();
       render();
-      tell("ag:view");
     });
   });
 
@@ -377,13 +376,11 @@
   stage.addEventListener("transitionend", function (e) { if (e.propertyName === "grid-template-columns") measurePh(); }); // le ante cambiano larghezza
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measurePh);
 
-  // il + resta spento finché non c'è tutto quello che serve: il testo e, secondo l'organizzazione, l'orario o la fascia
+  // il + resta spento finché non c'è il testo (orario e fase sono facoltativi)
   function updateAdd(role) {
     var el = doors[role];
     var ok = el.querySelector(".ag__field").value.trim() !== "";
-    if (prefs.view === "orari" && !window.TFS_CLOCK.get(el.querySelector(".ag__at"))) ok = false;
-    if (prefs.view === "fasce" && !el.querySelector(".ag__part").value) ok = false;
-    el.querySelector(".ag__add button").disabled = !ok;
+    el.querySelector(".ag__go").disabled = !ok;
     return ok;
   }
 
@@ -454,20 +451,20 @@
   doors.prev.querySelector(".ag__rst").addEventListener("click", function () { shift("prev", 1 - back); });
   doors.next.querySelector(".ag__rst").addEventListener("click", function () { shift("next", 1 - ahead); });
 
-  var edit = window.TFS_AG_EDIT({ stage: stage, doors: doors, ROLES: ROLES, days: function () { return days; }, t: t, render: render, updateAdd: updateAdd, partOf: partOf });
+  var edit = window.TFS_AG_EDIT({ stage: stage, doors: doors, ROLES: ROLES, days: function () { return days; }, t: t, render: render, updateAdd: updateAdd });
 
-  // quello che serve a file.js (salva e ricarica) e a carry.js (task di altre organizzazioni e task saltate)
+  // quello che serve a file.js (salva e ricarica) e a carry.js (task saltate)
   window.TFS_AGENDA = {
     items: function () { return S.data.items; },
     confirm: edit.confirm,
     replace: function (items) {
-      S.data = { v: 1, items: items };
+      S.data = { v: 1, items: S.unify(items) };
       save(S.data);
       renderAll();
     },
     prefs: prefs, savePrefs: savePrefs, paintOptions: paintOptions,
     save: function () { save(S.data); renderAll(); },
-    viewOf: viewOf, partOf: partOf, family: family, keyOf: keyOf, dayOf: dayOf, format: format, uid: uid,
+    keyOf: keyOf, dayOf: dayOf, format: format, uid: uid,
     today: function () { return doors.center; }
   };
 
@@ -483,7 +480,6 @@
     document.body.classList.add("is-entered");
     // il foglio caduto resta spostato in basso: tolto, la pagina non può più scorrere sotto il bordo
     leafEl.addEventListener("animationend", function () { leafEl.hidden = true; });
-    tell("ag:enter");
   }
 
   // Vale tutta la pagina (come nella home e in Racconti brevi). Lingua, lettore, pallini e barra stanno fuori da #page.

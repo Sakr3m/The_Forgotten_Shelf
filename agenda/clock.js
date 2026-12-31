@@ -205,7 +205,8 @@
     } else if (e.key === "Enter" && e.target === input) close();
   }, true);
   window.addEventListener("resize", close);
-  document.addEventListener("scroll", close, true);
+  // se scorre la lista (anche solo perché il campo è appena comparso) l'orologio segue il suo campo
+  document.addEventListener("scroll", function () { if (box) place(); }, true);
   // con un'altra lingua può cambiare anche il modo di partenza
   new MutationObserver(function () { close(); reshow(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 

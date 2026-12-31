@@ -9,9 +9,9 @@
   // ---------- Dati ----------
   // I promemoria stanno solo nel browser dell'utente (localStorage, chiave STORE_KEY), mai sul sito, come
   // { "v": 1, "items": [ { "id": "...", "text": "...", "date": "AAAA-MM-GG", "time": "HH:MM" oppure "", "part": "m", "p", "s" oppure "", "done": false,
-  //   "g": lo stesso promemoria portato in un'altra organizzazione (le copie vanno insieme: fatto, giorno e testo), "seen": domanda già risposta,
   //   e se si ripete: "rep": true, "every": ogni quanti giorni (2-7, assente = tutti i giorni), "until": "AAAA-MM-GG" (ultimo giorno in cui compare) oppure null, "dd": { "AAAA-MM-GG": true } (fatto, giorno per giorno) } ] }
-  // (part è la fascia scelta nell'organizzazione mattina, pomeriggio, sera)
+  // La lista è una sola: l'organizzazione (orari, obiettivi, fasi del giorno) decide solo cosa si vede di ogni promemoria.
+  // (part è la fase del giorno: mattina, pomeriggio, sera)
   var STORE_KEY = "tfs.agenda";
   var memory = null; // se il browser non permette di salvare, si resta in memoria finché la pagina è aperta
 
@@ -37,28 +37,49 @@
     window.TFS_SAVE_WARN(failed);
   }
 
-  S.data = load();
+  // Prima ogni organizzazione aveva la sua lista (campo "view") e lo stesso promemoria poteva avere una copia per lista, legate da "g":
+  // le copie diventano un promemoria solo, che tiene orario, fase, spunte e ripetizione.
+  function unify(items) {
+    var by = Object.create(null), out = [];
+    items.forEach(function (it) {
+      if (!it) return;
+      var g = it.g || it.id;
+      delete it.g;
+      delete it.view;
+      delete it.seen;
+      if (!(g in by)) { by[g] = out.push(it) - 1; return; }
+      var a = out[by[g]], base = it.rep && !a.rep ? it : a, other = base === a ? it : a;
+      base.time = a.time || it.time || "";
+      base.part = a.part || it.part || "";
+      if (base.rep) {
+        base.dd = base.dd || {};
+        Object.keys(other.dd || {}).forEach(function (k) { base.dd[k] = true; });
+        if (other.done) base.dd[other.date] = true;
+      } else base.done = !!(a.done || it.done);
+      out[by[g]] = base;
+    });
+    return out;
+  }
 
-  // Ogni promemoria appartiene all'organizzazione in cui e' stato scritto (view); gli altri non si toccano, ricompaiono tornando in quella.
-  // Quelli salvati prima di questa regola la deducono da cosa hanno: fascia -> fasce, orario -> orari, niente -> obiettivi.
-  function viewOf(it) { return it.view || (it.part ? "fasce" : it.time ? "orari" : "obiettivi"); }
+  function read() {
+    var d = load();
+    d.items = unify(d.items);
+    return d;
+  }
+
+  S.data = read();
 
   // Un promemoria compare nel suo giorno e, se si ripete (rep), ogni "every" giorni dopo, fino all'ultimo (until) se c'è
   function itemsOf(d) {
     var k = keyOf(d);
     return S.data.items.filter(function (it) {
-      if (!it || viewOf(it) !== prefs.view) return false; // ogni organizzazione ha i suoi promemoria
+      if (!it) return false;
       if (it.date === k) return true;
       if (it.rep !== true || k <= it.date || (it.until && k > it.until)) return false;
       return dayDiff(d, dayOf(it.date)) % (it.every || 1) === 0;
     });
   }
   function dayOf(k) { var p = k.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); }
-  // il promemoria e le sue copie nelle altre organizzazioni
-  function family(it) {
-    var g = it.g || it.id;
-    return S.data.items.filter(function (x) { return (x.g || x.id) === g; });
-  }
   // fatto o no, in quel giorno (un promemoria che si ripete si spunta giorno per giorno)
   function doneOn(it, k) { return it.rep ? !!(it.dd && it.dd[k]) : !!it.done; }
   // pallino della ripetizione acceso in quel giorno: si ripete ancora anche il giorno dopo
@@ -81,7 +102,7 @@
     { id: "fasce",     key: "ag.view.parts" }
   ];
   var PARTS = [
-    { id: "",  key: "ag.allDay" },
+    { id: "",  key: "ag.noPart" },
     { id: "m", key: "ag.part.m" },
     { id: "p", key: "ag.part.p" },
     { id: "s", key: "ag.part.e" }
@@ -102,8 +123,11 @@
       prefs.zm = saved.zm === true;
       if (saved.late === "left" || saved.late === "right") prefs.late = saved.late;
     }
-    // prima visita con la scelta di prima (mai salvata) e promemoria già scritti: si resta nella loro organizzazione, così non "spariscono"
-    else if (S.data.items.length) prefs.view = viewOf(S.data.items[S.data.items.length - 1]);
+    // organizzazione mai scelta e promemoria già scritti: si parte da quella che mostra ciò che ha l'ultimo
+    else if (S.data.items.length) {
+      var last = S.data.items[S.data.items.length - 1];
+      prefs.view = last.part ? "fasce" : last.time ? "orari" : "obiettivi";
+    }
   } catch (e) { /* si parte dal bianco, con i soli obiettivi */ }
 
   function savePrefs() {
@@ -113,6 +137,6 @@
   function pick(list, id) { return list.filter(function (x) { return x.id === id; })[0] || list[0]; }
 
   [
-    ["STORE_KEY", STORE_KEY], ["PREFS_KEY", PREFS_KEY], ["pad", pad], ["keyOf", keyOf], ["startOfDay", startOfDay], ["addDays", addDays], ["dayDiff", dayDiff], ["uid", uid], ["load", load], ["save", save], ["viewOf", viewOf], ["itemsOf", itemsOf], ["dayOf", dayOf], ["family", family], ["doneOn", doneOn], ["repOn", repOn], ["ASPECTS", ASPECTS], ["VIEWS", VIEWS], ["PARTS", PARTS], ["prefs", prefs], ["ZOOMS", ZOOMS], ["savePrefs", savePrefs], ["pick", pick]
+    ["STORE_KEY", STORE_KEY], ["PREFS_KEY", PREFS_KEY], ["pad", pad], ["keyOf", keyOf], ["startOfDay", startOfDay], ["addDays", addDays], ["dayDiff", dayDiff], ["uid", uid], ["load", read], ["unify", unify], ["save", save], ["itemsOf", itemsOf], ["dayOf", dayOf], ["doneOn", doneOn], ["repOn", repOn], ["ASPECTS", ASPECTS], ["VIEWS", VIEWS], ["PARTS", PARTS], ["prefs", prefs], ["ZOOMS", ZOOMS], ["savePrefs", savePrefs], ["pick", pick]
   ].forEach(function (e) { S[e[0]] = e[1]; });
 })();

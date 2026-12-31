@@ -414,42 +414,12 @@
 }
 .ag__add .ag__at.is-empty { color: rgba(var(--t-text-rgb), 0.8); }
 
-/* con l'orario o la fascia da scegliere, il testo va su una riga (in tutte e tre le ante) e il resto sotto */
-.ag__stage[data-view="orari"] .ag__add,
-.ag__stage[data-view="fasce"] .ag__add { flex-wrap: wrap; }
-.ag__stage[data-view="orari"] .ag__fw,
-.ag__stage[data-view="fasce"] .ag__fw { flex: 1 1 100%; }
-.ag__stage[data-view="orari"] .ag__add .ag__at { flex: 1; width: auto; }
-.ag__stage[data-view="fasce"] .ag__add .ag__part { flex: 1; width: auto; }
-.ag__door--side .ag__add .ag__at { font-size: calc(15 * var(--p)); height: calc(35 * var(--p)); }
-
-/* scelta della fascia (solo nell'organizzazione mattina, pomeriggio, sera) */
-.ag__add .ag__part {
-  flex: none;
-  height: calc(40 * var(--p));
-  width: calc(170 * var(--p));
-  padding: calc(5 * var(--p)) 2px;
-  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
-  font-weight: 400;
-  font-size: calc(20 * var(--p));
-  color: var(--ag-ink-strong);
-  background: transparent;
-  border: 0;
-  border-bottom: 2px solid rgba(var(--t-main-rgb), 0.4);
-  outline: none;
-  cursor: pointer;
-  color-scheme: var(--ag-cs);
-}
-.ag__add .ag__part:focus { border-bottom-color: var(--t-light); }
-.ag__add .ag__part option { color: #111; background: #f3f3f3; }
-.ag__door--side .ag__add .ag__part { font-size: calc(15 * var(--p)); height: calc(35 * var(--p)); }
-
-.ag__stage[data-view="orari"] .ag__part,
-.ag__stage[data-view="obiettivi"] .ag__part,
-.ag__stage[data-view="obiettivi"] .ag__at,
-.ag__stage[data-view="fasce"] .ag__at { display: none; }
-
-.ag__add button {
+/* la prima riga è il testo con il più; sotto, orario e fase (facoltativi), che compaiono andando a scrivere */
+.ag__add { flex-wrap: wrap; }
+.ag__more { display: none; flex: 1 1 100%; flex-wrap: wrap; justify-content: center; align-items: center; gap: calc(10 * var(--p)); }
+.ag__add.is-open .ag__more { display: flex; }
+.ag__more .ag__at { flex: none; height: calc(30 * var(--p)); font-size: calc(15 * var(--p)); }
+.ag__add .ag__go {
   flex: none;
   position: relative;
   width: calc(35 * var(--p));
@@ -460,7 +430,7 @@
   cursor: pointer;
 }
 /* il "+" è disegnato con due linee, non con il carattere: così sta davvero al centro del pulsante (il glifo stava più in basso) */
-.ag__add button::before {
+.ag__add .ag__go::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -475,11 +445,11 @@
   border-radius: var(--ag-btn-radius);
   clip-path: var(--ag-btn-clip);
 }
-.ag__add button:hover::before { background-color: rgba(var(--t-main-rgb), 0.3); }
-/* spento finché mancano il testo o l'orario/la fascia */
-.ag__add button:disabled { cursor: default; }
-.ag__add button:disabled::before { opacity: 0.35; }
-.ag__add button:disabled:hover::before { background-color: rgba(var(--t-main-rgb), 0.12); }
+.ag__add .ag__go:hover::before { background-color: rgba(var(--t-main-rgb), 0.3); }
+/* spento finché manca il testo */
+.ag__add .ag__go:disabled { cursor: default; }
+.ag__add .ag__go:disabled::before { opacity: 0.35; }
+.ag__add .ag__go:disabled:hover::before { background-color: rgba(var(--t-main-rgb), 0.12); }
 
 /* ---------- Nota sotto le tre ante: i dati restano sul dispositivo ---------- */
 .ag__note {
@@ -706,7 +676,7 @@
 }
 .ag__door--side .ag__tmin { width: calc(75 * var(--p)); font-size: calc(10 * var(--p)); }
 .ag__pick { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(10 * var(--p)); margin: 0; padding: calc(5 * var(--p)) 0 calc(10 * var(--p)); list-style: none; }
-.ag__pick button {
+.ag__pick button, .ag__pbtn {
   padding: calc(5 * var(--p)) calc(15 * var(--p));
   border: 2px solid rgba(var(--t-main-rgb), 0.45);
   border-radius: var(--ag-chk-radius);
@@ -717,7 +687,26 @@
   font-size: calc(15 * var(--p));
   cursor: pointer;
 }
-.ag__pick button:hover, .ag__pick button:focus-visible { border-color: var(--t-bright); color: var(--t-bright); }
-.ag__pick button[aria-pressed="true"] { border-color: var(--t-bright); color: var(--t-bright); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.6); }
+.ag__pick button:hover, .ag__pick button:focus-visible, .ag__pbtn:hover, .ag__pbtn:focus-visible { border-color: var(--t-bright); color: var(--t-bright); }
+.ag__pick button[aria-pressed="true"], .ag__pbtn[aria-pressed="true"] { border-color: var(--t-bright); color: var(--t-bright); box-shadow: 0 0 calc(10 * var(--p)) rgba(var(--t-halo-rgb), 0.6); }
 .ag__it.is-moved { animation: ag-moved 1.2s ease-out; }
 @keyframes ag-moved { from { background: rgba(var(--t-halo-rgb), 0.35); } to { background: transparent; } }
+
+/* ---------- "+ orario" e "+ fase", sotto il testo di chi non ce l'ha ---------- */
+.ag__body { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: calc(5 * var(--p)); }
+.ag__body .ag__txt { flex: none; align-self: stretch; }
+.ag__body .ag__tmin { align-self: flex-start; }
+.ag__plus {
+  height: calc(25 * var(--p));
+  padding: 0 calc(10 * var(--p));
+  border: 2px dashed rgba(var(--t-main-rgb), 0.6);
+  border-radius: calc(15 * var(--p));
+  background: transparent;
+  color: rgba(var(--t-text-rgb), 0.85);
+  font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif);
+  font-style: italic;
+  font-size: calc(15 * var(--p));
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ag__plus:hover, .ag__plus:focus-visible { border-color: var(--t-bright); color: var(--t-bright); outline: none; }
