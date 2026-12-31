@@ -11,7 +11,9 @@
   var page = document.getElementById("page");
   var field = document.getElementById("sn-field");
   var welcome = document.getElementById("sn-welcome");
-  function hintRect() { // dove sta davvero la scritta "Clicca per entrare"
+  var hint = null; // misurata una volta (build): misurarla a ogni fotogramma costringeva il browser a ricalcolare la pagina
+  function hintRect() { return hint || (hint = measureHint()); }
+  function measureHint() { // dove sta davvero la scritta "Clicca per entrare"
     var r = document.createRange();
     r.selectNodeContents(welcome.querySelector(".home__hint"));
     var at = r.getBoundingClientRect(), x = window.TFS_DEVICE.box().x; // nelle misure del sito
@@ -125,6 +127,8 @@
 
   function build() {
     cancelAnimationFrame(raf);
+    if (stopped) return; // dopo il click la lente non serve più (ridimensionando o cambiando lingua)
+    hint = null;
     W = window.TFS_DEVICE.box().w;
     H = window.innerHeight;
     field.textContent = "";
@@ -272,7 +276,7 @@
     page.classList.add("is-entered");
     document.body.classList.add("is-entered");
     // la lente svanisce (il CSS la dissolve in 1 s) e poi smette di girare
-    setTimeout(function () { cancelAnimationFrame(raf); stopped = true; }, reduceMotion ? 0 : cfg.transition.fadeMs);
+    setTimeout(function () { cancelAnimationFrame(raf); stopped = true; field.textContent = ""; }, reduceMotion ? 0 : cfg.transition.fadeMs);
   }
 
   // Vale tutta la pagina (come nella home e nelle altre pagine). Lingua, lettore, pallini e barra stanno fuori da #page.

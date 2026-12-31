@@ -14,6 +14,9 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // fuori dallo schermo: con 10vw in fondo agli stendardi risaliti restava in vista la punta
+  var AWAY = "translateY(calc(-100% - 15 * var(--vw)))";
+
   var sagas = [];
   var flags = [];
   var sagaIdx = -1;
@@ -36,7 +39,8 @@
 
   function tr(key) { return (window.TFS_T && window.TFS_T(key)) || ""; }
   function entered() { return page.classList.contains("is-entered"); }
-  function vw(px) { return (px / 19.2).toFixed(5) + "vw"; }
+  // misure del sito (--vw si ferma quando la finestra è più larga del disegno): con i vw puri gli stendardi si spostavano rispetto all'asta
+  function vw(px) { return "calc(" + (px / 19.2).toFixed(5) + " * var(--vw))"; }
   function ms(n) { return reduceMotion ? 1 : n; }
   function setState(s) { state = s; ui.setAttribute("data-state", s); }
 
@@ -126,7 +130,7 @@
     var a = anim(
       f,
       [
-        { transform: "translateY(calc(-100% - 10vw)) rotate(0deg)" },
+        { transform: AWAY + " rotate(0deg)" },
         { transform: "translateY(0) rotate(2.2deg)", offset: 0.55 },
         { transform: "translateY(0) rotate(-1.3deg)", offset: 0.75 },
         { transform: "translateY(0) rotate(0.7deg)" }
@@ -146,7 +150,7 @@
 
   function lift(f, delay) {
     if (f._sw) f._sw.cancel();
-    return anim(f, [{ transform: "translateY(0)" }, { transform: "translateY(calc(-100% - 10vw))" }],
+    return anim(f, [{ transform: "translateY(0)" }, { transform: AWAY }],
       { duration: 750, delay: reduceMotion ? 0 : delay, easing: "cubic-bezier(.6,0,.9,.5)", fill: "forwards" });
   }
 
