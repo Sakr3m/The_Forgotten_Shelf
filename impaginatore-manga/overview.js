@@ -10,7 +10,7 @@
 
   function sheet(n, height) {
     var p = ED.project(), pg = p.pages[n], c = document.createElement("canvas");
-    var unit = window.TFS_DEVICE.box().w / 1920, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var unit = window.TFS_DEVICE.box().w / 1920, dpr = Math.min(window.TFS_DEVICE.isTablet ? 1.5 : 2, window.devicePixelRatio || 1);
     var h = height * unit, k = h / M.H;
     c.style.width = M.width(pg) * k + "px";
     c.style.height = h + "px";

@@ -1,5 +1,7 @@
 /* Stili comuni a tutte le pagine del sito */
 
+@import url("rotate.css?v=20261231gira");
+
 *,
 *::before,
 *::after {

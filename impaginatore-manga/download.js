@@ -11,6 +11,9 @@
   var size = el("im-val-dpi"), said = el("im-val-dl"), hovered = null, fading = false;
   var chosen = {}, busy = false;
 
+  // sul tablet niente 600 DPI: una tavola così grande (quasi 30 milioni di punti) non sta in memoria
+  if (window.TFS_DEVICE.isTablet) page.querySelector('[data-dl="dpi:600"]').hidden = true;
+
   // le scelte dello scaricamento. La tavola è larga 188 mm (un B5 con l'abbondanza)
   var set = { dpi: "300", color: "color", format: "png" };
   function image(n, type) {

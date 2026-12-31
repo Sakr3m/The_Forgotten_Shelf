@@ -42,12 +42,6 @@ window.TFS_PHONE_UI = function (page) {
     tap.textContent = tr("rb.tap");
   }
 
-  // telefono in orizzontale: solo l'invito a girarlo
-  if (device.isPhone || device.isRotate) {
-    var turn = el("div", { id: "ph-rotate" }, body);
-    turn.innerHTML = icon("M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2");
-    text("p", {}, "rb.rotate", turn);
-  }
   if (!device.isPhone) return null;
 
   // iPhone ignora il CSS per lo zoom con due dita: si ferma il gesto

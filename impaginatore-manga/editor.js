@@ -46,6 +46,8 @@
     saveTimer = window.setTimeout(flush, 250);
   }
 
+  function fail() { window.TFS_SAVE_WARN(true); } // immagine o progetto non salvati
+
   // Due frasi a turno sotto il foglio, 5 secondi l'una (la dissolvenza è in style.css): prima quella sul dispositivo, poi condivisione e sostegno
   var NOTES = ["mm.note", "mm.noteUse"], noteAt = 0;
   function caption() {
@@ -258,7 +260,7 @@
   function push(entry) {
     undo.push(entry);
     redo = [];
-    if (undo.length > 40) undo.shift();
+    if (undo.length > (window.TFS_DEVICE.isTablet ? 20 : 40)) undo.shift();
   }
   function snapshot() { push(record()); }
   function mirror() { // verso di lettura: si specchiano tutte le tavole
@@ -868,8 +870,8 @@
     if (!panel) return;
     var url = URL.createObjectURL(f), im = new Image();
     im.onload = function () {
-      // le immagini troppo grandi si rimpiccioliscono: 2000 px sul lato lungo
-      var k = Math.min(1, 2000 / Math.max(im.width, im.height));
+      // le immagini troppo grandi si rimpiccioliscono: 2000 px sul lato lungo (1600 sul tablet)
+      var k = Math.min(1, (window.TFS_DEVICE.isTablet ? 1600 : 2000) / Math.max(im.width, im.height));
       var c = document.createElement("canvas");
       c.width = Math.round(im.width * k);
       c.height = Math.round(im.height * k);

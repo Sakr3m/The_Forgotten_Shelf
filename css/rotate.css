@@ -1,0 +1,12 @@
+/* Il testo a schermo pieno che chiede di girare il dispositivo (js/device.js): solo il testo, al centro. */
+
+#tfs-rotate { display: none; }
+html.is-blocked #tfs-rotate { display: flex; }
+@media (orientation: landscape) { html.is-phone #tfs-rotate { display: flex; } }
+@media (orientation: portrait) { html.is-upright #tfs-rotate { display: flex; } }
+html.is-blocked body > *:not(#tfs-rotate) { display: none; }
+html body > #tfs-rotate {
+  position: fixed; inset: 0; z-index: 2147483000; align-items: center; justify-content: center; padding: 0 30px;
+  background: #000; color: var(--t-bright); font: 700 25px/35px "Cormorant Garamond", var(--serif); text-align: center;
+}
+#tfs-rotate p { margin: 0; }

@@ -21,7 +21,7 @@
     var cw = Math.min(w, Math.floor(W * s)), ch = Math.min(h, Math.floor(M.H * s));
     canvas.style.width = cw + "px";
     canvas.style.height = ch + "px";
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var dpr = Math.min(window.TFS_DEVICE.isTablet ? 1.5 : 2, window.devicePixelRatio || 1); // sul tablet la tela pesa meno
     canvas.width = Math.floor(cw * dpr);
     canvas.height = Math.floor(ch * dpr);
     clamp(cw, ch);

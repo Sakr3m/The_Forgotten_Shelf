@@ -1,16 +1,6 @@
 /* Versione verticale (js/phone.js), comune alle pagine che ce l'hanno. Tutto sotto html.is-phone / .is-rotate: la
    versione PC non ne è toccata. Misure in px, multipli di 5 (bordi esclusi). */
 
-#ph-rotate { display: none; }
-html.is-rotate #ph-rotate { display: flex; }
-@media (orientation: landscape) { html.is-phone #ph-rotate { display: flex; } }
-html.is-rotate body > *:not(#ph-rotate) { display: none; }
-html body > #ph-rotate {
-  position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
-  background: #000; color: var(--t-bright); font: 400 20px/25px Georgia, "Times New Roman", serif; text-align: center; padding: 0 30px;
-}
-#ph-rotate svg { width: 50px; height: 50px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; transform: rotate(-90deg); }
-
 /* del guscio del PC restano solo le funzioni: l'aspetto è quello di qui */
 html.is-rotate body,
 html.is-phone body { position: static; height: 100%; }

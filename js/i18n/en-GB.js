@@ -2,7 +2,6 @@
 
 window.TFS_I18N.strings["en-GB"] = {
   "rb.tap": "Tap to enter",
-  "rb.rotate": "Rotate your device",
   "rb.menu": "Menu",
   "rb.report": "Report",
   "sf.macro": "Many universes, each with its own story.\nSome stay far apart.\nOthers, sooner or later, touch.",
