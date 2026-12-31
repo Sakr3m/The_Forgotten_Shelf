@@ -47,6 +47,11 @@
   }
   if (!device.isPhone) return;
 
+  // iPhone ignora il CSS per lo zoom con due dita: si ferma il gesto
+  ["gesturestart", "gesturechange"].forEach(function (type) {
+    document.addEventListener(type, function (e) { e.preventDefault(); }, { passive: false });
+  });
+
   var cfg = window.TFS_CONFIG;
   var root = el("div", { id: "ph" }, body);
 
