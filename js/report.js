@@ -121,6 +121,7 @@
 
   window.TFS_OVERLAY({
     button: "report-button",
+    onlyButton: document.documentElement.classList.contains("is-phone"), // al telefono si chiude solo con la X, come Steam
     enabled: true,
     className: "rp",
     build: function (root) {
