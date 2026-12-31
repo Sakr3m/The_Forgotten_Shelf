@@ -499,6 +499,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
   padding: calc(15 * var(--v)) calc(250 * var(--v)) calc(15 * var(--v)) calc(350 * var(--v));
   background: #08070a;
   border: 2px solid var(--t-edge);
+  box-shadow: 0 0 0 100vmax #000; /* fuori dal banco non spunta niente della pagina */
   transition: none;
 }
 
@@ -529,7 +530,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 #mg-rail-right { top: calc(50% - 90 * var(--v)); } /* la scheda di Seleziona, al centro dello stesso spazio */
 #mg-rail .mg__set + .mg__set::before, .mg__rail--info .mg__set:has(> #mg-done)::before { content: ""; position: absolute; left: 0; right: 0; top: calc(-27 * var(--v)); height: 2px;
   background: linear-gradient(to right, transparent, rgba(var(--t-main-rgb), 0.55), transparent); }
-.mg__rail--info { gap: calc(50 * var(--v)); top: auto; bottom: calc(27px + 50 * var(--v)); transform: none; }
+.mg__rail--info { gap: calc(50 * var(--v)); top: auto; bottom: calc(27px + 50 * var(--v) + var(--pad-y)); transform: none; }
 .mg__pal .mg__thumb { width: 82%; height: 82%; display: block; pointer-events: none; filter: brightness(1.3) saturate(1.1); }
 .mg__set { position: relative; display: flex; justify-content: center; gap: calc(50 * var(--v)); width: calc(150 * var(--v)); height: calc(50 * var(--v)); } /* 50 px tra un pallino e l'altro; a destra due per riga */
 #mg-rail .mg__set { width: calc(250 * var(--v)); } /* a sinistra tre */
@@ -671,7 +672,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
 
 /* il pannello di fronte allo strumento: livelli di pallini a due a due, il nome sotto ogni livello e una riga sottile tra l'uno e l'altro */
 /* al centro esatto dello spazio tra la cornice (50 px di nero) e la riga sopra Fine, come la scheda di Seleziona */
-#mg-panel { top: calc(27px + 50 * var(--v)); bottom: calc(27px + 227 * var(--v)); transform: none; gap: 0; transition: opacity 0.25s ease; }
+#mg-panel { top: calc(27px + 50 * var(--v) + var(--pad-y)); bottom: calc(27px + 227 * var(--v) + var(--pad-y)); transform: none; gap: 0; transition: opacity 0.25s ease; }
 #mg-panel.is-fading { opacity: 0; pointer-events: none; }
 .mg.has-panel #mg-rail-right { visibility: hidden; }
 .mg__level { position: relative; flex: 1 0 auto; align-content: center; display: grid; grid-template-columns: repeat(2, calc(50 * var(--v))); justify-content: center; column-gap: calc(50 * var(--v)); width: calc(150 * var(--v)); }

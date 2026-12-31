@@ -1408,16 +1408,32 @@
     document.addEventListener(type, function (e) { handy(editing && (e.ctrlKey || e.metaKey)); });
   });
   window.addEventListener("blur", function () { handy(false); });
+  // ingrandisce di f il punto sotto "was" e lo porta sotto "now" (rotella e due dita, gestures.js)
+  function zoomAt(was, now, f) {
+    var p = point(was), z = Math.max(1, Math.min(5, view.z * f));
+    view.x = p.x - (p.x - view.x) * view.z / z;
+    view.y = p.y - (p.y - view.y) * view.z / z;
+    view.z = z;
+    var k = world.W / z / canvas.getBoundingClientRect().width;
+    view.x -= (now.clientX - was.clientX) * k;
+    view.y -= (now.clientY - was.clientY) * k;
+    clampView();
+    redraw();
+  }
+  // il secondo dito arriva: quello che il primo aveva cominciato non vale
+  function abort() {
+    closeName(false);
+    if (!drag) return;
+    var stroke = !drag.pan;
+    drag = null;
+    M.stroking = M.steady = false;
+    if (stroke) travel(undo, []);
+  }
   canvas.addEventListener("wheel", function (e) { // rotella: ingrandisce dove sta il mouse
     if (!editing) return;
     e.preventDefault();
     if (e.ctrlKey || e.metaKey || e.shiftKey) return; // quella è per le barre (bars.js)
-    var p = point(e), z = Math.max(1, Math.min(5, view.z * (e.deltaY < 0 ? 1.2 : 1 / 1.2)));
-    view.x = p.x - (p.x - view.x) * view.z / z;
-    view.y = p.y - (p.y - view.y) * view.z / z;
-    view.z = z;
-    clampView();
-    redraw();
+    zoomAt(e, e, e.deltaY < 0 ? 1.2 : 1 / 1.2);
   }, { passive: false });
 
   document.addEventListener("keydown", function (e) {
@@ -1445,7 +1461,7 @@
     opts: function () { return opts; }, text: t, seeded: function (tool) { return !!SCATTER[tool]; }, refresh: refresh, exportImage: exportImage,
     editing: function () { return editing && !!world; }, enter: enter, back: back, flush: flush,
     depth: function () { return trail.length; },
-    pick: pick,
+    pick: pick, zoomAt: zoomAt, abort: abort,
     setArt: function (art) {
       if (later) return hold({ art: art, style: "color", styleSet: "1" });
       opts.art = art;

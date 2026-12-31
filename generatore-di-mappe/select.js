@@ -178,6 +178,14 @@
   }
   canvas.addEventListener("pointerup", end);
   canvas.addEventListener("pointercancel", end);
+  // due dita sulla mappa (gestures.js): lo spostamento o il riquadro in corso si lasciano
+  E.abortSelect = function () {
+    if (!drag) return;
+    if (drag.box) chosen = drag.before;
+    else if (drag.moved) move(Math.round(drag.from.x - drag.at.x), Math.round(drag.from.y - drag.at.y));
+    drag = null;
+    E.redraw();
+  };
 
   // doppio clic su un nome: lo si riscrive o gli si cambia grandezza
   canvas.addEventListener("dblclick", function (e) {
