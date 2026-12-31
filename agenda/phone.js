@@ -1,6 +1,6 @@
 /* Agenda in verticale (telefono e tablet; la parte comune è ../js/phone.js). Promemoria, salvataggio, finestre e orologio
    sono gli stessi del PC (script.js e compagni): qui si spostano soltanto i loro pezzi. C'è un'anta sola, quella di mezzo,
-   che scorre i giorni con le frecce sotto o strisciando il dito; il pallino accanto apre le impostazioni.
+   che scorre i giorni con le frecce ai lati del giorno o strisciando il dito; il pallino in alto a destra apre le impostazioni.
    Non ci sono Modalità zoom né scambio dei lati. */
 
 (function () {
@@ -22,17 +22,17 @@
   var z = document.getElementById("ag-z").parentNode, name = document.getElementById("ag-z-name");
   [z.previousElementSibling, z, name, name.nextElementSibling].forEach(function (n) { n.classList.add("ag__nophone"); });
 
-  // sotto l'anta: giorno prima, "Oggi", giorno dopo e le impostazioni
-  var bar = ui.el("div", { id: "ag-bar" }, page);
-  function round(id, key, path) {
-    var b = ui.el("button", { type: "button", "class": "ag__pal", id: id }, bar);
+  // dentro l'anta: giorno prima e dopo ai lati del giorno, le impostazioni nell'angolo in alto a destra
+  var door = stage.querySelector(".ag__door--center");
+  function round(box, id, key, path) {
+    var b = ui.el("button", { type: "button", "class": "ag__pal", id: id }, box);
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
     return ui.named(b, key);
   }
-  var prev = round("ag-day-prev", "ag.earlier", "M15 5l-7 7 7 7");
-  var today = ui.el("button", { type: "button", id: "ag-day-today" }, bar);
-  var next = round("ag-day-next", "ag.later", "M9 5l7 7-7 7");
-  var cog = round("ag-cog", "rb.look", "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4");
+  var head = door.querySelector(".ag__hd");
+  var prev = round(head, "ag-day-prev", "ag.earlier", "M15 5l-7 7 7 7");
+  var next = round(head, "ag-day-next", "ag.later", "M9 5l7 7-7 7");
+  var cog = round(door, "ag-cog", "rb.look", "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4");
   cog.setAttribute("aria-expanded", "false");
 
   function show(open) {
@@ -46,18 +46,7 @@
   }
   prev.addEventListener("click", function () { go(-1); });
   next.addEventListener("click", function () { go(1); });
-  today.addEventListener("click", function () { go(0); });
   cog.addEventListener("click", function () { show(!page.classList.contains("is-sheet")); });
-
-  // "Oggi" nella lingua scelta (lo scrive Intl, come l'etichetta dell'anta); spento se si è già lì
-  function paintToday() {
-    var lang = document.documentElement.lang || "en-US", word = "";
-    try { word = new Intl.RelativeTimeFormat(lang, { numeric: "auto" }).format(0, "day"); } catch (e) { /* resta vuoto */ }
-    today.textContent = word.charAt(0).toLocaleUpperCase(lang) + word.slice(1);
-    today.disabled = !A.offset();
-  }
-  window.addEventListener("ag:render", paintToday);
-  paintToday();
 
   // strisciando sull'anta: verso sinistra il giorno dopo, verso destra quello prima
   var x0 = null, y0 = 0;

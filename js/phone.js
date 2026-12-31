@@ -44,9 +44,14 @@ window.TFS_PHONE_UI = function (page) {
 
   if (!device.isPhone) return null;
 
-  // iPhone ignora il CSS per lo zoom con due dita: si ferma il gesto
-  ["gesturestart", "gesturechange"].forEach(function (type) {
-    document.addEventListener(type, function (e) { e.preventDefault(); }, { passive: false });
+  // La pagina sta ferma: niente zoom. iPhone ignora il CSS, quindi si fermano il gesto e le due dita che scorrono;
+  // maximum-scale evita anche l'ingrandimento da solo quando si va a scrivere.
+  var viewport = document.querySelector('meta[name="viewport"]');
+  if (viewport) viewport.content = "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no";
+  ["gesturestart", "gesturechange", "touchmove"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (type !== "touchmove" || e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
   });
 
   var cfg = window.TFS_CONFIG;
