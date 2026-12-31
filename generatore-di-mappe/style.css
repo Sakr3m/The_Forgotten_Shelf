@@ -105,7 +105,7 @@ html:not(.fonts-loading) .mg__r .mg__l {
   html:not(.fonts-loading) .mg__r .mg__l { animation: none; }
 }
 
-/* Filetto con rombo sotto il titolo (lo stesso dell'Agenda) */
+/* Filetto sotto il titolo */
 .mg__rule {
   position: relative;
   display: block;
@@ -115,16 +115,21 @@ html:not(.fonts-loading) .mg__r .mg__l {
   background: linear-gradient(90deg, transparent, rgba(var(--t-main-rgb), 0.7) 30%, rgba(var(--t-main-rgb), 0.7) 70%, transparent);
 }
 
-.mg__rule::after {
-  content: "";
+/* al centro la rosa dei venti, la stessa del caricamento: il fondo nero sotto la copre dal filetto */
+.mg__rule svg {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 0.52083vw; /* 10 px */
-  height: 0.52083vw;
-  background: rgba(var(--t-light-rgb), 0.9);
-  transform: translate(-50%, -50%) rotate(45deg);
+  width: 0.78125vw; /* 15 px */
+  height: 0.78125vw;
+  fill: #000;
+  stroke: rgb(var(--t-light-rgb));
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transform: translate(-50%, -50%);
+  overflow: visible;
 }
+.mg__rule svg path { fill: none; }
 
 .mg__hint-box {
   position: absolute;

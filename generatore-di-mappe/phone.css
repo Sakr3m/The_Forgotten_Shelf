@@ -71,7 +71,7 @@ html.is-phone .mg__ask { pointer-events: auto; padding: 0 10px; }
 #ph .mg__r .mg__l { margin-top: 10px; font-size: 25px; line-height: 30px; text-shadow: 0 0 15px rgba(var(--t-halo-rgb), 0.6), 0 0 30px rgba(var(--t-glow-rgb), 0.3); }
 #ph .mg__runes[data-long="l"] .mg__l { font-size: 20px; }
 #ph .mg__rule { display: block; width: 200px; margin: 30px auto 0; }
-#ph .mg__rule::after { width: 10px; height: 10px; }
+#ph .mg__rule svg { width: 15px; height: 15px; }
 #ph .mg__hint-box { display: flex; justify-content: center; margin-top: 40px; }
 
 /* stili d'artista: al telefono il ventaglio è una fila sopra il pallino, così non copre Genera */
