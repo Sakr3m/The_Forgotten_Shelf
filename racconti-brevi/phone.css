@@ -62,12 +62,15 @@ html.is-phone .lang .lang__option > span:not(.lang__flagbox),
 html.is-phone .lang .lang__variant-name { font-size: 15px; line-height: 20px; }
 html.is-phone .lang .lang__flagbox { width: 25px; height: 15px; }
 html.is-phone .lang .lang__dot { width: 25px; height: 25px; }
-html.is-phone .lang .lang__variant-name { width: 45px; }
+html.is-phone .lang .lang__variant-name { width: 35px; }
+html.is-phone .lang .lang__button > span:not(.lang__chevron):not(.lang__flagbox),
+html.is-phone .lang .lang__option > span:not(.lang__flagbox),
+html.is-phone .lang .lang__variant-name { letter-spacing: 0.1em; }
 html.is-phone .lang .lang__chevron { flex: none; width: 5px; height: 5px; }
-html.is-phone .lang__button { width: 110px; height: 50px; gap: 10px; padding: 0 10px; }
+html.is-phone .lang__button { width: 90px; height: 50px; gap: 5px; padding: 0 5px; }
 html.is-phone .lang__list { top: calc(100% + 5px); max-height: calc(100vh - 135px); max-height: calc(100dvh - 135px); padding: 5px 0; }
 html.is-phone .lang__option { height: 45px; gap: 10px; padding: 0 10px; }
-html.is-phone .lang__variants { right: calc(100% + 10px); gap: 10px; height: 50px; }
+html.is-phone .lang__variants { right: calc(100% + 5px); gap: 5px; height: 50px; }
 html.is-phone .lang__variant { gap: 5px; min-height: 45px; }
 /* in lettura c'è meno posto: delle varianti restano le bandierine */
 html.is-phone body.ph-reading .lang__variant { width: 25px; }
@@ -141,7 +144,7 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 #ph .ph-play, #ph .ph-skip { width: 45px; height: 45px; flex: none; display: inline-flex; align-items: center; justify-content: center; }
 #ph .ph-play { border: 2px solid var(--t-text); border-radius: 50%; }
 #ph .ph-play:disabled, #ph .ph-skip:disabled { opacity: 0.4; }
-#ph-track { flex: 1; min-width: 0; margin: 0 5px; text-align: center; color: var(--t-dim); }
+#ph-track { flex: 1; min-width: 0; margin: 0 0 0 5px; text-align: center; color: var(--t-dim); }
 #ph-track .ph-music-title { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #ph-track .ph-music-bar { height: 5px; margin-top: 5px; background: rgba(var(--t-main-rgb), 0.25); touch-action: none; }
 #ph-track .ph-music-bar > div { width: 0; height: 100%; background: var(--t-bright); }
@@ -149,7 +152,11 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
 #ph #music-play[aria-pressed="true"] .music__icon-play { display: none; }
 #ph #music-play[aria-pressed="true"] .music__icon-pause { display: block; }
 
-/* ---------- fogli dal basso ---------- */
+/* ---------- menu in alto a sinistra (in lettura lì ci sono "indietro" e "Aa") ---------- */
+#ph #ph-more { position: absolute; top: 10px; left: 15px; z-index: 7; }
+#ph.is-reading #ph-more { visibility: hidden; }
+
+/* ---------- pannelli ---------- */
 #ph-shade { position: absolute; inset: 0; z-index: 8; background: rgba(0, 0, 0, 0.75); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
 #ph-shade.is-open { opacity: 1; pointer-events: auto; }
 .ph-sheet {
@@ -157,6 +164,11 @@ html.is-phone body.ph-quiet .lang { opacity: 0; pointer-events: none; }
   border-radius: 20px 20px 0 0; transform: translateY(105%); visibility: hidden; transition: transform 0.3s, visibility 0.3s;
 }
 .ph-sheet.is-open { transform: none; visibility: visible; }
+#ph #ph-menu {
+  top: 70px; bottom: auto; left: 5px; right: 5px; border: 2px solid rgba(var(--t-main-rgb), 0.5); border-radius: 20px;
+  transform: none; opacity: 0; transition: opacity 0.25s, visibility 0.25s;
+}
+#ph #ph-menu.is-open { opacity: 1; }
 #ph-menu { display: grid; grid-template-columns: repeat(4, 80px); justify-content: center; gap: 10px; padding: 20px 5px; text-align: center; }
 @media (max-width: 359px) { #ph-menu { grid-template-columns: repeat(4, 70px); } }
 .ph-item { display: flex; flex-direction: column; align-items: center; gap: 5px; color: inherit; text-decoration: none; }

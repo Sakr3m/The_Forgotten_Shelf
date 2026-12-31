@@ -286,7 +286,7 @@
     if (dx > 70 && Math.abs(dy) < 50) close();
   }, { passive: true });
 
-  /* ---------- lettore e menu, sempre in basso ---------- */
+  /* ---------- lettore in basso, menu in alto a sinistra ---------- */
   var dock = el("div", { "class": "ph-keep", id: "ph-dock" }, root);
   function control(id, className) {
     var b = document.getElementById(id);
@@ -302,7 +302,8 @@
     n.className = "ph-" + id;
     track.appendChild(n);
   });
-  var more = pal("ph-more", "rb.menu", icon("M4 7h16M4 12h16M4 17h16"), dock);
+  var more = pal("ph-more", "rb.menu", icon("M4 7h16M4 12h16M4 17h16"), root); // in alto a sinistra
+  more.classList.add("ph-keep");
 
   var shade = el("div", { "class": "ph-keep", id: "ph-shade" }, root);
   var menu = el("nav", { "class": "ph-keep ph-sheet", id: "ph-menu" }, root);
