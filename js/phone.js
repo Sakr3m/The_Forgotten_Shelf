@@ -86,7 +86,7 @@ window.TFS_PHONE_UI = function (page) {
   var aa = pal("ph-aa", "rb.textSize", "Aa", rbar);
   var progress = el("div", { id: "ph-progress" }, reader);
   var scroll = el("div", { id: "ph-scroll" }, reader);
-  // "L'ho letto" (Racconti brevi): pallino all'altezza del titolo, sul filo destro del testo
+  // "L'ho letto" (Racconti brevi): pallino piccolo subito a sinistra del titolo (placeDone)
   var done = el("button", { type: "button", id: "ph-done", "class": "ph-pal" }, el("div", { id: "ph-donebox" }, scroll));
   done.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var mark = null; // { is: function, toggle: function } del testo aperto
@@ -95,7 +95,22 @@ window.TFS_PHONE_UI = function (page) {
     if (!mark) return;
     done.setAttribute("aria-pressed", String(!!mark.is()));
     done.setAttribute("aria-label", tr("rb.markRead"));
+    placeDone();
   }
+  // il titolo resta al centro: il pallino va a 5 px dalle lettere, a metà della prima riga
+  function placeDone() {
+    if (!mark || !h1.firstChild) return;
+    var range = document.createRange();
+    range.selectNodeContents(h1);
+    var lines = range.getClientRects();
+    if (!lines.length) return;
+    var left = Math.min.apply(null, Array.prototype.map.call(lines, function (r) { return r.left; }));
+    var box = done.parentNode.getBoundingClientRect();
+    done.style.left = Math.floor(left - box.left) - 35 + "px";
+    done.style.top = Math.round(lines[0].top + lines[0].height / 2 - box.top) - 15 + "px";
+  }
+  window.addEventListener("resize", placeDone);
+  if (document.fonts) document.fonts.addEventListener("loadingdone", placeDone); // il carattere del titolo può arrivare dopo
   done.addEventListener("click", function () { mark.toggle(); paintDone(); });
   var h1 = el("h1", {}, scroll);
   var subtitle = el("p", { id: "ph-sub" }, scroll);
