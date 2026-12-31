@@ -1,7 +1,7 @@
 /* Pallini Discord, YouTube, Twitch e Coffee (links): ognuno porta al link impostato in config.js (links.<data-link>).
    Se il link non c'è ancora, il pallino resta spento e barrato e il click non fa nulla.
-   Due pallini aprono qualcosa sopra di sé: Social (Discord, YouTube e Twitch) e, nelle pagine interne, Sezioni.
-   Si chiude ripremendo il pallino, cliccando altrove, con Esc o aprendo l'altro. */
+   Social (Discord, YouTube e Twitch) apre i petali sopra di sé: si chiude ripremendo il pallino, cliccando altrove o con Esc.
+   Sezioni (pagine interne) apre una finestra come Steam, con i cartelli al centro (js/overlay.js). */
 
 (function () {
   var links = window.TFS_CONFIG.links;
@@ -39,7 +39,24 @@
     else a.href = base + path;
   });
 
-  var heads = ["social", "sections"].map(function (id) { return document.getElementById(id); })
+  // Sezioni: la finestra usa js/overlay.js, che viene caricato dopo questo file
+  document.addEventListener("DOMContentLoaded", function () {
+    var list = document.getElementById("sections-list");
+    if (!list || !window.TFS_OVERLAY) return;
+    window.TFS_OVERLAY({
+      button: "sections",
+      enabled: true,
+      className: "sx",
+      build: function (root) {
+        list.tabIndex = -1;
+        root.appendChild(list);
+        return list;
+      },
+      render: function () {} // i testi seguono già la lingua (data-i18n)
+    });
+  });
+
+  var heads = ["social"].map(function (id) { return document.getElementById(id); })
     .filter(function (el) { return el && !el.classList.contains("is-disabled"); });
   function show(head, open) { head.setAttribute("aria-expanded", open ? "true" : "false"); }
   function closeAll(but) { heads.forEach(function (h) { if (h !== but) show(h, false); }); }
@@ -52,7 +69,7 @@
     });
   });
   document.addEventListener("pointerdown", function (e) {
-    if (!e.target.closest(".round-link--social, .round-link--petal, .round-link--sections, .sections")) closeAll();
+    if (!e.target.closest(".round-link--social, .round-link--petal")) closeAll();
   }, true);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeAll();

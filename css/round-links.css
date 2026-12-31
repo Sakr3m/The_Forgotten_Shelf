@@ -59,45 +59,73 @@
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s, color 0.25s ease, border-color 0.25s ease;
 }
 
-/* Sezioni (pagine interne): il pallino e i suoi cartelli, 300 x 50, a 15 px di nero dal pallino e tra loro */
+/* Sezioni (pagine interne): il pallino e la sua finestra (js/overlay.js), la pagina scurita come per Steam
+   e al centro un palo con i cartelli stradali */
 .round-link--sections {
   left: calc(18.22917 * var(--vw)); /* 350 px: 50 px dopo Ko-fi */
   padding: 0;
 }
 
-.sections {
+.sx {
   position: fixed;
-  left: calc(11.71875 * var(--vw)); /* 225 px: centrato sul pallino */
-  bottom: calc(calc(4.94792 * var(--vw)) + var(--pad-y)); /* 95 px: 15 sopra il pallino */
-  z-index: 11;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.sections {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: calc(0.78125 * var(--vw)); /* 15 px */
-  width: calc(15.625 * var(--vw)); /* 300 px */
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(calc(0.78125 * var(--vw)));
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+  width: calc(39.0625 * var(--vw)); /* 750 px */
+  padding-bottom: calc(3.90625 * var(--vw)); /* 75 px di palo sotto l'ultimo cartello */
+  outline: none;
 }
 
-.round-link--sections[aria-expanded="true"] ~ .sections {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+.sections::before { /* il palo */
+  content: "";
+  position: absolute;
+  top: calc(5.72917 * var(--vw)); /* 110 px: parte da metà del primo cartello */
+  bottom: 0;
+  left: calc(50% - calc(0.26042 * var(--vw)));
+  z-index: -1;
+  width: calc(0.52083 * var(--vw)); /* 10 px */
+  background: var(--t-edge);
 }
 
-/* Ogni voce è un cartello con la punta (25 px), alternata a destra e a sinistra. Il bordo da 2 px è il fondo
-   del cartello che resta visibile attorno al riquadro nero interno, ritagliato con la stessa sagoma */
+.sections__title {
+  margin: 0 0 calc(0.52083 * var(--vw)); /* 10 px, più i 15 tra gli elementi: 25 */
+  font-family: "Cormorant Garamond", var(--serif);
+  font-size: calc(2.08333 * var(--vw)); /* 40 px */
+  font-weight: 700;
+  line-height: calc(2.60417 * var(--vw)); /* 50 px */
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--t-bright);
+}
+
+/* Cartelli 600 x 75 (ci sta il nome più lungo tra tutte le lingue) con la punta di 35, alternati: uno a destra e uno a sinistra del palo. Il bordo da 2 px è il
+   fondo del cartello che resta visibile attorno al riquadro nero interno, ritagliato con la stessa sagoma */
 .sections__item {
   position: relative;
   isolation: isolate;
   display: flex;
+  flex: none;
+  align-self: flex-end;
   align-items: center;
   justify-content: center;
-  height: calc(2.60417 * var(--vw)); /* 50 px */
+  box-sizing: border-box;
+  width: calc(31.25 * var(--vw)); /* 600 px */
+  height: calc(3.90625 * var(--vw)); /* 75 px */
+  padding-right: calc(1.82292 * var(--vw)); /* la punta: la scritta sta a metà del resto */
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
-  font-size: calc(0.78125 * var(--vw)); /* 15 px */
+  font-size: calc(1.5625 * var(--vw)); /* 30 px */
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -105,7 +133,7 @@
   white-space: nowrap;
   color: var(--t-text);
   background: var(--t-edge);
-  clip-path: polygon(0 0, calc(100% - calc(1.30208 * var(--vw))) 0, 100% 50%, calc(100% - calc(1.30208 * var(--vw))) 100%, 0 100%);
+  clip-path: polygon(0 0, calc(100% - calc(1.82292 * var(--vw))) 0, 100% 50%, calc(100% - calc(1.82292 * var(--vw))) 100%, 0 100%);
   transition: color 0.25s ease, background-color 0.25s ease;
 }
 
@@ -115,15 +143,17 @@
   inset: 0;
   z-index: -1;
   background: #000;
-  clip-path: polygon(calc(0.10417 * var(--vw)) calc(0.10417 * var(--vw)), calc(100% - calc(1.34521 * var(--vw))) calc(0.10417 * var(--vw)), calc(100% - calc(0.14731 * var(--vw))) 50%, calc(100% - calc(1.34521 * var(--vw))) calc(100% - calc(0.10417 * var(--vw))), calc(0.10417 * var(--vw)) calc(100% - calc(0.10417 * var(--vw))));
+  clip-path: polygon(calc(0.10417 * var(--vw)) calc(0.10417 * var(--vw)), calc(100% - calc(1.86979 * var(--vw))) calc(0.10417 * var(--vw)), calc(100% - calc(0.14271 * var(--vw))) 50%, calc(100% - calc(1.86979 * var(--vw))) calc(100% - calc(0.10417 * var(--vw))), calc(0.10417 * var(--vw)) calc(100% - calc(0.10417 * var(--vw))));
 }
 
-.sections__item:nth-child(even) {
-  clip-path: polygon(calc(1.30208 * var(--vw)) 0, 100% 0, 100% 100%, calc(1.30208 * var(--vw)) 100%, 0 50%);
+.sections__item:nth-of-type(even) {
+  align-self: flex-start;
+  padding: 0 0 0 calc(1.82292 * var(--vw));
+  clip-path: polygon(calc(1.82292 * var(--vw)) 0, 100% 0, 100% 100%, calc(1.82292 * var(--vw)) 100%, 0 50%);
 }
 
-.sections__item:nth-child(even)::before {
-  clip-path: polygon(calc(1.34521 * var(--vw)) calc(0.10417 * var(--vw)), calc(100% - calc(0.10417 * var(--vw))) calc(0.10417 * var(--vw)), calc(100% - calc(0.10417 * var(--vw))) calc(100% - calc(0.10417 * var(--vw))), calc(1.34521 * var(--vw)) calc(100% - calc(0.10417 * var(--vw))), calc(0.14731 * var(--vw)) 50%);
+.sections__item:nth-of-type(even)::before {
+  clip-path: polygon(calc(1.86979 * var(--vw)) calc(0.10417 * var(--vw)), calc(100% - calc(0.10417 * var(--vw))) calc(0.10417 * var(--vw)), calc(100% - calc(0.10417 * var(--vw))) calc(100% - calc(0.10417 * var(--vw))), calc(1.86979 * var(--vw)) calc(100% - calc(0.10417 * var(--vw))), calc(0.14271 * var(--vw)) 50%);
 }
 
 .sections__item:hover,
@@ -131,10 +161,6 @@
   color: var(--t-bright);
   background: var(--t-light);
   outline: none;
-}
-
-.is-mobile .sections {
-  display: none;
 }
 
 /* In basso a destra: Timeline (pulsante allungato 150x50, a 50 px dal bordo) e Steam (pallino, a sinistra di Timeline), 50 px tra loro */

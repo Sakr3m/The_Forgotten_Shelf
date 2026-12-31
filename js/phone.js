@@ -82,34 +82,40 @@ window.TFS_PHONE_UI = function (page) {
   /* ---------- lettura ---------- */
   var reader = el("section", { id: "ph-reader", "data-font-ebg": "" }, root);
   var rbar = el("div", { id: "ph-rbar" }, reader);
-  var aa = pal("ph-aa", "rb.textSize", "Aa", rbar);
   var progress = el("div", { id: "ph-progress" }, reader);
   var scroll = el("div", { id: "ph-scroll" }, reader);
-  // "L'ho letto" (Racconti brevi): pallino piccolo subito a sinistra del titolo (placeDone)
-  var done = el("button", { type: "button", id: "ph-done", "class": "ph-pal" }, el("div", { id: "ph-donebox" }, scroll));
+  // Ai lati del titolo due pallini piccoli (placeSides): a sinistra le impostazioni di lettura (grandezza e virgolette),
+  // a destra "L'ho letto" (Racconti brevi)
+  var sides = el("div", { id: "ph-donebox" }, scroll);
+  var aa = pal("ph-aa", "rb.textSize", icon("M5 3v18M12 3v18M19 3v18M2.500 15h5M9.500 8h5M16.500 13h5"), sides);
+  var done = el("button", { type: "button", id: "ph-done", "class": "ph-pal" }, sides);
   done.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var mark = null; // { is: function, toggle: function } del testo aperto
   function paintDone() {
     done.hidden = !mark;
-    if (!mark) return;
-    done.setAttribute("aria-pressed", String(!!mark.is()));
-    done.setAttribute("aria-label", tr("rb.markRead"));
-    placeDone();
+    if (mark) {
+      done.setAttribute("aria-pressed", String(!!mark.is()));
+      done.setAttribute("aria-label", tr("rb.markRead"));
+    }
+    placeSides();
   }
-  // il titolo resta al centro: il pallino va a 15 px dalle lettere, a metà della prima riga
-  function placeDone() {
-    if (!mark || !h1.firstChild) return;
+  // il titolo resta al centro: i pallini vanno a 15 px dalle lettere, ai due lati, a metà della prima riga
+  function placeSides() {
+    if (!h1.firstChild) return;
     var range = document.createRange();
     range.selectNodeContents(h1);
-    var lines = range.getClientRects();
+    var lines = Array.prototype.slice.call(range.getClientRects());
     if (!lines.length) return;
-    var left = Math.min.apply(null, Array.prototype.map.call(lines, function (r) { return r.left; }));
-    var box = done.parentNode.getBoundingClientRect();
-    done.style.left = Math.floor(left - box.left) - 45 + "px";
-    done.style.top = Math.round(lines[0].top + lines[0].height / 2 - box.top) - 15 + "px";
+    var left = Math.min.apply(null, lines.map(function (r) { return r.left; }));
+    var right = Math.max.apply(null, lines.map(function (r) { return r.right; }));
+    var box = sides.getBoundingClientRect();
+    var top = Math.round(lines[0].top + lines[0].height / 2 - box.top) - 15 + "px";
+    aa.style.left = Math.floor(left - box.left) - 45 + "px";
+    done.style.left = Math.ceil(right - box.left) + 15 + "px";
+    aa.style.top = done.style.top = top;
   }
-  window.addEventListener("resize", placeDone);
-  if (document.fonts) document.fonts.addEventListener("loadingdone", placeDone); // il carattere del titolo può arrivare dopo
+  window.addEventListener("resize", placeSides);
+  if (document.fonts) document.fonts.addEventListener("loadingdone", placeSides); // il carattere del titolo può arrivare dopo
   done.addEventListener("click", function () { mark.toggle(); paintDone(); });
   var h1 = el("h1", {}, scroll);
   var subtitle = el("p", { id: "ph-sub" }, scroll);
@@ -193,7 +199,6 @@ window.TFS_PHONE_UI = function (page) {
     rights.textContent = "\u00a9 2026 Sakrem \u00b7 " + tr("rb.rights");
     likeKey = item.likeId;
     mark = item.read || null;
-    scroll.classList.toggle("has-done", !!mark);
     paintDone();
     paintLike();
     paintNext(item.next);
@@ -248,7 +253,8 @@ window.TFS_PHONE_UI = function (page) {
     if (pushed) window.history.back();
     else hideReader();
   }
-  window.addEventListener("popstate", hideReader);
+  // "indietro" con una finestra aperta sopra il testo chiude solo la finestra
+  window.addEventListener("popstate", function () { if (!openButton) hideReader(); });
   nextBox.addEventListener("click", function () { if (nextItem) open(nextItem); });
 
   box.addEventListener("click", function () { quiet(!root.classList.contains("is-quiet")); });
@@ -297,7 +303,7 @@ window.TFS_PHONE_UI = function (page) {
     if (dx > 70 && Math.abs(dy) < 50) close();
   }, { passive: true });
 
-  /* ---------- lettore in basso, menu in alto a sinistra ---------- */
+  /* ---------- lettore in basso, menu in alto a sinistra (anche durante la lettura) ---------- */
   var dock = el("div", { "class": "ph-keep", id: "ph-dock" }, root);
   function control(id, className) {
     var b = document.getElementById(id);
@@ -329,14 +335,13 @@ window.TFS_PHONE_UI = function (page) {
 
   /* finestre sopra la pagina (Segnala, Steam, Sezioni): si aprono e si chiudono col pulsante del sito (nascosto al telefono); qui si aggiunge la X.
      La chiude anche il tasto "indietro" del telefono */
-  var WINDOWS = { "report-button": ".rp", "steam": ".st", "sections": ".sections" };
+  var WINDOWS = { "report-button": ".rp", "steam": ".st", "sections": ".sx" };
   // tra i cartelli restano solo le pagine che hanno la versione verticale (la pagina aperta l'ha già tolta js/round-links.js)
   var VERTICAL = ["racconti", "libri", "generatoremappe", "agenda"];
   var signs = document.getElementById("sections-list");
   Array.prototype.forEach.call(signs.querySelectorAll(".sections__item"), function (a) {
     if (VERTICAL.indexOf(a.getAttribute("data-page")) < 0) signs.removeChild(a);
   });
-  text("p", { "class": "ph-signs-title" }, "sections.label", signs); // in fondo, così i cartelli restano alternati
   var openButton = null;
   function openWindow(source, selector) {
     sheet(null);

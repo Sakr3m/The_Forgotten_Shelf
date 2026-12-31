@@ -100,12 +100,14 @@
   // A destra di Ko-fi: nelle pagine interne il pallino Home, che porta alla schermata iniziale (index.html).
   // Nella schermata iniziale, al suo posto, il pallino Avviso: la campanella sfuma di continuo in una fiamma (css/round-links.css).
   // Il click apre la finestra Avviso (js/notice.js).
-  // Solo nelle pagine interne, tra Ko-fi e Home: il pallino delle Sezioni, con l'elenco per passare da una all'altra.
+  // Solo nelle pagine interne, tra Ko-fi e Home: il pallino delle Sezioni, con i cartelli per passare da una all'altra
+  // (finestra al centro: js/round-links.js).
   var sections = [
     '<button class="round-link round-link--sections" id="sections" type="button" aria-expanded="false" aria-controls="sections-list" data-i18n-label="sections.label">',
     '<svg class="round-link__icon round-link__icon--line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h12l3 2.5-3 2.5H5zM19 13H7l-3 2.5L7 18h12zM12 2.5V5M12 10v3M12 18v3.5M8.5 21.5h7"/></svg>',
     '</button>',
     '<nav class="sections" id="sections-list" data-i18n-label="sections.label">',
+    '<h2 class="sections__title" data-i18n="sections.label"></h2>',
     [["racconti", "menu.shortStories"], ["libri", "menu.books"], ["generatoremappe", "menu.mapGenerator"], ["agenda", "menu.agenda"], ["schemi", "menu.conceptMaps"], ["impaginatoremanga", "menu.mangaLayout"]]
       .map(function (s) { return '<a class="sections__item" data-page="' + s[0] + '" data-i18n="' + s[1] + '"></a>'; }).join(""),
     '</nav>'
