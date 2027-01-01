@@ -247,9 +247,11 @@ body.is-entered .site-footer {
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px),
     var(--img, linear-gradient(transparent, transparent)) center / cover no-repeat,
-    linear-gradient(180deg, hsl(var(--h, 40), 45%, 24%), hsl(var(--h, 40), 48%, 29%) 45%, hsl(var(--h, 40), 40%, 13%));
+    var(--base, linear-gradient(180deg, hsl(var(--h, 40), 45%, 24%), hsl(var(--h, 40), 48%, 29%) 45%, hsl(var(--h, 40), 40%, 13%)));
   transition: filter 0.3s ease;
 }
+/* Ender: il bianco di Lily divorato dalla corruzione verso il basso ("stile" in storie.json) */
+.sn__flag.is-corruzione { --base: linear-gradient(180deg, hsl(270, 15%, 86%), hsl(270, 12%, 72%) 22%, hsl(270, 28%, 34%) 50%, hsl(268, 45%, 14%) 70%, hsl(265, 45%, 6%)); }
 .sn__cloth::before { /* galloni d'oro: ai lati e in alto */
   content: "";
   position: absolute;

@@ -86,6 +86,7 @@
       f.style.left = vw(Math.round((50 + i * slot + (slot - bw) / 2) / 5) * 5);
       f.style.width = vw(bw);
       f.style.setProperty("--h", s.tinta == null ? 40 : s.tinta);
+      if (s.stile) f.classList.add("is-" + s.stile);
       if (s.immagine) f.style.setProperty("--img", 'url("' + s.immagine + '")');
       f.innerHTML = '<div class="sn__cord"></div><div class="sn__hang"><div class="sn__cloth">' +
         '<div class="sn__nm"><span></span></div></div><i class="sn__tassel"></i><i class="sn__tassel"></i></div><div class="sn__roll"></div>';
