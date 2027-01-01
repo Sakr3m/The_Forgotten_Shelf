@@ -75,17 +75,15 @@
     flags = [];
     var n = sagas.length;
     if (!n) return;
-    // gli stendardi presenti si dividono tutta l'asta (da 100 a 1820), con 50 px tra uno e l'altro, a multipli di 5
-    var gap = 50;
-    var bw = Math.floor((1720 - (n - 1) * gap) / n / 5) * 5;
-    var total = n * bw + (n - 1) * gap;
-    var x0 = (1920 - total) / 2;
+    // l'asta (da 50 a 1870) si divide in parti uguali, una per stendardo, e ognuno sta al centro della sua; larghezza 170 px, meno se sono tanti
+    var slot = 1820 / n;
+    var bw = Math.min(170, Math.floor((slot - 30) / 5) * 5);
     sagas.forEach(function (s, i) {
       var f = document.createElement("div");
       f.className = "sn__flag";
       f.setAttribute("role", "button");
       f.setAttribute("tabindex", "0");
-      f.style.left = vw(x0 + i * (bw + gap));
+      f.style.left = vw(Math.round((50 + i * slot + (slot - bw) / 2) / 5) * 5);
       f.style.width = vw(bw);
       f.style.setProperty("--h", s.tinta == null ? 40 : s.tinta);
       if (s.immagine) f.style.setProperty("--img", 'url("' + s.immagine + '")');
