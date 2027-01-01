@@ -70,9 +70,6 @@
   /* ---------- gli stendardi ---------- */
 
 
-  // lo stemma al centro del drappo (non c'è se lo stendardo ha un'immagine sua)
-  var CREST = '<svg class="sn__crest" viewBox="0 0 70 70" aria-hidden="true"><path d="M35 3 67 35 35 67 3 35z M35 13 57 35 35 57 13 35z"/><circle cx="35" cy="35" r="11"/><path class="sn__crest-fill" d="M35 28 42 35 35 42 28 35z"/></svg>';
-
   function build() {
     els.flags.textContent = "";
     flags = [];
@@ -92,8 +89,7 @@
       f.style.width = vw(bw);
       f.style.setProperty("--h", s.tinta == null ? 40 : s.tinta);
       if (s.immagine) f.style.setProperty("--img", 'url("' + s.immagine + '")');
-      if (s.immagine) f.classList.add("has-img");
-      f.innerHTML = '<div class="sn__cord"></div><div class="sn__hang"><div class="sn__cloth">' + CREST +
+      f.innerHTML = '<div class="sn__cord"></div><div class="sn__hang"><div class="sn__cloth">' +
         '<div class="sn__nm"><span></span></div></div><i class="sn__tassel"></i><i class="sn__tassel"></i></div><div class="sn__roll"></div>';
       f.addEventListener("click", function () { openSaga(i); });
       f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSaga(i); } });

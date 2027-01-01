@@ -161,13 +161,13 @@ body.is-entered .site-footer {
 .sn__ui[data-state="read"] .sn__glow { opacity: 1; }
 
 /* l'asta: di ottone tornito, con due fasce per parte e due puntali (20 px). Va dal bordo sinistro del lettore musicale
-   al bordo destro della tendina lingue (50 px dai lati, puntali compresi); i puntali partono 50 px sotto il lettore.
+   al bordo destro della tendina lingue (50 px dai lati, puntali compresi); l'asta sta 50 px sotto il lettore (i puntali sporgono di 2 px).
    Resta nascosta finché ui.js non la fa allungare dal centro */
 .sn__rod {
   position: absolute;
   left: calc(3.38542 * var(--vw));  /* 65 px: il puntale sporge di 15 */
   right: calc(3.38542 * var(--vw));
-  top: calc(9.63542 * var(--vw));  /* 185 px */
+  top: calc(9.37500 * var(--vw));  /* 180 px: 50 px esatti sotto il lettore */
   height: calc(0.52083 * var(--vw)); /* 10 px */
   background:
     /* fasce (5 px, a 15 e 25 px dalle estremità) */
@@ -200,8 +200,8 @@ body.is-entered .site-footer {
 .sn__flags { position: absolute; inset: 0; pointer-events: none; }
 .sn__flag {
   position: absolute;
-  top: calc(10.15625 * var(--vw)); /* 195 px */
-  height: calc(var(--stage-h) - calc(16.92708 * var(--vw))); /* finiscono a 50 px dai pulsanti in basso (il vento li piega di lato, non li allunga) */
+  top: calc(9.89583 * var(--vw)); /* 190 px */
+  height: calc(var(--stage-h) - calc(16.66667 * var(--vw))); /* finiscono a 50 px dai pulsanti in basso (il vento li piega di lato, non li allunga) */
   transform-origin: 50% 0;
   cursor: pointer;
   visibility: hidden;
@@ -213,8 +213,8 @@ body.is-entered .site-footer {
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(-0.78125 * var(--vw));
-  height: calc(1.04167 * var(--vw));
+  top: calc(-0.52083 * var(--vw));
+  height: calc(0.78125 * var(--vw));
   pointer-events: none;
 }
 .sn__cord::before,
@@ -274,20 +274,6 @@ body.is-entered .site-footer {
     50% calc(93% - calc(0.78125 * var(--vw)) + 2px), 0 calc(100% - calc(0.78125 * var(--vw)) + 2px), 0 calc(100% - calc(0.26042 * var(--vw))), 50% calc(93% - calc(0.26042 * var(--vw))), 100% calc(100% - calc(0.26042 * var(--vw))),
     100% 100%, 50% 93%, 0 100%);
 }
-.sn__crest {
-  position: absolute;
-  left: 50%;
-  top: 38%;
-  width: calc(3.64583 * var(--vw));
-  height: calc(3.64583 * var(--vw));
-  margin-left: calc(-1.82292 * var(--vw));
-  fill: none;
-  stroke: #cfae6a;
-  stroke-width: 2;
-  opacity: 0.8;
-}
-.sn__crest-fill { fill: #cfae6a; }
-.sn__flag.has-img .sn__crest { display: none; }
 .sn__tassel { /* nappe alle due punte */
   position: absolute;
   top: calc(100% - calc(0.26042 * var(--vw)));
@@ -401,7 +387,7 @@ body.is-entered .site-footer {
   transition: opacity 0.5s ease;
 }
 .sn__pick { /* sopra l'asta, a 20 px */
-  top: calc(7.29167 * var(--vw)); /* 140 px */
+  top: calc(7.03125 * var(--vw)); /* 135 px */
   font-family: "Philosopher", var(--btn-font, "Philosopher"), var(--serif);
   font-weight: 700;
   font-size: calc(1.04167 * var(--vw)); /* 20 px */
