@@ -75,9 +75,9 @@
     flags = [];
     var n = sagas.length;
     if (!n) return;
-    // larghezza: 170 px, meno se sono tanti; lo spazio lungo l'asta (da 50 a 1870) si divide in parti uguali, a multipli di 5
-    var bw = Math.min(170, Math.floor((1820 - (n + 1) * 30) / n / 5) * 5);
-    var gap = Math.floor((1820 - n * bw) / (n + 1) / 5) * 5;
+    // gli stendardi presenti si dividono tutta l'asta (da 100 a 1820), con 50 px tra uno e l'altro, a multipli di 5
+    var gap = 50;
+    var bw = Math.floor((1720 - (n - 1) * gap) / n / 5) * 5;
     var total = n * bw + (n - 1) * gap;
     var x0 = (1920 - total) / 2;
     sagas.forEach(function (s, i) {

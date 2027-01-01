@@ -338,9 +338,9 @@ body.is-entered .site-footer {
   font-family: "Cormorant Garamond", var(--btn-font, "Cormorant Garamond"), var(--serif);
   display: block;
   text-wrap: balance;
-  font-size: calc(1.04167 * var(--vw)); /* 20 px */
+  font-size: calc(1.56250 * var(--vw)); /* 30 px */
   font-weight: 700;
-  line-height: calc(1.30208 * var(--vw)); /* 25 px */
+  line-height: calc(1.82292 * var(--vw)); /* 35 px */
   color: var(--t-bright);
   text-shadow: 0 calc(0.10417 * var(--vw)) calc(0.625 * var(--vw)) rgba(0, 0, 0, 0.8);
 }
