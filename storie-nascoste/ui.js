@@ -357,10 +357,9 @@
     if (img) f.style.setProperty("--img", 'url("' + img + '")');
     else f.style.removeProperty("--img");
     Array.prototype.forEach.call(els.tabs.children, function (b, k) { b.setAttribute("aria-selected", k === chapIdx ? "true" : "false"); });
-    els.rline.textContent = "";
-    if (chapters().length > 1) els.rline.appendChild(document.createTextNode(L(c.nome)));
+    els.rline.textContent = ""; // solo i minuti: il nome del capitolo è già nella scheda accesa
     if (c.minuti) {
-      els.rline.appendChild(document.createTextNode((chapters().length > 1 ? " \u00b7 " : "") + c.minuti + " "));
+      els.rline.appendChild(document.createTextNode(c.minuti + " "));
       var m = document.createElement("span");
       m.setAttribute("data-i18n", "rb.min");
       m.textContent = tr("rb.min");
@@ -431,7 +430,7 @@
   fetch("storie.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      sagas = ((data && data.saghe) || []).filter(function (s) { return s.capitoli && s.capitoli.length; });
+      sagas = ((data && data.saghe) || []).filter(function (s) { return !s.nascosta && s.capitoli && s.capitoli.length; });
       if (!sagas.length) { setState("empty"); label(els.msg, "sn.soon"); return; }
       build();
       setState("pick");

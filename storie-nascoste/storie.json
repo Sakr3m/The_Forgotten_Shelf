@@ -1,5 +1,5 @@
 {
-  "_nota": "Una saga per ogni stendardo. saghe: [{ id, nome: {lingua: testo}, tinta (0-360, il colore dello stendardo e dello sfondo), immagine (percorso, facoltativa: occupa tutto lo stendardo, verticale circa 1 a 2,6), capitoli: [{ id, nome: {lingua: testo}, minuti, immagine (facoltativa: sostituisce quella della saga), testo (percorso di un file come testi/nome.json con {\"lingua\": \"it\", \"testi\": {\"it\": [\"paragrafo\", \"---\"]}}) }] }]. Una saga con un solo capitolo non mostra le schede. Le saghe senza capitoli non compaiono. Le lingue mancanti ricadono su en-US.",
+  "_nota": "Una saga per ogni stendardo. saghe: [{ id, nome: {lingua: testo}, tinta (0-360, il colore dello stendardo e dello sfondo), immagine (percorso, facoltativa: occupa tutto lo stendardo, verticale circa 1 a 2,6), capitoli: [{ id, nome: {lingua: testo}, minuti, immagine (facoltativa: sostituisce quella della saga), testo (percorso di un file come testi/nome.json con {\"lingua\": \"it\", \"testi\": {\"it\": [\"paragrafo\", \"---\"]}}) }] }]. Una saga con un solo capitolo non mostra le schede. Le saghe senza capitoli, o con \"nascosta\": true (messe da parte per ora), non compaiono. Le lingue mancanti ricadono su en-US.",
   "saghe": [
     {
       "id": "dark-souls",
@@ -14,7 +14,8 @@
             "en-US": "Dark Souls"
           }
         }
-      ]
+      ],
+      "nascosta": true
     },
     {
       "id": "bloodborne",
@@ -29,19 +30,26 @@
             "en-US": "Bloodborne"
           }
         }
-      ]
+      ],
+      "nascosta": true
     },
     {
       "id": "ender",
       "nome": {
-        "en-US": "Ender"
+        "en-US": "Ender Lilies\u00a0/ Magnolia"
       },
       "tinta": 215,
       "capitoli": [
         {
-          "id": "ender",
+          "id": "lilies",
           "nome": {
-            "en-US": "Ender"
+            "en-US": "Ender Lilies"
+          }
+        },
+        {
+          "id": "magnolia",
+          "nome": {
+            "en-US": "Ender Magnolia"
           }
         }
       ]
@@ -74,7 +82,8 @@
             "en-US": "Grime"
           }
         }
-      ]
+      ],
+      "nascosta": true
     }
   ]
 }
