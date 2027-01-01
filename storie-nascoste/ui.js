@@ -14,9 +14,6 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // fuori dallo schermo: con 10vw in fondo agli stendardi risaliti restava in vista la punta
-  var AWAY = "translateY(calc(-100% - 15 * var(--vw)))";
-
   var sagas = [];
   var flags = [];
   var sagaIdx = -1;
@@ -73,6 +70,9 @@
   /* ---------- gli stendardi ---------- */
 
 
+  // lo stemma al centro del drappo (non c'è se lo stendardo ha un'immagine sua)
+  var CREST = '<svg class="sn__crest" viewBox="0 0 70 70" aria-hidden="true"><path d="M35 3 67 35 35 67 3 35z M35 13 57 35 35 57 13 35z"/><circle cx="35" cy="35" r="11"/><path class="sn__crest-fill" d="M35 28 42 35 35 42 28 35z"/></svg>';
+
   function build() {
     els.flags.textContent = "";
     flags = [];
@@ -92,7 +92,9 @@
       f.style.width = vw(bw);
       f.style.setProperty("--h", s.tinta == null ? 40 : s.tinta);
       if (s.immagine) f.style.setProperty("--img", 'url("' + s.immagine + '")');
-      f.innerHTML = '<div class="sn__cord"></div><div class="sn__cloth"><div class="sn__nm"><span></span></div></div>';
+      if (s.immagine) f.classList.add("has-img");
+      f.innerHTML = '<div class="sn__cord"></div><div class="sn__hang"><div class="sn__cloth">' + CREST +
+        '<div class="sn__nm"><span></span></div></div><i class="sn__tassel"></i><i class="sn__tassel"></i></div><div class="sn__roll"></div>';
       f.addEventListener("click", function () { openSaga(i); });
       f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSaga(i); } });
       els.flags.appendChild(f);
@@ -150,43 +152,104 @@
     if (!windFrame) windFrame = requestAnimationFrame(blow);
   }
 
-  function drop(f, i, delay) {
-    f.style.visibility = "visible";
-    var a = anim(
-      f,
-      [
-        { transform: AWAY + " rotate(0deg)" },
-        { transform: "translateY(0) rotate(2.2deg)", offset: 0.55 },
-        { transform: "translateY(0) rotate(-1.3deg)", offset: 0.75 },
-        { transform: "translateY(0) rotate(0.7deg)" }
-      ],
-      { duration: 1500, delay: reduceMotion ? 0 : delay, easing: "cubic-bezier(.3,.1,.3,1)", fill: "backwards" }
-    );
-    a.onfinish = function () { sway(f, i); };
+  /* ---------- l'entrata in scena: l'asta si apre dal centro, gli stendardi (arrotolati) si srotolano, compaiono i nomi, poi si alza il vento ---------- */
+
+  var ROD_MS = 600;     // l'asta si allunga
+  var HUNG_MS = 1500;   // qui sono tutti srotolati (contando dall'inizio dell'asta)
+  var NAME_MS = 250;    // comparsa dei nomi
+  var run = 0;          // cambia a ogni nuova scena: i timer vecchi non fanno più niente
+  var OPEN = "inset(" + vw(-20) + " " + vw(-20) + " " + vw(-40) + " " + vw(-20) + ")";
+  var SHUT = "inset(" + vw(-20) + " " + vw(-20) + " 100% " + vw(-20) + ")";
+
+  function wait(n) { return reduceMotion ? 0 : n; }
+
+  function later(n, fn) {
+    var mine = run;
+    window.setTimeout(function () { if (mine === run) fn(); }, wait(n));
   }
 
-  function dropAll(focus) {
-    flags.forEach(function (f, i) {
-      if (f._sw) f._sw.cancel();
-      f.getAnimations().forEach(function (a) { a.cancel(); });
-      drop(f, i, Math.abs(i - Math.max(focus, 0)) * 250);
+  // il rotolo segue il bordo del panno che scende, assottigliandosi, e alla fine sparisce
+  function rollFrames(f) {
+    var h = f.offsetHeight;
+    return [
+      { transform: "translateY(0) scaleY(1)", opacity: 1 },
+      { opacity: 1, offset: 0.85 },
+      { transform: "translateY(" + h + "px) scaleY(0.35)", opacity: 0 }
+    ];
+  }
+
+  function reset(f) {
+    if (f._sw) f._sw.cancel();
+    f.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+    f.classList.remove("is-named", "is-torn");
+  }
+
+  // appare arrotolato dopo "show" millisecondi, si srotola da "from" per "long" millisecondi
+  function unroll(f, show, from, long) {
+    var opts = { duration: ms(long), delay: wait(from), easing: "cubic-bezier(.45,.05,.3,1)", fill: "backwards" };
+    f.style.visibility = "visible";
+    f.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms(150), delay: wait(show), fill: "backwards" });
+    f.querySelector(".sn__hang").animate([{ clipPath: SHUT }, { clipPath: OPEN }], opts);
+    f.querySelector(".sn__roll").animate(rollFrames(f), opts);
+  }
+
+  // si riarrotola fino all'asta e sparisce
+  function rollUp(f, delay) {
+    if (f._sw) f._sw.cancel();
+    f.classList.remove("is-named");
+    var opts = { duration: ms(600), delay: wait(delay), easing: "cubic-bezier(.6,0,.4,1)", fill: "both", direction: "reverse" };
+    f.querySelector(".sn__hang").animate([{ clipPath: SHUT }, { clipPath: OPEN }], opts);
+    f.querySelector(".sn__roll").animate(rollFrames(f), opts);
+    f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms(150), delay: wait(delay + 600), fill: "forwards" });
+  }
+
+  function settle(named) {
+    later(named, function () { flags.forEach(function (f) { f.classList.add("is-named"); }); });
+    later(named + NAME_MS, function () {
+      flags.forEach(function (f, i) { sway(f, i); });
+      busy = false;
     });
   }
 
-  function lift(f, delay) {
-    if (f._sw) f._sw.cancel();
-    return anim(f, [{ transform: "translateY(0)" }, { transform: AWAY }],
-      { duration: 750, delay: reduceMotion ? 0 : delay, easing: "cubic-bezier(.6,0,.9,.5)", fill: "forwards" });
+  // prima volta: asta e stendardi insieme, dal centro verso i lati
+  function intro() {
+    run++;
+    busy = true;
+    var mid = (flags.length - 1) / 2;
+    els.rod.classList.add("is-hung");
+    els.rod.animate(
+      [{ left: "50%", right: "50%" }, { left: vw(65), right: vw(65) }],
+      { duration: ms(ROD_MS), easing: "cubic-bezier(.4,0,.2,1)" }
+    );
+    flags.forEach(function (f, i) {
+      var d = mid ? Math.abs(i - mid) / mid : 0; // 0 al centro, 1 alle estremità
+      reset(f);
+      unroll(f, d * 350, 500 + d * 100, HUNG_MS - 500 - d * 100);
+    });
+    settle(HUNG_MS);
+  }
+
+  // tornando dalla lettura l'asta c'è già: gli stendardi si srotolano di nuovo, a partire da quello scelto
+  function again(focus) {
+    run++;
+    flags.forEach(function (f, i) {
+      var d = Math.abs(i - focus);
+      reset(f);
+      unroll(f, d * 50, 150 + d * 50, 900);
+    });
+    settle(1050 + Math.max(focus, flags.length - 1 - focus) * 50);
   }
 
   // lo stendardo si spezza in due pezzi che cadono; in alto resta un brandello, che è il pulsante per tornare
   function tear(f) {
     var cloth = f.querySelector(".sn__cloth");
+    var hang = cloth.parentNode;
+    f.classList.add("is-torn");
     function make(clip) {
       var d = cloth.cloneNode(true);
       d.className = "sn__cloth sn__piece";
       d.style.clipPath = clip;
-      f.appendChild(d);
+      hang.appendChild(d);
       return d;
     }
     var jag = [];
@@ -206,7 +269,7 @@
     var lab = document.createElement("div");
     lab.className = "sn__rlab";
     lab.textContent = "\u2190 " + tr("sn.back");
-    f.appendChild(lab);
+    hang.appendChild(lab);
     cloth.style.visibility = "hidden";
     f.removeAttribute("role");
     f.removeAttribute("tabindex");
@@ -233,11 +296,12 @@
     chapIdx = 0;
     var f = flags[i];
     if (f._sw) f._sw.cancel();
+    run++;
     ui.style.setProperty("--h", sagas[i].tinta == null ? 40 : sagas[i].tinta);
     setState("tear");
     anim(f, [{ transform: "rotate(0)" }, { transform: "rotate(-5deg)" }, { transform: "rotate(4deg)" }, { transform: "rotate(0)" }], { duration: 500 });
     window.setTimeout(function () { remnant = tear(f); }, ms(250));
-    flags.forEach(function (g, k) { if (k !== i) lift(g, 250 + Math.abs(k - i) * 250); });
+    flags.forEach(function (g, k) { if (k !== i) rollUp(g, 100 + Math.abs(k - i) * 100); });
     renderReader();
     window.setTimeout(function () {
       setState("read");
@@ -259,8 +323,7 @@
       remnant = null;
     }
     setState("pick");
-    dropAll(i);
-    window.setTimeout(function () { busy = false; }, ms(1750));
+    again(i);
   }
 
   /* ---------- lettura ---------- */
@@ -346,12 +409,13 @@
 
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") back(); });
 
-  // all'ingresso gli stendardi cadono
+  // entrando: prima svanisce "Clicca per entrare", poi compare l'interno, poi parte la scena
   var fell = false;
   function onEnter() {
     if (!entered() || fell || state !== "pick") return;
     fell = true;
-    dropAll(-1);
+    busy = true;
+    later(2 * window.TFS_CONFIG.transition.fadeMs, intro);
   }
   new MutationObserver(onEnter).observe(page, { attributes: true, attributeFilter: ["class"] });
 
