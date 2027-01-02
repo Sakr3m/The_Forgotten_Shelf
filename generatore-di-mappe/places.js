@@ -1,5 +1,5 @@
 /* Generatore di mappe: le schede dei luoghi. Doppio clic su un luogo (o il pulsante nella colonna di chi è scelto):
-   nome, appunti, la mappa concettuale, e l'ingresso nella sua regione o nella sua pianta. */
+   nome, appunti e l'ingresso nella sua regione o nella sua pianta. */
 
 (function () {
   "use strict";
@@ -51,11 +51,6 @@
     var p = place;
     close(true);
     showTown(p);
-  });
-  button(row, "mg.toConcept", '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 11l6-4M9 13l6 4"/>', function () {
-    var p = place;
-    close(true);
-    toConcept(p);
   });
   button(row, "mg.cardOk", '<path d="M4 13l5 5L20 7"/>', function () { close(true); });
 
@@ -115,31 +110,6 @@
     cardBtn.disabled = !(list.length === 1 && isPlace(list[0]));
     labels(panel);
   });
-
-  // ---------- verso la mappa concettuale ----------
-  function toConcept(s) {
-    var title = s.name || E.text("mg." + s.t);
-    var text = title + (s.note ? "\n" + s.note : "");
-    try {
-      var state = JSON.parse(localStorage.getItem("tfs.cm")) || { docs: {} };
-      var doc = state.docs.concept;
-      if (!doc || !Array.isArray(doc.nodes) || doc.v !== 2 || doc.ex >= 0) doc = { v: 2, nodes: [], edges: [], groups: [], next: 1 };
-      var next = doc.nodes.concat(doc.edges || [], doc.groups || []).reduce(function (m, n) { return Math.max(m, n.id || 0); }, 0) + 1;
-      var same = doc.nodes.filter(function (n) { return n.text === text || n.text === title; })[0];
-      if (same) same.text = text;
-      else {
-        var k = doc.nodes.length, a = k * 2.4, d = 120 + k * 22;
-        doc.nodes.push({ id: next++, x: Math.round(Math.cos(a) * d * 1.6), y: Math.round(Math.sin(a) * d), w: 100, h: 0, shape: "rect", text: text, b: true, i: false, s: 21, auto: true, main: false, g: 0 });
-      }
-      doc.next = next;
-      doc.made = true;
-      state.docs.concept = doc;
-      state.mode = "concept";
-      localStorage.setItem("tfs.cm", JSON.stringify(state));
-    } catch (e) { M.say("mg.conceptFail"); return; }
-    E.flush();
-    window.setTimeout(function () { window.location.href = "../schemi/#concettuale"; }, 150);
-  }
 
   // ---------- la pianta ----------
   var town = el("div", "mg__town", frame);

@@ -213,7 +213,6 @@ window.TFS_INFO_TIPS = [
   [".mg__note", "mgNote"],
   [".mg__cardrow [data-i18n-label=\"mg.toRegion\"]", "mgToRegion"],
   [".mg__cardrow [data-i18n-label=\"mg.toTown\"]", "mgToTown"],
-  [".mg__cardrow [data-i18n-label=\"mg.toConcept\"]", "mgToConcept"],
   [".mg__cardrow [data-i18n-label=\"mg.cardOk\"]", "mgCardOk"],
   [".mg__townbar [data-i18n-label=\"mg.townBack\"]", "mgTownBack"],
   [".mg__townbar [data-i18n-label=\"mg.townSave\"]", "mgTownSave"],

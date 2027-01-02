@@ -416,7 +416,7 @@
 }
 
 
-/* Philosopher grassetto (licenza SIL OFL, vedi Philosopher-OFL-LICENSE.txt): titolo delle pagine Generatore di mappe e Schemi. Copre latino e cirillico; giapponese, cinese e coreano usano i font TFS Serif. */
+/* Philosopher grassetto (licenza SIL OFL, vedi Philosopher-OFL-LICENSE.txt): titolo della pagina Generatore di mappe. Copre latino e cirillico; giapponese, cinese e coreano usano i font TFS Serif. */
 
 @font-face {
   font-family: "Philosopher";
@@ -541,7 +541,7 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-/* EB Garamond grassetto: il testo delle nuvolette in Schemi. */
+/* EB Garamond grassetto: per i testi. */
 @font-face {
   font-family: "EB Garamond";
   font-style: normal;
@@ -625,7 +625,7 @@
   src: url("../assets/fonts/space-mono-latin-700-normal.woff2") format("woff2");
 }
 
-/* ---- Caratteri da scegliere nel Generatore di mappe e in Schemi (tutti con licenza SIL OFL, vedi i file *-OFL-LICENSE.txt).
+/* ---- Caratteri da scegliere nel Generatore di mappe (tutti con licenza SIL OFL, vedi i file *-OFL-LICENSE.txt).
    Si scaricano solo quando servono (js/ della pagina). Pirata One, Cinzel e Great Vibes: i nomi sulla mappa (Pirata One e Cinzel solo latino, Great Vibes anche cirillico: il resto ripiega su Cormorant Garamond).
    Source Sans 3, Playfair Display, Kalam e Space Mono: aggiunti i pesi e i corsivi che mancavano. Playfair Display 700: il file completo viene dopo
    quello delle sole cifre, che resta per l'Agenda. ---- */

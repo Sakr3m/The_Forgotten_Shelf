@@ -22,7 +22,6 @@ window.TFS_CONFIG = {
     libri: "libri/",
     agenda: "agenda/",
     generatoremappe: "generatore-di-mappe/",
-    schemi: "schemi/",
     teorie: "teorie-videoludiche/",
     storienascoste: "storie-nascoste/",
     mathemory: "mathemory/",

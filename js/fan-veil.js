@@ -9,7 +9,7 @@
   "use strict";
 
   var MS = 250, DIM = "brightness(0.25)";
-  var COLUMN = ".rb__opts, .tv__opts, .ag__opts, .bk__opts, .bk__ui, .cm__opts, .mg__opts, .ie__opts, .im__opts, .im__col, .cm__col";
+  var COLUMN = ".rb__opts, .tv__opts, .ag__opts, .bk__opts, .bk__ui, .mg__opts, .ie__opts, .im__opts, .im__col";
   var cur = null; // il velo steso: { head, keep, close, parts }
   var held = false, waiting = []; // tasto del mouse premuto: i pezzi tornano attivi solo al rilascio
 
@@ -119,7 +119,7 @@
   }
 
   /* Nei tool la riga dei nomi la scrive già la pagina (anche passando sui petali): basta che non finisca sotto il velo */
-  var BENCH_LINE = ".mg__cap, .mg__value, .im__name, .im__value, .cm__name, .cm__value, .ie__value";
+  var BENCH_LINE = ".mg__cap, .mg__value, .im__name, .im__value, .ie__value";
   function benchLine(head) {
     for (var n = head; n && !n.matches(COLUMN + ", .mg__rail"); n = n.parentNode) {
       for (var next = n.nextElementSibling; next; next = next.nextElementSibling) if (next.matches(BENCH_LINE)) return next;

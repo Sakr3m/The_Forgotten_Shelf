@@ -1,4 +1,4 @@
-/* Passaggio tra la postazione base e il banco di lavoro (Generatore di mappe, Impaginatore Manga, Schemi):
+/* Passaggio tra la postazione base e il banco di lavoro (Generatore di mappe, Impaginatore Manga):
    0,5 s di dissolvenza in uscita, si cambia disposizione da invisibili, si aspetta che il disegno sia pronto
    (alcuni fotogrammi tornati regolari) e solo allora 0,5 s di dissolvenza in entrata, così non si vedono scatti. */
 (function () {

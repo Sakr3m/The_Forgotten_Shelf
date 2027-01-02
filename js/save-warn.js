@@ -1,4 +1,4 @@
-/* Avviso di salvataggio non riuscito, comune agli strumenti (Agenda, mappe, Impaginatore Manga, Schemi, editor di immagini).
+/* Avviso di salvataggio non riuscito, comune agli strumenti (Agenda, mappe, Impaginatore Manga, editor di immagini).
    TFS_SAVE_WARN(true) quando il browser non riesce a scrivere, TFS_SAVE_WARN(false) a ogni salvataggio andato a buon fine.
    Chiuso con la X resta chiuso finché un salvataggio non riesce di nuovo (testi: save.fail e info.saveWarn). */
 (function () {

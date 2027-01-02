@@ -1,4 +1,4 @@
-/* La barra della grandezza del testo (Generatore di mappe e Schemi): cinque tacche, da 10 a 250 pixel. Stile in css/size-bar.css. */
+/* La barra della grandezza del testo (Generatore di mappe): cinque tacche, da 10 a 250 pixel. Stile in css/size-bar.css. */
 (function () {
   "use strict";
   var STEPS = [10, 25, 50, 100, 250];

@@ -16,7 +16,6 @@
     ["racconti", "menu.shortStories", '<path d="M6 5h5v19H6zM12 8h5v16h-5zM19 6l5-1 3 19-5 1z"/>'],
     ["libri", "menu.books", '<path d="M15 8C11 5 6 5 3 7v17c3-2 8-2 12 1 4-3 9-3 12-1V7c-3-2-8-2-12 1zv17"/>'],
     ["videogioco", "menu.videogame", '<path d="M15 2l6 9-6 17-6-17zM9 11h12M15 2v26"/>'],
-    ["schemi", "menu.conceptMaps", '<circle cx="15" cy="7" r="4"/><circle cx="6" cy="23" r="4"/><circle cx="24" cy="23" r="4"/><path d="M13 10l-5 10M17 10l5 10"/>'],
     ["agenda", "menu.agenda", '<path d="M5 6h20v20H5zM5 12h20M10 3v6M20 3v6M10 18l3 3 6-6"/>'],
     ["generatoremappe", "menu.mapGenerator", '<path d="M3 7l8-3 8 3 8-3v19l-8 3-8-3-8 3zM11 4v19M19 7v19"/>'],
     ["impaginatoremanga", "menu.mangaLayout", '<path d="M5 3h20v24H5zM5 12h20M14 12v15M14 20h11"/>'],

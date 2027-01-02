@@ -129,7 +129,7 @@ Object.keys(OLD).forEach(name => {
 });
 
 /* ---------- sitemap: solo le pagine aperte al pubblico (niente sezioni dietro password) ---------- */
-const PAGES = ["", "racconti-brevi/", "libri/", "ni-arh/", "agenda/", "generatore-di-mappe/", "schemi/", "impaginatore-manga/", "storie-nascoste/"];
+const PAGES = ["", "racconti-brevi/", "libri/", "ni-arh/", "agenda/", "generatore-di-mappe/", "impaginatore-manga/", "storie-nascoste/"];
 const all = PAGES.map(p => SITE + p).concat(urls);
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   all.map(u => "  <url><loc>" + u + "</loc></url>").join("\n") + "\n</urlset>\n");

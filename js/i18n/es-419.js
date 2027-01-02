@@ -1,8 +1,6 @@
 /* Spagnolo latinoamericano: solo le differenze rispetto allo spagnolo di Spagna (es.js). L'elenco delle lingue sta in ../i18n.js */
 
 window.TFS_I18N.strings["es-419"] = {
-  "cm.choose": "Haz clic en un botón o presiona Enter para ingresar",
-  "cm.tapChoose": "Toca un botón para ingresar",
   "mg.noteUse": "También puedes usar los mapas con fines comerciales. Si quieres, comparte y apoya el proyecto.",
   "rb.share": "Si esta historia te dejó algo, compártela y apoya el proyecto.",
   "rb.tap": "Toca para ingresar",
@@ -48,7 +46,6 @@ window.TFS_I18N.strings["es-419"] = {
   "info.mgScatterOne": "Una fila ordenada a lo largo del trazo del mouse.",
   "info.mgGridSquare": "Casillas cuadradas. Al presionar de nuevo, la cuadrícula desaparece.",
   "info.mgGridHex": "Casillas hexagonales. Al presionar de nuevo, la cuadrícula desaparece.",
-  "info.cmHover": "El nombre aparece solo al pasar el mouse por encima.",
   "mg.namePrompt": "Escribe un nombre y presiona Enter",
   "notice.lead": "A esta estantería todavía le queda mucho por llenar. Con su apoyo puedo dedicarle más tiempo: algunas de las cosas que están a punto de leer llegarán mucho antes, y otras solo podrán llegar gracias a ustedes.",
   "notice.mobileT": "En celular y iPad",
@@ -66,7 +63,6 @@ window.TFS_I18N.strings["es-419"] = {
   "info.agFuture": "Un día futuro. Se ensancha mientras el mouse está encima.",
   "info.agTxt": "El texto del recordatorio: puedes cambiarlo aquí mismo. Enter guarda, Esc cancela.",
   "info.agExport": "Todos los recordatorios en un archivo en tu dispositivo, como copia o para llevarlos a otra computadora.",
-  "info.cmFindNext": "El resultado siguiente (también con Enter).",
   "info.mmDraw": "Activa el dibujo a mano, con mouse o lápiz.",
   "rl.clearAgain": "Presiona otra vez para vaciar",
   "info.rlSpin": "La suerte hace el resto. También funciona con Enter.",
@@ -108,9 +104,4 @@ window.TFS_I18N.strings["es-419"] = {
   "tp.type.natura": "Naturaleza",
   "tp.type.monumento": "Monumentos",
   "tp.whole": "Ver todo",
-  "cm.helpStart": "Elige el tipo de mapa y el propósito y presiona Empezar",
-  "cm.helpOpen": "Presiona Editar para seguir, u Hoja en blanco para reiniciar",
-  "cm.kw.thing": "llave|espada|libro|mapa|anillo|carta|arma|poción|amuleto|cristal|documento|presupuesto|computadora|herramienta",
-  "cm.g.write": "Escribe y presiona Enter",
-  "cm.g.more": "Enter agrega; con el campo vacío se avanza"
 };
