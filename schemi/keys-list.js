@@ -31,6 +31,7 @@ window.TFS_KEYS = {
     ["keys.gSelect", [
       ["{shift}+{click}", "keys.add"],
       ["← ↑ ↓ →", "keys.cmMoveHold"],
+      ["{shift}+← ↑ ↓ →", "keys.moveFast"],
       ["{del} | Backspace", "keys.del"],
       ["+ | −", "keys.cmTextSize"],
       ["{ctrl}+D", "keys.dup"],

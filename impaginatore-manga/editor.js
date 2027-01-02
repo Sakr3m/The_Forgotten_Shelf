@@ -997,7 +997,7 @@
       if (sel && (sel.balloon || tool === "select")) { var kept = clip; copy(); paste(); clip = kept; sync(); }
       return true;
     }
-    var step = e.shiftKey ? 25 : 5;
+    var step = e.shiftKey ? 20 : 2;
     var d = !ctrl && { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
     if (!d || !sel || e.target.type === "range" || !(sel.balloon || picture() || tool === "select")) return false;
     if (!e.repeat) snapshot();

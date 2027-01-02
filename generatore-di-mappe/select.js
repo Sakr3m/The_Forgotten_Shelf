@@ -194,12 +194,12 @@
     if (hit && isLabel(hit)) E.editLabel(hit, e);
   });
 
-  // Canc cancella la scelta, le frecce la spostano di 5 (di 25 con Maiusc)
+  // Canc cancella la scelta, le frecce la spostano di 15 (di 25 con Maiusc)
   document.addEventListener("keydown", function (e) {
     if (!E.selecting() || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
     prune();
     if (!chosen.length) return;
-    var step = e.shiftKey ? 25 : 5;
+    var step = e.shiftKey ? 25 : 15;
     var d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
     if (!d && e.key !== "Delete" && e.key !== "Backspace") return;
     e.preventDefault();

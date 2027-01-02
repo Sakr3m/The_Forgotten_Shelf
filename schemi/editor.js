@@ -76,7 +76,7 @@
     else if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); E.removeSel(); }
     else if (arrows[e.key] && one.length && !onButton) {
       e.preventDefault();
-      var step = E.grid ? E.GRID : e.repeat ? 20 : 4; // un tocco poco, tenendo premuto di più
+      var step = E.grid ? E.GRID : e.shiftKey ? 20 : e.repeat ? 10 : 4; // un tocco poco, tenendo premuto di più, con Maiusc ancora di più
       if (!e.repeat) E.remember();
       one.forEach(function (n) { n.x += arrows[e.key][0] * step; n.y += arrows[e.key][1] * step; });
       E.changed();
