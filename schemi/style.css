@@ -168,10 +168,21 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 .cm__pal:disabled { opacity: 0.3; cursor: default; }
 .cm__pal:not(:disabled):hover,
 .cm__pal:focus-visible,
-.cm__big:hover,
+.cm__big:not(:disabled):hover,
 .cm__big:focus-visible,
 .cm__yesno:hover,
 .cm__yesno:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; opacity: 1; }
+
+.cm__big:disabled { opacity: 0.3; cursor: default; }
+/* gli scopi: due per fila */
+.cm__pals--two { max-width: calc(150 * var(--v)); }
+/* prima di iniziare, al centro: come si allarga il tipo di mappa scelto */
+.cm__ghost { position: absolute; left: 10%; top: 10%; width: 80%; height: 75%; pointer-events: none; opacity: 0.35; }
+.cm__ghost path { fill: none; stroke: var(--t-light); stroke-width: 2; }
+.cm__ghost rect { fill: #08070a; stroke: var(--t-light); stroke-width: 2; stroke-dasharray: 6 6; }
+.cm__ghost rect.cm__ghost-main { stroke-width: 4; stroke-dasharray: none; }
+.cm__ghost[data-mode="mind"] .cm__ghost-concept,
+.cm__ghost[data-mode="concept"] .cm__ghost-mind { display: none; }
 
 .cm__stage { left: calc(450 * var(--v)); right: calc(450 * var(--v)); top: calc(180 * var(--v) + var(--pad-y)); bottom: calc(130 * var(--v) + var(--pad-y)); /* sotto restano i 50 px della nota, fino ai pulsanti */ }
 /* lati scambiati (pulsante con la freccia) */

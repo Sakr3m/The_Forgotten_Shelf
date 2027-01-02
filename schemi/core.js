@@ -6,10 +6,9 @@
 
   var E = window.TFS_CM = {};
   var D = window.TFS_CM_DRAW;
-  var EXAMPLES = window.TFS_CM_EXAMPLES;
   var page = document.getElementById("page");
   var canvas = document.getElementById("cm-canvas");
-  var LAYOUTS = EXAMPLES.mind.map(function (x) { return x.layout; });
+  var LAYOUTS = ["sides", "right", "down", "radial", "list"];
   var KEY = "tfs.cm";
   E.MAX_NODES = 5000;
   E.GRID = 20;
@@ -22,7 +21,7 @@
 
   // ---------- stato ----------
   E.state = { mode: "mind", docs: {} };
-  E.doc = null;                        // { v: 2, nodes, edges, groups, next, made, ex?, layout? }
+  E.doc = null;                        // { v: 2, nodes, edges, groups, next, made, layout? }
   E.view = { x: 0, y: 0, z: 1 };
   E.history = { mind: [], concept: [] };
   E.future = { mind: [], concept: [] };
@@ -65,12 +64,17 @@
   E.routeNow = routeNow;
 
   // ---------- documenti ----------
-  function emptyDoc(mode) {
-    var d = { v: 2, nodes: [], edges: [], groups: [], next: 1 };
-    if (mode === "mind") d.nodes.push(newNode(d, 0, 0, { shape: "pill", main: true, s: 28, b: true, w: 170, h: 70 }));
-    return d;
-  }
+  // vuoto: finché non si preme "Inizia" non c'è niente
+  function emptyDoc() { return { v: 2, nodes: [], edges: [], groups: [], next: 1 }; }
   E.emptyDoc = emptyDoc;
+  // appena iniziato: una prima nuvoletta al centro
+  E.firstDoc = function () {
+    var d = emptyDoc();
+    d.nodes.push(newNode(d, 0, 0, { shape: "pill", main: true, s: 28, b: true, w: 170, h: 70 }));
+    d.made = true;
+    return d;
+  };
+  E.started = function (d) { return !!d && d.nodes.length > 0; };
   function newNode(d, x, y, more) {
     return Object.assign({ id: d.next++, x: x, y: y, w: 0, h: 0, shape: E.style.shape, text: "", f: E.style.f, b: E.style.b, i: E.style.i, s: E.style.s, auto: true, main: false, g: 0 }, more || {});
   }
@@ -84,7 +88,6 @@
     if (d.v !== 2) d = upgrade(d, mode);
     var ids = {}, gids = {}, out = { v: 2, nodes: [], edges: [], groups: [], next: 1, made: !!d.made };
     if (LAYOUTS.indexOf(d.layout) >= 0) out.layout = d.layout;
-    if (d.ex >= 0 && d.ex < EXAMPLES[mode].length) out.ex = d.ex | 0; // esempio ancora intatto
     function id(v) { out.next = Math.max(out.next, (v | 0) + 1); return v | 0; }
     (Array.isArray(d.groups) ? d.groups : []).forEach(function (q) {
       if (!q || !(q.id > 0) || gids[q.id]) return;
@@ -105,12 +108,14 @@
       out.nodes.push({ id: id(n.id), x: +n.x, y: +n.y, w: num(n.w, 0, 4000, 0), h: num(n.h, 0, 4000, 0),
         shape: D.SHAPES.indexOf(n.shape) >= 0 ? n.shape : "pill", text: n.text.slice(0, 500), f: window.TFS_CM_FONTS.valid(n.f) ? n.f : window.TFS_CM_FONTS.DEFAULT, b: !!n.b, i: !!n.i,
         s: D.textSize(n.s), auto: !!n.auto, main: !!n.main, g: gids[n.g] ? n.g | 0 : 0 });
+      E.cleanNode(n, out.nodes[out.nodes.length - 1]);
     });
     (Array.isArray(d.edges) ? d.edges : []).forEach(function (e) {
       if (!e || !ids[e.a] || !ids[e.b] || e.a === e.b) return;
       out.edges.push({ id: 0, a: e.a | 0, b: e.b | 0, ap: e.ap >= 0 && e.ap < D.PORTS ? e.ap | 0 : -1, bp: e.bp >= 0 && e.bp < D.PORTS ? e.bp | 0 : -1,
         n: num(e.n, 1, 3, 1) | 0, dash: num(e.dash, 0, 3, 0) | 0, arrow: num(e.arrow, 0, 2, 0) | 0, route: num(e.route, 0, 2, 1) | 0,
         t: !!e.t, label: String(e.label || "").slice(0, 120) });
+      E.cleanRel(e, out.edges[out.edges.length - 1]);
     });
     out.edges.forEach(function (e) { e.id = out.next++; });
     return out;
@@ -119,7 +124,7 @@
 
   // le mappe di prima (concetti con "parent", frecce solo nelle concettuali) diventano nuvolette e linee
   function upgrade(d, mode) {
-    var mind = mode === "mind", out = { v: 2, nodes: [], edges: [], groups: [], made: d.made, ex: d.ex, layout: d.layout };
+    var mind = mode === "mind", out = { v: 2, nodes: [], edges: [], groups: [], made: d.made, layout: d.layout };
     var byId = {};
     d.nodes.forEach(function (n) {
       if (!n) throw new Error("bad");
@@ -152,10 +157,15 @@
       var s = JSON.parse(localStorage.getItem(KEY));
       if (s && s.mode === "concept") E.state.mode = "concept";
       ["mind", "concept"].forEach(function (m) {
-        try { E.state.docs[m] = clean(s.docs[m], m); } catch (e) { /* si riparte vuota */ }
+        try {
+          var d = s.docs[m];
+          // gli esempi di prima (e il foglio mai toccato) non sono una mappa propria: si riparte da "Inizia"
+          if (d.ex >= 0 || (!d.made && d.nodes.length < 2 && !(d.nodes[0] && d.nodes[0].text))) return;
+          E.state.docs[m] = clean(d, m);
+        } catch (e) { /* si riparte vuota */ }
       });
     } catch (e) { /* niente */ }
-    ["mind", "concept"].forEach(function (m) { if (!E.state.docs[m]) E.state.docs[m] = emptyDoc(m); });
+    ["mind", "concept"].forEach(function (m) { if (!E.state.docs[m]) E.state.docs[m] = emptyDoc(); });
   }
   E.load = load;
   var saveTimer = 0;
@@ -180,7 +190,6 @@
     h.push(before || snapshot());
     if (h.length > (window.TFS_DEVICE.isTablet ? 30 : 100)) h.shift(); // sul tablet la memoria è poca
     E.future[E.state.mode] = [];
-    delete E.doc.ex;
     E.doc.made = true;
   }
   E.remember = remember;

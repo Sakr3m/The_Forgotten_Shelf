@@ -23,7 +23,7 @@
     if (opened) return opened;
     if (E.tool === "shape") return "cm-fly-shape";
     if (E.tool === "line") return "cm-fly-line";
-    return E.tool === "select" ? "cm-fly-group" : null;
+    return E.tool !== "select" ? null : E.cardOn() && E.cardNode() ? "cm-card" : "cm-fly-group";
   }
   function showPanel() {
     var id = E.isFull() ? wanted() : null;
@@ -31,9 +31,10 @@
     // duplica ed elimina stanno sotto le scelte di Seleziona (non sotto quelle aperte a mano)
     var clip = page.querySelector(".cm__clip");
     clip.hidden = !E.isFull() || E.tool !== "select" || !!opened;
-    if (id === shownNow) return;
+    if (id === shownNow) { E.paintCard(id); return; }
     shownNow = id;
     panels.forEach(function (p) { p.hidden = p.id !== id; });
+    E.paintCard(id);
     listeners.forEach(function (fn) { fn(id); });
   }
   E.onPanel = function (fn) { listeners.push(fn); };
@@ -142,6 +143,7 @@
       if (b.hasAttribute("data-mode")) return b.setAttribute("aria-checked", b.getAttribute("data-mode") === E.state.mode);
       if (act === "move") b.setAttribute("aria-pressed", E.panning);
       if (act === "tool-select" || act === "tool-move") b.setAttribute("aria-pressed", E.tool === act.slice(5));
+      if (act === "card") b.setAttribute("aria-pressed", E.cardOn());
       if (act === "undo") off = !E.history[E.state.mode].length;
       if (act === "redo") off = !E.future[E.state.mode].length;
       if (act === "delete") off = !edges.length && !nodes.length && !groups.length;
@@ -179,11 +181,11 @@
     showPanel();
     if (E.paintTables) E.paintTables();
     E.nameBench();
-    Array.prototype.forEach.call(E.exBox.children, function (b, i) { b.setAttribute("aria-checked", E.doc.ex === i); });
-    E.nameRow(E.exBox);
+    E.paintHome();
+    if (E.nameRows) E.nameRows();
     // sul tablet le frasi parlano di tocchi, non di clic e rotella
     var say = window.TFS_DEVICE.isTablet ? "cm.tap" : "cm.help";
-    help.textContent = !E.isFull() ? E.t("cm.helpView") : E.t(E.tool === "shape" ? say + "Shape" : E.tool === "line" ? "cm.helpDrawLine" : E.tool === "move" ? say + "Move" : say + "Select");
+    help.textContent = !E.isFull() ? E.t(E.started(E.doc) ? "cm.helpOpen" : "cm.helpStart") : E.t(E.tool === "shape" ? say + "Shape" : E.tool === "line" ? "cm.helpDrawLine" : E.tool === "move" ? say + "Move" : say + "Select");
   }
   E.refresh = refresh;
 

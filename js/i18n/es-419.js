@@ -40,7 +40,6 @@ window.TFS_I18N.strings["es-419"] = {
   "rb.listToLeft": "Intercambiar columnas",
   "mm.balloons": "Globos",
   "info.bkPnHover": "El número aparece solo mientras el mouse está sobre el marcapáginas.",
-  "cm.helpView": "Elige un ejemplo y presiona Editar para cambiarlo",
   "mm.help.draw": "Dibuja con el mouse o con un lápiz óptico",
   "info.mgSelect": "Elige y mueve elementos, nombres, ríos y caminos. Traza un recuadro para seleccionar varios, haz doble clic en un nombre para reescribirlo, presiona Supr para eliminar.",
   "info.mgMove": "La rueda o dos dedos amplían el mapa; después, arrastrándolo, llegas a la zona que quieras. Con Ctrl presionado también se arrastra con otra herramienta en la mano.",
@@ -108,5 +107,8 @@ window.TFS_I18N.strings["es-419"] = {
   "tp.type.castello": "Castillos y torres",
   "tp.type.natura": "Naturaleza",
   "tp.type.monumento": "Monumentos",
-  "tp.whole": "Ver todo"
+  "tp.whole": "Ver todo",
+  "cm.helpStart": "Elige el tipo de mapa y el propósito y presiona Empezar",
+  "cm.helpOpen": "Presiona Editar para seguir, u Hoja en blanco para reiniciar",
+  "cm.kw.thing": "llave|espada|libro|mapa|anillo|carta|arma|poción|amuleto|cristal|documento|presupuesto|computadora|herramienta"
 };

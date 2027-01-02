@@ -43,7 +43,7 @@
     if (!page.classList.contains("is-entered") || E.editing) return;
     if (!ask.hidden) { if (e.key === "Escape") ask.hidden = true; return; }
     if (!E.isFull()) return;
-    if (e.target.closest && e.target.closest(".lang, .music, .wall, input:not([type=range]), textarea")) return;
+    if (e.target.closest && e.target.closest(".lang, .music, .wall, input:not([type=range]), textarea, select")) return;
     // sulla barra della grandezza le frecce muovono il pallino; le altre scorciatoie valgono lo stesso
     if (e.target.type === "range" && /^(Arrow|Home|End|Page)/.test(e.key)) return;
     var onButton = e.target.closest && e.target.closest("button, a");
@@ -135,16 +135,20 @@
   E.refresh();
   window.setTimeout(E.nameRows, 300);
   // chi arriva dal generatore di mappe (un luogo portato qui) entra direttamente nella mappa concettuale
-  if (window.location.hash === "#concettuale") window.setTimeout(function () {
-    var medal = document.querySelector('.cm__medal[data-mode="concept"]');
-    if (medal) medal.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-    window.history.replaceState(null, "", window.location.pathname);
-  }, 200);
+  if (window.location.hash === "#concettuale") (function go() {
+    // finché la pagina carica non si entra (js/preload.js): si aspetta
+    if (document.documentElement.classList.contains("is-loading")) return window.setTimeout(go, 200);
+    window.setTimeout(function () {
+      var medal = document.querySelector('.cm__medal[data-mode="concept"]');
+      if (medal) medal.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      window.history.replaceState(null, "", window.location.pathname);
+    }, 200);
+  })();
   if (document.fonts && document.fonts.load) {
     Promise.all(["400", "700", "italic 400", "italic 700"].map(function (f) { return document.fonts.load(f + " 21px " + D.FONT, "Aаł"); })).then(function () {
       D.fontsChanged();
-      // gli esempi si rimisurano col font giusto
-      if (page.classList.contains("is-entered")) { if (E.doc.ex >= 0) E.doc = E.state.docs[E.state.mode] = E.build(E.state.mode, E.doc.ex); E.changed(); E.center(); }
+      // le nuvolette si rimisurano col font giusto
+      if (page.classList.contains("is-entered")) { E.changed(); E.center(); }
     });
     document.fonts.addEventListener("loadingdone", function () { D.fontsChanged(); E.dirty(); E.redraw(); });
   }

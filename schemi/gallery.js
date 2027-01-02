@@ -1,4 +1,4 @@
-/* Vetrina: esempi, file, foglio vuoto e passaggio a tutto schermo. */
+/* Vetrina: tipo di mappa e scopo, file, Inizia e foglio vuoto, passaggio a tutto schermo. */
 
 (function () {
   "use strict";
@@ -6,73 +6,31 @@
   if (!E) return; // sul telefono il banco non c'è
 
   var D = window.TFS_CM_DRAW;
-  var EXAMPLES = window.TFS_CM_EXAMPLES;
   var page = document.getElementById("page");
   var canvas = document.getElementById("cm-canvas");
   var help = document.getElementById("cm-help");
   var fileInput = document.getElementById("cm-file");
   var ask = document.getElementById("cm-ask");
 
-  // ---------- vetrina degli esempi ----------
-  E.exBox = document.getElementById("cm-examples");
+  // ---------- vetrina: tipo di mappa e scopo ----------
+  var startBtn = document.getElementById("cm-blank"), editBtn = document.getElementById("cm-full");
+  var ghost = document.getElementById("cm-ghost");
+  var useBtns = Array.prototype.slice.call(page.querySelectorAll("[data-use]"));
 
-  // costruisce la mappa di un esempio nella lingua di adesso
-  function build(mode, i) {
-    var ex = EXAMPLES[mode][i], w = E.t("cm.words").split("|"), d = { nodes: [], edges: [], made: true, ex: i }, next = 1;
-    function add(k, x, y, parent) {
-      var n = { id: next++, x: x, y: y, text: w[k] || "", parent: parent };
-      d.nodes.push(n);
-      return n;
-    }
-    if (mode === "concept") {
-      ex.nodes.forEach(function (n) { add(n[0], n[1], n[2], 0); });
-      ex.edges.forEach(function (e) { d.edges.push({ a: e[0] + 1, b: e[1] + 1, label: w[e[2]] || "" }); });
-      return E.clean(d, mode);
-    }
-    d.layout = ex.layout;
-    var top = add(ex.tree[0], 0, 0, 0);
-    ex.tree.slice(1).forEach(function (part) {
-      var c = add(part[0], 0, 0, top.id);
-      part.slice(1).forEach(function (k) { add(k, 0, 0, c.id); });
-    });
-    var out = E.clean(d, mode), parents = {};
-    d.nodes.forEach(function (n) { parents[n.id] = n.parent; });
-    function kids(p) { return out.nodes.filter(function (n) { return parents[n.id] === p.id; }); }
-    E.layoutTree(out.nodes, kids, out.nodes[0], ex.layout);
-    out.edges.forEach(function (e) {
-      var a = E.byId(out.nodes, e.a), b = E.byId(out.nodes, e.b), set = E.branchEdge(a, b, ex.layout);
-      e.ap = set.ap; e.bp = set.bp; e.t = !!a.main;
-    });
-    return out;
+  // prima di iniziare: "Inizia", Modifica spento e al centro il disegno di come si allarga il tipo di mappa scelto
+  function paintHome() {
+    var started = E.started(E.doc), key = started ? "cm.blank" : "cm.start";
+    startBtn.setAttribute("data-i18n", key);
+    startBtn.textContent = E.t(key);
+    editBtn.disabled = !started;
+    ghost.style.display = !started && !E.isFull() ? "" : "none";
+    ghost.setAttribute("data-mode", E.state.mode);
+    useBtns.forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-use") === E.use()); });
   }
-  E.build = build;
-
-  function showExamples() {
-    var mode = E.state.mode, names = E.t(mode === "mind" ? "cm.namesMind" : "cm.namesConcept").split("|");
-    document.getElementById("cm-extitle").textContent = E.t(mode === "mind" ? "cm.exMind" : "cm.exConcept");
-    E.exBox.textContent = "";
-    EXAMPLES[mode].forEach(function (ex, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "cm__pal";
-      b.setAttribute("role", "radio");
-      b.setAttribute("aria-checked", E.doc.ex === i);
-      b.setAttribute("aria-label", names[i] || "");
-      b.setAttribute("data-tip", mode + i); // per la sua spiegazione (info-tips.js)
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + EXAMPLES.icons[mode][i] + '"/></svg>';
-      b.addEventListener("click", function () {
-        confirmLoss(function () {
-          E.remember();
-          E.doc = E.state.docs[mode] = build(mode, i);
-          E.clearSel();
-          E.changed();
-          E.center();
-          nameRows();
-        });
-      });
-      E.exBox.appendChild(b);
-    });
-  }
+  E.paintHome = paintHome;
+  useBtns.forEach(function (b) {
+    b.addEventListener("click", function () { E.setUse(b.getAttribute("data-use")); E.refresh(); });
+  });
 
   function setMode(mode) {
     E.closeEdit(true);
@@ -80,13 +38,6 @@
     E.doc = E.state.docs[mode];
     E.clearSel();
     E.dirty();
-    // la prima volta si vede il primo esempio; se un esempio è intatto, segue la lingua
-    if (E.t("cm.words")) {
-      if (!E.doc.made && !used()) E.doc = E.state.docs[mode] = build(mode, 0);
-      else if (E.doc.ex >= 0) E.doc = E.state.docs[mode] = build(mode, E.doc.ex);
-    }
-    E.dirty();
-    showExamples();
     E.refresh();
     E.center();
     E.save();
@@ -121,6 +72,7 @@
     },
     png: function () { E.toggleExport(); },
     open: function () { fileInput.click(); },
+    card: function () { E.setCardOn(!E.cardOn()); E.closeFlys(); if (E.cardOn()) E.setTool("select"); },
     done: function () { setFull(false); }
   };
 
@@ -162,13 +114,15 @@
     row.addEventListener("click", function () { window.setTimeout(function () { nameRow(row); }, 0); });
   });
 
-  // prima di sostituire una mappa propria con un esempio o un file si chiede
-  // foglio vuoto, per partire da zero: si apre subito in Modifica, perché è lì che si scrive
-  document.getElementById("cm-blank").addEventListener("click", function () {
+  // prima di sostituire la mappa si chiede. "Inizia" (o "Foglio vuoto", per ricominciare) apre subito il banco,
+  // con la prima nuvoletta scelta: è lì che si scrive
+  startBtn.addEventListener("click", function () {
+    startBtn.blur(); // nel banco Invio deve scrivere nella nuvoletta, non ripremere il pulsante
     confirmLoss(function () {
-      E.remember();
-      E.doc = E.state.docs[E.state.mode] = E.emptyDoc(E.state.mode);
-      E.doc.made = true;
+      var mode = E.state.mode;
+      if (E.started(E.doc)) E.remember();
+      else { E.history[mode] = []; E.future[mode] = []; }
+      E.doc = E.state.docs[mode] = E.firstDoc();
       E.clearSel();
       E.changed();
       nameRows();
@@ -179,7 +133,7 @@
   function used() { return E.doc.nodes.some(function (n) { return n.text; }) || E.doc.nodes.length > 1 || E.doc.groups.length > 0; }
   var onYes = null;
   function confirmLoss(run) {
-    if (E.doc.ex >= 0 || !used()) return run(); // un esempio intatto si può sempre riprendere
+    if (!used()) return run();
     onYes = run;
     ask.hidden = false;
     document.getElementById("cm-no").focus();
@@ -217,6 +171,8 @@
     E.closeFlys();
     E.tool = "select";
     E.hoverNode = E.hoverGroup = 0;
+    // appena iniziato, la prima nuvoletta è già scelta
+    if (v && E.doc.nodes.length === 1 && !E.doc.nodes[0].text) E.sel.nodes[E.doc.nodes[0].id] = true;
     E.refresh();
     E.center();
     nameRows();
@@ -229,5 +185,5 @@
     window.TFS_SWAP(page, function () { applyFull(v); }, function () { swapping = false; });
   }
   E.setFull = setFull;
-  document.getElementById("cm-full").addEventListener("click", function () { setFull(true); });
+  editBtn.addEventListener("click", function () { editBtn.blur(); setFull(true); });
 })();
