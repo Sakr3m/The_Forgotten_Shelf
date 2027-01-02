@@ -66,6 +66,7 @@
     if (!base) return null;
     var out = { code: code, words: [], names: {}, q: {}, ui: {} };
     Object.keys(base.q).forEach(function (k) { out.q[k] = base.q[k].split("~"); });
+    if (own && own !== base) Object.keys(own.q).forEach(function (k) { out.q[k] = own.q[k].split("~"); }); // le frasi proprie della variante
     Object.assign(out.ui, base.ui, own && own.ui);
     Object.keys(FAMILIES).forEach(function (fam) {
       (base.g[fam] || "").split(";").forEach(function (entry, i) {
