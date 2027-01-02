@@ -174,8 +174,6 @@ html:not(.fonts-loading) .cm__leaf { animation: cm-pop 0.5s ease calc(var(--fade
 .cm__yesno:focus-visible { color: var(--t-bright); border-color: var(--t-light); box-shadow: 0 0 1.2em rgba(var(--t-glow-rgb), 0.35); outline: none; opacity: 1; }
 
 .cm__big:disabled { opacity: 0.3; cursor: default; }
-/* gli scopi: due per fila */
-.cm__pals--two { max-width: calc(150 * var(--v)); }
 /* prima di iniziare, al centro: come si allarga il tipo di mappa scelto */
 .cm__ghost { position: absolute; left: 10%; top: 10%; width: 80%; height: 75%; pointer-events: none; opacity: 0.35; }
 .cm__ghost path { fill: none; stroke: var(--t-light); stroke-width: 2; }

@@ -27,8 +27,8 @@
 
   canvas.addEventListener("pointerdown", function (ev) {
     var at = local(ev);
-    if (!E.isFull()) { // nella vetrina si trascina soltanto, e solo col pulsante Sposta acceso
-      if (!E.panning || ev.button > 1) return;
+    if (!E.isFull()) { // nella vetrina si trascina soltanto
+      if (ev.button > 1) return;
       ev.preventDefault();
       canvas.setPointerCapture(ev.pointerId);
       E.drag = { kind: "pan", id: ev.pointerId, x: ev.clientX, y: ev.clientY, moved: false, vx: E.view.x, vy: E.view.y };
@@ -56,7 +56,7 @@
     var tol = E.px(base.touch ? 18 : 10);
 
     if (E.inMini(at.x, at.y)) { E.drag = Object.assign(base, { kind: "mini" }); goMini(at); return; }
-    if (ev.button === 1 || ev.button === 2 || ev.ctrlKey || ev.metaKey || E.tool === "move") { E.drag = Object.assign(base, { kind: "pan", vx: E.view.x, vy: E.view.y }); return; }
+    if (ev.button === 1 || ev.button === 2 || ev.ctrlKey || ev.metaKey) { E.drag = Object.assign(base, { kind: "pan", vx: E.view.x, vy: E.view.y }); return; }
     var hit = E.hitNode(p, sc), block = !hit && E.hitClosed(p, sc);
     if (ev.button === 5 || ev.buttons === 32) { // la gomma della penna
       E.clearSel();
@@ -108,6 +108,9 @@
       } else if (E.tool === "line") {
         E.clearSel();
         E.drag = Object.assign(base, { kind: "pan", vx: E.view.x, vy: E.view.y });
+      } else if (ev.pointerType === "mouse" && !ev.shiftKey) { // trascinando il vuoto si sposta il foglio; con Maiusc si sceglie a riquadro
+        E.clearSel();
+        E.drag = Object.assign(base, { kind: "pan", vx: E.view.x, vy: E.view.y });
       } else {
         if (!ev.shiftKey) E.clearSel();
         E.drag = Object.assign(base, { kind: "rubber", keep: { nodes: Object.assign({}, E.sel.nodes), groups: Object.assign({}, E.sel.groups) } });
@@ -120,7 +123,7 @@
   canvas.addEventListener("pointermove", function (ev) {
     var at = local(ev);
     if (!E.isFull() && !E.drag) { // vetrina: il nome di un insieme compare passandoci sopra
-      canvas.style.cursor = E.panning ? "grab" : "default";
+      canvas.style.cursor = "grab";
       hover(E.toWorld(at.x, at.y));
       return;
     }
@@ -189,15 +192,14 @@
     if (E.isFull()) {
       var cursor = "default";
       var h = E.handles(sc).filter(function (q) { return Math.hypot(q.x - p.x, q.y - p.y) < tol; })[0];
-      if (E.tool === "move") cursor = "grab";
-      else if (h) cursor = h.sx === h.sy ? "nwse-resize" : "nesw-resize";
+      if (h) cursor = h.sx === h.sy ? "nwse-resize" : "nesw-resize";
       else if (E.hitToggle(p, sc, E.px(13))) cursor = "pointer";
       else if (E.hitPort(p, sc, E.portNode() || id, tol) >= 0) cursor = "crosshair";
       else if (id) cursor = E.tool === "line" ? "crosshair" : "move";
       else if (E.hitClosed(p, sc) || E.hitFrame(p, sc, tol)) cursor = "move";
       else if (E.hitEdge(p, sc, tol)) cursor = "pointer";
       else if (E.tool === "shape") cursor = "crosshair";
-      canvas.style.cursor = cursor;
+      canvas.style.cursor = cursor === "default" ? "grab" : cursor;
     }
     if (id !== E.hoverNode || gid !== E.hoverGroup) { E.hoverNode = id; E.hoverGroup = gid; E.redraw(); }
   }
@@ -264,7 +266,7 @@
   canvas.addEventListener("pointerleave", function () { if (!E.drag && (E.hoverNode || E.hoverGroup)) { E.hoverNode = E.hoverGroup = 0; E.redraw(); } });
 
   function doubleTap(p) {
-    if (!E.isFull() || E.tool === "move") return;
+    if (!E.isFull()) return;
     var sc = E.scene(), v = E.hitNode(p, sc);
     if (v) return E.edit({ node: v.id });
     var b = E.hitClosed(p, sc);
@@ -289,7 +291,6 @@
   }
 
   canvas.addEventListener("wheel", function (ev) {
-    if (!E.isFull() && !E.panning) return;
     ev.preventDefault();
     var at = local(ev);
     E.zoom(Math.exp(-ev.deltaY * 0.0012), at.x, at.y);

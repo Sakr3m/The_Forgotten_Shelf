@@ -31,7 +31,6 @@
     shape: "pill", f: window.TFS_CM_FONTS.DEFAULT, b: false, i: false, s: 25, n: 1, dash: 0, arrow: -1, route: -1
   };
   E.grid = 0;                   // 0 spenta, altrimenti quanto si vede: 25 o 50 per cento
-  E.panning = false;            // pulsante Sposta della vetrina
   E.hoverGroup = 0;
   E.hoverNode = 0;
   E.clipboard = null;
@@ -117,6 +116,7 @@
         t: !!e.t, label: String(e.label || "").slice(0, 120) });
       E.cleanRel(e, out.edges[out.edges.length - 1]);
     });
+    E.cleanDoc(d, out);
     out.edges.forEach(function (e) { e.id = out.next++; });
     return out;
   }

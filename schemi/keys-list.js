@@ -25,7 +25,8 @@ window.TFS_KEYS = {
     ["keys.gMouse", [
       ["{wheel}", "keys.cmZoom"],
       ["+ | −", "keys.cmZoomKeys"],
-      ["{ctrl}+{drag}", "keys.cmPan"],
+      ["{drag}", "keys.cmPan"],
+      ["{shift}+{drag}", "keys.cmBox"],
       ["{ctrl}+{wheel}", "keys.cmTextSize"]
     ]],
     ["keys.gSelect", [

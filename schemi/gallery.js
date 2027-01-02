@@ -55,7 +55,7 @@
   E.download = download;
   var ACTIONS = {
     "tool-select": function () { E.setTool("select"); },
-    "tool-move": function () { E.setTool("move"); },
+    add: E.addNew,
     "delete": E.removeSel,
     dup: E.duplicate,
     group: E.makeGroup,
@@ -64,7 +64,6 @@
     tidy: E.tidy,
     center: E.center,
     branch: E.selectBranch,
-    move: function () { E.panning = !E.panning; canvas.style.cursor = "default"; E.refresh(); },
     undo: function () { E.travel(E.history, E.future); },
     redo: function () { E.travel(E.future, E.history); },
     save: function () {
@@ -122,7 +121,10 @@
       var mode = E.state.mode;
       if (E.started(E.doc)) E.remember();
       else { E.history[mode] = []; E.future[mode] = []; }
+      var use = E.use();
       E.doc = E.state.docs[mode] = E.firstDoc();
+      E.doc.use = use;
+      E.guideHot();
       E.clearSel();
       E.changed();
       nameRows();

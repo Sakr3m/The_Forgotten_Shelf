@@ -26,6 +26,7 @@
     E.redraw();
     editBox.focus({ preventScroll: true });
     editBox.select();
+    E.paintGuide(); // mentre si scrive nella nuvoletta le domande si tolgono
   }
   E.edit = edit;
   function anchor() {

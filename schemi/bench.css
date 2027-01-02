@@ -96,17 +96,39 @@
 
 .cm__col #cm-keys { color: var(--t-bright); border-color: var(--t-light); }
 
-/* la scheda e il controllo: più larghi delle file di pallini, spostati verso la lavagna */
+/* "Da completare": più largo delle file di pallini, spostato verso la lavagna */
 .cm__card { position: relative; left: calc(-25 * var(--v)); gap: calc(10 * var(--v)); }
 .cm.is-flipped .cm__card { left: calc(25 * var(--v)); }
 .cm__ctx.cm__card > .cm__opt-title { width: calc(250 * var(--v)); margin: 0; white-space: nowrap; }
-.cm__field { width: calc(250 * var(--v)); height: calc(45 * var(--v)); box-sizing: border-box; margin: 0; padding: 0 calc(10 * var(--v)); font: 700 calc(20 * var(--v)) "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); text-align: center; text-align-last: center; color: var(--t-bright); background: #000; border: 2px solid var(--t-light); border-radius: 0; outline: none; user-select: text; -webkit-user-select: text; }
-.cm__field.is-open { border-color: var(--t-edge); }
-.cm__field:focus { border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
-#cm-qs { display: flex; flex-direction: column; gap: calc(10 * var(--v)); }
-.cm__q { display: flex; flex-direction: column; font-size: calc(20 * var(--v)); line-height: calc(25 * var(--v)); color: var(--t-text); white-space: nowrap; }
 #cm-items { display: flex; flex-direction: column; gap: calc(10 * var(--v)); }
-.cm__item { width: calc(250 * var(--v)); height: calc(55 * var(--v)); box-sizing: border-box; padding: 0 calc(10 * var(--v)); display: flex; flex-direction: column; justify-content: center; font: 700 calc(20 * var(--v)) "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); line-height: calc(25 * var(--v)); color: var(--t-bright); background: #000; border: 2px solid var(--t-edge); cursor: pointer; }
+.cm__item { width: calc(250 * var(--v)); height: calc(60 * var(--v)); box-sizing: border-box; padding: 0 calc(10 * var(--v)); display: flex; flex-direction: column; justify-content: center; font: 700 calc(20 * var(--v)) "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); line-height: calc(25 * var(--v)); color: var(--t-bright); background: #000; border: 2px solid var(--t-edge); cursor: pointer; }
 .cm__item > * { display: block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .cm__item > small { font-size: calc(20 * var(--v)); font-style: italic; font-weight: 400; color: var(--t-text); }
 .cm__item:hover, .cm__item:focus-visible { border-color: var(--t-light); outline: none; }
+
+/* le domande guidate: un riquadro in basso al centro della lavagna */
+.cm__guide { position: absolute; left: 50%; bottom: calc(15 * var(--v)); transform: translateX(-50%); width: calc(800 * var(--v)); max-width: calc(100% - 30 * var(--v)); box-sizing: border-box; padding: calc(15 * var(--v)) calc(25 * var(--v)) calc(20 * var(--v)); display: flex; flex-direction: column; gap: calc(15 * var(--v)); background: #08070a; border: 2px solid var(--t-light); box-shadow: 0 0 calc(25 * var(--v)) rgba(var(--t-halo-rgb), 0.25); font-family: "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); font-size: calc(20 * var(--v)); line-height: calc(25 * var(--v)); color: var(--t-bright); text-align: center; }
+.cm__guide[hidden] { display: none; }
+.cm__board.is-guided .cm__tip-line { visibility: hidden; }
+.cm__g-head { display: flex; align-items: center; gap: calc(15 * var(--v)); height: calc(50 * var(--v)); }
+.cm__g-name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-style: italic; color: var(--t-text); }
+.cm__g-count { flex: 1; text-align: right; white-space: nowrap; color: var(--t-text); }
+.cm__g-close { flex: none; }
+.cm__g-q { margin: 0; font-size: calc(30 * var(--v)); font-weight: 700; line-height: calc(35 * var(--v)); }
+.cm__g-input { width: 100%; height: calc(55 * var(--v)); box-sizing: border-box; margin: 0; padding: 0 calc(15 * var(--v)); font: 700 calc(25 * var(--v)) "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); text-align: center; color: var(--t-bright); background: #000; border: 2px solid var(--t-edge); border-radius: 0; outline: none; user-select: text; -webkit-user-select: text; }
+.cm__g-input:focus { border-color: var(--t-light); }
+.cm__g-hint { margin: calc(-10 * var(--v)) 0 0; font-style: italic; color: var(--t-text); }
+.cm__g-choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(15 * var(--v)); }
+.cm__g-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(10 * var(--v)); }
+.cm__g-chip, .cm__g-btn { font: 700 calc(20 * var(--v)) "EB Garamond", var(--btn-font, "EB Garamond"), var(--serif); color: var(--t-bright); background: #000; border: 2px solid var(--t-edge); cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cm__g-chip { height: calc(40 * var(--v)); max-width: calc(230 * var(--v)); padding: 0 calc(15 * var(--v)); border-radius: calc(20 * var(--v)); flex: none; }
+.cm__g-chip--on { border-color: var(--t-light); }
+.cm__g-chip--add { border-style: dashed; }
+.cm__g-foot { display: flex; justify-content: space-between; gap: calc(15 * var(--v)); }
+.cm__g-side { display: flex; gap: calc(15 * var(--v)); min-width: 0; }
+.cm__g-btn { height: calc(50 * var(--v)); min-width: calc(150 * var(--v)); padding: 0 calc(15 * var(--v)); }
+.cm__g-side:last-child .cm__g-btn:last-child { max-width: calc(400 * var(--v)); }
+.cm__g-main { color: #0d0c10; background: var(--t-light); border-color: var(--t-light); }
+.cm__g-choices .cm__g-btn { min-width: 0; padding: 0 calc(5 * var(--v)); }
+.cm__g-choice[aria-pressed="true"] { border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.5); }
+.cm__g-chip:hover, .cm__g-chip:focus-visible, .cm__g-btn:hover, .cm__g-btn:focus-visible { border-color: var(--t-light); box-shadow: 0 0 calc(15 * var(--v)) rgba(var(--t-halo-rgb), 0.6); outline: none; }

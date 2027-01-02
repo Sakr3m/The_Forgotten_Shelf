@@ -155,7 +155,6 @@
   function portNode() {
     if (E.editing || E.drag && E.drag.kind !== "link" && E.drag.kind !== "end") return 0;
     if (E.drag) return E.drag.over || 0;
-    if (E.tool === "move") return 0;
     var one = E.ids(E.sel.nodes);
     return E.hoverNode || (one.length === 1 && !E.ids(E.sel.groups).length ? one[0] : 0);
   }
@@ -163,7 +162,7 @@
   // quadratini per ridimensionare l'unica nuvoletta scelta
   function handles(sc) {
     var one = E.ids(E.sel.nodes);
-    if (one.length !== 1 || E.ids(E.sel.groups).length || E.tool === "move") return [];
+    if (one.length !== 1 || E.ids(E.sel.groups).length) return [];
     var v = sc.targets[one[0]];
     if (!v || sc.rep[one[0]] !== "n" + one[0]) return [];
     return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (s) { return { x: v.x + s[0] * (v.w / 2 + 8), y: v.y + s[1] * (v.h / 2 + 8), sx: s[0], sy: s[1], id: one[0] }; });
@@ -198,7 +197,7 @@
   E.mini = null;
   function paintMini(c, dpr) {
     E.mini = null;
-    if (!E.isFull() || !E.doc.nodes.length) return;
+    if (!E.isFull() || E.guideOpen || !E.doc.nodes.length) return;
     var r = bounds(), s = size(), u = unit(), a = toWorld(0, 0), b = toWorld(s.w, s.h);
     if (r.x1 >= a.x && r.y1 >= a.y && r.x2 <= b.x && r.y2 <= b.y && !(E.drag && E.drag.kind === "mini")) return;
     var w = 230 * u, h = 150 * u, edge = canvas.getBoundingClientRect(), five = 5 * u;

@@ -110,5 +110,7 @@ window.TFS_I18N.strings["es-419"] = {
   "tp.whole": "Ver todo",
   "cm.helpStart": "Elige el tipo de mapa y el propósito y presiona Empezar",
   "cm.helpOpen": "Presiona Editar para seguir, u Hoja en blanco para reiniciar",
-  "cm.kw.thing": "llave|espada|libro|mapa|anillo|carta|arma|poción|amuleto|cristal|documento|presupuesto|computadora|herramienta"
+  "cm.kw.thing": "llave|espada|libro|mapa|anillo|carta|arma|poción|amuleto|cristal|documento|presupuesto|computadora|herramienta",
+  "cm.g.write": "Escribe y presiona Enter",
+  "cm.g.more": "Enter agrega; con el campo vacío se avanza"
 };

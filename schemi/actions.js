@@ -52,7 +52,7 @@
     return { x: x, y: y };
   }
   // nuova nuvoletta già collegata a quella scelta (tasto Tab)
-  function addChild(parent) {
+  function addChild(parent, quiet) {
     E.remember();
     var side = 1;
     if (E.state.mode === "mind") {
@@ -69,9 +69,23 @@
     E.clearSel();
     E.sel.nodes[n.id] = true;
     E.changed();
-    E.edit({ node: n.id });
+    if (!quiet) E.edit({ node: n.id });
   }
   E.addChild = addChild;
+  // il pulsante "Nuova nuvoletta": collegata a quella scelta, o libera al centro; con le domande accese il nome lo chiedono loro
+  function addNew() {
+    var one = E.selectedNodes(), guided = E.cardOn();
+    if (E.doc.nodes.length >= E.MAX_NODES) return;
+    if (guided) E.guideHot();
+    if (one.length === 1) return addChild(one[0], guided);
+    E.remember();
+    var at = freeSpot(E.view.x, E.view.y), n = addNode(at.x, at.y, E.doc.nodes.length ? {} : { main: true });
+    E.clearSel();
+    E.sel.nodes[n.id] = true;
+    E.changed();
+    if (!guided) E.edit({ node: n.id });
+  }
+  E.addNew = addNew;
 
   function removeSel() {
     E.closeEdit(true);
