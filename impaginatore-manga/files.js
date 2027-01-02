@@ -22,6 +22,7 @@
     download(new Blob([JSON.stringify({ project: p, assets: data })], { type: "application/json" }), "manga.json");
   });
 
+  var LANG = /^[a-z]{2}(-[A-Z0-9a-z]{2,3})?$/;
   // Un file scelto dal visitatore si ricostruisce campo per campo: passa solo quello che ha la forma giusta
   function num(n) { if (typeof n !== "number" || !isFinite(n)) throw new Error("file"); return n; }
   function pt(q) { return [num(q[0]), num(q[1])]; }
@@ -45,6 +46,7 @@
             if (p.img.r) out.img.r = num(p.img.r);
           }
           if (p.bleed) out.bleed = true;
+          if (typeof p.note === "string" && p.note) out.note = p.note.slice(0, 400);
           if (p.nb) out.nb = true;
           if (p.tone && P.TONES.indexOf(p.tone.k) >= 0) out.tone = { k: p.tone.k, d: level(p.tone.d) };
           if (p.fx && P.FX.indexOf(p.fx.k) >= 0) out.fx = { k: p.fx.k, x: num(p.fx.x), y: num(p.fx.y), a: num(p.fx.a), d: level(p.fx.d), s: num(p.fx.s) };
@@ -63,6 +65,9 @@
             if (b.tails) out.tails = b.tails.slice(0, 3).map(pt);
           }
           ["r", "lh", "out"].forEach(function (k) { if (b[k] !== undefined) out[k] = num(b[k]); });
+          Object.keys(b.tx || {}).forEach(function (code) {
+            if (LANG.test(code)) (out.tx = out.tx || {})[code] = String(b.tx[code]).slice(0, 400);
+          });
           if (b.join) out.join = true;
           if (b.vert) out.vert = true;
           return out;
@@ -76,6 +81,11 @@
     var page = Math.max(0, Math.min(pages.length - 1, src.page | 0));
     var project = { app: "tfs-manga", v: 1, rtl: !!src.rtl, page: page, pages: pages };
     ["gx", "gy", "bw"].forEach(function (k) { if (src[k] !== undefined) project[k] = Math.max(0, Math.min(60, num(src[k]))); });
+    var langs = (src.langs || []).filter(function (c) { return LANG.test(c); }).slice(0, 6);
+    if (langs.length) {
+      project.langs = langs;
+      project.lang = langs.indexOf(src.lang) >= 0 ? src.lang : langs[0];
+    }
     if (src.layers) {
       project.layers = {};
       ["img", "tone", "ink", "text"].forEach(function (k) { if (src.layers[k] === 1 || src.layers[k] === 2) project.layers[k] = src.layers[k]; });

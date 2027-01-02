@@ -487,5 +487,5 @@
     if (hide.text !== 1) balloons(g, pg.balloons);
   }
 
-  window.TFS_MANGA = { W: W, H: H, gaps: gaps, width: width, unturn: unturn, NAMES: NAMES, template: template, basic: basic, shape: shape, split: split, path: path, bounds: bounds, center: center, page: page, BRUSHES: BRUSHES, BALLOONS: BALLOONS, TAILED: TAILED };
+  window.TFS_MANGA = { W: W, H: H, gaps: gaps, width: width, unturn: unturn, NAMES: NAMES, template: template, basic: basic, shape: shape, split: split, path: path, bounds: bounds, center: center, page: page, BRUSHES: BRUSHES, BALLOONS: BALLOONS, TAILED: TAILED, wrap: wrap };
 })();

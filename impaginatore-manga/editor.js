@@ -19,11 +19,12 @@
 
   var project = null;
   // gli extra di pro.js: righello, prospettiva, stabilizzatore, aggancio, guide
-  var opts = { steady: 0, ruler: false, persp: false, vp: [500, 500], snap: false, guides: false };
+  var opts = { steady: 0, ruler: false, persp: false, vp: [500, 500], snap: false, guides: false,
+    font: "", size: null, marks: null }; // carattere e grandezza dei prossimi balloon; segni del controllo stampa
   var assets = {};  // id -> dati dell'immagine (data:...)
   var images = {};  // id -> Image pronta da disegnare
   // strumenti: select (vignette e balloon), pan (solo immagini), shape, cut, draw, image (carica nelle vignette vuote)
-  var tool = "select", form = "free", sel = null, drag = null, undo = [], redo = [], penSeen = 0;
+  var tool = "select", form = "rect", sel = null, drag = null, undo = [], redo = [], penSeen = 0;
   var fingers = {}, pinch = null, reach = 28; // dita appoggiate, ingrandimento a due dita, quanto vicino bisogna toccare una maniglia
   var held = false; // Ctrl (Cmd) giù: la mano
   var brush = "pencil", ink = "#000000";
@@ -122,8 +123,8 @@
   }
 
   // le vignette in ordine di lettura: dall'alto in basso, poi da sinistra (o da destra)
-  function reading() {
-    return cur().panels.slice().sort(function (a, b) {
+  function reading(pg) {
+    return (pg || cur()).panels.slice().sort(function (a, b) {
       var p = M.bounds(a.pts), q = M.bounds(b.pts);
       if (Math.abs(p.y - q.y) > 90) return p.y - q.y;
       return project.rtl ? (q.x + q.w) - (p.x + p.w) : p.x - q.x;
@@ -201,6 +202,19 @@
       if (b.tail) handle(b.tail);
       (b.tails || []).forEach(handle);
     }
+    (opts.marks || []).forEach(function (m) {
+      if (m.page !== project.page) return;
+      var r = 20 / Math.sqrt(V.zoom());
+      g.beginPath();
+      g.arc(m.x, m.y, r, 0, 7);
+      g.fillStyle = "#d0312d";
+      g.fill();
+      g.fillStyle = "#fff";
+      g.font = "700 " + Math.round(r * 1.2) + 'px "EB Garamond", serif';
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillText(String(m.n), m.x, m.y);
+    });
     if (drag && (drag.cut || drag.trace || drag.box)) {
       var line = drag.trace || (drag.box ? outline(drag.from, drag.to) : [drag.from, drag.to]);
       g.setLineDash([16, 10]);
@@ -253,10 +267,33 @@
     sync(); redraw();
   }
 
+  // ---------- testi nelle varie lingue ----------
+  // balloon.text è il testo della lingua in vista (disegno e scaricamento non cambiano), balloon.tx quelli delle altre.
+  // La prima lingua del progetto fa da traccia: dove manca una traduzione si legge la sua
+  function swapLang(pg, from, to) {
+    var base = (project.langs || [])[0];
+    if (from === to || !from || !to) return;
+    pg.balloons.forEach(function (b) {
+      var tx = b.tx || {}, first = from === base ? b.text : tx[base];
+      if (from === base || b.text !== first) tx[from] = b.text;
+      var next = tx[to] !== undefined ? tx[to] : first !== undefined ? first : b.text;
+      delete tx[to];
+      b.text = next;
+      if (Object.keys(tx).length) b.tx = tx; else delete b.tx;
+    });
+  }
+  function setLang(code) {
+    if (code === project.lang) return;
+    reset();
+    project.pages.forEach(function (pg) { swapLang(pg, project.lang, code); });
+    project.lang = code;
+    save(); sync(); redraw();
+  }
+
   // ---------- annulla e ripristina ----------
   // Ogni voce dice cosa fare: rimettere una tavola com'era, rimetterne o toglierne una, spostarla, specchiare tutto.
   // Eseguendola si ottiene la voce contraria, che va nell'altra pila.
-  function record() { return { op: "set", page: project.page, data: JSON.stringify(cur()) }; }
+  function record(n) { n = n === undefined ? project.page : n; return { op: "set", page: n, data: JSON.stringify(project.pages[n]), lang: project.lang }; }
   function push(entry) {
     undo.push(entry);
     redo = [];
@@ -297,20 +334,23 @@
   function apply(u) {
     var list = project.pages, was = project.page;
     if (u.op === "set") {
-      var before = { op: "set", page: u.page, data: JSON.stringify(list[u.page]) };
+      var before = record(u.page);
       list[u.page] = JSON.parse(u.data);
+      swapLang(list[u.page], u.lang, project.lang);
       project.page = u.page;
       return before;
     }
     if (u.op === "insert") {
-      list.splice(u.page, 0, JSON.parse(u.data));
+      var added = JSON.parse(u.data);
+      swapLang(added, u.lang, project.lang);
+      list.splice(u.page, 0, added);
       project.page = u.page;
       return { op: "remove", page: u.page, back: was };
     }
     if (u.op === "remove") {
       var data = JSON.stringify(list.splice(u.page, 1)[0]);
       project.page = Math.max(0, Math.min(list.length - 1, u.back === undefined ? u.page : u.back));
-      return { op: "insert", page: u.page, data: data };
+      return { op: "insert", page: u.page, data: data, lang: project.lang };
     }
     if (u.op === "move") {
       list.splice(u.to, 0, list.splice(u.from, 1)[0]);
@@ -765,7 +805,8 @@
       var big = type === "sfx" || type === "impact", flat = type === "box" || type === "dark";
       var bw = big ? 360 : flat ? 320 : 280, bh = flat ? 100 : big ? 150 : 180;
       var x = Math.round(r.x + r.w / 2), y = Math.round(r.y + Math.min(r.h / 2, 160));
-      var item = { type: type, x: x, y: y, w: bw, h: bh, size: big ? 80 : 30, text: big ? "BOOM!" : "...", f: lastFont[F.group(type)] };
+      var size = opts.size === null ? (big ? 80 : 30) : big ? Math.min(160, Math.round(opts.size * 8 / 3)) : opts.size;
+      var item = { type: type, x: x, y: y, w: bw, h: bh, size: size, text: big ? "BOOM!" : "...", f: opts.font || lastFont[F.group(type)] };
       if (V.zoom() > 1) { // a foglio ingrandito il balloon nasce in mezzo a quello che si sta guardando
         var mid = canvas.getBoundingClientRect(), seen = point({ clientX: mid.left + mid.width / 2, clientY: mid.top + mid.height / 2 });
         item.x = x = Math.round(seen[0]);
@@ -812,6 +853,7 @@
       reset(); save(); sync(); redraw();
     });
   });
+  document.getElementById("im-dup").addEventListener("click", function () { if (project) duplicate(); });
   on("im-delete", function () {
     if (!sel) return;
     if (sel.balloon) {
@@ -863,31 +905,37 @@
     imgFile.value = "";
     imgFile.click();
   }
+  // legge un file, lo riduce se è troppo grande e lo mette fra le immagini del progetto: dà il suo nome, o null
+  function addImage(f) {
+    return new Promise(function (done) {
+      if (!f || !/^image\/(png|jpeg|webp)$/.test(f.type)) return done(null);
+      var url = URL.createObjectURL(f), im = new Image();
+      im.onload = function () {
+        // 3200 px sul lato lungo (1600 sul tablet): a tutta pagina restano circa 300 DPI, buoni per la stampa
+        var k = Math.min(1, (window.TFS_DEVICE.isTablet ? 1600 : 3200) / Math.max(im.width, im.height));
+        var c = document.createElement("canvas");
+        c.width = Math.round(im.width * k);
+        c.height = Math.round(im.height * k);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        var data = c.toDataURL("image/webp", 0.92), id = uid(); // webp tiene la trasparenza
+        addAsset(id, data);
+        store.set(ASSET + id, data).catch(fail);
+        images[id].onload = function () { redraw(); done(id); };
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); done(null); };
+      im.src = url;
+    });
+  }
   imgFile.addEventListener("change", function () {
-    var f = imgFile.files[0];
-    if (!f || !/^image\/(png|jpeg|webp)$/.test(f.type)) return;
     var panel = target;
     if (!panel) return;
-    var url = URL.createObjectURL(f), im = new Image();
-    im.onload = function () {
-      // le immagini troppo grandi si rimpiccioliscono: 2000 px sul lato lungo (1600 sul tablet)
-      var k = Math.min(1, (window.TFS_DEVICE.isTablet ? 1600 : 2000) / Math.max(im.width, im.height));
-      var c = document.createElement("canvas");
-      c.width = Math.round(im.width * k);
-      c.height = Math.round(im.height * k);
-      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      var data = c.toDataURL("image/webp", 0.92), id = uid(); // webp tiene la trasparenza
-      addAsset(id, data);
-      store.set(ASSET + id, data).catch(fail);
-      images[id].onload = function () {
-        snapshot();
-        place(panel, id);
-        save(); sync(); redraw();
-      };
-    };
-    im.onerror = function () { URL.revokeObjectURL(url); };
-    im.src = url;
+    addImage(imgFile.files[0]).then(function (id) {
+      if (!id) return;
+      snapshot();
+      place(panel, id);
+      save(); sync(); redraw();
+    });
   });
 
   document.addEventListener("keydown", function (e) {
@@ -912,7 +960,7 @@
     if (!editing()) return;
     if (e.key === "Control" || e.key === "Meta") handy(true);
     // i tasti che agiscono sul foglio e su ciò che è scelto: non mentre si scrive, si legge l'anteprima o c'è una domanda
-    var busy = !ask.hidden || document.querySelector("#im-book:not([hidden])") ||
+    var busy = !ask.hidden || document.querySelector("#im-book:not([hidden]), #im-words:not([hidden])") ||
       (e.target.closest && e.target.closest("input:not([type=range]), textarea, select, .lang, .music, .wall"));
     if (!busy && shortcut(e, k)) { e.preventDefault(); return; }
     if (e.key === "PageUp" || e.key === "PageDown") {
@@ -994,7 +1042,7 @@
       return true;
     }
     if (ctrl && k === "d") {
-      if (sel && (sel.balloon || tool === "select")) { var kept = clip; copy(); paste(); clip = kept; sync(); }
+      if (sel && (sel.balloon || tool === "select")) duplicate();
       return true;
     }
     var step = e.shiftKey ? 20 : 2;
@@ -1052,8 +1100,30 @@
     save(); sync(); redraw();
   }
 
+  // Duplica: come Ctrl+D, senza toccare quello che si era copiato
+  function duplicate() {
+    if (!sel) return;
+    var kept = clip;
+    copy(); paste();
+    clip = kept;
+    sync();
+  }
+  function goPage(n) {
+    if (n === project.page || n < 0 || n >= project.pages.length) return;
+    reset(); V.reset(); project.page = n; save(); sync(); fit();
+  }
+
   var ready = null;
   window.TFS_MANGA_ED = {
+    reading: reading,
+    addImage: addImage,
+    duplicate: duplicate,
+    goPage: goPage,
+    setLang: setLang,
+    history: function (n) { push(record(n)); }, // una tavola diversa da quella aperta sta per cambiare
+    select: function (next) { closeText(); tool = "select"; sel = next; sync(); redraw(); },
+    pickImage: pickImage,
+    zoomSheet: zoomSheet,
     enter: function () {
       ready = ready || load();
       ready.then(function () { sync(); fit(); });

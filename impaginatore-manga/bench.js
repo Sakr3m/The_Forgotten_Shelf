@@ -14,13 +14,14 @@
 
   function context() {
     var tool = ED.tool(), sel = ED.selection(), key = sel && (sel.panel || sel.balloon);
-    if (tool !== lastTool || (key && key !== lastSel)) forced = null;
+    if (forced !== "check" && (tool !== lastTool || (key && key !== lastSel))) forced = null; // il controllo resta aperto mentre si salta da un problema all'altro
     lastTool = tool;
     lastSel = key || null;
     if (forced) return forced;
     if (tool === "draw") return "draw";
     if (tool === "shape") return "shape";
-    if (tool === "move" || tool === "image") return "none"; // nessuna scelta a destra
+    if (tool === "move") return "view";
+    if (tool === "image") return "images";
     if (tool === "pan") return "image";
     if (tool === "cut") return "space"; // spazi e spessore del bordo
     if (tool === "select") return balloon() ? "balloon" : panel() ? "panel" : "none";
@@ -100,9 +101,40 @@
       case "mirror": return [null, !!(cur().panels.length || cur().balloons.length || cur().strokes.length), ED.mirrorPage];
       case "front": return [null, !!b && cur().balloons.indexOf(b) < cur().balloons.length - 1, function () { ED.order(true); }];
       case "back": return [null, !!b && cur().balloons.indexOf(b) > 0, function () { ED.order(false); }];
+      case "view": return [null, value !== "out" || V.zoom() > 1, function () { view(value); }];
+      case "fit": return [null, fitted().length > 0, refit];
+      case "nfont": return [o.font === value, true, function () { o.font = o.font === value ? "" : value; ED.sync(); }];
       case "copy": return [null, !!ED.selection(), ED.copy];
       case "paste": return [null, ED.clipboard(), ED.paste];
     }
+  }
+  // comandi di vista. La misura di stampa: la tavola è larga 188 mm, cioè 710 pixel di pagina web
+  function view(what) {
+    var canvas = el("im-canvas"), holder = el("im-frame").parentNode;
+    if (what === "in" || what === "out") return ED.zoomSheet(what === "in" ? 1.4 : 1 / 1.4);
+    V.scaleTo(canvas, holder, what === "width" ? holder.clientWidth / M.width(cur()) : 188 / 25.4 * 96 / M.W);
+    ED.redraw(); ED.sync();
+  }
+  // "Adatta": l'immagine riempie la vignetta o ci sta intera. Con una vignetta scelta solo la sua, se no tutta la tavola
+  function fitted() {
+    var p = panel();
+    return (p ? [p] : cur().panels).filter(function (q) { return q.img && ED.images[q.img.id] && ED.images[q.img.id].naturalWidth; });
+  }
+  function refit() {
+    var list = fitted();
+    function sizes(q) {
+      var im = ED.images[q.img.id], r = M.bounds(q.pts), a = r.w / im.naturalWidth, b = r.h / im.naturalHeight;
+      return { r: r, cover: Math.max(a, b), whole: Math.min(a, b) };
+    }
+    var covered = list.every(function (q) { return Math.abs(q.img.s - sizes(q).cover) < 0.001; });
+    change(function () {
+      list.forEach(function (q) {
+        var z = sizes(q);
+        q.img.s = covered ? z.whole : z.cover;
+        q.img.x = Math.round(z.r.x + z.r.w / 2);
+        q.img.y = Math.round(z.r.y + z.r.h / 2);
+      });
+    });
   }
   function parts(b) { var q = b.getAttribute("data-act").split(":"); return command(q[0], q[1] || ""); }
 
@@ -117,7 +149,10 @@
     list.forEach(function (x, i) { if (Math.abs(x - v) < Math.abs(list[best] - v)) best = i; });
     return best;
   }
+  var TEXTS = [16, 22, 30, 40, 50, 64, 80, 110, 160];
   var sliders = {
+    // la grandezza dei balloon ancora da mettere: non tocca la tavola
+    "im-s-size": { free: true, get: function () { var i = TEXTS.indexOf(ED.opts.size); return i < 0 ? 2 : i; }, set: function (v) { ED.opts.size = TEXTS[v]; } },
     "im-s-angle": { steps: TURN, get: function () { var p = panel(); return p && p.fx && p.fx.k === "speed" ? half(p.fx.a) : null; }, set: function (v) { panel().fx.a = v; } },
     "im-s-rot": { steps: TURN, get: function () { return balloon() ? half(balloon().r || 0) : null; }, set: function (v) { balloon().r = v; } },
     "im-s-lead": { steps: [90, 100, 110, 115, 125, 135, 150, 165, 180], get: function () { return balloon() ? Math.round((balloon().lh || 1.15) * 100) : null; }, set: function (v) { balloon().lh = v / 100; } },
@@ -150,6 +185,7 @@
     var s = sliders[id], input = el(id), recorded = false;
     input.addEventListener("input", function () {
       if (!ED.project()) return;
+      if (s.free) { s.set(+input.value); return paint(); }
       if (s.project) {
         ED.project()[s.project] = s.levels[+input.value + 4];
         if (s.also) ED.project()[s.also] = ED.project()[s.project];
@@ -165,13 +201,13 @@
   });
 
   // la rotellina muove le barre della scheda, come nel Generatore di mappe: Ctrl (Cmd) la prima, Maiusc la seconda
-  var WHEEL = { space: ["im-s-gap", "im-s-bw"], draw: ["im-width"] };
+  var WHEEL = { space: ["im-s-gap", "im-s-bw"], draw: ["im-width"], add: ["im-s-size"] };
   var turned = 0;
   window.addEventListener("wheel", function (e) {
     var ctrl = e.ctrlKey || e.metaKey;
     if (!ED.project() || !ED.editing() || !(ctrl || e.shiftKey)) return;
     var bars = WHEEL[context()], bar = bars && el(bars[ctrl ? 0 : 1]);
-    if (!bar || document.querySelector("#im-book:not([hidden]), #im-ask:not([hidden])")) return;
+    if (!bar || document.querySelector("#im-book:not([hidden]), #im-ask:not([hidden]), #im-words:not([hidden])")) return;
     e.preventDefault(); // niente zoom del foglio o del browser
     e.stopPropagation();
     turned += (e.deltaY || e.deltaX) * (e.deltaMode ? 40 : 1); // con Maiusc certi browser passano lo scatto su X
@@ -189,6 +225,7 @@
     var line = row.nextElementSibling;
     if (line && line.classList.contains("im__name")) line.textContent = b ? b.getAttribute("aria-label") || "" : "";
   }
+  var shownCtx = "";
   function paint() {
     if (!ED.project()) return;
     var now = context();
@@ -216,12 +253,15 @@
       input.closest(".im__slide").hidden = v === null;
       if (v !== null && +input.value !== v) input.value = v;
     });
+    el("im-dup").disabled = !ED.selection();
+    el("im-shot").disabled = !panel();
     el("im-delete").disabled = !ED.selection(); // senza niente di scelto il cestino è spento, come copia
     // la barra dei livelli si accende solo con un retino o un effetto, e divide la scheda da copia, incolla ed elimina
     var bar = el("im-s-level"), p = panel();
     bar.disabled = !(p && (p.tone || p.fx));
     bar.setAttribute("aria-valuetext", bar.value + " / 9");
     page.querySelector(".im__clip").classList.toggle("is-barred", now === "panel" || now === "none"); // senza niente sopra, niente divisore
+    if (now !== shownCtx) { shownCtx = now; rests.forEach(function (f) { f(); }); } // cambiata la scheda: i nomi tornano al pulsante acceso
     // il pallino di un ventaglio mostra la scelta in corso
     all(".im__fanw").forEach(function (f) {
       var head = f.firstElementChild;
@@ -298,6 +338,7 @@
     if (b) b.blur();
   });
 
+  var rests = [];
   // il nome compare sotto la fila: quello del pulsante sotto il mouse, altrimenti di quello acceso
   all(".im__row").forEach(function (row) {
     function rest() { name(row, row.querySelector(':scope > [data-tool][aria-pressed="true"], :scope > [data-open][aria-pressed="true"]')); }
@@ -306,6 +347,7 @@
     row.addEventListener("focusin", over);
     row.addEventListener("click", over);
     row.addEventListener("mouseleave", rest);
-    ED.onSync(function () { window.setTimeout(function () { if (!row.matches(":hover")) rest(); }, 0); });
+    rests.push(function () { window.setTimeout(function () { if (!row.matches(":hover")) rest(); }, 0); });
   });
+  ED.onSync(function () { rests.forEach(function (f) { f(); }); });
 })();

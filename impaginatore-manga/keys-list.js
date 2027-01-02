@@ -3,7 +3,7 @@ window.TFS_KEYS = {
   width: 1200,
   height: 750,
   buttons: "#keys, #im-keys",
-  yields: "#im-ask:not([hidden]), #im-book:not([hidden]), #im-textbox:not([hidden])",
+  yields: "#im-ask:not([hidden]), #im-book:not([hidden]), #im-textbox:not([hidden]), #im-words:not([hidden])",
   cols: [[
     ["keys.gKeys", [
       ["{enter}", "keys.enter"],

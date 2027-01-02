@@ -48,6 +48,8 @@
 
   function save(pages) {
     if (busy || !pages.length) return;
+    // con più lingue il nome del file dice quale
+    var pr = ED.project(), tag = (pr.langs || []).length > 1 ? "-" + pr.lang : "";
     var pdf = set.format === "pdf", type = pdf ? "image/jpeg" : "image/png";
     busy = true;
     said.textContent = t("mm.dlWait");
@@ -60,10 +62,10 @@
         });
       });
     }, Promise.resolve()).then(function () {
-      if (pdf) window.TFS_MANGA_SAVEAS(window.TFS_PDF(files, +set.dpi), "manga.pdf");
-      else if (set.format === "cbz") window.TFS_MANGA_SAVEAS(window.TFS_ZIP(files), "manga.cbz");
-      else if (files.length === 1) window.TFS_MANGA_SAVEAS(new Blob([files[0].data], { type: type }), "manga-" + (pages[0] + 1) + ".png");
-      else window.TFS_MANGA_SAVEAS(window.TFS_ZIP(files), "manga.zip");
+      if (pdf) window.TFS_MANGA_SAVEAS(window.TFS_PDF(files, +set.dpi), "manga" + tag + ".pdf");
+      else if (set.format === "cbz") window.TFS_MANGA_SAVEAS(window.TFS_ZIP(files), "manga" + tag + ".cbz");
+      else if (files.length === 1) window.TFS_MANGA_SAVEAS(new Blob([files[0].data], { type: type }), "manga-" + (pages[0] + 1) + tag + ".png");
+      else window.TFS_MANGA_SAVEAS(window.TFS_ZIP(files), "manga" + tag + ".zip");
       busy = false;
       said.textContent = "";
     }, function () {

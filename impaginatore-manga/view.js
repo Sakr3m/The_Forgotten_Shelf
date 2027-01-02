@@ -66,6 +66,11 @@
     point: point,
     zoomAt: zoomAt,
     pan: pan,
+    // a una scala data (pixel per unità della tavola), tenendo fermo il centro
+    scaleTo: function (canvas, holder, want) {
+      var k = Math.min(holder.clientWidth / W, holder.clientHeight / M.H);
+      if (k > 0) zoomAt(canvas, holder, Math.max(1, Math.min(MAX, want / k)) / z);
+    },
     reset: function () { z = 1; x = 0; y = 0; },
     zoom: function () { return z; },
     atMax: function () { return z >= MAX; },
