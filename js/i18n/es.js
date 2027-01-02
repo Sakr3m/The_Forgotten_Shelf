@@ -2155,5 +2155,6 @@ window.TFS_I18N.strings["es"] = {
   "info.cmGDeep": "De las ideas al vuelo a preguntas precisas sobre esta burbuja.",
   "info.cmGReview": "Repasa las respuestas de esta burbuja.",
   "info.cmGGo": "Abre las preguntas de la próxima burbuja por explorar.",
-  "info.cmGTidy": "Ordena el mapa."
+  "info.cmGTidy": "Ordena el mapa.",
+  "info.cmGEnough": "Cierra las preguntas de esta burbuja y sigue adelante."
 };

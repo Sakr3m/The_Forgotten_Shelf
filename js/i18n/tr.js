@@ -2155,5 +2155,6 @@ window.TFS_I18N.strings["tr"] = {
   "info.cmGDeep": "Hızlı fikirlerden bu balonla ilgili net sorulara.",
   "info.cmGReview": "Bu balonun yanıtlarını yeniden gösterir.",
   "info.cmGGo": "Keşfedilecek sonraki balonun sorularını açar.",
-  "info.cmGTidy": "Haritayı düzenler."
+  "info.cmGTidy": "Haritayı düzenler.",
+  "info.cmGEnough": "Bu balonun sorularını bitirip ilerler."
 };

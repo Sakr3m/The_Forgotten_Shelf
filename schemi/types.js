@@ -119,14 +119,18 @@
     }
     return "";
   }
+  // il genere riconosciuto dalle parole, se il tipo scelto non dice altro
+  function genreType(n) { var g = E.genre(n); return g ? fit(g.type) || fit("term") || fit("idea") : ""; }
   // il tipo della nuvoletta: quello scelto, altrimenti quello della domanda che l'ha fatta nascere, altrimenti dalle parole
-  E.typeOf = function (n) { return fit(n.type) || fit(n.hint) || (n.main ? "theme" : guess(n.text) || "idea"); };
+  E.typeOf = function (n) { return fit(n.type) || fit(n.hint) || (n.main ? "theme" : genreType(n) || guess(n.text) || "idea"); };
   E.types = function () { return Object.keys(USES[use()]); };
-  E.questions = function (n) { return USES[use()][E.typeOf(n)]; };
+  // prima le domande del tipo (le più importanti), poi quelle del genere e dello scopo, in ordine sparso
+  E.questions = function (n) { var type = E.typeOf(n); return USES[use()][type].concat(E.extraQuestions(n, type)); };
   E.choices = function (q) { return CHOICES[q]; };
   E.isLink = function (q) { return !!LINKS[q]; };
   // "quando" si dice capitolo nei libri e nei manga, livello nei videogiochi
   E.questionName = function (q) {
+    if (q.charAt(1) === ":") return E.extraName(q);
     var s = use(), tail = q === "when" && s === "game" ? ".game" : q === "when" && (s === "manga" || s === "book") ? ".manga" : "";
     return E.t("cm.q." + q + tail);
   };
@@ -229,6 +233,7 @@
     E.remember();
     n.type = type;
     delete n.done;
+    delete n.enough;
     delete n.skip;
     E.changed();
   };
@@ -249,16 +254,17 @@
 
   // quello che nella lettura di un file o dei salvataggi va tenuto, oltre alla mappa, alla nuvoletta e alla linea
   function known(t) { return Object.keys(USES).some(function (k) { return USES[k][t]; }); }
+  function extra(k) { return /^x:[a-z]{1,12}:\d{1,3}$/.test(k); }
   E.cleanDoc = function (from, to) { if (USES[from.use]) to.use = from.use; };
   E.cleanNode = function (from, to) {
     if (known(from.type)) to.type = from.type;
     if (known(from.hint)) to.hint = from.hint;
-    ["born", "done", "deep"].forEach(function (k) { if (from[k]) to[k] = true; });
+    ["born", "done", "deep", "enough"].forEach(function (k) { if (from[k]) to[k] = true; });
     if (Array.isArray(from.skip)) {
-      var skip = from.skip.filter(function (q) { return KEYS.indexOf(q) >= 0 || LINKS[q]; });
+      var skip = from.skip.filter(function (q) { return KEYS.indexOf(q) >= 0 || LINKS[q] || extra(q); });
       if (skip.length) to.skip = skip;
     }
-    if (from.q) KEYS.forEach(function (k) {
+    if (from.q) Object.keys(from.q).filter(extra).concat(KEYS).forEach(function (k) {
       if (typeof from.q[k] === "string" && from.q[k]) { to.q = to.q || {}; to.q[k] = from.q[k].slice(0, 120); }
     });
   };
@@ -273,7 +279,7 @@
       var alone = E.doc.nodes.length > 1 && !n.g && !linkedAny(n);
       if (alone) return list.push({ node: n, issue: E.t("cm.i.alone") });
       // le foglie nate da una risposta e mai aperte non chiedono niente
-      var untouched = (n.born && !n.type && !n.q) || E.isLight(n);
+      var untouched = n.enough || (n.born && !n.type && !n.q) || E.isLight(n); // "Basta così": non si chiede altro
       var missing = untouched ? "" : CORE[E.typeOf(n)].filter(function (q) { return E.questions(n).indexOf(q) >= 0 && !E.answer(n, q) && !(q === "parts" && linkedAny(n)); })[0];
       if (missing) list.push({ node: n, q: missing, issue: E.questionName(missing) });
       else full++;

@@ -2155,5 +2155,6 @@ window.TFS_I18N.strings["pt"] = {
   "info.cmGDeep": "Das ideias soltas a perguntas precisas sobre este balão.",
   "info.cmGReview": "Revê as respostas deste balão.",
   "info.cmGGo": "Abre as perguntas do próximo balão por explorar.",
-  "info.cmGTidy": "Arruma o mapa."
+  "info.cmGTidy": "Arruma o mapa.",
+  "info.cmGEnough": "Encerra as perguntas deste balão e segue em frente."
 };

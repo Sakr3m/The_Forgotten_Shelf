@@ -2155,5 +2155,6 @@ window.TFS_I18N.strings["ko"] = {
   "info.cmGDeep": "떠오른 생각에서 이 말풍선의 구체적인 질문으로.",
   "info.cmGReview": "이 말풍선의 답을 다시 봅니다.",
   "info.cmGGo": "아직 살펴보지 않은 다음 말풍선의 질문을 엽니다.",
-  "info.cmGTidy": "맵을 정리합니다."
+  "info.cmGTidy": "맵을 정리합니다.",
+  "info.cmGEnough": "이 말풍선의 질문을 마치고 넘어갑니다."
 };

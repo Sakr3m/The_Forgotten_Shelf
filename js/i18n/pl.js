@@ -2155,5 +2155,6 @@ window.TFS_I18N.strings["pl"] = {
   "info.cmGDeep": "Od luźnych pomysłów do konkretnych pytań o ten dymek.",
   "info.cmGReview": "Przegląda odpowiedzi tego dymka.",
   "info.cmGGo": "Otwiera pytania następnego dymka do zbadania.",
-  "info.cmGTidy": "Porządkuje mapę."
+  "info.cmGTidy": "Porządkuje mapę.",
+  "info.cmGEnough": "Kończy pytania o ten dymek i idzie dalej."
 };

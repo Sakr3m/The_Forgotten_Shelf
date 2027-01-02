@@ -2155,5 +2155,6 @@ window.TFS_I18N.strings["zh-CN"] = {
   "info.cmGDeep": "从随手记下的想法转为针对该气泡的具体问题。",
   "info.cmGReview": "重新查看该气泡的答案。",
   "info.cmGGo": "打开下一个尚未探索的气泡的问题。",
-  "info.cmGTidy": "整理导图。"
+  "info.cmGTidy": "整理导图。",
+  "info.cmGEnough": "结束这个气泡的提问，继续往下。"
 };

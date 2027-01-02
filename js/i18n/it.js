@@ -2155,5 +2155,6 @@ window.TFS_I18N.strings["it"] = {
   "info.cmGDeep": "Dalle idee di getto alle domande precise su questa nuvoletta.",
   "info.cmGReview": "Ripercorre le risposte di questa nuvoletta.",
   "info.cmGGo": "Apre le domande della prossima nuvoletta ancora da esplorare.",
-  "info.cmGTidy": "Rimette in ordine la mappa."
+  "info.cmGTidy": "Rimette in ordine la mappa.",
+  "info.cmGEnough": "Chiude le domande di questa nuvoletta e passa oltre."
 };

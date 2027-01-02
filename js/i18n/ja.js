@@ -2155,5 +2155,6 @@ window.TFS_I18N.strings["ja"] = {
   "info.cmGDeep": "思いつきから、この吹き出しへの具体的な質問へ。",
   "info.cmGReview": "この吹き出しの答えを見直します。",
   "info.cmGGo": "まだ調べていない次の吹き出しの質問を開きます。",
-  "info.cmGTidy": "マップを整えます。"
+  "info.cmGTidy": "マップを整えます。",
+  "info.cmGEnough": "この吹き出しの質問を終えて先へ進みます。"
 };

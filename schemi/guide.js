@@ -26,7 +26,7 @@
     if (!n.text) return "name";
     if (n.done) return "end";
     if (E.isLight(n)) return "spark";
-    if (!n.type && !n.hint) return "type";
+    if (!n.type && !n.hint && !E.genre(n)) return "type";
     var q = E.questions(n).filter(function (k) { return open(k, n); })[0];
     return q ? "q:" + q : "end";
   }
@@ -99,7 +99,7 @@
     if (cur.step === "name" && n.text && !box.contains(document.activeElement)) cur.step = start(n);
     if (!n.text) cur.step = "name";
     if (cur.step.indexOf("q:") === 0 && E.questions(n).indexOf(cur.step.slice(2)) < 0) cur.step = start(n);
-    var key = [n.id, cur.step, E.use(), E.state.mode, document.documentElement.lang, n.text, n.type, JSON.stringify(n.q || 0),
+    var key = [n.id, cur.step, E.use(), E.state.mode, document.documentElement.lang, E.word("enough"), (E.genre(n) || 0).id, n.text, n.type, JSON.stringify(n.q || 0),
       E.doc.edges.length, E.doc.nodes.map(function (k) { return k.text + (k.done ? "." : ""); }).join("|")].join("~");
     show(true);
     if (key === built) return;
@@ -124,7 +124,8 @@
     var head = el("div", "cm__g-head");
     head.appendChild(el("span", "cm__g-name", n.text));
     if (n.text && step !== "name" && step !== "type" && step !== "spark") {
-      head.appendChild(button("cm__g-chip cm__g-type", E.t("cm.t." + type), function () { cur.step = "type"; built = ""; paint(); }, "type"));
+      var genre = E.genre(n), name = genre && !n.type ? genre.name : E.t("cm.t." + type);
+      head.appendChild(button("cm__g-chip cm__g-type", name, function () { cur.step = "type"; built = ""; paint(); }, "type"));
     }
     head.appendChild(el("span", "cm__g-count", q ? E.t("cm.g.count").replace("{n}", list.indexOf(q) + 1).replace("{t}", list.length) : ""));
     var x = button("cm__pal cm__g-close", "", function () { closed = n.id; show(false); }, "close");
@@ -263,6 +264,17 @@
         chips(E.suggest(n, q), "cm__g-chip--add", "", function (v) { E.setAnswer(E.node(n.id), q, v); hot = true; advance(E.node(n.id)); });
       }
       left.appendChild(button("cm__g-btn", E.t("cm.g.back"), function () { flush(); back(E.node(n.id)); }, "back"));
+      if (E.word("enough")) left.appendChild(button("cm__g-btn", E.word("enough"), function () {
+        flush();
+        var now = E.node(n.id);
+        now.done = now.enough = true;
+        hot = true;
+        cur.step = "end";
+        built = "";
+        E.save();
+        E.paintTodo();
+        paint();
+      }, "enough"));
       right.appendChild(button("cm__g-btn", E.t("cm.g.skip"), function () {
         var now = E.node(n.id);
         if (!E.answer(now, q)) now.skip = (now.skip || []).filter(function (k) { return k !== q; }).concat(q);

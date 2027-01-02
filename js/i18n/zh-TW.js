@@ -2155,5 +2155,6 @@ window.TFS_I18N.strings["zh-TW"] = {
   "info.cmGDeep": "從隨手記下的想法轉為針對此泡泡的具體問題。",
   "info.cmGReview": "重新查看此泡泡的答案。",
   "info.cmGGo": "開啟下一個尚未探索的泡泡的問題。",
-  "info.cmGTidy": "整理心智圖。"
+  "info.cmGTidy": "整理心智圖。",
+  "info.cmGEnough": "結束這個泡泡的提問，繼續往下。"
 };

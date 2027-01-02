@@ -2155,5 +2155,6 @@ window.TFS_I18N.strings["fr"] = {
   "info.cmGDeep": "Des idées en vrac aux questions précises sur cette bulle.",
   "info.cmGReview": "Reprend les réponses de cette bulle.",
   "info.cmGGo": "Ouvre les questions de la prochaine bulle à explorer.",
-  "info.cmGTidy": "Remet la carte en ordre."
+  "info.cmGTidy": "Remet la carte en ordre.",
+  "info.cmGEnough": "Termine les questions de cette bulle et passe à la suite."
 };

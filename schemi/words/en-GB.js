@@ -1,0 +1,1 @@
+window.TFS_CM_WORDS("en-GB", { g: ``, q: ``, ui: ``, x: { "kin.0": "mum", "home.4": "wardrobe|cupboard", "home.6": "cooker|hob", "modern.17": "theatre", "tools.2": "lorry|van", "admin.11": "driving licence", "admin.14": "current account", "weapon.6": "armour", "docs.15": "catalogue", "chore.11": "tidy up|organise", "school.7": "course book", "food.12": "squash" } });

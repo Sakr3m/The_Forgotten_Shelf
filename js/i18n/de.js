@@ -2155,5 +2155,6 @@ window.TFS_I18N.strings["de"] = {
   "info.cmGDeep": "Von spontanen Ideen zu genauen Fragen über diese Blase.",
   "info.cmGReview": "Geht die Antworten dieser Blase noch einmal durch.",
   "info.cmGGo": "Öffnet die Fragen der nächsten noch offenen Blase.",
-  "info.cmGTidy": "Bringt die Karte in Ordnung."
+  "info.cmGTidy": "Bringt die Karte in Ordnung.",
+  "info.cmGEnough": "Beendet die Fragen zu dieser Blase und geht weiter."
 };

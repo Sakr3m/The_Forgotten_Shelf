@@ -45,6 +45,7 @@ window.TFS_INFO_TIPS = [
   ['.cm__g-chip--add', "cmGAdd"],
   ['[data-g="back"]', "cmGBack"],
   ['[data-g="skip"]', "cmGSkip"],
+  ['[data-g="enough"]', "cmGEnough"],
   ['[data-g="next"]', "cmGNext"],
   ['[data-g="deep"]', "cmGDeep"],
   ['[data-g="review"]', "cmGReview"],

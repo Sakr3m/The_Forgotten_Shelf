@@ -2155,5 +2155,6 @@ window.TFS_I18N.strings["en-US"] = {
   "info.cmGDeep": "From quick ideas to precise questions about this bubble.",
   "info.cmGReview": "Goes through this bubble's answers again.",
   "info.cmGGo": "Opens the questions of the next bubble still to explore.",
-  "info.cmGTidy": "Tidies up the map."
+  "info.cmGTidy": "Tidies up the map.",
+  "info.cmGEnough": "Closes this bubble's questions and moves on."
 };
